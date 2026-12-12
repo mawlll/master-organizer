@@ -212,6 +212,30 @@
    "Les",
    "Levanduľa",
    "Vysoký kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikáty: Nájde rovnaké súbory (aj s rôznymi názvami) a nechá len jednu kópiu. Ten zelený zostane.",
+   "Presunúť a triediť: Roztriedi súbory do správnych priečinkov podľa typu, dátumu alebo názvu. Najprv uvidíš, kam by každý súbor šiel.",
+   "Čistenie: Navrhne, čo odstrániť: súbory mimo prípon, ktoré si necháš, súbory zmenené medzi dvoma dátumami, prázdne priečinky. Zaškrtnuté pôjdu do Koša.",
+   "Integrita: Kontroluje, či súbory nie sú poškodené ani orezané, a povie ti, ktoré sa už neotvárajú.",
+   "Kontrolné súčty: Uloží odtlačok SHA-256 súborov v priečinku a neskôr odhalí tie, ktoré disk poškodil.",
+   "Archívy: Rozbalí veľa archívov naraz (zip, 7z, rar, tar) alebo zabalí každý podpriečinok do zip, ktorý na kontrolu znova prečíta.",
+   "Problematické názvy: Nájde názvy, ktoré robia problémy: zakázané znaky, príliš dlhé cesty, medzery na konci.",
+   "Porovnanie: Postaví dva priečinky vedľa seba a ukáže, čo chýba, čo je nové a čo sa zmenilo.",
+   "Miesto: Ukáže, KAM mizne miesto: blokovú mapu najväčších priečinkov, s Košom po ruke.",
+   "Analýza: Ukáže, ČO zaberá miesto: súčty podľa typu súborov, najväčšie súbory a CSV na uloženie.",
+   "Sledovať: Sleduje priečinok a sám triedi nové súbory, ktoré prídu, podľa pravidiel, ktoré zvolíš.",
+   "Naplánovať: Spustí kontrolu každý deň v čase, ktorý zvolíš, aj pri zatvorenom programe. Ukáže, čo našla, súbory nemení.",
+   "Médiá: Roztriedi filmy, seriály, hudbu a knihy do priečinkov mediálnych serverov podľa názvu súboru a .nfo.",
+   "Tag: Zapisuje tagy mnohých súborov naraz: hudba a audioknihy (názov, interpret, album, obal) a údaje PDF a EPUB.",
+   "Obrázky: Mení formát a veľkosť obrázkov a odstraňuje skryté údaje, napríklad polohu GPS. Vyber, či uložiť vedľa, alebo nahradiť.",
+   "Previesť videá: Mení formát alebo veľkosť videí pomocou ffmpeg (H.264, H.265, AV1), aj s maximálnou veľkosťou v percentách alebo v GB.",
+   "Previesť audio: Mení formát alebo kvalitu hudby pomocou ffmpeg, aj pre celý priečinok.",
+   "PDF a komiksy: Zmenší PDF pomocou Ghostscript a zabalí priečinky obrázkov do komiksov .cbz.",
+   "Programy: Jedným kliknutím nainštaluje a aktualizuje bežne používané programy, ktoré vyberieš zo zoznamu.",
+   "Nainštalované programy: Zobrazí programy v počítači: aktualizujte tie, ktoré majú novú verziu, alebo odinštalujte tie, ktoré nepoužívate.",
+   "Denník: Zoznam všetkého, čo Organizer urobil s tvojimi súbormi, s možnosťou vrátiť späť.",
+   "Nastavenia: Jazyk, vzhľad, profily a upozornenia. Tu vyberieš aj grafiku: tekuté sklo, farby a svetlý alebo tmavý režim."
   ]
  },
  "novita": {

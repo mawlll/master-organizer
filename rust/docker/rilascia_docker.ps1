@@ -25,7 +25,7 @@ New-Item -ItemType Directory $ctx | Out-Null
 foreach ($f in 'Dockerfile', 'avvio.sh', 'openbox-rc.xml') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) $ctx }
 Copy-Item -LiteralPath (Join-Path $out $bin) $ctx
 try {
-    docker build -q -t "organizer:$v" -t 'organizer:latest' --build-arg "VERSIONE=$v" $ctx
+    docker build --pull --no-cache -q -t "organizer:$v" -t 'organizer:latest' --build-arg "VERSIONE=$v" $ctx
     if ($LASTEXITCODE -ne 0) { throw 'costruzione dell''immagine fallita' }
 } finally { Remove-Item -LiteralPath $ctx -Recurse -Force -ErrorAction SilentlyContinue }
 

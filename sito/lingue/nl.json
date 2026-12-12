@@ -212,6 +212,30 @@
    "Bos",
    "Lavendel",
    "Hoog contrast"
+  ],
+  "sezioni_cap": [
+   "Duplicaten: Vindt identieke bestanden (ook met verschillende namen) en laat maar één kopie over. Het groene blijft.",
+   "Verplaatsen en sorteren: Zet bestanden in de juiste mappen, op type, datum of naam. Je ziet eerst waar elk bestand heen zou gaan.",
+   "Opruiming: Stelt voor wat weg kan: bestanden buiten de extensies die je houdt, bestanden gewijzigd tussen twee datums, lege mappen. Aangevinkte gaan naar de Prullenbak.",
+   "Integriteit: Controleert of bestanden niet beschadigd of afgekapt zijn en vertelt je welke niet meer openen.",
+   "Vingerafdrukken: Slaat de SHA-256-vingerafdruk van de bestanden in een map op en vindt later de bestanden die de schijf heeft beschadigd.",
+   "Archieven: Pakt veel archieven tegelijk uit (zip, 7z, rar, tar) of stopt elke submap in een zip, die ter controle opnieuw wordt gelezen.",
+   "Problematische namen: Vindt namen die problemen geven: verboden tekens, te lange paden, spaties aan het eind.",
+   "Vergelijking: Zet twee mappen naast elkaar en toont wat ontbreekt, wat nieuw is en wat veranderd is.",
+   "Ruimte: Toont WAAR de ruimte naartoe gaat: een blokkenkaart van de zwaarste mappen, met de Prullenbak binnen handbereik.",
+   "Analyse: Toont WAT ruimte inneemt: totalen per bestandstype, de grootste bestanden en een CSV om op te slaan.",
+   "Observeren: Houdt een map in de gaten en sorteert nieuwe bestanden die binnenkomen zelf, met de regels die je kiest.",
+   "Plannen: Start elke dag op het tijdstip dat je kiest een controle, ook als het programma gesloten is. Toont wat er gevonden is, raakt geen bestanden aan.",
+   "Media: Ordent films, series, muziek en boeken in de mappen van mediaservers, op basis van de bestandsnaam en de .nfo.",
+   "Tags: Schrijft tags van veel bestanden tegelijk: muziek en luisterboeken (titel, artiest, album, hoes), en de gegevens van PDF en EPUB.",
+   "Afbeeldingen: Wijzigt formaat en afmetingen van afbeeldingen en verwijdert verborgen gegevens, zoals de GPS-locatie. Kies of je ernaast opslaat of vervangt.",
+   "Video's converteren: Wijzigt formaat of grootte van video's met ffmpeg (H.264, H.265, AV1), ook met een maximale grootte in procenten of in GB.",
+   "Audio converteren: Wijzigt het formaat of de kwaliteit van muziek met ffmpeg, ook voor een hele map.",
+   "PDF en strips: Verkleint PDF's met Ghostscript en stopt mappen met afbeeldingen in .cbz-strips.",
+   "Programma's: Installeert en update veelgebruikte programma's met één klik, die je uit een lijst kiest.",
+   "Geïnstalleerde programma's: Toont de programma's op je computer: werk bij wat een nieuwe versie heeft of de-installeer wat je niet gebruikt.",
+   "Logboek: De lijst van alles wat Organizer met je bestanden heeft gedaan, met de mogelijkheid om ongedaan te maken.",
+   "Instellingen: Taal, uiterlijk, profielen en meldingen. Hier kies je ook de vormgeving: vloeibaar glas, kleuren en licht of donker."
   ]
  },
  "novita": {

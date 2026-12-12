@@ -212,6 +212,30 @@
    "Metsä",
    "Laventeli",
    "Korkea kontrasti"
+  ],
+  "sezioni_cap": [
+   "Kaksoiskappaleet: Etsii identtiset tiedostot (myös eri nimillä) ja jättää vain yhden kopion. Vihreä on se, joka jää.",
+   "Siirrä ja lajittele: Laittaa tiedostot oikeisiin kansioihin tyypin, päivämäärän tai nimen mukaan. Näet ensin, minne kukin tiedosto menisi.",
+   "Siivous: Ehdottaa, mitä poistaa: tiedostot, joiden pääte ei ole säilytettävien joukossa, kahden päivämäärän välillä muokatut ja tyhjät kansiot. Valitut menevät roskakoriin.",
+   "Eheys: Tarkistaa, etteivät tiedostot ole vioittuneita tai katkenneita, ja kertoo, mitkä eivät enää aukea.",
+   "Tarkistussummat: Tallentaa kansion tiedostojen SHA-256-sormenjäljen ja löytää myöhemmin ne, jotka levy on vahingoittanut.",
+   "Arkistot: Purkaa monta arkistoa kerralla (zip, 7z, rar, tar) tai pakkaa jokaisen alikansion zip-tiedostoon, joka luetaan uudelleen tarkistusta varten.",
+   "Ongelmalliset nimet: Etsii ongelmia aiheuttavat nimet: kielletyt merkit, liian pitkät polut, välilyönnit lopussa.",
+   "Vertailu: Asettaa kaksi kansiota rinnakkain ja näyttää, mikä puuttuu, mikä on uutta ja mikä on muuttunut.",
+   "Tila: Näyttää, MINNE tila menee: lohkokartta raskaimmista kansioista, roskakori käden ulottuvilla.",
+   "Analyysi: Näyttää, MIKÄ vie tilaa: yhteissummat tiedostotyypeittäin, suurimmat tiedostot ja tallennettava CSV.",
+   "Tarkkaile: Vahtii kansiota ja lajittelee itse uudet saapuvat tiedostot valitsemiesi sääntöjen mukaan.",
+   "Ajasta: Käynnistää tarkistuksen joka päivä valitsemaasi aikaan, myös ohjelman ollessa suljettuna. Näyttää löydökset, ei koske tiedostoihin.",
+   "Media: Järjestää elokuvat, sarjat, musiikin ja kirjat mediapalvelinten kansioihin tiedostonimen ja .nfo-tiedoston perusteella.",
+   "Tunnisteet: Kirjoittaa monen tiedoston tagit kerralla: musiikki ja äänikirjat (nimi, esittäjä, albumi, kansikuva) sekä PDF- ja EPUB-tiedostojen tiedot.",
+   "Kuvat: Muuttaa kuvien muotoa ja kokoa ja poistaa piilotetut tiedot, kuten GPS-sijainnin. Valitse, tallennetaanko rinnalle vai korvataanko.",
+   "Muunna videot: Muuttaa videoiden muotoa tai kokoa ffmpegillä (H.264, H.265, AV1), myös enimmäiskoolla prosentteina tai GB:nä.",
+   "Muunna ääni: Muuttaa musiikin muotoa tai laatua ffmpegillä, myös kokonaiselle kansiolle.",
+   "PDF ja sarjakuvat: Pienentää PDF-tiedostoja Ghostscriptillä ja pakkaa kuvakansiot .cbz-sarjakuviksi.",
+   "Ohjelmat: Asentaa ja päivittää yleisesti käytetyt ohjelmat yhdellä napsautuksella, valitset ne luettelosta.",
+   "Asennetut ohjelmat: Näyttää tietokoneesi ohjelmat: päivitä ne, joista on uusi versio, tai poista niiden asennus, joita et käytä.",
+   "Loki: Luettelo kaikesta, mitä Organizer on tehnyt tiedostoillesi, ja mahdollisuus perua.",
+   "Asetukset: Kieli, ulkoasu, profiilit ja ilmoitukset. Täällä valitset myös grafiikan: nestemäinen lasi, värit sekä vaalea tai tumma."
   ]
  },
  "novita": {

@@ -5,10 +5,13 @@
 FROM debian:12-slim
 ARG VERSIONE
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# upgrade: le patch Debian uscite dopo l'immagine base. Node arriva solo come dipendenza di novnc,
+# che qui serve file statici e non lo esegue mai: si toglie (superficie e vulnerabilita' in meno).
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         xvfb x11vnc novnc websockify openbox xauth dbus-x11 procps \
         libgl1 libegl1 libgl1-mesa-dri libxkbcommon0 libxkbcommon-x11-0 libx11-6 libxcursor1 libxi6 libxrandr2 \
         xdg-utils fonts-dejavu-core fonts-noto-cjk ghostscript ffmpeg ca-certificates \
+    && dpkg --purge --force-depends nodejs libnode108 node-acorn \
     && rm -rf /var/lib/apt/lists/*
 # utente normale; le cartelle da lavorare si montano in /dati, i ricordi del programma in /config
 RUN useradd -m -u 1000 -s /bin/bash organizer && mkdir -p /dati /config && chown organizer:organizer /dati /config

@@ -212,6 +212,30 @@
    "Skog",
    "Lavendel",
    "Høy kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikater: Finner identiske filer (også med ulike navn) og lar bare én kopi bli igjen. Den grønne er den som blir.",
+   "Flytt og sorter: Legger filer i riktige mapper, etter type, dato eller navn. Du ser først hvor hver fil ville havnet.",
+   "Opprydding: Foreslår hva som kan fjernes: filer utenfor filtypene du beholder, filer endret mellom to datoer, tomme mapper. Det du merker av havner i Papirkurven.",
+   "Integritet: Sjekker at filer ikke er ødelagte eller avkortet, og forteller deg hvilke som ikke lar seg åpne lenger.",
+   "Kontrollsummer: Lagrer SHA-256-fingeravtrykket til filene i en mappe og finner senere dem disken har skadet.",
+   "Arkiver: Pakker ut mange arkiver samtidig (zip, 7z, rar, tar) eller pakker hver undermappe i en zip, som leses på nytt for kontroll.",
+   "Problematiske navn: Finner navn som skaper problemer: forbudte tegn, for lange stier, mellomrom på slutten.",
+   "Sammenligning: Setter to mapper side om side og viser hva som mangler, hva som er nytt og hva som er endret.",
+   "Plass: Viser HVOR plassen blir av: et blokkart over de tyngste mappene, med Papirkurven innen rekkevidde.",
+   "Analyse: Viser HVA som tar plass: totaler per filtype, de største filene og en CSV du kan lagre.",
+   "Overvåk: Overvåker en mappe og sorterer selv nye filer som kommer inn, etter reglene du velger.",
+   "Planlegg: Starter en kontroll hver dag på tidspunktet du velger, også med programmet lukket. Viser hva den fant, rører ikke filene.",
+   "Medier: Sorterer filmer, serier, musikk og bøker i mappene til medieservere, ut fra filnavnet og .nfo.",
+   "Tagger: Skriver tagger for mange filer samtidig: musikk og lydbøker (tittel, artist, album, omslag), og dataene i PDF og EPUB.",
+   "Bilder: Endrer format og størrelse på bilder og fjerner skjulte data, som GPS-posisjon. Du velger om det lagres ved siden av eller erstattes.",
+   "Konverter video: Endrer format eller størrelse på videoer med ffmpeg (H.264, H.265, AV1), også med en maksimal størrelse i prosent eller i GB.",
+   "Konverter lyd: Endrer format eller kvalitet på musikk med ffmpeg, også for en hel mappe.",
+   "PDF og tegneserier: Gjør PDF-er mindre med Ghostscript og pakker bildemapper til .cbz-tegneserier.",
+   "Programmer: Installerer og oppdaterer vanlige programmer med ett klikk, som du velger fra en liste.",
+   "Installerte programmer: Viser programmene på datamaskinen: oppdater dem som har en ny versjon, eller avinstaller dem du ikke bruker.",
+   "Logg: Listen over alt Organizer har gjort med filene dine, med mulighet til å angre.",
+   "Innstillinger: Språk, utseende, profiler og varsler. Her velger du også grafikken: flytende glass, farger og lyst eller mørkt."
   ]
  },
  "novita": {

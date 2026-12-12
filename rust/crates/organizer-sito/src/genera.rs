@@ -141,6 +141,8 @@ pub struct Pagina {
     pub cap: Vec<String>,
     /// i sette aspetti del programma, nell'ordine di [`ASPETTI`]
     pub aspetti: Vec<String>,
+    /// «sezione: cosa fa» nell'ordine di [`FOTO_SEZIONI`]
+    pub sezioni_cap: Vec<String>,
 }
 
 /// Un pezzo di una sezione legale: un paragrafo o un elenco puntato.
@@ -205,6 +207,12 @@ pub const PAGINE: [&str; 7] = [
     "howto.html",
     "news.html",
     "opensource.html",
+];
+
+/// I nomi nei file delle schermate delle sezioni, nell'ordine del menu (Rinomina e Disco a parte).
+const FOTO_SEZIONI: [&str; 22] = [
+    "duplicati", "sposta", "pulizia", "integrita", "impronte", "archivi", "nomi", "confronto", "spazio", "analisi", "osserva",
+    "pianifica", "media", "tag", "immagini", "video", "audio", "pdf", "programmi", "installati", "registro", "impostazioni",
 ];
 
 /// I nomi nei file delle schermate della pagina principale del programma, uno per aspetto.
@@ -1090,14 +1098,21 @@ impl Sito {
             )
         };
         let mut figure = Vec::new();
-        for (nome, testo) in ["rinomina-vetro", "disco-vetro"].iter().zip(&t.cap) {
-            figure.push(figura(nome, testo));
-        }
-        if let Some(modello) = t.cap.get(2) {
-            for (nome, aspetto) in ASPETTI.iter().zip(&t.aspetti) {
-                figure.push(figura(&format!("home-{nome}"), &formatta(modello, &[("a", aspetto)])));
+        let rinomina = t.cap.first().map(String::as_str).unwrap_or_default();
+        figure.push(figura("rinomina-vetro", rinomina));
+        let inizio = |nome: &str, aspetto: &str| {
+            t.cap.get(2).map(|modello| figura(&format!("home-{nome}"), &formatta(modello, &[("a", aspetto)])))
+        };
+        let mut aspetti = ASPETTI.iter().zip(&t.aspetti);
+        figure.extend(aspetti.next().and_then(|(nome, aspetto)| inizio(nome, aspetto)));
+        for (nome, testo) in FOTO_SEZIONI.iter().zip(&t.sezioni_cap) {
+            figure.push(figura(&format!("{nome}-vetro"), testo));
+            // la mappa del disco sta nel menu fra Spazio e Analisi
+            if *nome == "spazio" {
+                figure.extend(t.cap.get(1).map(|testo| figura("disco-vetro", testo)));
             }
         }
+        figure.extend(aspetti.filter_map(|(nome, aspetto)| inizio(nome, aspetto)));
         let figure = figure.join("\n");
         let v_h2 = &t.v_h2;
         let v_sotto = &t.v_sotto;

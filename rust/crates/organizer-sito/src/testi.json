@@ -523,6 +523,30 @@
      "Bosco",
      "Lavanda",
      "Contrasto alto"
+    ],
+    "sezioni_cap": [
+     "Duplicati: Trova i file identici (anche con nomi diversi) e lascia solo una copia. Quello in verde è quello che resta.",
+     "Sposta e smista: Mette i file nelle cartelle giuste, per tipo, data o nome. Prima vedi dove andrebbe ogni file.",
+     "Pulizia: Propone cosa togliere: i file fuori dalle estensioni che tieni, quelli modificati fra due date, le cartelle vuote. Gli spuntati vanno nel Cestino.",
+     "Integrità: Controlla che i file non siano rovinati o troncati, e ti dice quali non si aprono più.",
+     "Impronte: Salva l'impronta SHA-256 dei file di una cartella e più avanti scopre quelli che il disco ha rovinato.",
+     "Archivi: Estrae tanti archivi insieme (zip, 7z, rar, tar) o chiude ogni sottocartella in uno zip, riletto per controllo.",
+     "Nomi problematici: Trova nomi che danno guai: caratteri vietati, percorsi troppo lunghi, spazi in fondo.",
+     "Confronto: Mette due cartelle una accanto all'altra e mostra cosa manca, cosa è nuovo e cosa è cambiato.",
+     "Spazio: Mostra DOVE va lo spazio: una mappa a blocchi delle cartelle più pesanti, con il Cestino a portata di mano.",
+     "Analisi: Mostra COSA occupa spazio: totali per tipo di file, i file più grandi, e un CSV da salvare.",
+     "Osserva: Tiene d'occhio una cartella e smista da solo i file nuovi che arrivano, con le regole che scegli.",
+     "Pianifica: Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Mostra cosa ha trovato, non tocca i file.",
+     "Media: Riordina film, serie, musica e libri nelle cartelle dei server multimediali, leggendo il nome del file e il .nfo.",
+     "Tag: Scrive i tag di tanti file insieme: musica e audiolibri (titolo, artista, album, copertina), e i dati di PDF ed EPUB.",
+     "Immagini: Cambia formato e misura alle immagini e toglie i dati nascosti, come la posizione GPS. Scegli se affiancare o sostituire.",
+     "Converti video: Cambia formato o peso ai video con ffmpeg (H.264, H.265, AV1), anche con una dimensione massima in percentuale o in GB.",
+     "Converti audio: Cambia formato o qualità alla musica con ffmpeg, anche per una cartella intera.",
+     "PDF e fumetti: Riduce il peso dei PDF con Ghostscript e chiude le cartelle di immagini in fumetti .cbz.",
+     "Programmi: Installa e aggiorna i programmi di uso comune con un clic, scegliendoli da un elenco.",
+     "Programmi installati: Mostra i programmi che hai sul computer: aggiorna quelli che hanno una versione nuova o disinstalla quelli che non usi.",
+     "Registro: L'elenco di tutto quello che Organizer ha fatto sui tuoi file, con la possibilità di annullare.",
+     "Impostazioni: Lingua, aspetto, profili e avvisi. Qui scegli anche la grafica: vetro liquido, colori e chiaro o scuro."
     ]
    },
    "legale": {
@@ -1320,6 +1344,30 @@
      "Forest",
      "Lavender",
      "High contrast"
+    ],
+    "sezioni_cap": [
+     "Duplicates: Finds identical files (even with different names) and leaves only one copy. The one in green is the one that stays.",
+     "Move and sort: Puts files in the right folders, by type, date or name. You see where each file would go first.",
+     "Cleanup: Suggests what to remove: files outside the extensions you keep, those modified between two dates, empty folders. Ticked items go to the Recycle Bin.",
+     "Integrity: Checks that files are not damaged or truncated, and tells you which ones no longer open.",
+     "Checksums: Saves the SHA-256 fingerprint of a folder's files and later finds the ones the disk has damaged.",
+     "Archives: Extracts many archives at once (zip, 7z, rar, tar) or packs each subfolder into a zip, reread to check it.",
+     "Problem names: Finds names that cause trouble: forbidden characters, paths that are too long, trailing spaces.",
+     "Comparison: Puts two folders side by side and shows what is missing, what is new and what changed.",
+     "Space: Shows WHERE the space goes: a block map of the heaviest folders, with the Recycle Bin at hand.",
+     "Analysis: Shows WHAT takes up space: totals by file type, the biggest files, and a CSV to save.",
+     "Watch: Watches a folder and sorts new incoming files by itself, with the rules you choose.",
+     "Schedule: Starts a check every day at the time you choose, even with the program closed. Shows what it found, does not touch files.",
+     "Media: Sorts films, series, music and books into media server folders, reading the file name and the .nfo.",
+     "Tags: Writes tags for many files at once: music and audiobooks (title, artist, album, cover), and PDF and EPUB metadata.",
+     "Images: Changes image format and size and removes hidden data, such as GPS location. Choose whether to keep originals alongside or replace them.",
+     "Convert videos: Changes video format or size with ffmpeg (H.264, H.265, AV1), also with a maximum size as a percentage or in GB.",
+     "Convert audio: Changes the format or quality of music with ffmpeg, even for a whole folder.",
+     "PDF and comics: Shrinks PDFs with Ghostscript and packs image folders into .cbz comics.",
+     "Programs: Installs and updates commonly used programs with one click, choosing them from a list.",
+     "Installed programs: Shows the programs on your computer: update the ones with a new version or uninstall the ones you don't use.",
+     "Log: The list of everything Organizer has done to your files, with the option to undo.",
+     "Settings: Language, appearance, profiles and notifications. Here you also choose the look: liquid glass, colors and light or dark."
     ]
    },
    "legale": {

@@ -212,6 +212,30 @@
    "Forêt",
    "Lavande",
    "Contraste élevé"
+  ],
+  "sezioni_cap": [
+   "Doublons : Trouve les fichiers identiques (même avec des noms différents) et ne garde qu'une copie. Celui en vert est celui qui reste.",
+   "Déplacer et trier : Range les fichiers dans les bons dossiers, par type, date ou nom. Tu vois d'abord où irait chaque fichier.",
+   "Nettoyage : Propose quoi retirer : les fichiers hors des extensions que tu gardes, ceux modifiés entre deux dates, les dossiers vides. Ce qui est coché va à la Corbeille.",
+   "Intégrité : Vérifie que les fichiers ne sont pas abîmés ni tronqués, et te dit lesquels ne s'ouvrent plus.",
+   "Empreintes : Enregistre l'empreinte SHA-256 des fichiers d'un dossier et repère plus tard ceux que le disque a abîmés.",
+   "Archives : Extrait plusieurs archives à la fois (zip, 7z, rar, tar) ou range chaque sous-dossier dans un zip, relu pour contrôle.",
+   "Noms problématiques : Trouve les noms qui posent problème : caractères interdits, chemins trop longs, espaces à la fin.",
+   "Comparaison : Met deux dossiers côte à côte et montre ce qui manque, ce qui est nouveau et ce qui a changé.",
+   "Espace : Montre OÙ part la place : une carte en blocs des dossiers les plus lourds, avec la Corbeille à portée de main.",
+   "Analyse : Montre CE QUI occupe de la place : totaux par type de fichier, les plus gros fichiers, et un CSV à enregistrer.",
+   "Surveiller : Surveille un dossier et trie tout seul les nouveaux fichiers qui arrivent, avec les règles que tu choisis.",
+   "Planifier : Lance un contrôle chaque jour à l'heure que tu choisis, même programme fermé. Montre ce qu'il a trouvé, ne touche pas aux fichiers.",
+   "Médias : Range films, séries, musique et livres dans les dossiers des serveurs multimédias, en lisant le nom du fichier et le .nfo.",
+   "Balises : Écrit les tags de nombreux fichiers à la fois : musique et livres audio (titre, artiste, album, pochette), et les données des PDF et EPUB.",
+   "Images : Change le format et la taille des images et retire les données cachées, comme la position GPS. Tu choisis de garder l'original à côté ou de le remplacer.",
+   "Convertir des vidéos : Change le format ou le poids des vidéos avec ffmpeg (H.264, H.265, AV1), aussi avec une taille maximale en pourcentage ou en GB.",
+   "Convertir l'audio : Change le format ou la qualité de la musique avec ffmpeg, même pour un dossier entier.",
+   "PDF et bandes dessinées : Réduit le poids des PDF avec Ghostscript et range les dossiers d'images en bandes dessinées .cbz.",
+   "Programmes : Installe et met à jour les programmes courants en un clic, que tu choisis dans une liste.",
+   "Programmes installés : Affiche les programmes de votre ordinateur : mettez à jour ceux qui ont une nouvelle version ou désinstallez ceux que vous n'utilisez pas.",
+   "Journal : La liste de tout ce qu'Organizer a fait sur tes fichiers, avec possibilité d'annuler.",
+   "Paramètres : Langue, apparence, profils et alertes. Ici tu choisis aussi le style graphique : verre liquide, couleurs et clair ou sombre."
   ]
  },
  "novita": {

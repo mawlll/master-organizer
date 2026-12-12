@@ -212,6 +212,30 @@
    "Les",
    "Levandule",
    "Vysoký kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikáty: Najde shodné soubory (i s různými názvy) a nechá jen jednu kopii. Ten zelený zůstane.",
+   "Přesunout a třídit: Roztřídí soubory do správných složek podle typu, data nebo názvu. Nejdřív uvidíš, kam by každý soubor šel.",
+   "Úklid: Navrhne, co odstranit: soubory mimo přípony, které si necháváš, soubory změněné mezi dvěma daty, prázdné složky. Zaškrtnuté půjdou do Koše.",
+   "Integrita: Kontroluje, že soubory nejsou poškozené ani useknuté, a řekne ti, které už nejdou otevřít.",
+   "Kontrolní součty: Uloží otisk SHA-256 souborů ve složce a později odhalí ty, které disk poškodil.",
+   "Archivy: Rozbalí mnoho archivů najednou (zip, 7z, rar, tar) nebo zabalí každou podsložku do zip, který pro kontrolu znovu přečte.",
+   "Problematické názvy: Najde názvy, které dělají potíže: zakázané znaky, příliš dlouhé cesty, mezery na konci.",
+   "Porovnání: Postaví dvě složky vedle sebe a ukáže, co chybí, co je nové a co se změnilo.",
+   "Místo: Ukáže, KAM mizí místo: blokovou mapu nejobjemnějších složek, s Košem po ruce.",
+   "Analýza: Ukáže, CO zabírá místo: součty podle typu souborů, největší soubory a CSV k uložení.",
+   "Sledovat: Hlídá složku a sám třídí nově příchozí soubory podle pravidel, která zvolíš.",
+   "Naplánovat: Spustí kontrolu každý den v čase, který zvolíš, i při zavřeném programu. Ukáže, co našla, soubory nemění.",
+   "Média: Roztřídí filmy, seriály, hudbu a knihy do složek mediálních serverů podle názvu souboru a .nfo.",
+   "Tag: Zapisuje tagy mnoha souborů najednou: hudba a audioknihy (název, interpret, album, obal) a údaje PDF a EPUB.",
+   "Obrázky: Mění formát a velikost obrázků a odstraňuje skrytá data, třeba polohu GPS. Vyber, zda uložit vedle, nebo nahradit.",
+   "Převést videa: Mění formát nebo velikost videí pomocí ffmpeg (H.264, H.265, AV1), i s maximální velikostí v procentech nebo v GB.",
+   "Převést audio: Mění formát nebo kvalitu hudby pomocí ffmpeg, i pro celou složku.",
+   "PDF a komiksy: Zmenší PDF pomocí Ghostscript a zabalí složky obrázků do komiksů .cbz.",
+   "Programy: Jedním kliknutím nainstaluje a aktualizuje běžně používané programy, které vybereš ze seznamu.",
+   "Nainstalované programy: Zobrazí programy v počítači: aktualizujte ty, které mají novou verzi, nebo odinstalujte ty, které nepoužíváte.",
+   "Protokol: Seznam všeho, co Organizer udělal s tvými soubory, s možností vrátit zpět.",
+   "Nastavení: Jazyk, vzhled, profily a oznámení. Tady vybereš i grafiku: tekuté sklo, barvy a světlý nebo tmavý režim."
   ]
  },
  "novita": {

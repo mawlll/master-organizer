@@ -212,6 +212,30 @@
    "Erdő",
    "Levendula",
    "Magas kontraszt"
+  ],
+  "sezioni_cap": [
+   "Duplikátumok: Megkeresi az azonos fájlokat (eltérő nevűeket is), és csak egy másolatot hagy meg. A zöld marad.",
+   "Áthelyezés és rendezés: A fájlokat a megfelelő mappákba teszi típus, dátum vagy név szerint. Előtte látod, hova kerülne az egyes fájl.",
+   "Takarítás: Javasolja, mit távolíts el: a megtartott kiterjesztéseken kívüli fájlokat, a két dátum között módosítottakat, az üres mappákat. A bejelöltek a Lomtárba kerülnek.",
+   "Épség: Ellenőrzi, hogy a fájlok nem sérültek vagy csonkak-e, és megmondja, melyek nem nyílnak meg többé.",
+   "Ellenőrző összegek: Elmenti egy mappa fájljainak SHA-256 ujjlenyomatát, és később megtalálja azokat, amelyeket a lemez megrongált.",
+   "Archívumok: Egyszerre sok archívumot bont ki (zip, 7z, rar, tar), vagy minden almappát egy zip-be zár, amelyet ellenőrzésként újraolvas.",
+   "Problémás nevek: Megkeresi a gondot okozó neveket: tiltott karaktereket, túl hosszú elérési utakat, záró szóközöket.",
+   "Összehasonlítás: Két mappát egymás mellé tesz, és megmutatja, mi hiányzik, mi új és mi változott.",
+   "Hely: Megmutatja, HOVÁ megy a hely: a legnagyobb mappák blokktérképe, a Lomtárral kéznél.",
+   "Elemzés: Megmutatja, MI foglal helyet: összesítés fájltípusonként, a legnagyobb fájlok és egy menthető CSV.",
+   "Figyelés: Figyel egy mappát, és az újonnan érkező fájlokat magától rendezi az általad választott szabályok szerint.",
+   "Ütemezés: Minden nap a választott időpontban ellenőrzést indít, bezárt program mellett is. Megmutatja, mit talált, a fájlokhoz nem nyúl.",
+   "Média: A filmeket, sorozatokat, zenéket és könyveket a médiaszerverek mappáiba rendezi a fájlnév és a .nfo alapján.",
+   "Címke: Egyszerre sok fájl címkéit írja: zenék és hangoskönyvek (cím, előadó, album, borító), valamint PDF és EPUB adatai.",
+   "Képek: Módosítja a képek formátumát és méretét, és eltávolítja a rejtett adatokat, például a GPS-helyet. Te választod, hogy mellé mentsen vagy cserélje.",
+   "Videók átalakítása: Videók formátumát vagy méretét módosítja ffmpeg-gel (H.264, H.265, AV1), akár százalékban vagy GB-ban megadott legnagyobb mérettel.",
+   "Hang átalakítása: Megváltoztatja a zene formátumát vagy minőségét ffmpeg-gel, akár egy egész mappára is.",
+   "PDF és képregények: Ghostscripttel csökkenti a PDF-ek méretét, és a képmappákat .cbz képregényekbe zárja.",
+   "Programok: Egy kattintással telepíti és frissíti a gyakori programokat, amelyeket listából választhatsz ki.",
+   "Telepített programok: Megmutatja a számítógépen lévő programokat: frissítsd azokat, amelyeknek új verziója van, vagy távolítsd el azokat, amelyeket nem használsz.",
+   "Napló: Minden, amit az Organizer a fájljaiddal tett, visszavonási lehetőséggel.",
+   "Beállítások: Nyelv, megjelenés, profilok és értesítések. Itt a grafikát is kiválaszthatod: folyékony üveg, színek, világos vagy sötét mód."
   ]
  },
  "novita": {

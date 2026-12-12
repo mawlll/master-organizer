@@ -212,6 +212,30 @@
    "Las",
    "Lawenda",
    "Wysoki kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikaty: Znajduje identyczne pliki (także o różnych nazwach) i zostawia tylko jedną kopię. Ten na zielono zostaje.",
+   "Przenieś i sortuj: Układa pliki w odpowiednich folderach według typu, daty lub nazwy. Najpierw widzisz, gdzie trafiłby każdy plik.",
+   "Czyszczenie: Proponuje, co usunąć: pliki spoza rozszerzeń, które zostawiasz, pliki zmienione między dwiema datami, puste foldery. Zaznaczone trafiają do Kosza.",
+   "Integralność: Sprawdza, czy pliki nie są uszkodzone ani ucięte, i mówi, które już się nie otwierają.",
+   "Sumy kontrolne: Zapisuje odcisk SHA-256 plików z folderu, a później wykrywa te, które uszkodził dysk.",
+   "Archiwa: Rozpakowuje wiele archiwów naraz (zip, 7z, rar, tar) lub pakuje każdy podfolder do zip, odczytanego ponownie dla kontroli.",
+   "Problematyczne nazwy: Znajduje nazwy sprawiające kłopoty: zakazane znaki, zbyt długie ścieżki, spacje na końcu.",
+   "Porównanie: Ustawia dwa foldery obok siebie i pokazuje, czego brakuje, co jest nowe i co się zmieniło.",
+   "Miejsce: Pokazuje, GDZIE znika miejsce: mapę blokową najcięższych folderów, z Koszem pod ręką.",
+   "Analiza: Pokazuje, CO zajmuje miejsce: sumy według typu plików, największe pliki i CSV do zapisania.",
+   "Obserwuj: Pilnuje folderu i sam sortuje nowe pliki, które się pojawiają, według wybranych przez ciebie reguł.",
+   "Zaplanuj: Uruchamia kontrolę codziennie o wybranej godzinie, nawet przy zamkniętym programie. Pokazuje, co znalazł, nie rusza plików.",
+   "Media: Porządkuje filmy, seriale, muzykę i książki w folderach serwerów multimedialnych, odczytując nazwę pliku i .nfo.",
+   "Tag: Zapisuje tagi wielu plików naraz: muzyki i audiobooków (tytuł, wykonawca, album, okładka) oraz dane PDF i EPUB.",
+   "Obrazy: Zmienia format i rozmiar obrazów oraz usuwa ukryte dane, np. lokalizację GPS. Wybierz, czy zapisać obok, czy zastąpić.",
+   "Konwertuj wideo: Zmienia format lub rozmiar filmów za pomocą ffmpeg (H.264, H.265, AV1), także z maksymalnym rozmiarem w procentach lub w GB.",
+   "Konwertuj audio: Zmienia format lub jakość muzyki za pomocą ffmpeg, także dla całego folderu.",
+   "PDF i komiksy: Zmniejsza PDF za pomocą Ghostscript i pakuje foldery obrazów w komiksy .cbz.",
+   "Programy: Instaluje i aktualizuje popularne programy jednym kliknięciem, wybierasz je z listy.",
+   "Zainstalowane programy: Pokazuje programy na komputerze: zaktualizuj te, które mają nową wersję, albo odinstaluj te, których nie używasz.",
+   "Dziennik: Lista wszystkiego, co Organizer zrobił z twoimi plikami, z możliwością cofnięcia.",
+   "Ustawienia: Język, wygląd, profile i powiadomienia. Tu wybierasz też oprawę graficzną: płynne szkło, kolory oraz jasny lub ciemny motyw."
   ]
  },
  "novita": {

@@ -162,7 +162,12 @@ fn test_pagine_di_ogni_lingua() {
         }
         // schermate: ognuna con la sua didascalia; download: anche la via di GitHub
         let ps = sito.pagina_sezione(l, "screenshots.html").unwrap();
-        assert_eq!(ps.matches("<figcaption>").count(), 9, "{codice}");
+        assert_eq!(ps.matches("<figcaption>").count(), 31, "{codice}");
+        // una schermata per ogni sezione, e ogni file c'e' davvero
+        let img = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../sito/pubblico/img");
+        for nome in ps.split("src=\"/img/").skip(1).filter_map(|x| x.split('"').next()) {
+            assert!(img.join(nome).is_file(), "{codice}: manca {nome}");
+        }
         let pd_ = sito.pagina_sezione(l, "download.html").unwrap();
         assert!(pd_.contains("/releases/latest\" rel=\"noopener\">"), "{codice}");
         let pd = sito.pagina_doc(l).unwrap();

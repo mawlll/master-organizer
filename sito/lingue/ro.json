@@ -212,6 +212,30 @@
    "Pădure",
    "Lavandă",
    "Contrast ridicat"
+  ],
+  "sezioni_cap": [
+   "Duplicate: Găsește fișiere identice (chiar și cu nume diferite) și lasă doar o copie. Cel verde este cel care rămâne.",
+   "Mută și sortează: Pune fișierele în dosarele potrivite, după tip, dată sau nume. Mai întâi vezi unde ar ajunge fiecare fișier.",
+   "Curățare: Propune ce să elimini: fișierele în afara extensiilor pe care le păstrezi, cele modificate între două date, dosarele goale. Cele bifate merg în Coșul de reciclare.",
+   "Integritate: Verifică dacă fișierele nu sunt deteriorate sau trunchiate și îți spune care nu se mai deschid.",
+   "Sume de control: Salvează amprenta SHA-256 a fișierelor dintr-un dosar și mai târziu le descoperă pe cele stricate de disc.",
+   "Arhive: Extrage multe arhive deodată (zip, 7z, rar, tar) sau închide fiecare subdosar într-un zip, recitit pentru verificare.",
+   "Nume problematice: Găsește nume care dau probleme: caractere interzise, căi prea lungi, spații la sfârșit.",
+   "Comparație: Pune două dosare unul lângă altul și arată ce lipsește, ce este nou și ce s-a schimbat.",
+   "Spațiu: Arată UNDE se duce spațiul: o hartă pe blocuri a celor mai grele dosare, cu Coșul de reciclare la îndemână.",
+   "Analiză: Arată CE ocupă spațiu: totaluri pe tipuri de fișiere, cele mai mari fișiere și un CSV de salvat.",
+   "Urmărește: Supraveghează un dosar și sortează singur fișierele noi care apar, după regulile alese de tine.",
+   "Programează: Pornește o verificare în fiecare zi la ora pe care o alegi, chiar și cu programul închis. Arată ce a găsit, nu atinge fișierele.",
+   "Media: Ordonează filme, seriale, muzică și cărți în dosarele serverelor media, citind numele fișierului și .nfo.",
+   "Etichetă: Scrie etichetele multor fișiere deodată: muzică și cărți audio (titlu, artist, album, copertă) și datele PDF și EPUB.",
+   "Imagini: Schimbă formatul și dimensiunea imaginilor și elimină datele ascunse, cum ar fi locația GPS. Alegi dacă salvezi alături sau înlocuiești.",
+   "Convertește video: Schimbă formatul sau mărimea videoclipurilor cu ffmpeg (H.264, H.265, AV1), și cu o dimensiune maximă în procente sau în GB.",
+   "Convertește audio: Schimbă formatul sau calitatea muzicii cu ffmpeg, chiar și pentru un dosar întreg.",
+   "PDF și benzi desenate: Reduce mărimea PDF-urilor cu Ghostscript și închide dosarele de imagini în benzi desenate .cbz.",
+   "Programe: Instalează și actualizează programele uzuale cu un clic, alese dintr-o listă.",
+   "Programe instalate: Arată programele de pe computer: actualizează-le pe cele cu versiune nouă sau dezinstalează-le pe cele pe care nu le folosești.",
+   "Jurnal: Lista cu tot ce a făcut Organizer cu fișierele tale, cu posibilitatea de a anula.",
+   "Setări: Limbă, aspect, profiluri și notificări. Aici alegi și grafica: sticlă lichidă, culori și temă deschisă sau închisă."
   ]
  },
  "novita": {

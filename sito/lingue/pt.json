@@ -212,6 +212,30 @@
    "Floresta",
    "Lavanda",
    "Contraste elevado"
+  ],
+  "sezioni_cap": [
+   "Duplicados: Encontra ficheiros idênticos (mesmo com nomes diferentes) e deixa só uma cópia. O que está a verde é o que fica.",
+   "Mover e arrumar: Põe os ficheiros nas pastas certas, por tipo, data ou nome. Primeiro vês para onde iria cada ficheiro.",
+   "Limpeza: Propõe o que remover: os ficheiros fora das extensões que manténs, os modificados entre duas datas, as pastas vazias. Os assinalados vão para a Reciclagem.",
+   "Integridade: Verifica se os ficheiros não estão danificados nem truncados e diz-te quais já não abrem.",
+   "Impressões digitais: Guarda a impressão digital SHA-256 dos ficheiros de uma pasta e mais tarde descobre os que o disco danificou.",
+   "Arquivos: Extrai muitos arquivos de uma vez (zip, 7z, rar, tar) ou fecha cada subpasta num zip, relido para verificação.",
+   "Nomes problemáticos: Encontra nomes que dão problemas: carateres proibidos, caminhos demasiado longos, espaços no fim.",
+   "Comparação: Coloca duas pastas lado a lado e mostra o que falta, o que é novo e o que mudou.",
+   "Espaço: Mostra ONDE vai o espaço: um mapa de blocos das pastas mais pesadas, com a Reciclagem à mão.",
+   "Análise: Mostra O QUE ocupa espaço: totais por tipo de ficheiro, os maiores ficheiros e um CSV para guardar.",
+   "Observar: Vigia uma pasta e organiza sozinho os ficheiros novos que chegam, com as regras que escolheres.",
+   "Agendar: Inicia uma verificação todos os dias à hora que escolheres, mesmo com o programa fechado. Mostra o que encontrou, não mexe nos ficheiros.",
+   "Multimédia: Organiza filmes, séries, música e livros nas pastas dos servidores multimédia, lendo o nome do ficheiro e o .nfo.",
+   "Etiquetas: Escreve as etiquetas de muitos ficheiros de uma vez: música e audiolivros (título, artista, álbum, capa), e os dados de PDF e EPUB.",
+   "Imagens: Muda o formato e o tamanho das imagens e remove os dados ocultos, como a localização GPS. Escolhes se guardas ao lado ou substituis.",
+   "Converter vídeos: Muda o formato ou o peso dos vídeos com ffmpeg (H.264, H.265, AV1), também com um tamanho máximo em percentagem ou em GB.",
+   "Converter áudio: Muda o formato ou a qualidade da música com o ffmpeg, também para uma pasta inteira.",
+   "PDF e banda desenhada: Reduz o peso dos PDF com Ghostscript e fecha as pastas de imagens em banda desenhada .cbz.",
+   "Programas: Instala e atualiza os programas de uso comum com um clique, escolhendo-os de uma lista.",
+   "Programas instalados: Mostra os programas que tem no computador: atualize os que têm uma versão nova ou desinstale os que não usa.",
+   "Registo: A lista de tudo o que o Organizer fez nos teus ficheiros, com a possibilidade de anular.",
+   "Definições: Idioma, aspeto, perfis e avisos. Aqui escolhes também o estilo gráfico: vidro líquido, cores e claro ou escuro."
   ]
  },
  "novita": {

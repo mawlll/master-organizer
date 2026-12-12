@@ -212,6 +212,30 @@
    "Miškas",
    "Levanda",
    "Didelis kontrastas"
+  ],
+  "sezioni_cap": [
+   "Dublikatai: Randa vienodus failus (net su skirtingais pavadinimais) ir palieka tik vieną kopiją. Žalias yra tas, kuris lieka.",
+   "Perkelti ir rūšiuoti: Sudeda failus į tinkamus aplankus pagal tipą, datą ar pavadinimą. Pirmiau matai, kur keliautų kiekvienas failas.",
+   "Valymas: Siūlo, ką pašalinti: failus už paliekamų plėtinių ribų, pakeistus tarp dviejų datų, tuščius aplankus. Pažymėti keliauja į šiukšlinę.",
+   "Vientisumas: Patikrina, ar failai nepažeisti ir neapkarpyti, ir pasako, kurie nebeatsidaro.",
+   "Kontrolinės sumos: Išsaugo aplanko failų SHA-256 kontrolinį kodą ir vėliau suranda tuos, kuriuos sugadino diskas.",
+   "Archyvai: Išskleidžia daug archyvų iš karto (zip, 7z, rar, tar) arba supakuoja kiekvieną poaplankį į zip, kuris patikrinimui perskaitomas iš naujo.",
+   "Probleminiai pavadinimai: Randa pavadinimus, kurie kelia problemų: draudžiamus simbolius, per ilgus kelius, tarpus gale.",
+   "Palyginimas: Padeda du aplankus greta ir parodo, ko trūksta, kas nauja ir kas pasikeitė.",
+   "Vieta: Parodo, KUR dingsta vieta: sunkiausių aplankų blokų žemėlapį, su šiukšline po ranka.",
+   "Analizė: Parodo, KAS užima vietą: sumos pagal failo tipą, didžiausi failai ir CSV išsaugoti.",
+   "Stebėti: Stebi aplanką ir pats išrūšiuoja atkeliaujančius naujus failus pagal tavo pasirinktas taisykles.",
+   "Planuoti: Kasdien tavo pasirinktu laiku paleidžia patikrą, net kai programa uždaryta. Parodo, ką rado, failų neliečia.",
+   "Medija: Sutvarko filmus, serialus, muziką ir knygas į medijos serverių aplankus, skaitydama failo pavadinimą ir .nfo.",
+   "Žymos: Rašo daugelio failų žymas iš karto: muzikos ir garsinių knygų (pavadinimas, atlikėjas, albumas, viršelis) bei PDF ir EPUB duomenis.",
+   "Paveikslėliai: Keičia vaizdų formatą ir dydį ir pašalina paslėptus duomenis, pvz., GPS vietą. Pasirink, ar išsaugoti šalia, ar pakeisti.",
+   "Konvertuoti vaizdo įrašus: Keičia vaizdo įrašų formatą ar dydį su ffmpeg (H.264, H.265, AV1), taip pat su didžiausiu dydžiu procentais ar GB.",
+   "Konvertuoti garsą: Keičia muzikos formatą ar kokybę su ffmpeg, net ir visam aplankui.",
+   "PDF ir komiksai: Sumažina PDF dydį su Ghostscript ir supakuoja vaizdų aplankus į .cbz komiksus.",
+   "Programos: Vienu paspaudimu įdiegia ir atnaujina įprastas programas, kurias pasirenki iš sąrašo.",
+   "Įdiegtos programos: Rodo kompiuteryje esančias programas: atnaujinkite tas, kurios turi naują versiją, arba pašalinkite tas, kurių nenaudojate.",
+   "Žurnalas: Sąrašas to, ką Organizer padarė su tavo failais, su galimybe atšaukti.",
+   "Nustatymai: Kalba, išvaizda, profiliai ir pranešimai. Čia pasirenki ir grafiką: skystas stiklas, spalvos ir šviesi ar tamsi tema."
   ]
  },
  "novita": {

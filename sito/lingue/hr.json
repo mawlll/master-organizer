@@ -212,6 +212,30 @@
    "Šuma",
    "Lavanda",
    "Visoki kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikati: Pronalazi identične datoteke (i s različitim imenima) i ostavlja samo jednu kopiju. Zelena je ona koja ostaje.",
+   "Premjesti i razvrstaj: Stavlja datoteke u prave mape, po vrsti, datumu ili imenu. Prvo vidiš kamo bi išla svaka datoteka.",
+   "Čišćenje: Predlaže što ukloniti: datoteke izvan nastavaka koje zadržavaš, one izmijenjene između dva datuma, prazne mape. Označene idu u Koš za smeće.",
+   "Cjelovitost: Provjerava da datoteke nisu oštećene ili prekinute i kaže ti koje se više ne otvaraju.",
+   "Otisci: Sprema SHA-256 otisak datoteka u mapi i kasnije otkriva one koje je disk oštetio.",
+   "Arhive: Raspakira mnogo arhiva odjednom (zip, 7z, rar, tar) ili zatvara svaku podmapu u zip, koji se ponovno čita radi provjere.",
+   "Problematični nazivi: Pronalazi imena koja prave probleme: zabranjene znakove, predugačke putanje, razmake na kraju.",
+   "Usporedba: Stavlja dvije mape jednu uz drugu i pokazuje što nedostaje, što je novo i što se promijenilo.",
+   "Prostor: Pokazuje GDJE odlazi prostor: blokovsku kartu najtežih mapa, s Košem za smeće pri ruci.",
+   "Analiza: Pokazuje ŠTO zauzima prostor: zbrojeve po vrsti datoteke, najveće datoteke i CSV za spremanje.",
+   "Prati: Prati mapu i sam razvrstava nove datoteke koje stignu, prema pravilima koja odabereš.",
+   "Planiraj: Svaki dan u vrijeme koje odabereš pokreće provjeru, i kad je program zatvoren. Pokazuje što je pronašao, ne dira datoteke.",
+   "Mediji: Razvrstava filmove, serije, glazbu i knjige u mape medijskih poslužitelja, čitajući naziv datoteke i .nfo.",
+   "Oznake: Upisuje oznake mnogih datoteka odjednom: glazba i audioknjige (naslov, izvođač, album, omot) te podaci PDF-a i EPUB-a.",
+   "Slike: Mijenja format i veličinu slika i uklanja skrivene podatke, poput GPS lokacije. Odaberi hoćeš li spremiti uz original ili zamijeniti.",
+   "Pretvori videozapise: Mijenja format ili veličinu videa s ffmpeg (H.264, H.265, AV1), i s najvećom veličinom u postotku ili u GB.",
+   "Pretvori audio: Mijenja format ili kvalitetu glazbe pomoću ffmpega, i za cijelu mapu.",
+   "PDF i stripovi: Smanjuje PDF-ove s Ghostscript i zatvara mape slika u stripove .cbz.",
+   "Programi: Instalira i ažurira uobičajene programe jednim klikom, a ti ih biraš s popisa.",
+   "Instalirani programi: Prikazuje programe na računalu: ažurirajte one s novom verzijom ili deinstalirajte one koje ne koristite.",
+   "Dnevnik: Popis svega što je Organizer napravio s tvojim datotekama, s mogućnošću poništavanja.",
+   "Postavke: Jezik, izgled, profili i obavijesti. Ovdje biraš i grafiku: tekuće staklo, boje te svijetlo ili tamno."
   ]
  },
  "novita": {

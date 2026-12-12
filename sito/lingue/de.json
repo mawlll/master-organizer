@@ -212,6 +212,30 @@
    "Wald",
    "Lavendel",
    "Hoher Kontrast"
+  ],
+  "sezioni_cap": [
+   "Duplikate: Findet identische Dateien (auch mit verschiedenen Namen) und lässt nur eine Kopie übrig. Die grüne bleibt.",
+   "Verschieben und sortieren: Legt Dateien nach Typ, Datum oder Name in die richtigen Ordner. Vorher siehst du, wohin jede Datei käme.",
+   "Bereinigung: Schlägt vor, was weg kann: Dateien außerhalb der Endungen, die du behältst, zwischen zwei Daten geänderte Dateien, leere Ordner. Angehakte kommen in den Papierkorb.",
+   "Integrität: Prüft, ob Dateien beschädigt oder abgeschnitten sind, und zeigt dir, welche sich nicht mehr öffnen lassen.",
+   "Prüfsummen: Speichert den SHA-256-Fingerabdruck der Dateien eines Ordners und findet später die, die die Festplatte beschädigt hat.",
+   "Archive: Entpackt viele Archive auf einmal (zip, 7z, rar, tar) oder packt jeden Unterordner in ein zip, das zur Kontrolle neu gelesen wird.",
+   "Problematische Namen: Findet Namen, die Probleme machen: unzulässige Zeichen, zu lange Pfade, Leerzeichen am Ende.",
+   "Vergleich: Stellt zwei Ordner nebeneinander und zeigt, was fehlt, was neu ist und was sich geändert hat.",
+   "Speicherplatz: Zeigt, WOHIN der Platz geht: eine Blockkarte der größten Ordner, mit dem Papierkorb in Reichweite.",
+   "Analyse: Zeigt, WAS Platz belegt: Summen pro Dateityp, die größten Dateien und eine CSV zum Speichern.",
+   "Beobachten: Behält einen Ordner im Auge und sortiert neu eintreffende Dateien selbst, nach den Regeln, die du wählst.",
+   "Planen: Startet jeden Tag zur gewählten Uhrzeit eine Prüfung, auch bei geschlossenem Programm. Zeigt, was sie gefunden hat, ändert keine Dateien.",
+   "Medien: Ordnet Filme, Serien, Musik und Bücher in die Ordner von Medienservern ein und liest dabei Dateinamen und .nfo.",
+   "Tags: Schreibt Tags vieler Dateien auf einmal: Musik und Hörbücher (Titel, Interpret, Album, Cover) sowie die Daten von PDF und EPUB.",
+   "Bilder: Ändert Format und Größe von Bildern und entfernt versteckte Daten wie den GPS-Standort. Du wählst, ob daneben gespeichert oder ersetzt wird.",
+   "Videos konvertieren: Ändert Format oder Größe von Videos mit ffmpeg (H.264, H.265, AV1), auch mit einer Höchstgröße in Prozent oder in GB.",
+   "Audio konvertieren: Ändert Format oder Qualität von Musik mit ffmpeg, auch für einen ganzen Ordner.",
+   "PDF und Comics: Verkleinert PDFs mit Ghostscript und packt Bilderordner in .cbz-Comics.",
+   "Programme: Installiert und aktualisiert gängige Programme mit einem Klick, ausgewählt aus einer Liste.",
+   "Installierte Programme: Zeigt die Programme auf dem Computer: Programme mit neuer Version aktualisieren oder nicht genutzte deinstallieren.",
+   "Protokoll: Die Liste von allem, was Organizer mit deinen Dateien gemacht hat, mit der Möglichkeit zum Rückgängigmachen.",
+   "Einstellungen: Sprache, Aussehen, Profile und Hinweise. Hier wählst du auch die Optik: Liquid Glass, Farben und Hell oder Dunkel."
   ]
  },
  "novita": {
