@@ -43,7 +43,7 @@ INFORMAZIONI = T(
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle "
     "Impostazioni.\n\n"
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n"
-    "Informativa completa: https://organizer.multiutility.space/privacy.html")
+    "Informativa completa: https://master-organizer.multiutility.space/privacy.html")
 
 
 def apri(percorso) -> None:

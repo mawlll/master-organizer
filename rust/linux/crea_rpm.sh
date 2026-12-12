@@ -19,7 +19,7 @@ Version:        $V
 Release:        1
 Summary:        File tools: bulk rename, duplicates, sort, cleanup, PDF and comics
 License:        GPL-3.0-or-later
-URL:            https://organizer.multiutility.space
+URL:            https://master-organizer.multiutility.space
 BuildArch:      x86_64
 AutoReqProv:    no
 Requires:       libglvnd-glx, libglvnd-egl, libxkbcommon, libxkbcommon-x11, libX11, libXcursor, libXi, libXrandr

@@ -189,6 +189,21 @@ impl Scheda for Rinomina {
 
     crate::usa_campi!();
 
+    fn mostrata(&mut self, f: &mut Finestra) {
+        // prove vere: la schermata della sezione con un'anteprima gia' fatta
+        if cfg!(feature = "diagnostica")
+            && self.tab.is_empty()
+            && !f.occupato()
+            && let Some(c) = organizer_core::ambiente::variabile_piena("ORGANIZER_SCHERMATA_CARTELLA")
+        {
+            self.campi.metti_testo("cartella", &c);
+            self.campi.metti_testo("modello", "{cartella}");
+            self.campi.metti_indice("numera", 2); // suffisso
+            self.campi.metti_testo("n_cifre", "3");
+            self.anteprima(f);
+        }
+    }
+
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         self.campi.cartella(ui, p, "cartella", &t("Cartella"));

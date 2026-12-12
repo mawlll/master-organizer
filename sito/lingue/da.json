@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Det rigtige vindue",
-  "v_sotto": "Sådan ser Master Organizer ud på Windows, i lyst og mørkt tema. Billedet viser den italienske brugerflade.",
+  "v_sotto": "Master Organizers vindue på Windows i syv udseender. Billederne følger webstedets lyse eller mørke tema og viser den italienske brugerflade.",
   "v_alt": "Master Organizer-vinduet på fanen Omdøb med otte fotos i forhåndsvisningen",
   "sezioni": "Sidens afsnit",
   "d_h2": "Download",
@@ -187,9 +187,37 @@
   },
   "m_req": "Kræver macOS 12 Monterey eller nyere. Åbn .dmg-filen, og træk Master Organizer til mappen Programmer.",
   "m_avv_t": "Ved første start kan macOS sige, at udvikleren ikke kan bekræftes.",
-  "m_avv": "Det sker med apps, der ikke er signeret af Apple. Tjek, at SHA-256-fingeraftrykket svarer til det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åbn derefter Systemindstillinger, Anonymitet &amp; sikkerhed, og vælg »Åbn alligevel«."
+  "m_avv": "Det sker med apps, der ikke er signeret af Apple. Tjek, at SHA-256-fingeraftrykket svarer til det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åbn derefter Systemindstillinger, Anonymitet &amp; sikkerhed, og vælg »Åbn alligevel«.",
+  "d_github": "Eller: hent fra GitHub",
+  "cap": [
+   "Omdøb: otte fotos med rodede navne og ved siden af hvert det nye navn. Intet ændres, før du bekræfter.",
+   "Disk: kortet over pladsen med en blok pr. fil efter dens størrelse og mappetræet nedenunder.",
+   "Startskærmen med alle afsnit i udseendet ”{a}”."
+  ],
+  "carte": [
+   "Hvad hvert afsnit gør: omdøbning, dubletter, oprydning, medier og mere.",
+   "Reglerne, der beskytter dine filer.",
+   "Det rigtige vindue i alle udseender.",
+   "Windows, Linux og macOS: vælg din fil.",
+   "Sådan gør du en nyinstalleret pc klar.",
+   "Hvad der ændres i hver version.",
+   "Offentlig kode og licens.",
+   "Vejledningen til hvert afsnit."
+  ],
+  "aspetti": [
+   "Flydende glas",
+   "Klassisk",
+   "Ocean",
+   "Solnedgang",
+   "Skov",
+   "Lavendel",
+   "Høj kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Ny webadresse: master-organizer.multiutility.space, der bruges til besked om ny version og til opdatering. Har du 0.15.0 eller ældre, skal denne version installeres manuelt én gang."
+  ],
   "0.15.0": [
    "Opdatering med ét klik: når en ny version udkommer, henter «Hent og installér» den fra samme websted, kontrollerer den digitale signatur og installerer den (lydløst installationsprogram på Windows, AppImage erstattet, pakkerne .deb, .rpm og Arch med systemadgangskoden, .dmg på Mac). Kun hvis du svarer Ja.",
    "Ny fane «Disk»: et kort over pladsen som WinDirStat, med de tungeste mapper og filer, filtyperne og Papirkurven; under «Installerede programmer» kan man nu også afinstallere.",

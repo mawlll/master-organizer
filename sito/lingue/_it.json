@@ -125,7 +125,7 @@
    ]
   ],
   "v_h2": "La finestra vera",
-  "v_sotto": "Così appare Master Organizer su Windows, nel tema chiaro e in quello scuro.",
+  "v_sotto": "La finestra di Master Organizer su Windows, in sette aspetti. Le immagini seguono il tema chiaro o scuro del sito.",
   "v_alt": "La finestra di Master Organizer sulla scheda Rinomina con otto foto in anteprima",
   "sezioni": "Sezioni della pagina",
   "d_h2": "Download",
@@ -187,9 +187,37 @@
    "È stato scritto con <strong>Claude</strong>, il modello di intelligenza artificiale di Anthropic.",
    "Dati per la scheda Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
   ],
-  "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito."
+  "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito.",
+  "d_github": "In alternativa: scarica da GitHub",
+  "cap": [
+   "Rinomina: otto foto con nomi disordinati e, accanto, il nome nuovo di ognuna. Niente cambia finché non confermi.",
+   "Disco: la mappa dello spazio, con un blocco per ogni file grande quanto il suo peso, e sotto l'albero delle cartelle.",
+   "La schermata Inizio, con tutte le sezioni, nell'aspetto «{a}»."
+  ],
+  "carte": [
+   "Cosa fa ogni sezione: rinomina, duplicati, pulizia, media e altro.",
+   "Le regole che proteggono i tuoi file.",
+   "La finestra vera, in tutti gli aspetti.",
+   "Windows, Linux e macOS: scegli il file.",
+   "Come preparare un PC appena installato.",
+   "Cosa cambia in ogni versione.",
+   "Codice pubblico e licenza.",
+   "La guida di ogni sezione."
+  ],
+  "aspetti": [
+   "Vetro liquido",
+   "Classico",
+   "Oceano",
+   "Tramonto",
+   "Bosco",
+   "Lavanda",
+   "Contrasto alto"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nuovo indirizzo del sito: master-organizer.multiutility.space, usato per l'avviso di versione nuova e per l'aggiornamento. Chi ha la 0.15.0 o una versione precedente deve installare questa a mano, una volta sola."
+  ],
   "0.15.0": [
    "Aggiornamento in un clic: quando esce una versione nuova, «Scarica e installa» la prende dallo stesso sito, controlla la firma digitale e la installa (installatore silenzioso su Windows, AppImage sostituita, pacchetti .deb, .rpm e Arch con la password di sistema, .dmg sul Mac). Solo se rispondi Sì.",
    "Nuova scheda Disco: la mappa dello spazio come WinDirStat, con le cartelle e i file più pesanti, le estensioni e il Cestino; in Programmi installati ora si può anche disinstallare.",

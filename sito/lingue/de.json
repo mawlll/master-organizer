@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Das echte Fenster",
-  "v_sotto": "So sieht Master Organizer unter Windows aus, im hellen und dunklen Design. Das Bild zeigt die italienische Oberfläche.",
+  "v_sotto": "Das Fenster von Master Organizer unter Windows in sieben Designs. Die Bilder folgen dem hellen oder dunklen Thema der Website und zeigen die italienische Oberfläche.",
   "v_alt": "Das Master Organizer-Fenster im Reiter Umbenennen mit acht Fotos in der Vorschau",
   "sezioni": "Abschnitte der Seite",
   "d_h2": "Download",
@@ -187,9 +187,37 @@
   },
   "m_req": "Erfordert macOS 12 Monterey oder neuer. Öffne die .dmg-Datei und zieh Master Organizer in den Ordner Programme.",
   "m_avv_t": "Beim ersten Start meldet macOS eventuell, dass der Entwickler nicht überprüft werden kann.",
-  "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“."
+  "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“.",
+  "d_github": "Alternativ: von GitHub herunterladen",
+  "cap": [
+   "Umbenennen: acht Fotos mit unordentlichen Namen und daneben jeweils der neue Name. Nichts ändert sich ohne Ihre Bestätigung.",
+   "Datenträger: die Speicherkarte mit einem Block pro Datei, so groß wie ihr Umfang, darunter der Ordnerbaum.",
+   "Der Startbildschirm mit allen Bereichen im Design „{a}“."
+  ],
+  "carte": [
+   "Was jeder Bereich tut: Umbenennen, Duplikate, Aufräumen, Medien und mehr.",
+   "Die Regeln, die Ihre Dateien schützen.",
+   "Das echte Fenster in allen Designs.",
+   "Windows, Linux und macOS: wählen Sie Ihre Datei.",
+   "So richten Sie einen frisch installierten PC ein.",
+   "Was sich in jeder Version ändert.",
+   "Öffentlicher Code und Lizenz.",
+   "Die Anleitung zu jedem Bereich."
+  ],
+  "aspetti": [
+   "Liquid Glass",
+   "Klassisch",
+   "Ozean",
+   "Sonnenuntergang",
+   "Wald",
+   "Lavendel",
+   "Hoher Kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Neue Adresse der Website: master-organizer.multiutility.space, für den Hinweis auf neue Versionen und für Updates. Wer 0.15.0 oder älter hat, installiert diese Version einmal von Hand."
+  ],
   "0.15.0": [
    "Aktualisierung mit einem Klick: Wenn eine neue Version erscheint, lädt «Herunterladen und installieren» sie von derselben Seite, prüft die digitale Signatur und installiert sie (stiller Installer unter Windows, AppImage wird ersetzt, .deb-, .rpm- und Arch-Pakete mit dem Systempasswort, .dmg auf dem Mac). Nur wenn du mit Ja antwortest.",
    "Neuer Reiter Datenträger: die Karte des Speicherplatzes wie WinDirStat, mit den größten Ordnern und Dateien, den Endungen und dem Papierkorb; unter Installierte Programme lässt sich jetzt auch deinstallieren.",

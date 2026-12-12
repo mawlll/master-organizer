@@ -24,7 +24,7 @@ Recommends: libgl1-mesa-dri, libwayland-client0, libwayland-cursor0, libwayland-
 Suggests: fonts-noto-cjk
 Section: utils
 Priority: optional
-Homepage: https://organizer.multiutility.space
+Homepage: https://master-organizer.multiutility.space
 Description: file tools: bulk rename, duplicates, sort, cleanup, PDF and comics
  One window for bulk rename with undo, duplicate finder, move and sort,
  cleanup, PDF compression with Ghostscript, folders to CBZ, disk analysis,

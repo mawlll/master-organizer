@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "A janela real",
-  "v_sotto": "Este é o Master Organizer no Windows, em tema claro e escuro. A imagem mostra a interface em italiano.",
+  "v_sotto": "A janela do Master Organizer no Windows, em sete aspetos. As imagens seguem o tema claro ou escuro do site e mostram a interface em italiano.",
   "v_alt": "A janela do Master Organizer no separador Mudar o nome com oito fotografias na pré-visualização",
   "sezioni": "Secções da página",
   "d_h2": "Transferência",
@@ -187,9 +187,37 @@
   },
   "m_req": "Requer o macOS 12 Monterey ou posterior. Abra o ficheiro .dmg e arraste o Master Organizer para a pasta Aplicações.",
   "m_avv_t": "Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.",
-  "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma»."
+  "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma».",
+  "d_github": "Em alternativa: descarregar do GitHub",
+  "cap": [
+   "Mudar nomes: oito fotografias com nomes desarrumados e, ao lado, o novo nome de cada uma. Nada muda até confirmar.",
+   "Disco: o mapa do espaço, com um bloco por ficheiro proporcional ao seu peso, e por baixo a árvore de pastas.",
+   "O ecrã inicial, com todas as secções, no aspeto «{a}»."
+  ],
+  "carte": [
+   "O que faz cada secção: mudar nomes, duplicados, limpeza, multimédia e mais.",
+   "As regras que protegem os seus ficheiros.",
+   "A janela verdadeira, em todos os aspetos.",
+   "Windows, Linux e macOS: escolha o ficheiro.",
+   "Como preparar um PC acabado de instalar.",
+   "O que muda em cada versão.",
+   "Código público e licença.",
+   "O guia de cada secção."
+  ],
+  "aspetti": [
+   "Vidro líquido",
+   "Clássico",
+   "Oceano",
+   "Pôr do sol",
+   "Floresta",
+   "Lavanda",
+   "Contraste elevado"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Novo endereço do site: master-organizer.multiutility.space, usado para o aviso de nova versão e para as atualizações. Se tem a 0.15.0 ou anterior, instale esta à mão, apenas uma vez."
+  ],
   "0.15.0": [
    "Atualização com um clique: quando sai uma versão nova, «Transferir e instalar» obtém-na do mesmo site, verifica a assinatura digital e instala-a (instalador silencioso no Windows, AppImage substituída, pacotes .deb, .rpm e Arch com a palavra-passe do sistema, .dmg no Mac). Só se responder Sim.",
    "Novo separador Disco: o mapa do espaço como o WinDirStat, com as pastas e os ficheiros mais pesados, as extensões e a Reciclagem; em Programas instalados agora também se pode desinstalar.",

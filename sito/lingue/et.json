@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Päris aken",
-  "v_sotto": "Selline on Master Organizer Windowsis, heleda ja tumeda teemaga. Pildil on itaaliakeelne liides.",
+  "v_sotto": "Master Organizeri aken Windowsis seitsmes kujunduses. Pildid järgivad saidi heledat või tumedat teemat ja näitavad itaaliakeelset liidest.",
   "v_alt": "Master Organizeri aken vahekaardil Nimeta ümber, eelvaates kaheksa fotot",
   "sezioni": "Lehe jaotised",
   "d_h2": "Allalaadimine",
@@ -187,9 +187,37 @@
   },
   "m_req": "Vajab macOS 12 Montereyt või uuemat. Ava .dmg-fail ja lohista Master Organizer kausta Rakendused.",
   "m_avv_t": "Esimesel käivitamisel võib macOS öelda, et ei saa arendajat kontrollida.",
-  "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”."
+  "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”.",
+  "d_github": "Või: laadi alla GitHubist",
+  "cap": [
+   "Ümbernimetamine: kaheksa segaste nimedega fotot ja iga kõrval uus nimi. Midagi ei muutu enne kinnitamist.",
+   "Ketas: ruumikaart, kus igal failil on selle suurusele vastav plokk, ja all kaustapuu.",
+   "Avakuva koos kõigi jaotistega kujunduses „{a}”."
+  ],
+  "carte": [
+   "Mida iga jaotis teeb: ümbernimetamine, duplikaadid, puhastus, meedia ja muu.",
+   "Reeglid, mis kaitsevad su faile.",
+   "Päris aken kõigis kujundustes.",
+   "Windows, Linux ja macOS: vali fail.",
+   "Kuidas seadistada värskelt paigaldatud arvutit.",
+   "Mis igas versioonis muutub.",
+   "Avalik kood ja litsents.",
+   "Iga jaotise juhend."
+  ],
+  "aspetti": [
+   "Vedel klaas",
+   "Klassikaline",
+   "Ookean",
+   "Päikeseloojang",
+   "Mets",
+   "Lavendel",
+   "Kõrge kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Veebisaidi uus aadress: master-organizer.multiutility.space, seda kasutatakse uue versiooni teateks ja uuendamiseks. Kui teil on 0.15.0 või vanem, paigaldage see versioon ühe korra käsitsi."
+  ],
   "0.15.0": [
    "Uuendamine ühe klõpsuga: kui ilmub uus versioon, võtab «Laadi alla ja paigalda» selle samalt saidilt, kontrollib digiallkirja ja paigaldab selle (vaikne paigaldaja Windowsis, asendatud AppImage, paketid .deb, .rpm ja Arch süsteemiparooliga, .dmg Macis). Ainult siis, kui vastad Jah.",
    "Uus vaheleht Ketas: ruumi kaart nagu WinDirStat, suurimate kaustade ja failidega, laiendite ja Prügikastiga; jaotises «Paigaldatud programmid» saab nüüd ka eemaldada.",

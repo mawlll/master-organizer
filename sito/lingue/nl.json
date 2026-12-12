@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Het echte venster",
-  "v_sotto": "Dit is Master Organizer op Windows, in licht en donker thema. De afbeelding toont de Italiaanse interface.",
+  "v_sotto": "Het venster van Master Organizer op Windows, in zeven stijlen. De afbeeldingen volgen het lichte of donkere thema van de site en tonen de Italiaanse interface.",
   "v_alt": "Het Master Organizer-venster op het tabblad Hernoemen met acht foto's in de voorvertoning",
   "sezioni": "Onderdelen van de pagina",
   "d_h2": "Download",
@@ -187,9 +187,37 @@
   },
   "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Master Organizer naar de map Apps.",
   "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
-  "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”."
+  "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”.",
+  "d_github": "Of: downloaden via GitHub",
+  "cap": [
+   "Hernoemen: acht foto's met rommelige namen en daarnaast de nieuwe naam van elk. Er verandert niets tot je bevestigt.",
+   "Schijf: de ruimtekaart, met per bestand een blok zo groot als zijn omvang, en daaronder de mappenboom.",
+   "Het startscherm, met alle onderdelen, in de stijl ‘{a}’."
+  ],
+  "carte": [
+   "Wat elk onderdeel doet: hernoemen, duplicaten, opruimen, media en meer.",
+   "De regels die je bestanden beschermen.",
+   "Het echte venster, in alle stijlen.",
+   "Windows, Linux en macOS: kies je bestand.",
+   "Een pas geïnstalleerde pc inrichten.",
+   "Wat er per versie verandert.",
+   "Openbare code en licentie.",
+   "De handleiding per onderdeel."
+  ],
+  "aspetti": [
+   "Vloeibaar glas",
+   "Klassiek",
+   "Oceaan",
+   "Zonsondergang",
+   "Bos",
+   "Lavendel",
+   "Hoog contrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nieuw adres van de website: master-organizer.multiutility.space, gebruikt voor de melding van een nieuwe versie en voor updates. Heb je 0.15.0 of ouder, installeer deze versie dan eenmalig met de hand."
+  ],
   "0.15.0": [
    "Bijwerken met één klik: als er een nieuwe versie uitkomt, haalt «Downloaden en installeren» die van dezelfde site, controleert de digitale handtekening en installeert hem (stille installatie op Windows, AppImage vervangen, .deb-, .rpm- en Arch-pakketten met het systeemwachtwoord, .dmg op de Mac). Alleen als je Ja antwoordt.",
    "Nieuw tabblad Schijf: de kaart van de schijfruimte zoals WinDirStat, met de zwaarste mappen en bestanden, de extensies en de Prullenbak; bij Geïnstalleerde programma's kun je nu ook verwijderen.",

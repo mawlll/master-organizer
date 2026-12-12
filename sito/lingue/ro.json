@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Fereastra adevărată",
-  "v_sotto": "Acesta este Master Organizer pe Windows, în tema luminoasă și întunecată. Imaginea arată interfața în italiană.",
+  "v_sotto": "Fereastra Master Organizer pe Windows, în șapte aspecte. Imaginile urmează tema deschisă sau întunecată a site-ului și arată interfața în italiană.",
   "v_alt": "Fereastra Master Organizer pe fila Rinomina, cu opt fotografii în previzualizare",
   "sezioni": "Secțiunile paginii",
   "d_h2": "Descărcare",
@@ -187,9 +187,37 @@
   },
   "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.",
   "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
-  "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”."
+  "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.",
+  "d_github": "Sau: descarcă de pe GitHub",
+  "cap": [
+   "Redenumire: opt fotografii cu nume dezordonate și, alături, noul nume al fiecăreia. Nimic nu se schimbă până nu confirmați.",
+   "Disc: harta spațiului, cu un bloc pentru fiecare fișier pe măsura dimensiunii lui, iar dedesubt arborele dosarelor.",
+   "Ecranul de pornire, cu toate secțiunile, în aspectul „{a}”."
+  ],
+  "carte": [
+   "Ce face fiecare secțiune: redenumire, duplicate, curățare, media și altele.",
+   "Regulile care vă protejează fișierele.",
+   "Fereastra reală, în toate aspectele.",
+   "Windows, Linux și macOS: alegeți fișierul.",
+   "Cum pregătiți un PC proaspăt instalat.",
+   "Ce se schimbă în fiecare versiune.",
+   "Cod public și licență.",
+   "Ghidul fiecărei secțiuni."
+  ],
+  "aspetti": [
+   "Sticlă lichidă",
+   "Clasic",
+   "Ocean",
+   "Apus",
+   "Pădure",
+   "Lavandă",
+   "Contrast ridicat"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Adresă nouă a site-ului: master-organizer.multiutility.space, folosită pentru avertizarea de versiune nouă și pentru actualizare. Dacă aveți 0.15.0 sau mai veche, instalați această versiune manual, o singură dată."
+  ],
   "0.15.0": [
    "Actualizare cu un clic: când apare o versiune nouă, «Descarcă și instalează» o ia de pe același site, verifică semnătura digitală și o instalează (instalator silențios pe Windows, AppImage înlocuit, pachete .deb, .rpm și Arch cu parola de sistem, .dmg pe Mac). Doar dacă răspunzi Da.",
    "Filă nouă Disc: harta spațiului ca în WinDirStat, cu cele mai mari foldere și fișiere, extensiile și Coșul de reciclare; în Programe instalate acum se poate și dezinstala.",

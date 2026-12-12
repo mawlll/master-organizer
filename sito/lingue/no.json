@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Det virkelige vinduet",
-  "v_sotto": "Slik ser Master Organizer ut på Windows, i lyst og mørkt tema. Bildet viser det italienske grensesnittet.",
+  "v_sotto": "Vinduet til Master Organizer i Windows, i sju utseender. Bildene følger nettstedets lyse eller mørke tema og viser det italienske grensesnittet.",
   "v_alt": "Master Organizer-vinduet på fanen Gi nytt navn med åtte bilder i forhåndsvisningen",
   "sezioni": "Sidens deler",
   "d_h2": "Last ned",
@@ -187,9 +187,37 @@
   },
   "m_req": "Krever macOS 12 Monterey eller nyere. Åpne .dmg-filen og dra Master Organizer til Programmer-mappen.",
   "m_avv_t": "Ved første oppstart kan macOS si at utvikleren ikke kan verifiseres.",
-  "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel»."
+  "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel».",
+  "d_github": "Eller: last ned fra GitHub",
+  "cap": [
+   "Gi nytt navn: åtte bilder med rotete navn og ved siden av hvert det nye navnet. Ingenting endres før du bekrefter.",
+   "Disk: kartet over plassen, med en blokk per fil etter størrelsen, og mappetreet under.",
+   "Startskjermen, med alle delene, i utseendet «{a}»."
+  ],
+  "carte": [
+   "Hva hver del gjør: navneendring, duplikater, opprydding, medier og mer.",
+   "Reglene som beskytter filene dine.",
+   "Det ekte vinduet i alle utseender.",
+   "Windows, Linux og macOS: velg filen din.",
+   "Slik klargjør du en nyinstallert PC.",
+   "Hva som endres i hver versjon.",
+   "Offentlig kode og lisens.",
+   "Veiledningen til hver del."
+  ],
+  "aspetti": [
+   "Flytende glass",
+   "Klassisk",
+   "Hav",
+   "Solnedgang",
+   "Skog",
+   "Lavendel",
+   "Høy kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Ny adresse til nettstedet: master-organizer.multiutility.space, brukt til varsel om ny versjon og til oppdatering. Har du 0.15.0 eller eldre, må denne installeres manuelt én gang."
+  ],
   "0.15.0": [
    "Oppdatering med ett klikk: når en ny versjon kommer ut, henter «Last ned og installer» den fra samme nettsted, sjekker den digitale signaturen og installerer den (stille installasjonsprogram på Windows, AppImage erstattet, pakkene .deb, .rpm og Arch med systempassordet, .dmg på Mac). Bare hvis du svarer Ja.",
    "Ny fane «Disk»: et kart over plassen som WinDirStat, med de tyngste mappene og filene, filtypene og Papirkurven; under «Installerte programmer» kan man nå også avinstallere.",

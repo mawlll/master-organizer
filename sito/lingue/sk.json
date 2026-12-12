@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Skutočné okno",
-  "v_sotto": "Takto vyzerá Master Organizer vo Windowse, vo svetlom a tmavom motíve. Obrázok ukazuje taliansku verziu rozhrania.",
+  "v_sotto": "Okno programu Master Organizer vo Windows v siedmich vzhľadoch. Obrázky sa riadia svetlým alebo tmavým motívom webu a ukazujú talianske rozhranie.",
   "v_alt": "Okno Master Organizeru na karte Rinomina s ôsmimi fotografiami v náhľade",
   "sezioni": "Sekcie stránky",
   "d_h2": "Stiahnutie",
@@ -187,9 +187,37 @@
   },
   "m_req": "Vyžaduje macOS 12 Monterey alebo novší. Otvorte súbor .dmg a presuňte Master Organizer do priečinka Aplikácie.",
   "m_avv_t": "Pri prvom spustení môže macOS hlásiť, že nemôže overiť vývojára.",
-  "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“."
+  "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“.",
+  "d_github": "Alebo stiahnuť z GitHubu",
+  "cap": [
+   "Premenovanie: osem fotiek s neusporiadanými názvami a vedľa každej nový názov. Kým nepotvrdíte, nič sa nezmení.",
+   "Disk: mapa miesta s blokom pre každý súbor podľa jeho veľkosti a pod ňou strom priečinkov.",
+   "Úvodná obrazovka so všetkými sekciami vo vzhľade „{a}“."
+  ],
+  "carte": [
+   "Čo robí každá sekcia: premenovanie, duplikáty, upratovanie, médiá a ďalšie.",
+   "Pravidlá, ktoré chránia vaše súbory.",
+   "Skutočné okno vo všetkých vzhľadoch.",
+   "Windows, Linux a macOS: vyberte súbor.",
+   "Ako pripraviť čerstvo nainštalovaný počítač.",
+   "Čo sa mení v každej verzii.",
+   "Verejný kód a licencia.",
+   "Sprievodca každou sekciou."
+  ],
+  "aspetti": [
+   "Tekuté sklo",
+   "Klasický",
+   "Oceán",
+   "Západ slnka",
+   "Les",
+   "Levanduľa",
+   "Vysoký kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nová adresa webu: master-organizer.multiutility.space, slúži na upozornenie o novej verzii a na aktualizácie. Ak máte 0.15.0 alebo staršiu, nainštalujte túto verziu raz ručne."
+  ],
   "0.15.0": [
    "Aktualizácia jedným kliknutím: keď vyjde nová verzia, «Stiahnuť a nainštalovať» ju stiahne z rovnakej stránky, overí digitálny podpis a nainštaluje ju (tichý inštalátor vo Windows, nahradený AppImage, balíky .deb, .rpm a Arch so systémovým heslom, .dmg na Macu). Len ak odpoviete Áno.",
    "Nová karta Disk: mapa miesta ako vo WinDirStat, s najobjemnejšími priečinkami a súbormi, príponami a Košom; v Nainštalované programy sa teraz dá aj odinštalovať.",

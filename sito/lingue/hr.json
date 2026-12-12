@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Pravi prozor",
-  "v_sotto": "Ovo je Master Organizer na Windowsu, u svijetloj i tamnoj temi. Slika prikazuje talijansko sučelje.",
+  "v_sotto": "Prozor programa Master Organizer u sustavu Windows u sedam izgleda. Slike prate svijetlu ili tamnu temu stranice i prikazuju talijansko sučelje.",
   "v_alt": "Prozor programa Master Organizer na kartici Preimenuj s osam fotografija u pregledu",
   "sezioni": "Odjeljci stranice",
   "d_h2": "Preuzimanje",
@@ -187,9 +187,37 @@
   },
   "m_req": "Potreban je macOS 12 Monterey ili noviji. Otvorite datoteku .dmg i povucite Master Organizer u mapu Aplikacije.",
   "m_avv_t": "Pri prvom pokretanju macOS može javiti da ne može provjeriti razvojnog programera.",
-  "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”."
+  "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.",
+  "d_github": "Ili: preuzmite s GitHuba",
+  "cap": [
+   "Preimenovanje: osam fotografija neurednih naziva i uz svaku novi naziv. Ništa se ne mijenja dok ne potvrdite.",
+   "Disk: karta prostora s blokom za svaku datoteku prema njezinoj veličini, a ispod stablo mapa.",
+   "Početni zaslon sa svim odjeljcima u izgledu „{a}”."
+  ],
+  "carte": [
+   "Što radi svaki odjeljak: preimenovanje, duplikati, čišćenje, mediji i više.",
+   "Pravila koja štite vaše datoteke.",
+   "Pravi prozor u svim izgledima.",
+   "Windows, Linux i macOS: odaberite datoteku.",
+   "Kako pripremiti tek instalirano računalo.",
+   "Što se mijenja u svakoj verziji.",
+   "Javni kod i licencija.",
+   "Vodič kroz svaki odjeljak."
+  ],
+  "aspetti": [
+   "Tekuće staklo",
+   "Klasično",
+   "Ocean",
+   "Zalazak sunca",
+   "Šuma",
+   "Lavanda",
+   "Visoki kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nova adresa stranice: master-organizer.multiutility.space, za obavijest o novoj verziji i za ažuriranje. Ako imate 0.15.0 ili stariju, ovu verziju jednom instalirajte ručno."
+  ],
   "0.15.0": [
    "Ažuriranje jednim klikom: kad izađe nova verzija, «Preuzmi i instaliraj» preuzima je s iste stranice, provjerava digitalni potpis i instalira je (tihi instalacijski program na Windowsima, zamijenjen AppImage, paketi .deb, .rpm i Arch sa sistemskom lozinkom, .dmg na Macu). Samo ako odgovoriš Da.",
    "Nova kartica «Disk»: karta prostora poput WinDirStata, s najvećim mapama i datotekama, ekstenzijama i košem za smeće; u «Instalirani programi» sada se može i deinstalirati.",

@@ -27,7 +27,7 @@ Depends: libc6 (>= 2.35), libfontconfig1, libfreetype6
 Recommends: ghostscript, pkexec | policykit-1, xdg-utils
 Section: utils
 Priority: optional
-Homepage: https://organizer.multiutility.space
+Homepage: https://master-organizer.multiutility.space
 Description: file tools: bulk rename, duplicates, sort, cleanup, PDF and comics
  One window for bulk rename with undo, duplicate finder, move and sort,
  cleanup, PDF compression with Ghostscript, folders to CBZ, disk analysis,

@@ -21,7 +21,7 @@ use serde_json::{Map, Value, json};
 
 use crate::lingue_sito::{self, LINGUE, PUNTO_DECIMALE, SEGNA_CONTATTO, SEGNA_TITOLARE};
 
-pub const SITO: &str = "https://organizer.multiutility.space";
+pub const SITO: &str = "https://master-organizer.multiutility.space";
 /// Il codice sorgente, nel piede di ogni pagina.
 pub const REPO_GITHUB: &str = "https://github.com/mawlll/master-organizer";
 
@@ -134,6 +134,13 @@ pub struct Pagina {
     pub os_nav: String,
     pub os_p: Vec<String>,
     pub l_vecchia: String,
+    pub d_github: String,
+    /// una riga per pagina, nell'ordine di [`PAGINE`] piu' la documentazione
+    pub carte: Vec<String>,
+    /// didascalie: Rinomina, Disco, Inizio (con `{a}` = aspetto)
+    pub cap: Vec<String>,
+    /// i sette aspetti del programma, nell'ordine di [`ASPETTI`]
+    pub aspetti: Vec<String>,
 }
 
 /// Un pezzo di una sezione legale: un paragrafo o un elenco puntato.
@@ -184,6 +191,25 @@ pub const QUALI: [Quale; 2] = [Quale::Privacy, Quale::Note];
 /// Il file della documentazione, uguale in ogni lingua.
 pub const FILE_DOC: &str = "docs.html";
 
+/// Coda di `stile.css` e `anima.js`: cambia quando cambiano, cosi' la cache davanti al sito
+/// (Cloudflare tiene i vecchi per un'ora) non li accoppia con pagine nuove.
+const VERSIONE_STILE: usize = include_bytes!("../../../../sito/pubblico/stile.css").len()
+    + include_bytes!("../../../../sito/pubblico/anima.js").len();
+
+/// Le pagine del sito oltre alla principale, alla documentazione e alle legali.
+pub const PAGINE: [&str; 7] = [
+    "features.html",
+    "security.html",
+    "screenshots.html",
+    "download.html",
+    "howto.html",
+    "news.html",
+    "opensource.html",
+];
+
+/// I nomi nei file delle schermate della pagina principale del programma, uno per aspetto.
+const ASPETTI: [&str; 7] = ["vetro", "standard", "oceano", "tramonto", "bosco", "lavanda", "contrasto"];
+
 /// La documentazione di una lingua: titolo, introduzione, titolo dell'indice e le sezioni.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Doc {
@@ -199,6 +225,8 @@ pub enum Dove {
     Casa,
     Legale(Quale),
     Doc,
+    /// una delle [`PAGINE`]
+    Pagina(&'static str),
 }
 
 /// Una lingua del sito pronta per le pagine.
@@ -580,24 +608,25 @@ impl Sito {
         let fm = self.file_mac(v)?;
         let mut note =
             vec![format!("<span class=\"nota\" data-os=\"win\">{}</span>", formatta(&t.nota, &[("p", peso)]))];
-        let mut altri: Vec<&str> = Vec::new();
+        let mut altri: Vec<String> = Vec::new();
         if let Some((_, _, mb, _)) = fl.iter().find(|(tipo, ..)| *tipo == "appimage") {
             note.push(format!(
                 "<span class=\"nota\" data-os=\"linux\" hidden>{}</span>",
                 formatta(&t.nota_linux, &[("p", &l.peso(*mb))])
             ));
-            altri.push("<a href=\"#linux\">Linux</a>");
+            altri.push(format!("<a href=\"{}download.html#linux\">Linux</a>", l.casa));
         }
         if !fm.is_empty() {
             note.push(format!("<span class=\"nota\" data-os=\"mac\" hidden>{}</span>", t.nota_mac));
-            altri.push("<a href=\"#macos\">macOS</a>");
+            altri.push(format!("<a href=\"{}download.html#macos\">macOS</a>", l.casa));
         }
         if !altri.is_empty() {
             note.push(format!("<span class=\"nota anche\">{} {}</span>", t.anche, altri.join(" · ")));
         }
         let righe: Vec<String> = note.iter().map(|x| format!("          {x}")).collect();
         Ok(format!(
-            "<a class=\"bottone\" href=\"#download\">{}</a>\n{}",
+            "<a class=\"bottone\" href=\"{}download.html\">{}</a>\n{}",
+            l.casa,
             formatta(&t.scarica, &[("v", v)]),
             righe.join("\n")
         ))
@@ -694,6 +723,7 @@ impl Sito {
                 Dove::Casa => "",
                 Dove::Legale(q) => c.legale.nome(q).0,
                 Dove::Doc => FILE_DOC,
+                Dove::Pagina(f) => f,
             };
             let href = format!("/{}{file}", c.dir);
             let qui = if c.codice == lingua.codice { " aria-current=\"page\"" } else { "" };
@@ -725,9 +755,79 @@ impl Sito {
         .join("\n")
     }
 
+    /// I nomi delle pagine nel menu laterale e nella pagina principale: (file, titolo).
+    fn voci_menu(l: &Lingua) -> Vec<(&'static str, &str)> {
+        let t = &l.pagina;
+        let titoli = [&t.nav.0, &t.nav.1, &t.v_h2, &t.nav.2, &t.u_h2, &t.n_h2, &t.os_nav];
+        PAGINE.iter().copied().zip(titoli.map(String::as_str)).chain([(FILE_DOC, l.doc.titolo.as_str())]).collect()
+    }
+
+    /// Il guscio di ogni pagina: testata con il menu laterale (`<details>`, anche senza JavaScript),
+    /// corpo e piede. `titolo` e `extra` (righe del `<head>`) sono gia' HTML.
+    fn guscio(&self, l: &Lingua, dove: Dove, titolo: &str, extra: &str, corpo: &str) -> Esito<String> {
+        let t = &l.pagina;
+        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
+        let casa = &l.casa;
+        let qui = match dove {
+            Dove::Casa => "",
+            Dove::Legale(q) => l.legale.nome(q).0,
+            Dove::Doc => FILE_DOC,
+            Dove::Pagina(f) => f,
+        };
+        let voci = std::iter::once(("", "Master Organizer"))
+            .chain(Self::voci_menu(l))
+            .map(|(file, nome)| {
+                let attuale = if file == qui { " aria-current=\"page\"" } else { "" };
+                format!("        <a href=\"{casa}{file}\"{attuale}>{}</a>", escape(nome))
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let menu = self.menu_lingue(l, dove);
+        let tema = escape(&t.tema);
+        let sezioni = escape(&t.sezioni);
+        let piede = self.piede(l, self.versione_attuale()?);
+        Ok(format!(
+            r#"<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo}</title>
+<link rel="stylesheet" href="/stile.css?v={VERSIONE_STILE}">
+<script src="/anima.js?v={VERSIONE_STILE}"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+{extra}</head>
+<body>
+
+<header>
+  <div class="giro">
+    <details class="menu">
+      <summary aria-label="{sezioni}" title="{sezioni}"><span></span></summary>
+      <nav class="cassetto" aria-label="{sezioni}">
+{voci}
+      </nav>
+    </details>
+    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
+    <nav>
+      {menu}
+      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+{corpo}
+</main>
+
+{piede}
+</body>
+</html>
+"#
+        ))
+    }
+
     /// La pagina legale `quale` di una lingua.
     pub fn pagina_legale(&self, l: &Lingua, quale: Quale) -> Esito<String> {
-        let t = &l.pagina;
         let (_, titolo) = l.legale.nome(quale);
         let mut corpo = Vec::new();
         let sezioni = if quale == Quale::Privacy { &l.legale.privacy } else { &l.legale.note };
@@ -751,55 +851,20 @@ impl Sito {
         };
         let fede = l.legale.fa_fede.replace("\"/privacy.html\"", &format!("\"/{file_it}\""));
         let fede = if fede.is_empty() { String::new() } else { format!("\n      <p class=\"requisiti\">{fede}</p>") };
-        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
-        let titolo_esc = escape(titolo);
-        let casa = &l.casa;
-        let menu = self.menu_lingue(l, Dove::Legale(quale));
-        let tema = escape(&t.tema);
         let corpo = corpo.join("\n");
-        let piede = self.piede(l, self.versione_attuale()?);
-        Ok(format!(
-            r#"<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titolo_esc} · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css">
-<script src="/anima.js"></script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-</head>
-<body>
-
-<header>
-  <div class="giro">
-    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
-    <nav>
-      {menu}
-      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <article class="giro legale">
+        let corpo = format!(
+            r#"  <article class="giro legale">
       <h1>{titolo}</h1>
       <p class="requisiti">{agg} {quando}</p>{fede}
 {corpo}
-  </article>
-</main>
-
-{piede}
-</body>
-</html>
-"#
-        ))
+  </article>"#
+        );
+        self.guscio(l, Dove::Legale(quale), &format!("{} · Master Organizer", escape(titolo)), "", &corpo)
     }
 
     /// La documentazione di una lingua: indice in alto, poi una sezione per voce. I testi sono
     /// nostri (testi.json e le traduzioni controllate): l'HTML ammesso passa com'e', come nelle legali.
     pub fn pagina_doc(&self, l: &Lingua) -> Esito<String> {
-        let t = &l.pagina;
         let d = &l.doc;
         let mut indice = Vec::new();
         let mut corpo = Vec::new();
@@ -816,42 +881,13 @@ impl Sito {
                 });
             }
         }
-        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
         let titolo = &d.titolo;
-        let titolo_esc = escape(titolo);
         let intro = &d.intro;
         let nome_indice = &d.indice;
-        let casa = &l.casa;
-        let menu = self.menu_lingue(l, Dove::Doc);
-        let tema = escape(&t.tema);
         let indice = indice.join("\n");
         let corpo = corpo.join("\n");
-        let piede = self.piede(l, self.versione_attuale()?);
-        Ok(format!(
-            r#"<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titolo_esc} · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css">
-<script src="/anima.js"></script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-</head>
-<body>
-
-<header>
-  <div class="giro">
-    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
-    <nav>
-      {menu}
-      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <article class="giro legale doc">
+        let corpo = format!(
+            r#"  <article class="giro legale doc">
       <h1>{titolo}</h1>
       <p class="requisiti">{intro}</p>
       <nav class="indice" aria-label="{nome_indice}">
@@ -861,21 +897,30 @@ impl Sito {
         </ol>
       </nav>
 {corpo}
-  </article>
-</main>
-
-{piede}
-</body>
-</html>
-"#
-        ))
+  </article>"#
+        );
+        self.guscio(l, Dove::Doc, &format!("{} · Master Organizer", escape(titolo)), "", &corpo)
     }
 
-    /// La pagina principale di una lingua.
+    /// I collegamenti alla stessa pagina nelle altre lingue, per i motori di ricerca.
+    fn alternate(&self, file: &str) -> String {
+        let mut righe: Vec<String> = self
+            .lingue
+            .iter()
+            .map(|c| {
+                let attr = lingue_sito::lingua(&c.codice).map_or("", |x| x.1);
+                format!("<link rel=\"alternate\" hreflang=\"{attr}\" href=\"{SITO}/{}{file}\">", c.dir)
+            })
+            .collect();
+        righe.push(format!("<link rel=\"alternate\" hreflang=\"x-default\" href=\"{SITO}/{file}\">"));
+        righe.join("\n") + "\n"
+    }
+
+    /// La pagina principale di una lingua: presentazione e collegamenti alle altre pagine.
     pub fn pagina(&self, l: &Lingua) -> Esito<String> {
         let t = &l.pagina;
         let v = self.versione_attuale()?;
-        let (f, mb, _) = self.dati_file(v)?;
+        let (_, mb, _) = self.dati_file(v)?;
         let peso = l.peso(mb);
         let righe = RIGHE
             .iter()
@@ -888,74 +933,20 @@ impl Sito {
             })
             .collect::<Vec<_>>()
             .join("\n");
-        let schede = t
-            .schede
+        let carte = Self::voci_menu(l)
             .iter()
-            .map(|(h, p)| {
-                format!("        <div class=\"scheda\">\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </div>")
+            .zip(&t.carte)
+            .map(|((file, nome), testo)| {
+                format!(
+                    "        <a class=\"scheda\" href=\"{}{file}\">\n          <h3>{}</h3>\n          <p>{testo}</p>\n        </a>",
+                    l.casa,
+                    escape(nome)
+                )
             })
             .collect::<Vec<_>>()
             .join("\n");
-        let regole = t
-            .regole
-            .iter()
-            .map(|(h, p)| format!("        <li><strong>{h}</strong><span>{p}</span></li>"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le novita' delle vecchie restano sotto.
-        // Windows: installatore e portatile, in griglia come le altre schede (owner 12/12).
-        let (fn_, mbv, sha) = self.dati_file(v)?;
-        let mut voci_win = String::new();
-        if let Some(riga) = self.riga_setup(l, v)? {
-            voci_win.push_str(&riga);
-        }
-        voci_win.push_str(&self.voce(l, &fn_, &t.d_per.exe, mbv, &sha));
-        let scheda_win = Self::scheda_os("windows", "Windows", &t.d_sotto, &voci_win);
-        let mut novita = Vec::new();
-        for ver in &self.testi.versioni {
-            let righe = l.novita.get(&ver.versione).map(Vec::as_slice).unwrap_or(&[]);
-            let voci: Vec<String> = righe.iter().map(|x| format!("        <li>{}</li>", escape(x))).collect();
-            let aperta = if ver.versione == self.testi.versioni[0].versione { " open" } else { "" };
-            novita.push(format!(
-                "      <details class=\"ver\"{aperta}><summary><h3>{} · {}</h3></summary>
-      <ul>
-{}
-      </ul></details>",
-                ver.versione,
-                self.data(&ver.data, &l.codice),
-                voci.join("
-")
-            ));
-        }
-        let novita = novita.join("\n");
-        let passi = t
-            .passi
-            .iter()
-            .map(|p| format!("        <li>{}</li>", formatta(p, &[("f", &f)])))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let (n1, n2, n3) = (&t.nav.0, &t.nav.1, &t.nav.2);
-        let alternate = self
-            .lingue
-            .iter()
-            .map(|c| {
-                let attr = lingue_sito::lingua(&c.codice).map_or("", |x| x.1);
-                format!("<link rel=\"alternate\" hreflang=\"{attr}\" href=\"{SITO}/{}\">", c.dir)
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        let lang = lingue_sito::lingua(&l.codice).map_or("", |x| x.1);
         let titolo = escape(&t.titolo);
         let descr = escape(&t.descr);
-        let casa = &l.casa;
-        let menu = self.menu_lingue(l, Dove::Casa);
-        let doc_nav = format!("<a href=\"{}{FILE_DOC}\">{}</a>", l.casa, escape(&l.doc.titolo));
-        let tema = escape(&t.tema);
-        let sezioni = escape(&t.sezioni);
-        let v_h2 = &t.v_h2;
-        let u_h2 = &t.u_h2;
-        let n_h2 = &t.n_h2;
-        let os_nav = &t.os_nav;
         let h1 = &t.h1;
         let intro = &t.intro;
         let azioni = self.azioni(l, v, &peso)?;
@@ -965,67 +956,12 @@ impl Sito {
         let (c0, c1) = (&t.col.0, &t.col.1);
         let fin_piede = &t.fin_piede;
         let fin_bottone = &t.fin_bottone;
-        let f_h2 = &t.f_h2;
-        let f_sotto = &t.f_sotto;
-        let (p0, p1) = (&t.prog.0, &t.prog.1);
-        let s_h2 = &t.s_h2;
-        let s_sotto = &t.s_sotto;
-        let v_sotto = &t.v_sotto;
-        let v_alt = escape(&t.v_alt);
-        let d_h2 = &t.d_h2;
-        let req = &t.req;
-        let avv_t = &t.avv_t;
-        let avv = formatta(&t.avv, &[("f", &f)]);
-        let (scheda_linux, note_linux) = self.blocco_linux(l, v)?;
-        let (scheda_mac, note_mac) = self.blocco_mac(l, v)?;
-        let u_sotto = &t.u_sotto;
-        let u_dopo = &t.u_dopo;
-        let os_h2 = &t.os_h2;
-        let os_p: String = t.os_p.iter().map(|x| format!("<p class=\"sotto\">{x}</p>")).collect();
-        let piede = self.piede(l, v);
-        Ok(format!(
-            r##"<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titolo}</title>
-<meta name="description" content="{descr}">
-<meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="/stile.css">
-<script src="/anima.js"></script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-{alternate}
-<link rel="alternate" hreflang="x-default" href="{SITO}/">
-</head>
-<body>
-
-<header>
-  <div class="giro">
-    <a class="marchio" href="{casa}"><img src="/icona.png" alt="" width="24" height="24">Master Organizer</a>
-    <nav>
-      {menu}
-      <button class="tema" type="button" hidden aria-label="{tema}" title="{tema}">{LUNA}{SOLE}</button>
-    </nav>
-  </div>
-  <nav class="sezioni" aria-label="{sezioni}">
-    <div class="giro">
-      <a href="#funzioni">{n1}</a>
-      <a href="#sicurezza">{n2}</a>
-      <a href="#finestra">{v_h2}</a>
-      <a href="#download">{n3}</a>
-      <a href="#uso">{u_h2}</a>
-      <a href="#novita">{n_h2}</a>
-      <a href="#opensource">{os_nav}</a>
-      {doc_nav}
-    </div>
-  </nav>
-</header>
-
-<main>
-  <div class="giro">
+        let extra = format!(
+            "<meta name=\"description\" content=\"{descr}\">\n<meta name=\"theme-color\" content=\"#f4f6f7\" media=\"(prefers-color-scheme: light)\">\n<meta name=\"theme-color\" content=\"#0e1114\" media=\"(prefers-color-scheme: dark)\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n{}",
+            self.alternate("")
+        );
+        let corpo = format!(
+            r#"  <div class="giro">
     <div class="apertura">
       <div>
         <h1>{h1}</h1>
@@ -1051,7 +987,47 @@ impl Sito {
     </div>
   </div>
 
-  <section id="funzioni">
+  <section>
+    <div class="giro">
+      <div class="schede carte">
+{carte}
+      </div>
+    </div>
+  </section>"#
+        );
+        self.guscio(l, Dove::Casa, &titolo, &extra, &corpo)
+    }
+
+    /// Una delle [`PAGINE`] di una lingua.
+    pub fn pagina_sezione(&self, l: &Lingua, file: &'static str) -> Esito<String> {
+        let t = &l.pagina;
+        let (titolo, corpo) = match file {
+            "features.html" => (&t.nav.0, self.sezione_funzioni(l)),
+            "security.html" => (&t.nav.1, Self::sezione_sicurezza(l)),
+            "screenshots.html" => (&t.v_h2, Self::sezione_finestra(l)),
+            "download.html" => (&t.nav.2, self.sezione_download(l)?),
+            "howto.html" => (&t.u_h2, self.sezione_uso(l)?),
+            "news.html" => (&t.n_h2, self.sezione_novita(l)),
+            "opensource.html" => (&t.os_nav, Self::sezione_sorgente(l)),
+            _ => return Err(format!("pagina sconosciuta: {file}")),
+        };
+        let titolo = format!("{} · Master Organizer", escape(titolo));
+        self.guscio(l, Dove::Pagina(file), &titolo, &self.alternate(file), &corpo)
+    }
+
+    fn sezione_funzioni(&self, l: &Lingua) -> String {
+        let t = &l.pagina;
+        let schede = t
+            .schede
+            .iter()
+            .map(|(h, p)| format!("        <div class=\"scheda\">\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </div>"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let f_h2 = &t.f_h2;
+        let f_sotto = &t.f_sotto;
+        let (p0, p1) = (&t.prog.0, &t.prog.1);
+        format!(
+            r#"  <section id="funzioni">
     <div class="giro">
       <h2>{f_h2}</h2>
       <p class="sotto">{f_sotto}</p>
@@ -1070,9 +1046,22 @@ impl Sito {
 {schede}
       </div>
     </div>
-  </section>
+  </section>"#
+        )
+    }
 
-  <section id="sicurezza">
+    fn sezione_sicurezza(l: &Lingua) -> String {
+        let t = &l.pagina;
+        let regole = t
+            .regole
+            .iter()
+            .map(|(h, p)| format!("        <li><strong>{h}</strong><span>{p}</span></li>"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let s_h2 = &t.s_h2;
+        let s_sotto = &t.s_sotto;
+        format!(
+            r#"  <section id="sicurezza">
     <div class="giro">
       <h2>{s_h2}</h2>
       <p class="sotto">{s_sotto}</p>
@@ -1080,33 +1069,101 @@ impl Sito {
 {regole}
       </ul>
     </div>
-  </section>
+  </section>"#
+        )
+    }
 
-  <section id="finestra">
+    /// Le schermate vere (`/img/<nome>-chiaro.webp` e `-scuro`), ognuna con la sua didascalia.
+    fn sezione_finestra(l: &Lingua) -> String {
+        let t = &l.pagina;
+        let figura = |nome: &str, didascalia: &str| {
+            let alt = escape(didascalia);
+            let immagine = |tema: &str, classe: &str| {
+                format!(
+                    "<a class=\"{classe}\" href=\"/img/{nome}-{tema}.webp\"><img src=\"/img/{nome}-{tema}.webp\" width=\"1200\" height=\"760\" alt=\"{alt}\" loading=\"lazy\"></a>"
+                )
+            };
+            format!(
+                "        <figure>\n          {}\n          {}\n          <figcaption>{didascalia}</figcaption>\n        </figure>",
+                immagine("chiaro", "solo-chiaro"),
+                immagine("scuro", "solo-scuro")
+            )
+        };
+        let mut figure = Vec::new();
+        for (nome, testo) in ["rinomina-vetro", "disco-vetro"].iter().zip(&t.cap) {
+            figure.push(figura(nome, testo));
+        }
+        if let Some(modello) = t.cap.get(2) {
+            for (nome, aspetto) in ASPETTI.iter().zip(&t.aspetti) {
+                figure.push(figura(&format!("home-{nome}"), &formatta(modello, &[("a", aspetto)])));
+            }
+        }
+        let figure = figure.join("\n");
+        let v_h2 = &t.v_h2;
+        let v_sotto = &t.v_sotto;
+        format!(
+            r#"  <section id="finestra">
     <div class="giro">
       <h2>{v_h2}</h2>
       <p class="sotto">{v_sotto}</p>
-      <div class="vera">
-        <img class="solo-chiaro" src="/img/rinomina-chiaro.png" width="1180" height="620" alt="{v_alt}" loading="lazy">
-        <img class="solo-scuro" src="/img/rinomina-scuro.png" width="1180" height="620" alt="{v_alt}" loading="lazy">
+      <div class="galleria">
+{figure}
       </div>
     </div>
-  </section>
+  </section>"#
+        )
+    }
 
-  <section id="download">
+    fn sezione_download(&self, l: &Lingua) -> Esito<String> {
+        let t = &l.pagina;
+        let v = self.versione_attuale()?;
+        // sul sito si scarica solo l'ultima versione (owner 11/12/2026): le novita' delle vecchie restano sotto.
+        // Windows: installatore e portatile, in griglia come le altre schede (owner 12/12).
+        let (fn_, mbv, sha) = self.dati_file(v)?;
+        let mut voci_win = String::new();
+        if let Some(riga) = self.riga_setup(l, v)? {
+            voci_win.push_str(&riga);
+        }
+        voci_win.push_str(&self.voce(l, &fn_, &t.d_per.exe, mbv, &sha));
+        let scheda_win = Self::scheda_os("windows", "Windows", &t.d_sotto, &voci_win);
+        let (scheda_linux, note_linux) = self.blocco_linux(l, v)?;
+        let (scheda_mac, note_mac) = self.blocco_mac(l, v)?;
+        let d_h2 = &t.d_h2;
+        let d_github = &t.d_github;
+        let req = &t.req;
+        let avv_t = &t.avv_t;
+        let avv = formatta(&t.avv, &[("f", &fn_)]);
+        Ok(format!(
+            r#"  <section id="download">
     <div class="giro">
       <h2>{d_h2}</h2>
       <div class="griglia-os">
 {scheda_win}{scheda_linux}{scheda_mac}      </div>
+      <p class="altro"><a href="{REPO_GITHUB}/releases/latest" rel="noopener">{d_github}</a></p>
       <p class="requisiti">{req}</p>
       <div class="avviso">
         <strong>{avv_t}</strong>
         {avv}
       </div>
 {note_linux}{note_mac}    </div>
-  </section>
+  </section>"#
+        ))
+    }
 
-  <section id="uso">
+    fn sezione_uso(&self, l: &Lingua) -> Esito<String> {
+        let t = &l.pagina;
+        let (f, ..) = self.dati_file(self.versione_attuale()?)?;
+        let passi = t
+            .passi
+            .iter()
+            .map(|p| format!("        <li>{}</li>", formatta(p, &[("f", &f)])))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let u_h2 = &t.u_h2;
+        let u_sotto = &t.u_sotto;
+        let u_dopo = &t.u_dopo;
+        Ok(format!(
+            r#"  <section id="uso">
     <div class="giro">
       <h2>{u_h2}</h2>
       <p class="sotto">{u_sotto}</p>
@@ -1115,29 +1172,46 @@ impl Sito {
       </ol>
       <p class="sotto dopo">{u_dopo}</p>
     </div>
-  </section>
+  </section>"#
+        ))
+    }
 
-  <section id="novita" class="novita">
+    fn sezione_novita(&self, l: &Lingua) -> String {
+        let mut novita = Vec::new();
+        for ver in &self.testi.versioni {
+            let righe = l.novita.get(&ver.versione).map(Vec::as_slice).unwrap_or(&[]);
+            let voci: Vec<String> = righe.iter().map(|x| format!("        <li>{}</li>", escape(x))).collect();
+            let aperta = if ver.versione == self.testi.versioni[0].versione { " open" } else { "" };
+            novita.push(format!(
+                "      <details class=\"ver\"{aperta}><summary><h3>{} · {}</h3></summary>\n      <ul>\n{}\n      </ul></details>",
+                ver.versione,
+                self.data(&ver.data, &l.codice),
+                voci.join("\n")
+            ));
+        }
+        let novita = novita.join("\n");
+        let n_h2 = &l.pagina.n_h2;
+        format!(
+            r#"  <section id="novita" class="novita">
     <div class="giro">
       <h2>{n_h2}</h2>
 {novita}
     </div>
-  </section>
-  <section id="opensource" class="novita">
+  </section>"#
+        )
+    }
+
+    fn sezione_sorgente(l: &Lingua) -> String {
+        let os_h2 = &l.pagina.os_h2;
+        let os_p: String = l.pagina.os_p.iter().map(|x| format!("<p class=\"sotto\">{x}</p>")).collect();
+        format!(
+            r#"  <section id="opensource">
     <div class="giro">
       <h2>{os_h2}</h2>
       {os_p}
     </div>
-  </section>
-
-</main>
-
-{piede}
-
-</body>
-</html>
-"##
-        ))
+  </section>"#
+        )
     }
 
     /// Quello che il programma legge per l'avviso: l'ultima versione e le impronte dei file da scaricare.
@@ -1216,6 +1290,9 @@ impl Sito {
                 metti(cartella.join(l.legale.nome(q).0), &self.pagina_legale(l, q)?, &mut fatti)?;
             }
             metti(cartella.join(FILE_DOC), &self.pagina_doc(l)?, &mut fatti)?;
+            for file in PAGINE {
+                metti(cartella.join(file), &self.pagina_sezione(l, file)?, &mut fatti)?;
+            }
         }
         Ok(fatti)
     }

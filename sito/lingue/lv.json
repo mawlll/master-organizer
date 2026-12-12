@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Īstais logs",
-  "v_sotto": "Tāds ir Master Organizer sistēmā Windows, gaišajā un tumšajā motīvā. Attēlā redzama itāļu valodas saskarne.",
+  "v_sotto": "Master Organizer logs sistēmā Windows septiņos izskatos. Attēli seko vietnes gaišajai vai tumšajai tēmai un rāda saskarni itāļu valodā.",
   "v_alt": "Master Organizer logs cilnē Pārdēvēt ar astoņām fotogrāfijām priekšskatījumā",
   "sezioni": "Lapas sadaļas",
   "d_h2": "Lejupielāde",
@@ -187,9 +187,37 @@
   },
   "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Master Organizer mapē Lietotnes.",
   "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
-  "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”."
+  "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”.",
+  "d_github": "Vai arī lejupielādēt no GitHub",
+  "cap": [
+   "Pārdēvēšana: astoņi fotoattēli ar nekārtīgiem nosaukumiem un blakus katra jaunais nosaukums. Nekas nemainās, kamēr neapstiprināt.",
+   "Disks: vietas karte ar bloku katram failam atbilstoši tā lielumam, zemāk mapju koks.",
+   "Sākuma ekrāns ar visām sadaļām izskatā “{a}”."
+  ],
+  "carte": [
+   "Ko dara katra sadaļa: pārdēvēšana, dublikāti, tīrīšana, multivide un citas.",
+   "Noteikumi, kas sargā jūsu failus.",
+   "Īstais logs visos izskatos.",
+   "Windows, Linux un macOS: izvēlieties failu.",
+   "Kā sagatavot tikko instalētu datoru.",
+   "Kas mainās katrā versijā.",
+   "Publisks kods un licence.",
+   "Katras sadaļas ceļvedis."
+  ],
+  "aspetti": [
+   "Šķidrais stikls",
+   "Klasisks",
+   "Okeāns",
+   "Saulriets",
+   "Mežs",
+   "Lavanda",
+   "Augsts kontrasts"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Jauna vietnes adrese: master-organizer.multiutility.space, to izmanto paziņojumam par jaunu versiju un atjaunināšanai. Ja jums ir 0.15.0 vai vecāka, šo versiju vienu reizi instalējiet manuāli."
+  ],
   "0.15.0": [
    "Atjaunināšana ar vienu klikšķi: kad iznāk jauna versija, «Lejupielādēt un instalēt» to paņem no tās pašas vietnes, pārbauda digitālo parakstu un instalē (klusais instalētājs sistēmā Windows, nomainīta AppImage, pakotnes .deb, .rpm un Arch ar sistēmas paroli, .dmg sistēmā Mac). Tikai tad, ja atbildi Jā.",
    "Jauna cilne Disks: vietas karte kā WinDirStat, ar lielākajām mapēm un failiem, paplašinājumiem un Atkritni; sadaļā «Instalētās programmas» tagad var arī atinstalēt.",

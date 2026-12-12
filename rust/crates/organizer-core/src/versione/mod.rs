@@ -15,8 +15,8 @@ use serde_json::Value;
 use crate::rete::{self, Richiesta, Rimandi};
 use crate::{ambiente, impostazioni};
 
-pub const INDIRIZZO: &str = "https://organizer.multiutility.space/versione.json";
-pub const PAGINA: &str = "https://organizer.multiutility.space/";
+pub const INDIRIZZO: &str = "https://master-organizer.multiutility.space/versione.json";
+pub const PAGINA: &str = "https://master-organizer.multiutility.space/";
 pub const TETTO: usize = 16384;
 /// Secondi fra un controllo e l'altro.
 pub const OGNI: u64 = 24 * 3600;

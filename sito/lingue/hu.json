@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Az igazi ablak",
-  "v_sotto": "Így néz ki az Master Organizer Windowson, világos és sötét témával. A kép az olasz felületet mutatja.",
+  "v_sotto": "A Master Organizer ablaka Windowson, hét megjelenéssel. A képek követik a webhely világos vagy sötét témáját, és az olasz felületet mutatják.",
   "v_alt": "Az Master Organizer ablaka a Rinomina lapon, nyolc fényképpel az előnézetben",
   "sezioni": "Az oldal szakaszai",
   "d_h2": "Letöltés",
@@ -187,9 +187,37 @@
   },
   "m_req": "macOS 12 Monterey vagy újabb szükséges. Nyisd meg a .dmg fájlt, és húzd az Master Organizert az Alkalmazások mappába.",
   "m_avv_t": "Az első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt.",
-  "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget."
+  "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.",
+  "d_github": "Vagy: letöltés a GitHubról",
+  "cap": [
+   "Átnevezés: nyolc rendetlen nevű fénykép, mellettük mindegyik új neve. Semmi sem változik, amíg meg nem erősíted.",
+   "Lemez: a helytérkép, fájlonként a méretével arányos téglalappal, alatta a mappafa.",
+   "A kezdőképernyő az összes résszel, „{a}” megjelenéssel."
+  ],
+  "carte": [
+   "Mit csinál az egyes rész: átnevezés, ismétlődések, takarítás, média és más.",
+   "A fájljaidat védő szabályok.",
+   "A valódi ablak minden megjelenéssel.",
+   "Windows, Linux és macOS: válaszd ki a fájlt.",
+   "Frissen telepített számítógép előkészítése.",
+   "Mi változik az egyes verziókban.",
+   "Nyilvános kód és licenc.",
+   "Útmutató minden részhez."
+  ],
+  "aspetti": [
+   "Folyékony üveg",
+   "Klasszikus",
+   "Óceán",
+   "Naplemente",
+   "Erdő",
+   "Levendula",
+   "Magas kontraszt"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "A webhely új címe: master-organizer.multiutility.space, ezt használja az új verzió jelzése és a frissítés. Ha 0.15.0 vagy régebbi verziód van, ezt egyszer kézzel kell telepíteni."
+  ],
   "0.15.0": [
    "Frissítés egy kattintással: új verzió megjelenésekor a «Letöltés és telepítés» ugyanarról a webhelyről tölti le, ellenőrzi a digitális aláírást, és telepíti (csendes telepítő Windowson, lecserélt AppImage, .deb, .rpm és Arch csomagok a rendszerjelszóval, .dmg Mac gépen). Csak akkor, ha az Igen választ adod.",
    "Új «Lemez» fül: a tárhely térképe a WinDirStat mintájára, a legnagyobb mappákkal és fájlokkal, a kiterjesztésekkel és a Lomtárral; a «Telepített programok» között mostantól eltávolítani is lehet.",

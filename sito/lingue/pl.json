@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Prawdziwe okno",
-  "v_sotto": "Tak wygląda Master Organizer w Windows, w jasnym i ciemnym motywie. Obraz pokazuje interfejs po włosku.",
+  "v_sotto": "Okno programu Master Organizer w systemie Windows w siedmiu wyglądach. Obrazy dopasowują się do jasnego lub ciemnego motywu strony i pokazują włoski interfejs.",
   "v_alt": "Okno Master Organizera na karcie Zmień nazwy z ośmioma zdjęciami w podglądzie",
   "sezioni": "Sekcje strony",
   "d_h2": "Pobierz",
@@ -187,9 +187,37 @@
   },
   "m_req": "Wymaga macOS 12 Monterey lub nowszego. Otwórz plik .dmg i przeciągnij Master Organizer do folderu Aplikacje.",
   "m_avv_t": "Przy pierwszym uruchomieniu macOS może napisać, że nie może zweryfikować dewelopera.",
-  "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”."
+  "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.",
+  "d_github": "Lub: pobierz z GitHuba",
+  "cap": [
+   "Zmiana nazw: osiem zdjęć o chaotycznych nazwach, a obok nowa nazwa każdego. Nic się nie zmieni bez potwierdzenia.",
+   "Dysk: mapa miejsca z blokiem dla każdego pliku odpowiadającym jego rozmiarowi, a pod nią drzewo folderów.",
+   "Ekran startowy ze wszystkimi sekcjami w wyglądzie „{a}”."
+  ],
+  "carte": [
+   "Co robi każda sekcja: zmiana nazw, duplikaty, porządki, multimedia i więcej.",
+   "Zasady chroniące twoje pliki.",
+   "Prawdziwe okno we wszystkich wyglądach.",
+   "Windows, Linux i macOS: wybierz plik.",
+   "Jak przygotować świeżo zainstalowany komputer.",
+   "Co zmienia się w każdej wersji.",
+   "Publiczny kod i licencja.",
+   "Przewodnik po każdej sekcji."
+  ],
+  "aspetti": [
+   "Płynne szkło",
+   "Klasyczny",
+   "Ocean",
+   "Zachód słońca",
+   "Las",
+   "Lawenda",
+   "Wysoki kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nowy adres strony: master-organizer.multiutility.space, używany do powiadomień o nowej wersji i aktualizacji. Jeśli masz 0.15.0 lub starszą, zainstaluj tę wersję ręcznie, tylko raz."
+  ],
   "0.15.0": [
    "Aktualizacja jednym kliknięciem: gdy pojawi się nowa wersja, «Pobierz i zainstaluj» pobiera ją z tej samej strony, sprawdza podpis cyfrowy i instaluje (cicha instalacja w Windows, podmiana AppImage, pakiety .deb, .rpm i Arch z hasłem systemowym, .dmg na Macu). Tylko jeśli odpowiesz Tak.",
    "Nowa karta Dysk: mapa miejsca jak w WinDirStat, z największymi folderami i plikami, rozszerzeniami i Koszem; w Zainstalowane programy można teraz także odinstalowywać.",

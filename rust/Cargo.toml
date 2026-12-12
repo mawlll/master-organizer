@@ -6,12 +6,12 @@ resolver = "3"
 members = ["crates/organizer-core", "crates/organizer", "crates/organizer-sito", "xtask"]
 
 [workspace.package]
-version = "0.15.0"
+version = "0.15.1"
 edition = "2024"
 rust-version = "1.90"
 license = "GPL-3.0-or-later"
 authors = ["Organizer contributors"]
-homepage = "https://organizer.multiutility.space"
+homepage = "https://master-organizer.multiutility.space"
 publish = false
 
 [workspace.lints.rust]

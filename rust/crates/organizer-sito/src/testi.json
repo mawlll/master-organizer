@@ -34,6 +34,16 @@
  },
  "versioni": [
   {
+   "versione": "0.15.1",
+   "data": "2026-12-12",
+   "it": [
+    "Nuovo indirizzo del sito: master-organizer.multiutility.space, usato per l'avviso di versione nuova e per l'aggiornamento. Chi ha la 0.15.0 o una versione precedente deve installare questa a mano, una volta sola."
+   ],
+   "en": [
+    "New website address: master-organizer.multiutility.space, used for the new-version notice and updates. If you have 0.15.0 or earlier, install this version by hand, just once."
+   ]
+  },
+  {
    "versione": "0.15.0",
    "data": "2026-12-12",
    "it": [
@@ -426,7 +436,7 @@
      ]
     ],
     "v_h2": "La finestra vera",
-    "v_sotto": "Così appare Master Organizer su Windows, nel tema chiaro e in quello scuro.",
+    "v_sotto": "La finestra di Master Organizer su Windows, in sette aspetti. Le immagini seguono il tema chiaro o scuro del sito.",
     "v_alt": "La finestra di Master Organizer sulla scheda Rinomina con otto foto in anteprima",
     "sezioni": "Sezioni della pagina",
     "d_h2": "Download",
@@ -488,7 +498,32 @@
      "È stato scritto con <strong>Claude</strong>, il modello di intelligenza artificiale di Anthropic.",
      "Dati per la scheda Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
     ],
-    "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito."
+    "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito.",
+    "d_github": "In alternativa: scarica da GitHub",
+    "cap": [
+     "Rinomina: otto foto con nomi disordinati e, accanto, il nome nuovo di ognuna. Niente cambia finché non confermi.",
+     "Disco: la mappa dello spazio, con un blocco per ogni file grande quanto il suo peso, e sotto l'albero delle cartelle.",
+     "La schermata Inizio, con tutte le sezioni, nell'aspetto «{a}»."
+    ],
+    "carte": [
+     "Cosa fa ogni sezione: rinomina, duplicati, pulizia, media e altro.",
+     "Le regole che proteggono i tuoi file.",
+     "La finestra vera, in tutti gli aspetti.",
+     "Windows, Linux e macOS: scegli il file.",
+     "Come preparare un PC appena installato.",
+     "Cosa cambia in ogni versione.",
+     "Codice pubblico e licenza.",
+     "La guida di ogni sezione."
+    ],
+    "aspetti": [
+     "Vetro liquido",
+     "Classico",
+     "Oceano",
+     "Tramonto",
+     "Bosco",
+     "Lavanda",
+     "Contrasto alto"
+    ]
    },
    "legale": {
     "privacy_file": "privacy.html",
@@ -1198,7 +1233,7 @@
      ]
     ],
     "v_h2": "The real window",
-    "v_sotto": "This is Master Organizer on Windows, in light and dark theme. The picture shows the Italian interface.",
+    "v_sotto": "The Master Organizer window on Windows, in seven looks. The pictures follow the light or dark theme of the site and show the Italian interface.",
     "v_alt": "The Master Organizer window on the Rename tab with eight photos in the preview",
     "sezioni": "Page sections",
     "d_h2": "Download",
@@ -1260,7 +1295,32 @@
      "It was written with <strong>Claude</strong>, Anthropic's AI model.",
      "Media tab data: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
     ],
-    "l_vecchia": "Linux is currently at version {v}: the Media tab will follow."
+    "l_vecchia": "Linux is currently at version {v}: the Media tab will follow.",
+    "d_github": "Or download from GitHub",
+    "cap": [
+     "Rename: eight photos with messy names and, next to each, its new name. Nothing changes until you confirm.",
+     "Disk: the space map, one block per file sized by its weight, with the folder tree below.",
+     "The Home screen, with every section, in the “{a}” look."
+    ],
+    "carte": [
+     "What each section does: rename, duplicates, cleanup, media and more.",
+     "The rules that protect your files.",
+     "The real window, in every look.",
+     "Windows, Linux and macOS: pick your file.",
+     "How to set up a freshly installed PC.",
+     "What changes in each version.",
+     "Public code and licence.",
+     "The guide to every section."
+    ],
+    "aspetti": [
+     "Liquid glass",
+     "Classic",
+     "Ocean",
+     "Sunset",
+     "Forest",
+     "Lavender",
+     "High contrast"
+    ]
    },
    "legale": {
     "privacy_file": "privacy.html",

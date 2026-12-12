@@ -3,7 +3,7 @@ pkgver=@VERSIONE@
 pkgrel=1
 pkgdesc="File tools: bulk rename, duplicates, sort, cleanup, PDF and comics, app installer"
 arch=('x86_64')
-url="https://organizer.multiutility.space"
+url="https://master-organizer.multiutility.space"
 license=('GPL-3.0-or-later')
 # il binario chiede solo la glibc; OpenGL/EGL e X11 li carica all'avvio
 depends=('glibc' 'libglvnd' 'libxkbcommon' 'libxkbcommon-x11' 'libx11' 'libxcursor' 'libxi' 'libxrandr')

@@ -26,7 +26,7 @@ use crate::sicuro::{cestino, metti_senza_sovrascrivere, rinomina_esclusiva};
 mod prove;
 
 /// Chiesto da MusicBrainz: nessun dato personale.
-pub const AGENTE: &str = "Organizer/0.3 (https://organizer.multiutility.space)";
+pub const AGENTE: &str = "Organizer/0.3 (https://master-organizer.multiutility.space)";
 pub const HOST_OK: &[&str] =
     &["musicbrainz.org", "coverartarchive.org", "archive.org", "openlibrary.org", "graphql.anilist.co", "anilist.co"];
 pub const TETTO: usize = 25 * 1024 * 1024;

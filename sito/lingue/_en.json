@@ -125,7 +125,7 @@
    ]
   ],
   "v_h2": "The real window",
-  "v_sotto": "This is Master Organizer on Windows, in light and dark theme. The picture shows the Italian interface.",
+  "v_sotto": "The Master Organizer window on Windows, in seven looks. The pictures follow the light or dark theme of the site and show the Italian interface.",
   "v_alt": "The Master Organizer window on the Rename tab with eight photos in the preview",
   "sezioni": "Page sections",
   "d_h2": "Download",
@@ -187,9 +187,37 @@
    "It was written with <strong>Claude</strong>, Anthropic's AI model.",
    "Media tab data: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. This product uses the TMDB API but is not endorsed or certified by TMDB."
   ],
-  "l_vecchia": "Linux is currently at version {v}: the Media tab will follow."
+  "l_vecchia": "Linux is currently at version {v}: the Media tab will follow.",
+  "d_github": "Or download from GitHub",
+  "cap": [
+   "Rename: eight photos with messy names and, next to each, its new name. Nothing changes until you confirm.",
+   "Disk: the space map, one block per file sized by its weight, with the folder tree below.",
+   "The Home screen, with every section, in the “{a}” look."
+  ],
+  "carte": [
+   "What each section does: rename, duplicates, cleanup, media and more.",
+   "The rules that protect your files.",
+   "The real window, in every look.",
+   "Windows, Linux and macOS: pick your file.",
+   "How to set up a freshly installed PC.",
+   "What changes in each version.",
+   "Public code and licence.",
+   "The guide to every section."
+  ],
+  "aspetti": [
+   "Liquid glass",
+   "Classic",
+   "Ocean",
+   "Sunset",
+   "Forest",
+   "Lavender",
+   "High contrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "New website address: master-organizer.multiutility.space, used for the new-version notice and updates. If you have 0.15.0 or earlier, install this version by hand, just once."
+  ],
   "0.15.0": [
    "One-click update: when a new version comes out, «Download and install» takes it from the same site, checks its digital signature and installs it (silent installer on Windows, AppImage replaced, .deb, .rpm and Arch packages with the system password, .dmg on a Mac). Only if you answer Yes.",
    "New Disk tab: a space map like WinDirStat, with the heaviest folders and files, extensions and the Recycle Bin; Installed programs can now uninstall too.",

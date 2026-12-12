@@ -4,7 +4,7 @@
 
 Master Organizer installs the apps you always use in one go and gathers in a single window the tools to rename, find duplicates, sort and clean up your folders. One file, nothing else to install. Windows, Linux and macOS, interface in 27 languages.
 
-Site: https://organizer.multiutility.space · Downloads: [Releases](../../releases)
+Site: https://master-organizer.multiutility.space · Downloads: [Releases](../../releases)
 
 Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.com/emilk/egui)). Versions up to 0.10 were written in Python: their sources are still in `strumenti/`, kept for reference.
 
@@ -121,7 +121,7 @@ Windows releases are to be signed through the free code signing program for open
 - Committers and reviewers: the members of this repository ([mawlll](https://github.com/mawlll)).
 - Approvers: the owner of this repository ([mawlll](https://github.com/mawlll)).
 
-Privacy: Master Organizer does not send any information to other networked systems unless you ask it to, for example when you install programs, download a tool or look up details in an online database. The only automatic connection is the new-version check: at most once a day it reads a small file from the website (`versione.json`), sends no data or identifier, and can be turned off in Settings. The website's privacy policy is at https://organizer.multiutility.space/privacy.html.
+Privacy: Master Organizer does not send any information to other networked systems unless you ask it to, for example when you install programs, download a tool or look up details in an online database. The only automatic connection is the new-version check: at most once a day it reads a small file from the website (`versione.json`), sends no data or identifier, and can be turned off in Settings. The website's privacy policy is at https://master-organizer.multiutility.space/privacy.html.
 
 ## Third-party software
 

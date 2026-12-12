@@ -14,8 +14,8 @@ import urllib.request
 
 from . import impostazioni
 
-INDIRIZZO = "https://organizer.multiutility.space/versione.json"
-PAGINA = "https://organizer.multiutility.space/"
+INDIRIZZO = "https://master-organizer.multiutility.space/versione.json"
+PAGINA = "https://master-organizer.multiutility.space/"
 TETTO = 4096
 OGNI = 24 * 3600
 VERSIONE_OK = re.compile(r"\d{1,3}\.\d{1,3}\.\d{1,3}")

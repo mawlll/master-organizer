@@ -19,7 +19,7 @@ from .raccolte import IMMAGINI, Elemento, _comicinfo, _copertina
 from .sicuro import cestino, metti_senza_sovrascrivere, rinomina_esclusiva
 from .lingua import T
 
-AGENTE = "Organizer/0.3 (https://organizer.multiutility.space)"     # chiesto da MusicBrainz: nessun dato personale
+AGENTE = "Organizer/0.3 (https://master-organizer.multiutility.space)"     # chiesto da MusicBrainz: nessun dato personale
 HOST_OK = ("musicbrainz.org", "coverartarchive.org", "archive.org", "openlibrary.org", "graphql.anilist.co",
            "anilist.co")
 TETTO = 25 * 1024 * 1024

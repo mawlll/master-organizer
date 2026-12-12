@@ -119,6 +119,12 @@ impl Disco {
     /// Rilegge i dischi del computer (all'apertura e con «Aggiorna dischi»).
     pub fn leggi_unita(&mut self) {
         self.unita = dc::unita();
+        // nelle schermate del sito i dischi veri di chi le scatta non si vedono
+        if cfg!(feature = "diagnostica")
+            && organizer_core::ambiente::variabile_piena("ORGANIZER_SCHERMATA_CARTELLA").is_some()
+        {
+            self.unita.clear();
+        }
         self.unita_lette = true;
     }
 

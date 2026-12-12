@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
-"""Tema chiaro e scuro della finestra, con la stessa palette del sito (organizer.multiutility.space).
+"""Tema chiaro e scuro della finestra, con la stessa palette del sito (master-organizer.multiutility.space).
 Base ttk 'clam' (l'unica che lascia colorare tutto); accento menta come i neon del sito.
 """
 import ctypes

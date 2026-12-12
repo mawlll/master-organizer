@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Oikea ikkuna",
-  "v_sotto": "Tältä Master Organizer näyttää Windowsissa, vaaleana ja tummana teemana. Kuvassa on italiankielinen käyttöliittymä.",
+  "v_sotto": "Master Organizerin ikkuna Windowsissa seitsemällä ulkoasulla. Kuvat seuraavat sivuston vaaleaa tai tummaa teemaa ja näyttävät italiankielisen käyttöliittymän.",
   "v_alt": "Master Organizer-ikkuna Nimeä uudelleen -välilehdellä, esikatselussa kahdeksan valokuvaa",
   "sezioni": "Sivun osiot",
   "d_h2": "Lataa",
@@ -187,9 +187,37 @@
   },
   "m_req": "Vaatii macOS 12 Montereyn tai uudemman. Avaa .dmg-tiedosto ja vedä Master Organizer Ohjelmat-kansioon.",
   "m_avv_t": "Ensimmäisellä käynnistyskerralla macOS voi ilmoittaa, ettei se voi vahvistaa kehittäjää.",
-  "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”."
+  "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”.",
+  "d_github": "Tai: lataa GitHubista",
+  "cap": [
+   "Nimeä uudelleen: kahdeksan sekavasti nimettyä kuvaa ja kunkin vieressä uusi nimi. Mikään ei muutu ennen vahvistusta.",
+   "Levy: tilakartta, jossa jokaisella tiedostolla on kokonsa mukainen lohko, ja alla kansiopuu.",
+   "Aloitusnäkymä kaikkine osioineen ulkoasulla ”{a}”."
+  ],
+  "carte": [
+   "Mitä kukin osio tekee: nimeäminen, kaksoiskappaleet, siivous, media ja muuta.",
+   "Säännöt, jotka suojaavat tiedostojasi.",
+   "Oikea ikkuna kaikilla ulkoasuilla.",
+   "Windows, Linux ja macOS: valitse tiedosto.",
+   "Näin valmistelet juuri asennetun tietokoneen.",
+   "Mitä kussakin versiossa muuttuu.",
+   "Julkinen koodi ja lisenssi.",
+   "Jokaisen osion opas."
+  ],
+  "aspetti": [
+   "Nestemäinen lasi",
+   "Perinteinen",
+   "Valtameri",
+   "Auringonlasku",
+   "Metsä",
+   "Laventeli",
+   "Korkea kontrasti"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Sivuston uusi osoite: master-organizer.multiutility.space, jota käytetään uuden version ilmoitukseen ja päivityksiin. Jos käytössäsi on 0.15.0 tai vanhempi, asenna tämä kerran käsin."
+  ],
   "0.15.0": [
    "Päivitys yhdellä napsautuksella: kun uusi versio julkaistaan, «Lataa ja asenna» hakee sen samalta sivustolta, tarkistaa digitaalisen allekirjoituksen ja asentaa sen (äänetön asennusohjelma Windowsissa, AppImage korvataan, .deb-, .rpm- ja Arch-paketit järjestelmän salasanalla, .dmg Macissa). Vain jos vastaat Kyllä.",
    "Uusi «Levy»-välilehti: tilan kartta WinDirStatin tapaan, raskaimmat kansiot ja tiedostot, tiedostopäätteet ja Roskakori; kohdassa «Asennetut ohjelmat» voi nyt myös poistaa asennuksen.",

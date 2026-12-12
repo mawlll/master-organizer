@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Tikras langas",
-  "v_sotto": "Taip atrodo Master Organizer sistemoje Windows, šviesia ir tamsia tema. Paveikslėlyje – itališka sąsaja.",
+  "v_sotto": "Master Organizer langas sistemoje Windows septyniomis išvaizdomis. Paveikslai prisitaiko prie šviesios ar tamsios svetainės temos ir rodo sąsają italų kalba.",
   "v_alt": "Master Organizer langas skirtuke Pervadinti su aštuoniomis nuotraukomis peržiūroje",
   "sezioni": "Puslapio skyriai",
   "d_h2": "Atsisiuntimas",
@@ -187,9 +187,37 @@
   },
   "m_req": "Reikia macOS 12 Monterey ar naujesnės. Atidarykite .dmg failą ir nutempkite Master Organizer į aplanką Programos.",
   "m_avv_t": "Pirmą kartą paleidus macOS gali pranešti, kad negali patikrinti kūrėjo.",
-  "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“."
+  "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“.",
+  "d_github": "Arba atsisiųskite iš GitHub",
+  "cap": [
+   "Pervadinimas: aštuonios nuotraukos netvarkingais pavadinimais ir šalia kiekvienos naujas pavadinimas. Niekas nepasikeis, kol nepatvirtinsite.",
+   "Diskas: vietos žemėlapis su bloku kiekvienam failui pagal jo dydį, o žemiau aplankų medis.",
+   "Pradžios ekranas su visais skyriais, išvaizda „{a}“."
+  ],
+  "carte": [
+   "Ką daro kiekvienas skyrius: pervadinimas, dublikatai, valymas, medija ir kita.",
+   "Taisyklės, saugančios jūsų failus.",
+   "Tikras langas visomis išvaizdomis.",
+   "Windows, Linux ir macOS: pasirinkite failą.",
+   "Kaip paruošti ką tik įdiegtą kompiuterį.",
+   "Kas keičiasi kiekvienoje versijoje.",
+   "Viešas kodas ir licencija.",
+   "Kiekvieno skyriaus vadovas."
+  ],
+  "aspetti": [
+   "Skystas stiklas",
+   "Klasikinis",
+   "Vandenynas",
+   "Saulėlydis",
+   "Miškas",
+   "Levanda",
+   "Didelis kontrastas"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Naujas svetainės adresas: master-organizer.multiutility.space, naudojamas pranešimui apie naują versiją ir atnaujinimui. Jei turite 0.15.0 ar senesnę, šią versiją vieną kartą įdiekite rankiniu būdu."
+  ],
   "0.15.0": [
    "Atnaujinimas vienu paspaudimu: kai išeina nauja versija, «Atsisiųsti ir įdiegti» ją paima iš tos pačios svetainės, patikrina skaitmeninį parašą ir įdiegia (tylusis diegimo įrankis sistemoje Windows, pakeista AppImage, paketai .deb, .rpm ir Arch su sistemos slaptažodžiu, .dmg sistemoje Mac). Tik jei atsakysi Taip.",
    "Naujas skirtukas Diskas: vietos žemėlapis kaip WinDirStat, su didžiausiais aplankais ir failais, plėtiniais ir Šiukšlinė; skiltyje «Įdiegtos programos» dabar galima ir pašalinti programas.",

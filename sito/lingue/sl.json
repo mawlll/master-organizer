@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "Pravo okno",
-  "v_sotto": "To je Master Organizer v Windows, v svetli in temni temi. Slika prikazuje italijanski vmesnik.",
+  "v_sotto": "Okno programa Master Organizer v sistemu Windows v sedmih videzih. Slike sledijo svetli ali temni temi spletišča in prikazujejo italijanski vmesnik.",
   "v_alt": "Okno programa Master Organizer na zavihku Preimenuj z osmimi fotografijami v predogledu",
   "sezioni": "Razdelki strani",
   "d_h2": "Prenos",
@@ -187,9 +187,37 @@
   },
   "m_req": "Zahteva macOS 12 Monterey ali novejši. Odprite datoteko .dmg in povlecite Master Organizer v mapo Aplikacije.",
   "m_avv_t": "Ob prvem zagonu lahko macOS sporoči, da ne more preveriti razvijalca.",
-  "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“."
+  "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“.",
+  "d_github": "Ali: prenesi z GitHuba",
+  "cap": [
+   "Preimenovanje: osem fotografij z neurejenimi imeni in ob vsaki novo ime. Nič se ne spremeni, dokler ne potrdite.",
+   "Disk: zemljevid prostora z blokom za vsako datoteko glede na njeno velikost, spodaj drevo map.",
+   "Začetni zaslon z vsemi razdelki v videzu »{a}«."
+  ],
+  "carte": [
+   "Kaj počne vsak razdelek: preimenovanje, dvojniki, čiščenje, večpredstavnost in več.",
+   "Pravila, ki varujejo vaše datoteke.",
+   "Pravo okno v vseh videzih.",
+   "Windows, Linux in macOS: izberite datoteko.",
+   "Kako pripraviti sveže nameščen računalnik.",
+   "Kaj se spremeni v vsaki različici.",
+   "Javna koda in licenca.",
+   "Vodnik po vsakem razdelku."
+  ],
+  "aspetti": [
+   "Tekoče steklo",
+   "Klasičen",
+   "Ocean",
+   "Sončni zahod",
+   "Gozd",
+   "Sivka",
+   "Visok kontrast"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nov naslov spletišča: master-organizer.multiutility.space, za obvestilo o novi različici in za posodobitve. Če imate 0.15.0 ali starejšo, to različico enkrat namestite ročno."
+  ],
   "0.15.0": [
    "Posodobitev z enim klikom: ko izide nova različica, jo «Prenesi in namesti» vzame z istega spletnega mesta, preveri digitalni podpis in jo namesti (tihi namestitveni program v sistemu Windows, zamenjana AppImage, paketi .deb, .rpm in Arch s sistemskim geslom, .dmg v sistemu Mac). Samo če odgovoriš z Da.",
    "Nov zavihek Disk: zemljevid prostora kot WinDirStat, z največjimi mapami in datotekami, končnicami in Košem; v «Nameščeni programi» je zdaj mogoče tudi odstranjevati.",

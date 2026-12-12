@@ -122,7 +122,7 @@
    ]
   ],
   "v_h2": "La ventana real",
-  "v_sotto": "Este es Master Organizer en Windows, con tema claro y oscuro. La imagen muestra la interfaz en italiano.",
+  "v_sotto": "La ventana de Master Organizer en Windows, con siete estilos. Las imágenes siguen el tema claro u oscuro del sitio y muestran la interfaz en italiano.",
   "v_alt": "La ventana de Master Organizer en la pestaña Renombrar con ocho fotos en la vista previa",
   "sezioni": "Secciones de la página",
   "d_h2": "Descarga",
@@ -187,9 +187,37 @@
   },
   "m_req": "Requiere macOS 12 Monterey o posterior. Abre el archivo .dmg y arrastra Master Organizer a la carpeta Aplicaciones.",
   "m_avv_t": "La primera vez que lo abres, macOS puede decir que no puede verificar al desarrollador.",
-  "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente»."
+  "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente».",
+  "d_github": "O bien: descargar desde GitHub",
+  "cap": [
+   "Renombrar: ocho fotos con nombres desordenados y, al lado, el nombre nuevo de cada una. Nada cambia hasta que confirmes.",
+   "Disco: el mapa del espacio, con un bloque por archivo según su peso, y debajo el árbol de carpetas.",
+   "La pantalla de inicio, con todas las secciones, en el estilo «{a}»."
+  ],
+  "carte": [
+   "Qué hace cada sección: renombrar, duplicados, limpieza, multimedia y más.",
+   "Las reglas que protegen tus archivos.",
+   "La ventana real, en todos los estilos.",
+   "Windows, Linux y macOS: elige tu archivo.",
+   "Cómo preparar un PC recién instalado.",
+   "Qué cambia en cada versión.",
+   "Código público y licencia.",
+   "La guía de cada sección."
+  ],
+  "aspetti": [
+   "Cristal líquido",
+   "Clásico",
+   "Océano",
+   "Atardecer",
+   "Bosque",
+   "Lavanda",
+   "Contraste alto"
+  ]
  },
  "novita": {
+  "0.15.1": [
+   "Nueva dirección del sitio: master-organizer.multiutility.space, usada para el aviso de versión nueva y para actualizar. Si tienes la 0.15.0 o una anterior, instala esta a mano una sola vez."
+  ],
   "0.15.0": [
    "Actualización con un clic: cuando sale una versión nueva, «Descargar e instalar» la toma del mismo sitio, comprueba la firma digital y la instala (instalador silencioso en Windows, AppImage sustituida, paquetes .deb, .rpm y Arch con la contraseña del sistema, .dmg en Mac). Solo si respondes Sí.",
    "Nueva pestaña Disco: el mapa del espacio como WinDirStat, con las carpetas y archivos más pesados, las extensiones y la Papelera de reciclaje; en Programas instalados ahora también se puede desinstalar.",

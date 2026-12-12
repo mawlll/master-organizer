@@ -82,7 +82,7 @@ pub const INFORMAZIONI: &str = concat!(
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle ",
     "Impostazioni. Scarica e installa una versione nuova solo se rispondi Sì, dallo stesso sito, e solo se la firma digitale del file torna.\n\n",
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
-    "Informativa completa: https://organizer.multiutility.space/privacy.html"
+    "Informativa completa: https://master-organizer.multiutility.space/privacy.html"
 );
 
 /// Il titolo della finestra.

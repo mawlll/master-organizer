@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use organizer_core::prova::Prova;
 use serde_json::Value;
 
-use crate::genera::{QUALI, Quale, Sito, escape, formatta};
+use crate::genera::{PAGINE, QUALI, Quale, Sito, escape, formatta};
 use crate::lingue_sito::{self, LINGUE, controlla};
 
 /// sito/lingue del progetto (solo lettura): None se la cartella non c'e' (come skipUnless di Python).
@@ -147,8 +147,24 @@ fn test_pagine_di_ogni_lingua() {
         for resto in ["{v}", "{p}", "{f}", "[[", "None"] {
             assert!(!pg.contains(resto), "{codice}: {resto}");
         }
-        // la documentazione: dalla pagina principale e dal piede; il menu porta alla stessa pagina
-        assert_eq!(pg.matches(&format!("href=\"{}docs.html\"", l.casa)).count(), 2, "{codice}");
+        // la documentazione: dal menu laterale, dalla carta in pagina principale e dal piede
+        assert_eq!(pg.matches(&format!("href=\"{}docs.html\"", l.casa)).count(), 3, "{codice}");
+        // ogni pagina e' raggiungibile dal menu e dalla principale, e il menu dice dove si e'
+        for file in PAGINE {
+            assert!(pg.matches(&format!("href=\"{}{file}\"", l.casa)).count() >= 2, "{codice} {file}");
+            let ps = sito.pagina_sezione(l, file).unwrap();
+            assert!(ps.contains("<details class=\"menu\">"), "{codice} {file}");
+            assert!(ps.contains(&format!("href=\"{}{file}\" aria-current=\"page\"", l.casa)), "{codice} {file}");
+            assert_eq!(ps.matches("<li><a href=\"/").count(), 27, "{codice} {file}");
+            for resto in ["{v}", "{p}", "{f}", "{a}", "[[", "None"] {
+                assert!(!ps.contains(resto), "{codice} {file}: {resto}");
+            }
+        }
+        // schermate: ognuna con la sua didascalia; download: anche la via di GitHub
+        let ps = sito.pagina_sezione(l, "screenshots.html").unwrap();
+        assert_eq!(ps.matches("<figcaption>").count(), 9, "{codice}");
+        let pd_ = sito.pagina_sezione(l, "download.html").unwrap();
+        assert!(pd_.contains("/releases/latest\" rel=\"noopener\">"), "{codice}");
         let pd = sito.pagina_doc(l).unwrap();
         assert!(pd.contains(&format!("<html lang=\"{attr}\">")), "{codice}");
         assert_eq!(pd.matches("<li><a href=\"/").count(), 27);
@@ -194,23 +210,26 @@ fn sito_generato_con_tutti_i_sistemi() {
     let uscita = p.t.join("pubblico");
     let mut scritti = Vec::new();
     let fatti = sito.genera(&uscita, &mut |f| scritti.push(f.to_path_buf())).unwrap();
-    assert_eq!(fatti.len(), 1 + 27 * 4);
+    assert_eq!(fatti.len(), 1 + 27 * 11);
     assert_eq!(scritti, fatti);
     for (codice, _) in LINGUE {
         let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };
         let pg = fs::read_to_string(dir.join("index.html")).unwrap();
-        // pulsante: Windows, e per anima.js Linux (AppImage) e Mac
-        assert!(pg.contains("<a class=\"bottone\" href=\"#download\">") && pg.contains("id=\"windows\"") && pg.contains(&format!("href=\"/download/Organizer-{v}.exe\" download>")), "{codice}");
+        // pulsante della principale: porta alla pagina dei download; anima.js mostra la nota del sistema
+        let casa = &sito.lingua(codice).unwrap().casa;
+        assert!(pg.contains(&format!("<a class=\"bottone\" href=\"{casa}download.html\">")), "{codice}");
         assert!(pg.contains("data-os=\"win\""));
         assert!(pg.contains("data-os=\"linux\" hidden"));
         assert!(pg.contains("data-os=\"mac\" hidden"));
-        assert!(pg.contains("id=\"linux\"") && pg.contains("id=\"macos\""));
-        assert!(pg.contains(&format!("sudo apt install ./organizer_{v}_amd64.deb")));
-        assert!(pg.contains(&format!("Organizer-{v}-setup.exe")));
+        let sc = fs::read_to_string(dir.join("download.html")).unwrap();
+        assert!(sc.contains("id=\"windows\"") && sc.contains(&format!("href=\"/download/Organizer-{v}.exe\" download>")), "{codice}");
+        assert!(sc.contains("id=\"linux\"") && sc.contains("id=\"macos\""));
+        assert!(sc.contains(&format!("sudo apt install ./organizer_{v}_amd64.deb")));
+        assert!(sc.contains(&format!("Organizer-{v}-setup.exe")));
         // link fra lingue: ogni altra lingua, e dalla pagina legale la stessa pagina legale
         for (altro, _) in LINGUE {
             let dir_altro = if *altro == "it" { String::new() } else { format!("{altro}/") };
-            assert!(pg.contains(&format!("href=\"https://organizer.multiutility.space/{dir_altro}\"")));
+            assert!(pg.contains(&format!("href=\"https://master-organizer.multiutility.space/{dir_altro}\"")));
             assert!(pg.contains(&format!("<li><a href=\"/{dir_altro}\"")));
         }
         let l = sito.lingua(codice).unwrap();
@@ -230,8 +249,9 @@ fn linux_vecchio_e_niente_mac() {
     let Some(sito) = carica_vero(&p, &[("Organizer-0.9.0-linux-x86_64", 19_819_344)]) else { return };
     let l = sito.lingua("it").unwrap();
     let pg = sito.pagina(l).unwrap();
-    assert!(pg.contains("Per Linux è disponibile la versione 0.9.0: la scheda Media arriverà in seguito."));
-    assert!(!pg.contains("data-linux") && !pg.contains("id=\"macos\"") && !pg.contains("nota anche"));
+    let sc = sito.pagina_sezione(l, "download.html").unwrap();
+    assert!(sc.contains("Per Linux è disponibile la versione 0.9.0: la scheda Media arriverà in seguito."));
+    assert!(!sc.contains("id=\"macos\"") && !pg.contains("nota anche"));
     assert!(pg.contains("<span class=\"nota\" data-os=\"win\">Windows 10 e 11 a 64 bit · 61,4 MB ·"));
     let vj = sito.versione_json().unwrap();
     assert_eq!(
@@ -259,10 +279,12 @@ fn solo_l_ultima_versione_scaricabile() {
     let Some(lingue) = lingue_vere() else { return };
     let sito = Sito::carica(&lingue, &d).unwrap();
     for (codice, _) in LINGUE {
-        let pg = sito.pagina(sito.lingua(codice).unwrap()).unwrap();
+        let l = sito.lingua(codice).unwrap();
+        let pg = sito.pagina_sezione(l, "download.html").unwrap();
         assert!(pg.contains(&format!("href=\"/download/{nome}\" download>")), "{codice}");
         assert!(!pg.contains(&format!("Organizer-{vecchia}.exe")), "{codice}: versione vecchia ancora scaricabile");
-        assert!(pg.contains(&format!("<h3>{vecchia} · ")), "{codice}: le novita' della versione vecchia restano");
+        let nv = sito.pagina_sezione(l, "news.html").unwrap();
+        assert!(nv.contains(&format!("<h3>{vecchia} · ")), "{codice}: le novita' della versione vecchia restano");
     }
 }
 
@@ -365,6 +387,6 @@ fn i_file_si_chiamano_master_organizer_e_il_nome_vecchio_resta_valido() {
     scrivi(&format!("Master-Organizer-{v}-setup.exe"), 5);
     assert_eq!(sito.dati_file(&v).unwrap().0, format!("Master-Organizer-{v}-portable.exe"));
     assert_eq!(sito.file_mac(&v).unwrap()[0].1, format!("Master-Organizer-{v}-macos-arm64.dmg"));
-    let pg = sito.pagina(sito.lingua("en").unwrap()).unwrap();
+    let pg = sito.pagina_sezione(sito.lingua("en").unwrap(), "download.html").unwrap();
     assert!(pg.contains(&format!("Master-Organizer-{v}-setup.exe")));
 }

@@ -40,31 +40,11 @@
     b.title = testo;
   }
 
-  // barra sezioni: evidenzia quella che si sta leggendo e la tiene in vista
-  function seguiSezioni() {
-    var barra = document.querySelector(".sezioni .giro");
-    if (!barra) return;
-    var voci = Array.prototype.slice.call(barra.querySelectorAll("a"));
-    var attiva = null;
-    function aggiorna() {
-      var scelta = null;
-      voci.forEach(function (a) {
-        var s = document.getElementById(a.getAttribute("href").slice(1));
-        if (s && s.getBoundingClientRect().top <= 140) scelta = a;
-      });
-      // in fondo alla pagina l'ultima sezione puo' non arrivare mai in cima
-      if (window.innerHeight + window.scrollY >= radice.scrollHeight - 2) scelta = voci[voci.length - 1];
-      if (scelta === attiva) return;
-      if (attiva) attiva.removeAttribute("aria-current");
-      attiva = scelta;
-      if (!attiva) return;
-      attiva.setAttribute("aria-current", "true");
-      barra.scrollLeft = attiva.offsetLeft - (barra.clientWidth - attiva.offsetWidth) / 2;
-    }
-    window.addEventListener("scroll", aggiorna, { passive: true });
-    window.addEventListener("resize", aggiorna);
-    aggiorna();
-  }
+  // menu laterale: Esc lo chiude (il resto lo fa <details>)
+  document.addEventListener("keydown", function (e) {
+    var m = e.key === "Escape" && document.querySelector(".menu[open]");
+    if (m) { m.open = false; m.querySelector("summary").focus(); }
+  });
 
   // pulsante di download sul sistema di chi visita: Linux = AppImage, Mac = sezione macOS (due .dmg);
   // telefoni e sistemi non riconosciuti: resta Windows, con gli altri sistemi elencati sotto
@@ -86,7 +66,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.querySelector(".tema");
     if (b) { b.hidden = false; b.addEventListener("click", cambiaTema); aggiornaBottone(); }
-    seguiSezioni();
     pulsanteGiusto();
     if (!radice.classList.contains("js")) return;
 
@@ -102,7 +81,7 @@
 
     var scelti = document.querySelectorAll(
       ".apertura h1, .apertura p, .azioni, .anteprima, section h2, section .sotto, .novita h3, h3.linux, .comandi," +
-      " .scheda, .regole li, .vera, .scarica, .requisiti, .avviso, ol.passi li, .novita ul"
+      " .scheda, .regole li, .galleria figure, .scarica, .requisiti, .avviso, ol.passi li, .novita ul"
     );
     var guarda = new IntersectionObserver(function (voci) {
       voci.forEach(function (v) { v.target.classList.toggle("visibile", v.isIntersecting); });
