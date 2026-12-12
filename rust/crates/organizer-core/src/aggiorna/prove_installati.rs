@@ -267,7 +267,7 @@ fn installati_apt_pacman_brew() {
 #[test]
 fn installati_errori() {
     let p = Prova::nuova();
-    assert_eq!(installati("dnf").unwrap_err().to_string(), "sistema non supportato");
+    assert_eq!(installati("apk").unwrap_err().to_string(), "sistema non supportato");
     p.innesta("pacchetti_linux.brew", None::<String>);
     assert_eq!(installati("brew").unwrap_err().to_string(), "Homebrew non c'è su questo Mac");
     let manca: EseguiFinto = Arc::new(|_, _| Err(io::Error::from(io::ErrorKind::NotFound)));
@@ -293,7 +293,7 @@ fn comandi_per_aggiornare_tutto() {
     assert_eq!(comando_tutto("pacman", Some(true)).unwrap(), ["pacman", "-Syu", "--noconfirm"]);
     p.innesta("pacchetti_linux.brew", Some("/usr/local/bin/brew".to_string()));
     assert_eq!(comando_tutto("brew", None).unwrap(), ["/usr/local/bin/brew", "upgrade"]);
-    assert_eq!(comando_tutto("dnf", None).unwrap_err().to_string(), "sistema non supportato");
+    assert_eq!(comando_tutto("apk", None).unwrap_err().to_string(), "sistema non supportato");
 }
 
 #[test]
@@ -317,7 +317,7 @@ fn disinstallare_solo_id_validi() {
     assert_eq!(comando_rimuovi("pacman", &["vlc"], Some(true)).unwrap(), ["pacman", "-R", "--noconfirm", "vlc"]);
     p.innesta("pacchetti_linux.brew", Some("/opt/homebrew/bin/brew".to_string()));
     assert_eq!(comando_rimuovi("brew", &["wget"], None).unwrap(), ["/opt/homebrew/bin/brew", "uninstall", "wget"]);
-    assert_eq!(comando_rimuovi("dnf", &["x"], None).unwrap_err().to_string(), "sistema non supportato");
+    assert_eq!(comando_rimuovi("apk", &["x"], None).unwrap_err().to_string(), "sistema non supportato");
 }
 
 #[test]
@@ -386,4 +386,36 @@ fn i_pacchetti_del_sistema_non_si_tolgono() {
     assert!(comando_rimuovi("apt", &["vlc"], Some(true)).is_ok());
     // il multiarch conta come il suo pacchetto
     assert_eq!(analizza_simulazione_apt("Remv libfoo:i386 [1.0]\nRemv vlc [3]\n"), ["libfoo", "vlc"]);
+}
+
+#[test]
+fn installati_con_dnf_e_zypper() {
+    let p = Prova::nuova();
+    p.innesta("pacchetti_linux.os_release", "ID=opensuse-leap\n".to_string());
+    let finto: EseguiFinto = Arc::new(|c: &[String], _| {
+        let out = match (c[0].as_str(), c.get(1).map(String::as_str), c.get(2).map(String::as_str)) {
+            ("rpm", ..) => "MozillaFirefox\t140.0-1\nlibfoo1\t1.0-1\ngpg-pubkey\t3dbdc284-53674dd4\n",
+            ("cat", ..) => "# AutoInstalled\nlibfoo1\n",
+            ("dnf", _, Some("repoquery")) => "MozillaFirefox\n",
+            ("dnf", _, Some("check-update")) => "MozillaFirefox.x86_64 141.0-1 updates\n",
+            _ => "v | Main | MozillaFirefox | 140.0-1 | 141.0-1 | x86_64\n",
+        };
+        Ok(Uscita { codice: Some(0), out: out.to_string(), err: String::new() })
+    });
+    p.innesta("processo.esegui", finto);
+    for fam in ["dnf", "zypper"] {
+        let v = installati(fam).unwrap();
+        assert_eq!(v.len(), 1, "{fam}: {v:?}");
+        assert_eq!((v[0].id.as_str(), v[0].nuova.as_deref()), ("MozillaFirefox", Some("141.0-1")));
+        assert!(v[0].rimovibile && v[0].aggiornabile);
+        assert_eq!(comando_rimuovi(fam, &["MozillaFirefox"], Some(true)).unwrap(), ["rpm", "-e", "--", "MozillaFirefox"]);
+    }
+    assert_eq!(comando_tutto("dnf", Some(true)).unwrap(), ["dnf", "upgrade", "-y"]);
+    assert_eq!(comando_tutto("zypper", Some(true)).unwrap(), ["zypper", "--non-interactive", "update"]);
+    p.innesta("pacchetti_linux.os_release", "ID=opensuse-tumbleweed\n".to_string());
+    assert_eq!(comando_tutto("zypper", Some(true)).unwrap(), ["zypper", "--non-interactive", "dup"]);
+    for critico_ in ["kernel-default", "zypper", "rpm"] {
+        assert!(comando_rimuovi("zypper", &[critico_], Some(true)).is_err(), "{critico_}");
+    }
+    assert!(comando_rimuovi("zypper", &["a;b"], Some(true)).is_err());
 }

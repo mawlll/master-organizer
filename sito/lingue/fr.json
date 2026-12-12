@@ -29,7 +29,7 @@
   "f_sotto": "Chaque section montre d'abord ce qu'elle va faire. Seul ce que vous laissez coché est exécuté.",
   "prog": [
    "Applications",
-   "Écrivez une fois votre liste d'applications ; sur chaque nouveau PC, elle les installe toutes (winget sous Windows, apt ou pacman sous Linux, Homebrew sur Mac), en silence, en sautant celles qui sont déjà là. La liste reste à côté de l'exe et sert pour tous vos futurs PC. Ensuite, elle cherche les mises à jour, met à jour celles que vous cochez et désinstalle celles que vous n'utilisez plus."
+   "Écrivez une fois votre liste d'applications ; sur chaque nouveau PC, elle les installe toutes (winget sous Windows, apt, dnf, zypper ou pacman sous Linux, Homebrew sur Mac), en silence, en sautant celles qui sont déjà là. La liste reste à côté de l'exe et sert pour tous vos futurs PC. Ensuite, elle cherche les mises à jour, met à jour celles que vous cochez et désinstalle celles que vous n'utilisez plus."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "actuelle",
   "l_h3": "Linux",
-  "l_sotto": "La même fenêtre sur Ubuntu, Debian et Arch. L'onglet Programmes installe avec apt ou pacman.",
+  "l_sotto": "La même fenêtre sur Ubuntu, Debian, Fedora, openSUSE et Arch. L'onglet Programmes installe avec apt, dnf, zypper ou pacman.",
   "l_col": [
    "Fichier",
    "Pour",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL et openSUSE : les onglets Programmes et Programmes installés fonctionnent avec dnf et zypper.",
+   "Linux : Master Organizer peut se ranger dans la zone de notification (KDE, XFCE, Cinnamon ; GNOME a besoin de l'extension AppIndicator).",
+   "openSUSE : le paquet .rpm s'installe et se met désormais à jour.",
+   "Corrigé : avec la fenêtre réduite, la surveillance de dossiers et la zone de notification s'arrêtaient.",
+   "Fermer pendant une tâche demande désormais confirmation.",
+   "Corrigé des cas où Doublons, archives tar, miroir et Renommer pouvaient perdre un fichier ou l'annulation."
+  ],
   "0.15.1": [
    "Nouvelle adresse du site : master-organizer.multiutility.space, utilisée pour l’avis de nouvelle version et les mises à jour. Avec la 0.15.0 ou antérieure, installez cette version à la main, une seule fois."
   ],
@@ -387,7 +395,7 @@
      "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
      [
       "avis de nouvelle version : au plus une fois par jour, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
-      "section Applications : winget (Microsoft) ou apt/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
+      "section Applications : winget (Microsoft) ou apt/dnf/zypper/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
       "section Médias, détails et visuels, quand vous le demandez : le titre et l'auteur recherchés, avec votre adresse IP, parviennent à TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, chacun selon sa propre politique de confidentialité ; certains sont hors de l'Union européenne."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>compresse chaque sous-dossier dans un zip</strong> : chaque sous-dossier direct devient « nom.zip » à côté de lui. Le zip qui vient d'être écrit est relu pour le vérifier."
      ],
      "Formats : zip, cbz et tar (aussi .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) s'ouvrent toujours. 7z, rar et cbr demandent 7-Zip ; si 7-Zip manque, les fichiers rar s'ouvrent aussi avec UnRAR ou le Rar de WinRAR. Seul le zip est créé.",
-     "La ligne au-dessus du tableau dit si 7-Zip a été trouvé. Les boutons <strong>Installer 7-Zip</strong> ou <strong>Mettre à jour 7-Zip</strong> et <strong>Installer WinRAR</strong> ou <strong>Mettre à jour WinRAR</strong> montrent la commande et demandent une confirmation avant de la lancer : winget sous Windows, Homebrew sur Mac, apt ou pacman sous Linux. WinRAR n'existe pas sous Linux : le 7-Zip des distributions ouvre déjà les fichiers rar.",
+     "La ligne au-dessus du tableau dit si 7-Zip a été trouvé. Les boutons <strong>Installer 7-Zip</strong> ou <strong>Mettre à jour 7-Zip</strong> et <strong>Installer WinRAR</strong> ou <strong>Mettre à jour WinRAR</strong> montrent la commande et demandent une confirmation avant de la lancer : winget sous Windows, Homebrew sur Mac, apt, dnf, zypper ou pacman sous Linux. WinRAR n'existe pas sous Linux : le 7-Zip des distributions ouvre déjà les fichiers rar.",
      "<strong>Aperçu</strong> lit chaque archive en entier et vérifie son contenu ; les lignes avec un problème restent bloquées. <strong>Exécuter sur les cochés</strong> extrait ou compresse. Avec <strong>original dans la Corbeille, seulement en cas de réussite</strong>, les archives extraites correctement (ou les dossiers compressés correctement) vont dans la Corbeille et se récupèrent depuis le Journal ; les dossiers et les zip créés, en revanche, ne s'annulent pas depuis le Journal.",
      "Règles de sécurité : l'extraction se fait dans un dossier temporaire qui ne prend son vrai nom qu'à la fin ; rien n'est écrit par-dessus des fichiers existants ; les chemins qui sortiraient du dossier de destination et les liens sont refusés ou sautés ; si le contenu déclaré, plus une marge de 200 Mo, ne tient pas dans l'espace libre du disque, l'archive n'est pas extraite. Les archives protégées par mot de passe ne s'ouvrent pas : elles apparaissent comme « abîmé ou avec mot de passe »."
     ]
@@ -783,7 +791,7 @@
       "<strong>compresser les PDF</strong> : réduit la taille des PDF avec Ghostscript. <strong>qualité</strong> : screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Le résultat n'est gardé que s'il est plus petit, s'ouvre et a le même nombre de pages ; sinon l'original reste tel quel. <strong>résultat</strong> : <strong>ajoute x_compressed.pdf à côté</strong> (nouveau fichier à côté, jamais par-dessus un autre) ou <strong>remplacer (original à la Corbeille)</strong>. Les fichiers qui ont déjà « _compressed » dans le nom sont sautés ;",
       "<strong>dossiers en bandes dessinées .cbz</strong> : chaque sous-dossier devient un fichier .cbz à côté de lui, avec les images mises dedans sans les recompresser. L'archive est vérifiée avant d'être gardée. Avec <strong>dossier à la Corbeille après vérification de l'archive</strong>, le dossier va dans la Corbeille."
      ],
-     "Si Ghostscript manque, la section le dit et propose <strong>Installer Ghostscript</strong> (winget sous Windows, Homebrew sur Mac, apt ou pacman sous Linux)."
+     "Si Ghostscript manque, la section le dit et propose <strong>Installer Ghostscript</strong> (winget sous Windows, Homebrew sur Mac, apt, dnf, zypper ou pacman sous Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Installe d'un coup les programmes que vous utilisez, par exemple sur un ordinateur fraîchement préparé. Vous écrivez la liste une seule fois : <strong>Ouvrir la liste</strong> ouvre le fichier de la liste (et le crée s'il manque), <strong>Recharger</strong> le relit. Au départ, la liste est vide.",
      [
       "Windows : on utilise winget. La liste se trouve à côté du programme et chaque entrée demande l'id winget, que vous trouvez avec la commande winget search suivie du nom. Windows ne demande les droits d'administrateur qu'une fois. Si winget manque, le programme essaie de l'installer depuis Microsoft. Les programmes déjà installés sont sautés ;",
-      "Linux : apt (Ubuntu, Debian et dérivées) ou pacman (Arch et dérivées). Le mot de passe est demandé avec pkexec, qui doit être installé ;",
+      "Linux : apt (Ubuntu, Debian et dérivées), dnf (Fedora), zypper (openSUSE) ou pacman (Arch et dérivées). Le mot de passe est demandé avec pkexec, qui doit être installé ;",
       "macOS : Homebrew, qui doit être installé (brew.sh). Il ne demande pas le mot de passe."
      ],
      "<strong>Test (n'installe pas)</strong> montre ce qu'il ferait sans rien installer. <strong>Installer les cochés</strong> installe. <strong>Rechercher des mises à jour</strong> et <strong>Mettre à jour les cochés</strong> mettent à jour les programmes de la liste. Sous Arch, la mise à jour couvre toujours tout le système d'un coup, et le programme en avertit."
@@ -801,7 +809,7 @@
    [
     "Programmes installés",
     [
-     "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Le contrôle démarre tout seul la première fois que vous ouvrez la section ; <strong>Vérifier les mises à jour</strong> le relance.",
+     "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt, dnf, zypper ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Le contrôle démarre tout seul la première fois que vous ouvrez la section ; <strong>Vérifier les mises à jour</strong> le relance.",
      "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Sous Windows, la mise à jour s'ouvre dans une fenêtre séparée. À la fin, la liste est relue.",
      "<strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.",
      "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>."
@@ -852,7 +860,7 @@
       "macOS : ~/Library/Application Support/organizer ;",
       "Linux : ~/.local/share/organizer (ou le dossier indiqué par XDG_DATA_HOME)."
      ],
-     "Vie privée : pas de compte et pas de télémétrie. Le programme ne va sur internet que quand vous le demandez : winget, apt, pacman ou Homebrew pour installer, les téléchargements de FFmpeg et ab-av1 depuis GitHub, et les services de Médias (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), qui reçoivent le titre cherché et votre adresse IP. De lui-même, au plus une fois par jour, il lit sur le site de Master Organizer le numéro de la dernière version : le site reçoit votre adresse IP et la version que vous utilisez. Cela se désactive dans les Paramètres.",
+     "Vie privée : pas de compte et pas de télémétrie. Le programme ne va sur internet que quand vous le demandez : winget, apt, dnf, zypper, pacman ou Homebrew pour installer, les téléchargements de FFmpeg et ab-av1 depuis GitHub, et les services de Médias (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), qui reçoivent le titre cherché et votre adresse IP. De lui-même, au plus une fois par jour, il lit sur le site de Master Organizer le numéro de la dernière version : le site reçoit votre adresse IP et la version que vous utilisez. Cela se désactive dans les Paramètres.",
      "Quand une nouvelle version sort, un bouton « Version … disponible » apparaît dans la barre du bas. Si cette installation sait se mettre à jour toute seule (installateur ou fichier unique de Windows, AppImage, fichier unique de Linux, paquet .deb, Arch ou .rpm, application du Mac), le programme demande « La télécharger et l'installer maintenant ? » : avec « Oui », il télécharge le fichier depuis ce site, vérifie son empreinte SHA-256 et sa signature numérique (Ed25519, avec la clé publique intégrée au programme) et, si l'une ne correspond pas, il le supprime et ne l'ouvre jamais. Ensuite il installe : l'installateur de Windows se ferme et se rouvre tout seul, le fichier unique et l'AppImage sont remplacés, les paquets Linux demandent le mot de passe au système (pkexec), l'application du Mac est remplacée dans Applications. Dans Docker il n'y a pas de mise à jour : on télécharge la nouvelle image. Là où ce n'est pas prévu, il montre l'empreinte SHA-256 et ouvre la page de téléchargement.",
      "Master Organizer est un logiciel libre (GPL-3.0-or-later), fourni tel quel et sans garantie. Gardez une sauvegarde des fichiers importants, vérifiez l'aperçu et utilisez-le seulement sur des fichiers que vous avez le droit de gérer."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+) : convertit vidéo et audio. Sous Windows et Linux, <strong>Installer FFmpeg</strong> télécharge la version GPL de BtbN/FFmpeg-Builds depuis GitHub, vérifie son empreinte SHA-256 et la met dans les données du programme ; sur Mac, il utilise Homebrew. Un FFmpeg déjà présent sur le système fonctionne aussi. <strong>Vérifier seul les mises à jour une fois par jour</strong> vaut pour celui installé par Master Organizer ;",
       "ab-av1 (MIT) : qualité automatique avec VMAF et recherche de la taille maximale. Sous Windows et Linux (64 bits Intel/AMD), il est téléchargé depuis GitHub avec un contrôle SHA-256 ; sur Mac et sur les ordinateurs ARM, il est installé avec Homebrew ;",
-      "MKVToolNix (GPL-2.0) : mkvmerge pour « MKV sans réencodage ». winget sous Windows, Homebrew sur Mac, apt ou pacman sous Linux. Le bouton apparaît avec ce format ;",
-      "7-Zip (LGPL-2.1 + unRAR) : ouvre 7z et rar dans Archives. winget, Homebrew, apt (p7zip-full) ou pacman (p7zip) ;",
+      "MKVToolNix (GPL-2.0) : mkvmerge pour « MKV sans réencodage ». winget sous Windows, Homebrew sur Mac, apt, dnf, zypper ou pacman sous Linux. Le bouton apparaît avec ce format ;",
+      "7-Zip (LGPL-2.1 + unRAR) : ouvre 7z et rar dans Archives. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ou pacman (p7zip) ;",
       "WinRAR / UnRAR (propriétaire) : ouvre les fichiers rar quand 7-Zip manque. winget sous Windows, Homebrew sur Mac ; pas sous Linux ;",
-      "Ghostscript (AGPL-3.0) : compresse les PDF. winget, Homebrew, apt ou pacman ;",
+      "Ghostscript (AGPL-3.0) : compresse les PDF. winget, Homebrew, apt, dnf, zypper ou pacman ;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause) : utilisés pour les disques et les CD audio."
      ],
      "Sous macOS, Homebrew est nécessaire : s'il manque, le programme le dit (il s'installe depuis brew.sh). Sous Linux, l'installation demande le mot de passe avec pkexec. La liste avec les licences se trouve aussi dans <strong>Informations et licence</strong>, sous <strong>Programmes tiers et licences</strong>."

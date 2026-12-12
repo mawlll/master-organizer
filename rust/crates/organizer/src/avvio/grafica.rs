@@ -17,6 +17,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use eframe::egui_wgpu::{self, WgpuSetup, WgpuSetupCreateNew};
 use eframe::wgpu;
+#[cfg(target_os = "linux")]
+use organizer_core::impostazioni;
 use organizer_core::{ambiente, tf};
 
 use crate::app::{self, App};
@@ -115,6 +117,20 @@ pub fn opzioni(motore: Motore, nascosta: bool) -> eframe::NativeOptions {
         system_font_fallback: false,
         ..Default::default()
     };
+    // Linux: per andare nell'area di notifica la finestra deve potersi nascondere, e su Wayland non
+    // si puo': chi ha acceso l'opzione (o parte all'accensione) la apre con X11 (XWayland)
+    #[cfg(target_os = "linux")]
+    {
+        let voluta = nascosta || impostazioni::generale_si_no("vassoio");
+        let x11 = voluta && ambiente::variabile_piena("DISPLAY").is_some();
+        if x11 {
+            o.event_loop_builder = Some(Box::new(|b| {
+                use winit::platform::x11::EventLoopBuilderExtX11;
+                b.with_x11();
+            }));
+        }
+        crate::vassoio::imposta_nascondibile(x11 || ambiente::variabile_piena("WAYLAND_DISPLAY").is_none());
+    }
     let mut setup = WgpuSetupCreateNew::without_display_handle();
     setup.native_adapter_selector = Some(Arc::new(scegli_adattatore));
     o.wgpu_options.wgpu_setup = WgpuSetup::CreateNew(setup);

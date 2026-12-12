@@ -29,7 +29,7 @@
   "f_sotto": "Vsak razdelek najprej pokaže, kaj bo naredil. Opravi se samo tisto, kar pustite označeno.",
   "prog": [
    "Aplikacije",
-   "Seznam aplikacij napišite enkrat; na vsakem novem računalniku jih namesti vse (winget v Windows, apt ali pacman v Linuxu, Homebrew na Macu), tiho, in preskoči tiste, ki so že nameščene. Seznam ostane ob exe datoteki in služi za vsak naslednji računalnik. Pozneje išče posodobitve, posodobi tiste, ki jih označite, in odstrani tiste, ki jih ne uporabljate več."
+   "Seznam aplikacij napišite enkrat; na vsakem novem računalniku jih namesti vse (winget v Windows, apt, dnf, zypper ali pacman v Linuxu, Homebrew na Macu), tiho, in preskoči tiste, ki so že nameščene. Seznam ostane ob exe datoteki in služi za vsak naslednji računalnik. Pozneje išče posodobitve, posodobi tiste, ki jih označite, in odstrani tiste, ki jih ne uporabljate več."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "trenutna",
   "l_h3": "Linux",
-  "l_sotto": "Isto okno v Ubuntuju, Debianu in Archu. Zavihek Programi namešča z apt ali pacman.",
+  "l_sotto": "Isto okno v Ubuntuju, Debianu, Fedori, openSUSE in Archu. Zavihek Programi namešča z apt, dnf, zypper ali pacman.",
   "l_col": [
    "Datoteka",
    "Za",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL in openSUSE: zavihka Programi in Nameščeni programi delujeta z dnf in zypper.",
+   "Linux: Master Organizer se lahko skrije v obvestilno območje (KDE, XFCE, Cinnamon; GNOME potrebuje razširitev AppIndicator).",
+   "openSUSE: paket .rpm se zdaj namesti in posodobi.",
+   "Popravljeno: pri pomanjšanem oknu sta nadzor map in obvestilno območje nehala delovati.",
+   "Zapiranje med opravilom zdaj zahteva potrditev.",
+   "Popravljeni primeri, ko so Dvojniki, arhivi tar, zrcaljenje in Preimenovanje lahko izgubili datoteko ali razveljavitev."
+  ],
   "0.15.1": [
    "Nov naslov spletišča: master-organizer.multiutility.space, za obvestilo o novi različici in za posodobitve. Če imate 0.15.0 ali starejšo, to različico enkrat namestite ročno."
   ],
@@ -387,7 +395,7 @@
      "Program deluje na vašem računalniku: brez računa, brez telemetrije, upravljavcu se ne pošlje nič. Dnevniki razveljavitev in nastavitve (vključno z vašim ključem TMDB) ostanejo v vaši uporabniški mapi. S spletom se poveže samo v teh primerih:",
      [
       "obvestilo o novi različici: največ enkrat na dan program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
-      "razdelek Programi: winget (Microsoft) ali apt/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
+      "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
       "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>zapri vsako podmapo v zip</strong>: vsaka neposredna podmapa postane „ime.zip“ ob njej. Pravkar zapisani zip se znova prebere za preverjanje."
      ],
      "Oblike: zip, cbz in tar (tudi .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) se vedno odprejo. 7z, rar in cbr potrebujejo 7-Zip; če 7-Zip manjka, se datoteke rar odprejo tudi z UnRAR ali Rar iz WinRAR. Ustvari se samo zip.",
-     "Vrstica nad tabelo pove, ali je bil 7-Zip najden. Gumba <strong>Namesti 7-Zip</strong> ali <strong>Posodobi 7-Zip</strong> in <strong>Namesti WinRAR</strong> ali <strong>Posodobi WinRAR</strong> pokažeta ukaz in pred izvedbo prosita za potrditev: winget v Windows, Homebrew na Macu, apt ali pacman v Linuxu. Za Linux WinRAR ne obstaja: 7-Zip iz distribucij že odpira datoteke rar.",
+     "Vrstica nad tabelo pove, ali je bil 7-Zip najden. Gumba <strong>Namesti 7-Zip</strong> ali <strong>Posodobi 7-Zip</strong> in <strong>Namesti WinRAR</strong> ali <strong>Posodobi WinRAR</strong> pokažeta ukaz in pred izvedbo prosita za potrditev: winget v Windows, Homebrew na Macu, apt, dnf, zypper ali pacman v Linuxu. Za Linux WinRAR ne obstaja: 7-Zip iz distribucij že odpira datoteke rar.",
      "<strong>Predogled</strong> v celoti prebere vsak arhiv in preveri njegovo vsebino; vrstice s težavami ostanejo zaklenjene. <strong>Izvedi na označenih</strong> razpakira ali stisne. Z <strong>original v Koš, samo če uspe</strong> gredo pravilno razpakirani arhivi (ali pravilno stisnjene mape) v Koš in jih je mogoče obnoviti iz Dnevnika; ustvarjenih map in datotek zip pa ni mogoče razveljaviti iz Dnevnika.",
      "Varnostna pravila: razpakiranje gre v začasno mapo, ki dobi pravo ime šele na koncu; nič se ne zapiše čez obstoječe datoteke; poti, ki bi šle iz ciljne mape, in povezave se zavrnejo ali preskočijo; če navedena vsebina, skupaj z rezervo 200 MB, ne gre v prosti prostor na disku, se arhiv ne razpakira. Arhivi z geslom se ne odprejo: prikazani so kot „poškodovan ali zaščiten z geslom“."
     ]
@@ -783,7 +791,7 @@
       "<strong>stisni PDF</strong>: zmanjša velikost PDF-jev z Ghostscript. <strong>kakovost</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultat se obdrži samo, če je manjši, se odpre in ima isto število strani; sicer izvirnik ostane, kot je. <strong>rezultat</strong>: <strong>ob x_compressed.pdf</strong> (nova datoteka ob izvirniku, nikoli na mestu druge) ali <strong>zamenjaj (original v Koš)</strong>. Datoteke, ki že imajo „_compressed“ v imenu, se preskočijo;",
       "<strong>mape v stripe .cbz</strong>: vsaka podmapa postane datoteka .cbz ob njej, slike pa se vstavijo brez ponovnega stiskanja. Arhiv se preveri, preden se obdrži. Z <strong>mapa v Koš po preverjenem arhivu</strong> gre mapa v Koš."
      ],
-     "Če Ghostscript manjka, razdelek to sporoči in ponudi <strong>Namesti Ghostscript</strong> (winget v Windows, Homebrew na Macu, apt ali pacman v Linuxu)."
+     "Če Ghostscript manjka, razdelek to sporoči in ponudi <strong>Namesti Ghostscript</strong> (winget v Windows, Homebrew na Macu, apt, dnf, zypper ali pacman v Linuxu)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Namesti programe, ki jih uporabljate, v enem koraku, na primer na pravkar nastavljenem računalniku. Seznam napišete enkrat: <strong>Odpri seznam</strong> odpre datoteko s seznamom (in jo ustvari, če manjka), <strong>Znova naloži</strong> jo znova prebere. Na začetku je seznam prazen.",
      [
       "Windows: uporablja se winget. Seznam je ob programu, vsak vnos pa potrebuje id winget, ki ga najdete z ukazom winget search, ki mu sledi ime. Windows skrbniške pravice zahteva samo enkrat. Če winget manjka, ga program poskuša namestiti od Microsofta. Že nameščeni programi se preskočijo;",
-      "Linux: apt (Ubuntu, Debian in izpeljanke) ali pacman (Arch in izpeljanke). Geslo se zahteva s pkexec, ki mora biti nameščen;",
+      "Linux: apt (Ubuntu, Debian in izpeljanke), dnf (Fedora), zypper (openSUSE) ali pacman (Arch in izpeljanke). Geslo se zahteva s pkexec, ki mora biti nameščen;",
       "macOS: Homebrew, ki mora biti nameščen (brew.sh). Gesla ne zahteva."
      ],
      "<strong>Preizkus (ne namesti)</strong> pokaže, kaj bi naredil, ne da bi kar koli namestil. <strong>Namesti označene</strong> namesti. <strong>Poišči posodobitve</strong> in <strong>Posodobi označene</strong> posodobita programe s seznama. V Archu posodabljanje vedno zajame ves sistem hkrati, program pa na to opozori."
@@ -801,7 +809,7 @@
    [
     "Nameščeni programi",
     [
-     "Pokaže programe, nameščene v računalniku, s trenutno in razpoložljivo različico: z winget v Windows, apt ali pacman v Linuxu (z apt samo ročno nameščeni paketi), Homebrew na Macu. Preverjanje se zažene samo, ko prvič odprete razdelek; <strong>Preveri posodobitve</strong> ga izvede znova.",
+     "Pokaže programe, nameščene v računalniku, s trenutno in razpoložljivo različico: z winget v Windows, apt, dnf, zypper ali pacman v Linuxu (z apt samo ročno nameščeni paketi), Homebrew na Macu. Preverjanje se zažene samo, ko prvič odprete razdelek; <strong>Preveri posodobitve</strong> ga izvede znova.",
      "<strong>Išči</strong> filtrira po imenu ali id, <strong>Samo s posodobitvami</strong> skrije druge. <strong>Posodobi označene</strong> posodobi izbrane; <strong>Posodobi vse</strong> posodobi vse, kar ima novo različico. V Windows se posodobitev odpre v ločenem oknu. Na koncu se seznam znova prebere.",
      "<strong>Odstrani označene</strong> odstrani z računalnika označene programe, tudi tiste brez posodobitev, po vprašanju s seznamom. V Windows se odstranitev odpre v ločenem oknu in nekateri programi postavljajo svoja vprašanja. V Linuxu z apt se najprej izvede poskus na prazno, vprašanje pa pove tudi, kateri drugi paketi bi odšli, ker potrebujejo označene; pacman in Homebrew sama zavrneta, če program potrebuje drug program.",
      "Vrstice z novo različico, a negotovim id (winget ga včasih skrajša), ni mogoče označiti: posodobi se samo s <strong>Posodobi vse</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ali mapa, nastavljena z XDG_DATA_HOME)."
      ],
-     "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, največ enkrat na dan, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
+     "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, največ enkrat na dan, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
      "Ko izide nova različica, se v spodnji vrstici pojavi gumb „Na voljo je različica …“. Če se ta namestitev zna posodobiti sama (namestitveni program ali enotna datoteka za Windows, AppImage, enotna datoteka za Linux, paket .deb, Arch ali .rpm, aplikacija za Mac), program vpraša „Ali jo prenesem in namestim zdaj?“: z odgovorom „Da“ prenese datoteko s te strani, preveri kontrolno vsoto SHA-256 in digitalni podpis (Ed25519, z javnim ključem, zapisanim v programu) in, če se kaj ne ujema, datoteko izbriše in je ne odpre. Nato namesti: namestitveni program za Windows se zapre in sam ponovno odpre, enotna datoteka in AppImage se zamenjata, paketi za Linux od sistema zahtevajo geslo (pkexec), aplikacija za Mac se zamenja v Applications. V Dockerju posodobitve ni: prenese se nova slika. Kjer ni predvidena, prikaže kontrolno vsoto SHA-256 in odpre stran za prenos.",
      "Master Organizer je prosto programje (GPL-3.0-or-later), na voljo tak, kot je, in brez jamstva. Hranite varnostno kopijo pomembnih datotek, preverite predogled in ga uporabljajte samo na datotekah, s katerimi imate pravico upravljati."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): pretvarja video in zvok. V Windows in Linuxu <strong>Namesti FFmpeg</strong> prenese različico GPL iz BtbN/FFmpeg-Builds z GitHuba, preveri njeno kontrolno vsoto SHA-256 in jo shrani v podatke programa; na Macu uporabi Homebrew. Deluje tudi FFmpeg, ki je že v sistemu. <strong>Posodobitve preverjaj sam enkrat na dan</strong> velja za tistega, ki ga je namestil Master Organizer;",
       "ab-av1 (MIT): samodejna kakovost z VMAF in iskanje za največjo velikost. V Windows in Linuxu (64-bitni Intel/AMD) se prenese z GitHuba s preverjanjem SHA-256; na Macu in računalnikih ARM se namesti s Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge za „MKV brez ponovnega kodiranja“. winget v Windows, Homebrew na Macu, apt ali pacman v Linuxu. Gumb se pojavi pri tej obliki;",
-      "7-Zip (LGPL-2.1 + unRAR): odpira 7z in rar v Arhivih. winget, Homebrew, apt (p7zip-full) ali pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge za „MKV brez ponovnega kodiranja“. winget v Windows, Homebrew na Macu, apt, dnf, zypper ali pacman v Linuxu. Gumb se pojavi pri tej obliki;",
+      "7-Zip (LGPL-2.1 + unRAR): odpira 7z in rar v Arhivih. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ali pacman (p7zip);",
       "WinRAR / UnRAR (lastniški): odpira datoteke rar, ko 7-Zip manjka. winget v Windows, Homebrew na Macu; ne v Linuxu;",
-      "Ghostscript (AGPL-3.0): stiska PDF-je. winget, Homebrew, apt ali pacman;",
+      "Ghostscript (AGPL-3.0): stiska PDF-je. winget, Homebrew, apt, dnf, zypper ali pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): uporabljajo se za diske in zvočne CD-je."
      ],
      "V macOS je Homebrew obvezen: če manjka, program to sporoči (namesti se z brew.sh). V Linuxu namestitev zahteva geslo s pkexec. Seznam z licencami je tudi v <strong>Podatki in licenca</strong>, pod <strong>Programi tretjih oseb in licence</strong>."

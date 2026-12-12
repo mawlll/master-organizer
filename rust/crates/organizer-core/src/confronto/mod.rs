@@ -178,7 +178,11 @@ fn mappa<S: AsRef<str>>(
                     // «è» scritto in due modi (HFS+, chiavette) resta lo stesso nome
                     let rel: String = if crate::ambiente::mac() { rel.nfc().collect() } else { rel };
                     // maiuscole uguali solo dove il disco le confonde: su Linux Foto.jpg e foto.jpg sono due file
-                    out.insert(if minuscole { rel.to_lowercase() } else { rel }, (p, md.len()));
+                    let chiave = if minuscole { rel.to_lowercase() } else { rel };
+                    if let Some((altro, _)) = out.insert(chiave, (p, md.len())) {
+                        // due file che differiscono solo per le maiuscole: uno resterebbe fuori in silenzio
+                        errori.push(altro.display().to_string());
+                    }
                 }
                 _ => errori.push(p.display().to_string()), // non letto NON vuol dire che non c'e'
             }

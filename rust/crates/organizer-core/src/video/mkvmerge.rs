@@ -62,7 +62,7 @@ pub fn comando_installa() -> Option<Vec<String>> {
 
 /// Installa MKVToolNix (puo' chiedere la password o il permesso di amministratore).
 pub fn installa(ferma: &Ferma) -> Result<(), String> {
-    let comando = comando_installa().ok_or_else(|| t("sistema non supportato: servono apt, pacman o Homebrew"))?;
+    let comando = comando_installa().ok_or_else(|| t("sistema non supportato: servono apt, dnf, zypper, pacman o Homebrew"))?;
     let u = processo::esegui_a_righe(&comando, &|| ferma.richiesto(), &mut |_| {}).map_err(|e| {
         if e.kind() == io::ErrorKind::Interrupted { t("fermato dall'utente") } else { e.to_string() }
     })?;

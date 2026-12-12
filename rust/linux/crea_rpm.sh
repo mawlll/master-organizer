@@ -22,8 +22,9 @@ License:        GPL-3.0-or-later
 URL:            https://master-organizer.multiutility.space
 BuildArch:      x86_64
 AutoReqProv:    no
-Requires:       libglvnd-glx, libglvnd-egl, libxkbcommon, libxkbcommon-x11, libX11, libXcursor, libXi, libXrandr
-Recommends:     mesa-dri-drivers, xdg-desktop-portal, xdg-utils, ghostscript, polkit
+# per nome di libreria, non di pacchetto: i pacchetti si chiamano diversamente su Fedora e openSUSE
+Requires:       libGL.so.1()(64bit), libEGL.so.1()(64bit), libxkbcommon.so.0()(64bit), libxkbcommon-x11.so.0()(64bit), libX11.so.6()(64bit), libXcursor.so.1()(64bit), libXi.so.6()(64bit), libXrandr.so.2()(64bit)
+Recommends:     mesa-dri-drivers, Mesa-dri, xdg-desktop-portal, xdg-utils, ghostscript, polkit
 
 %description
 One window for bulk rename with undo, duplicate finder, move and sort,

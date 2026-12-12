@@ -29,7 +29,7 @@
   "f_sotto": "Minden szakasz először megmutatja, mit fog tenni. Csak az történik meg, amit bejelölve hagysz.",
   "prog": [
    "Alkalmazások",
-   "Írd meg egyszer az alkalmazások listáját; minden új gépen mindet telepíti (Windowson winget, Linuxon apt vagy pacman, Macen Homebrew), csendben, kihagyva a már meglévőket. A lista az exe mellett marad, és minden későbbi géphez jó. Aztán frissítéseket keres, frissíti azokat, amelyeket bejelölsz, és eltávolítja azokat, amelyeket már nem használsz."
+   "Írd meg egyszer az alkalmazások listáját; minden új gépen mindet telepíti (Windowson winget, Linuxon apt, dnf, zypper vagy pacman, Macen Homebrew), csendben, kihagyva a már meglévőket. A lista az exe mellett marad, és minden későbbi géphez jó. Aztán frissítéseket keres, frissíti azokat, amelyeket bejelölsz, és eltávolítja azokat, amelyeket már nem használsz."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "aktuális",
   "l_h3": "Linux",
-  "l_sotto": "Ugyanez az ablak Ubuntun, Debianon és Archon. A Programok lap apt-tal vagy pacmannel telepít.",
+  "l_sotto": "Ugyanez az ablak Ubuntun, Debianon, Fedorán, openSUSE-n és Archon. A Programok lap apt, dnf, zypper vagy pacman segítségével telepít.",
   "l_col": [
    "Fájl",
    "Ehhez",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL és openSUSE: a Programok és a Telepített programok lap dnf-fel és zypperrel is működik.",
+   "Linux: a Master Organizer az értesítési területre kicsinyíthető (KDE, XFCE, Cinnamon; GNOME alatt az AppIndicator bővítmény kell).",
+   "openSUSE: az .rpm csomag mostantól települ és frissül.",
+   "Javítva: kis méretre csukott ablaknál leállt a mappafigyelés és az értesítési terület.",
+   "Futó feladat közbeni bezáráskor a program megerősítést kér.",
+   "Javítva olyan esetek, amikor az Ismétlődések, a tar archívumok, a tükrözés és az Átnevezés elveszíthetett egy fájlt vagy a visszavonást."
+  ],
   "0.15.1": [
    "A webhely új címe: master-organizer.multiutility.space, ezt használja az új verzió jelzése és a frissítés. Ha 0.15.0 vagy régebbi verziód van, ezt egyszer kézzel kell telepíteni."
   ],
@@ -387,7 +395,7 @@
      "A program a te számítógépeden dolgozik: nincs fiók, nincs telemetria, semmit nem küld az adatkezelőnek. A visszavonási naplók és a beállítások (a TMDB-kulcsodat is beleértve) a felhasználói mappádban maradnak. Csak ezekben az esetekben csatlakozik az internetre:",
      [
       "új verzió értesítése: naponta legfeljebb egyszer a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
-      "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
+      "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
       "Média szakasz, részletek és borítók, amikor kéred: a keresett cím és szerző az IP-címeddel együtt eljut a TMDB-hez, a MusicBrainzhez, a Cover Art Archive-hoz (Internet Archive), az Open Libraryhez (Internet Archive) vagy az AniListhez, mindegyikhez a saját adatvédelmi tájékoztatója szerint; néhány az Európai Unión kívül van."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>minden almappa becsomagolása egy zipbe</strong>: minden közvetlen almappából „név.zip” lesz mellette. Az újonnan megírt zipet ellenőrzésképpen újra beolvassa."
      ],
      "Formátumok: a zip, a cbz és a tar (a .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz is) mindig megnyílik. A 7z, a rar és a cbr 7-Zipet igényel; ha a 7-Zip hiányzik, a rar fájlok az UnRAR-ral vagy a WinRAR Rar programjával is megnyílnak. Csak zip hozható létre.",
-     "A táblázat feletti sor megmondja, hogy megvan-e a 7-Zip. A <strong>7-Zip telepítése</strong> vagy <strong>7-Zip frissítése</strong> és a <strong>WinRAR telepítése</strong> vagy <strong>WinRAR frissítése</strong> gomb megmutatja a parancsot, és futtatás előtt megerősítést kér: Windowson winget, Macen Homebrew, Linuxon apt vagy pacman. Linuxon nincs WinRAR: a disztribúciók 7-Zipje már megnyitja a rar fájlokat.",
+     "A táblázat feletti sor megmondja, hogy megvan-e a 7-Zip. A <strong>7-Zip telepítése</strong> vagy <strong>7-Zip frissítése</strong> és a <strong>WinRAR telepítése</strong> vagy <strong>WinRAR frissítése</strong> gomb megmutatja a parancsot, és futtatás előtt megerősítést kér: Windowson winget, Macen Homebrew, Linuxon apt, dnf, zypper vagy pacman. Linuxon nincs WinRAR: a disztribúciók 7-Zipje már megnyitja a rar fájlokat.",
      "Az <strong>Előnézet</strong> minden archívumot teljesen beolvas, és ellenőrzi a tartalmát; a problémás sorok zárolva maradnak. A <strong>Végrehajtás a bejelölteken</strong> kicsomagol vagy tömörít. <strong>az eredeti a Lomtárba, csak ha sikerült</strong> beállítással a hibátlanul kicsomagolt archívumok (vagy a hibátlanul tömörített mappák) a Lomtárba kerülnek, és a Naplóból visszaállíthatók; a létrehozott mappák és zipek viszont nem vonhatók vissza a Naplóból.",
      "Biztonsági szabályok: a kicsomagolás egy ideiglenes mappába történik, amely csak a végén kapja meg valódi nevét; semmi sem íródik meglévő fájlokra; a célmappából kivezető útvonalakat és a hivatkozásokat elutasítja vagy kihagyja; ha a bejelentett tartalom 200 MB ráhagyással együtt nem fér el a lemez szabad helyén, az archívumot nem csomagolja ki. A jelszóval védett archívumok nem nyílnak meg: „sérült vagy jelszavas” jelzéssel jelennek meg."
     ]
@@ -783,7 +791,7 @@
       "<strong>PDF tömörítése</strong>: a Ghostscripttel csökkenti a PDF-ek méretét. <strong>minőség</strong>: képernyő (72 dpi), e-könyv (150 dpi), nyomtatás (300 dpi), prepress. Az eredményt csak akkor tartja meg, ha kisebb, megnyílik, és ugyanannyi oldala van; különben az eredeti változatlan marad. <strong>eredmény</strong>: <strong>az x_compressed.pdf mellé</strong> (új fájl mellette, soha nem egy másikra) vagy <strong>csere (az eredeti a Lomtárba)</strong>. A nevükben már „_compressed” részt tartalmazó fájlokat kihagyja;",
       "<strong>mappák .cbz képregényekké</strong>: minden almappából mellette egy .cbz fájl lesz, a képeket újratömörítés nélkül teszi bele. Az archívumot megtartás előtt ellenőrzi. <strong>a mappa a Lomtárba az ellenőrzött archívum után</strong> beállítással a mappa a Lomtárba kerül."
      ],
-     "Ha a Ghostscript hiányzik, a szakasz ezt jelzi, és felajánlja a <strong>Ghostscript telepítése</strong> gombot (Windowson winget, Macen Homebrew, Linuxon apt vagy pacman)."
+     "Ha a Ghostscript hiányzik, a szakasz ezt jelzi, és felajánlja a <strong>Ghostscript telepítése</strong> gombot (Windowson winget, Macen Homebrew, Linuxon apt, dnf, zypper vagy pacman)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Egy menetben telepíti a használt programokat, például egy frissen beállított számítógépen. A listát egyszer írod meg: a <strong>Lista megnyitása</strong> megnyitja a listafájlt (és létrehozza, ha hiányzik), az <strong>Újratöltés</strong> újra beolvassa. Kezdetben a lista üres.",
      [
       "Windows: a winget dolgozik. A lista a program mellett van, és minden bejegyzéshez a winget-azonosító kell, amelyet a winget search paranccsal és utána a névvel találsz meg. A Windows csak egyszer kér rendszergazdai jogot. Ha a winget hiányzik, a program megpróbálja telepíteni a Microsofttól. A már telepített programokat kihagyja;",
-      "Linux: apt (Ubuntu, Debian és származékaik) vagy pacman (Arch és származékai). A jelszót a pkexec kéri, amelynek telepítve kell lennie;",
+      "Linux: apt (Ubuntu, Debian és származékaik), dnf (Fedora), zypper (openSUSE) vagy pacman (Arch és származékai). A jelszót a pkexec kéri, amelynek telepítve kell lennie;",
       "macOS: Homebrew, amelynek telepítve kell lennie (brew.sh). Nem kér jelszót."
      ],
      "A <strong>Próba (nem telepít)</strong> megmutatja, mit tenne, anélkül hogy bármit telepítene. A <strong>Bejelöltek telepítése</strong> telepít. A <strong>Frissítések keresése</strong> és a <strong>Bejelöltek frissítése</strong> frissíti a lista programjait. Archon a frissítés mindig az egész rendszerre egyszerre vonatkozik, és a program erre figyelmeztet."
@@ -801,7 +809,7 @@
    [
     "Telepített programok",
     [
-     "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt-tal vagy pacmannal (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. Az ellenőrzés magától elindul, amikor először megnyitod a szakaszt; a <strong>Frissítések keresése</strong> újra lefuttatja.",
+     "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt, dnf, zypper vagy pacman segítségével (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. Az ellenőrzés magától elindul, amikor először megnyitod a szakaszt; a <strong>Frissítések keresése</strong> újra lefuttatja.",
      "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. Windowson a frissítés külön ablakban nyílik meg. A végén a lista újra beolvasódik.",
      "A <strong>Bejelöltek eltávolítása</strong> eltávolítja a számítógépről a bejelölt programokat, azokat is, amelyekhez nincs frissítés, egy kérdés után, amely felsorolja őket. Windowson az eltávolítás külön ablakban nyílik meg, és egyes programok saját kérdéseket tesznek fel. Linuxon apt esetén először próbafuttatás történik, és a kérdés azt is megmondja, mely más csomagok tűnnének el, mert szükségük van a bejelöltekre; a pacman és a Homebrew maguktól megtagadják, ha egy másik programnak szüksége van rájuk.",
      "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
      ],
-     "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
+     "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
      "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.",
      "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): videót és hangot alakít át. Windowson és Linuxon az <strong>FFmpeg telepítése</strong> letölti a BtbN/FFmpeg-Builds GPL-változatát a GitHubról, ellenőrzi az SHA-256 ellenőrző összegét, és a program adatai közé teszi; Macen a Homebrew-t használja. A rendszerben már meglévő FFmpeg is működik. A <strong>Frissítések keresése magától naponta egyszer</strong> a Master Organizer által telepítettre vonatkozik;",
       "ab-av1 (MIT): automatikus minőség VMAF-fel és a legnagyobb méret keresése. Windowson és Linuxon (64 bites Intel/AMD) a GitHubról töltődik le SHA-256-ellenőrzéssel; Macen és ARM-es számítógépeken Homebrew-val települ;",
-      "MKVToolNix (GPL-2.0): mkvmerge az „MKV újrakódolás nélkül” formátumhoz. Windowson winget, Macen Homebrew, Linuxon apt vagy pacman. A gomb ennél a formátumnál jelenik meg;",
-      "7-Zip (LGPL-2.1 + unRAR): megnyitja a 7z és a rar fájlokat az Archívumokban. winget, Homebrew, apt (p7zip-full) vagy pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge az „MKV újrakódolás nélkül” formátumhoz. Windowson winget, Macen Homebrew, Linuxon apt, dnf, zypper vagy pacman. A gomb ennél a formátumnál jelenik meg;",
+      "7-Zip (LGPL-2.1 + unRAR): megnyitja a 7z és a rar fájlokat az Archívumokban. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) vagy pacman (p7zip);",
       "WinRAR / UnRAR (zárt forráskódú): megnyitja a rar fájlokat, ha a 7-Zip hiányzik. Windowson winget, Macen Homebrew; Linuxon nincs;",
-      "Ghostscript (AGPL-3.0): PDF-eket tömörít. winget, Homebrew, apt vagy pacman;",
+      "Ghostscript (AGPL-3.0): PDF-eket tömörít. winget, Homebrew, apt, dnf, zypper vagy pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): lemezekhez és audio CD-khez használatosak."
      ],
      "macOS-en a Homebrew szükséges: ha hiányzik, a program ezt jelzi (a brew.sh oldalról telepíthető). Linuxon a telepítés a pkexec-kel kéri a jelszót. A licencek listája a <strong>Névjegy és licenc</strong> alatt is megtalálható, a <strong>Harmadik féltől származó programok és licencek</strong> részben."

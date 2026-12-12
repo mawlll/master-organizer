@@ -29,7 +29,7 @@
   "f_sotto": "Elk onderdeel laat eerst zien wat het gaat doen. Alleen wat je aangevinkt laat, wordt uitgevoerd.",
   "prog": [
    "Apps",
-   "Schrijf één keer je lijst met apps; op elke nieuwe pc installeert hij ze allemaal (winget op Windows, apt of pacman op Linux, Homebrew op een Mac), stil, en slaat over wat er al staat. De lijst blijft naast de exe staan en werkt voor elke volgende pc. Later zoekt hij naar updates, werkt bij wat je aanvinkt en verwijdert wat je niet meer gebruikt."
+   "Schrijf één keer je lijst met apps; op elke nieuwe pc installeert hij ze allemaal (winget op Windows, apt, dnf, zypper of pacman op Linux, Homebrew op een Mac), stil, en slaat over wat er al staat. De lijst blijft naast de exe staan en werkt voor elke volgende pc. Later zoekt hij naar updates, werkt bij wat je aanvinkt en verwijdert wat je niet meer gebruikt."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "actueel",
   "l_h3": "Linux",
-  "l_sotto": "Hetzelfde venster op Ubuntu, Debian en Arch. Het tabblad Programma's installeert met apt of pacman.",
+  "l_sotto": "Hetzelfde venster op Ubuntu, Debian, Fedora, openSUSE en Arch. Het tabblad Programma's installeert met apt, dnf, zypper of pacman.",
   "l_col": [
    "Bestand",
    "Voor",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL en openSUSE: de tabbladen Programma's en Geïnstalleerde programma's werken met dnf en zypper.",
+   "Linux: Master Organizer kan naar het systeemvak (KDE, XFCE, Cinnamon; GNOME heeft de extensie AppIndicator nodig).",
+   "openSUSE: het .rpm-pakket is nu te installeren en bij te werken.",
+   "Opgelost: met een geminimaliseerd venster stopten mapbewaking en het systeemvak.",
+   "Sluiten tijdens een lopende taak vraagt nu om bevestiging.",
+   "Gevallen opgelost waarin Dubbele bestanden, tar-archieven, spiegelen en Hernoemen een bestand of het ongedaan maken konden verliezen."
+  ],
   "0.15.1": [
    "Nieuw adres van de website: master-organizer.multiutility.space, gebruikt voor de melding van een nieuwe versie en voor updates. Heb je 0.15.0 of ouder, installeer deze versie dan eenmalig met de hand."
   ],
@@ -387,7 +395,7 @@
      "Het programma werkt op je computer: geen account, geen telemetrie, niets wordt naar de verwerkingsverantwoordelijke gestuurd. Logboeken voor ongedaan maken en instellingen (ook je TMDB-sleutel) blijven in je gebruikersmap. Het maakt alleen in deze gevallen verbinding met internet:",
      [
       "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
-      "onderdeel Apps: winget (Microsoft) of apt/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
+      "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
       "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>elke submap in een zip afsluiten</strong>: elke directe submap wordt “naam.zip” ernaast. De zojuist geschreven zip wordt opnieuw gelezen om hem te controleren."
      ],
      "Formaten: zip, cbz en tar (ook .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) gaan altijd open. 7z, rar en cbr hebben 7-Zip nodig; als 7-Zip ontbreekt, gaan rar-bestanden ook open met UnRAR of met Rar van WinRAR. Alleen zip wordt gemaakt.",
-     "De regel boven de tabel zegt of 7-Zip is gevonden. De knoppen <strong>7-Zip installeren</strong> of <strong>7-Zip bijwerken</strong> en <strong>WinRAR installeren</strong> of <strong>WinRAR bijwerken</strong> tonen de opdracht en vragen om bevestiging voordat ze hem uitvoeren: winget op Windows, Homebrew op de Mac, apt of pacman op Linux. Op Linux is er geen WinRAR: de 7-Zip van de distributies opent rar-bestanden al.",
+     "De regel boven de tabel zegt of 7-Zip is gevonden. De knoppen <strong>7-Zip installeren</strong> of <strong>7-Zip bijwerken</strong> en <strong>WinRAR installeren</strong> of <strong>WinRAR bijwerken</strong> tonen de opdracht en vragen om bevestiging voordat ze hem uitvoeren: winget op Windows, Homebrew op de Mac, apt, dnf, zypper of pacman op Linux. Op Linux is er geen WinRAR: de 7-Zip van de distributies opent rar-bestanden al.",
      "<strong>Voorvertoning</strong> leest elk archief volledig en controleert de inhoud; rijen met problemen blijven vergrendeld. <strong>Op aangevinkte uitvoeren</strong> pakt uit of comprimeert. Met <strong>origineel naar de Prullenbak, alleen als het gelukt is</strong> gaan de goed uitgepakte archieven (of de goed gecomprimeerde mappen) naar de Prullenbak en zijn ze terug te halen via het Logboek; de gemaakte mappen en zips kunnen echter niet ongedaan worden gemaakt via het Logboek.",
      "Veiligheidsregels: het uitpakken gebeurt in een tijdelijke map die pas aan het eind zijn echte naam krijgt; er wordt niets over bestaande bestanden heen geschreven; paden die buiten de doelmap zouden komen en koppelingen worden geweigerd of overgeslagen; als de opgegeven inhoud plus een marge van 200 MB niet in de vrije ruimte op de schijf past, wordt het archief niet uitgepakt. Archieven met een wachtwoord gaan niet open: ze verschijnen als “beschadigd of met wachtwoord”."
     ]
@@ -783,7 +791,7 @@
       "<strong>PDF comprimeren</strong>: verkleint pdf's met Ghostscript. <strong>kwaliteit</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Het resultaat wordt alleen bewaard als het kleiner is, opengaat en hetzelfde aantal pagina's heeft; anders blijft het origineel zoals het is. <strong>resultaat</strong>: <strong>naast x_compressed.pdf</strong> (nieuw bestand ernaast, nooit boven op een ander) of <strong>vervangen (origineel naar de Prullenbak)</strong>. Bestanden die al “_compressed” in de naam hebben, worden overgeslagen;",
       "<strong>mappen naar .cbz-strips</strong>: elke submap wordt een .cbz-bestand ernaast, met de afbeeldingen erin gezet zonder ze opnieuw te comprimeren. Het archief wordt gecontroleerd voordat het wordt bewaard. Met <strong>map naar de Prullenbak na het geverifieerde archief</strong> gaat de map naar de Prullenbak."
      ],
-     "Als Ghostscript ontbreekt, zegt de sectie dat en biedt ze <strong>Ghostscript installeren</strong> aan (winget op Windows, Homebrew op de Mac, apt of pacman op Linux)."
+     "Als Ghostscript ontbreekt, zegt de sectie dat en biedt ze <strong>Ghostscript installeren</strong> aan (winget op Windows, Homebrew op de Mac, apt, dnf, zypper of pacman op Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Installeert de programma's die je gebruikt in één keer, bijvoorbeeld op een pas ingerichte computer. Je schrijft de lijst één keer: <strong>Lijst openen</strong> opent het lijstbestand (en maakt het aan als het ontbreekt), <strong>Herladen</strong> leest het opnieuw. In het begin is de lijst leeg.",
      [
       "Windows: winget wordt gebruikt. De lijst staat naast het programma en elke regel heeft de winget-id nodig, die je vindt met de opdracht winget search gevolgd door de naam. Windows vraagt maar één keer om beheerdersrechten. Als winget ontbreekt, probeert het programma het bij Microsoft te installeren. Programma's die al zijn geïnstalleerd, worden overgeslagen;",
-      "Linux: apt (Ubuntu, Debian en afgeleiden) of pacman (Arch en afgeleiden). Het wachtwoord wordt gevraagd met pkexec, dat geïnstalleerd moet zijn;",
+      "Linux: apt (Ubuntu, Debian en afgeleiden), dnf (Fedora), zypper (openSUSE) of pacman (Arch en afgeleiden). Het wachtwoord wordt gevraagd met pkexec, dat geïnstalleerd moet zijn;",
       "macOS: Homebrew, dat geïnstalleerd moet zijn (brew.sh). Het vraagt niet om het wachtwoord."
      ],
      "<strong>Test (installeert niet)</strong> toont wat het zou doen zonder iets te installeren. <strong>Aangevinkte installeren</strong> installeert. <strong>Zoeken naar updates</strong> en <strong>Aangevinkte bijwerken</strong> werken de programma's in de lijst bij. Op Arch geldt bijwerken altijd voor het hele systeem tegelijk, en het programma waarschuwt daarvoor."
@@ -801,7 +809,7 @@
    [
     "Geïnstalleerde programma's",
     [
-     "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. De controle start vanzelf de eerste keer dat je de sectie opent; <strong>Controleren op updates</strong> voert hem opnieuw uit.",
+     "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt, dnf, zypper of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. De controle start vanzelf de eerste keer dat je de sectie opent; <strong>Controleren op updates</strong> voert hem opnieuw uit.",
      "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Op Windows opent het bijwerken in een apart venster. Aan het eind wordt de lijst opnieuw gelezen.",
      "<strong>Aangevinkte de-installeren</strong> haalt de aangevinkte programma's van de computer, ook die zonder updates, na een vraag met de lijst. Op Windows opent de de-installatie in het aparte venster en sommige programma's stellen hun eigen vragen. Op Linux met apt wordt eerst een proefrun gedaan, en de vraag zegt ook welke andere pakketten mee zouden gaan omdat ze de aangevinkte nodig hebben; pacman en Homebrew weigeren uit zichzelf als een ander programma het nodig heeft.",
      "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
-     "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het hooguit één keer per dag het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
+     "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het hooguit één keer per dag het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
      "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): converteert video en audio. Op Windows en Linux downloadt <strong>FFmpeg installeren</strong> de GPL-build van BtbN/FFmpeg-Builds vanaf GitHub, controleert de SHA-256-vingerafdruk en zet hem in de gegevens van het programma; op de Mac gebruikt het Homebrew. Een FFmpeg die al op het systeem staat, werkt ook. <strong>Zelf één keer per dag op updates controleren</strong> geldt voor de versie die Master Organizer heeft geïnstalleerd;",
       "ab-av1 (MIT): automatische kwaliteit met VMAF en het zoeken naar de maximale grootte. Op Windows en Linux (64-bit Intel/AMD) wordt het vanaf GitHub gedownload met een SHA-256-controle; op de Mac en op ARM-computers wordt het met Homebrew geïnstalleerd;",
-      "MKVToolNix (GPL-2.0): mkvmerge voor “MKV zonder hercodering”. winget op Windows, Homebrew op de Mac, apt of pacman op Linux. De knop verschijnt bij dat formaat;",
-      "7-Zip (LGPL-2.1 + unRAR): opent 7z en rar in Archieven. winget, Homebrew, apt (p7zip-full) of pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge voor “MKV zonder hercodering”. winget op Windows, Homebrew op de Mac, apt, dnf, zypper of pacman op Linux. De knop verschijnt bij dat formaat;",
+      "7-Zip (LGPL-2.1 + unRAR): opent 7z en rar in Archieven. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) of pacman (p7zip);",
       "WinRAR / UnRAR (propriëtair): opent rar-bestanden als 7-Zip ontbreekt. winget op Windows, Homebrew op de Mac; niet op Linux;",
-      "Ghostscript (AGPL-3.0): comprimeert pdf's. winget, Homebrew, apt of pacman;",
+      "Ghostscript (AGPL-3.0): comprimeert pdf's. winget, Homebrew, apt, dnf, zypper of pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): gebruikt voor schijven en audio-cd's."
      ],
      "Op macOS is Homebrew nodig: als het ontbreekt, zegt het programma dat (het wordt geïnstalleerd vanaf brew.sh). Op Linux vraagt de installatie om het wachtwoord met pkexec. De lijst met de licenties staat ook in <strong>Info en licentie</strong>, onder <strong>Programma's van derden en licenties</strong>."

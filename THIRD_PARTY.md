@@ -48,6 +48,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | android_system_properties | 0.1.7 | MIT OR Apache-2.0 |
 | anstyle | 1.0.15 | MIT OR Apache-2.0 |
 | arboard | 3.7.0 | MIT OR Apache-2.0 |
+| arc-swap | 1.9.5 | MIT OR Apache-2.0 |
 | arrayvec | 0.7.9 | MIT OR Apache-2.0 |
 | as-raw-xcb-connection | 1.0.1 | MIT OR Apache-2.0 |
 | ash | 0.38.0+1.3.281 | MIT OR Apache-2.0 |
@@ -114,8 +115,10 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | cpubits | 0.1.1 | MIT OR Apache-2.0 |
 | cpufeatures | 0.3.2 | MIT OR Apache-2.0 |
 | crc32fast | 1.5.6 | MIT OR Apache-2.0 |
+| crossbeam-channel | 0.5.17 | MIT OR Apache-2.0 |
 | crossbeam-deque | 0.8.8 | MIT OR Apache-2.0 |
 | crossbeam-epoch | 0.9.21 | MIT OR Apache-2.0 |
+| crossbeam-queue | 0.3.14 | MIT OR Apache-2.0 |
 | crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 |
 | crunchy | 0.2.4 | MIT |
 | crypto-common | 0.2.2 | MIT OR Apache-2.0 |
@@ -170,6 +173,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | foreign-types | 0.5.0 | MIT/Apache-2.0 |
 | foreign-types-macros | 0.2.4 | MIT/Apache-2.0 |
 | foreign-types-shared | 0.3.1 | MIT/Apache-2.0 |
+| futures-channel | 0.3.34 | MIT OR Apache-2.0 |
 | futures-core | 0.3.34 | MIT OR Apache-2.0 |
 | futures-io | 0.3.34 | MIT OR Apache-2.0 |
 | futures-lite | 2.7.0 | Apache-2.0 OR MIT |
@@ -219,9 +223,11 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | jni-sys-macros | 0.4.1 | MIT OR Apache-2.0 |
 | jobserver | 0.1.35 | MIT OR Apache-2.0 |
 | js-sys | 0.3.107 | MIT OR Apache-2.0 |
+| keyboard-types | 0.8.3 | MIT OR Apache-2.0 |
 | khronos-egl | 6.0.0 | MIT/Apache-2.0 |
 | khronos_api | 3.1.0 | Apache-2.0 |
 | kittest | 0.5.0 | MIT OR Apache-2.0 |
+| ksni | 0.3.9 | Unlicense |
 | kurbo | 0.13.1 | Apache-2.0 OR MIT |
 | libbz2-rs-sys | 0.2.7 | bzip2-1.0.6 |
 | libc | 0.2.191 | MIT OR Apache-2.0 |
@@ -246,6 +252,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 |
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 |
 | moxcms | 0.8.1 | BSD-3-Clause OR Apache-2.0 |
+| muda | 0.22.2 | Apache-2.0 OR MIT |
 | multiversion_no_op | 1.0.0 | Apache-2.0 OR MIT |
 | naga | 30.0.2 | MIT OR Apache-2.0 |
 | naga-types | 30.0.2 | MIT OR Apache-2.0 |
@@ -295,6 +302,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
 | paste | 1.0.15 | MIT OR Apache-2.0 |
+| pastey | 0.2.3 | MIT OR Apache-2.0 |
 | peniko | 0.6.1 | Apache-2.0 OR MIT |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | petgraph | 0.8.3 | MIT OR Apache-2.0 |
@@ -384,6 +392,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | syn | 3.0.10 | MIT OR Apache-2.0 |
 | synstructure | 0.14.0 | MIT |
 | tar | 0.4.46 | MIT OR Apache-2.0 |
+| task-local | 0.1.1 | MIT OR Apache-2.0 |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
 | termcolor | 1.4.1 | Unlicense OR MIT |
 | thiserror | 1.0.69 | MIT OR Apache-2.0 |
@@ -401,6 +410,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | tracing-attributes | 0.1.31 | MIT |
 | tracing-core | 0.1.36 | MIT |
 | trash | 5.4.0 | MIT |
+| tray-icon | 0.28.0 | MIT OR Apache-2.0 |
 | tree_magic_mini | 3.2.2 | MIT |
 | type-map | 0.5.1 | MIT/Apache-2.0 |
 | typed-path | 0.13.0 | MIT OR Apache-2.0 |

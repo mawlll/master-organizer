@@ -241,7 +241,10 @@ impl Disco {
                 },
                 move |s, esito, f| match esito {
                     Ok(()) => {
-                        s.togli(i);
+                        // nel frattempo puo' essere arrivata un'analisi nuova: stesso numero, altra voce
+                        if s.albero.as_ref().is_some_and(|a| a.percorso(i) == percorso) {
+                            s.togli(i);
+                        }
                         f.stato(tf("Al Cestino: {0}.", &[&1]));
                     }
                     Err(e) => f.attenzione(&t("Disco"), e),

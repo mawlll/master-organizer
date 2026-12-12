@@ -72,7 +72,7 @@ impl fmt::Display for Messaggio {
 
 /// Il comando per installare Ghostscript nel modo del sistema in uso (winget, Homebrew, apt, pacman).
 pub fn come_installare_ghostscript() -> String {
-    processo::comando_installa("ArtifexSoftware.GhostScript", "ghostscript", "ghostscript", "ghostscript")
+    processo::comando_installa("ArtifexSoftware.GhostScript", "ghostscript", "ghostscript", "ghostscript", "ghostscript")
 }
 
 /// Ghostscript: nel PATH, poi nelle cartelle di sistema (Homebrew...) e su Windows in quelle dove lo

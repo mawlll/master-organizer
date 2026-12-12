@@ -269,6 +269,12 @@ impl Scheda for Impostazioni {
                     Self::generale(f, "vassoio", self.vassoio);
                 }
             });
+            if cfg!(target_os = "linux") {
+                ui.horizontal_wrapped(|ui| {
+                    ui.add_space(largo + ui.spacing().item_spacing.x);
+                    nota(ui, t("Su Linux vale dal prossimo avvio; su GNOME serve l'estensione AppIndicator."));
+                });
+            }
         }
         ui.horizontal_wrapped(|ui| {
             ui.add_sized([largo, 20.0], egui::Label::new(t("Avvisi")));

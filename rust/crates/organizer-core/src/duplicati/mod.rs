@@ -571,8 +571,15 @@ pub fn per_nome<S: AsRef<str>>(
         let mut h_rif: Option<String> = None; // letto una volta sola, e solo se serve
         let mut interrotto = false;
         for (p, _, compr) in &voci {
-            if *p == rif || *compr {
-                continue; // compresso: diverso per forza, si sceglie apposta
+            if *compr {
+                // diverso per forza, si sceglie apposta; in un'altra cartella puo' essere un altro documento
+                if p.parent() != rif.parent() {
+                    g.diversi.insert(p.clone());
+                }
+                continue;
+            }
+            if *p == rif {
+                continue;
             }
             if g.dimensioni.get(p) != g.dimensioni.get(&rif) {
                 g.diversi.insert(p.clone());
@@ -740,10 +747,10 @@ fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<S
         let cambiato = |p: &Path| -> Result<bool, Lettura> { Ok(Some(dimensione(p)?) != g.dimensioni.get(p).copied()) };
         Ok(match g.modo {
             Modo::Cartelle => {
-                if impronta_cartella(p, true, ferma)? != impronta_cartella(&g.tieni, true, ferma)? {
-                    Some(tf("cartella cambiata dopo l'anteprima: {0}", &[&p.display()]))
-                } else {
-                    None
+                // impronta che non si riesce a fare (file bloccato, collegamento) = non si tocca
+                match (impronta_cartella(p, true, ferma)?, impronta_cartella(&g.tieni, true, ferma)?) {
+                    (Some(a), Some(b)) if a == b => None,
+                    _ => Some(tf("cartella cambiata dopo l'anteprima: {0}", &[&p.display()])),
                 }
             }
             Modo::Contenuto | Modo::Confronto => {

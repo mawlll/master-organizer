@@ -409,7 +409,9 @@ pub fn esegui_riordino(piano: &[Spostamento], ferma: Option<&Ferma>, avanzamento
         return Err(Errore::valore(t("La destinazione deve stare sullo stesso disco dei file.")));
     }
     let fatte = sicuro::sposta_a_due_fasi(&mosse, ferma, avanzamento)?;
-    sicuro::scrivi_registro("film_serie", &fatte, &tf("{0} file di film e serie riordinati", &[&fatte.len()]))?;
+    sicuro::scrivi_registro("film_serie", &fatte, &tf("{0} file di film e serie riordinati", &[&fatte.len()]))
+        // i file sono gia' spostati: dirlo
+        .map_err(|e| Errore::valore(tf("spostati, ma registro non scritto (annullamento non disponibile): {0}", &[&e])))?;
     Ok(fatte.len())
 }
 

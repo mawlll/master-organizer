@@ -29,7 +29,7 @@
   "f_sotto": "Cada secção mostra primeiro o que vai fazer. Só é feito o que deixar assinalado.",
   "prog": [
    "Aplicações",
-   "Escreva uma vez a sua lista de aplicações; em cada PC novo, ela instala-as todas (winget no Windows, apt ou pacman no Linux, Homebrew num Mac), em silêncio, saltando as que já lá estão. A lista fica ao lado do exe e serve para todos os PC seguintes. Depois procura atualizações, atualiza as que assinalar e desinstala as que já não usa."
+   "Escreva uma vez a sua lista de aplicações; em cada PC novo, ela instala-as todas (winget no Windows, apt, dnf, zypper ou pacman no Linux, Homebrew num Mac), em silêncio, saltando as que já lá estão. A lista fica ao lado do exe e serve para todos os PC seguintes. Depois procura atualizações, atualiza as que assinalar e desinstala as que já não usa."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "atual",
   "l_h3": "Linux",
-  "l_sotto": "A mesma janela no Ubuntu, Debian e Arch. O separador Programas instala com apt ou pacman.",
+  "l_sotto": "A mesma janela no Ubuntu, Debian, Fedora, openSUSE e Arch. O separador Programas instala com apt, dnf, zypper ou pacman.",
   "l_col": [
    "Ficheiro",
    "Para",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL e openSUSE: os separadores Programas e Programas instalados funcionam com dnf e zypper.",
+   "Linux: o Master Organizer pode recolher para a área de notificação (KDE, XFCE, Cinnamon; o GNOME precisa da extensão AppIndicator).",
+   "openSUSE: o pacote .rpm já instala e atualiza.",
+   "Corrigido: com a janela minimizada, a vigilância de pastas e a área de notificação paravam.",
+   "Fechar com uma tarefa em curso pede agora confirmação.",
+   "Corrigidos casos em que Duplicados, arquivos tar, espelho e Renomear podiam perder um ficheiro ou o anular."
+  ],
   "0.15.1": [
    "Novo endereço do site: master-organizer.multiutility.space, usado para o aviso de nova versão e para as atualizações. Se tem a 0.15.0 ou anterior, instale esta à mão, apenas uma vez."
   ],
@@ -387,7 +395,7 @@
      "O programa funciona no seu computador: sem conta, sem telemetria, nada é enviado ao responsável. Os registos para anular e as definições (incluindo a sua chave do TMDB) ficam na sua pasta de utilizador. Só se liga à internet nestes casos:",
      [
       "aviso de versão nova: no máximo uma vez por dia o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
-      "secção Programas: o winget (Microsoft) ou apt/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
+      "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
       "secção Multimédia, detalhes e capas, quando o pede: o título e o autor pesquisados, com o seu endereço IP, chegam ao TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, cada um segundo o seu próprio aviso de privacidade; alguns ficam fora da União Europeia."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>compactar cada subpasta num zip</strong>: cada subpasta direta passa a ser “nome.zip” ao lado dela. O zip acabado de escrever é lido de novo para o verificar."
      ],
      "Formatos: zip, cbz e tar (também .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) abrem sempre. 7z, rar e cbr precisam do 7-Zip; se o 7-Zip faltar, os rar abrem também com o UnRAR ou o Rar do WinRAR. Só se criam zip.",
-     "A linha por cima da tabela diz se o 7-Zip foi encontrado. Os botões <strong>Instalar 7-Zip</strong> ou <strong>Atualizar 7-Zip</strong> e <strong>Instalar WinRAR</strong> ou <strong>Atualizar WinRAR</strong> mostram o comando e pedem confirmação antes de o executar: winget no Windows, Homebrew no Mac, apt ou pacman no Linux. No Linux não há WinRAR: o 7-Zip das distribuições já abre os rar.",
+     "A linha por cima da tabela diz se o 7-Zip foi encontrado. Os botões <strong>Instalar 7-Zip</strong> ou <strong>Atualizar 7-Zip</strong> e <strong>Instalar WinRAR</strong> ou <strong>Atualizar WinRAR</strong> mostram o comando e pedem confirmação antes de o executar: winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux. No Linux não há WinRAR: o 7-Zip das distribuições já abre os rar.",
      "<strong>Pré-visualização</strong> lê cada arquivo por completo e verifica o conteúdo; as linhas com problemas ficam bloqueadas. <strong>Executar nos assinalados</strong> extrai ou comprime. Com <strong>original para a Reciclagem, só se correr bem</strong>, os arquivos extraídos corretamente (ou as pastas comprimidas corretamente) vão para a Reciclagem e podem ser recuperados a partir do Registo; as pastas e os zip criados, no entanto, não podem ser anulados a partir do Registo.",
      "Regras de segurança: a extração vai para uma pasta temporária que só no fim recebe o nome verdadeiro; nada é escrito por cima de ficheiros existentes; os caminhos que sairiam da pasta de destino e as ligações são recusados ou saltados; se o conteúdo declarado, mais uma margem de 200 MB, não couber no espaço livre do disco, o arquivo não é extraído. Os arquivos com palavra-passe não abrem: aparecem como “estragado ou com palavra-passe”."
     ]
@@ -783,7 +791,7 @@
       "<strong>comprimir PDF</strong>: reduz o tamanho dos PDF com o Ghostscript. <strong>qualidade</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. O resultado só é mantido se for mais pequeno, abrir e tiver o mesmo número de páginas; caso contrário, o original fica como está. <strong>resultado</strong>: <strong>pôr x_compressed.pdf ao lado</strong> (ficheiro novo ao lado, nunca por cima de outro) ou <strong>substituir (original para a Reciclagem)</strong>. Os ficheiros que já têm “_compressed” no nome são saltados;",
       "<strong>pastas em banda desenhada .cbz</strong>: cada subpasta passa a ser um ficheiro .cbz ao lado, com as imagens colocadas lá dentro sem as voltar a comprimir. O arquivo é verificado antes de ser mantido. Com <strong>pasta para a Reciclagem depois de o arquivo ser verificado</strong> a pasta vai para a Reciclagem."
      ],
-     "Se o Ghostscript faltar, a secção indica-o e propõe <strong>Instalar Ghostscript</strong> (winget no Windows, Homebrew no Mac, apt ou pacman no Linux)."
+     "Se o Ghostscript faltar, a secção indica-o e propõe <strong>Instalar Ghostscript</strong> (winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Instala de uma vez os programas que usa, por exemplo num computador acabado de configurar. Escreve a lista uma vez: <strong>Abrir lista</strong> abre o ficheiro da lista (e cria-o se faltar), <strong>Recarregar</strong> lê-o de novo. Ao início a lista está vazia.",
      [
       "Windows: é usado o winget. A lista fica ao lado do programa e cada entrada precisa do id do winget, que encontra com o comando winget search seguido do nome. O Windows pede direitos de administrador uma só vez. Se o winget faltar, o programa tenta instalá-lo a partir da Microsoft. Os programas já instalados são saltados;",
-      "Linux: apt (Ubuntu, Debian e derivadas) ou pacman (Arch e derivadas). A palavra-passe é pedida com o pkexec, que tem de estar instalado;",
+      "Linux: apt (Ubuntu, Debian e derivadas), dnf (Fedora), zypper (openSUSE) ou pacman (Arch e derivadas). A palavra-passe é pedida com o pkexec, que tem de estar instalado;",
       "macOS: Homebrew, que tem de estar instalado (brew.sh). Não pede a palavra-passe."
      ],
      "<strong>Teste (não instala)</strong> mostra o que faria sem instalar nada. <strong>Instalar os assinalados</strong> instala. <strong>Procurar atualizações</strong> e <strong>Atualizar os assinalados</strong> atualizam os programas da lista. No Arch a atualização abrange sempre todo o sistema de uma vez, e o programa avisa disso."
@@ -801,7 +809,7 @@
    [
     "Programas instalados",
     [
-     "Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. A verificação começa sozinha da primeira vez que abre a secção; <strong>Verificar atualizações</strong> executa-a de novo.",
+     "Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt, dnf, zypper ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. A verificação começa sozinha da primeira vez que abre a secção; <strong>Verificar atualizações</strong> executa-a de novo.",
      "<strong>Pesquisar</strong> filtra por nome ou id, <strong>Só com atualizações</strong> esconde os outros. <strong>Atualizar os assinalados</strong> atualiza os escolhidos; <strong>Atualizar tudo</strong> atualiza tudo o que tem uma versão nova. No Windows a atualização abre numa janela à parte. No fim a lista é lida de novo.",
      "<strong>Desinstalar os assinalados</strong> retira do computador os programas assinalados, também os que não têm atualizações, depois de uma pergunta com a lista. No Windows a desinstalação abre-se na janela à parte e alguns programas fazem as suas próprias perguntas. No Linux com apt primeiro faz-se uma simulação, e a pergunta diz também que outros pacotes sairiam porque precisam dos assinalados; o pacman e o Homebrew recusam sozinhos se outro programa precisar dele.",
      "Uma linha com uma versão nova mas um id incerto (o winget às vezes encurta-o) não pode ser assinalada: só é atualizada com <strong>Atualizar tudo</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ou a pasta definida por XDG_DATA_HOME)."
      ],
-     "Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, no máximo uma vez por dia, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.",
+     "Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, dnf, zypper, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, no máximo uma vez por dia, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.",
      "Quando sai uma versão nova, aparece um botão “Versão … disponível” na barra inferior. Se esta instalação sabe atualizar-se sozinha (instalador ou ficheiro único do Windows, AppImage, ficheiro único do Linux, pacote .deb, Arch ou .rpm, app do Mac), o programa pergunta “Transferir e instalar agora?”: com “Sim” transfere o ficheiro deste site, verifica a impressão digital SHA-256 e a assinatura digital (Ed25519, com a chave pública incluída no programa) e, se alguma não coincidir, apaga-o e não o abre. Depois instala: o instalador do Windows fecha-se e volta a abrir-se sozinho, o ficheiro único e o AppImage são substituídos, os pacotes Linux pedem a palavra-passe ao sistema (pkexec), a app do Mac é substituída em Aplicações. Dentro do Docker não há atualização: transfere-se a imagem nova. Onde não está prevista, mostra a impressão digital SHA-256 e abre a página de transferência.",
      "O Master Organizer é software livre (GPL-3.0-or-later), fornecido tal como está e sem garantia. Mantenha uma cópia de segurança dos ficheiros importantes, verifique a pré-visualização e use-o só em ficheiros que tem o direito de gerir."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): converte vídeo e áudio. No Windows e no Linux, <strong>Instalar FFmpeg</strong> transfere a compilação GPL de BtbN/FFmpeg-Builds a partir do GitHub, verifica a sua impressão digital SHA-256 e coloca-a nos dados do programa; no Mac usa o Homebrew. Um FFmpeg já presente no sistema também serve. <strong>Procurar atualizações automaticamente uma vez por dia</strong> aplica-se ao instalado pelo Master Organizer;",
       "ab-av1 (MIT): qualidade automática com VMAF e a procura do tamanho máximo. No Windows e no Linux (64 bits Intel/AMD) é transferido do GitHub com verificação SHA-256; no Mac e nos computadores ARM é instalado com o Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge para “MKV sem recodificar”. winget no Windows, Homebrew no Mac, apt ou pacman no Linux. O botão aparece com esse formato;",
-      "7-Zip (LGPL-2.1 + unRAR): abre 7z e rar em Arquivos. winget, Homebrew, apt (p7zip-full) ou pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge para “MKV sem recodificar”. winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux. O botão aparece com esse formato;",
+      "7-Zip (LGPL-2.1 + unRAR): abre 7z e rar em Arquivos. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ou pacman (p7zip);",
       "WinRAR / UnRAR (proprietário): abre os rar quando o 7-Zip falta. winget no Windows, Homebrew no Mac; não no Linux;",
-      "Ghostscript (AGPL-3.0): comprime PDF. winget, Homebrew, apt ou pacman;",
+      "Ghostscript (AGPL-3.0): comprime PDF. winget, Homebrew, apt, dnf, zypper ou pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): usados para discos e CD áudio."
      ],
      "No macOS o Homebrew é necessário: se faltar, o programa indica-o (instala-se a partir de brew.sh). No Linux a instalação pede a palavra-passe com o pkexec. A lista com as licenças está também em <strong>Informações e licença</strong>, em <strong>Programas de terceiros e licenças</strong>."

@@ -159,8 +159,14 @@ fn tipo_di_installazione() {
     assert_eq!(tipo_installazione(), None);
     fs::create_dir_all(p.t.join("radice/var/lib/rpm")).unwrap();
     assert_eq!(tipo_installazione(), None); // rpm c'e' ma non il nostro pacchetto
-    fs::create_dir_all(p.t.join("radice/usr/share/doc/organizer")).unwrap();
+    // basta il file .desktop del pacchetto: la documentazione puo' mancare (tsflags=nodocs)
+    fs::create_dir_all(p.t.join("radice/usr/share/applications")).unwrap();
+    fs::write(p.t.join("radice/usr/share/applications/organizer.desktop"), "").unwrap();
     assert_eq!(tipo_installazione(), Some(Tipo::Rpm));
+    // una copia messa a mano fuori da /usr/bin non e' il pacchetto
+    p.innesta("aggiorna.eseguibile", PathBuf::from("/usr/local/bin/organizer"));
+    assert_eq!(tipo_installazione(), None);
+    p.innesta("aggiorna.eseguibile", PathBuf::from("/usr/bin/organizer"));
     fs::create_dir_all(p.t.join("radice/var/lib/pacman/local/organizer-0.14.0-1")).unwrap();
     assert_eq!(tipo_installazione(), Some(Tipo::Arch)); // l'ordine: arch prima di rpm
     fs::create_dir_all(p.t.join("radice/var/lib/dpkg/info")).unwrap();
@@ -290,6 +296,14 @@ fn installa_per_tipo() {
     assert_eq!(comandi.lock().unwrap().pop().unwrap(), pkexec_con(&f, &["pacman", "-U", "--noconfirm"]));
     installa(Tipo::Rpm, &file, SHA).unwrap();
     assert_eq!(comandi.lock().unwrap().pop().unwrap(), pkexec_con(&f, &["dnf", "install", "-y"]));
+    // openSUSE non ha dnf: zypper (la firma del pacchetto l'abbiamo gia' controllata noi)
+    let suse: processo::TrovaFinto = Arc::new(|n: &str| matches!(n, "pkexec" | "zypper").then(|| PathBuf::from("/usr/bin").join(n)));
+    p.innesta("processo.trova", suse);
+    installa(Tipo::Rpm, &file, SHA).unwrap();
+    assert_eq!(
+        comandi.lock().unwrap().pop().unwrap(),
+        pkexec_con(&f, &["zypper", "--non-interactive", "install", "--allow-unsigned-rpm"])
+    );
     // password non data: fermato, niente riaperto
     *codice.lock().unwrap() = 126;
     let prima = visti.lock().unwrap().len();

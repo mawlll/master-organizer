@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
-//! Programmi su Linux: apt (Debian, Ubuntu e derivate) o pacman (Arch e derivate); su macOS
-//! Homebrew, che installa come utente (niente pkexec).
+//! Programmi su Linux: apt (Debian, Ubuntu e derivate), dnf (Fedora, RHEL, Alma, Rocky), zypper
+//! (openSUSE) o pacman (Arch e derivate); su macOS Homebrew, che installa come utente (niente pkexec).
 //! I permessi li chiede pkexec (finestra della password del sistema). I nomi dei pacchetti
 //! passano da una lista bianca: finiscono in una riga di comando eseguita come root.
 
@@ -28,6 +28,19 @@ pub static NOME_OK: LazyLock<Option<Regex>> =
 /// Al contrario di Python, un a-capo in fondo NON passa (in Python `$` lo lascia passare).
 pub fn nome_ok(nome: &str) -> bool {
     combacia(&NOME_OK, nome)
+}
+
+/// Su Fedora e openSUSE i nomi hanno anche le maiuscole (NetworkManager, MozillaFirefox). Resta la
+/// stessa lista bianca: niente spazi, niente caratteri di shell, mai un «-» davanti o in fondo.
+pub static NOME_RPM_OK: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^[A-Za-z0-9](?:[A-Za-z0-9._+-]{0,98}[A-Za-z0-9+])?$").ok());
+
+/// `nome_ok` secondo la famiglia (dnf e zypper ammettono le maiuscole).
+pub fn nome_valido(fam: &str, nome: &str) -> bool {
+    match fam {
+        "dnf" | "zypper" => combacia(&NOME_RPM_OK, nome),
+        _ => nome_ok(nome),
+    }
 }
 
 /// Una regola fallita (mai compilata) non lascia passare niente.
@@ -132,7 +145,7 @@ fn eseguibile(p: &Path) -> bool {
     p.is_file()
 }
 
-/// "apt", "pacman", "brew" (macOS con Homebrew) o `None` (sistema non supportato).
+/// "apt", "dnf", "zypper", "pacman", "brew" (macOS con Homebrew) o `None` (sistema non supportato).
 pub fn famiglia(info: Option<&InfoSistema>) -> Option<&'static str> {
     if info.is_none() && ambiente::mac() {
         return brew().map(|_| "brew");
@@ -154,6 +167,12 @@ pub fn famiglia(info: Option<&InfoSistema>) -> Option<&'static str> {
     }
     if nomi.iter().any(|n| matches!(*n, "arch" | "archlinux")) {
         return Some("pacman");
+    }
+    if nomi.iter().any(|n| matches!(*n, "fedora" | "rhel" | "centos")) {
+        return Some("dnf");
+    }
+    if nomi.iter().any(|n| *n == "suse" || *n == "sles" || n.starts_with("opensuse")) {
+        return Some("zypper");
     }
     None
 }
@@ -198,18 +217,19 @@ fn versione_mac() -> String {
 /// programmi (un oggetto JSON {"apt": "...", "pacman": "...", ...}).
 pub fn pacchetto(voce: &serde_json::Value, fam: &str) -> Option<String> {
     let p = voce.as_object()?.get(fam)?.as_str()?;
-    nome_ok(p).then(|| p.to_string())
+    nome_valido(fam, p).then(|| p.to_string())
 }
 
 /// True se il pacchetto `nome` e' installato (per la famiglia `fam`); ogni problema = false.
 pub fn installato(nome: &str, fam: &str) -> bool {
-    if !nome_ok(nome) {
+    if !nome_valido(fam, nome) {
         return false;
     }
     let esito = match fam {
         "apt" => processo::esegui(&["dpkg-query", "-W", "-f=${Status}", nome], Some(Duration::from_secs(20)))
             .map(|r| r.riuscito() && r.out.trim().ends_with(" installed")),
         "pacman" => processo::esegui(&["pacman", "-Q", nome], Some(Duration::from_secs(20))).map(|r| r.riuscito()),
+        "dnf" | "zypper" => processo::esegui(&["rpm", "-q", nome], Some(Duration::from_secs(20))).map(|r| r.riuscito()),
         "brew" => match brew() {
             Some(b) => processo::esegui(&[&b, "list", "--versions", nome], Some(Duration::from_secs(60)))
                 .map(|r| r.riuscito() && !r.out.trim().is_empty()),
@@ -243,7 +263,7 @@ fn siamo_root() -> bool {
 /// `root`: `None` = guarda se il programma gira gia' come root.
 pub fn comando<S: AsRef<str>>(fam: &str, nomi: &[S], root: Option<bool>) -> Esito<Vec<String>> {
     let nomi: Vec<String> = nomi.iter().map(|n| n.as_ref().to_string()).collect();
-    let cattivi: Vec<&str> = nomi.iter().filter(|n| !nome_ok(n)).map(String::as_str).collect();
+    let cattivi: Vec<&str> = nomi.iter().filter(|n| !nome_valido(fam, n)).map(String::as_str).collect();
     if !cattivi.is_empty() || nomi.is_empty() {
         let elenco = if cattivi.is_empty() { "(nessuno)".to_string() } else { cattivi.join(", ") };
         return Err(Errore::valore(t("nomi di pacchetto non validi: ") + &elenco));
@@ -269,7 +289,17 @@ pub fn comando<S: AsRef<str>>(fam: &str, nomi: &[S], root: Option<bool>) -> Esit
             prima.extend(nomi);
             Ok(prima)
         }
-        _ => Err(Errore::valore(t("sistema non supportato: servono apt, pacman o Homebrew"))),
+        "dnf" => {
+            prima.extend(["dnf", "install", "-y", "--"].map(String::from));
+            prima.extend(nomi);
+            Ok(prima)
+        }
+        "zypper" => {
+            prima.extend(["zypper", "--non-interactive", "install", "--"].map(String::from));
+            prima.extend(nomi);
+            Ok(prima)
+        }
+        _ => Err(Errore::valore(t("sistema non supportato: servono apt, dnf, zypper, pacman o Homebrew"))),
     }
 }
 

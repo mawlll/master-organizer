@@ -120,7 +120,9 @@ impl Strumento {
             return None;
         }
         let fam = if ambiente::mac() { "brew" } else { pacchetti_linux::famiglia(None)? };
-        pacchetti_linux::comando(fam, &[self.pacchetto_sistema], None).ok()
+        // openSUSE non ha wodim: cdrecord sta in cdrtools
+        let nome = if fam == "zypper" && self.pacchetto_sistema == "wodim" { "cdrtools" } else { self.pacchetto_sistema };
+        pacchetti_linux::comando(fam, &[nome], None).ok()
     }
 
     /// Installa: il file pronto verificato, altrimenti il pacchetto del sistema.

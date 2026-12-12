@@ -17,7 +17,7 @@ Since 0.11.0 Master Organizer is written in Rust (window: [egui](https://github.
 | Linux, 64-bit | `Master-Organizer-<version>-x86_64.AppImage` | Every distribution with glibc 2.28 or newer (Debian 10, Ubuntu 20.04, AlmaLinux 8 and later) |
 | Debian, Ubuntu | `organizer_<version>_amd64.deb` | `sudo apt install ./organizer_<version>_amd64.deb` |
 | Arch | `organizer-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -U organizer-<version>-1-x86_64.pkg.tar.zst` |
-| Fedora, RHEL, AlmaLinux, openSUSE | `organizer-<version>-1.x86_64.rpm` | `sudo dnf install ./organizer-<version>-1.x86_64.rpm` |
+| Fedora, RHEL, AlmaLinux, openSUSE | `organizer-<version>-1.x86_64.rpm` | `sudo dnf install ./organizer-<version>-1.x86_64.rpm` (openSUSE: `sudo zypper install --allow-unsigned-rpm ./organizer-<version>-1.x86_64.rpm`) |
 | Docker (any system) | `Master-Organizer-<version>-docker.tar.gz` and `-docker-compose.yml` | `docker load -i Master-Organizer-<version>-docker.tar.gz`, then `docker compose up -d` and open `http://localhost:6080`. The browser password is printed in `docker logs organizer` |
 | Linux, 64-bit | `Master-Organizer-<version>-linux-x86_64` | The bare program, for those who package it themselves |
 | macOS 12 or newer, Apple chip | `Master-Organizer-<version>-macos-arm64.dmg` | Open it and drag Master Organizer into Applications |
@@ -39,7 +39,7 @@ One section for each job. Every section shows what it will do first; only what y
 
 | Section | What it does |
 |---|---|
-| Programs | Write your list of apps once; on every new PC it installs them all (winget on Windows, apt or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. |
+| Programs | Write your list of apps once; on every new PC it installs them all (winget on Windows, apt, dnf, zypper or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. |
 | Installed programs | Every program on the computer with its new version, when there is one. Update the ticked ones, or all of them with one click. |
 | Rename | Find and replace (regular expressions too), numbering, letter case, accents, prefixes. Names from the date a photo was shot, from song tags, from the author and title of EPUBs and PDFs. |
 | Duplicates | Byte-identical files, copies like `file (1).pdf` or `file_compressed.pdf`, identical folders across two drives, the same book in different formats. You choose which copy to keep. |
@@ -126,7 +126,7 @@ Privacy: Master Organizer does not send any information to other networked syste
 ## Third-party software
 
 - Rust crates: listed in `rust/Cargo.lock`, licenses checked with `cargo deny` (`rust/deny.toml`).
-- Not bundled, used if installed: Ghostscript (PDF compression), MediaInfo or ffprobe (media details), winget, apt, pacman, Homebrew (Programs sections).
+- Not bundled, used if installed: Ghostscript (PDF compression), MediaInfo or ffprobe (media details), winget, apt, dnf, zypper, pacman, Homebrew (Programs sections).
 
 ## Data sources
 

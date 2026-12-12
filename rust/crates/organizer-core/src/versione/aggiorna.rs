@@ -232,9 +232,11 @@ pub fn tipo_installazione() -> Option<Tipo> {
                 if arch {
                     return Some(Tipo::Arch);
                 }
-                // Fedora, RHEL, openSUSE: il pacchetto lascia il suo elenco nel registro rpm
+                // Fedora, RHEL, openSUSE: registro rpm, programma in /usr/bin e il suo .desktop (non
+                // la documentazione: con tsflags=nodocs non viene installata)
                 let rpm = ["var/lib/rpm", "usr/lib/sysimage/rpm"].iter().any(|d| r.join(d).is_dir())
-                    && r.join(format!("usr/share/doc/{PACCHETTO}")).is_dir();
+                    && exe == Path::new("/usr/bin").join(PACCHETTO)
+                    && r.join(format!("usr/share/applications/{PACCHETTO}.desktop")).is_file();
                 return rpm.then_some(Tipo::Rpm);
             }
             Some(Tipo::LinuxBinario)
@@ -444,13 +446,17 @@ pub fn installa(tipo: Tipo, file: &Path, sha256: &str) -> Result<(), Problema> {
             }
             // copia, impronta e installazione in UN solo processo root: fra il controllo e
             // l'installazione nessun altro programma dell'utente puo' cambiare il file
-            let gestore: [&str; 4] = match tipo {
-                Tipo::Deb => ["apt-get", "install", "-y", ""],
-                Tipo::Rpm => ["dnf", "install", "-y", ""],
-                _ => ["pacman", "-U", "--noconfirm", ""],
+            let gestore: &[&str] = match tipo {
+                Tipo::Deb => &["apt-get", "install", "-y"],
+                // openSUSE non ha dnf; il pacchetto non ha firma rpm (l'Ed25519 e' gia' controllata qui)
+                Tipo::Rpm if processo::trova("dnf").is_none() && processo::trova("zypper").is_some() => {
+                    &["zypper", "--non-interactive", "install", "--allow-unsigned-rpm"]
+                }
+                Tipo::Rpm => &["dnf", "install", "-y"],
+                _ => &["pacman", "-U", "--noconfirm"],
             };
             let mut comando = vec![s("pkexec"), s("sh"), s("-c"), s(SCRIPT_ROOT), s("sh"), testo(file), s(sha256)];
-            comando.extend(gestore.iter().filter(|g| !g.is_empty()).map(|g| s(g)));
+            comando.extend(gestore.iter().map(|g| s(g)));
             esegui(&comando, Duration::from_secs(1800))?;
             lancia(&[testo(&exe)]).map_err(|e| Problema::Installazione(e.to_string()))
         }

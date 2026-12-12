@@ -20,6 +20,8 @@ pub struct Esterno {
     pub brew: &'static str,
     pub apt: &'static str,
     pub pacman: &'static str,
+    /// dnf e zypper
+    pub rpm: &'static str,
 }
 
 /// Ghostscript: serve a PDF e fumetti.
@@ -29,6 +31,7 @@ pub static GHOSTSCRIPT: Esterno = Esterno {
     brew: "ghostscript",
     apt: "ghostscript",
     pacman: "ghostscript",
+    rpm: "ghostscript",
 };
 
 /// 7-Zip: serve ad Archivi per 7z e rar.
@@ -38,6 +41,7 @@ pub static SETTE_ZIP: Esterno = Esterno {
     brew: "sevenzip",
     apt: "p7zip-full",
     pacman: "p7zip",
+    rpm: "7zip",
 };
 
 /// WinRAR (UnRAR su Mac e Linux): apre i rar quando manca 7-Zip. WinRAR e' a pagamento dopo la
@@ -48,6 +52,7 @@ pub static WINRAR: Esterno = Esterno {
     brew: "rar",
     apt: "unrar",
     pacman: "unrar",
+    rpm: "unrar",
 };
 
 impl Esterno {
@@ -77,9 +82,13 @@ impl Esterno {
             return Ok(vec![brew, verbo.to_string(), self.brew.to_string()]);
         }
         let fam = pacchetti_linux::famiglia(None)
-            .ok_or_else(|| t("sistema non supportato: servono apt, pacman o Homebrew"))?;
-        let nome = if fam == "pacman" { self.pacman } else { self.apt };
-        // apt-get install e pacman -S aggiornano anche quello che c'e' gia'
+            .ok_or_else(|| t("sistema non supportato: servono apt, dnf, zypper, pacman o Homebrew"))?;
+        let nome = match fam {
+            "pacman" => self.pacman,
+            "dnf" | "zypper" => self.rpm,
+            _ => self.apt,
+        };
+        // apt-get install, dnf/zypper install e pacman -S aggiornano anche quello che c'e' gia'
         pacchetti_linux::comando(fam, &[nome], None).map_err(|e| e.to_string())
     }
 

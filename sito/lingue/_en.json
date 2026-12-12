@@ -32,7 +32,7 @@
   "f_sotto": "Every section shows what it will do first. Only what you leave ticked gets done.",
   "prog": [
    "Apps",
-   "Write your list of apps once; on every new PC it installs them all (winget on Windows, apt or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. The list stays next to the exe and works for every later PC. Later it looks for updates, updates the ones you tick and uninstalls the ones you no longer use."
+   "Write your list of apps once; on every new PC it installs them all (winget on Windows, apt, dnf, zypper or pacman on Linux, Homebrew on a Mac), silently, skipping the ones already there. The list stays next to the exe and works for every later PC. Later it looks for updates, updates the ones you tick and uninstalls the ones you no longer use."
   ],
   "schede": [
    [
@@ -139,7 +139,7 @@
   ],
   "d_attuale": "current",
   "l_h3": "Linux",
-  "l_sotto": "The same window on Ubuntu, Debian, Fedora and Arch. The Programs tab installs with apt or pacman.",
+  "l_sotto": "The same window on Ubuntu, Debian, Fedora, openSUSE and Arch. The Programs tab installs with apt, dnf, zypper or pacman.",
   "l_col": [
    "File",
    "For",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL and openSUSE: the Programs and Installed programs tabs work with dnf and zypper.",
+   "Linux: Master Organizer can go to the notification area (KDE, XFCE, Cinnamon; GNOME needs the AppIndicator extension).",
+   "openSUSE: the .rpm package now installs and updates.",
+   "Fixed: with the window minimized, folder watching (Watch) and the notification area stopped working.",
+   "Closing while a task is running now asks for confirmation.",
+   "Fixed cases where Duplicates, tar archives, mirroring and Rename could lose a file or the undo."
+  ],
   "0.15.1": [
    "New website address: master-organizer.multiutility.space, used for the new-version notice and updates. If you have 0.15.0 or earlier, install this version by hand, just once."
   ],
@@ -387,7 +395,7 @@
      "The program works on your computer: no account, no telemetry, nothing is sent to the controller. Undo logs and settings (including your TMDB key) stay in your user folder. It connects to the internet only in these cases:",
      [
       "new-version notice: at most once a day the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
-      "Apps section: winget (Microsoft) or apt/pacman download the apps you picked and look for updates, when you ask;",
+      "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
       "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>zip each subfolder</strong>: each direct subfolder becomes “name.zip” next to it. The newly written zip is read again to check it."
      ],
      "Formats: zip, cbz and tar (also .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) always open. 7z, rar and cbr need 7-Zip; if 7-Zip is missing, rar files also open with UnRAR or WinRAR's Rar. Only zip is created.",
-     "The line above the table says whether 7-Zip was found. The <strong>Install 7-Zip</strong> or <strong>Update 7-Zip</strong> and <strong>Install WinRAR</strong> or <strong>Update WinRAR</strong> buttons show the command and ask for confirmation before running it: winget on Windows, Homebrew on the Mac, apt or pacman on Linux. There is no WinRAR on Linux: the 7-Zip in the distributions already opens rar files.",
+     "The line above the table says whether 7-Zip was found. The <strong>Install 7-Zip</strong> or <strong>Update 7-Zip</strong> and <strong>Install WinRAR</strong> or <strong>Update WinRAR</strong> buttons show the command and ask for confirmation before running it: winget on Windows, Homebrew on the Mac, apt, dnf, zypper or pacman on Linux. There is no WinRAR on Linux: the 7-Zip in the distributions already opens rar files.",
      "<strong>Preview</strong> reads every archive in full and checks its content; rows with problems stay locked. <strong>Run on the checked ones</strong> extracts or compresses. With <strong>original in the Recycle Bin, only if successful</strong> the archives extracted correctly (or the folders compressed correctly) go to the Recycle Bin and can be recovered from the Log; the folders and zips created, however, cannot be undone from the Log.",
      "Safety rules: extraction goes into a temporary folder that takes its real name only at the end; nothing is written over existing files; paths that would leave the destination folder and links are refused or skipped; if the declared content, plus a 200 MB margin, does not fit in the free space on the disk, the archive is not extracted. Password-protected archives do not open: they show as “damaged or password-protected”."
     ]
@@ -783,7 +791,7 @@
       "<strong>compress PDF</strong>: reduces the size of PDFs with Ghostscript. <strong>quality</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. The result is kept only if it is smaller, opens and has the same number of pages; otherwise the original stays as it is. <strong>result</strong>: <strong>put x_compressed.pdf alongside</strong> (new file next to it, never on top of another) or <strong>replace (original to the Recycle Bin)</strong>. Files that already have “_compressed” in the name are skipped;",
       "<strong>folders into .cbz comics</strong>: each subfolder becomes a .cbz file next to it, with the images put inside without recompressing them. The archive is checked before it is kept. With <strong>folder to the Recycle Bin after the archive is verified</strong> the folder goes to the Recycle Bin."
      ],
-     "If Ghostscript is missing, the section says so and offers <strong>Install Ghostscript</strong> (winget on Windows, Homebrew on the Mac, apt or pacman on Linux)."
+     "If Ghostscript is missing, the section says so and offers <strong>Install Ghostscript</strong> (winget on Windows, Homebrew on the Mac, apt, dnf, zypper or pacman on Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Installs the programs you use in one go, for example on a freshly set up computer. You write the list once: <strong>Open list</strong> opens the list file (and creates it if missing), <strong>Reload</strong> reads it again. At first the list is empty.",
      [
       "Windows: winget is used. The list sits next to the program and each entry needs the winget id, which you find with the command winget search followed by the name. Windows asks for administrator rights only once. If winget is missing, the program tries to install it from Microsoft. Programs already installed are skipped;",
-      "Linux: apt (Ubuntu, Debian and derivatives) or pacman (Arch and derivatives). The password is asked with pkexec, which must be installed;",
+      "Linux: apt (Ubuntu, Debian and derivatives), dnf (Fedora), zypper (openSUSE) or pacman (Arch and derivatives). The password is asked with pkexec, which must be installed;",
       "macOS: Homebrew, which must be installed (brew.sh). It does not ask for the password."
      ],
      "<strong>Test (does not install)</strong> shows what it would do without installing anything. <strong>Install checked</strong> installs. <strong>Check for updates</strong> and <strong>Update checked</strong> update the programs in the list. On Arch updating always covers the whole system at once, and the program warns about it."
@@ -801,7 +809,7 @@
    [
     "Installed programs",
     [
-     "Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. The check starts by itself the first time you open the section; <strong>Check for updates</strong> runs it again.",
+     "Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt, dnf, zypper or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. The check starts by itself the first time you open the section; <strong>Check for updates</strong> runs it again.",
      "<strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. On Windows the update opens in a separate window. At the end the list is read again.",
      "<strong>Uninstall checked</strong> removes the checked programs from the computer, also those without updates, after a question with the list. On Windows the uninstall opens in the separate window and some programs ask their own questions. On Linux with apt there is a dry run first, and the question also says which other packages would go because they need the checked ones; pacman and Homebrew refuse by themselves if another program needs it.",
      "A row with a new version but an uncertain id (winget sometimes shortens it) cannot be checked: it is only updated with <strong>Update all</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (or the folder set by XDG_DATA_HOME)."
      ],
-     "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, at most once a day, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
+     "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, dnf, zypper, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, at most once a day, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
      "When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.",
      "Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): converts video and audio. On Windows and Linux <strong>Install FFmpeg</strong> downloads the GPL build of BtbN/FFmpeg-Builds from GitHub, checks its SHA-256 checksum and puts it in the program's data; on the Mac it uses Homebrew. An FFmpeg already on the system works too. <strong>Check for updates by itself once a day</strong> applies to the one installed by Master Organizer;",
       "ab-av1 (MIT): automatic quality with VMAF and the search for the maximum size. On Windows and Linux (64-bit Intel/AMD) it is downloaded from GitHub with a SHA-256 check; on the Mac and on ARM computers it is installed with Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge for “MKV without re-encoding”. winget on Windows, Homebrew on the Mac, apt or pacman on Linux. The button appears with that format;",
-      "7-Zip (LGPL-2.1 + unRAR): opens 7z and rar in Archives. winget, Homebrew, apt (p7zip-full) or pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge for “MKV without re-encoding”. winget on Windows, Homebrew on the Mac, apt, dnf, zypper or pacman on Linux. The button appears with that format;",
+      "7-Zip (LGPL-2.1 + unRAR): opens 7z and rar in Archives. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) or pacman (p7zip);",
       "WinRAR / UnRAR (proprietary): opens rar files when 7-Zip is missing. winget on Windows, Homebrew on the Mac; not on Linux;",
-      "Ghostscript (AGPL-3.0): compresses PDFs. winget, Homebrew, apt or pacman;",
+      "Ghostscript (AGPL-3.0): compresses PDFs. winget, Homebrew, apt, dnf, zypper or pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): used for discs and audio CDs."
      ],
      "On macOS Homebrew is required: if it is missing, the program says so (it is installed from brew.sh). On Linux installation asks for the password with pkexec. The list with the licenses is also in <strong>About and license</strong>, under <strong>Third-party programs and licenses</strong>."

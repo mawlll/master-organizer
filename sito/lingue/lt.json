@@ -29,7 +29,7 @@
   "f_sotto": "Kiekvienas skyrius pirmiausia parodo, ką darys. Atliekama tik tai, ką paliekate pažymėję.",
   "prog": [
    "Programos",
-   "Vieną kartą parašykite programų sąrašą; kiekviename naujame kompiuteryje jis įdiegia jas visas (Windows – winget, Linux – apt arba pacman, Mac – Homebrew), tyliai, praleisdamas jau esančias. Sąrašas lieka šalia exe ir tinka kiekvienam kitam kompiuteriui. Tada jis ieško atnaujinimų, atnaujina tas, kurias pažymite, ir pašalina tas, kurių nebenaudojate."
+   "Vieną kartą parašykite programų sąrašą; kiekviename naujame kompiuteryje jis įdiegia jas visas (Windows – winget, Linux – apt, dnf, zypper arba pacman, Mac – Homebrew), tyliai, praleisdamas jau esančias. Sąrašas lieka šalia exe ir tinka kiekvienam kitam kompiuteriui. Tada jis ieško atnaujinimų, atnaujina tas, kurias pažymite, ir pašalina tas, kurių nebenaudojate."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "dabartinė",
   "l_h3": "Linux",
-  "l_sotto": "Tas pats langas Ubuntu, Debian ir Arch sistemose. Skirtukas Programos diegia per apt arba pacman.",
+  "l_sotto": "Tas pats langas Ubuntu, Debian, Fedora, openSUSE ir Arch sistemose. Skirtukas Programos diegia per apt, dnf, zypper arba pacman.",
   "l_col": [
    "Failas",
    "Skirta",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL ir openSUSE: kortelės Programos ir Įdiegtos programos veikia su dnf ir zypper.",
+   "Linux: Master Organizer gali pasislėpti pranešimų srityje (KDE, XFCE, Cinnamon; GNOME reikia plėtinio AppIndicator).",
+   "openSUSE: .rpm paketas dabar įsidiegia ir atsinaujina.",
+   "Pataisyta: sumažinus langą nustodavo veikti aplankų stebėjimas ir pranešimų sritis.",
+   "Uždarant vykstant užduočiai dabar prašoma patvirtinimo.",
+   "Pataisyti atvejai, kai Dublikatai, tar archyvai, veidrodis ir Pervadinimas galėjo prarasti failą ar atšaukimą."
+  ],
   "0.15.1": [
    "Naujas svetainės adresas: master-organizer.multiutility.space, naudojamas pranešimui apie naują versiją ir atnaujinimui. Jei turite 0.15.0 ar senesnę, šią versiją vieną kartą įdiekite rankiniu būdu."
   ],
@@ -387,7 +395,7 @@
      "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
      [
       "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
-      "skyrius Programos: winget (Microsoft) arba apt/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
+      "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>kiekvieną poaplankį suspausti į zip</strong>: kiekvienas tiesioginis poaplankis tampa „pavadinimas.zip“ šalia jo. Ką tik įrašytas zip dar kartą perskaitomas patikrinti."
      ],
      "Formatai: zip, cbz ir tar (taip pat .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) atsidaro visada. 7z, rar ir cbr reikia 7-Zip; jei 7-Zip nėra, rar failai atsidaro ir su UnRAR arba WinRAR programa Rar. Kuriamas tik zip.",
-     "Eilutė virš lentelės nurodo, ar 7-Zip rasta. Mygtukai <strong>Įdiegti 7-Zip</strong> arba <strong>Atnaujinti 7-Zip</strong> ir <strong>Įdiegti WinRAR</strong> arba <strong>Atnaujinti WinRAR</strong> parodo komandą ir prieš ją vykdydami prašo patvirtinimo: winget Windows, Homebrew Mac, apt arba pacman Linux. Linux sistemoje WinRAR nėra: platinimuose esanti 7-Zip jau atidaro rar failus.",
+     "Eilutė virš lentelės nurodo, ar 7-Zip rasta. Mygtukai <strong>Įdiegti 7-Zip</strong> arba <strong>Atnaujinti 7-Zip</strong> ir <strong>Įdiegti WinRAR</strong> arba <strong>Atnaujinti WinRAR</strong> parodo komandą ir prieš ją vykdydami prašo patvirtinimo: winget Windows, Homebrew Mac, apt, dnf, zypper arba pacman Linux. Linux sistemoje WinRAR nėra: platinimuose esanti 7-Zip jau atidaro rar failus.",
      "<strong>Peržiūra</strong> perskaito kiekvieną archyvą visą ir patikrina jo turinį; eilutės su problemomis lieka užrakintos. <strong>Vykdyti su pažymėtais</strong> išpakuoja arba suspaudžia. Su <strong>originalas Šiukšlinėje, tik jei pavyko</strong> sėkmingai išpakuoti archyvai (arba sėkmingai suspausti aplankai) keliauja į Šiukšlinę ir juos galima atkurti per Žurnalą; sukurtų aplankų ir zip failų per Žurnalą atšaukti negalima.",
      "Saugos taisyklės: išpakuojama į laikiną aplanką, kuris tikrąjį pavadinimą gauna tik pabaigoje; niekas nerašoma ant esamų failų; keliai, kurie išeitų už paskirties aplanko ribų, ir nuorodos atmetami arba praleidžiami; jei nurodytas turinys kartu su 200 MB atsarga netelpa laisvoje disko vietoje, archyvas neišpakuojamas. Slaptažodžiu apsaugoti archyvai neatsidaro: jie rodomi kaip „sugadinta arba su slaptažodžiu“."
     ]
@@ -783,7 +791,7 @@
       "<strong>suspausti PDF</strong>: sumažina PDF dydį su Ghostscript. <strong>kokybė</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultatas paliekamas tik tada, jei jis mažesnis, atsidaro ir turi tiek pat puslapių; kitaip originalas lieka koks buvo. <strong>rezultatas</strong>: <strong>šalia x_compressed.pdf</strong> (naujas failas šalia, niekada ant kito) arba <strong>pakeisti (originalas į Šiukšlinę)</strong>. Failai, kurių pavadinime jau yra „_compressed“, praleidžiami;",
       "<strong>aplankai į .cbz komiksus</strong>: kiekvienas poaplankis tampa .cbz failu šalia jo, o paveikslėliai į jį sudedami jų iš naujo nesuspaudžiant. Archyvas patikrinamas prieš jį paliekant. Su <strong>aplankas į Šiukšlinę po patikrinto archyvo</strong> aplankas keliauja į Šiukšlinę."
      ],
-     "Jei Ghostscript nėra, skyrius tai praneša ir siūlo <strong>Įdiegti Ghostscript</strong> (winget Windows, Homebrew Mac, apt arba pacman Linux)."
+     "Jei Ghostscript nėra, skyrius tai praneša ir siūlo <strong>Įdiegti Ghostscript</strong> (winget Windows, Homebrew Mac, apt, dnf, zypper arba pacman Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Vienu kartu įdiegia jūsų naudojamas programas, pavyzdžiui, ką tik paruoštame kompiuteryje. Sąrašą parašote vieną kartą: <strong>Atidaryti sąrašą</strong> atidaro sąrašo failą (ir jį sukuria, jei jo nėra), <strong>Perkrauti</strong> perskaito jį iš naujo. Iš pradžių sąrašas tuščias.",
      [
       "Windows: naudojama winget. Sąrašas yra šalia programos, o kiekvienam įrašui reikia winget id, kurį rasite komanda winget search ir pavadinimu. Windows administratoriaus teisių paprašo tik vieną kartą. Jei winget nėra, programa bando ją įdiegti iš Microsoft. Jau įdiegtos programos praleidžiamos;",
-      "Linux: apt (Ubuntu, Debian ir išvestiniai) arba pacman (Arch ir išvestiniai). Slaptažodžio prašoma per pkexec, kuris turi būti įdiegtas;",
+      "Linux: apt (Ubuntu, Debian ir išvestiniai), dnf (Fedora), zypper (openSUSE) arba pacman (Arch ir išvestiniai). Slaptažodžio prašoma per pkexec, kuris turi būti įdiegtas;",
       "macOS: Homebrew, kuris turi būti įdiegtas (brew.sh). Slaptažodžio neprašo."
      ],
      "<strong>Bandymas (neįdiegia)</strong> parodo, ką darytų, nieko neįdiegdamas. <strong>Įdiegti pažymėtas</strong> įdiegia. <strong>Ieškoti atnaujinimų</strong> ir <strong>Atnaujinti pažymėtus</strong> atnaujina sąraše esančias programas. Arch sistemoje atnaujinama visada visa sistema iš karto, ir programa apie tai įspėja."
@@ -801,7 +809,7 @@
    [
     "Įdiegtos programos",
     [
-     "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Patikra prasideda savaime pirmą kartą atidarius skyrių; <strong>Tikrinti naujinimus</strong> paleidžia ją dar kartą.",
+     "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt, dnf, zypper arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Patikra prasideda savaime pirmą kartą atidarius skyrių; <strong>Tikrinti naujinimus</strong> paleidžia ją dar kartą.",
      "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Windows sistemoje atnaujinimas atsidaro atskirame lange. Pabaigoje sąrašas perskaitomas iš naujo.",
      "<strong>Pašalinti pažymėtus</strong> pašalina iš kompiuterio pažymėtas programas, taip pat ir tas, kurios neturi naujinimų, po klausimo su jų sąrašu. Windows sistemoje šalinimas atsidaro atskirame lange, o kai kurios programos užduoda savo klausimus. Linux su apt pirmiausia atliekamas bandomasis paleidimas, ir klausime nurodoma, kokie kiti paketai būtų pašalinti, nes jiems reikia pažymėtųjų; pacman ir Homebrew patys atsisako, jei jų reikia kitai programai.",
      "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
-     "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, ne dažniau kaip kartą per dieną, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
+     "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, ne dažniau kaip kartą per dieną, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
      "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): konvertuoja vaizdą ir garsą. Windows ir Linux sistemose <strong>Įdiegti FFmpeg</strong> atsisiunčia BtbN/FFmpeg-Builds GPL versiją iš GitHub, patikrina jos SHA-256 kontrolinę sumą ir įdeda ją į programos duomenis; Mac kompiuteryje naudojamas Homebrew. Tinka ir sistemoje jau esanti FFmpeg. <strong>Kartą per dieną patikrinti naujinimus automatiškai</strong> taikoma Master Organizer įdiegtai versijai;",
       "ab-av1 (MIT): automatinė kokybė su VMAF ir didžiausio dydžio paieška. Windows ir Linux sistemose (64 bitų Intel/AMD) atsisiunčiama iš GitHub su SHA-256 patikra; Mac ir ARM kompiuteriuose įdiegiama su Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge formatui „MKV be perkodavimo“. winget Windows, Homebrew Mac, apt arba pacman Linux. Mygtukas atsiranda pasirinkus tą formatą;",
-      "7-Zip (LGPL-2.1 + unRAR): atidaro 7z ir rar skyriuje Archyvai. winget, Homebrew, apt (p7zip-full) arba pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge formatui „MKV be perkodavimo“. winget Windows, Homebrew Mac, apt, dnf, zypper arba pacman Linux. Mygtukas atsiranda pasirinkus tą formatą;",
+      "7-Zip (LGPL-2.1 + unRAR): atidaro 7z ir rar skyriuje Archyvai. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) arba pacman (p7zip);",
       "WinRAR / UnRAR (nuosavybinė): atidaro rar failus, kai 7-Zip nėra. winget Windows, Homebrew Mac; Linux – ne;",
-      "Ghostscript (AGPL-3.0): suspaudžia PDF. winget, Homebrew, apt arba pacman;",
+      "Ghostscript (AGPL-3.0): suspaudžia PDF. winget, Homebrew, apt, dnf, zypper arba pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): naudojamos diskams ir garso CD."
      ],
      "macOS sistemoje Homebrew būtinas: jei jo nėra, programa tai praneša (jis įdiegiamas iš brew.sh). Linux sistemoje diegimas prašo slaptažodžio per pkexec. Sąrašas su licencijomis yra ir lange <strong>Informacija ir licencija</strong>, skiltyje <strong>Trečiųjų šalių programos ir licencijos</strong>."

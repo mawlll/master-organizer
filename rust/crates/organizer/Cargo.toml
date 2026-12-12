@@ -45,9 +45,14 @@ windows-sys = { version = "0.101", features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
-# icona nell'area di notifica (Windows e Mac; su Linux le barre non sono tutte uguali: niente)
+# icona nell'area di notifica (Windows e Mac)
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 tray-icon = { version = "0.28", default-features = false }
+
+# su Linux l'icona parla D-Bus (StatusNotifierItem): niente GTK. Per nascondere la finestra serve X11
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+winit = { version = "0.30", default-features = false, features = ["x11"] }
 
 # icona e informazioni di versione dentro l'exe (rc.exe del Windows SDK)
 [target.'cfg(windows)'.build-dependencies]

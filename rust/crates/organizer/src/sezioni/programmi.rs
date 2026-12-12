@@ -103,7 +103,7 @@ impl Programmi {
         Programmi { campi, tab, modo, elenco: elenco.display().to_string(), vista: Vista::Elenco, caricato: false }
     }
 
-    /// La famiglia degli aggiornamenti: winget, apt, pacman o brew.
+    /// La famiglia degli aggiornamenti: winget, apt, dnf, zypper, pacman o brew.
     fn fam(&self) -> Option<&'static str> {
         match &self.modo {
             Modo::Winget => Some("winget"),
@@ -161,7 +161,7 @@ impl Programmi {
                 f.stato(if ambiente::mac() {
                     t("Serve Homebrew (brew.sh).")
                 } else {
-                    t("Sistema non supportato: servono apt o pacman.")
+                    t("Sistema non supportato: servono apt, dnf, zypper o pacman.")
                 });
                 return;
             }
@@ -380,11 +380,7 @@ impl Programmi {
             return;
         }
         let Some(fam) = self.fam() else { return };
-        let domanda = if fam == "pacman" {
-            t("Su Arch si aggiorna tutto il sistema insieme (gli aggiornamenti a pezzi lo rompono). Procedere?")
-        } else {
-            tf("Aggiornare {0} programmi?", &[&ids.len()])
-        };
+        let domanda = aggiorna::domanda_sistema_intero(fam).unwrap_or_else(|| tf("Aggiornare {0} programmi?", &[&ids.len()]));
         f.chiedi::<Programmi>(&t("Programmi"), domanda, move |_, f| {
             let cmd = match aggiorna::comando(fam, &ids, None) {
                 Ok(c) => c,
@@ -448,7 +444,7 @@ impl Programmi {
                 (tf("{0}: serve Homebrew (brew.sh).", &[sistema]), true)
             }
             Modo::Pacchetti { fam: None, sistema } => {
-                (tf("{0}: non supportato (servono apt o pacman).", &[sistema]), true)
+                (tf("{0}: non supportato (servono apt, dnf, zypper o pacman).", &[sistema]), true)
             }
         }
     }

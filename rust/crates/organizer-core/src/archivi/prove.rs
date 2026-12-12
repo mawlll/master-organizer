@@ -411,3 +411,16 @@ fn rar_vero_estratto_con_unrar() {
     assert_eq!(n, 2);
     assert_eq!(fs::read_to_string(dove.join("sotto").join("è b.txt")).unwrap(), "xyz12");
 }
+
+#[test]
+fn tar_con_collegamento_fisico_estrae_la_copia() {
+    let p = Prova::nuova();
+    let dati = fai_tar(&[
+        ("a.txt", b"contenuto", tar::EntryType::Regular, ""),
+        ("b.txt", b"", tar::EntryType::Link, "a.txt"),
+    ]);
+    let t = p.file_byte("fisico.tar", &dati);
+    let (c, n) = estrai(&t, None).unwrap();
+    assert_eq!(n, 2);
+    assert_eq!(std::fs::read(c.join("b.txt")).unwrap(), b"contenuto");
+}

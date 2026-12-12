@@ -126,8 +126,8 @@ fn messaggi_degli_errori() {
     let _p = Prova::nuova();
     assert_eq!(comando("winget", &["a&b", "x"], None).unwrap_err().to_string(), "nomi non validi: a&b, x");
     assert_eq!(comando::<&str>("apt", &[], None).unwrap_err().to_string(), "nomi non validi: (nessuno)");
-    assert_eq!(comando("dnf", &["vlc"], Some(true)).unwrap_err().to_string(), "sistema non supportato");
-    assert_eq!(disponibili("dnf").unwrap_err().to_string(), "sistema non supportato");
+    assert_eq!(comando("apk", &["vlc"], Some(true)).unwrap_err().to_string(), "sistema non supportato");
+    assert_eq!(disponibili("apk").unwrap_err().to_string(), "sistema non supportato");
 }
 
 #[test]
@@ -191,4 +191,42 @@ fn disponibili_errori_di_sistema() {
     let manca: EseguiFinto = Arc::new(|_, _| Err(io::Error::from(io::ErrorKind::NotFound)));
     p.innesta("processo.esegui", manca);
     assert_eq!(disponibili("winget").unwrap_err().tipo_io(), Some(io::ErrorKind::NotFound));
+}
+
+#[test]
+fn test_dnf_e_zypper() {
+    let _p = Prova::nuova();
+    let dnf = "audit-libs.x86_64                    4.2.2-2.fc45               updates\n\
+               ca-certificates.noarch 2026.2.94_v10.0.405-1.fc45 updates\nriga strana\n\
+               Obsoleting packages\nvecchio.x86_64 1-1 updates\n";
+    assert_eq!(
+        analizza_dnf(dnf),
+        [
+            q("audit-libs", "audit-libs", "", "4.2.2-2.fc45"),
+            q("ca-certificates", "ca-certificates", "", "2026.2.94_v10.0.405-1.fc45")
+        ]
+    );
+    let zy = "Loading repository data...\n\
+              S | Repository | Name | Current Version | Available Version | Arch\n\
+              --+------------+------+-----------------+-------------------+-------\n\
+              v | Main       | vlc  | 3.0.20-1.1      | 3.0.21-1.2        | x86_64\n";
+    assert_eq!(analizza_zypper(zy), [q("vlc", "vlc", "3.0.20-1.1", "3.0.21-1.2")]);
+    let a_capo = "NetworkManager-config-connectivity-redhat.noarch\n                                 1:1.48.10-2.el9\n\
+                  \x20                                                      baseos\n";
+    let nome = "NetworkManager-config-connectivity-redhat";
+    assert_eq!(analizza_dnf(a_capo), [q(nome, nome, "", "1:1.48.10-2.el9")]);
+    let esce = |c: i32| Uscita { codice: Some(c), out: String::new(), err: "rotto".to_string() };
+    for (cmd, buoni, cattivo) in [
+        (["dnf", "-q", "check-update"], [0, 100], 1),
+        (["zypper", "--non-interactive", "list-updates"], [0, 106], 7),
+    ] {
+        assert!(buoni.iter().all(|c| controlla_elenco(&cmd, &esce(*c)).is_ok()), "{cmd:?}");
+        assert!(controlla_elenco(&cmd, &esce(cattivo)).is_err(), "{cmd:?}");
+    }
+    assert!(controlla_elenco(&["cat", "/var/lib/zypp/AutoInstalled"], &esce(1)).is_ok());
+    assert_eq!(comando("dnf", &["vlc"], Some(true)).unwrap(), ["dnf", "upgrade", "-y", "--", "vlc"]);
+    assert_eq!(
+        comando("zypper", &["vlc"], Some(false)).unwrap(),
+        ["pkexec", "zypper", "--non-interactive", "update", "--", "vlc"]
+    );
 }

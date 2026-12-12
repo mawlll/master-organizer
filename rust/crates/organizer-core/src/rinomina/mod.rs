@@ -469,15 +469,12 @@ pub fn anteprima(files: &[PathBuf], r: &Regole, ferma: Option<&Ferma>, avanzamen
 /// conflitto (Windows non distingue maiuscole).
 pub fn segna_conflitti(voci: &mut [Voce]) {
     let minuscolo = |p: &Path| p.to_string_lossy().to_lowercase();
-    let liberati: HashSet<String> =
-        voci.iter().filter(|v| v.cambia() && v.problema.is_none()).map(|v| minuscolo(&v.vecchio)).collect();
     let mut finali: HashMap<String, usize> = HashMap::new();
     for i in 0..voci.len() {
         if voci[i].problema.is_some() || !voci[i].cambia() {
             continue;
         }
-        let dest = crate::base::con_nome(&voci[i].vecchio, &voci[i].nuovo);
-        let chiave = minuscolo(&dest);
+        let chiave = minuscolo(&crate::base::con_nome(&voci[i].vecchio, &voci[i].nuovo));
         if let Some(&j) = finali.get(&chiave) {
             voci[i].problema = Some(t("stesso nome di un altro file"));
             if voci[j].problema.is_none() {
@@ -485,9 +482,23 @@ pub fn segna_conflitti(voci: &mut [Voce]) {
             }
             continue;
         }
-        finali.insert(chiave.clone(), i);
-        if dest.exists() && !liberati.contains(&chiave) && chiave != minuscolo(&voci[i].vecchio) {
-            voci[i].problema = Some(t("esiste già un file con questo nome"));
+        finali.insert(chiave, i);
+    }
+    // chi resta fermo non libera il suo nome: si ricontrolla finche' l'elenco non cambia piu'
+    loop {
+        let liberati: HashSet<String> =
+            voci.iter().filter(|v| v.cambia() && v.problema.is_none()).map(|v| minuscolo(&v.vecchio)).collect();
+        let mut cambiate = false;
+        for v in voci.iter_mut().filter(|v| v.cambia() && v.problema.is_none()) {
+            let dest = crate::base::con_nome(&v.vecchio, &v.nuovo);
+            let chiave = minuscolo(&dest);
+            if dest.exists() && !liberati.contains(&chiave) && chiave != minuscolo(&v.vecchio) {
+                v.problema = Some(t("esiste già un file con questo nome"));
+                cambiate = true;
+            }
+        }
+        if !cambiate {
+            break;
         }
     }
     for v in voci.iter_mut() {
@@ -506,6 +517,9 @@ pub fn esegui(voci: &[Voce], ferma: Option<&Ferma>, avanzamento: Avanzamento) ->
     let Some((primo, _)) = mosse.first() else { return Ok((0, None)) };
     let cartella = primo.parent().map(|c| c.display().to_string()).unwrap_or_default();
     let fatte = sposta_a_due_fasi(&mosse, ferma, avanzamento)?;
-    let reg = scrivi_registro("rinomina", &fatte, &tf("{0} file in {1}", &[&fatte.len(), &cartella]))?;
+    let reg = scrivi_registro("rinomina", &fatte, &tf("{0} file in {1}", &[&fatte.len(), &cartella])).map_err(|e| {
+        // i file sono gia' rinominati: dirlo
+        Errore::valore(tf("spostati, ma registro non scritto (annullamento non disponibile): {0}", &[&e]))
+    })?;
     Ok((fatte.len(), reg))
 }

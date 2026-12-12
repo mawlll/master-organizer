@@ -29,7 +29,7 @@
   "f_sotto": "Hver del viser først hva den kommer til å gjøre. Bare det du lar stå avmerket, blir utført.",
   "prog": [
    "Programmer",
-   "Skriv listen over programmer én gang; på hver nye PC installerer den alle (winget på Windows, apt eller pacman på Linux, Homebrew på en Mac), stille, og hopper over dem som allerede finnes. Listen blir liggende ved siden av exe-filen og fungerer for alle senere PC-er. Senere ser den etter oppdateringer, oppdaterer dem du krysser av, og avinstallerer dem du ikke bruker lenger."
+   "Skriv listen over programmer én gang; på hver nye PC installerer den alle (winget på Windows, apt, dnf, zypper eller pacman på Linux, Homebrew på en Mac), stille, og hopper over dem som allerede finnes. Listen blir liggende ved siden av exe-filen og fungerer for alle senere PC-er. Senere ser den etter oppdateringer, oppdaterer dem du krysser av, og avinstallerer dem du ikke bruker lenger."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "gjeldende",
   "l_h3": "Linux",
-  "l_sotto": "Samme vindu på Ubuntu, Debian og Arch. Fanen Programmer installerer med apt eller pacman.",
+  "l_sotto": "Samme vindu på Ubuntu, Debian, Fedora, openSUSE og Arch. Fanen Programmer installerer med apt, dnf, zypper eller pacman.",
   "l_col": [
    "Fil",
    "For",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL og openSUSE: fanene Programmer og Installerte programmer virker med dnf og zypper.",
+   "Linux: Master Organizer kan legges i systemstatusfeltet (KDE, XFCE, Cinnamon; GNOME trenger utvidelsen AppIndicator).",
+   "openSUSE: .rpm-pakken kan nå installeres og oppdateres.",
+   "Rettet: med minimert vindu sluttet mappeovervåkingen og systemstatusfeltet å virke.",
+   "Lukking mens en oppgave kjører ber nå om bekreftelse.",
+   "Rettet tilfeller der Duplikater, tar-arkiver, speiling og Gi nytt navn kunne miste en fil eller angringen."
+  ],
   "0.15.1": [
    "Ny adresse til nettstedet: master-organizer.multiutility.space, brukt til varsel om ny versjon og til oppdatering. Har du 0.15.0 eller eldre, må denne installeres manuelt én gang."
   ],
@@ -387,7 +395,7 @@
      "Programmet fungerer på datamaskinen din: ingen konto, ingen telemetri, ingenting sendes til den behandlingsansvarlige. Logger for angre og innstillinger (inkludert TMDB-nøkkelen din) blir i brukermappen din. Det kobler seg til internett bare i disse tilfellene:",
      [
       "varsel om ny versjon: høyst én gang om dagen leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
-      "delen Programmer: winget (Microsoft) eller apt/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
+      "delen Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
       "delen Medier, opplysninger og omslag, når du ber om det: tittelen og forfatteren du søker etter, sammen med IP-adressen din, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, hver under sin egen personvernerklæring; noen ligger utenfor Den europeiske union."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>lukk hver undermappe i en zip</strong>: hver direkte undermappe blir «navn.zip» ved siden av den. Den nyskrevne zip-filen leses på nytt for å kontrollere den."
      ],
      "Formater: zip, cbz og tar (også .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) åpnes alltid. 7z, rar og cbr trenger 7-Zip; hvis 7-Zip mangler, åpnes rar-filer også med UnRAR eller Rar fra WinRAR. Bare zip blir laget.",
-     "Linjen over tabellen forteller om 7-Zip ble funnet. Knappene <strong>Installer 7-Zip</strong> eller <strong>Oppdater 7-Zip</strong> og <strong>Installer WinRAR</strong> eller <strong>Oppdater WinRAR</strong> viser kommandoen og ber om bekreftelse før den kjøres: winget i Windows, Homebrew på Mac, apt eller pacman i Linux. Det finnes ingen WinRAR for Linux: 7-Zip i distribusjonene åpner allerede rar-filer.",
+     "Linjen over tabellen forteller om 7-Zip ble funnet. Knappene <strong>Installer 7-Zip</strong> eller <strong>Oppdater 7-Zip</strong> og <strong>Installer WinRAR</strong> eller <strong>Oppdater WinRAR</strong> viser kommandoen og ber om bekreftelse før den kjøres: winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux. Det finnes ingen WinRAR for Linux: 7-Zip i distribusjonene åpner allerede rar-filer.",
      "<strong>Forhåndsvisning</strong> leser hvert arkiv i sin helhet og kontrollerer innholdet; rader med problemer forblir låst. <strong>Kjør på de avmerkede</strong> pakker ut eller komprimerer. Med <strong>originalen til Papirkurven, bare hvis det lyktes</strong> går arkivene som ble pakket ut riktig (eller mappene som ble komprimert riktig), til Papirkurven og kan gjenopprettes fra Loggen; mappene og zip-filene som ble laget, kan derimot ikke angres fra Loggen.",
      "Sikkerhetsregler: utpakkingen skjer i en midlertidig mappe som først får sitt virkelige navn til slutt; ingenting skrives over eksisterende filer; stier som ville gå ut av målmappen, og lenker blir avvist eller hoppet over; hvis det oppgitte innholdet pluss en margin på 200 MB ikke får plass i den ledige plassen på disken, blir arkivet ikke pakket ut. Passordbeskyttede arkiver åpnes ikke: de vises som «skadet eller passordbeskyttet»."
     ]
@@ -783,7 +791,7 @@
       "<strong>komprimer PDF</strong>: reduserer størrelsen på PDF-filer med Ghostscript. <strong>kvalitet</strong>: skjerm (72 dpi), ebook (150 dpi), trykk (300 dpi), prepress. Resultatet beholdes bare hvis det er mindre, kan åpnes og har like mange sider; ellers forblir originalen som den er. <strong>resultat</strong>: <strong>ved siden av x_compressed.pdf</strong> (ny fil ved siden av, aldri oppå en annen) eller <strong>erstatt (originalen til Papirkurven)</strong>. Filer som allerede har «_compressed» i navnet, blir hoppet over;",
       "<strong>mapper til .cbz-tegneserier</strong>: hver undermappe blir en .cbz-fil ved siden av den, med bildene lagt inn uten å komprimeres på nytt. Arkivet kontrolleres før det beholdes. Med <strong>mappen til Papirkurven etter det verifiserte arkivet</strong> går mappen til Papirkurven."
      ],
-     "Hvis Ghostscript mangler, sier seksjonen fra og tilbyr <strong>Installer Ghostscript</strong> (winget i Windows, Homebrew på Mac, apt eller pacman i Linux)."
+     "Hvis Ghostscript mangler, sier seksjonen fra og tilbyr <strong>Installer Ghostscript</strong> (winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Installerer programmene du bruker, i én omgang, for eksempel på en nyoppsatt datamaskin. Du skriver listen én gang: <strong>Åpne listen</strong> åpner listefilen (og lager den hvis den mangler), <strong>Last inn på nytt</strong> leser den på nytt. I starten er listen tom.",
      [
       "Windows: winget brukes. Listen ligger ved siden av programmet, og hver oppføring trenger winget-ID-en, som du finner med kommandoen winget search fulgt av navnet. Windows ber om administratorrettigheter bare én gang. Hvis winget mangler, prøver programmet å installere det fra Microsoft. Programmer som allerede er installert, blir hoppet over;",
-      "Linux: apt (Ubuntu, Debian og avledede) eller pacman (Arch og avledede). Passordet spørres om med pkexec, som må være installert;",
+      "Linux: apt (Ubuntu, Debian og avledede), dnf (Fedora), zypper (openSUSE) eller pacman (Arch og avledede). Passordet spørres om med pkexec, som må være installert;",
       "macOS: Homebrew, som må være installert (brew.sh). Det spør ikke om passordet."
      ],
      "<strong>Test (installerer ikke)</strong> viser hva det ville gjøre, uten å installere noe. <strong>Installer de avmerkede</strong> installerer. <strong>Søk etter oppdateringer</strong> og <strong>Oppdater de avmerkede</strong> oppdaterer programmene i listen. På Arch omfatter oppdateringen alltid hele systemet på én gang, og programmet advarer om det."
@@ -801,7 +809,7 @@
    [
     "Installerte programmer",
     [
-     "Viser programmene som er installert på datamaskinen, med den nåværende versjonen og den tilgjengelige: med winget i Windows, apt eller pacman i Linux (med apt bare pakker installert manuelt), Homebrew på Mac. Kontrollen starter av seg selv første gang du åpner seksjonen; <strong>Se etter oppdateringer</strong> kjører den på nytt.",
+     "Viser programmene som er installert på datamaskinen, med den nåværende versjonen og den tilgjengelige: med winget i Windows, apt, dnf, zypper eller pacman i Linux (med apt bare pakker installert manuelt), Homebrew på Mac. Kontrollen starter av seg selv første gang du åpner seksjonen; <strong>Se etter oppdateringer</strong> kjører den på nytt.",
      "<strong>Søk</strong> filtrerer etter navn eller ID, <strong>Bare med oppdateringer</strong> skjuler de andre. <strong>Oppdater de avmerkede</strong> oppdaterer de valgte; <strong>Oppdater alle</strong> oppdaterer alt som har en ny versjon. I Windows åpnes oppdateringen i et eget vindu. Til slutt leses listen på nytt.",
      "<strong>Avinstaller de avmerkede</strong> fjerner de avmerkede programmene fra datamaskinen, også de uten oppdateringer, etter et spørsmål med listen. På Windows åpnes avinstallasjonen i det separate vinduet, og noen programmer stiller egne spørsmål. På Linux med apt gjøres det først en prøvekjøring, og spørsmålet sier også hvilke andre pakker som ville forsvinne fordi de trenger de avmerkede; pacman og Homebrew nekter av seg selv hvis et annet program trenger det.",
      "En rad med en ny versjon, men en usikker ID (winget forkorter den noen ganger), kan ikke merkes av: den oppdateres bare med <strong>Oppdater alle</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME)."
      ],
-     "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, høyst én gang om dagen, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
+     "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, høyst én gang om dagen, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
      "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.",
      "Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): konverterer video og lyd. I Windows og Linux laster <strong>Installer FFmpeg</strong> ned GPL-utgaven av BtbN/FFmpeg-Builds fra GitHub, kontrollerer SHA-256-kontrollsummen og legger den i programmets data; på Mac bruker den Homebrew. En FFmpeg som allerede finnes på systemet, virker også. <strong>Se etter oppdateringer selv én gang om dagen</strong> gjelder den som er installert av Master Organizer;",
       "ab-av1 (MIT): automatisk kvalitet med VMAF og søket etter maksimal størrelse. I Windows og Linux (64-biters Intel/AMD) lastes det ned fra GitHub med SHA-256-kontroll; på Mac og på ARM-datamaskiner installeres det med Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge for «MKV uten omkoding». winget i Windows, Homebrew på Mac, apt eller pacman i Linux. Knappen vises med det formatet;",
-      "7-Zip (LGPL-2.1 + unRAR): åpner 7z og rar i Arkiver. winget, Homebrew, apt (p7zip-full) eller pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge for «MKV uten omkoding». winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux. Knappen vises med det formatet;",
+      "7-Zip (LGPL-2.1 + unRAR): åpner 7z og rar i Arkiver. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) eller pacman (p7zip);",
       "WinRAR / UnRAR (proprietær): åpner rar-filer når 7-Zip mangler. winget i Windows, Homebrew på Mac; ikke i Linux;",
-      "Ghostscript (AGPL-3.0): komprimerer PDF-filer. winget, Homebrew, apt eller pacman;",
+      "Ghostscript (AGPL-3.0): komprimerer PDF-filer. winget, Homebrew, apt, dnf, zypper eller pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): brukes for plater og lyd-CD-er."
      ],
      "På macOS kreves Homebrew: hvis det mangler, sier programmet fra (det installeres fra brew.sh). I Linux ber installasjonen om passordet med pkexec. Listen med lisensene finnes også i <strong>Informasjon og lisens</strong>, under <strong>Tredjepartsprogrammer og lisenser</strong>."

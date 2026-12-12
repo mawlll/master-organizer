@@ -29,7 +29,7 @@
   "f_sotto": "Iga jaotis näitab kõigepealt, mida ta teeb. Tehakse ainult see, mille märgituks jätad.",
   "prog": [
    "Rakendused",
-   "Kirjuta rakenduste loend üks kord; igas uues arvutis paigaldab see need kõik (Windowsis winget, Linuxis apt või pacman, Macis Homebrew), vaikselt, jättes juba olemasolevad vahele. Loend jääb exe kõrvale ja sobib igale järgmisele arvutile. Seejärel otsib see uuendusi, uuendab need, mille märgid, ja eemaldab need, mida enam ei kasuta."
+   "Kirjuta rakenduste loend üks kord; igas uues arvutis paigaldab see need kõik (Windowsis winget, Linuxis apt, dnf, zypper või pacman, Macis Homebrew), vaikselt, jättes juba olemasolevad vahele. Loend jääb exe kõrvale ja sobib igale järgmisele arvutile. Seejärel otsib see uuendusi, uuendab need, mille märgid, ja eemaldab need, mida enam ei kasuta."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "praegune",
   "l_h3": "Linux",
-  "l_sotto": "Sama aken Ubuntus, Debianis ja Archis. Vahekaart Programmid paigaldab apt-i või pacmaniga.",
+  "l_sotto": "Sama aken Ubuntus, Debianis, Fedoras, openSUSE-s ja Archis. Vahekaart Programmid paigaldab apt-i, dnf-i, zypperi või pacmaniga.",
   "l_col": [
    "Fail",
    "Mille jaoks",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL ja openSUSE: vahekaardid Programmid ja Paigaldatud programmid töötavad dnf-i ja zypperiga.",
+   "Linux: Master Organizer saab minna teavitusalale (KDE, XFCE, Cinnamon; GNOME vajab laiendust AppIndicator).",
+   "openSUSE: .rpm-pakett paigaldub ja uueneb nüüd.",
+   "Parandatud: minimeeritud akna korral seiskusid kaustade jälgimine ja teavitusala.",
+   "Sulgemine pooleli töö ajal küsib nüüd kinnitust.",
+   "Parandatud juhud, kus Duplikaadid, tar-arhiivid, peegeldamine ja Ümbernimetamine võisid kaotada faili või tagasivõtmise."
+  ],
   "0.15.1": [
    "Veebisaidi uus aadress: master-organizer.multiutility.space, seda kasutatakse uue versiooni teateks ja uuendamiseks. Kui teil on 0.15.0 või vanem, paigaldage see versioon ühe korra käsitsi."
   ],
@@ -387,7 +395,7 @@
      "Programm töötab sinu arvutis: kontot pole, telemeetriat pole, vastutavale töötlejale ei saadeta midagi. Tagasivõtmise logid ja seaded (sealhulgas sinu TMDB võti) jäävad sinu kasutajakausta. Internetiga ühendub see ainult neil juhtudel:",
      [
       "teade uuest versioonist: kõige rohkem kord päevas loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
-      "jaotis Programmid: winget (Microsoft) või apt/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
+      "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
       "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>paki iga alamkaust zip-faili</strong>: iga otsene alamkaust saab selle kõrval failiks „nimi.zip”. Äsja kirjutatud zip loetakse kontrollimiseks uuesti."
      ],
      "Vormingud: zip, cbz ja tar (ka .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) avanevad alati. 7z, rar ja cbr vajavad 7-Zipi; kui 7-Zip puudub, avanevad rar-failid ka UnRARi või WinRARi Rariga. Luuakse ainult zip.",
-     "Tabeli kohal olev rida ütleb, kas 7-Zip leiti. Nupud <strong>Paigalda 7-Zip</strong> või <strong>Uuenda 7-Zip</strong> ja <strong>Paigalda WinRAR</strong> või <strong>Uuenda WinRAR</strong> näitavad käsku ja küsivad enne käivitamist kinnitust: Windowsis winget, Macis Homebrew, Linuxis apt või pacman. Linuxis WinRARi pole: distributsioonide 7-Zip avab rar-failid juba ise.",
+     "Tabeli kohal olev rida ütleb, kas 7-Zip leiti. Nupud <strong>Paigalda 7-Zip</strong> või <strong>Uuenda 7-Zip</strong> ja <strong>Paigalda WinRAR</strong> või <strong>Uuenda WinRAR</strong> näitavad käsku ja küsivad enne käivitamist kinnitust: Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman. Linuxis WinRARi pole: distributsioonide 7-Zip avab rar-failid juba ise.",
      "<strong>Eelvaade</strong> loeb iga arhiivi täielikult ja kontrollib selle sisu; probleemidega read jäävad lukku. <strong>Käivita märgitutel</strong> pakib lahti või kokku. Valikuga <strong>originaal Prügikasti, ainult kui õnnestus</strong> lähevad õigesti lahti pakitud arhiivid (või õigesti kokku pakitud kaustad) Prügikasti ja neid saab Logist taastada; loodud kaustu ja zip-faile aga Logist tagasi võtta ei saa.",
      "Ohutusreeglid: lahtipakkimine käib ajutisse kausta, mis saab oma õige nime alles lõpus; olemasolevate failide peale ei kirjutata midagi; asukohad, mis viiksid sihtkaustast välja, ja lingid lükatakse tagasi või jäetakse vahele; kui deklareeritud sisu koos 200 MB varuga ei mahu kettale vabasse ruumi, arhiivi lahti ei pakita. Parooliga kaitstud arhiivid ei avane: need on kirjas kui „rikutud või parooliga”."
     ]
@@ -783,7 +791,7 @@
       "<strong>tihenda PDF</strong>: vähendab PDF-ide suurust Ghostscriptiga. <strong>kvaliteet</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Tulemus jäetakse alles ainult siis, kui see on väiksem, avaneb ja sellel on sama arv lehekülgi; vastasel korral jääb originaal nagu on. <strong>tulemus</strong>: <strong>x_compressed.pdf kõrvale</strong> (uus fail kõrvale, kunagi mitte teise peale) või <strong>asenda (originaal Prügikasti)</strong>. Failid, mille nimes on juba „_compressed”, jäetakse vahele;",
       "<strong>kaustad .cbz koomiksiteks</strong>: iga alamkaust saab selle kõrval .cbz-failiks, pildid pannakse sisse ilma neid uuesti tihendamata. Arhiivi kontrollitakse enne, kui see alles jäetakse. Valikuga <strong>kaust Prügikasti pärast kontrollitud arhiivi</strong> läheb kaust Prügikasti."
      ],
-     "Kui Ghostscript puudub, ütleb jaotis seda ja pakub nuppu <strong>Paigalda Ghostscript</strong> (Windowsis winget, Macis Homebrew, Linuxis apt või pacman)."
+     "Kui Ghostscript puudub, ütleb jaotis seda ja pakub nuppu <strong>Paigalda Ghostscript</strong> (Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Laadi uuesti</strong> loeb selle uuesti. Alguses on loend tühi.",
      [
       "Windows: kasutatakse wingetit. Loend asub programmi kõrval ja iga kirje vajab wingeti id-d, mille leiad käsuga winget search ja selle järel nimi. Windows küsib administraatoriõigusi ainult ühe korra. Kui winget puudub, proovib programm selle Microsoftist paigaldada. Juba paigaldatud programmid jäetakse vahele;",
-      "Linux: apt (Ubuntu, Debian ja nende tuletised) või pacman (Arch ja selle tuletised). Parooli küsitakse pkexec-iga, mis peab olema paigaldatud;",
+      "Linux: apt (Ubuntu, Debian ja nende tuletised), dnf (Fedora), zypper (openSUSE) või pacman (Arch ja selle tuletised). Parooli küsitakse pkexec-iga, mis peab olema paigaldatud;",
       "macOS: Homebrew, mis peab olema paigaldatud (brew.sh). See ei küsi parooli."
      ],
      "<strong>Proov (ei paigalda)</strong> näitab, mida see teeks, midagi paigaldamata. <strong>Paigalda märgitud</strong> paigaldab. <strong>Otsi uuendusi</strong> ja <strong>Uuenda märgitud</strong> uuendavad loendis olevaid programme. Archis hõlmab uuendamine alati kogu süsteemi korraga ja programm hoiatab selle eest."
@@ -801,7 +809,7 @@
    [
     "Paigaldatud programmid",
     [
-     "Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Kontroll algab ise, kui jaotise esimest korda avad; <strong>Kontrolli uuendusi</strong> käivitab selle uuesti.",
+     "Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Kontroll algab ise, kui jaotise esimest korda avad; <strong>Kontrolli uuendusi</strong> käivitab selle uuesti.",
      "<strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. Windowsis avaneb uuendus eraldi aknas. Lõpus loetakse loend uuesti.",
      "<strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.",
      "Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust)."
      ],
-     "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, kõige rohkem kord päevas, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
+     "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, kõige rohkem kord päevas, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
      "Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.",
      "Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): teisendab videot ja heli. Windowsis ja Linuxis laadib <strong>Paigalda FFmpeg</strong> GitHubist alla BtbN/FFmpeg-Buildsi GPL-versiooni, kontrollib selle SHA-256 kontrollsummat ja paneb selle programmi andmetesse; Macis kasutab see Homebrew'd. Töötab ka süsteemis juba olemas olev FFmpeg. <strong>Kontrolli uuendusi ise kord päevas</strong> kehtib Master Organizeri paigaldatud versiooni kohta;",
       "ab-av1 (MIT): automaatne kvaliteet VMAF-iga ja maksimaalse suuruse otsing. Windowsis ja Linuxis (64-bitine Intel/AMD) laaditakse see GitHubist alla SHA-256 kontrolliga; Macis ja ARM-arvutites paigaldatakse see Homebrew'ga;",
-      "MKVToolNix (GPL-2.0): mkvmerge valiku „MKV ilma ümberkodeerimiseta” jaoks. Windowsis winget, Macis Homebrew, Linuxis apt või pacman. Nupp ilmub selle vorminguga;",
-      "7-Zip (LGPL-2.1 + unRAR): avab jaotises Arhiivid 7z- ja rar-faile. winget, Homebrew, apt (p7zip-full) või pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge valiku „MKV ilma ümberkodeerimiseta” jaoks. Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman. Nupp ilmub selle vorminguga;",
+      "7-Zip (LGPL-2.1 + unRAR): avab jaotises Arhiivid 7z- ja rar-faile. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) või pacman (p7zip);",
       "WinRAR / UnRAR (omanduslik): avab rar-faile, kui 7-Zip puudub. Windowsis winget, Macis Homebrew; Linuxis mitte;",
-      "Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt või pacman;",
+      "Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt, dnf, zypper või pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): kasutatakse ketaste ja audio-CD-de jaoks."
      ],
      "macOS-is on Homebrew vajalik: kui see puudub, ütleb programm seda (see paigaldatakse saidilt brew.sh). Linuxis küsib paigaldamine parooli pkexec-iga. Litsentsidega loend on ka jaotises <strong>Teave ja litsents</strong>, osas <strong>Kolmanda osapoole programmid ja litsentsid</strong>."

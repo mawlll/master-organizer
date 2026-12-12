@@ -29,7 +29,7 @@
   "f_sotto": "Svaki odjeljak najprije pokazuje što će napraviti. Radi se samo ono što ostavite označeno.",
   "prog": [
    "Aplikacije",
-   "Jednom napišite popis aplikacija; na svakom novom računalu instalira ih sve (winget na Windowsu, apt ili pacman na Linuxu, Homebrew na Macu), tiho, preskačući one koje već postoje. Popis ostaje uz exe i služi za svako sljedeće računalo. Kasnije traži ažuriranja, ažurira one koje označite i deinstalira one koje više ne koristite."
+   "Jednom napišite popis aplikacija; na svakom novom računalu instalira ih sve (winget na Windowsu, apt, dnf, zypper ili pacman na Linuxu, Homebrew na Macu), tiho, preskačući one koje već postoje. Popis ostaje uz exe i služi za svako sljedeće računalo. Kasnije traži ažuriranja, ažurira one koje označite i deinstalira one koje više ne koristite."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "trenutna",
   "l_h3": "Linux",
-  "l_sotto": "Isti prozor na Ubuntuu, Debianu i Archu. Kartica Programi instalira pomoću apt ili pacman.",
+  "l_sotto": "Isti prozor na Ubuntuu, Debianu, Fedori, openSUSE-u i Archu. Kartica Programi instalira pomoću apt, dnf, zypper ili pacman.",
   "l_col": [
    "Datoteka",
    "Za",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL i openSUSE: kartice Programi i Instalirani programi rade s dnf i zypper.",
+   "Linux: Master Organizer može se skloniti u područje obavijesti (KDE, XFCE, Cinnamon; GNOME treba proširenje AppIndicator).",
+   "openSUSE: paket .rpm sada se instalira i ažurira.",
+   "Ispravljeno: uz smanjen prozor prestajali su raditi nadzor mapa i područje obavijesti.",
+   "Zatvaranje tijekom zadatka sada traži potvrdu.",
+   "Ispravljeni slučajevi u kojima su Duplikati, tar arhive, zrcaljenje i Preimenovanje mogli izgubiti datoteku ili poništavanje."
+  ],
   "0.15.1": [
    "Nova adresa stranice: master-organizer.multiutility.space, za obavijest o novoj verziji i za ažuriranje. Ako imate 0.15.0 ili stariju, ovu verziju jednom instalirajte ručno."
   ],
@@ -387,7 +395,7 @@
      "Program radi na vašem računalu: nema računa, nema telemetrije, ništa se ne šalje voditelju obrade. Zapisnici poništavanja i postavke (uključujući vaš TMDB ključ) ostaju u vašoj korisničkoj mapi. Na internet se povezuje samo u ovim slučajevima:",
      [
       "obavijest o novoj verziji: najviše jednom dnevno program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
-      "odjeljak Programi: winget (Microsoft) ili apt/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
+      "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
       "odjeljak Mediji, podaci i omoti, kad to zatražite: traženi naslov i autor, zajedno s vašom IP adresom, stižu do TMDB-a, MusicBrainza, Cover Art Archivea (Internet Archive), Open Libraryja (Internet Archive) ili AniLista, svaki pod vlastitom obavijesti o privatnosti; neki su izvan Europske unije."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>zatvori svaku podmapu u zip</strong>: svaka izravna podmapa postaje „naziv.zip” pokraj nje. Upravo zapisani zip ponovno se čita radi provjere."
      ],
      "Formati: zip, cbz i tar (također .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) uvijek se otvaraju. 7z, rar i cbr trebaju 7-Zip; ako 7-Zip nedostaje, datoteke rar otvaraju se i s UnRAR ili s Rar iz WinRAR-a. Stvara se samo zip.",
-     "Redak iznad tablice kaže je li 7-Zip pronađen. Gumbi <strong>Instaliraj 7-Zip</strong> ili <strong>Ažuriraj 7-Zip</strong> i <strong>Instaliraj WinRAR</strong> ili <strong>Ažuriraj WinRAR</strong> prikazuju naredbu i traže potvrdu prije izvršavanja: winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu. Na Linuxu nema WinRAR-a: 7-Zip iz distribucija već otvara datoteke rar.",
+     "Redak iznad tablice kaže je li 7-Zip pronađen. Gumbi <strong>Instaliraj 7-Zip</strong> ili <strong>Ažuriraj 7-Zip</strong> i <strong>Instaliraj WinRAR</strong> ili <strong>Ažuriraj WinRAR</strong> prikazuju naredbu i traže potvrdu prije izvršavanja: winget na Windowsu, Homebrew na Macu, apt, dnf, zypper ili pacman na Linuxu. Na Linuxu nema WinRAR-a: 7-Zip iz distribucija već otvara datoteke rar.",
      "<strong>Pregled</strong> čita svaku arhivu u cijelosti i provjerava njezin sadržaj; retci s problemima ostaju zaključani. <strong>Izvrši na označenima</strong> raspakirava ili komprimira. Uz <strong>original u Koš za smeće, samo ako uspije</strong> ispravno raspakirane arhive (ili ispravno komprimirane mape) idu u koš za smeće i mogu se vratiti iz Dnevnika; stvorene mape i zip datoteke, međutim, ne mogu se poništiti iz Dnevnika.",
      "Sigurnosna pravila: raspakiravanje ide u privremenu mapu koja svoj pravi naziv dobiva tek na kraju; ništa se ne zapisuje preko postojećih datoteka; putanje koje bi izašle iz odredišne mape i poveznice se odbijaju ili preskaču; ako navedeni sadržaj, uz rezervu od 200 MB, ne stane u slobodan prostor na disku, arhiva se ne raspakirava. Arhive zaštićene lozinkom ne otvaraju se: prikazuju se kao „oštećeno ili s lozinkom”."
     ]
@@ -783,7 +791,7 @@
       "<strong>komprimiraj PDF</strong>: smanjuje veličinu PDF-ova pomoću Ghostscripta. <strong>kvaliteta</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultat se zadržava samo ako je manji, otvara se i ima isti broj stranica; inače original ostaje kakav je. <strong>rezultat</strong>: <strong>uz x_compressed.pdf</strong> (nova datoteka pokraj, nikad preko druge) ili <strong>zamijeni (original u Koš za smeće)</strong>. Datoteke koje u nazivu već imaju „_compressed” preskaču se;",
       "<strong>mape u stripove .cbz</strong>: svaka podmapa postaje datoteka .cbz pokraj nje, sa slikama stavljenima unutra bez ponovnog sažimanja. Arhiva se provjerava prije nego što se zadrži. Uz <strong>mapa u Koš za smeće nakon provjerene arhive</strong> mapa ide u koš za smeće."
      ],
-     "Ako Ghostscript nedostaje, odjeljak to javlja i nudi <strong>Instaliraj Ghostscript</strong> (winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu)."
+     "Ako Ghostscript nedostaje, odjeljak to javlja i nudi <strong>Instaliraj Ghostscript</strong> (winget na Windowsu, Homebrew na Macu, apt, dnf, zypper ili pacman na Linuxu)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Instalira programe koje koristite u jednom potezu, na primjer na tek postavljenom računalu. Popis napišete jednom: <strong>Otvori popis</strong> otvara datoteku popisa (i stvara je ako nedostaje), <strong>Učitaj ponovo</strong> ponovno je čita. Isprva je popis prazan.",
      [
       "Windows: koristi se winget. Popis se nalazi pokraj programa i svaka stavka treba winget id, koji pronalazite naredbom winget search i zatim naziv. Windows samo jednom traži administratorska prava. Ako winget nedostaje, program ga pokušava instalirati od Microsofta. Već instalirani programi se preskaču;",
-      "Linux: apt (Ubuntu, Debian i izvedenice) ili pacman (Arch i izvedenice). Lozinka se traži pomoću pkexec, koji mora biti instaliran;",
+      "Linux: apt (Ubuntu, Debian i izvedenice), dnf (Fedora), zypper (openSUSE) ili pacman (Arch i izvedenice). Lozinka se traži pomoću pkexec, koji mora biti instaliran;",
       "macOS: Homebrew, koji mora biti instaliran (brew.sh). Ne traži lozinku."
      ],
      "<strong>Proba (ne instalira)</strong> pokazuje što bi učinio, bez instaliranja. <strong>Instaliraj označene</strong> instalira. <strong>Traži ažuriranja</strong> i <strong>Ažuriraj označene</strong> ažuriraju programe s popisa. Na Archu ažuriranje uvijek obuhvaća cijeli sustav odjednom, i program na to upozorava."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ili mapa postavljena u XDG_DATA_HOME)."
      ],
-     "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
+     "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, dnf, zypper, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
      "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Ako se ova instalacija zna sama ažurirati (instalacijski program ili jedna datoteka za Windows, AppImage, jedna datoteka za Linux, paket .deb, Arch ili .rpm, aplikacija za Mac), program pita „Preuzeti je i instalirati sada?”: uz „Da” preuzima datoteku s ove stranice, provjerava SHA-256 otisak i digitalni potpis (Ed25519, s javnim ključem upisanim u program) i, ako se nešto ne podudara, briše je i nikad je ne pokreće. Zatim instalira: instalacijski program za Windows sam se zatvara i ponovno otvara, jedna datoteka i AppImage se zamjenjuju, Linux paketi traže lozinku od sustava (pkexec), aplikacija za Mac zamjenjuje se u Aplikacijama. U Dockeru nema ažuriranja: preuzima se nova slika. Gdje nije predviđeno, prikazuje SHA-256 otisak i otvara stranicu za preuzimanje.",
      "Master Organizer je slobodan softver (GPL-3.0-or-later), pruža se kakav jest i bez jamstva. Čuvajte sigurnosnu kopiju važnih datoteka, provjerite pregled i koristite ga samo na datotekama kojima imate pravo upravljati."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): pretvara video i zvuk. Na Windowsu i Linuxu <strong>Instaliraj FFmpeg</strong> preuzima GPL izdanje BtbN/FFmpeg-Builds s GitHuba, provjerava njegov SHA-256 otisak i stavlja ga u podatke programa; na Macu koristi Homebrew. Radi i FFmpeg koji je već na sustavu. <strong>Sam provjeravaj ažuriranja jednom dnevno</strong> vrijedi za onaj koji je instalirao Master Organizer;",
       "ab-av1 (MIT): automatska kvaliteta s VMAF i traženje najveće veličine. Na Windowsu i Linuxu (64-bitni Intel/AMD) preuzima se s GitHuba uz SHA-256 provjeru; na Macu i na ARM računalima instalira se pomoću Homebrewa;",
-      "MKVToolNix (GPL-2.0): mkvmerge za „MKV bez ponovnog kodiranja”. winget na Windowsu, Homebrew na Macu, apt ili pacman na Linuxu. Gumb se pojavljuje uz taj format;",
-      "7-Zip (LGPL-2.1 + unRAR): otvara 7z i rar u odjeljku Arhive. winget, Homebrew, apt (p7zip-full) ili pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge za „MKV bez ponovnog kodiranja”. winget na Windowsu, Homebrew na Macu, apt, dnf, zypper ili pacman na Linuxu. Gumb se pojavljuje uz taj format;",
+      "7-Zip (LGPL-2.1 + unRAR): otvara 7z i rar u odjeljku Arhive. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ili pacman (p7zip);",
       "WinRAR / UnRAR (vlasnički): otvara datoteke rar kad 7-Zip nedostaje. winget na Windowsu, Homebrew na Macu; ne na Linuxu;",
-      "Ghostscript (AGPL-3.0): komprimira PDF-ove. winget, Homebrew, apt ili pacman;",
+      "Ghostscript (AGPL-3.0): komprimira PDF-ove. winget, Homebrew, apt, dnf, zypper ili pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): koriste se za diskove i audio CD-ove."
      ],
      "Na macOS-u Homebrew je obavezan: ako nedostaje, program to javlja (instalira se s brew.sh). Na Linuxu instalacija traži lozinku pomoću pkexec. Popis s licencama nalazi se i u <strong>Informacije i licenca</strong>, pod <strong>Programi trećih strana i licence</strong>."

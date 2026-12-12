@@ -31,7 +31,11 @@ fn test_famiglia() {
         ("ID=debian\n", Some("apt")),
         (ARCH, Some("pacman")),
         (MANJARO, Some("pacman")),
-        (FEDORA, None),
+        (FEDORA, Some("dnf")),
+        ("ID=rocky\nID_LIKE=\"rhel centos fedora\"\n", Some("dnf")),
+        ("ID=\"opensuse-leap\"\nID_LIKE=\"suse opensuse\"\n", Some("zypper")),
+        ("ID=opensuse-tumbleweed\n", Some("zypper")),
+        ("ID=alpine\n", None),
         ("", None),
     ] {
         assert_eq!(fam(testo), atteso, "{testo}");
@@ -75,7 +79,7 @@ fn test_comandi() {
     );
     assert!(matches!(comando("apt", &["vlc", "x;id"], Some(false)), Err(Errore::Valore(_))));
     assert!(matches!(comando::<&str>("apt", &[], Some(false)), Err(Errore::Valore(_))));
-    assert!(matches!(comando("dnf", &["vlc"], Some(false)), Err(Errore::Valore(_))));
+    assert!(matches!(comando("apk", &["vlc"], Some(false)), Err(Errore::Valore(_))));
 }
 
 // tests/test_debug_091.py
@@ -172,12 +176,16 @@ fn installato_chiede_al_comando_giusto() {
     assert!(installato("vlc", "apt"));
     assert!(installato("vlc", "pacman"));
     assert!(installato("vlc", "brew"));
-    assert!(!installato("vlc", "dnf"));
+    assert!(installato("vlc", "dnf"));
+    assert!(installato("vlc", "zypper"));
+    assert!(!installato("vlc", "apk"));
     let visti = visti.lock().unwrap().clone();
     assert_eq!(visti[0], ["dpkg-query", "-W", "-f=${Status}", "vlc"]);
     assert_eq!(visti[1], ["pacman", "-Q", "vlc"]);
+    assert_eq!(visti[3], ["rpm", "-q", "vlc"]);
+    assert_eq!(visti[4], ["rpm", "-q", "vlc"]);
     assert_eq!(visti[2], ["/opt/homebrew/bin/brew", "list", "--versions", "vlc"]);
-    assert_eq!(visti.len(), 3);
+    assert_eq!(visti.len(), 5);
 }
 
 #[test]
@@ -248,6 +256,16 @@ fn messaggi_degli_errori() {
     assert_eq!(e.to_string(), "nomi di pacchetto non validi: (nessuno)");
     let e = comando("apt", &["a b", "vlc", "C"], Some(true)).unwrap_err();
     assert_eq!(e.to_string(), "nomi di pacchetto non validi: a b, C");
-    let e = comando("dnf", &["vlc"], Some(true)).unwrap_err();
-    assert_eq!(e.to_string(), "sistema non supportato: servono apt, pacman o Homebrew");
+    let e = comando("apk", &["vlc"], Some(true)).unwrap_err();
+    assert_eq!(e.to_string(), "sistema non supportato: servono apt, dnf, zypper, pacman o Homebrew");
+}
+
+#[test]
+fn comandi_dnf_e_zypper() {
+    let _p = Prova::nuova();
+    assert_eq!(comando("dnf", &["vlc"], Some(false)).unwrap(), ["pkexec", "dnf", "install", "-y", "--", "vlc"]);
+    assert_eq!(
+        comando("zypper", &["vlc", "git"], Some(true)).unwrap(),
+        ["zypper", "--non-interactive", "install", "--", "vlc", "git"]
+    );
 }

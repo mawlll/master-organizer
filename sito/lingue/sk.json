@@ -29,7 +29,7 @@
   "f_sotto": "Každá sekcia najprv ukáže, čo urobí. Vykoná sa len to, čo necháte zaškrtnuté.",
   "prog": [
    "Aplikácie",
-   "Napíšte raz zoznam aplikácií; na každom novom PC ich nainštaluje všetky (winget vo Windowse, apt alebo pacman v Linuxe, Homebrew na Macu), potichu, a preskočí tie, ktoré už tam sú. Zoznam zostane vedľa exe a poslúži pre každý ďalší PC. Potom hľadá aktualizácie, aktualizuje tie, ktoré zaškrtnete, a odinštaluje tie, ktoré už nepoužívate."
+   "Napíšte raz zoznam aplikácií; na každom novom PC ich nainštaluje všetky (winget vo Windowse, apt, dnf, zypper alebo pacman v Linuxe, Homebrew na Macu), potichu, a preskočí tie, ktoré už tam sú. Zoznam zostane vedľa exe a poslúži pre každý ďalší PC. Potom hľadá aktualizácie, aktualizuje tie, ktoré zaškrtnete, a odinštaluje tie, ktoré už nepoužívate."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "aktuálna",
   "l_h3": "Linux",
-  "l_sotto": "To isté okno na Ubuntu, Debiane a Archu. Karta Programy inštaluje cez apt alebo pacman.",
+  "l_sotto": "To isté okno na Ubuntu, Debiane, Fedore, openSUSE a Archu. Karta Programy inštaluje cez apt, dnf, zypper alebo pacman.",
   "l_col": [
    "Súbor",
    "Pre",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL a openSUSE: karty Programy a Nainštalované programy fungujú s dnf a zypper.",
+   "Linux: Master Organizer sa môže schovať do oznamovacej oblasti (KDE, XFCE, Cinnamon; GNOME potrebuje rozšírenie AppIndicator).",
+   "openSUSE: balík .rpm sa teraz nainštaluje aj aktualizuje.",
+   "Opravené: pri minimalizovanom okne prestávalo fungovať sledovanie priečinkov aj oznamovacia oblasť.",
+   "Zatvorenie počas úlohy teraz žiada potvrdenie.",
+   "Opravené prípady, keď Duplikáty, archívy tar, zrkadlenie a Premenovanie mohli stratiť súbor alebo vrátenie."
+  ],
   "0.15.1": [
    "Nová adresa webu: master-organizer.multiutility.space, slúži na upozornenie o novej verzii a na aktualizácie. Ak máte 0.15.0 alebo staršiu, nainštalujte túto verziu raz ručne."
   ],
@@ -387,7 +395,7 @@
      "Program pracuje na vašom počítači: žiadny účet, žiadna telemetria, prevádzkovateľovi sa nič neodosiela. Protokoly na vrátenie zmien a nastavenia (vrátane vášho kľúča TMDB) zostávajú vo vašom používateľskom priečinku. K internetu sa pripája len v týchto prípadoch:",
      [
       "oznámenie novej verzie: najviac raz denne program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
-      "sekcia Aplikácie: winget (Microsoft) alebo apt/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
+      "sekcia Aplikácie: winget (Microsoft) alebo apt/dnf/zypper/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
       "sekcia Médiá, podrobnosti a obálky, keď o ne požiadate: hľadaný názov a autor sa spolu s vašou IP adresou dostanú k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) alebo AniList, každý podľa vlastných zásad ochrany súkromia; niektoré sídlia mimo Európskej únie."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>zabaliť každý podpriečinok do zipu</strong>: každý priamy podpriečinok sa stane súborom „názov.zip“ vedľa neho. Práve zapísaný zip sa na kontrolu znova prečíta."
      ],
      "Formáty: zip, cbz a tar (aj .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) sa otvoria vždy. 7z, rar a cbr potrebujú 7-Zip; ak 7-Zip chýba, súbory rar sa otvoria aj pomocou UnRAR alebo programu Rar z WinRAR. Vytvára sa len zip.",
-     "Riadok nad tabuľkou uvádza, či sa našiel 7-Zip. Tlačidlá <strong>Nainštalovať 7-Zip</strong> alebo <strong>Aktualizovať 7-Zip</strong> a <strong>Nainštalovať WinRAR</strong> alebo <strong>Aktualizovať WinRAR</strong> ukážu príkaz a pred jeho spustením si vyžiadajú potvrdenie: winget vo Windows, Homebrew na Macu, apt alebo pacman v Linuxe. Pre Linux WinRAR neexistuje: 7-Zip z distribúcií už súbory rar otvára.",
+     "Riadok nad tabuľkou uvádza, či sa našiel 7-Zip. Tlačidlá <strong>Nainštalovať 7-Zip</strong> alebo <strong>Aktualizovať 7-Zip</strong> a <strong>Nainštalovať WinRAR</strong> alebo <strong>Aktualizovať WinRAR</strong> ukážu príkaz a pred jeho spustením si vyžiadajú potvrdenie: winget vo Windows, Homebrew na Macu, apt, dnf, zypper alebo pacman v Linuxe. Pre Linux WinRAR neexistuje: 7-Zip z distribúcií už súbory rar otvára.",
      "<strong>Náhľad</strong> prečíta každý archív celý a skontroluje jeho obsah; riadky s problémami zostanú zamknuté. <strong>Vykonať pre zaškrtnuté</strong> rozbalí alebo zabalí. S voľbou <strong>originál do Koša, len ak sa podarilo</strong> idú správne rozbalené archívy (alebo správne zabalené priečinky) do Koša a dajú sa obnoviť z Denníka; vytvorené priečinky a zipy sa však z Denníka vrátiť späť nedajú.",
      "Bezpečnostné pravidlá: rozbaľovanie ide do dočasného priečinka, ktorý dostane skutočný názov až na konci; nič sa nezapisuje cez existujúce súbory; cesty, ktoré by viedli mimo cieľového priečinka, a odkazy sa odmietnu alebo preskočia; ak sa deklarovaný obsah spolu s rezervou 200 MB nezmestí do voľného miesta na disku, archív sa nerozbalí. Archívy chránené heslom sa neotvoria: zobrazia sa ako „poškodený alebo chránený heslom“."
     ]
@@ -783,7 +791,7 @@
       "<strong>komprimovať PDF</strong>: zmenší veľkosť PDF pomocou Ghostscript. <strong>kvalita</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Výsledok sa ponechá, len ak je menší, dá sa otvoriť a má rovnaký počet strán; inak originál zostane, ako je. <strong>výsledok</strong>: <strong>vedľa x_compressed.pdf</strong> (nový súbor vedľa, nikdy nie na mieste iného) alebo <strong>nahradiť (originál do Koša)</strong>. Súbory, ktoré už majú v názve „_compressed“, sa preskočia;",
       "<strong>priečinky na komiksy .cbz</strong>: každý podpriečinok sa stane súborom .cbz vedľa neho, s obrázkami vloženými bez opätovnej kompresie. Archív sa pred ponechaním skontroluje. S voľbou <strong>priečinok do Koša po overenom archíve</strong> ide priečinok do Koša."
      ],
-     "Ak Ghostscript chýba, sekcia to oznámi a ponúkne <strong>Nainštalovať Ghostscript</strong> (winget vo Windows, Homebrew na Macu, apt alebo pacman v Linuxe)."
+     "Ak Ghostscript chýba, sekcia to oznámi a ponúkne <strong>Nainštalovať Ghostscript</strong> (winget vo Windows, Homebrew na Macu, apt, dnf, zypper alebo pacman v Linuxe)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Nainštaluje programy, ktoré používate, naraz, napríklad na novo pripravenom počítači. Zoznam napíšete raz: <strong>Otvoriť zoznam</strong> otvorí súbor so zoznamom (a vytvorí ho, ak chýba), <strong>Znova načítať</strong> ho znova prečíta. Na začiatku je zoznam prázdny.",
      [
       "Windows: používa sa winget. Zoznam je vedľa programu a každá položka potrebuje id pre winget, ktoré nájdete príkazom winget search a za ním názov. Windows žiada práva správcu len raz. Ak winget chýba, program sa ho pokúsi nainštalovať od Microsoftu. Už nainštalované programy sa preskočia;",
-      "Linux: apt (Ubuntu, Debian a odvodené) alebo pacman (Arch a odvodené). Heslo sa žiada cez pkexec, ktorý musí byť nainštalovaný;",
+      "Linux: apt (Ubuntu, Debian a odvodené), dnf (Fedora), zypper (openSUSE) alebo pacman (Arch a odvodené). Heslo sa žiada cez pkexec, ktorý musí byť nainštalovaný;",
       "macOS: Homebrew, ktorý musí byť nainštalovaný (brew.sh). Heslo nežiada."
      ],
      "<strong>Skúška (neinštaluje)</strong> ukáže, čo by urobil, bez inštalácie čohokoľvek. <strong>Nainštalovať zaškrtnuté</strong> inštaluje. <strong>Hľadať aktualizácie</strong> a <strong>Aktualizovať zaškrtnuté</strong> aktualizujú programy v zozname. V Archu aktualizácia vždy zahŕňa celý systém naraz a program na to upozorní."
@@ -801,7 +809,7 @@
    [
     "Nainštalované programy",
     [
-     "Ukazuje programy nainštalované v počítači s aktuálnou a dostupnou verziou: pomocou winget vo Windows, apt alebo pacman v Linuxe (s apt len ručne nainštalované balíky), Homebrew na Macu. Kontrola sa spustí sama pri prvom otvorení sekcie; <strong>Skontrolovať aktualizácie</strong> ju spustí znova.",
+     "Ukazuje programy nainštalované v počítači s aktuálnou a dostupnou verziou: pomocou winget vo Windows, apt, dnf, zypper alebo pacman v Linuxe (s apt len ručne nainštalované balíky), Homebrew na Macu. Kontrola sa spustí sama pri prvom otvorení sekcie; <strong>Skontrolovať aktualizácie</strong> ju spustí znova.",
      "<strong>Hľadať</strong> filtruje podľa názvu alebo id, <strong>Len s aktualizáciami</strong> skryje ostatné. <strong>Aktualizovať zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovať všetko</strong> aktualizuje všetko, čo má novú verziu. Vo Windows sa aktualizácia otvorí v samostatnom okne. Na konci sa zoznam znova načíta.",
      "<strong>Odinštalovať zaškrtnuté</strong> odstráni z počítača zaškrtnuté programy, aj tie bez aktualizácií, po otázke s ich zoznamom. Vo Windows sa odinštalovanie otvorí v samostatnom okne a niektoré programy kladú vlastné otázky. V Linuxe s apt sa najprv urobí skúška naprázdno a otázka povie aj to, ktoré ďalšie balíky by zmizli, pretože potrebujú zaškrtnuté; pacman a Homebrew samy odmietnu, ak ich potrebuje iný program.",
      "Riadok s novou verziou, ale neistým id (winget ho niekedy skracuje) sa nedá zaškrtnúť: aktualizuje sa len pomocou <strong>Aktualizovať všetko</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (alebo priečinok nastavený v XDG_DATA_HOME)."
      ],
-     "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, najviac raz denne, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
+     "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, dnf, zypper, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, najviac raz denne, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
      "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ak sa táto inštalácia vie aktualizovať sama (inštalátor alebo jediný súbor pre Windows, AppImage, jediný súbor pre Linux, balík .deb, Arch alebo .rpm, aplikácia pre Mac), program sa opýta „Stiahnuť a nainštalovať teraz?“: po odpovedi „Áno“ stiahne súbor z tohto webu, skontroluje kontrolný súčet SHA-256 aj digitálny podpis (Ed25519, s verejným kľúčom zapísaným v programe) a ak niečo nesedí, súbor zmaže a neotvorí ho. Potom nainštaluje: inštalátor pre Windows sa zatvorí a sám znova otvorí, jediný súbor a AppImage sa nahradia, balíky pre Linux si od systému vypýtajú heslo (pkexec), aplikácia pre Mac sa nahradí v Aplikáciách. V Dockeri aktualizácia nie je: stiahne sa nový obraz. Tam, kde nie je predvídaná, zobrazí kontrolný súčet SHA-256 a otvorí stránku na stiahnutie.",
      "Master Organizer je slobodný softvér (GPL-3.0-or-later), poskytovaný tak, ako je, a bez záruky. Majte zálohu dôležitých súborov, kontrolujte náhľad a používajte ho len na súbory, s ktorými máte právo narábať."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): prevádza video a zvuk. Vo Windows a Linuxe <strong>Nainštalovať FFmpeg</strong> stiahne zostavenie GPL z BtbN/FFmpeg-Builds z GitHubu, skontroluje jeho kontrolný súčet SHA-256 a uloží ho do údajov programu; na Macu používa Homebrew. Funguje aj FFmpeg, ktorý už je v systéme. <strong>Kontrolovať aktualizácie samo raz denne</strong> platí pre ten, ktorý nainštaloval Master Organizer;",
       "ab-av1 (MIT): automatická kvalita s VMAF a hľadanie maximálnej veľkosti. Vo Windows a Linuxe (64-bit Intel/AMD) sa sťahuje z GitHubu s kontrolou SHA-256; na Macu a na počítačoch ARM sa inštaluje pomocou Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge pre „MKV bez prekódovania“. winget vo Windows, Homebrew na Macu, apt alebo pacman v Linuxe. Tlačidlo sa zobrazí pri tomto formáte;",
-      "7-Zip (LGPL-2.1 + unRAR): otvára 7z a rar v sekcii Archívy. winget, Homebrew, apt (p7zip-full) alebo pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge pre „MKV bez prekódovania“. winget vo Windows, Homebrew na Macu, apt, dnf, zypper alebo pacman v Linuxe. Tlačidlo sa zobrazí pri tomto formáte;",
+      "7-Zip (LGPL-2.1 + unRAR): otvára 7z a rar v sekcii Archívy. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) alebo pacman (p7zip);",
       "WinRAR / UnRAR (proprietárny): otvára súbory rar, keď chýba 7-Zip. winget vo Windows, Homebrew na Macu; v Linuxe nie;",
-      "Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt alebo pacman;",
+      "Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt, dnf, zypper alebo pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): používajú sa pre disky a zvukové CD."
      ],
      "V macOS je Homebrew potrebný: ak chýba, program to oznámi (inštaluje sa z brew.sh). V Linuxe si inštalácia vypýta heslo cez pkexec. Zoznam s licenciami je aj v <strong>Informácie a licencia</strong>, v časti <strong>Programy tretích strán a licencie</strong>."

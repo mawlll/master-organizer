@@ -443,3 +443,13 @@ fn solo_cloud_non_si_legge_e_si_conta() {
     assert_eq!(g[0].elementi.len(), 4);
     assert!(g[0].elementi.contains(&nube));
 }
+
+#[test]
+fn compressa_di_un_altra_cartella_non_si_tocca() {
+    let p = Prova::nuova();
+    p.file("a/report.pdf", "documento lungo di a");
+    p.file("b/report_compressed.pdf", "altro");
+    let g = per_nome(&p.d, true, NESSUNA, Criterio::PiuGrande, None, None, Compressa::Compressa);
+    let (tolti, _) = togli_tutti(&g);
+    assert_eq!(tolti, 0);
+}

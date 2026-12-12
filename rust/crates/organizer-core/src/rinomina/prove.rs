@@ -219,3 +219,15 @@ fn solo_cloud_non_si_legge_e_si_conta() {
     p.innesta("nuvola.saltare", false);
     assert!(data_scatto(&nube).is_some());
 }
+
+#[test]
+fn catena_con_l_ultimo_occupato_blocca_tutta_la_catena() {
+    let p = Prova::nuova();
+    let voce = |da: &str, a: &str| Voce { vecchio: p.d.join(da), nuovo: a.to_string(), problema: None, attivo: false };
+    for f in ["a.txt", "b.txt", "c.txt"] {
+        p.file(f, f);
+    }
+    let mut voci = [voce("a.txt", "b.txt"), voce("b.txt", "c.txt")];
+    segna_conflitti(&mut voci);
+    assert!(voci.iter().all(|v| v.problema.is_some()));
+}

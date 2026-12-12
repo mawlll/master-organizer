@@ -230,7 +230,7 @@ fn apt_senza_pkexec_e_sistema_non_supportato() {
     banco::ok(&mut h);
     *banco::sezione::<Programmi>(&mut h) = Programmi::pacchetti(None, "Gentoo".into());
     premi(&mut h, &t("Ricarica"));
-    assert_eq!(banco::stato(&mut h).trim_end(), t("Sistema non supportato: servono apt o pacman."));
+    assert_eq!(banco::stato(&mut h).trim_end(), t("Sistema non supportato: servono apt, dnf, zypper o pacman."));
     premi(&mut h, &t("Cerca aggiornamenti"));
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("Sistema non supportato.")));
     banco::ok(&mut h);

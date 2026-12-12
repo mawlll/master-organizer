@@ -82,7 +82,7 @@ fn rifiutato(messaggio: String) -> Errore {
 
 /// Il comando per installare 7-Zip nel modo del sistema in uso (winget, Homebrew, apt, pacman).
 pub fn come_installare_sette_zip() -> String {
-    processo::comando_installa("7zip.7zip", "sevenzip", "p7zip-full", "p7zip")
+    processo::comando_installa("7zip.7zip", "sevenzip", "p7zip-full", "p7zip", "7zip")
 }
 
 /// Percorso di 7-Zip (7z, 7zz, 7za) se c'è.
@@ -391,7 +391,8 @@ fn nome_tar(e: &tar::Entry<'_, Box<dyn Read>>) -> String {
 }
 
 fn regolare(e: &tar::Entry<'_, Box<dyn Read>>) -> bool {
-    matches!(e.header().entry_type(), tar::EntryType::Regular | tar::EntryType::Continuous)
+    use tar::EntryType::{Continuous, GNUSparse, Regular};
+    matches!(e.header().entry_type(), Regular | Continuous | GNUSparse)
 }
 
 /// Le voci (nome, peso) dell'archivio zip, cartelle escluse; con password = rifiutato.
@@ -440,13 +441,23 @@ pub fn controlla(p: &Path) -> Esito<Info> {
         Some(Tipo::Tar) => {
             let (mut n, mut peso) = (0usize, 0u64);
             let mut a = apri_tar(p)?;
+            // il peso di ogni file: un collegamento fisico verra' estratto come copia
+            let mut pesi: std::collections::HashMap<String, u64> = std::collections::HashMap::new();
             for voce in a.entries().map_err(rovinato)? {
                 let voce = voce.map_err(rovinato)?;
-                if regolare(&voce) {
-                    parti(&nome_tar(&voce))?;
-                    n += 1;
-                    peso = peso.saturating_add(voce.header().size().map_err(rovinato)?);
-                }
+                let quanto = if regolare(&voce) {
+                    let q = voce.size(); // nei file sparsi: la dimensione vera, non quella nell'archivio
+                    pesi.insert(nome_tar(&voce), q);
+                    q
+                } else if voce.header().entry_type() == tar::EntryType::Link {
+                    let Some(origine) = voce.link_name_bytes() else { continue };
+                    pesi.get(String::from_utf8_lossy(&origine).as_ref()).copied().unwrap_or(0)
+                } else {
+                    continue;
+                };
+                parti(&nome_tar(&voce))?;
+                n += 1;
+                peso = peso.saturating_add(quanto);
             }
             Ok(Info { tipo: Tipo::Tar, file: n, byte: peso })
         }
@@ -621,6 +632,18 @@ pub fn estrai(p: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize)> {
             let mut a = apri_tar(p)?;
             for voce in a.entries().map_err(rovinato)? {
                 let mut voce = voce.map_err(rovinato)?;
+                // collegamento fisico (frequente nei backup Linux): copia del file gia' estratto
+                if voce.header().entry_type() == tar::EntryType::Link {
+                    let Some(origine) = voce.link_name_bytes().map(|b| String::from_utf8_lossy(&b).into_owned()) else {
+                        continue;
+                    };
+                    let origine = dentro(&tmp, &parti(&origine)?)?;
+                    let mut letto = File::open(&origine).map_err(|_| rovinato(io::Error::from(io::ErrorKind::NotFound)))?;
+                    let dest = dentro(&tmp, &parti(&nome_tar(&voce))?)?;
+                    scrivi(&mut letto, &dest, &mut resto, ferma)?;
+                    n += 1;
+                    continue;
+                }
                 if !regolare(&voce) {
                     continue; // cartelle (create quando servono), collegamenti, dispositivi
                 }

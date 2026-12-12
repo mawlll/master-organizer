@@ -256,7 +256,7 @@ fn niente_da_aggiornare_e_sistema_non_supportato() {
     *banco::sezione::<Installati>(&mut h) = Installati::con(None);
     premi(&mut h, &t("Controlla aggiornamenti"));
     let atteso =
-        if ambiente::mac() { t("Serve Homebrew (brew.sh).") } else { t("Sistema non supportato: servono apt o pacman.") };
+        if ambiente::mac() { t("Serve Homebrew (brew.sh).") } else { t("Sistema non supportato: servono apt, dnf, zypper o pacman.") };
     assert_eq!(banco::stato(&mut h).trim_end(), atteso);
     premi(&mut h, &t("Aggiorna tutto"));
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("Sistema non supportato.")));

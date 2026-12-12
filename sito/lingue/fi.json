@@ -29,7 +29,7 @@
   "f_sotto": "Jokainen osio näyttää ensin, mitä se aikoo tehdä. Vain valituksi jätetyt tehdään.",
   "prog": [
    "Sovellukset",
-   "Kirjoita sovelluslistasi kerran; jokaisella uudella koneella se asentaa ne kaikki (Windowsissa winget, Linuxissa apt tai pacman, Macissa Homebrew) hiljaa ja ohittaa jo asennetut. Lista pysyy exen vieressä ja toimii jokaisella seuraavalla koneella. Sitten se etsii päivityksiä, päivittää valitsemasi ja poistaa ne, joita et enää käytä."
+   "Kirjoita sovelluslistasi kerran; jokaisella uudella koneella se asentaa ne kaikki (Windowsissa winget, Linuxissa apt, dnf, zypper tai pacman, Macissa Homebrew) hiljaa ja ohittaa jo asennetut. Lista pysyy exen vieressä ja toimii jokaisella seuraavalla koneella. Sitten se etsii päivityksiä, päivittää valitsemasi ja poistaa ne, joita et enää käytä."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "nykyinen",
   "l_h3": "Linux",
-  "l_sotto": "Sama ikkuna Ubuntussa, Debianissa ja Archissa. Ohjelmat-välilehti asentaa aptilla tai pacmanilla.",
+  "l_sotto": "Sama ikkuna Ubuntussa, Debianissa, Fedorassa, openSUSEssa ja Archissa. Ohjelmat-välilehti asentaa aptilla, dnf:llä, zypperillä tai pacmanilla.",
   "l_col": [
    "Tiedosto",
    "Kenelle",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL ja openSUSE: Ohjelmat- ja Asennetut ohjelmat -välilehdet toimivat dnf:llä ja zypperillä.",
+   "Linux: Master Organizer voi siirtyä ilmoitusalueelle (KDE, XFCE, Cinnamon; GNOME tarvitsee AppIndicator-laajennuksen).",
+   "openSUSE: .rpm-paketti asentuu ja päivittyy nyt.",
+   "Korjattu: pienennetyn ikkunan aikana kansioiden valvonta ja ilmoitusalue lakkasivat toimimasta.",
+   "Sulkeminen kesken tehtävän kysyy nyt vahvistuksen.",
+   "Korjattu tapaukset, joissa Kaksoiskappaleet, tar-arkistot, peilaus ja Nimeä uudelleen saattoivat hukata tiedoston tai kumoamisen."
+  ],
   "0.15.1": [
    "Sivuston uusi osoite: master-organizer.multiutility.space, jota käytetään uuden version ilmoitukseen ja päivityksiin. Jos käytössäsi on 0.15.0 tai vanhempi, asenna tämä kerran käsin."
   ],
@@ -387,7 +395,7 @@
      "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
      [
       "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
-      "Ohjelmat-osio: winget (Microsoft) tai apt/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
+      "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>sulje jokainen alikansio zip-tiedostoon</strong>: jokaisesta suorasta alikansiosta tulee sen viereen ”nimi.zip”. Juuri kirjoitettu zip luetaan uudelleen tarkistusta varten."
      ],
      "Muodot: zip, cbz ja tar (myös .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) avautuvat aina. 7z, rar ja cbr tarvitsevat 7-Zipin; jos 7-Zip puuttuu, rar-tiedostot avautuvat myös UnRARilla tai WinRARin Rarilla. Luoda voi vain zip-tiedostoja.",
-     "Taulukon yläpuolella oleva rivi kertoo, löytyikö 7-Zip. Painikkeet <strong>Asenna 7-Zip</strong> tai <strong>Päivitä 7-Zip</strong> ja <strong>Asenna WinRAR</strong> tai <strong>Päivitä WinRAR</strong> näyttävät komennon ja pyytävät vahvistuksen ennen sen suorittamista: winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa. Linuxissa ei ole WinRARia: jakelujen 7-Zip avaa jo rar-tiedostot.",
+     "Taulukon yläpuolella oleva rivi kertoo, löytyikö 7-Zip. Painikkeet <strong>Asenna 7-Zip</strong> tai <strong>Päivitä 7-Zip</strong> ja <strong>Asenna WinRAR</strong> tai <strong>Päivitä WinRAR</strong> näyttävät komennon ja pyytävät vahvistuksen ennen sen suorittamista: winget Windowsissa, Homebrew Macissa, apt, dnf, zypper tai pacman Linuxissa. Linuxissa ei ole WinRARia: jakelujen 7-Zip avaa jo rar-tiedostot.",
      "<strong>Esikatselu</strong> lukee jokaisen arkiston kokonaan ja tarkistaa sen sisällön; ongelmalliset rivit pysyvät lukittuina. <strong>Suorita valituille</strong> purkaa tai pakkaa. Valinnalla <strong>alkuperäinen Roskakoriin, vain jos onnistui</strong> oikein puretut arkistot (tai oikein pakatut kansiot) menevät Roskakoriin ja ne voi palauttaa Lokista; luotuja kansioita ja zip-tiedostoja ei kuitenkaan voi kumota Lokista.",
      "Turvasäännöt: purku tehdään väliaikaiseen kansioon, joka saa oikean nimensä vasta lopuksi; mitään ei kirjoiteta olemassa olevien tiedostojen päälle; polut, jotka johtaisivat kohdekansion ulkopuolelle, ja linkit hylätään tai ohitetaan; jos ilmoitettu sisältö ja 200 Mt:n varmuusvara eivät mahdu levyn vapaaseen tilaan, arkistoa ei pureta. Salasanalla suojatut arkistot eivät avaudu: ne näkyvät tilassa ”vioittunut tai salasanalla suojattu”."
     ]
@@ -783,7 +791,7 @@
       "<strong>pakkaa PDF</strong>: pienentää PDF-tiedostojen kokoa Ghostscriptillä. <strong>laatu</strong>: näyttö (72 dpi), e-kirja (150 dpi), tulostus (300 dpi), prepress. Tulos säilytetään vain, jos se on pienempi, avautuu ja siinä on sama sivumäärä; muuten alkuperäinen jää ennalleen. <strong>tulos</strong>: <strong>x_compressed.pdf:n viereen</strong> (uusi tiedosto viereen, ei koskaan toisen päälle) tai <strong>korvaa (alkuperäinen Roskakoriin)</strong>. Tiedostot, joiden nimessä on jo ”_compressed”, ohitetaan;",
       "<strong>kansiot .cbz-sarjakuviksi</strong>: jokaisesta alikansiosta tulee sen viereen .cbz-tiedosto, johon kuvat laitetaan pakkaamatta niitä uudelleen. Arkisto tarkistetaan ennen kuin se säilytetään. Valinnalla <strong>kansio Roskakoriin vahvistetun arkiston jälkeen</strong> kansio menee Roskakoriin."
      ],
-     "Jos Ghostscript puuttuu, osio kertoo sen ja tarjoaa painiketta <strong>Asenna Ghostscript</strong> (winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa)."
+     "Jos Ghostscript puuttuu, osio kertoo sen ja tarjoaa painiketta <strong>Asenna Ghostscript</strong> (winget Windowsissa, Homebrew Macissa, apt, dnf, zypper tai pacman Linuxissa)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Lataa uudelleen</strong> lukee sen uudelleen. Aluksi luettelo on tyhjä.",
      [
       "Windows: käytetään wingetiä. Luettelo on ohjelman vieressä ja jokainen rivi tarvitsee winget-tunnuksen, jonka löydät komennolla winget search ja perään nimi. Windows pyytää järjestelmänvalvojan oikeudet vain kerran. Jos winget puuttuu, ohjelma yrittää asentaa sen Microsoftilta. Jo asennetut ohjelmat ohitetaan;",
-      "Linux: apt (Ubuntu, Debian ja johdannaiset) tai pacman (Arch ja johdannaiset). Salasana kysytään pkexecillä, jonka täytyy olla asennettuna;",
+      "Linux: apt (Ubuntu, Debian ja johdannaiset), dnf (Fedora), zypper (openSUSE) tai pacman (Arch ja johdannaiset). Salasana kysytään pkexecillä, jonka täytyy olla asennettuna;",
       "macOS: Homebrew, jonka täytyy olla asennettuna (brew.sh). Se ei kysy salasanaa."
      ],
      "<strong>Kokeilu (ei asenna)</strong> näyttää, mitä tehtäisiin, asentamatta mitään. <strong>Asenna valitut</strong> asentaa. <strong>Tarkista päivitykset</strong> ja <strong>Päivitä valitut</strong> päivittävät luettelon ohjelmat. Archissa päivitys koskee aina koko järjestelmää kerralla, ja ohjelma varoittaa siitä."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
-     "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
+     "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
      "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): muuntaa videota ja ääntä. Windowsissa ja Linuxissa <strong>Asenna FFmpeg</strong> lataa BtbN/FFmpeg-Buildsin GPL-version GitHubista, tarkistaa sen SHA-256-tarkistussumman ja tallentaa sen ohjelman tietoihin; Macissa se käyttää Homebrew’ta. Myös järjestelmässä jo oleva FFmpeg toimii. <strong>Tarkista päivitykset itse kerran päivässä</strong> koskee Master Organizerin asentamaa versiota;",
       "ab-av1 (MIT): automaattinen laatu VMAF:llä ja enimmäiskoon haku. Windowsissa ja Linuxissa (64-bittinen Intel/AMD) se ladataan GitHubista SHA-256-tarkistuksella; Macissa ja ARM-tietokoneissa se asennetaan Homebrew’lla;",
-      "MKVToolNix (GPL-2.0): mkvmerge muotoa ”MKV ilman uudelleenkoodausta” varten. winget Windowsissa, Homebrew Macissa, apt tai pacman Linuxissa. Painike tulee näkyviin, kun valitset sen muodon;",
-      "7-Zip (LGPL-2.1 + unRAR): avaa 7z- ja rar-tiedostot Arkistot-osiossa. winget, Homebrew, apt (p7zip-full) tai pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge muotoa ”MKV ilman uudelleenkoodausta” varten. winget Windowsissa, Homebrew Macissa, apt, dnf, zypper tai pacman Linuxissa. Painike tulee näkyviin, kun valitset sen muodon;",
+      "7-Zip (LGPL-2.1 + unRAR): avaa 7z- ja rar-tiedostot Arkistot-osiossa. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) tai pacman (p7zip);",
       "WinRAR / UnRAR (suljettu ohjelma): avaa rar-tiedostot, kun 7-Zip puuttuu. winget Windowsissa, Homebrew Macissa; ei Linuxissa;",
-      "Ghostscript (AGPL-3.0): pakkaa PDF-tiedostoja. winget, Homebrew, apt tai pacman;",
+      "Ghostscript (AGPL-3.0): pakkaa PDF-tiedostoja. winget, Homebrew, apt, dnf, zypper tai pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): käytetään levyihin ja ääni-CD-levyihin."
      ],
      "macOS:ssä Homebrew on pakollinen: jos se puuttuu, ohjelma kertoo sen (se asennetaan osoitteesta brew.sh). Linuxissa asennus kysyy salasanaa pkexecillä. Lisenssiluettelo on myös kohdassa <strong>Tietoja ja lisenssi</strong>, otsikon <strong>Kolmansien osapuolten ohjelmat ja lisenssit</strong> alla."

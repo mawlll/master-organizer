@@ -29,7 +29,7 @@
   "f_sotto": "Fiecare secțiune arată mai întâi ce va face. Se face doar ce lași bifat.",
   "prog": [
    "Aplicații",
-   "Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări, le actualizează pe cele bifate și le dezinstalează pe cele pe care nu le mai folosești."
+   "Scrie o dată lista de aplicații; pe fiecare PC nou le instalează pe toate (winget pe Windows, apt, dnf, zypper sau pacman pe Linux, Homebrew pe Mac), în liniște, sărind peste cele deja prezente. Lista rămâne lângă exe și folosește pentru orice PC următor. Apoi caută actualizări, le actualizează pe cele bifate și le dezinstalează pe cele pe care nu le mai folosești."
   ],
   "schede": [
    [
@@ -140,7 +140,7 @@
   ],
   "d_attuale": "actuală",
   "l_h3": "Linux",
-  "l_sotto": "Aceeași fereastră pe Ubuntu, Debian și Arch. Fila Programe instalează cu apt sau pacman.",
+  "l_sotto": "Aceeași fereastră pe Ubuntu, Debian, Fedora, openSUSE și Arch. Fila Programe instalează cu apt, dnf, zypper sau pacman.",
   "l_col": [
    "Fișier",
    "Pentru",
@@ -239,6 +239,14 @@
   ]
  },
  "novita": {
+  "0.15.2": [
+   "Fedora, RHEL și openSUSE: filele Programe și Programe instalate funcționează cu dnf și zypper.",
+   "Linux: Master Organizer se poate ascunde în zona de notificare (KDE, XFCE, Cinnamon; GNOME are nevoie de extensia AppIndicator).",
+   "openSUSE: pachetul .rpm se instalează și se actualizează acum.",
+   "Corectat: cu fereastra minimizată se opreau supravegherea dosarelor și zona de notificare.",
+   "Închiderea în timpul unei sarcini cere acum confirmare.",
+   "Corectate cazuri în care Duplicate, arhivele tar, oglindirea și Redenumire puteau pierde un fișier sau anularea."
+  ],
   "0.15.1": [
    "Adresă nouă a site-ului: master-organizer.multiutility.space, folosită pentru avertizarea de versiune nouă și pentru actualizare. Dacă aveți 0.15.0 sau mai veche, instalați această versiune manual, o singură dată."
   ],
@@ -387,7 +395,7 @@
      "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
      [
       "notificarea unei versiuni noi: cel mult o dată pe zi programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
-      "secțiunea Aplicații: winget (Microsoft) sau apt/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
+      "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
       "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene."
      ]
     ]
@@ -583,7 +591,7 @@
       "<strong>închide fiecare subdosar într-un zip</strong>: fiecare subdosar direct devine „nume.zip” alături. Zip-ul abia scris este citit din nou pentru verificare."
      ],
      "Formate: zip, cbz și tar (și .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz, .txz) se deschid întotdeauna. 7z, rar și cbr au nevoie de 7-Zip; dacă 7-Zip lipsește, fișierele rar se deschid și cu UnRAR sau cu Rar din WinRAR. Se creează doar zip.",
-     "Rândul de deasupra tabelului spune dacă 7-Zip a fost găsit. Butoanele <strong>Instalează 7-Zip</strong> sau <strong>Actualizează 7-Zip</strong> și <strong>Instalează WinRAR</strong> sau <strong>Actualizează WinRAR</strong> arată comanda și cer confirmare înainte să o execute: winget pe Windows, Homebrew pe Mac, apt sau pacman pe Linux. Pe Linux nu există WinRAR: 7-Zip din distribuții deschide deja fișierele rar.",
+     "Rândul de deasupra tabelului spune dacă 7-Zip a fost găsit. Butoanele <strong>Instalează 7-Zip</strong> sau <strong>Actualizează 7-Zip</strong> și <strong>Instalează WinRAR</strong> sau <strong>Actualizează WinRAR</strong> arată comanda și cer confirmare înainte să o execute: winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux. Pe Linux nu există WinRAR: 7-Zip din distribuții deschide deja fișierele rar.",
      "<strong>Previzualizare</strong> citește fiecare arhivă în întregime și îi verifică conținutul; rândurile cu probleme rămân blocate. <strong>Execută pe cele bifate</strong> extrage sau comprimă. Cu <strong>originalul în Coșul de reciclare, doar dacă a reușit</strong> arhivele extrase corect (sau dosarele comprimate corect) merg în Coșul de reciclare și se pot recupera din Jurnal; dosarele și zip-urile create, în schimb, nu se pot anula din Jurnal.",
      "Reguli de siguranță: extragerea se face într-un dosar temporar care primește numele adevărat doar la final; nu se scrie nimic peste fișierele existente; căile care ar ieși din dosarul de destinație și legăturile sunt refuzate sau sărite; dacă conținutul declarat, plus o marjă de 200 MB, nu încape în spațiul liber de pe disc, arhiva nu este extrasă. Arhivele protejate cu parolă nu se deschid: apar ca „deteriorată sau protejată cu parolă”."
     ]
@@ -783,7 +791,7 @@
       "<strong>comprimă PDF</strong>: reduce dimensiunea PDF-urilor cu Ghostscript. <strong>calitate</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultatul este păstrat doar dacă este mai mic, se deschide și are același număr de pagini; altfel originalul rămâne cum este. <strong>rezultat</strong>: <strong>lângă x_compressed.pdf</strong> (fișier nou alături, niciodată peste altul) sau <strong>înlocuiește (originalul în Coșul de reciclare)</strong>. Fișierele care au deja „_compressed” în nume sunt sărite;",
       "<strong>dosare în benzi desenate .cbz</strong>: fiecare subdosar devine un fișier .cbz alături, cu imaginile puse înăuntru fără recomprimare. Arhiva este verificată înainte să fie păstrată. Cu <strong>dosarul în Coșul de reciclare după arhiva verificată</strong> dosarul merge în Coșul de reciclare."
      ],
-     "Dacă Ghostscript lipsește, secțiunea o spune și oferă <strong>Instalează Ghostscript</strong> (winget pe Windows, Homebrew pe Mac, apt sau pacman pe Linux)."
+     "Dacă Ghostscript lipsește, secțiunea o spune și oferă <strong>Instalează Ghostscript</strong> (winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux)."
     ]
    ],
    [
@@ -792,7 +800,7 @@
      "Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Reîncarcă</strong> îl citește din nou. La început lista este goală.",
      [
       "Windows: se folosește winget. Lista stă lângă program și fiecare intrare are nevoie de id-ul winget, pe care îl găsești cu comanda winget search urmată de nume. Windows cere drepturi de administrator o singură dată. Dacă winget lipsește, programul încearcă să-l instaleze de la Microsoft. Programele deja instalate sunt sărite;",
-      "Linux: apt (Ubuntu, Debian și derivate) sau pacman (Arch și derivate). Parola este cerută cu pkexec, care trebuie să fie instalat;",
+      "Linux: apt (Ubuntu, Debian și derivate), dnf (Fedora), zypper (openSUSE) sau pacman (Arch și derivate). Parola este cerută cu pkexec, care trebuie să fie instalat;",
       "macOS: Homebrew, care trebuie să fie instalat (brew.sh). Nu cere parola."
      ],
      "<strong>Probă (nu instalează)</strong> arată ce ar face fără să instaleze nimic. <strong>Instalează cele bifate</strong> instalează. <strong>Caută actualizări</strong> și <strong>Actualizează cele bifate</strong> actualizează programele din listă. Pe Arch actualizarea cuprinde mereu tot sistemul deodată, iar programul avertizează despre asta."
@@ -801,7 +809,7 @@
    [
     "Programe instalate",
     [
-     "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Verificarea pornește singură prima dată când deschizi secțiunea; <strong>Verifică actualizările</strong> o rulează din nou.",
+     "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt, dnf, zypper sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Verificarea pornește singură prima dată când deschizi secțiunea; <strong>Verifică actualizările</strong> o rulează din nou.",
      "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Pe Windows actualizarea se deschide într-o fereastră separată. La final lista este citită din nou.",
      "<strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.",
      "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>."
@@ -852,7 +860,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (sau dosarul stabilit de XDG_DATA_HOME)."
      ],
-     "Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, cel mult o dată pe zi, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.",
+     "Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, dnf, zypper, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, cel mult o dată pe zi, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.",
      "Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Dacă această instalare se poate actualiza singură (instalator sau fișier unic de Windows, AppImage, fișier unic de Linux, pachet .deb, Arch sau .rpm, aplicația de Mac), programul întreabă „Descarc și instalez acum?”: cu „Da” descarcă fișierul de pe acest site, verifică suma de control SHA-256 și semnătura digitală (Ed25519, cu cheia publică scrisă în program) și, dacă una nu se potrivește, îl șterge și nu îl deschide. Apoi instalează: instalatorul de Windows se închide și se redeschide singur, fișierul unic și AppImage se înlocuiesc, pachetele Linux cer parola sistemului (pkexec), aplicația de Mac se înlocuiește în Applications. În Docker nu există actualizare: se descarcă imaginea nouă. Unde nu este prevăzută, arată suma de control SHA-256 și deschide pagina de descărcare.",
      "Master Organizer este software liber (GPL-3.0-or-later), oferit ca atare și fără garanție. Păstrează o copie de rezervă a fișierelor importante, verifică previzualizarea și folosește-l doar pe fișiere pe care ai dreptul să le gestionezi."
     ]
@@ -877,10 +885,10 @@
      [
       "FFmpeg (LGPL-2.1+ / GPL-2.0+): convertește video și audio. Pe Windows și Linux <strong>Instalează FFmpeg</strong> descarcă versiunea GPL din BtbN/FFmpeg-Builds de pe GitHub, îi verifică suma de control SHA-256 și o pune în datele programului; pe Mac folosește Homebrew. Merge și un FFmpeg deja prezent în sistem. <strong>Verifică singur actualizările o dată pe zi</strong> se aplică celui instalat de Master Organizer;",
       "ab-av1 (MIT): calitate automată cu VMAF și căutarea pentru dimensiunea maximă. Pe Windows și Linux (64 de biți Intel/AMD) se descarcă de pe GitHub cu verificare SHA-256; pe Mac și pe calculatoarele ARM se instalează cu Homebrew;",
-      "MKVToolNix (GPL-2.0): mkvmerge pentru „MKV fără recodare”. winget pe Windows, Homebrew pe Mac, apt sau pacman pe Linux. Butonul apare cu acel format;",
-      "7-Zip (LGPL-2.1 + unRAR): deschide 7z și rar în Arhive. winget, Homebrew, apt (p7zip-full) sau pacman (p7zip);",
+      "MKVToolNix (GPL-2.0): mkvmerge pentru „MKV fără recodare”. winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux. Butonul apare cu acel format;",
+      "7-Zip (LGPL-2.1 + unRAR): deschide 7z și rar în Arhive. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) sau pacman (p7zip);",
       "WinRAR / UnRAR (proprietar): deschide fișierele rar când 7-Zip lipsește. winget pe Windows, Homebrew pe Mac; nu pe Linux;",
-      "Ghostscript (AGPL-3.0): comprimă PDF-uri. winget, Homebrew, apt sau pacman;",
+      "Ghostscript (AGPL-3.0): comprimă PDF-uri. winget, Homebrew, apt, dnf, zypper sau pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): folosite pentru discuri și CD-uri audio."
      ],
      "Pe macOS Homebrew este obligatoriu: dacă lipsește, programul o spune (se instalează de pe brew.sh). Pe Linux instalarea cere parola cu pkexec. Lista cu licențele este și în <strong>Informații și licență</strong>, la <strong>Programe terțe și licențe</strong>."

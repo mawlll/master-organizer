@@ -14,9 +14,12 @@ use std::time::Duration;
 
 use serde_json::Value;
 
-use super::{Aggiornamento, analizza_apt, analizza_brew, analizza_pacman, id_winget_ok, versione_ok};
+use super::{
+    Aggiornamento, analizza_apt, analizza_brew, analizza_dnf, analizza_pacman, analizza_zypper, id_winget_ok,
+    tumbleweed, versione_ok,
+};
 use crate::base::{Errore, Esito};
-use crate::pacchetti_linux::{self, nome_ok, righe, spazio, togli_spazi};
+use crate::pacchetti_linux::{self, NOME_RPM_OK, combacia, nome_ok, nome_valido, righe, spazio, togli_spazi};
 use crate::processo::{self, Opzioni};
 use crate::t;
 
@@ -276,7 +279,18 @@ pub fn analizza_nome_versione(testo: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// I pacchetti installati con le loro versioni nuove (apt, pacman, brew).
+/// `rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\n'`, senza le chiavi GPG (non sono programmi).
+pub fn analizza_rpm(testo: &str) -> Vec<(String, String)> {
+    righe(testo)
+        .into_iter()
+        .filter_map(|r| r.split_once('\t'))
+        .map(|(n, v)| (togli_spazi(n), togli_spazi(v)))
+        .filter(|(n, v)| *n != "gpg-pubkey" && combacia(&NOME_RPM_OK, n) && versione_ok(v))
+        .map(|(n, v)| (n.to_string(), v.to_string()))
+        .collect()
+}
+
+/// I pacchetti installati con le loro versioni nuove (apt, dnf, zypper, pacman, brew).
 pub fn unisci_pacchetti(installati: &[(String, String)], aggiornamenti: &[Aggiornamento]) -> Vec<Installato> {
     let nuove: HashMap<&str, &str> = aggiornamenti.iter().map(|a| (a.1.as_str(), a.3.as_str())).collect();
     let mut visti: HashSet<&str> = HashSet::new();
@@ -287,7 +301,7 @@ pub fn unisci_pacchetti(installati: &[(String, String)], aggiornamenti: &[Aggior
         }
         let nuova = nuove.get(nome.as_str()).map(|s| (*s).to_string());
         let aggiornabile = nuova.is_some();
-        let rimovibile = nome_ok(nome);
+        let rimovibile = combacia(&NOME_RPM_OK, nome); // i nomi arrivano gia' filtrati dalle analisi
         out.push(Installato {
             nome: nome.clone(),
             id: nome.clone(),
@@ -323,7 +337,10 @@ fn esegui(cmd: &[&str], attesa: Duration) -> Esito<String> {
     };
     let cmd: Vec<String> = cmd.iter().map(|s| (*s).to_string()).collect();
     match processo::esegui_con(&cmd, &opzioni) {
-        Ok(u) => Ok(u.out),
+        Ok(u) => {
+            super::controlla_elenco(&cmd, &u).map_err(Errore::Io)?;
+            Ok(u.out)
+        }
         Err(e) if e.kind() == io::ErrorKind::TimedOut => {
             Err(Errore::Io(io::Error::new(io::ErrorKind::TimedOut, t("il sistema non ha risposto in tempo"))))
         }
@@ -361,7 +378,7 @@ fn leggi_e_cancella(file: &Path) -> String {
     testo
 }
 
-/// fam = winget | apt | pacman | brew. Errore `Io` se il programma di sistema manca o non risponde,
+/// fam = winget | apt | dnf | zypper | pacman | brew. Errore `Io` se il programma di sistema manca o non risponde,
 /// `Valore` se la famiglia non e' conosciuta.
 pub fn installati(fam: &str) -> Esito<Vec<Installato>> {
     let attesa = Duration::from_secs(180);
@@ -386,6 +403,26 @@ pub fn installati(fam: &str) -> Esito<Vec<Installato>> {
         "pacman" => {
             let tutti = analizza_nome_versione(&esegui(&["pacman", "-Qe"], attesa)?);
             let nuovi = analizza_pacman(&esegui(&["pacman", "-Qu"], attesa)?);
+            Ok(unisci_pacchetti(&tutti, &nuovi))
+        }
+        "dnf" | "zypper" => {
+            let formato = "%{NAME}\t%{VERSION}-%{RELEASE}\n";
+            let mut tutti = analizza_rpm(&esegui(&["rpm", "-qa", "--qf", formato], attesa)?);
+            // solo quello che ha chiesto qualcuno, non le dipendenze; se non si sa, tutto
+            let nuovi = if fam == "dnf" {
+                let chiesti = esegui(&["dnf", "-q", "repoquery", "--userinstalled", "--qf", "%{name}\n"], attesa)?;
+                let chiesti: HashSet<&str> = righe(&chiesti).into_iter().map(togli_spazi).collect();
+                if tutti.iter().any(|(n, _)| chiesti.contains(n.as_str())) {
+                    tutti.retain(|(n, _)| chiesti.contains(n.as_str()));
+                }
+                analizza_dnf(&esegui(&["dnf", "-q", "check-update"], attesa)?)
+            } else {
+                let auto = esegui(&["cat", "/var/lib/zypp/AutoInstalled"], attesa)?;
+                let auto: HashSet<&str> = righe(&auto).into_iter().map(togli_spazi).collect();
+                tutti.retain(|(n, _)| !auto.contains(n.as_str()));
+                analizza_zypper(&esegui(&["zypper", "--non-interactive", "list-updates"], attesa)?)
+            };
+            tutti.sort();
             Ok(unisci_pacchetti(&tutti, &nuovi))
         }
         "brew" => {
@@ -414,6 +451,18 @@ pub fn comando_tutto(fam: &str, root: Option<bool>) -> Esito<Vec<String>> {
              --disable-interactivity",
         ])),
         "brew" => Ok(vec![pacchetti_linux::brew().unwrap_or_else(|| "brew".to_string()), "upgrade".to_string()]),
+        "dnf" | "zypper" => {
+            let root = root.unwrap_or_else(pacchetti_linux::root);
+            let mut c: Vec<String> = if root { Vec::new() } else { parole(&["pkexec"]) };
+            c.extend(if fam == "dnf" {
+                parole(&["dnf", "upgrade", "-y"])
+            } else if tumbleweed() {
+                parole(&["zypper", "--non-interactive", "dup"])
+            } else {
+                parole(&["zypper", "--non-interactive", "update"])
+            });
+            Ok(c)
+        }
         "apt" | "pacman" => {
             let root = root.unwrap_or_else(pacchetti_linux::root);
             let mut c: Vec<String> = if root { Vec::new() } else { parole(&["pkexec"]) };
@@ -443,6 +492,14 @@ pub fn critico(fam: &str, id: &str) -> bool {
             || id.contains("organizer"),
         _ => {
             let base = id.split(':').next().unwrap_or(&id);
+            // Fedora e openSUSE
+            const RPM: [&str; 14] = [
+                "rpm", "dnf", "dnf5", "zypper", "libzypp", "filesystem", "selinux-policy", "fedora-release",
+                "opensuse-release", "kernel", "kernel-core", "kernel-default", "shim-x64", "firewalld",
+            ];
+            if RPM.contains(&base) || base.starts_with("kernel-") || base.starts_with("grub2") {
+                return true;
+            }
             const ESATTI: [&str; 22] = [
                 "linux", "base", "glibc", "pacman", "sudo", "systemd", "apt", "dpkg", "libc6", "bash", "coreutils",
                 "pkexec", "polkit", "policykit-1", "network-manager", "networkmanager", "grub", "ubuntu-desktop",
@@ -461,8 +518,8 @@ pub fn critico(fam: &str, id: &str) -> bool {
 /// `root`: `None` = guarda se il programma gira gia' come root.
 pub fn comando_rimuovi<S: AsRef<str>>(fam: &str, ids: &[S], root: Option<bool>) -> Esito<Vec<String>> {
     let ids: Vec<String> = ids.iter().map(|i| i.as_ref().to_string()).collect();
-    let regola: fn(&str) -> bool = if fam == "winget" { id_winget_ok } else { nome_ok };
-    let cattivi: Vec<&str> = ids.iter().filter(|i| !regola(i)).map(String::as_str).collect();
+    let valido = |i: &str| if fam == "winget" { id_winget_ok(i) } else { nome_valido(fam, i) };
+    let cattivi: Vec<&str> = ids.iter().map(String::as_str).filter(|i| !valido(i)).collect();
     if !cattivi.is_empty() || ids.is_empty() {
         let elenco = if cattivi.is_empty() { "(nessuno)".to_string() } else { cattivi.join(", ") };
         return Err(Errore::valore(t("nomi non validi: ") + &elenco));
@@ -494,6 +551,14 @@ pub fn comando_rimuovi<S: AsRef<str>>(fam: &str, ids: &[S], root: Option<bool>) 
                 c.extend(["pacman".to_string(), "-R".to_string(), "--noconfirm".to_string()]);
                 c.extend(ids);
             }
+            Ok(c)
+        }
+        // `rpm -e` si rifiuta se un altro pacchetto ne ha bisogno (dnf e zypper toglierebbero anche quello)
+        "dnf" | "zypper" => {
+            let root = root.unwrap_or_else(pacchetti_linux::root);
+            let mut c: Vec<String> = if root { Vec::new() } else { vec!["pkexec".to_string()] };
+            c.extend(["rpm".to_string(), "-e".to_string(), "--".to_string()]);
+            c.extend(ids);
             Ok(c)
         }
         _ => Err(Errore::valore(t("sistema non supportato"))),

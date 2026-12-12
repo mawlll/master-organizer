@@ -76,7 +76,7 @@ pub const INFORMAZIONI: &str = concat!(
     "Copyright (C) 2026 Master Organizer contributors. Scritto con Claude, di Anthropic.\n\n",
     "NESSUNA GARANZIA: fornito così com'è. Fai una copia dei file importanti e controlla l'anteprima.\n",
     "Usalo solo su file che hai diritto di gestire. L'uso è a tuo rischio: chi ha scritto il programma non risponde di danni, perdite di dati o dell'uso che ne fai.\n\n",
-    "PRIVACY: niente account né telemetria. Va in rete quando lo chiedi: winget/apt/pacman per installare, ",
+    "PRIVACY: niente account né telemetria. Va in rete quando lo chiedi: winget/apt/dnf/zypper/pacman per installare, ",
     "e per dati e copertine TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList (ricevono il titolo ",
     "cercato e il tuo indirizzo IP). Da solo, una volta al giorno, legge dal sito di Master Organizer il numero ",
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle ",
@@ -117,6 +117,9 @@ pub struct App {
     pub ricerca: Option<String>,
     /// L'icona nell'area di notifica, se c'e'.
     vassoio: Option<Vassoio>,
+    /// La finestra era ridotta a icona al giro prima.
+    era_ridotta: bool,
+    nata: std::time::Instant,
     /// La finestra e' nascosta nell'area di notifica.
     nascosta: bool,
     /// «Esci» dall'icona: la chiusura non si trattiene piu'.
@@ -170,6 +173,8 @@ impl App {
             pre_nome: String::new(),
             ricerca: None,
             vassoio: None,
+            era_ridotta: false,
+            nata: std::time::Instant::now(),
             nascosta: false,
             esci_davvero: false,
             da_nascondere: 0,
@@ -218,6 +223,11 @@ impl App {
             s.riaccendi_da_sistema(&mut self.finestra);
         }
         if !self.schede.iter().any(|s| s.automazione_attiva()) {
+            // un avviso in coda (cartella non pronta) va letto: la finestra si apre
+            if self.finestra.dialoghi().next().is_some() {
+                self.mostra_finestra(ctx);
+                return;
+            }
             self.esci_davvero = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             return;
@@ -247,6 +257,11 @@ impl App {
     /// L'icona nell'area di notifica: i suoi comandi, la finestra minimizzata che si nasconde,
     /// la chiusura che si trattiene finche' c'e' un'automazione accesa.
     fn giro_vassoio(&mut self, ctx: &egui::Context) {
+        // «chiudi lo stesso»: si esce appena il lavoro fermato ha finito di scrivere
+        if self.finestra.chiusura_confermata() && !self.finestra.occupato() {
+            self.esci_davvero = true;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
         if !vassoio::disponibile() {
             return;
         }
@@ -263,6 +278,9 @@ impl App {
         let automazione = self.schede.iter().any(|s| s.automazione_attiva());
         let (minimizzata, chiusura) = ctx.input(|i| (i.viewport().minimized == Some(true), i.viewport().close_requested()));
         let voluto = impostazioni_vere() && impostazioni::generale_si_no("vassoio");
+        // solo nel passaggio: riaperta dall'icona, per un momento risulta ancora ridotta
+        let appena_ridotta = minimizzata && !self.era_ridotta;
+        self.era_ridotta = minimizzata;
         if chiusura && automazione && !self.esci_davvero && (self.vassoio.is_some() || voluto) {
             // la finestra si chiude ma il lavoro continua: va nell'area di notifica
             if self.vassoio.is_none() {
@@ -272,7 +290,13 @@ impl App {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
                 self.nascondi_finestra(ctx);
             }
-        } else if minimizzata && voluto && !self.nascosta {
+        } else if chiusura && !self.finestra.chiusura_confermata() && self.finestra.occupato() {
+            // chiudere adesso lascerebbe il lavoro a meta' (file spostati senza registro)
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.esci_davvero = false;
+            self.mostra_finestra(ctx);
+            self.finestra.chiedi_di_chiudere(self.corrente);
+        } else if appena_ridotta && voluto && !self.nascosta {
             if self.vassoio.is_none() {
                 self.vassoio = Vassoio::nuovo(ctx);
             }
@@ -458,7 +482,10 @@ impl App {
 
     fn versione(&mut self, ctx: &egui::Context) {
         self.aggiornamento(ctx);
-        if !self.versione_al_via && ctx.input(|i| i.time) >= 4.0 {
+        if !self.versione_al_via
+            // a finestra nascosta il tempo di egui resta fermo: si guarda l'orologio
+            && (ctx.input(|i| i.time) >= 4.0 || (self.nascosta && self.nata.elapsed().as_secs() >= 4))
+        {
             self.versione_al_via = true;
             // avanzi di un aggiornamento passato (l'exe «.old» di Windows, i file scaricati)
             let _ = std::thread::Builder::new().name("organizer: pulizia aggiornamento".into()).spawn(aggiorna::pulisci);
@@ -575,6 +602,7 @@ impl App {
         match esito {
             Ok(()) => {
                 self.finestra.stato(t("Aggiornamento installato: chiudo."));
+                self.esci_davvero = true; // anche con «Osserva» accesa: niente area di notifica
                 ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
             Err(Problema::Fermato) => self.finestra.stato(t("Aggiornamento fermato.")),
@@ -646,17 +674,28 @@ impl App {
 
     /// Un passaggio della finestra: tutto il disegno e gli eventi.
     pub fn disegna(&mut self, ui: &mut Ui) {
+        self.giro(&ui.ctx().clone());
+        self.dipingi(ui);
+    }
+
+    /// Il lavoro di ogni giro, anche a finestra ridotta o nascosta: code, automazioni, aggiornamento e
+    /// icona nell'area di notifica.
+    fn giro(&mut self, ctx: &egui::Context) {
+        self.finestra.leggi_coda(&mut self.schede);
+        self.finestra.esegui_pendenti(&mut self.schede);
+        self.tic();
+        self.esegui_richieste();
+        self.versione(ctx);
+        self.giro_vassoio(ctx);
+    }
+
+    /// Solo il disegno: si fa quando la finestra si vede.
+    fn dipingi(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         if self.primo_passaggio {
             self.primo_passaggio = false;
             tema::barra_titolo(&ctx, self.finestra.tema());
         }
-        self.finestra.leggi_coda(&mut self.schede);
-        self.finestra.esegui_pendenti(&mut self.schede);
-        self.tic();
-        self.esegui_richieste();
-        self.versione(&ctx);
-        self.giro_vassoio(&ctx);
         let p = self.finestra.palette();
 
         let fondo = if tema::vetro() { egui::Color32::TRANSPARENT } else { p.fondo };
@@ -1121,8 +1160,13 @@ enum Avanzo {
 }
 
 impl eframe::App for App {
+    // a finestra ridotta o nascosta eframe chiama solo `logic`, mai `ui`
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.giro(ctx);
+    }
+
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
-        self.disegna(ui);
+        self.dipingi(ui);
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {

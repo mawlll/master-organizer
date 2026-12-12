@@ -76,9 +76,9 @@ Collaudi: `strumenti\.venv\Scripts\python.exe -m unittest discover -s strumenti\
 
 # Linux (Ubuntu, Debian, Arch)
 
-Stessa finestra, stesso codice. Differenze: la scheda **Programmi** installa con `apt` (Debian, Ubuntu e derivate) o `pacman` (Arch e derivate), riconosciuti da `/etc/os-release`; la password la chiede `pkexec`. Elenco in `~/.local/share/organizer/programmi_linux.json` (anche registri e impostazioni stanno lì):
+Stessa finestra, stesso codice. Differenze: la scheda **Programmi** installa con `apt` (Debian, Ubuntu e derivate), `dnf` (Fedora, RHEL, AlmaLinux), `zypper` (openSUSE) o `pacman` (Arch e derivate), riconosciuti da `/etc/os-release`; la password la chiede `pkexec`. Elenco in `~/.local/share/organizer/programmi_linux.json` (anche registri e impostazioni stanno lì):
 ```json
-{ "programmi": [ { "nome": "VLC", "apt": "vlc", "pacman": "vlc" } ] }
+{ "programmi": [ { "nome": "VLC", "apt": "vlc", "dnf": "vlc", "zypper": "vlc", "pacman": "vlc" } ] }
 ```
 I nomi dei pacchetti passano da una lista bianca (`core/pacchetti_linux.py`): finiscono in un comando eseguito come root. Cestino = quello del desktop (freedesktop, via send2trash); Ghostscript = `gs` (pacchetto `ghostscript`).
 

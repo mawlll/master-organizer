@@ -223,6 +223,8 @@ pub struct Finestra {
     fermabile: bool,
     barra: Barra,
     dialoghi: VecDeque<Dialogo>,
+    /// Si e' risposto «si'» alla domanda di chiusura a lavoro in corso.
+    chiudi_appena_libero: bool,
     pendenti: Vec<(usize, Richiamo)>,
     firme_al_via: Option<(u64, Vec<Firma>)>,
     chiedi_firme: Option<u64>,
@@ -242,6 +244,7 @@ impl Finestra {
             fermabile: false,
             barra: Barra::Ferma,
             dialoghi: VecDeque::new(),
+            chiudi_appena_libero: false,
             pendenti: Vec::new(),
             firme_al_via: None,
             chiedi_firme: None,
@@ -305,6 +308,22 @@ impl Finestra {
     /// True mentre gira un lavoro (`app.occupato`).
     pub fn occupato(&self) -> bool {
         self.lavoro.is_some()
+    }
+
+    /// Chiusura chiesta a lavoro in corso: si domanda una volta sola; con «si'» il lavoro si ferma.
+    pub fn chiedi_di_chiudere(&mut self, scheda: usize) {
+        let testo = t("C'è un lavoro in corso: lo fermo e chiudo?");
+        if self.dialoghi.iter().any(|d| d.testo == testo) {
+            return;
+        }
+        self.chiedi_per(scheda, "Master Organizer", testo, |_, f| {
+            f.chiudi_appena_libero = true;
+            f.ferma();
+        });
+    }
+
+    pub fn chiusura_confermata(&self) -> bool {
+        self.chiudi_appena_libero
     }
 
     /// True se il pulsante «Ferma» e' acceso.

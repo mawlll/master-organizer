@@ -594,7 +594,7 @@ impl Video {
     /// «Installa MKVToolNix»: winget, Homebrew, apt o pacman.
     pub fn installa_mkv(&mut self, f: &mut Finestra) {
         let Some(comando) = mkvmerge::comando_installa() else {
-            f.avviso("MKVToolNix", t("sistema non supportato: servono apt, pacman o Homebrew"));
+            f.avviso("MKVToolNix", t("sistema non supportato: servono apt, dnf, zypper, pacman o Homebrew"));
             return;
         };
         let domanda = tf("Installare MKVToolNix (licenza GPL) con questo comando?\n{0}", &[&comando.join(" ")]);

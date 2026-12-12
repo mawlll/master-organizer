@@ -431,16 +431,25 @@ pub fn trova_o_sistema(nome: &str) -> Option<PathBuf> {
 }
 
 /// Il comando per installare un programma dal terminale, nel modo del sistema in uso: winget su
-/// Windows, Homebrew sul Mac, apt o pacman su Linux (pacman se c'e', altrimenti apt).
-pub fn comando_installa(winget: &str, brew: &str, apt: &str, pacman: &str) -> String {
+/// Windows, Homebrew sul Mac, apt, dnf, zypper o pacman su Linux (se non si riconosce, apt).
+/// `rpm` e' il nome del pacchetto per dnf e zypper.
+pub fn comando_installa(winget: &str, brew: &str, apt: &str, pacman: &str, rpm: &str) -> String {
     if ambiente::windows() {
         format!("winget install {winget}")
     } else if ambiente::mac() {
         format!("brew install {brew}")
-    } else if Path::new("/usr/bin/pacman").exists() && !Path::new("/usr/bin/apt").exists() {
-        format!("sudo pacman -S {pacman}")
     } else {
-        format!("sudo apt install {apt}")
+        // senza la funzione «pacchetti_linux» (xtask) non si indaga: apt
+        #[cfg(feature = "pacchetti_linux")]
+        let famiglia = crate::pacchetti_linux::famiglia(None);
+        #[cfg(not(feature = "pacchetti_linux"))]
+        let famiglia: Option<&str> = None;
+        match famiglia {
+            Some("pacman") => format!("sudo pacman -S {pacman}"),
+            Some("dnf") => format!("sudo dnf install {rpm}"),
+            Some("zypper") => format!("sudo zypper install {rpm}"),
+            _ => format!("sudo apt install {apt}"),
+        }
     }
 }
 
@@ -500,9 +509,9 @@ mod prove {
     fn il_comando_per_installare_dipende_dal_sistema() {
         let p = Prova::nuova();
         p.sistema(crate::ambiente::Sistema::Windows);
-        assert_eq!(comando_installa("A.B", "b", "ba", "bp"), "winget install A.B");
+        assert_eq!(comando_installa("A.B", "b", "ba", "bp", "br"), "winget install A.B");
         p.sistema(crate::ambiente::Sistema::Mac);
-        assert_eq!(comando_installa("A.B", "b", "ba", "bp"), "brew install b");
+        assert_eq!(comando_installa("A.B", "b", "ba", "bp", "br"), "brew install b");
     }
 
     #[test]

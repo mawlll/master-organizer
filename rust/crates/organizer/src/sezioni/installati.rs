@@ -100,7 +100,7 @@ impl Installati {
             f.stato(if ambiente::mac() {
                 t("Serve Homebrew (brew.sh).")
             } else {
-                t("Sistema non supportato: servono apt o pacman.")
+                t("Sistema non supportato: servono apt, dnf, zypper o pacman.")
             });
             return;
         };
@@ -127,11 +127,7 @@ impl Installati {
             f.avviso(&t("Programmi installati"), t("Nessuno degli spuntati ha un aggiornamento."));
             return;
         }
-        let domanda = if fam == "pacman" {
-            t("Su Arch si aggiorna tutto il sistema insieme (gli aggiornamenti a pezzi lo rompono). Procedere?")
-        } else {
-            tf("Aggiornare {0} programmi?", &[&ids.len()])
-        };
+        let domanda = aggiorna::domanda_sistema_intero(fam).unwrap_or_else(|| tf("Aggiornare {0} programmi?", &[&ids.len()]));
         let cmd = aggiorna::comando(fam, &ids, None);
         self.lancia(f, fam, domanda, cmd, false);
     }
@@ -216,11 +212,7 @@ impl Installati {
             f.avviso(&t("Programmi installati"), t("Nessun aggiornamento disponibile."));
             return;
         }
-        let domanda = if fam == "pacman" {
-            t("Su Arch si aggiorna tutto il sistema insieme (gli aggiornamenti a pezzi lo rompono). Procedere?")
-        } else {
-            tf("Aggiornare {0} programmi?", &[&n])
-        };
+        let domanda = aggiorna::domanda_sistema_intero(fam).unwrap_or_else(|| tf("Aggiornare {0} programmi?", &[&n]));
         let cmd = aggiorna::installati::comando_tutto(fam, None);
         self.lancia(f, fam, domanda, cmd, false);
     }
@@ -293,7 +285,7 @@ impl Installati {
                 false,
             ),
             None if ambiente::mac() => (t("Serve Homebrew (brew.sh)."), true),
-            None => (t("Sistema non supportato: servono apt o pacman."), true),
+            None => (t("Sistema non supportato: servono apt, dnf, zypper o pacman."), true),
         }
     }
 }
