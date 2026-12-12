@@ -1,5 +1,5 @@
 # Organizer (Rust) per macOS: .dmg per Apple Silicon e per Intel, compilati su Mac veri di GitHub.
-# Parte solo a mano (Actions > macOS Rust > Run workflow). Ogni .dmg passa prima i collaudi due volte
+# Parte solo a mano (Actions > macOS Rust > Run workflow, o rust\mac\dmg_ci.ps1 subito dopo il push). Ogni .dmg passa prima i collaudi due volte
 # e una prova dell'app (rust/mac/crea_dmg.sh); poi resta da scaricare fra gli artefatti dell'esecuzione.
 name: macOS Rust
 
