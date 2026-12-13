@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "”{0}” är en systemmapp eller en hel disk: den kan inte tas bort härifrån.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Version {0} har kommit (du har {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "På openSUSE Tumbleweed uppdateras hela systemet på en gång (zypper dup). Fortsätta?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "En uppgift pågår: stoppa den och stäng?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "En uppgift pågår: stoppa den och stäng?",
+"Donazioni": "Donationer",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer är gratis och utan reklam. Har du nytta av det kan du stödja det med en donation i kryptovaluta.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Skicka bara angivet mynt, via angivet nätverk: en felaktig överföring går förlorad. Kontrollera adressen innan du bekräftar.",
+"Indirizzo {0} copiato.": "{0}-adressen kopierad."
 }

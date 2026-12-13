@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» é uma pasta do sistema ou um disco inteiro: não se elimina a partir daqui.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Saiu a versão {0} (tem a {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "No openSUSE Tumbleweed todo o sistema é atualizado de uma vez (zypper dup). Continuar?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Há uma tarefa em curso: pará-la e fechar?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Há uma tarefa em curso: pará-la e fechar?",
+"Donazioni": "Donativos",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "O Master Organizer é gratuito e sem publicidade. Se lhe for útil, pode apoiá-lo com um donativo em criptomoeda.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Envie apenas a moeda indicada, pela rede indicada: um envio errado perde-se. Verifique o endereço antes de confirmar.",
+"Indirizzo {0} copiato.": "Endereço {0} copiado."
 }

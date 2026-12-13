@@ -202,6 +202,7 @@
    "Jak przygotować świeżo zainstalowany komputer.",
    "Co zmienia się w każdej wersji.",
    "Publiczny kod i licencja.",
+   "Master Organizer jest darmowy i bez reklam. Jeśli ci się przydaje, możesz go wesprzeć darowizną w kryptowalucie.",
    "Przewodnik po każdej sekcji."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Zainstalowane programy: Pokazuje programy na komputerze: zaktualizuj te, które mają nową wersję, albo odinstaluj te, których nie używasz.",
    "Dziennik: Lista wszystkiego, co Organizer zrobił z twoimi plikami, z możliwością cofnięcia.",
    "Ustawienia: Język, wygląd, profile i powiadomienia. Tu wybierasz też oprawę graficzną: płynne szkło, kolory oraz jasny lub ciemny motyw."
-  ]
+  ],
+  "don_nav": "Darowizny",
+  "don_sotto": "Master Organizer jest darmowy i bez reklam. Jeśli ci się przydaje, możesz go wesprzeć darowizną w kryptowalucie.",
+  "don_avv": "Wysyłaj tylko podaną monetę, podaną siecią: błędny przelew przepada. Sprawdź adres przed potwierdzeniem.",
+  "don_copia": "Kopiuj",
+  "don_copiato": "Skopiowano"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kto prowadzi stronę",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Osobisty, bezpłatny, niekomercyjny projekt: bez sprzedaży, subskrypcji, reklam i darowizn."
+     "Osobisty, bezpłatny, niekomercyjny projekt: bez sprzedaży, subskrypcji i reklam. Dobrowolne darowizny w kryptowalucie nie uprawniają do żadnego świadczenia w zamian."
     ]
    ],
    [

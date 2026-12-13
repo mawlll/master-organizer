@@ -7,6 +7,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use egui_kittest::kittest::Queryable as _;
 use organizer_core::ambiente::Sistema;
 use organizer_core::menu_esplora::{Registro, RegistroFinto};
 use organizer_core::prova::Prova;
@@ -18,6 +19,22 @@ use crate::sezioni::analisi::Analisi;
 
 fn cartella_analisi(h: &mut banco::Finestra) -> String {
     banco::sezione::<Analisi>(h).campi.testo("cartella")
+}
+
+#[test]
+fn donazioni_indirizzi_e_copia() {
+    let _p = Prova::nuova();
+    let mut h = banco::apri("Impostazioni");
+    for (_, _, indirizzo) in organizer_core::DONAZIONI {
+        assert!(h.query_all_by_label(indirizzo).next().is_some(), "{indirizzo}");
+    }
+    let copia = t("Copia");
+    let primo = h.get_all_by_role_and_label(egui::Role::Button, &copia).next().unwrap();
+    primo.scroll_to_me();
+    h.run_ok();
+    h.get_all_by_role_and_label(egui::Role::Button, &copia).next().unwrap().click();
+    h.run_ok();
+    assert_eq!(banco::stato(&mut h).trim_end(), tf("Indirizzo {0} copiato.", &[&"BTC"]));
 }
 
 #[test]

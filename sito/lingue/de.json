@@ -202,6 +202,7 @@
    "So richten Sie einen frisch installierten PC ein.",
    "Was sich in jeder Version ändert.",
    "Öffentlicher Code und Lizenz.",
+   "Master Organizer ist kostenlos und werbefrei. Wenn es dir nützt, kannst du es mit einer Spende in Kryptowährung unterstützen.",
    "Die Anleitung zu jedem Bereich."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Installierte Programme: Zeigt die Programme auf dem Computer: Programme mit neuer Version aktualisieren oder nicht genutzte deinstallieren.",
    "Protokoll: Die Liste von allem, was Organizer mit deinen Dateien gemacht hat, mit der Möglichkeit zum Rückgängigmachen.",
    "Einstellungen: Sprache, Aussehen, Profile und Hinweise. Hier wählst du auch die Optik: Liquid Glass, Farben und Hell oder Dunkel."
-  ]
+  ],
+  "don_nav": "Spenden",
+  "don_sotto": "Master Organizer ist kostenlos und werbefrei. Wenn es dir nützt, kannst du es mit einer Spende in Kryptowährung unterstützen.",
+  "don_avv": "Sende nur die angegebene Münze über das angegebene Netzwerk: eine falsche Überweisung ist verloren. Prüfe die Adresse, bevor du bestätigst.",
+  "don_copia": "Kopieren",
+  "don_copiato": "Kopiert"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Wer die Website betreibt",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Ein privates, kostenloses, nicht kommerzielles Projekt: kein Verkauf, keine Abonnements, keine Werbung, keine Spenden."
+     "Ein privates, kostenloses, nicht kommerzielles Projekt: kein Verkauf, keine Abonnements, keine Werbung. Freiwillige Spenden in Kryptowährung begründen keinen Anspruch auf eine Gegenleistung."
     ]
    ],
    [

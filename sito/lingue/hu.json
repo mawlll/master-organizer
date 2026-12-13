@@ -202,6 +202,7 @@
    "Frissen telepített számítógép előkészítése.",
    "Mi változik az egyes verziókban.",
    "Nyilvános kód és licenc.",
+   "A Master Organizer ingyenes és reklámmentes. Ha hasznosnak találod, kriptovaluta-adománnyal támogathatod.",
    "Útmutató minden részhez."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Telepített programok: Megmutatja a számítógépen lévő programokat: frissítsd azokat, amelyeknek új verziója van, vagy távolítsd el azokat, amelyeket nem használsz.",
    "Napló: Minden, amit az Organizer a fájljaiddal tett, visszavonási lehetőséggel.",
    "Beállítások: Nyelv, megjelenés, profilok és értesítések. Itt a grafikát is kiválaszthatod: folyékony üveg, színek, világos vagy sötét mód."
-  ]
+  ],
+  "don_nav": "Adományok",
+  "don_sotto": "A Master Organizer ingyenes és reklámmentes. Ha hasznosnak találod, kriptovaluta-adománnyal támogathatod.",
+  "don_avv": "Csak a megadott érmét küldd, a megadott hálózaton: a hibás átutalás elvész. Jóváhagyás előtt ellenőrizd a címet.",
+  "don_copia": "Másolás",
+  "don_copiato": "Kimásolva"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Ki üzemelteti az oldalt",
     [
      "[[TITOLARE]]. Kapcsolat: [[CONTATTO]].",
-     "Személyes, ingyenes, nem kereskedelmi projekt: nincs értékesítés, előfizetés, hirdetés vagy adomány."
+     "Személyes, ingyenes, nem kereskedelmi projekt: nincs értékesítés, előfizetés vagy hirdetés. Az önkéntes kriptovaluta-adományok semmilyen ellenszolgáltatásra nem jogosítanak."
     ]
    ],
    [

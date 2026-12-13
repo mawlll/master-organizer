@@ -22,6 +22,18 @@ pub use lingua::{t, tf, tn};
 /// La versione del programma («0.13.0»).
 pub const VERSIONE: &str = env!("CARGO_PKG_VERSION");
 
+/// Gli indirizzi per le donazioni (owner 13/12/2026): (moneta, rete, indirizzo). Stanno solo qui:
+/// li mostrano le Impostazioni e la pagina del sito. Ogni indirizzo ha le sue cifre di controllo
+/// verificate: cambiarne uno vuol dire riverificarlo, un invio sbagliato non torna indietro.
+pub const DONAZIONI: [(&str, &str, &str); 6] = [
+    ("BTC", "Bitcoin", "bc1qrkxfcjq8a52cx2r67dqn78h7aqplkck7d97h7u"),
+    ("LTC", "Litecoin", "LXk8d59ZbTCGkxjxQUcgxXduWCDfMtv2oV"),
+    ("SOL", "Solana", "3SsDFep7oLtXsypTPuxeQbFPdPFpnscNXZPKM68A9zyD"),
+    ("TON", "TON", "UQCGWGg4dIupzmgc-L8TSFRryUdmZQu0jsAHN1lok8e0zmtO"),
+    ("ETH", "Ethereum (ERC-20)", "0xf9EA73b8CA7A83f0EF9c158A91eF87658427cAb4"),
+    ("USDT", "Ethereum (ERC-20)", "0xf9EA73b8CA7A83f0EF9c158A91eF87658427cAb4"),
+];
+
 // --- fondamenta ---
 #[cfg(feature = "esporta")]
 pub mod esporta;

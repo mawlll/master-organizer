@@ -67,6 +67,19 @@
     var b = document.querySelector(".tema");
     if (b) { b.hidden = false; b.addEventListener("click", cambiaTema); aggiornaBottone(); }
     pulsanteGiusto();
+    // donazioni: «Copia» accanto a ogni indirizzo (senza appunti del browser resta nascosto)
+    if (navigator.clipboard) {
+      document.querySelectorAll("button[data-copia]").forEach(function (c) {
+        var scritta = c.textContent;
+        c.hidden = false;
+        c.addEventListener("click", function () {
+          navigator.clipboard.writeText(c.dataset.copia).then(function () {
+            c.textContent = c.dataset.copiato;
+            setTimeout(function () { c.textContent = scritta; }, 2000);
+          });
+        });
+      });
+    }
     if (!radice.classList.contains("js")) return;
 
     // in una griglia o nell'anteprima, ogni elemento parte un poco dopo il precedente

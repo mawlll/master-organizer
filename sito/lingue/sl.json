@@ -202,6 +202,7 @@
    "Kako pripraviti sveže nameščen računalnik.",
    "Kaj se spremeni v vsaki različici.",
    "Javna koda in licenca.",
+   "Master Organizer je brezplačen in brez oglasov. Če vam koristi, ga lahko podprete z donacijo v kriptovaluti.",
    "Vodnik po vsakem razdelku."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Nameščeni programi: Pokaže programe v računalniku: posodobite tiste z novo različico ali odstranite tiste, ki jih ne uporabljate.",
    "Dnevnik: Seznam vsega, kar je Organizer naredil z tvojimi datotekami, z možnostjo razveljavitve.",
    "Nastavitve: Jezik, videz, profili in obvestila. Tukaj izbereš tudi grafiko: tekoče steklo, barve ter svetlo ali temno temo."
-  ]
+  ],
+  "don_nav": "Donacije",
+  "don_sotto": "Master Organizer je brezplačen in brez oglasov. Če vam koristi, ga lahko podprete z donacijo v kriptovaluti.",
+  "don_avv": "Pošljite samo navedeni kovanec po navedenem omrežju: napačno nakazilo je izgubljeno. Pred potrditvijo preverite naslov.",
+  "don_copia": "Kopiraj",
+  "don_copiato": "Kopirano"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kdo vodi stran",
     [
      "[[TITOLARE]]. Stik: [[CONTATTO]].",
-     "Osebni, brezplačen, nekomercialen projekt: brez prodaje, naročnin, oglaševanja ali donacij."
+     "Osebni, brezplačen, nekomercialen projekt: brez prodaje, naročnin ali oglaševanja. Prostovoljne donacije v kriptovaluti ne dajejo pravice do ničesar v zameno."
     ]
    ],
    [

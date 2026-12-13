@@ -202,6 +202,7 @@
    "Kā sagatavot tikko instalētu datoru.",
    "Kas mainās katrā versijā.",
    "Publisks kods un licence.",
+   "Master Organizer ir bezmaksas un bez reklāmām. Ja tas jums noder, varat to atbalstīt ar ziedojumu kriptovalūtā.",
    "Katras sadaļas ceļvedis."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Instalētās programmas: Parāda datorā esošās programmas: atjauniniet tās, kurām ir jauna versija, vai atinstalējiet tās, kuras neizmantojat.",
    "Žurnāls: Saraksts ar visu, ko Organizer ir darījis ar taviem failiem, ar atsaukšanas iespēju.",
    "Iestatījumi: Valoda, izskats, profili un paziņojumi. Šeit izvēlies arī grafiku: šķidrais stikls, krāsas un gaišs vai tumšs."
-  ]
+  ],
+  "don_nav": "Ziedojumi",
+  "don_sotto": "Master Organizer ir bezmaksas un bez reklāmām. Ja tas jums noder, varat to atbalstīt ar ziedojumu kriptovalūtā.",
+  "don_avv": "Sūtiet tikai norādīto monētu norādītajā tīklā: kļūdains pārskaitījums tiek zaudēts. Pirms apstiprināšanas pārbaudiet adresi.",
+  "don_copia": "Kopēt",
+  "don_copiato": "Nokopēts"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kas uztur vietni",
     [
      "[[TITOLARE]]. Kontakti: [[CONTATTO]].",
-     "Personīgs, bezmaksas, nekomerciāls projekts: nav pārdošanas, abonementu, reklāmas vai ziedojumu."
+     "Personīgs, bezmaksas, nekomerciāls projekts: nav pārdošanas, abonementu vai reklāmas. Brīvprātīgi ziedojumi kriptovalūtā nedod tiesības neko saņemt pretī."
     ]
    ],
    [

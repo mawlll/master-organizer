@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» on järjestelmäkansio tai koko levy: sitä ei voi poistaa täältä.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Versio {0} on ilmestynyt (sinulla on {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "openSUSE Tumbleweedissa koko järjestelmä päivitetään kerralla (zypper dup). Jatketaanko?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Tehtävä on vielä käynnissä: pysäytetäänkö se ja suljetaanko?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Tehtävä on vielä käynnissä: pysäytetäänkö se ja suljetaanko?",
+"Donazioni": "Lahjoitukset",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer on ilmainen ja mainokseton. Jos siitä on sinulle hyötyä, voit tukea sitä kryptovaluuttalahjoituksella.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Lähetä vain ilmoitettua kolikkoa ilmoitetussa verkossa: väärä siirto menetetään. Tarkista osoite ennen vahvistamista.",
+"Indirizzo {0} copiato.": "{0}-osoite kopioitu."
 }

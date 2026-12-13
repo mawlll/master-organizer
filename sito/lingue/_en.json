@@ -202,6 +202,7 @@
    "How to set up a freshly installed PC.",
    "What changes in each version.",
    "Public code and licence.",
+   "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
    "The guide to every section."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Installed programs: Shows the programs on your computer: update the ones with a new version or uninstall the ones you don't use.",
    "Log: The list of everything Organizer has done to your files, with the option to undo.",
    "Settings: Language, appearance, profiles and notifications. Here you also choose the look: liquid glass, colors and light or dark."
-  ]
+  ],
+  "don_nav": "Donations",
+  "don_sotto": "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
+  "don_avv": "Send only the coin shown, on the network shown: a wrong transfer is lost. Check the address before you confirm.",
+  "don_copia": "Copy",
+  "don_copiato": "Copied"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Who runs the site",
     [
      "[[TITOLARE]]. Contact: [[CONTATTO]].",
-     "A personal, free, non-commercial project: no sales, subscriptions, advertising or donations."
+     "A personal, free, non-commercial project: no sales, subscriptions or advertising. Voluntary cryptocurrency donations give nothing in return."
     ]
    ],
    [

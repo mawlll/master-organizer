@@ -202,6 +202,7 @@
    "Jak připravit čerstvě nainstalovaný počítač.",
    "Co se mění v každé verzi.",
    "Veřejný kód a licence.",
+   "Master Organizer je zdarma a bez reklam. Pokud je vám užitečný, můžete ho podpořit darem v kryptoměně.",
    "Průvodce každým oddílem."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Nainstalované programy: Zobrazí programy v počítači: aktualizujte ty, které mají novou verzi, nebo odinstalujte ty, které nepoužíváte.",
    "Protokol: Seznam všeho, co Organizer udělal s tvými soubory, s možností vrátit zpět.",
    "Nastavení: Jazyk, vzhled, profily a oznámení. Tady vybereš i grafiku: tekuté sklo, barvy a světlý nebo tmavý režim."
-  ]
+  ],
+  "don_nav": "Dary",
+  "don_sotto": "Master Organizer je zdarma a bez reklam. Pokud je vám užitečný, můžete ho podpořit darem v kryptoměně.",
+  "don_avv": "Posílejte jen uvedenou minci po uvedené síti: chybný převod je ztracen. Před potvrzením zkontrolujte adresu.",
+  "don_copia": "Kopírovat",
+  "don_copiato": "Zkopírováno"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kdo web provozuje",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Osobní, bezplatný, nekomerční projekt: žádný prodej, předplatné, reklama ani dary."
+     "Osobní, bezplatný, nekomerční projekt: žádný prodej, předplatné ani reklama. Dobrovolné dary v kryptoměně nezakládají nárok na žádné protiplnění."
     ]
    ],
    [

@@ -202,6 +202,7 @@
    "Kako pripremiti tek instalirano računalo.",
    "Što se mijenja u svakoj verziji.",
    "Javni kod i licencija.",
+   "Master Organizer je besplatan i bez oglasa. Ako vam koristi, možete ga podržati donacijom u kriptovaluti.",
    "Vodič kroz svaki odjeljak."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Instalirani programi: Prikazuje programe na računalu: ažurirajte one s novom verzijom ili deinstalirajte one koje ne koristite.",
    "Dnevnik: Popis svega što je Organizer napravio s tvojim datotekama, s mogućnošću poništavanja.",
    "Postavke: Jezik, izgled, profili i obavijesti. Ovdje biraš i grafiku: tekuće staklo, boje te svijetlo ili tamno."
-  ]
+  ],
+  "don_nav": "Donacije",
+  "don_sotto": "Master Organizer je besplatan i bez oglasa. Ako vam koristi, možete ga podržati donacijom u kriptovaluti.",
+  "don_avv": "Šaljite samo navedenu valutu, navedenom mrežom: pogrešna uplata je izgubljena. Provjerite adresu prije potvrde.",
+  "don_copia": "Kopiraj",
+  "don_copiato": "Kopirano"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Tko vodi stranicu",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Osobni, besplatni, nekomercijalni projekt: bez prodaje, pretplata, oglašavanja ili donacija."
+     "Osobni, besplatni, nekomercijalni projekt: bez prodaje, pretplata ili oglašavanja. Dobrovoljne donacije u kriptovaluti ne daju pravo ni na kakvu protuuslugu."
     ]
    ],
    [

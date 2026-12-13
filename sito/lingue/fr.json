@@ -202,6 +202,7 @@
    "Préparer un PC fraîchement installé.",
    "Ce qui change à chaque version.",
    "Code public et licence.",
+   "Master Organizer est gratuit et sans publicité. S'il vous est utile, vous pouvez le soutenir par un don en cryptomonnaie.",
    "Le guide de chaque section."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Programmes installés : Affiche les programmes de votre ordinateur : mettez à jour ceux qui ont une nouvelle version ou désinstallez ceux que vous n'utilisez pas.",
    "Journal : La liste de tout ce qu'Organizer a fait sur tes fichiers, avec possibilité d'annuler.",
    "Paramètres : Langue, apparence, profils et alertes. Ici tu choisis aussi le style graphique : verre liquide, couleurs et clair ou sombre."
-  ]
+  ],
+  "don_nav": "Dons",
+  "don_sotto": "Master Organizer est gratuit et sans publicité. S'il vous est utile, vous pouvez le soutenir par un don en cryptomonnaie.",
+  "don_avv": "Envoyez uniquement la monnaie indiquée, sur le réseau indiqué : un envoi erroné est perdu. Vérifiez l'adresse avant de confirmer.",
+  "don_copia": "Copier",
+  "don_copiato": "Copiée"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Qui gère le site",
     [
      "[[TITOLARE]]. Contact : [[CONTATTO]].",
-     "Un projet personnel, gratuit et non commercial : ni ventes, ni abonnements, ni publicité, ni dons."
+     "Un projet personnel, gratuit et non commercial : ni ventes, ni abonnements, ni publicité. Les dons volontaires en cryptomonnaie ne donnent droit à aucune contrepartie."
     ]
    ],
    [

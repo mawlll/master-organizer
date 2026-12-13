@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» on süsteemikaust või terve ketas: siit seda kustutada ei saa.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Ilmus versioon {0} (sul on {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "openSUSE Tumbleweedis uuendatakse kogu süsteem korraga (zypper dup). Kas jätkata?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Töö veel käib: kas peatada see ja sulgeda?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Töö veel käib: kas peatada see ja sulgeda?",
+"Donazioni": "Annetused",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer on tasuta ja reklaamivaba. Kui sellest on kasu, võid seda toetada krüptoraha annetusega.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Saada ainult näidatud münti näidatud võrgus: vale ülekanne läheb kaotsi. Kontrolli aadressi enne kinnitamist.",
+"Indirizzo {0} copiato.": "{0} aadress kopeeritud."
 }

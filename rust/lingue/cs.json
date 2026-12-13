@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» je systémová složka nebo celý disk: odsud ji nelze smazat.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Vyšla verze {0} (máš {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "V openSUSE Tumbleweed se aktualizuje celý systém najednou (zypper dup). Pokračovat?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Probíhá úloha: zastavit ji a zavřít?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Probíhá úloha: zastavit ji a zavřít?",
+"Donazioni": "Dary",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer je zdarma a bez reklam. Pokud je vám užitečný, můžete ho podpořit darem v kryptoměně.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Posílejte jen uvedenou minci po uvedené síti: chybný převod je ztracen. Před potvrzením zkontrolujte adresu.",
+"Indirizzo {0} copiato.": "Adresa {0} zkopírována."
 }

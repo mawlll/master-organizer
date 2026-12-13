@@ -202,6 +202,7 @@
    "Cómo preparar un PC recién instalado.",
    "Qué cambia en cada versión.",
    "Código público y licencia.",
+   "Master Organizer es gratis y sin publicidad. Si te resulta útil, puedes apoyarlo con una donación en criptomoneda.",
    "La guía de cada sección."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Programas instalados: Muestra los programas que tienes en el ordenador: actualiza los que tienen una versión nueva o desinstala los que no usas.",
    "Registro: La lista de todo lo que Organizer ha hecho con tus archivos, con la posibilidad de deshacer.",
    "Ajustes: Idioma, aspecto, perfiles y avisos. Aquí eliges también el estilo gráfico: cristal líquido, colores y claro u oscuro."
-  ]
+  ],
+  "don_nav": "Donaciones",
+  "don_sotto": "Master Organizer es gratis y sin publicidad. Si te resulta útil, puedes apoyarlo con una donación en criptomoneda.",
+  "don_avv": "Envía solo la moneda indicada, por la red indicada: un envío equivocado se pierde. Comprueba la dirección antes de confirmar.",
+  "don_copia": "Copiar",
+  "don_copiato": "Copiada"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Quién gestiona el sitio",
     [
      "[[TITOLARE]]. Contacto: [[CONTATTO]].",
-     "Un proyecto personal, gratuito y sin fines comerciales: sin ventas, suscripciones, publicidad ni donaciones."
+     "Un proyecto personal, gratuito y sin fines comerciales: sin ventas, suscripciones ni publicidad. Las donaciones voluntarias en criptomoneda no dan derecho a nada a cambio."
     ]
    ],
    [

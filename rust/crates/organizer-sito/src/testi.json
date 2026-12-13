@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-10",
+ "aggiornato_iso": "2026-12-13",
  "mesi": {
   "it": [
    "gennaio",
@@ -533,6 +533,7 @@
      "Come preparare un PC appena installato.",
      "Cosa cambia in ogni versione.",
      "Codice pubblico e licenza.",
+     "Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.",
      "La guida di ogni sezione."
     ],
     "aspetti": [
@@ -567,7 +568,12 @@
      "Programmi installati: Mostra i programmi che hai sul computer: aggiorna quelli che hanno una versione nuova o disinstalla quelli che non usi.",
      "Registro: L'elenco di tutto quello che Organizer ha fatto sui tuoi file, con la possibilità di annullare.",
      "Impostazioni: Lingua, aspetto, profili e avvisi. Qui scegli anche la grafica: vetro liquido, colori e chiaro o scuro."
-    ]
+    ],
+    "don_nav": "Donazioni",
+    "don_sotto": "Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.",
+    "don_avv": "Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.",
+    "don_copia": "Copia",
+    "don_copiato": "Copiato"
    },
    "legale": {
     "privacy_file": "privacy.html",
@@ -634,7 +640,7 @@
       "Chi cura il sito",
       [
        "[[TITOLARE]]. Contatto: [[CONTATTO]].",
-       "Progetto personale, gratuito e non commerciale: niente vendite, abbonamenti, pubblicità o donazioni; il titolare non agisce come impresa e non ha partita IVA per questa attività."
+       "Progetto personale, gratuito e non commerciale: niente vendite, abbonamenti o pubblicità; le donazioni volontarie in criptovaluta non danno diritto a niente in cambio; il titolare non agisce come impresa e non ha partita IVA per questa attività."
       ]
      ],
      [
@@ -1354,6 +1360,7 @@
      "How to set up a freshly installed PC.",
      "What changes in each version.",
      "Public code and licence.",
+     "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
      "The guide to every section."
     ],
     "aspetti": [
@@ -1388,7 +1395,12 @@
      "Installed programs: Shows the programs on your computer: update the ones with a new version or uninstall the ones you don't use.",
      "Log: The list of everything Organizer has done to your files, with the option to undo.",
      "Settings: Language, appearance, profiles and notifications. Here you also choose the look: liquid glass, colors and light or dark."
-    ]
+    ],
+    "don_nav": "Donations",
+    "don_sotto": "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
+    "don_avv": "Send only the coin shown, on the network shown: a wrong transfer is lost. Check the address before you confirm.",
+    "don_copia": "Copy",
+    "don_copiato": "Copied"
    },
    "legale": {
     "privacy_file": "privacy.html",
@@ -1455,7 +1467,7 @@
       "Who runs the site",
       [
        "[[TITOLARE]]. Contact: [[CONTATTO]].",
-       "A personal, free, non-commercial project: no sales, subscriptions, advertising or donations."
+       "A personal, free, non-commercial project: no sales, subscriptions or advertising. Voluntary cryptocurrency donations give nothing in return."
       ]
      ],
      [

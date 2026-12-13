@@ -215,7 +215,7 @@ fn sito_generato_con_tutti_i_sistemi() {
     let uscita = p.t.join("pubblico");
     let mut scritti = Vec::new();
     let fatti = sito.genera(&uscita, &mut |f| scritti.push(f.to_path_buf())).unwrap();
-    assert_eq!(fatti.len(), 1 + 27 * 11);
+    assert_eq!(fatti.len(), 1 + 27 * 12);
     assert_eq!(scritti, fatti);
     for (codice, _) in LINGUE {
         let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };

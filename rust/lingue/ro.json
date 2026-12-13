@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» este un dosar de sistem sau un disc întreg: nu se șterge de aici.",
 "È uscita la versione {0} (hai la {1}).\n\n": "A apărut versiunea {0} (ai {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "Pe openSUSE Tumbleweed se actualizează tot sistemul deodată (zypper dup). Continuați?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "O sarcină este în curs: o opresc și închid?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "O sarcină este în curs: o opresc și închid?",
+"Donazioni": "Donații",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer este gratuit și fără reclame. Dacă îți este util, îl poți susține cu o donație în criptomonedă.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Trimite doar moneda indicată, pe rețeaua indicată: un transfer greșit se pierde. Verifică adresa înainte de a confirma.",
+"Indirizzo {0} copiato.": "Adresa {0} a fost copiată."
 }

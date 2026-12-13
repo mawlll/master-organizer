@@ -15,6 +15,8 @@ workspace = true
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+# gli indirizzi per le donazioni, scritti una volta sola nel programma
+organizer-core = { path = "../organizer-core", default-features = false }
 
 [dev-dependencies]
 # solo per i collaudi: l'attrezzo Prova (cartelle temporanee) e l'elenco delle lingue del programma

@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» е системна папка или цял диск: не се изтрива оттук.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Излезе версия {0} (имаш {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "В openSUSE Tumbleweed цялата система се обновява наведнъж (zypper dup). Да продължа ли?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Има задача в ход: да я спра ли и да затворя?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Има задача в ход: да я спра ли и да затворя?",
+"Donazioni": "Дарения",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer е безплатен и без реклами. Ако ви е полезен, можете да го подкрепите с дарение в криптовалута.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Изпращайте само посочената монета по посочената мрежа: грешен превод се губи. Проверете адреса, преди да потвърдите.",
+"Indirizzo {0} copiato.": "Адресът {0} е копиран."
 }

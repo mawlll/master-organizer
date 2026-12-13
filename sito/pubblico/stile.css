@@ -405,10 +405,13 @@ footer p { margin: 8px 0 0; max-width: 80ch; }
 .v-info .file { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; }
 .v-peso { font-size: 13px; color: var(--muto); font-variant-numeric: tabular-nums; }
 .voce .bottone { padding: 8px 16px; font-size: 14px; box-shadow: none; }
+.v-azione { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.loghi-os { position: absolute; }
+.v-os { width: 24px; height: 24px; fill: currentColor; color: var(--muto); }
 .v-sha { grid-column: 1 / -1; font-size: 12px; color: var(--muto); }
 .v-sha summary { cursor: pointer; width: max-content; }
 .v-sha .impronta { display: block; min-width: 0; margin-top: 6px; }
-@media (max-width: 330px) { .voce { grid-template-columns: 1fr; } .voce .bottone { justify-self: start; } }
+@media (max-width: 330px) { .voce { grid-template-columns: 1fr; } .v-azione { justify-self: start; } }
 
 /* novita: una voce per versione, la prima aperta; le altre in riga sotto */
 .novita .giro { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; align-items: start; }
@@ -433,3 +436,11 @@ details.ver[open] { grid-column: 1 / -1; }
 .comandi li { margin: 0; }
 @media (max-width: 480px) { .comandi { grid-template-columns: minmax(0, 1fr); } }
 .v-info .file { font-size: 12px; }
+
+/* pagina delle donazioni */
+.doni { list-style: none; margin: 0 0 24px; padding: 0; }
+.dono { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 16px 0; border-top: 1px solid var(--linea); }
+.dono strong { grid-column: 1 / -1; font-weight: 500; font-size: 14px; }
+.dono code { justify-self: start; min-width: 0; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
+.dono .bottone { padding: 8px 16px; font-size: 14px; box-shadow: none; cursor: pointer; border: 0; }
+.dono .bottone[hidden] { display: none; }

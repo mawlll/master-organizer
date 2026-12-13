@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "\"{0}\" is a system folder or a whole disk: it can't be deleted from here.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Version {0} is out (you have {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "On openSUSE Tumbleweed the whole system is updated at once (zypper dup). Continue?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "A task is still running: stop it and close?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "A task is still running: stop it and close?",
+"Donazioni": "Donations",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Send only the coin shown, on the network shown: a wrong transfer is lost. Check the address before you confirm.",
+"Indirizzo {0} copiato.": "{0} address copied."
 }

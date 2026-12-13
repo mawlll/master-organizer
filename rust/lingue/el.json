@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "Το «{0}» είναι φάκελος του συστήματος ή ολόκληρος δίσκος: δεν διαγράφεται από εδώ.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Βγήκε η έκδοση {0} (έχεις την {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "Στο openSUSE Tumbleweed ενημερώνεται ολόκληρο το σύστημα μαζί (zypper dup). Συνέχεια;",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Υπάρχει εργασία σε εξέλιξη: να τη σταματήσω και να κλείσω;"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Υπάρχει εργασία σε εξέλιξη: να τη σταματήσω και να κλείσω;",
+"Donazioni": "Δωρεές",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Το Master Organizer είναι δωρεάν και χωρίς διαφημίσεις. Αν σας είναι χρήσιμο, μπορείτε να το στηρίξετε με δωρεά σε κρυπτονόμισμα.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Στείλτε μόνο το νόμισμα που αναφέρεται, στο δίκτυο που αναφέρεται: μια λανθασμένη αποστολή χάνεται. Ελέγξτε τη διεύθυνση πριν επιβεβαιώσετε.",
+"Indirizzo {0} copiato.": "Η διεύθυνση {0} αντιγράφηκε."
 }

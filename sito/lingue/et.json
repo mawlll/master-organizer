@@ -202,6 +202,7 @@
    "Kuidas seadistada värskelt paigaldatud arvutit.",
    "Mis igas versioonis muutub.",
    "Avalik kood ja litsents.",
+   "Master Organizer on tasuta ja reklaamivaba. Kui sellest on kasu, võid seda toetada krüptoraha annetusega.",
    "Iga jaotise juhend."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Paigaldatud programmid: Näitab arvutis olevaid programme: uuenda neid, millel on uus versioon, või eemalda need, mida sa ei kasuta.",
    "Logi: Loend kõigest, mida Organizer sinu failidega on teinud, koos tagasivõtmise võimalusega.",
    "Seaded: Keel, välimus, profiilid ja teated. Siin valid ka kujunduse: vedel klaas, värvid ning hele või tume."
-  ]
+  ],
+  "don_nav": "Annetused",
+  "don_sotto": "Master Organizer on tasuta ja reklaamivaba. Kui sellest on kasu, võid seda toetada krüptoraha annetusega.",
+  "don_avv": "Saada ainult näidatud münti näidatud võrgus: vale ülekanne läheb kaotsi. Kontrolli aadressi enne kinnitamist.",
+  "don_copia": "Kopeeri",
+  "don_copiato": "Kopeeritud"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kes saiti haldab",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Isiklik, tasuta, mittekaubanduslik projekt: müüki, tellimusi, reklaami ega annetusi pole."
+     "Isiklik, tasuta, mittekaubanduslik projekt: ei mingit müüki, tellimusi ega reklaami. Vabatahtlikud krüptoraha annetused ei anna õigust mingile vastutasule."
     ]
    ],
    [

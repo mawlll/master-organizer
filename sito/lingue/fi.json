@@ -202,6 +202,7 @@
    "Näin valmistelet juuri asennetun tietokoneen.",
    "Mitä kussakin versiossa muuttuu.",
    "Julkinen koodi ja lisenssi.",
+   "Master Organizer on ilmainen ja mainokseton. Jos siitä on sinulle hyötyä, voit tukea sitä kryptovaluuttalahjoituksella.",
    "Jokaisen osion opas."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Asennetut ohjelmat: Näyttää tietokoneesi ohjelmat: päivitä ne, joista on uusi versio, tai poista niiden asennus, joita et käytä.",
    "Loki: Luettelo kaikesta, mitä Organizer on tehnyt tiedostoillesi, ja mahdollisuus perua.",
    "Asetukset: Kieli, ulkoasu, profiilit ja ilmoitukset. Täällä valitset myös grafiikan: nestemäinen lasi, värit sekä vaalea tai tumma."
-  ]
+  ],
+  "don_nav": "Lahjoitukset",
+  "don_sotto": "Master Organizer on ilmainen ja mainokseton. Jos siitä on sinulle hyötyä, voit tukea sitä kryptovaluuttalahjoituksella.",
+  "don_avv": "Lähetä vain ilmoitettua kolikkoa ilmoitetussa verkossa: väärä siirto menetetään. Tarkista osoite ennen vahvistamista.",
+  "don_copia": "Kopioi",
+  "don_copiato": "Kopioitu"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kuka sivustoa ylläpitää",
     [
      "[[TITOLARE]]. Yhteystiedot: [[CONTATTO]].",
-     "Henkilökohtainen, ilmainen, ei-kaupallinen hanke: ei myyntiä, tilauksia, mainontaa eikä lahjoituksia."
+     "Henkilökohtainen, ilmainen, ei-kaupallinen hanke: ei myyntiä, tilauksia eikä mainontaa. Vapaaehtoiset kryptovaluuttalahjoitukset eivät oikeuta mihinkään vastineeseen."
     ]
    ],
    [

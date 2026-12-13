@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» ir sistēmas mape vai viss disks: no šejienes to nevar dzēst.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Iznākusi versija {0} (jums ir {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "openSUSE Tumbleweed tiek atjaunināta visa sistēma uzreiz (zypper dup). Turpināt?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Uzdevums vēl notiek: apturēt to un aizvērt?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Uzdevums vēl notiek: apturēt to un aizvērt?",
+"Donazioni": "Ziedojumi",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer ir bezmaksas un bez reklāmām. Ja tas jums noder, varat to atbalstīt ar ziedojumu kriptovalūtā.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Sūtiet tikai norādīto monētu norādītajā tīklā: kļūdains pārskaitījums tiek zaudēts. Pirms apstiprināšanas pārbaudiet adresi.",
+"Indirizzo {0} copiato.": "{0} adrese nokopēta."
 }

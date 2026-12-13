@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "「{0}」是系统文件夹或整个磁盘：无法在这里删除。",
 "È uscita la versione {0} (hai la {1}).\n\n": "已发布版本 {0}（您当前是 {1}）。\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "openSUSE Tumbleweed 会一次性更新整个系统（zypper dup）。继续吗？",
-"C'è un lavoro in corso: lo fermo e chiudo?": "有任务正在进行：停止并关闭吗？"
+"C'è un lavoro in corso: lo fermo e chiudo?": "有任务正在进行：停止并关闭吗？",
+"Donazioni": "捐赠",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer 免费且无广告。如果它对你有用，可以用加密货币捐赠支持它。",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "只发送所示币种，并使用所示网络：转错将无法找回。确认前请核对地址。",
+"Indirizzo {0} copiato.": "{0} 地址已复制。"
 }

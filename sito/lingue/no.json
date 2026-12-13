@@ -202,6 +202,7 @@
    "Slik klargjør du en nyinstallert PC.",
    "Hva som endres i hver versjon.",
    "Offentlig kode og lisens.",
+   "Master Organizer er gratis og uten reklame. Har du nytte av det, kan du støtte det med en donasjon i kryptovaluta.",
    "Veiledningen til hver del."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Installerte programmer: Viser programmene på datamaskinen: oppdater dem som har en ny versjon, eller avinstaller dem du ikke bruker.",
    "Logg: Listen over alt Organizer har gjort med filene dine, med mulighet til å angre.",
    "Innstillinger: Språk, utseende, profiler og varsler. Her velger du også grafikken: flytende glass, farger og lyst eller mørkt."
-  ]
+  ],
+  "don_nav": "Donasjoner",
+  "don_sotto": "Master Organizer er gratis og uten reklame. Har du nytte av det, kan du støtte det med en donasjon i kryptovaluta.",
+  "don_avv": "Send bare den oppgitte mynten, på det oppgitte nettverket: en feil overføring går tapt. Sjekk adressen før du bekrefter.",
+  "don_copia": "Kopier",
+  "don_copiato": "Kopiert"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Hvem som driver nettstedet",
     [
      "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
-     "Et personlig, gratis, ikke-kommersielt prosjekt: ingen salg, ingen abonnementer, ingen reklame og ingen donasjoner."
+     "Et personlig, gratis, ikke-kommersielt prosjekt: ingen salg, abonnementer eller reklame. Frivillige donasjoner i kryptovaluta gir ikke rett til noe tilbake."
     ]
    ],
    [

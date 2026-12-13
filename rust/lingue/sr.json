@@ -1343,5 +1343,9 @@
 "«{0}» è una cartella del sistema o un disco intero: da qui non si cancella.": "«{0}» је системска фасцикла или цео диск: одавде се не брише.",
 "È uscita la versione {0} (hai la {1}).\n\n": "Изашла је верзија {0} (имаш {1}).\n\n",
 "Su openSUSE Tumbleweed si aggiorna tutto il sistema insieme (zypper dup). Procedere?": "На openSUSE Tumbleweed-у ажурира се цео систем одједном (zypper dup). Наставити?",
-"C'è un lavoro in corso: lo fermo e chiudo?": "Задатак још траје: зауставити га и затворити?"
+"C'è un lavoro in corso: lo fermo e chiudo?": "Задатак још траје: зауставити га и затворити?",
+"Donazioni": "Донације",
+"Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.": "Master Organizer је бесплатан и без огласа. Ако вам користи, можете га подржати донацијом у криптовалути.",
+"Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.": "Шаљите само наведену валуту, наведеном мрежом: погрешна уплата је изгубљена. Проверите адресу пре потврде.",
+"Indirizzo {0} copiato.": "Адреса {0} је копирана."
 }

@@ -140,6 +140,12 @@ impl Impostazioni {
         });
     }
 
+    /// «Copia» accanto a un indirizzo per le donazioni.
+    fn copia_indirizzo(f: &mut Finestra, moneta: &str, indirizzo: &str) {
+        f.ctx().copy_text(indirizzo.to_string());
+        f.stato(tf("Indirizzo {0} copiato.", &[&moneta]));
+    }
+
     /// «Carica» il profilo scelto in tutte le sezioni.
     pub fn carica(&mut self, f: &mut Finestra) {
         let Some((nome, p)) = impostazioni::profili().into_iter().find(|(n, _)| *n == self.profilo) else { return };
@@ -208,6 +214,13 @@ impl Scheda for Impostazioni {
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
+        // scorre: con le donazioni in fondo non sta in una finestra piccola
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contenuto(ui, f));
+    }
+}
+
+impl Impostazioni {
+    fn contenuto(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         if std::mem::take(&mut self.rileggi) {
             self.elenca();
@@ -328,6 +341,20 @@ impl Scheda for Impostazioni {
             ui.add_space(largo + ui.spacing().item_spacing.x);
             nota(ui, t("Un profilo ricorda i campi di tutte le sezioni insieme. Le preimpostazioni di una sola sezione si salvano in alto a destra, dentro la sezione."));
         });
+        ui.add_space(14.0);
+        ui.separator();
+        ui.label(RichText::new(t("Donazioni")).font(egui::FontId::new(15.0, crate::caratteri::forte())));
+        nota(ui, t("Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta."));
+        nota(ui, t("Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare."));
+        for (moneta, rete, indirizzo) in organizer_core::DONAZIONI {
+            ui.horizontal_wrapped(|ui| {
+                ui.add_sized([largo, 20.0], egui::Label::new(format!("{moneta} · {rete}")));
+                if ui.add(Pulsante::new(t("Copia"), p)).clicked() {
+                    Self::copia_indirizzo(f, moneta, indirizzo);
+                }
+                ui.add(egui::Label::new(RichText::new(indirizzo).monospace()).selectable(true));
+            });
+        }
     }
 }
 

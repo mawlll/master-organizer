@@ -202,6 +202,7 @@
    "Kaip paruošti ką tik įdiegtą kompiuterį.",
    "Kas keičiasi kiekvienoje versijoje.",
    "Viešas kodas ir licencija.",
+   "Master Organizer yra nemokamas ir be reklamų. Jei jis jums naudingas, galite jį paremti auka kriptovaliuta.",
    "Kiekvieno skyriaus vadovas."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Įdiegtos programos: Rodo kompiuteryje esančias programas: atnaujinkite tas, kurios turi naują versiją, arba pašalinkite tas, kurių nenaudojate.",
    "Žurnalas: Sąrašas to, ką Organizer padarė su tavo failais, su galimybe atšaukti.",
    "Nustatymai: Kalba, išvaizda, profiliai ir pranešimai. Čia pasirenki ir grafiką: skystas stiklas, spalvos ir šviesi ar tamsi tema."
-  ]
+  ],
+  "don_nav": "Aukos",
+  "don_sotto": "Master Organizer yra nemokamas ir be reklamų. Jei jis jums naudingas, galite jį paremti auka kriptovaliuta.",
+  "don_avv": "Siųskite tik nurodytą monetą nurodytu tinklu: neteisingas pervedimas prarandamas. Prieš patvirtindami patikrinkite adresą.",
+  "don_copia": "Kopijuoti",
+  "don_copiato": "Nukopijuota"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Kas valdo svetainę",
     [
      "[[TITOLARE]]. Kontaktai: [[CONTATTO]].",
-     "Asmeninis, nemokamas, nekomercinis projektas: be pardavimų, prenumeratų, reklamos ar aukų."
+     "Asmeninis, nemokamas, nekomercinis projektas: jokių pardavimų, prenumeratų ar reklamos. Savanoriškos aukos kriptovaliuta nesuteikia teisės į jokį atlygį."
     ]
    ],
    [

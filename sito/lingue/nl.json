@@ -202,6 +202,7 @@
    "Een pas geïnstalleerde pc inrichten.",
    "Wat er per versie verandert.",
    "Openbare code en licentie.",
+   "Master Organizer is gratis en zonder reclame. Heb je er iets aan, dan kun je het steunen met een donatie in cryptovaluta.",
    "De handleiding per onderdeel."
   ],
   "aspetti": [
@@ -236,7 +237,12 @@
    "Geïnstalleerde programma's: Toont de programma's op je computer: werk bij wat een nieuwe versie heeft of de-installeer wat je niet gebruikt.",
    "Logboek: De lijst van alles wat Organizer met je bestanden heeft gedaan, met de mogelijkheid om ongedaan te maken.",
    "Instellingen: Taal, uiterlijk, profielen en meldingen. Hier kies je ook de vormgeving: vloeibaar glas, kleuren en licht of donker."
-  ]
+  ],
+  "don_nav": "Donaties",
+  "don_sotto": "Master Organizer is gratis en zonder reclame. Heb je er iets aan, dan kun je het steunen met een donatie in cryptovaluta.",
+  "don_avv": "Stuur alleen de vermelde munt, via het vermelde netwerk: een verkeerde overboeking is verloren. Controleer het adres voordat je bevestigt.",
+  "don_copia": "Kopiëren",
+  "don_copiato": "Gekopieerd"
  },
  "novita": {
   "0.15.2": [
@@ -413,7 +419,7 @@
     "Wie de site beheert",
     [
      "[[TITOLARE]]. Contact: [[CONTATTO]].",
-     "Een persoonlijk, gratis, niet-commercieel project: geen verkoop, abonnementen, advertenties of donaties."
+     "Een persoonlijk, gratis, niet-commercieel project: geen verkoop, abonnementen of advertenties. Vrijwillige donaties in cryptovaluta geven nergens recht op."
     ]
    ],
    [
