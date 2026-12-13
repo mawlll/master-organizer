@@ -16,7 +16,17 @@ use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
 
-pub const MODI: [&str; 2] = ["comprimi PDF", "cartelle in fumetti .cbz"];
+pub const MODI: [&str; 3] = ["comprimi PDF", "cartelle in fumetti .cbz", segna("unisci, dividi, ruota, password")];
+/// Cosa fa il terzo modo, nell'ordine del menu.
+pub const OPERAZIONI: [&str; 5] = [
+    segna("unisci gli spuntati in un PDF"),
+    segna("dividi: pagine scelte, o un file per pagina"),
+    segna("ruota le pagine"),
+    segna("metti la password"),
+    segna("togli la password"),
+];
+/// Gli angoli, in senso orario.
+pub const ANGOLI: [(i64, &str); 3] = [(90, segna("90° a destra")), (180, "180°"), (270, segna("90° a sinistra"))];
 pub const RISULTATI: [&str; 2] = ["affianca x_compressed.pdf", "sostituisci (originale al Cestino)"];
 
 /// (elemento, esito, in evidenza)
@@ -41,7 +51,15 @@ impl Default for Pdf {
                 .con_scelta("qualita", &qualita)
                 .con_scelta("modo_pdf", &RISULTATI)
                 .con_spunta("sotto", true)
-                .con_spunta("cestina", false),
+                .con_spunta("cestina", false)
+                .con_scelta("operazione", &OPERAZIONI)
+                .con_scelta("angolo", &ANGOLI.map(|a| a.1))
+                .con_testo("pagine", "")
+                // la password non si salva e non si ricorda da nessuna parte
+                .con_testo("password", "")
+                .con_testo("password2", "")
+                .segreti(&["password", "password2"])
+                .fuori_firma(&["operazione", "angolo", "pagine", "password", "password2"]),
             tab: Tabella::new(&["elemento", "esito"], &[640.0, 300.0]),
             gs: pdf_cbz::trova_ghostscript(),
             modo_anteprima: None,
@@ -74,7 +92,7 @@ impl Pdf {
     pub fn anteprima(&mut self, f: &mut Finestra) {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
         let modo = self.campi.indice("modo");
-        let pdf = modo == 0;
+        let pdf = modo != 1;
         self.modo_anteprima = Some(modo);
         let sotto = self.campi.spunta("sotto");
         f.in_fondo::<Pdf, (Vec<PathBuf>, usize)>(
@@ -109,6 +127,10 @@ impl Pdf {
         let modo = self.campi.indice("modo");
         if self.modo_anteprima != Some(modo) {
             f.avviso(&t("PDF e fumetti"), t("Rifai l'anteprima: il modo è cambiato."));
+            return;
+        }
+        if modo == 2 {
+            self.strumenti_pdf(f, lista);
             return;
         }
         let pdf = modo == 0;
@@ -181,6 +203,85 @@ impl Pdf {
             );
         });
     }
+
+    /// Unisci, dividi, ruota, password: file nuovi accanto, gli originali restano.
+    fn strumenti_pdf(&mut self, f: &mut Finestra, lista: Vec<PathBuf>) {
+        let operazione = self.campi.indice("operazione");
+        let pagine = self.campi.testo("pagine");
+        let password = self.campi.grezzo("password");
+        let gradi = ANGOLI.get(self.campi.indice("angolo")).map_or(90, |a| a.0);
+        if operazione == 0 && lista.len() < 2 {
+            f.avviso(&t("PDF e fumetti"), t("Per unire servono almeno due PDF."));
+            return;
+        }
+        if operazione >= 3 && password.is_empty() {
+            f.avviso(&t("PDF e fumetti"), t("Scrivi la password."));
+            return;
+        }
+        // un refuso nel mettere la password chiude il PDF per sempre: si scrive due volte
+        if operazione == 3 && password != self.campi.grezzo("password2") {
+            f.avviso(&t("PDF e fumetti"), t("Le due password non coincidono."));
+            return;
+        }
+        let mut domanda = tf("{0}: {1} PDF. Gli originali restano, i file nuovi nascono accanto.", &[
+            &t(OPERAZIONI.get(operazione).copied().unwrap_or(OPERAZIONI[0])),
+            &lista.len(),
+        ]);
+        let nota = match operazione {
+            0 => Some(t("L'unione tiene le pagine: segnalibri e moduli compilabili non passano.")),
+            3 => Some(t("L'originale resta accanto, senza password.")),
+            _ => None,
+        };
+        if let Some(n) = nota {
+            domanda = format!("{domanda}\n{n}");
+        }
+        f.chiedi::<Pdf>(&t("Esegui"), domanda, move |_, f| {
+            f.in_fondo::<Pdf, Vec<Esito1>>(
+                &t("PDF e fumetti"),
+                true,
+                move |ferma, av| {
+                    use pdf_cbz::strumenti;
+                    let nome = |p: &Path| p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let esito = |p: &PathBuf, r: Result<String, String>| match r {
+                        Ok(testo) => (p.clone(), testo, false),
+                        Err(e) => (p.clone(), tf("errore: {0}", &[&e]), true),
+                    };
+                    if operazione == 0 {
+                        let r = strumenti::unisci(&lista).map(|u| nome(&u));
+                        return Ok(lista.iter().map(|p| esito(p, r.clone())).collect());
+                    }
+                    let mut esiti = Vec::new();
+                    for (i, p) in lista.iter().enumerate() {
+                        if ferma.richiesto() {
+                            break;
+                        }
+                        let r = match operazione {
+                            1 => strumenti::dividi(p, &pagine).map(|v| match v.as_slice() {
+                                [solo] => nome(solo),
+                                molti => tf("{0} file", &[&molti.len()]),
+                            }),
+                            2 => strumenti::ruota(p, gradi, &pagine).map(|u| nome(&u)),
+                            3 => strumenti::proteggi(p, &password).map(|u| nome(&u)),
+                            _ => strumenti::sblocca(p, &password).map(|u| nome(&u)),
+                        };
+                        esiti.push(esito(p, r));
+                        av.av(i + 1, lista.len());
+                    }
+                    Ok(esiti)
+                },
+                |s, esiti, f| {
+                    s.tab.svuota(f, s.campi.firma());
+                    let n = esiti.len();
+                    for (p, e, problema) in esiti {
+                        let tag = if problema { Tag::Problema } else { Tag::Nessuno };
+                        let testo = p.display().to_string();
+                        s.tab.aggiungi(p, vec![testo, e], Come::spenta().tag(tag));
+                    }
+                    f.stato(tf("Fatto: {0} elementi.", &[&n]));
+                },
+            );
+        });
+    }
 }
 
 impl Scheda for Pdf {
@@ -228,6 +329,24 @@ impl Scheda for Pdf {
             ui.label(t("CBZ"));
             self.campi.casella(ui, "cestina", &t("cartella al Cestino dopo l'archivio verificato"));
         });
+        if self.campi.indice("modo") == 2 {
+            ui.horizontal_wrapped(|ui| {
+                self.campi.tendina(ui, "operazione", &t("Operazione"), 320.0);
+                let operazione = self.campi.indice("operazione");
+                if operazione == 2 {
+                    self.campi.tendina(ui, "angolo", &t("Angolo"), 130.0);
+                }
+                if operazione == 1 || operazione == 2 {
+                    self.campi.campo(ui, "pagine", &t("Pagine (es. 1-3, 5; vuoto = tutte)"), 140.0);
+                }
+                if operazione >= 3 {
+                    self.campi.segreto(ui, "password", &t("Password"), 180.0);
+                }
+                if operazione == 3 {
+                    self.campi.segreto(ui, "password2", &t("Ripeti la password"), 180.0);
+                }
+            });
+        }
         ui.add_space(6.0);
         match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Esegui gli spuntati"], true) {
             Some(0) => self.anteprima(f),

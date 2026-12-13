@@ -49,8 +49,9 @@ One section for each job. Every section shows what it will do first; only what y
 | Checksums | Stores the SHA-256 of every file and later finds the ones the disk has silently damaged. |
 | Archives | Extracts zip, tar, 7z and rar in bulk, each into its own folder, or packs every folder into a zip. The archive is checked first; nothing lands outside the destination folder. |
 | Problem names | Paths too long, names ending with a dot or a space, characters Windows does not accept, empty files: finds and fixes them. |
-| PDFs and comics | Compresses PDFs with Ghostscript and keeps the result only if it is really smaller. Turns folders of images into `.cbz` comics. |
+| PDFs and comics | Compresses PDFs with Ghostscript and keeps the result only if it is really smaller. Merges, splits and rotates PDFs, adds or removes a password. Turns folders of images into `.cbz` comics. |
 | Media | Movies, TV shows, music, audiobooks, books, comics, manga and photos: media-server folder layout, details and artwork from open sources, missing items and skipped numbers. |
+| Video and audio | Converts videos, DVDs and Blu-ray discs: you choose audio tracks and subtitles, keep the original audio where the format allows it, turn HDR into SDR, number TV episodes. Shows the time left and can put the computer to sleep or shut it down at the end. |
 | Tags | Tags and cover art of mp3, m4a, flac, ogg and opus; PDF and EPUB metadata, in bulk. |
 | Images | Change format (JPG, PNG, WebP, reads HEIC), shrink the size, remove the GPS location or all hidden data. Removing data from a JPG does not recompress it. |
 | Analysis, Compare, Space | What takes up space, the largest files, two folders compared, a tile map of the disk. |
@@ -63,7 +64,7 @@ One section for each job. Every section shows what it will do first; only what y
 | Expiry rules | Rules such as “in Downloads, after 90 days, to the Recycle Bin”. Check them first, or let them run every day. |
 | Monthly report | How much space is used, what has grown since last time and what can be freed, on one page. |
 | Network | How much you are downloading and uploading right now, with a chart. Network adapters, router, DNS, connected programs and a speed test. |
-| Disk health | Temperature, wear, hours and errors of every disk, with a verdict in plain words before it fails. |
+| Disk health | Temperature, wear, hours and errors of every disk, with a verdict in plain words before it fails, and a daily check that warns you if one gets worse. |
 | Temporary files and caches | How much space temporary files and browser caches take, and a cleanup of the ones you choose. |
 | Startup programs | What starts by itself with the computer: turn it off and on again without uninstalling anything. |
 | Locked files | Tells you which program is holding a file that won't move, and asks it to close. |

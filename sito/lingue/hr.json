@@ -316,6 +316,12 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.19.0": [
+   "Video: biraju se zvučni zapisi i titlovi (ITA 7.1, ENG 5.1…); izvorni zvuk ostaje i u H.264 i H.265 kad format to dopušta; HDR u SDR; serije s diska numeriraju se S01E01.",
+   "Tijekom rada vidi se koliko je preostalo, a na kraju računalo može samo otići u mirovanje ili se ugasiti, uz minutu za odustajanje.",
+   "PDF: spajanje, dijeljenje, okretanje, postavljanje i uklanjanje lozinke. Izvornici ostaju.",
+   "Stanje diskova: svakodnevna provjera koja upozorava ako se disk pogorša."
+  ],
   "0.18.1": [
    "Blu-ray u jednu datoteku: film se prepoznaje po popisu za reprodukciju s diska i pretvara cijeli, s poglavljima, svim zvučnim zapisima i jezicima; u MKV-u i s titlovima. Dodaci se biraju ručno.",
    "Pri svakom pokretanju provjerava postoji li nova verzija i odmah pita treba li je instalirati.",

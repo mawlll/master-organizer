@@ -522,3 +522,39 @@ fn dimensione_massima_in_percento_o_in_gb() {
     v.campi.metti_indice("formato", FORMATI.iter().position(|(f, _)| *f == Formato::MkvCopia).unwrap());
     assert_eq!(v.opzioni().limite, None);
 }
+
+#[test]
+fn serie_dal_disco_numera_gli_episodi() {
+    let mut s = Video::default();
+    let dischi: Vec<PathBuf> = ["00001", "00002"].iter().map(|n| PathBuf::from(format!("/x/Telefilm/BDMV/PLAYLIST/{n}.mpls"))).collect();
+    let mut lista = vec![PathBuf::from("/x/sciolto.mkv")];
+    lista.extend(dischi.clone());
+    assert!(s.scelte_del_giro(&lista).is_empty()); // senza «serie» niente nomi
+    s.campi.metti_spunta("serie", true);
+    s.campi.metti_testo("stagione", "2");
+    s.campi.metti_testo("episodio", "5");
+    let scelte = s.scelte_del_giro(&lista);
+    assert_eq!(scelte.len(), 2);
+    assert_eq!(scelte[&dischi[0]].nome.as_deref(), Some("Telefilm S02E05"));
+    assert_eq!(scelte[&dischi[1]].nome.as_deref(), Some("Telefilm S02E06"));
+}
+
+#[test]
+fn le_tracce_spuntate_si_ricordano_per_il_file() {
+    let mut s = Video::default();
+    let flusso = |tipo, n| Flusso { tipo, n, ..Flusso::default() };
+    let file = PathBuf::from("/x/a.mkv");
+    let apri = |tieni: Vec<bool>| SceltaTracce {
+        file: PathBuf::from("/x/a.mkv"),
+        elenco: vec![flusso('a', 0), flusso('a', 1), flusso('s', 0)],
+        tieni,
+        predefinita: Some(1),
+    };
+    s.tracce = Some(apri(vec![false, true, true]));
+    s.conferma_tracce();
+    assert_eq!((s.scelte[&file].audio.clone(), s.scelte[&file].sottotitoli.clone()), (Some(vec![1]), None));
+    s.tracce = Some(apri(vec![true, true, false]));
+    s.conferma_tracce();
+    assert_eq!((s.scelte[&file].audio.clone(), s.scelte[&file].sottotitoli.clone()), (None, Some(vec![])));
+    assert_eq!(s.scelte[&file].predefinita, Some(1));
+}

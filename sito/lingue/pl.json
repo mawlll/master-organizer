@@ -316,6 +316,12 @@
   "don_copiato": "Skopiowano"
  },
  "novita": {
+  "0.19.0": [
+   "Wideo: można wybrać ścieżki dźwiękowe i napisy (ITA 7.1, ENG 5.1…); oryginalny dźwięk zostaje także w H.264 i H.265, gdy format na to pozwala; HDR na SDR; seriale z płyty są numerowane S01E01.",
+   "Podczas pracy widać, ile zostało, a na koniec komputer może sam się uśpić lub wyłączyć, z minutą na anulowanie.",
+   "PDF: łączenie, dzielenie, obracanie, ustawianie i usuwanie hasła. Oryginały zostają.",
+   "Kondycja dysków: codzienna kontrola, która ostrzega, gdy dysk się pogarsza."
+  ],
   "0.18.1": [
    "Blu-ray do jednego pliku: film jest rozpoznawany po liście odtwarzania z płyty i konwertowany w całości, z rozdziałami, wszystkimi ścieżkami dźwiękowymi i językami; w MKV także z napisami. Dodatki wybiera się ręcznie.",
    "Przy każdym uruchomieniu sprawdza, czy jest nowa wersja, i od razu pyta, czy ją zainstalować.",

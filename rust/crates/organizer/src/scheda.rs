@@ -17,6 +17,7 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, Sender};
 
 use egui::Ui;
+use organizer_core::energia::Azione;
 use organizer_core::{Errore, Esito, Ferma, t, tf};
 use serde_json::{Map, Value};
 
@@ -240,6 +241,12 @@ pub struct Finestra {
     richieste: Vec<Richiesta>,
     /// com'e' andato l'ultimo «Cerca aggiornamento» del programma (lo mostrano le Impostazioni)
     pub esito_versione: Option<String>,
+    /// scelto a lavoro in corso: alla fine sospendere o spegnere (vale per quel lavoro solo)
+    pub alla_fine: Option<Azione>,
+    /// lavoro finito bene con `alla_fine`: cosa fare, e da quando conta il conto alla rovescia
+    pub in_uscita: Option<(Azione, std::time::Instant)>,
+    /// il lavoro appena chiuso non ha fatto niente: il computer resta acceso
+    pub resta_acceso: bool,
 }
 
 impl Finestra {
@@ -249,6 +256,9 @@ impl Finestra {
             tema,
             testo: t("Pronto"),
             esito_versione: None,
+            alla_fine: None,
+            in_uscita: None,
+            resta_acceso: false,
             attiva: 0,
             lavoro: None,
             ferma: Ferma::nuovo(),
@@ -369,6 +379,8 @@ impl Finestra {
         let (manda, ricevi) = mpsc::channel();
         let avanza = Avanza { manda: manda.clone(), ctx: self.ctx.clone() };
         self.ferma.azzera();
+        self.alla_fine = None;
+        self.in_uscita = None;
         let ferma = self.ferma.clone();
         let ctx = self.ctx.clone();
         let filo = std::thread::Builder::new().name(format!("organizer: {nome}")).spawn(move || {
@@ -456,7 +468,11 @@ impl Finestra {
                 Messaggio::Av { fatto, totale, unita } => {
                     if totale > 0 {
                         self.barra = Barra::Determinata { fatto, totale };
-                        self.stato(format!("{fatto}/{totale} {unita}").trim_end().to_string());
+                        let mut riga = format!("{fatto}/{totale} {unita}").trim_end().to_string();
+                        if let Some(manca) = self.lavoro.as_ref().and_then(|l| stima(l.inizio.elapsed(), fatto, totale)) {
+                            riga = format!("{riga} · {manca}");
+                        }
+                        self.stato(riga);
                     } else {
                         self.stato(tf("{0} file letti...", &[&fatto]));
                     }
@@ -465,6 +481,9 @@ impl Finestra {
                     let Some(mut lavoro) = self.lavoro.take() else { return };
                     self.barra = Barra::Ferma;
                     self.fermabile = false;
+                    // fermato o fallito: il computer resta acceso
+                    let poi = self.alla_fine.take().filter(|_| esito.is_ok() && !self.ferma.richiesto());
+                    self.resta_acceso = false;
                     match esito {
                         Ok(r) => {
                             let fermato = self.ferma.richiesto();
@@ -499,6 +518,13 @@ impl Finestra {
                         }
                     }
                     self.avviso_di_fine(&lavoro.nome, lavoro.inizio.elapsed());
+                    let poi = poi.filter(|_| !self.resta_acceso);
+                    // `fine` puo' aver avviato il seguito del lavoro: la scelta passa a lui
+                    if self.lavoro.is_some() {
+                        self.alla_fine = poi;
+                    } else {
+                        self.in_uscita = poi.map(|a| (a, std::time::Instant::now()));
+                    }
                     // `fine` puo' aver gia' avviato un altro lavoro con le SUE firme: quelle restano
                     if self.firme_al_via.as_ref().is_some_and(|(g, _)| *g == lavoro.generazione) {
                         self.firme_al_via = None;
@@ -785,6 +811,22 @@ pub fn campo_cartella(ui: &mut Ui, p: &Palette, etichetta: &str, valore: &mut St
 #[path = "prove/scheda.rs"]
 mod prove;
 
+/// Quanto manca, dai secondi passati e da quanto e' fatto. Solo dopo 15 secondi: prima la stima
+/// salta troppo per dire qualcosa.
+pub fn stima(passati: std::time::Duration, fatto: usize, totale: usize) -> Option<String> {
+    let passati = passati.as_secs();
+    if passati < 15 || fatto == 0 || fatto >= totale {
+        return None;
+    }
+    let secondi = passati as f64 * (totale - fatto) as f64 / fatto as f64;
+    let minuti = (secondi / 60.0).round() as u64;
+    Some(match minuti {
+        0 => t("manca meno di un minuto"),
+        1..=59 => tf("mancano circa {0} min", &[&minuti]),
+        _ => tf("mancano circa {0} h {1} min", &[&(minuti / 60), &(minuti % 60)]),
+    })
+}
+
 /// Un lavoro si annuncia se e' durato almeno [`LAVORO_LUNGO`] e la finestra non e' in primo piano.
 pub fn da_annunciare(durata: std::time::Duration, a_fuoco: bool) -> bool {
     durata >= LAVORO_LUNGO && !a_fuoco
@@ -792,3 +834,18 @@ pub fn da_annunciare(durata: std::time::Duration, a_fuoco: bool) -> bool {
 
 /// Da quanto un lavoro e' «lungo».
 pub const LAVORO_LUNGO: std::time::Duration = std::time::Duration::from_secs(20);
+
+#[cfg(test)]
+mod prove_stima {
+    use super::stima;
+    use std::time::Duration;
+
+    #[test]
+    fn quanto_manca() {
+        let s = |passati, fatto| stima(Duration::from_secs(passati), fatto, 100);
+        assert!(s(10, 50).is_none() && s(60, 0).is_none() && s(60, 100).is_none()); // troppo presto, fermo, finito
+        assert!(s(600, 25).unwrap().contains("30")); // 10 minuti per un quarto: ne mancano 30
+        assert!(s(1800, 25).unwrap().contains('1')); // 1 h 30
+        assert!(s(20, 99).is_some());
+    }
+}

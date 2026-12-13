@@ -28,8 +28,8 @@ pub struct Misura {
     pub scarto: f64,
 }
 
-/// Il comando del primo passaggio: misura il primo audio, non scrive niente.
-pub fn comando_misura(ffmpeg: &Path, entrata: &Path) -> Vec<String> {
+/// Il comando del primo passaggio: misura la traccia audio `traccia` (`0:a:N`), non scrive niente.
+pub fn comando_misura(ffmpeg: &Path, entrata: &Path, traccia: usize) -> Vec<String> {
     [
         ffmpeg.display().to_string(),
         "-hide_banner".to_string(),
@@ -40,7 +40,7 @@ pub fn comando_misura(ffmpeg: &Path, entrata: &Path) -> Vec<String> {
         "-i".to_string(),
         entrata.display().to_string(),
         "-map".to_string(),
-        "0:a:0".to_string(),
+        format!("0:a:{traccia}"),
         "-vn".to_string(),
         "-sn".to_string(),
         "-af".to_string(),
@@ -114,11 +114,12 @@ pub fn frequenza_arrivo(originale: Option<u32>, con_perdita: bool, opus: bool) -
 pub fn misura(
     ffmpeg: &Path,
     entrata: &Path,
+    traccia: usize,
     durata: Option<f64>,
     ferma: &Ferma,
     parte: &dyn Fn(f64),
 ) -> Result<Option<Misura>, String> {
-    let esito = processo::esegui_a_righe(&comando_misura(ffmpeg, entrata), &|| ferma.richiesto(), &mut |riga| {
+    let esito = processo::esegui_a_righe(&comando_misura(ffmpeg, entrata, traccia), &|| ferma.richiesto(), &mut |riga| {
         if let (Some(fatti), Some(tot)) = (super::secondi_da_riga(riga), durata) {
             parte((fatti / tot).clamp(0.0, 1.0));
         }

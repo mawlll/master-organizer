@@ -10,6 +10,8 @@
 use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
+use std::collections::HashMap;
+use organizer_core::video::{Flusso, Scelta};
 use organizer_core::analisi::misura;
 use organizer_core::ffmpeg::{self, Controllo, Stato};
 use organizer_core::lingua::segna;
@@ -58,6 +60,19 @@ pub struct Video {
     pub dischi: Vec<(&'static Strumento, strumento::Stato)>,
     /// la finestra «Info»: (nome del file, testo)
     pub info: Option<(String, String)>,
+    /// le tracce scelte per i singoli file
+    pub scelte: HashMap<PathBuf, Scelta>,
+    /// la finestra «Tracce» aperta
+    pub tracce: Option<SceltaTracce>,
+}
+
+/// La finestra delle tracce di un file: cosa c'e' e cosa e' spuntato.
+pub struct SceltaTracce {
+    pub file: PathBuf,
+    pub elenco: Vec<Flusso>,
+    pub tieni: Vec<bool>,
+    /// la traccia audio che parte da sola (numero `0:a:N`)
+    pub predefinita: Option<usize>,
 }
 
 /// Gli strumenti dei dischi, nell'ordine in cui si mostrano.
@@ -108,11 +123,17 @@ impl Video {
             .con_testo("unita", cd::unita_predefinita())
             .con_spunta("in_rete", false)
             .con_testo("da_masterizzare", "")
+            .con_spunta("audio_originale", false)
+            .con_spunta("sdr", true)
+            // cambia cosa si spunta alla ricerca: cambiarlo chiede di cercare di nuovo
+            .con_spunta("serie", false)
+            .con_testo("stagione", "1")
+            .con_testo("episodio", "1")
             .non_ricordare(&["da_masterizzare"])
             // l'elenco dipende solo da cartella, sottocartelle e (audio) «anche i video»
             .fuori_firma(&[
                 "formato", "qualita", "risoluzione", "limite", "limite_gb", "arrivo", "elimina", "scheda", "volume", "vmaf", "ntsc", "unita", "in_rete",
-                "da_masterizzare",
+                "da_masterizzare", "audio_originale", "sdr", "stagione", "episodio",
             ]);
         let automatico =
             impostazioni::leggi().get("ffmpeg_controllo_automatico").and_then(serde_json::Value::as_bool) != Some(false);
@@ -130,6 +151,8 @@ impl Video {
             anteprima: None,
             dischi: Vec::new(),
             info: None,
+            scelte: HashMap::new(),
+            tracce: None,
         }
     }
 
@@ -157,6 +180,8 @@ impl Video {
             vmaf: self.campi.spunta("vmaf") && !scheda && formato.codificatore_cpu().is_some(),
             ntsc: self.campi.spunta("ntsc") && formato.dvd(),
             limite,
+            audio_originale: self.campi.spunta("audio_originale") && formato.codec().is_some(),
+            sdr: self.campi.spunta("sdr"),
         }
     }
 
@@ -368,6 +393,7 @@ impl Video {
         let sotto = self.campi.spunta("sotto");
         let (audio, dai_video) = (self.audio, self.audio && self.campi.spunta("dai_video"));
         let nome = if audio { t("Ricerca dell'audio") } else { t("Ricerca dei video") };
+        let serie = !audio && self.campi.spunta("serie");
         f.in_fondo::<Video, Vec<disco::Voce>>(
             &nome,
             true,
@@ -378,10 +404,24 @@ impl Video {
                     file.sort();
                 }
                 // dei dischi i titoli, non i pezzi
-                Ok(disco::raggruppa(file, ferma))
+                let mut voci = disco::raggruppa(file, ferma);
+                if serie {
+                    let durate: Vec<Option<f64>> =
+                        voci.iter().map(|v| disco::titolo_di(&v.file).map(|t| t.secondi)).collect();
+                    let episodi = disco::episodi(&durate);
+                    if !episodi.is_empty() {
+                        for (i, v) in voci.iter_mut().enumerate() {
+                            if disco::da_disco(&v.file) {
+                                v.extra = !episodi.contains(&i);
+                            }
+                        }
+                    }
+                }
+                Ok(voci)
             },
             |s, trovati, f| {
                 s.tab.svuota(f, s.campi.firma());
+                s.scelte.clear();
                 for v in &trovati {
                     // del Blu-ray parte spuntato solo il film: gli extra si scelgono a mano
                     let come = Come::default().attivo(!v.extra);
@@ -422,6 +462,7 @@ impl Video {
         let o = self.opzioni();
         let elimina = self.campi.spunta("elimina");
         let n = lista.len();
+        let scelte = self.scelte_del_giro(&lista);
         // togliendo solo l'audio da un video, il video non va mai al Cestino (lo fa il nucleo)
         let cestina = elimina && (self.audio || !o.formato.solo_audio());
         let domanda = match (self.audio, cestina) {
@@ -452,7 +493,7 @@ impl Video {
                     let a = |fatto: usize, totale: usize| {
                         av.con_unita(fatto.saturating_mul(100) / totale.max(1), 100, "%");
                     };
-                    Ok(video::converti_tutti(&prog, &lista, arrivo.as_deref(), &o, elimina, ferma, &a))
+                    Ok(video::converti_scelti(&prog, &lista, &scelte, arrivo.as_deref(), &o, elimina, ferma, &a))
                 },
                 |s, r, f| {
                     // l'ultimo disco fatto e' quello da masterizzare
@@ -460,9 +501,114 @@ impl Video {
                         s.campi.metti_testo("da_masterizzare", &u.display().to_string());
                     }
                     s.mostra_rapporto(&r, f);
+                    // tutti falliti: spegnere porterebbe via gli errori da leggere
+                    f.resta_acceso = r.fatti.is_empty() && !r.errori.is_empty();
                 },
             );
         });
+    }
+
+    /// Le tracce scelte e, per una serie, il nome «Disco S01E01» di ogni titolo di disco spuntato,
+    /// nell'ordine dell'elenco.
+    pub fn scelte_del_giro(&self, lista: &[PathBuf]) -> HashMap<PathBuf, Scelta> {
+        let mut scelte = self.scelte.clone();
+        if self.audio || !self.campi.spunta("serie") {
+            return scelte;
+        }
+        let numero = |campo: &str| self.campi.testo(campo).trim().parse::<u32>().unwrap_or(1).min(9999);
+        let (stagione, primo) = (numero("stagione"), numero("episodio"));
+        let dischi = lista.iter().filter_map(|p| disco::nome_serie(p).map(|nome| (p, nome)));
+        for (episodio, (p, nome)) in (primo..).zip(dischi) {
+            scelte.entry(p.clone()).or_default().nome = Some(format!("{nome} S{stagione:02}E{episodio:02}"));
+        }
+        scelte
+    }
+
+    /// «Tracce…»: audio e sottotitoli del file scelto, da spuntare.
+    pub fn scegli_tracce(&mut self, f: &mut Finestra) {
+        let Some(file) = self.file_scelto(f) else { return };
+        let Some((_, Some(probe))) = ffmpeg::programmi() else {
+            f.avviso(&t(self.nome()), t("Prima installa FFmpeg (in cima a questa sezione)."));
+            return;
+        };
+        f.in_fondo::<Video, (PathBuf, Vec<Flusso>)>(
+            &t("Lettura delle tracce"),
+            false,
+            move |_, _| {
+                let lingue = disco::titolo_di(&file).map(|t| t.lingue).unwrap_or_default();
+                let elenco = video::tracce::flussi(&probe, Path::new(&disco::ingresso(&file)), &lingue);
+                Ok((file, elenco))
+            },
+            |s, (file, elenco), f| {
+                if elenco.is_empty() {
+                    f.avviso(&t(s.nome()), t("Nessuna traccia audio o sottotitolo."));
+                    return;
+                }
+                let prima = s.scelte.get(&file).cloned().unwrap_or_default();
+                let tieni = elenco
+                    .iter()
+                    .map(|x| {
+                        let quali = if x.tipo == 'a' { &prima.audio } else { &prima.sottotitoli };
+                        quali.as_ref().is_none_or(|q| q.contains(&x.n))
+                    })
+                    .collect();
+                // parte quella gia' scelta, o la prima nella lingua del programma
+                let preferite = video::tracce::lingua_preferita(organizer_core::lingua::attuale());
+                let predefinita = prima.predefinita.or_else(|| {
+                    preferite.iter().find_map(|l| elenco.iter().find(|x| x.tipo == 'a' && x.lingua == *l)).map(|x| x.n)
+                });
+                s.tracce = Some(SceltaTracce { file, elenco, tieni, predefinita });
+            },
+        );
+    }
+
+    /// Salva quello che e' spuntato nella finestra delle tracce.
+    pub fn conferma_tracce(&mut self) {
+        // un video senza nessun audio non si fa per sbaglio: la finestra resta aperta
+        let Some(t) = self.tracce.take_if(|t| resta_audio(&t.elenco, &t.tieni)) else { return };
+        let tenute = |tipo: char| -> Option<Vec<usize>> {
+            let tutte = t.elenco.iter().zip(&t.tieni).filter(|(x, _)| x.tipo == tipo).all(|(_, si)| *si);
+            (!tutte).then(|| t.elenco.iter().zip(&t.tieni).filter(|(x, si)| x.tipo == tipo && **si).map(|(x, _)| x.n).collect())
+        };
+        let scelta = Scelta { audio: tenute('a'), sottotitoli: tenute('s'), predefinita: t.predefinita, nome: None };
+        self.scelte.insert(t.file.clone(), scelta);
+    }
+
+    fn disegna_tracce(&mut self, ui: &mut Ui, f: &Finestra) {
+        let Some(s) = &mut self.tracce else { return };
+        let p = f.palette();
+        let ctx = ui.ctx().clone();
+        let (mut aperta, mut ok) = (true, false);
+        // i sottotitoli li tiene solo l'MKV: dirlo prima, non dopo
+        let formato = FORMATI.get(self.campi.indice("formato")).map(|(f, _)| *f);
+        let sottotitoli_persi = !matches!(formato, Some(Formato::MkvH264 | Formato::MkvCopia))
+            && s.elenco.iter().any(|x| x.tipo == 's');
+        egui::Window::new(t("Tracce")).open(&mut aperta).collapsible(false).show(&ctx, |ui| {
+            ui.label(s.file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
+            egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                for (tipo, titolo) in [('a', t("Audio")), ('s', t("Sottotitoli"))] {
+                    ui.label(RichText::new(titolo).strong());
+                    for (x, tieni) in s.elenco.iter().zip(s.tieni.iter_mut()).filter(|(x, _)| x.tipo == tipo) {
+                        ui.horizontal(|ui| {
+                            ui.checkbox(tieni, riga_traccia(x));
+                            if tipo == 'a' && *tieni && ui.radio(s.predefinita == Some(x.n), t("parte da sola")).clicked() {
+                                s.predefinita = Some(x.n);
+                            }
+                        });
+                    }
+                }
+            });
+            if sottotitoli_persi {
+                ui.label(RichText::new(t("Con questo formato i sottotitoli non si conservano: per tenerli scegli MKV.")).color(p.errore));
+            }
+            let tasto = crate::pulsanti::Pulsante::new(t("OK"), p).stile(crate::pulsanti::Stile::Accento);
+            ok = ui.add_enabled(resta_audio(&s.elenco, &s.tieni), tasto).clicked();
+        });
+        if ok {
+            self.conferma_tracce();
+        } else if !aperta {
+            self.tracce = None;
+        }
     }
 
     fn mostra_rapporto(&mut self, r: &Rapporto, f: &mut Finestra) {
@@ -1077,6 +1223,19 @@ impl Scheda for Video {
             }
         });
         if !self.audio {
+            ui.horizontal_wrapped(|ui| {
+                ui.add_enabled_ui(o.formato.codec().is_some() && o.limite.is_none(), |ui| {
+                    self.campi.casella(ui, "audio_originale", &t("Audio com'è (TrueHD, AC3…) quando il formato lo permette"));
+                });
+                ui.add_enabled_ui(o.formato.ricodifica() && !o.formato.solo_audio(), |ui| {
+                    self.campi.casella(ui, "sdr", &t("Video HDR in SDR (colori giusti su ogni schermo)"));
+                });
+                self.campi.casella(ui, "serie", &t("Serie TV dal disco: nomina gli episodi"));
+                if self.campi.spunta("serie") {
+                    self.campi.campo(ui, "stagione", &t("Stagione"), 40.0);
+                    self.campi.campo(ui, "episodio", &t("Primo episodio"), 40.0);
+                }
+            });
             ui.label(
                 RichText::new(t("Dischi: si leggono DVD (VIDEO_TS) e Blu-ray (BDMV) solo senza protezione; Master Organizer non toglie CSS né AACS."))
                     .small()
@@ -1100,13 +1259,17 @@ impl Scheda for Video {
         });
         ui.add_space(6.0);
         let cerca = segna("Avvia ricerca");
-        let voci = [cerca, segna("Converti gli spuntati"), segna("Anteprima"), segna("Apri"), segna("Info")];
+        let mut voci = vec![cerca, segna("Converti gli spuntati"), segna("Anteprima"), segna("Apri"), segna("Info")];
+        if !self.audio {
+            voci.push(segna("Tracce…"));
+        }
         match Tabella::<()>::pulsanti(ui, p, &voci, !f.occupato()) {
             Some(0) => self.cerca(f),
             Some(1) => self.converti(f),
             Some(2) => self.mostra_anteprima(f),
             Some(3) => self.apri_scelto(f),
             Some(4) => self.mostra_info(f),
+            Some(5) => self.scegli_tracce(f),
             _ => {}
         }
         egui::CollapsingHeader::new(t("CD e masterizzazione")).id_salt(("dischi", self.audio)).show(ui, |ui| {
@@ -1132,7 +1295,27 @@ impl Scheda for Video {
         self.tab.disegna(ui, p, f);
         self.disegna_anteprima(ui, f);
         self.disegna_info(ui);
+        self.disegna_tracce(ui, f);
     }
+}
+
+/// Resta almeno una traccia audio spuntata, o il file non ne ha.
+fn resta_audio(elenco: &[Flusso], tieni: &[bool]) -> bool {
+    let audio = || elenco.iter().zip(tieni).filter(|(x, _)| x.tipo == 'a');
+    audio().next().is_none() || audio().any(|(_, si)| *si)
+}
+
+/// Una riga della finestra delle tracce: «ITA 5.1 · truehd · commento».
+fn riga_traccia(x: &Flusso) -> String {
+    let mut pezzi = vec![if x.lingua.is_empty() { format!("#{}", x.n + 1) } else { x.lingua.to_uppercase() }];
+    if let Some(c) = x.canali.filter(|_| x.tipo == 'a') {
+        pezzi[0] = format!("{} {}", pezzi[0], video::tracce::canali_in_breve(c));
+    }
+    pezzi.push(x.codec.clone());
+    if !x.titolo.is_empty() {
+        pezzi.push(x.titolo.clone());
+    }
+    pezzi.join(" · ")
 }
 
 #[cfg(test)]

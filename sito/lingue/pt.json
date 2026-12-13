@@ -316,6 +316,12 @@
   "don_copiato": "Copiado"
  },
  "novita": {
+  "0.19.0": [
+   "Vídeo: escolhem-se as faixas de áudio e as legendas (ITA 7.1, ENG 5.1…); o áudio original mantém-se também em H.264 e H.265 quando o formato o permite; HDR para SDR; as séries em disco são numeradas S01E01.",
+   "Durante o trabalho vê-se o tempo que falta, e no fim o computador pode suspender-se ou desligar-se sozinho, com um minuto para cancelar.",
+   "PDF: unir, dividir, rodar, pôr e tirar a palavra-passe. Os originais ficam.",
+   "Saúde dos discos: uma verificação diária que avisa se um disco piorar."
+  ],
   "0.18.1": [
    "Blu-ray num único ficheiro: o filme é reconhecido pela lista de reprodução do disco e convertido por inteiro, com capítulos, todas as faixas de áudio e idiomas; em MKV também as legendas. Os extras escolhem-se à mão.",
    "A cada arranque verifica se há uma versão nova e pergunta logo se a deve instalar.",

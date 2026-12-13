@@ -316,6 +316,12 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
+  "0.19.0": [
+   "Vaizdo įrašai: pasirenkami garso takeliai ir subtitrai (ITA 7.1, ENG 5.1…); originalus garsas išlieka ir H.264 bei H.265, kai formatas leidžia; HDR į SDR; serialai iš disko numeruojami S01E01.",
+   "Dirbant matyti, kiek liko, o pabaigoje kompiuteris gali pats užmigti arba išsijungti, atšaukti duodama minutė.",
+   "PDF: sujungti, padalyti, pasukti, uždėti ir nuimti slaptažodį. Originalai lieka.",
+   "Diskų būklė: kasdienė patikra, kuri įspėja, jei disko būklė blogėja."
+  ],
   "0.18.1": [
    "Blu-ray į vieną failą: filmas atpažįstamas pagal disko grojaraštį ir konvertuojamas visas, su skyriais, visais garso takeliais ir kalbomis; MKV formatu ir su subtitrais. Priedai pasirenkami rankiniu būdu.",
    "Kiekvieną kartą paleidus tikrina, ar yra nauja versija, ir iškart klausia, ar ją įdiegti.",

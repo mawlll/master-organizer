@@ -316,6 +316,12 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
+  "0.19.0": [
+   "Video: saab valida helirajad ja subtiitrid (ITA 7.1, ENG 5.1…); originaalheli jääb alles ka H.264 ja H.265 puhul, kui vorming lubab; HDR-ist SDR-i; plaadilt pärit sarjad nummerdatakse S01E01.",
+   "Töö ajal on näha järelejäänud aeg ja lõpus võib arvuti ise unerežiimi minna või välja lülituda, tühistamiseks on üks minut.",
+   "PDF: liitmine, tükeldamine, pööramine, parooli lisamine ja eemaldamine. Originaalid jäävad alles.",
+   "Ketaste seisund: igapäevane kontroll, mis hoiatab, kui ketta seisund halveneb."
+  ],
   "0.18.1": [
    "Blu-ray ühte faili: film tuvastatakse plaadi esitusloendi järgi ja teisendatakse tervikuna koos peatükkide, kõigi helirubade ja keeltega; MKV-s ka subtiitritega. Lisad valitakse käsitsi.",
    "Igal käivitamisel kontrollib, kas on uus versioon, ja küsib kohe, kas see paigaldada.",

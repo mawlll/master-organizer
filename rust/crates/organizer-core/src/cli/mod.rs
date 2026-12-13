@@ -315,7 +315,8 @@ fn parser() -> Command {
         .arg(posizionale_cartella("cartella"));
     let scadenze = con_aiuto(comando("scadenze"), "i file scaduti secondo le regole della sezione Scadenze")
         .arg(bandiera("applica").help(t("manda i file scaduti nel Cestino")));
-    let dischi = con_aiuto(comando("dischi"), "salute dei dischi (SMART)");
+    let dischi = con_aiuto(comando("dischi"), "salute dei dischi (SMART)")
+        .arg(bandiera("avvisa").help(t("manda un avviso del sistema se un disco è peggiorato")));
 
     let osserva = con_aiuto(comando("osserva"), "guarda una cartella e smista i file nuovi (avviso o automatico)")
         .arg(posizionale_cartella("cartella"))
@@ -1065,7 +1066,7 @@ fn cmd_scadenze(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
     Ok(if problemi.is_empty() { OK } else { ERRORI })
 }
 
-fn cmd_dischi(u: &mut Uscita) -> Esito<i32> {
+fn cmd_dischi(u: &mut Uscita, m: &ArgMatches) -> Esito<i32> {
     use crate::smart::{self, Giudizio};
     let dischi = smart::leggi(false)?;
     let mut malati = 0;
@@ -1084,6 +1085,18 @@ fn cmd_dischi(u: &mut Uscita) -> Esito<i32> {
     }
     u.metti("in_breve", json!(tf("{0} dischi controllati.", &[&dischi.len()])));
     u.metti("dischi", Value::Array(voci));
+    if m.get_flag("avvisa") {
+        let testo = |avvisi: &[String]| {
+            tf("Copia subito altrove i file importanti: questi dischi possono rompersi.\n{0}", &[&avvisi.join("\n")])
+        };
+        // si aspetta l'esito: il programma finisce subito, e un avviso non partito si ripete
+        let avvisi = smart::peggiorati(&dischi, &cartella_dati().join("dischi_salute.json"), |a| {
+            crate::notifica::manda_ora(&t("Salute dei dischi"), &testo(a))
+        });
+        if !avvisi.is_empty() {
+            u.riga(&testo(&avvisi));
+        }
+    }
     Ok(if malati == 0 { OK } else { ERRORI })
 }
 
@@ -1273,7 +1286,7 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "spazio" => Ok(cmd_spazio(u, c, s)),
         "rapporto" => cmd_rapporto(u, c, s),
         "scadenze" => cmd_scadenze(u, c, s),
-        "dischi" => cmd_dischi(u),
+        "dischi" => cmd_dischi(u, s),
         "osserva" => Ok(cmd_osserva(u, c, s, err)),
         #[cfg(feature = "pianifica")]
         "giro" | "pianifica" => pianificazione(u, comando, s),

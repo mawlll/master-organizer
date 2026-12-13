@@ -316,6 +316,12 @@
   "don_copiato": "Skopírované"
  },
  "novita": {
+  "0.19.0": [
+   "Video: vyberajú sa zvukové stopy a titulky (ITA 7.1, ENG 5.1…); pôvodný zvuk zostane aj v H.264 a H.265, keď to formát dovolí; HDR do SDR; seriály z disku sa číslujú S01E01.",
+   "Počas práce vidno, koľko zostáva, a na konci sa počítač môže sám uspať alebo vypnúť, s minútou na zrušenie.",
+   "PDF: zlúčiť, rozdeliť, otočiť, nastaviť a odstrániť heslo. Originály zostávajú.",
+   "Stav diskov: každodenná kontrola, ktorá upozorní, keď sa disk zhorší."
+  ],
   "0.18.1": [
    "Blu-ray do jedného súboru: film sa rozpozná podľa playlistu disku a prevedie sa celý, s kapitolami, všetkými zvukovými stopami a jazykmi; v MKV aj s titulkami. Bonusy sa vyberajú ručne.",
    "Pri každom spustení skontroluje, či existuje nová verzia, a hneď sa opýta, či ju nainštalovať.",

@@ -316,6 +316,12 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.19.0": [
+   "Video: izbirate zvočne sledi in podnapise (ITA 7.1, ENG 5.1…); izvirni zvok ostane tudi v H.264 in H.265, ko zapis to dopušča; HDR v SDR; serije z diska se oštevilčijo S01E01.",
+   "Med delom se vidi, koliko še manjka, na koncu pa lahko računalnik sam preide v spanje ali se izklopi, z minuto za preklic.",
+   "PDF: združevanje, razdeljevanje, sukanje, nastavljanje in odstranjevanje gesla. Izvirniki ostanejo.",
+   "Stanje diskov: vsakodnevno preverjanje, ki opozori, če se disk poslabša."
+  ],
   "0.18.1": [
    "Blu-ray v eno datoteko: film se prepozna po seznamu predvajanja na plošči in pretvori v celoti, s poglavji, vsemi zvočnimi sledmi in jeziki; v MKV tudi s podnapisi. Dodatki se izberejo ročno.",
    "Ob vsakem zagonu preveri, ali obstaja nova različica, in takoj vpraša, ali naj jo namesti.",

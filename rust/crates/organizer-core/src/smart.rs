@@ -41,6 +41,50 @@ pub enum Giudizio {
 
 pub mod ioctl;
 
+/// I dischi peggiorati da quando li si e' guardati l'ultima volta: giudizio piu' grave, errori in
+/// piu' o usura arrivata al 90%. `memoria` tiene l'ultimo stato visto (anche dei dischi staccati).
+/// Al primo giro contano solo quelli gia' da tenere d'occhio. `avvisa` manda gli avvisi: se non
+/// ci riesce lo stato non si salva, e al giro dopo si riprova.
+pub fn peggiorati(dischi: &[Disco], memoria: &std::path::Path, avvisa: impl FnOnce(&[String]) -> bool) -> Vec<String> {
+    let mut visti: serde_json::Map<String, Value> =
+        std::fs::read_to_string(memoria).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
+    let mut avvisi = Vec::new();
+    let mut uguali: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
+    for d in dischi {
+        let (g, motivi) = d.giudizio();
+        // due dischi dello stesso modello (niente numeri di serie): si contano in ordine
+        let mut chiave = format!("{} {}", d.nome, d.byte);
+        let volte = uguali.entry(chiave.clone()).or_default();
+        *volte += 1;
+        if *volte > 1 {
+            chiave = format!("{chiave} #{volte}");
+        }
+        let prima = visti.get(&chiave);
+        let numero = |k: &str| prima.and_then(|p| p.get(k)).and_then(Value::as_i64);
+        let grave = g as i64;
+        let peggio = (g >= Giudizio::Attenzione && grave > numero("giudizio").unwrap_or(0))
+            || d.errori.is_some_and(|e| numero("errori").is_some_and(|p| i64::try_from(e).unwrap_or(i64::MAX) > p))
+            || d.usura.is_some_and(|u| u >= 90 && numero("usura").unwrap_or(0) < 90);
+        if peggio {
+            avvisi.push(format!("{}: {}", d.nome, motivi.join("; ")));
+        }
+        // un dato che stavolta manca (senza permessi) non cancella quello di prima
+        let nuovo = serde_json::json!({
+            "giudizio": grave,
+            "errori": d.errori.and_then(|e| i64::try_from(e).ok()).or(numero("errori")),
+            "usura": d.usura.or(numero("usura")),
+        });
+        visti.insert(chiave, nuovo);
+    }
+    if avvisi.is_empty() || avvisa(&avvisi) {
+        if let Some(cartella) = memoria.parent() {
+            let _ = std::fs::create_dir_all(cartella);
+        }
+        let _ = std::fs::write(memoria, Value::Object(visti).to_string());
+    }
+    avvisi
+}
+
 /// Un disco fisico.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Disco {
@@ -434,5 +478,45 @@ mod prove {
         let v = visti.lock().unwrap();
         assert_eq!((v[1][0].as_str(), v[1].last().unwrap().as_str()), ("pkexec", "/dev/sda"));
         assert!(!v.iter().flatten().any(|a| a.contains("rm -rf")));
+    }
+}
+
+#[cfg(test)]
+mod prove_peggiorati {
+    use super::*;
+    use crate::prova::Prova;
+
+    #[test]
+    fn avvisa_solo_quando_peggiora() {
+        let p = Prova::nuova();
+        let memoria = p.d.join("m").join("dischi.json");
+        let mut d = Disco { nome: "Disco".into(), byte: 1000, sano: Some(true), errori: Some(0), usura: Some(10), ..Default::default() };
+        let guarda = |d: &Disco| peggiorati(std::slice::from_ref(d), &memoria, |_| true).len();
+        assert_eq!(guarda(&d), 0); // sano al primo giro: niente
+        d.errori = Some(3);
+        assert_eq!(guarda(&d), 1);
+        assert_eq!(guarda(&d), 0); // gia' detto
+        d.errori = None;
+        d.usura = None;
+        assert_eq!(guarda(&d), 0);
+        d.errori = Some(4); // piu' di prima, anche dopo un giro senza permessi
+        assert_eq!(guarda(&d), 1);
+        d.usura = Some(92);
+        assert_eq!(guarda(&d), 1);
+        d.sano = Some(false);
+        assert_eq!(guarda(&d), 1);
+        assert_eq!(guarda(&d), 0);
+    }
+
+    #[test]
+    fn avviso_non_partito_si_ripete_e_i_gemelli_non_si_confondono() {
+        let p = Prova::nuova();
+        let memoria = p.d.join("dischi.json");
+        let sano = Disco { nome: "Disco".into(), byte: 1000, sano: Some(true), errori: Some(0), ..Default::default() };
+        let rotto = Disco { errori: Some(3), ..sano.clone() };
+        let due = [sano, rotto];
+        assert_eq!(peggiorati(&due, &memoria, |_| false).len(), 1);
+        assert_eq!(peggiorati(&due, &memoria, |_| true).len(), 1); // non era partito: di nuovo
+        assert_eq!(peggiorati(&due, &memoria, |_| true).len(), 0);
     }
 }

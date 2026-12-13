@@ -51,11 +51,18 @@ pub fn comando(titolo: &str, testo: &str) -> (Vec<String>, Vec<(String, Option<S
 
 /// Manda l'avviso in un filo a parte (non ferma la finestra); se non riesce, pazienza.
 pub fn manda(titolo: &str, testo: &str) {
-    let (c, env) = comando(titolo, testo);
+    let (titolo, testo) = (titolo.to_string(), testo.to_string());
     std::thread::spawn(move || {
-        let inizio = std::time::Instant::now();
-        let _ = processo::esegui_a_righe_con(&c, &env, &|| inizio.elapsed() > Duration::from_secs(20), &mut |_| {});
+        manda_ora(&titolo, &testo);
     });
+}
+
+/// Manda l'avviso e aspetta: false = il sistema non l'ha preso.
+pub fn manda_ora(titolo: &str, testo: &str) -> bool {
+    let (c, env) = comando(titolo, testo);
+    let inizio = std::time::Instant::now();
+    processo::esegui_a_righe_con(&c, &env, &|| inizio.elapsed() > Duration::from_secs(20), &mut |_| {})
+        .is_ok_and(|u| u.riuscito())
 }
 
 #[cfg(test)]

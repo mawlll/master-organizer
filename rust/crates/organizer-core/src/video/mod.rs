@@ -7,6 +7,7 @@
 //! vero, scelto libero (mai sopra un file che c'e'). Gli originali vanno al Cestino solo se chi
 //! usa il programma lo chiede, e solo quelli convertiti bene.
 
+use std::collections::HashMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -25,9 +26,11 @@ pub mod masterizza;
 pub mod mkvmerge;
 pub mod scheda;
 pub mod strumento;
+pub mod tracce;
 pub mod volume;
 
 pub use scheda::{Acceleratore, Codec};
+pub use tracce::{Flusso, Scelta};
 
 /// Le estensioni dei video che si cercano.
 pub const ESTENSIONI: &[&str] = &[
@@ -215,6 +218,10 @@ pub struct Opzioni {
     pub ntsc: bool,
     /// dimensione massima del file nuovo (None = nessun limite)
     pub limite: Option<Limite>,
+    /// l'audio com'era dove il contenitore lo tiene, invece di ricodificarlo
+    pub audio_originale: bool,
+    /// i video HDR diventano SDR (altrimenti i colori escono sbiaditi)
+    pub sdr: bool,
 }
 
 /// La dimensione massima del file nuovo.
@@ -280,8 +287,13 @@ pub struct Extra {
     pub passo: Option<(u8, PathBuf)>,
     /// titolo di un Blu-ray: il file coi capitoli della playlist (metadati di ffmpeg)
     pub capitoli: Option<PathBuf>,
-    /// titolo di un Blu-ray: gli argomenti per la lingua di audio e sottotitoli (e l'audio LPCM)
+    /// lingue, nomi, traccia predefinita e codec di audio e sottotitoli
     pub lingue: Vec<String>,
+    /// le tracce `0:a:N` e `0:s:N` scelte; None = tutte
+    pub mappa_audio: Option<Vec<usize>>,
+    pub mappa_sotto: Option<Vec<usize>>,
+    /// l'originale e' HDR e va portato in SDR
+    pub hdr: bool,
 }
 
 fn s(v: &[&str]) -> Vec<String> {
@@ -298,12 +310,29 @@ fn scala(altezza: Option<u32>) -> String {
     }
 }
 
+/// Il filtro video: se l'originale e' HDR e si vuole SDR prima si passa in luce lineare, curva
+/// «hable», poi BT.709 a 8 bit; alla fine la scala.
+fn filtro_video(hdr: bool, altezza: Option<u32>) -> String {
+    const SDR: &str = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p";
+    let scala = scala(altezza);
+    if hdr { format!("{SDR},{scala}") } else { scala }
+}
+
 /// I sottotitoli per un MKV: tutti, piu' gli allegati (i caratteri dei sottotitoli). Da un
 /// MP4/MOV i sottotitoli sono mov_text, che il Matroska non accetta: si riscrivono in SRT.
-fn sottotitoli_mkv(entrata: &Path, a: &mut Vec<String>) {
+/// Le `-map` di un tipo di traccia: tutte, o solo quelle scelte.
+fn mappa(a: &mut Vec<String>, tipo: char, quali: &Option<Vec<usize>>) {
+    match quali {
+        None => a.extend(["-map".to_string(), format!("0:{tipo}?")]),
+        Some(n) => a.extend(n.iter().flat_map(|n| ["-map".to_string(), format!("0:{tipo}:{n}?")])),
+    }
+}
+
+fn sottotitoli_mkv(entrata: &Path, quali: &Option<Vec<usize>>, a: &mut Vec<String>) {
     let est = entrata.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
     let mov = matches!(est.as_str(), "mp4" | "m4v" | "mov" | "3gp");
-    a.extend(s(&["-map", "0:s?", "-c:s", if mov { "srt" } else { "copy" }]));
+    mappa(a, 's', quali);
+    a.extend(s(&["-c:s", if mov { "srt" } else { "copy" }]));
     if !mov {
         a.extend(s(&["-map", "0:t?", "-c:t", "copy"]));
     }
@@ -398,12 +427,13 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
     let tre = |v: [&'static str; 3]| v.get(q).copied().unwrap_or(v[1]);
     // il bitrate audio della qualita', o quello calcolato dalla dimensione massima
     let ba = |v: [&'static str; 3]| x.audio.map_or_else(|| tre(v).to_string(), |k| format!("{k}k"));
-    let video_scala = |a: &mut Vec<String>| a.extend(["-vf".to_string(), scala(o.altezza)]);
+    let video_scala = |a: &mut Vec<String>| a.extend(["-vf".to_string(), filtro_video(x.hdr, o.altezza)]);
     match o.formato {
         Formato::Mp4H264 | Formato::MkvH264 | Formato::Mp4H265 | Formato::Mp4Av1 => {
-            a.extend(s(&["-map", "0:v:0", "-map", "0:a?"]));
+            a.extend(s(&["-map", "0:v:0"]));
+            mappa(&mut a, 'a', &x.mappa_audio);
             if o.formato == Formato::MkvH264 {
-                sottotitoli_mkv(entrata, &mut a);
+                sottotitoli_mkv(entrata, &x.mappa_sotto, &mut a);
             } else {
                 a.push("-sn".to_string());
             }
@@ -416,7 +446,9 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
             }
         }
         Formato::Webm => {
-            a.extend(s(&["-map", "0:v:0", "-map", "0:a?", "-sn", "-c:v", "libvpx-vp9", "-b:v", "0"]));
+            a.extend(s(&["-map", "0:v:0"]));
+            mappa(&mut a, 'a', &x.mappa_audio);
+            a.extend(s(&["-sn", "-c:v", "libvpx-vp9", "-b:v", "0"]));
             let crf = x.crf.map_or_else(|| tre(["24", "32", "40"]).to_string(), |c| abav1::crf_per("libvpx-vp9", c));
             a.extend(["-crf".to_string(), crf]);
             a.extend(s(&["-row-mt", "1", "-deadline", "good", "-cpu-used", "2"]));
@@ -425,8 +457,9 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
             a.extend(s(&["-c:a", "libopus", "-b:a", tre(["160k", "128k", "96k"])]));
         }
         Formato::MkvCopia => {
-            a.extend(s(&["-map", "0:v", "-map", "0:a?"]));
-            sottotitoli_mkv(entrata, &mut a);
+            a.extend(s(&["-map", "0:v"]));
+            mappa(&mut a, 'a', &x.mappa_audio);
+            sottotitoli_mkv(entrata, &x.mappa_sotto, &mut a);
             a.extend(s(&["-dn", "-c:v", "copy", "-c:a", "copy"]));
         }
         Formato::Mp3 => {
@@ -496,58 +529,6 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
         a.extend(x.lingue.chunks(2).filter(|c| con_sottotitoli || !c[0].starts_with("-metadata:s:s:")).flatten().cloned());
     }
     a.push(uscita.display().to_string());
-    a
-}
-
-/// Per un titolo di Blu-ray gli argomenti che scrivono la lingua di ogni traccia audio e di
-/// ogni sottotitolo (`-metadata:s:a:N language=xxx`): i flussi del disco non la portano, sta
-/// nella playlist per numero di traccia (PID). ffprobe dice in che ordine ffmpeg vede le tracce.
-/// `copia`: l'audio LPCM del disco non entra nel Matroska com'e', diventa FLAC (senza perdita).
-fn tracce_del_titolo(ffprobe: &Path, entrata: &Path, lingue: &[(u16, String)], copia: bool) -> Vec<String> {
-    let comando = [
-        ffprobe.display().to_string(),
-        "-v".to_string(),
-        "error".to_string(),
-        "-show_entries".to_string(),
-        "stream=index,codec_name,codec_type,id".to_string(),
-        "-of".to_string(),
-        "csv=p=0".to_string(),
-        entrata.display().to_string(),
-    ];
-    let Ok(u) = processo::esegui_con(&comando, &processo::Opzioni { attesa: Some(Duration::from_secs(120)), ..Default::default() })
-    else {
-        return Vec::new();
-    };
-    let (mut audio, mut sotto) = (0usize, 0usize);
-    let mut a = Vec::new();
-    let mut visti = std::collections::HashSet::new();
-    for riga in u.out.lines() {
-        let campi: Vec<&str> = riga.trim().split(',').collect();
-        // dei flussi MPEG ffprobe elenca le tracce due volte (nel programma e fuori)
-        if !campi.first().is_some_and(|n| visti.insert(*n)) {
-            continue;
-        }
-        let (Some(tipo), Some(pid)) = (
-            campi.iter().find(|c| matches!(**c, "audio" | "subtitle" | "video" | "data")),
-            campi.iter().find_map(|c| u16::from_str_radix(c.strip_prefix("0x")?, 16).ok()),
-        ) else {
-            continue;
-        };
-        let (lettera, n) = match *tipo {
-            "audio" => ('a', &mut audio),
-            "subtitle" => ('s', &mut sotto),
-            _ => continue,
-        };
-        if let Some((_, lingua)) = lingue.iter().find(|(p, _)| *p == pid) {
-            a.push(format!("-metadata:s:{lettera}:{n}"));
-            a.push(format!("language={lingua}"));
-        }
-        if copia && lettera == 'a' && campi.contains(&"pcm_bluray") {
-            a.push(format!("-c:a:{n}"));
-            a.push("flac".to_string());
-        }
-        *n += 1;
-    }
     a
 }
 
@@ -703,7 +684,22 @@ pub fn converti(
     ferma: &Ferma,
     parte: &dyn Fn(f64),
 ) -> Result<PathBuf, String> {
-    converti_con(p, entrata, cartella_arrivo, o, None, ferma, parte).map(|e| e.file)
+    converti_con(p, entrata, cartella_arrivo, o, None, &Scelta::default(), ferma, parte).map(|e| e.file)
+}
+
+/// La riga di ffmpeg da mostrare: l'ultima che dice qualcosa. Le frasi di chiusura
+/// («Nothing was written into output file…», «Conversion failed!») nascondono la causa, che sta
+/// nelle righe prima.
+fn riga_errore(err: &str) -> String {
+    const CHIUSURE: [&str; 4] = [
+        "Nothing was written into output file",
+        "Conversion failed!",
+        "Terminating thread with return code",
+        "Task finished with error code",
+    ];
+    let righe = || err.lines().rev().filter(|r| !r.trim().is_empty());
+    let riga = righe().find(|r| !CHIUSURE.iter().any(|c| r.contains(c))).or_else(|| righe().next()).unwrap_or_default();
+    riga.chars().filter(|c| !c.is_control()).take(300).collect()
 }
 
 /// Lancia ffmpeg e porta il file provvisorio al suo nome; ogni errore toglie il provvisorio.
@@ -739,8 +735,7 @@ fn esegui_ffmpeg(
     };
     if !u.riuscito() {
         togli();
-        let riga = u.err.lines().rev().find(|r| !r.trim().is_empty()).unwrap_or_default();
-        let riga: String = riga.chars().filter(|c| !c.is_control()).take(300).collect();
+        let riga = riga_errore(&u.err);
         return Err(if riga.is_empty() { t("ffmpeg non è riuscito") } else { riga });
     }
     Ok(())
@@ -763,12 +758,14 @@ pub fn errore_della_scheda(e: &str) -> bool {
 
 /// Come [`converti`], con la scheda video gia' provata. Se la scheda fallisce su questo file
 /// (formato dei pixel o dimensioni che non accetta) il file si rifa' col processore.
+#[allow(clippy::too_many_arguments)]
 pub fn converti_con(
     p: &Programmi,
     entrata: &Path,
     cartella_arrivo: Option<&Path>,
     o: &Opzioni,
     scheda: Option<Acceleratore>,
+    scelta: &Scelta,
     ferma: &Ferma,
     parte: &dyn Fn(f64),
 ) -> Result<Esito, String> {
@@ -812,23 +809,50 @@ pub fn converti_con(
     // titolo di un Blu-ray: capitoli e lingue stanno nella playlist, non nei flussi
     let titolo = disco::titolo_di(originale).filter(|_| !o.formato.solo_audio() && o.formato != Formato::Gif);
     let mut _capitoli = Provvisorio(None);
-    if let Some(tit) = &titolo {
-        if !tit.capitoli.is_empty() {
-            let file = nome_provvisorio(&cartella, ".txt");
-            // prima di scrivere: anche un file rimasto a meta' (disco pieno) va tolto
-            _capitoli = Provvisorio(Some(file.clone()));
-            if fs::write(&file, disco::metadati_capitoli(tit)).is_ok() {
-                x.capitoli = Some(file);
-            }
+    if let Some(tit) = &titolo
+        && !tit.capitoli.is_empty()
+    {
+        let file = nome_provvisorio(&cartella, ".txt");
+        // prima di scrivere: anche un file rimasto a meta' (disco pieno) va tolto
+        _capitoli = Provvisorio(Some(file.clone()));
+        if fs::write(&file, disco::metadati_capitoli(tit)).is_ok() {
+            x.capitoli = Some(file);
         }
-        if let Some(probe) = p.ffprobe.as_deref() {
-            x.lingue = tracce_del_titolo(probe, entrata, &tit.lingue, o.formato == Formato::MkvCopia);
+    }
+    // le tracce: nomi (dischi), scelta di chi converte, lingua che parte, audio com'era
+    let con_video = !o.formato.solo_audio() && o.formato != Formato::Gif;
+    if con_video {
+        // senza ffprobe la scelta vale lo stesso: i numeri delle tracce si sanno gia'
+        x.mappa_audio = scelta.audio.clone().filter(|a| !a.is_empty());
+        x.mappa_sotto.clone_from(&scelta.sottotitoli);
+    }
+    if con_video && let Some(probe) = p.ffprobe.as_deref() {
+        let lingue = titolo.as_ref().map(|t| t.lingue.as_slice()).unwrap_or_default();
+        let regole = tracce::Regole {
+            arrivo: match o.formato {
+                Formato::MkvH264 | Formato::MkvCopia => tracce::Contenitore::Mkv,
+                Formato::Mp4H264 | Formato::Mp4H265 | Formato::Mp4Av1 => tracce::Contenitore::Mp4,
+                _ => tracce::Contenitore::Altro,
+            },
+            nomi: titolo.is_some(),
+            preferite: tracce::lingua_preferita(crate::lingua::attuale()),
+            // con la dimensione massima l'audio si ricodifica: se no il conto non torna
+            originale: o.audio_originale && limite.is_none(),
+            filtro_sulla_prima: o.volume,
+            copia_tutto: o.formato == Formato::MkvCopia && titolo.is_some(),
+        };
+        let tracce = tracce::argomenti(&tracce::flussi(probe, entrata, lingue), scelta, &regole);
+        (x.mappa_audio, x.mappa_sotto, x.lingue) = (tracce.audio, tracce.sottotitoli, tracce.argomenti);
+        if o.sdr && o.formato.ricodifica() {
+            x.hdr = info::leggi_file(probe, &entrata.display().to_string()).is_ok_and(|i| i.video().is_some_and(|v| !v.hdr.is_empty()));
         }
     }
     // le fasi prima della conversione prendono un pezzo della barra
     let mut inizio = 0.0;
     if o.volume && o.formato.volume_possibile() {
-        let misura = volume::misura(&p.ffmpeg, entrata, durata, ferma, &|f| parte(f * 0.3))?;
+        // si misura la traccia a cui poi si applica: la prima di quelle tenute
+        let prima = x.mappa_audio.as_ref().and_then(|a| a.first().copied()).unwrap_or(0);
+        let misura = volume::misura(&p.ffmpeg, entrata, prima, durata, ferma, &|f| parte(f * 0.3))?;
         if let Some(m) = misura {
             let originale = p.ffprobe.as_deref().and_then(|f| volume::frequenza(f, entrata));
             let con_perdita = !matches!(o.formato, Formato::Flac | Formato::Wav);
@@ -855,7 +879,7 @@ pub fn converti_con(
             parte(base + 0.3 * (k / (k + 4.0)));
         };
         // con la dimensione massima: il CRF senza perdita visibile che ci sta dentro
-        x.crf = abav1::cerca_crf(ab, &p.ffmpeg, entrata, enc, preset, &scala(o.altezza), o.qualita.min(2), limite, ferma, &campione)?;
+        x.crf = abav1::cerca_crf(ab, &p.ffmpeg, entrata, enc, preset, &filtro_video(x.hdr, o.altezza), o.qualita.min(2), limite, ferma, &campione)?;
         esito.crf = x.crf;
         esito.vmaf_mancato = x.crf.is_none() && limite.is_none();
         inizio += 0.3;
@@ -870,7 +894,8 @@ pub fn converti_con(
         if o.formato.solo_audio() {
             x.audio = Some(totale.clamp(32, 320));
         } else {
-            let tracce = p.ffprobe.as_deref().and_then(|f| tracce_audio(f, entrata)).unwrap_or(1) as u32;
+            let tutte = || p.ffprobe.as_deref().and_then(|f| tracce_audio(f, entrata)).unwrap_or(1);
+            let tracce = x.mappa_audio.as_ref().map_or_else(tutte, Vec::len) as u32;
             let (video, audio) = dividi_bitrate(totale, tracce, o.qualita.min(2))?;
             x.bitrate = Some(video);
             x.audio = audio;
@@ -908,6 +933,7 @@ pub fn converti_con(
     if o.formato == Formato::MkvCopia
         && !unito
         && titolo.is_none()
+        && *scelta == Scelta::default()
         && let Some(mkv) = p.mkvmerge.as_deref()
     {
         match mkvmerge::copia(mkv, entrata, &provvisorio, ferma, &resto) {
@@ -926,7 +952,8 @@ pub fn converti_con(
             Err(e) if x.scheda.is_some() && !ferma.richiesto() && errore_della_scheda(&e) => {
                 x.scheda = None;
                 esito.ripiego = true;
-                con_ffmpeg(&x)?;
+                // se fallisce anche col processore serve pure il primo errore
+                con_ffmpeg(&x).map_err(|e2| format!("{e} / {e2}"))?;
             }
             // un DVD che ffmpeg non legge e' quasi sempre protetto (CSS)
             Err(e) if disco::in_dvd(originale) && !ferma.richiesto() => {
@@ -945,7 +972,7 @@ pub fn converti_con(
     }
     // il limite si controlla sul file vero: la stima puo' sforare di qualche punto
     esito.limite_superato = limite.is_some_and(|pc| u128::from(scritti) * 100 > u128::from(byte_originale) * u128::from(pc));
-    let nome = disco::nome_uscita(originale);
+    let nome = scelta.nome.clone().unwrap_or_else(|| disco::nome_uscita(originale));
     let finale = sicuro::nome_libero(&cartella.join(format!("{nome}.{ext}")), None);
     fs::rename(&provvisorio, &finale).map_err(|e| {
         togli();
@@ -1007,6 +1034,21 @@ pub fn converti_tutti(
     ferma: &Ferma,
     av: &(dyn Fn(usize, usize) + Sync),
 ) -> Rapporto {
+    converti_scelti(p, lista, &HashMap::new(), cartella_arrivo, o, elimina_originali, ferma, av)
+}
+
+/// Come [`converti_tutti`], con le tracce e il nome scelti per i singoli file.
+#[allow(clippy::too_many_arguments)]
+pub fn converti_scelti(
+    p: &Programmi,
+    lista: &[PathBuf],
+    scelte: &HashMap<PathBuf, Scelta>,
+    cartella_arrivo: Option<&Path>,
+    o: &Opzioni,
+    elimina_originali: bool,
+    ferma: &Ferma,
+    av: &(dyn Fn(usize, usize) + Sync),
+) -> Rapporto {
     let mut r = Rapporto::default();
     let n = lista.len();
     let totale = n.saturating_mul(1000).max(1);
@@ -1032,7 +1074,8 @@ pub fn converti_tutti(
         let base = i.saturating_mul(1000);
         av(base, totale);
         let parte = |x: f64| av(base + (x * 1000.0) as usize, totale);
-        match converti_con(p, v, cartella_arrivo, o, scheda, ferma, &parte) {
+        let nessuna = Scelta::default();
+        match converti_con(p, v, cartella_arrivo, o, scheda, scelte.get(v).unwrap_or(&nessuna), ferma, &parte) {
             Ok(e) => {
                 r.ripieghi += usize::from(e.ripiego);
                 r.con_vmaf += usize::from(e.crf.is_some());

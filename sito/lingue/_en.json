@@ -316,6 +316,12 @@
   "don_copiato": "Copied"
  },
  "novita": {
+  "0.19.0": [
+   "Video: choose the audio tracks and subtitles (ITA 7.1, ENG 5.1…); the original audio is kept also in H.264 and H.265 when the format allows it; HDR to SDR; TV series from disc are numbered S01E01.",
+   "While working you see the time left, and at the end the computer can sleep or shut down by itself, with one minute to cancel.",
+   "PDF: merge, split, rotate, add and remove the password. The originals stay.",
+   "Disk health: a daily check that warns you if a disk gets worse."
+  ],
   "0.18.1": [
    "Blu-ray to a single file: the film is found from the disc playlist and converted whole, with chapters, all audio tracks and languages; in MKV also the subtitles. Extras are chosen by hand.",
    "At every start it checks for a new version and asks right away whether to install it.",

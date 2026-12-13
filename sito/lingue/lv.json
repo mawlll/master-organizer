@@ -316,6 +316,12 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
+  "0.19.0": [
+   "Video: var izvēlēties audio celiņus un subtitrus (ITA 7.1, ENG 5.1…); oriģinālā skaņa saglabājas arī H.264 un H.265, ja formāts to ļauj; HDR uz SDR; seriāli no diska tiek numurēti S01E01.",
+   "Darba laikā redzams atlikušais laiks, un beigās dators var pats aizmigt vai izslēgties, atcelšanai ir viena minūte.",
+   "PDF: apvienot, sadalīt, pagriezt, uzlikt un noņemt paroli. Oriģināli paliek.",
+   "Disku veselība: ikdienas pārbaude, kas brīdina, ja diska stāvoklis pasliktinās."
+  ],
   "0.18.1": [
    "Blu-ray vienā failā: filma tiek atpazīta pēc diska atskaņošanas saraksta un pārveidota vesela, ar nodaļām, visiem audio celiņiem un valodām; MKV formātā arī ar subtitriem. Papildu materiālus izvēlas ar roku.",
    "Katrā palaišanas reizē pārbauda, vai ir jauna versija, un uzreiz jautā, vai to instalēt.",

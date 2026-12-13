@@ -316,6 +316,12 @@
   "don_copiato": "Kopieret"
  },
  "novita": {
+  "0.19.0": [
+   "Video: vælg lydspor og undertekster (ITA 7.1, ENG 5.1…); den originale lyd bevares også i H.264 og H.265, når formatet tillader det; HDR til SDR; tv-serier fra disk nummereres S01E01.",
+   "Undervejs ser du, hvor lang tid der er tilbage, og til sidst kan computeren selv gå i dvale eller lukke ned, med et minut til at fortryde.",
+   "PDF: flet, del, roter, sæt og fjern adgangskode. Originalerne bliver.",
+   "Diskenes tilstand: et dagligt tjek, der advarer, hvis en disk får det værre."
+  ],
   "0.18.1": [
    "Blu-ray til én fil: filmen findes ud fra diskens afspilningsliste og konverteres i sin helhed med kapitler, alle lydspor og sprog; i MKV også underteksterne. Ekstramateriale vælges manuelt.",
    "Ved hver start tjekker programmet, om der er en ny version, og spørger med det samme, om den skal installeres.",

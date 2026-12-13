@@ -316,6 +316,12 @@
   "don_copiato": "Copiato"
  },
  "novita": {
+  "0.19.0": [
+   "Video: si scelgono le tracce audio e i sottotitoli (ITA 7.1, ENG 5.1…); l'audio originale resta anche in H.264 e H.265 quando il formato lo permette; HDR in SDR; le serie TV da disco si numerano S01E01.",
+   "Durante il lavoro si vede quanto manca, e alla fine il computer può sospendersi o spegnersi da solo, con un minuto per annullare.",
+   "PDF: unire, dividere, ruotare, mettere e togliere la password. Gli originali restano.",
+   "Salute dei dischi: un controllo ogni giorno che avvisa se un disco peggiora."
+  ],
   "0.18.1": [
    "Blu-ray in un file solo: il film si riconosce dalla playlist del disco e si converte intero, con capitoli, tutte le tracce audio e le lingue; in MKV anche i sottotitoli. Gli extra si scelgono a mano.",
    "A ogni avvio controlla se c'è una versione nuova e chiede subito se installarla.",

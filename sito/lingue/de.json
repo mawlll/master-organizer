@@ -316,6 +316,12 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.19.0": [
+   "Video: Tonspuren und Untertitel sind wählbar (ITA 7.1, ENG 5.1…); der Originalton bleibt auch in H.264 und H.265 erhalten, wenn das Format es zulässt; HDR zu SDR; Serien von Disc werden als S01E01 nummeriert.",
+   "Während der Arbeit sieht man die Restzeit, und am Ende kann der Computer von selbst in den Ruhezustand gehen oder herunterfahren, mit einer Minute zum Abbrechen.",
+   "PDF: zusammenfügen, teilen, drehen, Passwort setzen und entfernen. Die Originale bleiben.",
+   "Zustand der Datenträger: eine tägliche Prüfung, die warnt, wenn ein Datenträger schlechter wird."
+  ],
   "0.18.1": [
    "Blu-ray in eine einzige Datei: Der Film wird über die Wiedergabeliste der Disc erkannt und vollständig umgewandelt, mit Kapiteln, allen Tonspuren und Sprachen; in MKV auch mit den Untertiteln. Extras wählt man von Hand.",
    "Bei jedem Start wird geprüft, ob es eine neue Version gibt, und sofort gefragt, ob sie installiert werden soll.",

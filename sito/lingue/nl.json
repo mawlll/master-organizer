@@ -316,6 +316,12 @@
   "don_copiato": "Gekopieerd"
  },
  "novita": {
+  "0.19.0": [
+   "Video: je kiest de audiosporen en ondertitels (ITA 7.1, ENG 5.1…); het originele geluid blijft ook in H.264 en H.265 behouden als het formaat dat toelaat; HDR naar SDR; tv-series van schijf worden genummerd als S01E01.",
+   "Tijdens het werk zie je de resterende tijd, en aan het eind kan de computer zelf in slaapstand gaan of uitschakelen, met een minuut om te annuleren.",
+   "PDF: samenvoegen, splitsen, draaien, wachtwoord instellen en verwijderen. De originelen blijven.",
+   "Gezondheid van schijven: een dagelijkse controle die waarschuwt als een schijf achteruitgaat."
+  ],
   "0.18.1": [
    "Blu-ray naar één bestand: de film wordt herkend aan de afspeellijst van de schijf en in zijn geheel omgezet, met hoofdstukken, alle audiosporen en talen; in MKV ook de ondertitels. Extra's kies je met de hand.",
    "Bij elke start controleert het programma of er een nieuwe versie is en vraagt het meteen of die geïnstalleerd moet worden.",

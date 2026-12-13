@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use egui::{Align, Frame, Id, Layout, Margin, RichText, Ui};
 use std::sync::mpsc;
 
+use organizer_core::energia::{self, Azione};
 use organizer_core::versione::aggiorna::{self, Problema, Tipo};
 use organizer_core::versione::{self, Risposta};
 use organizer_core::{VERSIONE, ambiente, impostazioni, menu_esplora, processo, t, tf};
@@ -112,6 +113,9 @@ pub fn titolo_finestra() -> String {
 /// La finestra.
 /// Un controllo di versione: nuova, nessuna, oppure sito non letto.
 pub type Esito = Result<Option<Risposta>, ()>;
+
+/// Il tempo per annullare prima di sospendere o spegnere.
+const ATTESA_USCITA: std::time::Duration = std::time::Duration::from_secs(60);
 
 pub struct App {
     pub schede: Vec<Box<dyn Scheda>>,
@@ -751,6 +755,40 @@ impl App {
         self.esegui_richieste();
         self.versione(ctx);
         self.giro_vassoio(ctx);
+        self.giro_uscita(ctx);
+    }
+
+    /// Lavoro finito con «sospendi» o «spegni»: un minuto per ripensarci, poi il comando.
+    fn giro_uscita(&mut self, ctx: &egui::Context) {
+        let Some((azione, da)) = self.finestra.in_uscita else { return };
+        if da.elapsed() < ATTESA_USCITA {
+            ctx.request_repaint_after(std::time::Duration::from_secs(1));
+            return;
+        }
+        self.finestra.in_uscita = None;
+        if let Err(e) = energia::esegui(azione) {
+            self.finestra.stato(tf("Non riesco a spegnere o sospendere il computer: {0}", &[&e]));
+        }
+    }
+
+    /// La finestrella del conto alla rovescia, con «Annulla».
+    fn disegna_uscita(&mut self, ctx: &egui::Context) {
+        let Some((azione, da)) = self.finestra.in_uscita else { return };
+        let secondi = ATTESA_USCITA.saturating_sub(da.elapsed()).as_secs();
+        let p = self.finestra.palette();
+        egui::Window::new("Master Organizer")
+            .collapsible(false)
+            .resizable(false)
+            .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
+            .show(ctx, |ui| {
+                ui.label(match azione {
+                    Azione::Sospendi => tf("Il computer si sospende tra {0} secondi.", &[&secondi]),
+                    Azione::Spegni => tf("Il computer si spegne tra {0} secondi.", &[&secondi]),
+                });
+                if ui.add(Pulsante::new(t("Annulla"), p).stile(Stile::Accento)).clicked() {
+                    self.finestra.in_uscita = None;
+                }
+            });
     }
 
     /// Solo il disegno: si fa quando la finestra si vede.
@@ -761,6 +799,7 @@ impl App {
             tema::barra_titolo(&ctx, self.finestra.tema());
         }
         let p = self.finestra.palette();
+        self.disegna_uscita(&ctx);
 
         let fondo = if tema::vetro() { egui::Color32::TRANSPARENT } else { p.fondo };
         if tema::vetro() {
@@ -933,6 +972,18 @@ impl App {
             let ferma = ui.add(Pulsante::new(t("Ferma"), p).attivo(self.finestra.si_puo_fermare()));
             if ferma.clicked() {
                 self.finestra.ferma();
+            }
+            if self.finestra.occupato() {
+                let nome = |a: Option<Azione>| match a {
+                    None => t("alla fine: niente"),
+                    Some(Azione::Sospendi) => t("alla fine: sospendi"),
+                    Some(Azione::Spegni) => t("alla fine: spegni"),
+                };
+                egui::ComboBox::from_id_salt("organizer.alla_fine").selected_text(nome(self.finestra.alla_fine)).show_ui(ui, |ui| {
+                    for a in [None, Some(Azione::Sospendi), Some(Azione::Spegni)] {
+                        ui.selectable_value(&mut self.finestra.alla_fine, a, nome(a));
+                    }
+                });
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let scritta = if self.finestra.tema() == Tema::Scuro { t("Tema chiaro") } else { t("Tema scuro") };

@@ -316,6 +316,12 @@
   "don_copiato": "Copiată"
  },
  "novita": {
+  "0.19.0": [
+   "Video: se aleg pistele audio și subtitrările (ITA 7.1, ENG 5.1…); sunetul original se păstrează și în H.264 și H.265 când formatul permite; HDR în SDR; serialele de pe disc sunt numerotate S01E01.",
+   "În timpul lucrului se vede cât a mai rămas, iar la final calculatorul poate intra singur în repaus sau se poate închide, cu un minut pentru anulare.",
+   "PDF: unire, împărțire, rotire, punere și scoatere a parolei. Originalele rămân.",
+   "Sănătatea discurilor: o verificare zilnică ce avertizează dacă un disc se înrăutățește."
+  ],
   "0.18.1": [
    "Blu-ray într-un singur fișier: filmul este recunoscut după lista de redare a discului și convertit în întregime, cu capitole, toate pistele audio și limbile; în MKV și subtitrările. Materialele suplimentare se aleg manual.",
    "La fiecare pornire verifică dacă există o versiune nouă și întreabă imediat dacă să o instaleze.",

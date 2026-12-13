@@ -664,8 +664,8 @@ fn titolo_blu_ray_convertito_in_un_file_solo() {
     p.innesta("processo.righe", righe);
     // ffprobe finto: la durata, e l'elenco delle tracce quando si chiedono i numeri (PID)
     let probe: EseguiFinto = Arc::new(|c, _| {
-        let out = if c.iter().any(|x| x == "stream=index,codec_name,codec_type,id") {
-            "0,h264,video,0x1011\n1,truehd,audio,0x1100\n2,ac3,audio,0x1100\n3,pcm_bluray,audio,0x1101\n4,hdmv_pgs_subtitle,subtitle,0x1200\n\n0,h264,video,0x1011\n1,truehd,audio,0x1100\n"
+        let out = if c.iter().any(|x| x == "stream=index,codec_name,codec_type,id,channels:stream_tags=language,title") {
+            "index=0|codec_name=h264|codec_type=video|id=0x1011\nindex=1|codec_name=truehd|codec_type=audio|id=0x1100|channels=8\nindex=2|codec_name=ac3|codec_type=audio|id=0x1100|channels=6\nindex=3|codec_name=pcm_bluray|codec_type=audio|id=0x1101|channels=2\nindex=4|codec_name=hdmv_pgs_subtitle|codec_type=subtitle|id=0x1200\n\nindex=0|codec_name=h264|codec_type=video|id=0x1011\nindex=1|codec_name=truehd|codec_type=audio|id=0x1100|channels=8\n"
         } else {
             "60.0\n"
         };
@@ -675,14 +675,39 @@ fn titolo_blu_ray_convertito_in_un_file_solo() {
     let film = bdmv.join("PLAYLIST").join("00100.mpls");
     // le lingue: per numero di traccia, nell'ordine in cui ffmpeg vede le tracce
     let lingue = [(0x1100, "eng".to_string()), (0x1101, "ita".to_string()), (0x1200, "fra".to_string())];
+    use super::tracce::{Contenitore, Regole, argomenti as tracce, flussi};
+    let elenco = flussi(Path::new("ffprobe"), Path::new("x.m2ts"), &lingue);
+    let regole = Regole { arrivo: Contenitore::Mp4, nomi: true, preferite: &["ita"], originale: false, filtro_sulla_prima: false, copia_tutto: false };
+    let tutte = tracce(&elenco, &Scelta::default(), &regole);
+    assert_eq!((&tutte.audio, &tutte.sottotitoli), (&None, &None));
     assert_eq!(
-        tracce_del_titolo(Path::new("ffprobe"), Path::new("x.m2ts"), &lingue, false),
-        ["-metadata:s:a:0", "language=eng", "-metadata:s:a:1", "language=eng", "-metadata:s:a:2", "language=ita", "-metadata:s:s:0", "language=fra"]
+        tutte.argomenti,
+        [
+            "-metadata:s:a:0", "language=eng", "-metadata:s:a:0", "title=ENG 7.1",
+            "-metadata:s:a:1", "language=eng", "-metadata:s:a:1", "title=ENG 5.1",
+            "-metadata:s:a:2", "language=ita", "-metadata:s:a:2", "title=ITA 2.0",
+            "-metadata:s:s:0", "language=fra", "-metadata:s:s:0", "title=FRA",
+            // l'italiano parte da solo
+            "-disposition:a", "0", "-disposition:a:2", "default",
+        ]
     );
     // senza ricodificare: l'LPCM del disco diventa FLAC, il resto resta com'e'
-    let copia = tracce_del_titolo(Path::new("ffprobe"), Path::new("x.m2ts"), &lingue, true);
-    assert_eq!(dopo(&copia, "-c:a:2"), Some("flac"));
-    assert!(!copia.iter().any(|x| x == "-c:a:0" || x == "-c:a:1"));
+    let copia = tracce(&elenco, &Scelta::default(), &Regole { arrivo: Contenitore::Mkv, copia_tutto: true, ..regole });
+    assert_eq!(dopo(&copia.argomenti, "-c:a:2"), Some("flac"));
+    assert!(!copia.argomenti.iter().any(|x| x == "-c:a:0" || x == "-c:a:1"));
+    // audio originale in MP4: l'AC3 si copia, TrueHD e LPCM si ricodificano; col volume la prima no
+    let orig = tracce(&elenco, &Scelta::default(), &Regole { originale: true, ..regole });
+    assert_eq!(dopo(&orig.argomenti, "-c:a:1"), Some("copy"));
+    assert!(!orig.argomenti.iter().any(|x| x == "-c:a:0" || x == "-c:a:2"));
+    let filtrata = tracce(&elenco, &Scelta::default(), &Regole { originale: true, arrivo: Contenitore::Mkv, filtro_sulla_prima: true, ..regole });
+    assert!(!filtrata.argomenti.iter().any(|x| x == "-c:a:0"));
+    assert_eq!(dopo(&filtrata.argomenti, "-c:a:1"), Some("copy"));
+    // scelta di chi converte: solo ITA e la seconda inglese, parte l'inglese, niente sottotitoli
+    let scelta = Scelta { audio: Some(vec![1, 2]), sottotitoli: Some(vec![]), predefinita: Some(1), nome: None };
+    let scelte = tracce(&elenco, &scelta, &regole);
+    assert_eq!((scelte.audio, scelte.sottotitoli), (Some(vec![1, 2]), Some(vec![])));
+    assert_eq!(dopo(&scelte.argomenti, "-metadata:s:a:0"), Some("language=eng"));
+    assert_eq!(dopo(&scelte.argomenti, "-disposition:a:0"), Some("default"));
     let r = converti_tutti(&prog(), std::slice::from_ref(&film), None, &Opzioni::default(), true, &Ferma::nuovo(), &|_, _| {});
     assert!(r.errori.is_empty(), "{:?}", r.errori);
     assert_eq!(r.fatti[0].1, p.d.join("Film - 00100.mp4"));
@@ -741,7 +766,12 @@ fn dal_vero_blu_ray_convertito() {
     let entrata = disco::ingresso(&film.playlist);
     let meta = arrivo.join("capitoli.txt");
     std::fs::write(&meta, disco::metadati_capitoli(&film)).unwrap();
-    let x = Extra { capitoli: Some(meta.clone()), lingue: tracce_del_titolo(&probe, Path::new(&entrata), &film.lingue, true), ..Extra::default() };
+    let x = Extra { capitoli: Some(meta.clone()), lingue: super::tracce::argomenti(
+        &super::tracce::flussi(&probe, Path::new(&entrata), &film.lingue),
+        &Scelta::default(),
+        &super::tracce::Regole { arrivo: super::tracce::Contenitore::Mkv, nomi: true, preferite: &["ita"], originale: false, filtro_sulla_prima: false, copia_tutto: true },
+    )
+    .argomenti, ..Extra::default() };
     let uscita = arrivo.join("film - primo minuto.mkv");
     let mut a = argomenti_con(Path::new(&entrata), &uscita, &o, &x);
     let fine = a.len() - 1;
@@ -771,4 +801,64 @@ fn dal_vero_film_intero() {
     let r = converti_tutti(&pr, &scelti, Some(Path::new(&arrivo)), &o, false, &Ferma::nuovo(), &|_, _| {});
     println!("fatti {:?} errori {:?} scheda {:?} ripieghi {}", r.fatti, r.errori, r.scheda, r.ripieghi);
     assert!(r.errori.is_empty());
+}
+
+#[test]
+fn errore_di_ffmpeg_senza_le_frasi_di_chiusura() {
+    let err = "[aac] causa vera\n[out#0/matroska] Nothing was written into output file, because\nConversion failed!\n\n";
+    assert_eq!(super::riga_errore(err), "[aac] causa vera");
+    assert_eq!(super::riga_errore("Conversion failed!\n"), "Conversion failed!");
+    let memoria = "Error encoding a frame: Cannot allocate memory\nTask finished with error code: -12\nTerminating thread with return code -12\n";
+    assert_eq!(super::riga_errore(memoria), "Error encoding a frame: Cannot allocate memory");
+    assert_eq!(super::riga_errore(""), "");
+}
+
+#[test]
+fn episodi_di_una_serie() {
+    use super::disco::episodi;
+    // «riproduci tutto», quattro episodi, un extra corto, un titolo senza durata
+    let durate = [Some(10000.0), Some(2500.0), Some(2460.0), Some(2600.0), Some(120.0), Some(2480.0), None];
+    assert_eq!(episodi(&durate), [1, 2, 3, 5]);
+    assert!(episodi(&[Some(6000.0), Some(2500.0)]).is_empty()); // un film con un extra
+    assert!(episodi(&[]).is_empty());
+}
+
+/// Con ffmpeg vero: tracce scelte, lingua predefinita, audio com'e', HDR in SDR.
+#[test]
+#[ignore = "serve ORG_FFMPEG"]
+fn dal_vero_tracce_audio_originale_e_hdr() {
+    let Some(ff) = crate::ambiente::variabile("ORG_FFMPEG").map(PathBuf::from) else { return };
+    let probe = ff.with_file_name(if cfg!(windows) { "ffprobe.exe" } else { "ffprobe" });
+    let p = Prova::nuova();
+    let entrata = p.d.join("in.mkv");
+    let gira = |args: &[&str]| {
+        let mut c = vec![ff.display().to_string()];
+        c.extend(args.iter().map(|a| a.to_string()));
+        let u = crate::processo::esegui_con(&c, &Default::default()).unwrap();
+        assert!(u.riuscito(), "{}", u.err);
+    };
+    let file = entrata.display().to_string();
+    gira(&[
+        "-v", "error", "-f", "lavfi", "-i", "testsrc=d=2:s=320x240", "-f", "lavfi", "-i", "sine=d=2", "-f", "lavfi", "-i", "sine=f=800:d=2",
+        "-map", "0", "-map", "1", "-map", "2", "-c:v", "libx265", "-pix_fmt", "yuv420p10le",
+        "-color_primaries", "bt2020", "-color_trc", "smpte2084", "-colorspace", "bt2020nc",
+        "-c:a:0", "ac3", "-c:a:1", "dca", "-strict", "-2", "-ac:a", "2",
+        "-metadata:s:a:0", "language=eng", "-metadata:s:a:1", "language=ita", &file,
+    ]);
+    let pr = Programmi { ffmpeg: ff.clone(), ffprobe: Some(probe.clone()), ..Default::default() };
+    let o = Opzioni { formato: Formato::Mp4H264, audio_originale: true, sdr: true, ..Opzioni::default() };
+    crate::lingua::imposta(Some("it"));
+    let fatto = converti_con(&pr, &entrata, None, &o, None, &Scelta::default(), &Ferma::nuovo(), &|_| {}).unwrap().file;
+    let i = info::leggi_file(&probe, &fatto.display().to_string()).unwrap();
+    let audio: Vec<(String, String, bool)> = i.audio().map(|a| (a.codec.clone(), a.lingua.clone(), a.predefinita)).collect();
+    // l'AC3 resta com'e', il DTS in MP4 si ricodifica; parte l'italiano
+    assert_eq!(audio, [("ac3".into(), "eng".into(), false), ("aac".into(), "ita".into(), true)]);
+    let v = i.video().unwrap();
+    assert!(v.hdr.is_empty() && v.pixel == "yuv420p", "{v:?}");
+    let solo = Scelta { audio: Some(vec![1]), nome: Some("Serie S01E01".into()), ..Scelta::default() };
+    let o = Opzioni { formato: Formato::MkvH264, audio_originale: true, ..Opzioni::default() };
+    let fatto = converti_con(&pr, &entrata, None, &o, None, &solo, &Ferma::nuovo(), &|_| {}).unwrap().file;
+    assert_eq!(fatto, p.d.join("Serie S01E01.mkv"));
+    let i = info::leggi_file(&probe, &fatto.display().to_string()).unwrap();
+    assert_eq!(i.audio().map(|a| a.codec.clone()).collect::<Vec<_>>(), ["dts"]);
 }

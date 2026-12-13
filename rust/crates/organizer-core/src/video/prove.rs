@@ -331,7 +331,7 @@ fn volume_in_due_passaggi() {
     let parti = Arc::new(Mutex::new(Vec::new()));
     let pp = parti.clone();
     let op = Opzioni { volume: true, ..o(Formato::Mp3, 1, None) };
-    let e = converti_con(&prog(), &brano, None, &op, None, &Ferma::nuovo(), &move |x| pp.lock().unwrap().push(x)).unwrap();
+    let e = converti_con(&prog(), &brano, None, &op, None, &Scelta::default(), &Ferma::nuovo(), &move |x| pp.lock().unwrap().push(x)).unwrap();
     assert!(e.volume);
     let c = visti.lock().unwrap();
     assert_eq!(c.len(), 2);
@@ -349,7 +349,7 @@ fn volume_in_due_passaggi() {
         Ok((vec![], Uscita { codice: Some(0), ..Default::default() }))
     });
     p.innesta("processo.righe", righe);
-    let e = converti_con(&prog(), &brano, None, &op, None, &Ferma::nuovo(), &|_| {}).unwrap();
+    let e = converti_con(&prog(), &brano, None, &op, None, &Scelta::default(), &Ferma::nuovo(), &|_| {}).unwrap();
     assert!(!e.volume);
 }
 

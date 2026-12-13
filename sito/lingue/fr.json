@@ -316,6 +316,12 @@
   "don_copiato": "Copiée"
  },
  "novita": {
+  "0.19.0": [
+   "Vidéo : on choisit les pistes audio et les sous-titres (ITA 7.1, ENG 5.1…) ; le son d'origine est conservé aussi en H.264 et H.265 quand le format le permet ; HDR vers SDR ; les séries sur disque sont numérotées S01E01.",
+   "Pendant le travail, le temps restant s'affiche, et à la fin l'ordinateur peut se mettre en veille ou s'éteindre seul, avec une minute pour annuler.",
+   "PDF : fusionner, diviser, pivoter, ajouter et retirer le mot de passe. Les originaux restent.",
+   "Santé des disques : une vérification quotidienne qui prévient si un disque se dégrade."
+  ],
   "0.18.1": [
    "Blu-ray en un seul fichier : le film est reconnu grâce à la liste de lecture du disque et converti en entier, avec les chapitres, toutes les pistes audio et les langues ; en MKV aussi les sous-titres. Les bonus se choisissent à la main.",
    "À chaque démarrage, il vérifie s'il existe une nouvelle version et demande aussitôt s'il faut l'installer.",

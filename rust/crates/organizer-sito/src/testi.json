@@ -34,6 +34,22 @@
  },
  "versioni": [
   {
+   "versione": "0.19.0",
+   "data": "2026-12-13",
+   "it": [
+    "Video: si scelgono le tracce audio e i sottotitoli (ITA 7.1, ENG 5.1…); l'audio originale resta anche in H.264 e H.265 quando il formato lo permette; HDR in SDR; le serie TV da disco si numerano S01E01.",
+    "Durante il lavoro si vede quanto manca, e alla fine il computer può sospendersi o spegnersi da solo, con un minuto per annullare.",
+    "PDF: unire, dividere, ruotare, mettere e togliere la password. Gli originali restano.",
+    "Salute dei dischi: un controllo ogni giorno che avvisa se un disco peggiora."
+   ],
+   "en": [
+    "Video: choose the audio tracks and subtitles (ITA 7.1, ENG 5.1…); the original audio is kept also in H.264 and H.265 when the format allows it; HDR to SDR; TV series from disc are numbered S01E01.",
+    "While working you see the time left, and at the end the computer can sleep or shut down by itself, with one minute to cancel.",
+    "PDF: merge, split, rotate, add and remove the password. The originals stay.",
+    "Disk health: a daily check that warns you if a disk gets worse."
+   ]
+  },
+  {
    "versione": "0.18.1",
    "data": "2026-12-13",
    "it": [

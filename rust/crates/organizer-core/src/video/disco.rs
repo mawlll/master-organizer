@@ -443,6 +443,23 @@ pub fn ingresso(p: &Path) -> String {
     }
 }
 
+/// Fra i titoli di un disco, quali sono episodi di una serie: fra 15 e 75 minuti, di durata
+/// simile (entro un quarto dalla mediana). Il «riproduci tutto», molto piu' lungo, resta fuori.
+/// Meno di due = non e' una serie.
+pub fn episodi(durate: &[Option<f64>]) -> Vec<usize> {
+    let adatte = |d: &Option<f64>| d.filter(|d| (900.0..=4500.0).contains(d));
+    let mut lunghe: Vec<f64> = durate.iter().filter_map(adatte).collect();
+    lunghe.sort_by(f64::total_cmp);
+    let Some(mediana) = lunghe.get(lunghe.len() / 2).copied() else { return Vec::new() };
+    let quali: Vec<usize> = durate
+        .iter()
+        .enumerate()
+        .filter(|(_, d)| adatte(d).is_some_and(|d| (d - mediana).abs() <= mediana / 4.0))
+        .map(|(i, _)| i)
+        .collect();
+    if quali.len() < 2 { Vec::new() } else { quali }
+}
+
 /// Il nome del disco: la cartella sopra `VIDEO_TS`/`BDMV`, o «DVD»/«Blu-ray» per un disco
 /// (radice dell'unita').
 fn nome_disco(sopra: Option<&Path>, predefinito: &str) -> String {
@@ -451,6 +468,12 @@ fn nome_disco(sopra: Option<&Path>, predefinito: &str) -> String {
         .map(|n| n.to_string_lossy().into_owned())
         .filter(|n| !n.trim().is_empty())
         .unwrap_or_else(|| predefinito.to_string())
+}
+
+/// Il nome della serie per gli episodi presi da un disco: la cartella del disco.
+pub fn nome_serie(p: &Path) -> Option<String> {
+    let radice = if in_dvd(p) { p.parent().and_then(Path::parent) } else { bdmv_di(p)?.parent() };
+    Some(nome_disco(radice, "Serie"))
 }
 
 /// Il nome del file di arrivo (senza estensione): per un titolo «Film - titolo 01», per un

@@ -5,6 +5,8 @@
 
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
+use organizer_core::lingua::segna;
+use organizer_core::pianifica;
 use organizer_core::smart::{self, Disco, Giudizio, SMARTMONTOOLS};
 use organizer_core::{t, tf};
 
@@ -13,11 +15,14 @@ use crate::tabella::{Come, Tabella, Tag};
 
 pub struct Salute {
     pub tab: Tabella<()>,
+    /// la pianificazione quotidiana con l'avviso, se attiva
+    pub avviso: Option<String>,
 }
 
 impl Default for Salute {
     fn default() -> Self {
         Salute {
+            avviso: None,
             tab: Tabella::new(
                 &["disco", "tipo", "misura", "giudizio", "temperatura", "usura", "ore acceso", "errori", "perché"],
                 &[230.0, 50.0, 80.0, 110.0, 90.0, 60.0, 90.0, 60.0, 280.0],
@@ -35,7 +40,54 @@ pub fn giudizio(g: Giudizio) -> (String, Tag) {
     }
 }
 
+/// La pianificazione che guarda i dischi ogni giorno, se c'e'.
+fn avviso_pianificato() -> Option<String> {
+    pianifica::carica().into_iter().find(|j| j.comando == COMANDO).map(|j| j.id)
+}
+
+const COMANDO: [&str; 2] = ["dischi", "--avvisa"];
+
 impl Salute {
+    /// «Avvisami se un disco peggiora»: un controllo al giorno del sistema, anche a finestra chiusa.
+    pub fn attiva_avviso(&mut self, f: &mut Finestra) {
+        let mut domanda = t("Controllare i dischi ogni giorno alle 12:00 e avvisarti se uno peggiora?");
+        if organizer_core::ambiente::windows() {
+            domanda = format!("{domanda}\n{}", t("Senza permessi di amministratore Windows dice solo se un disco sta bene o no."));
+        }
+        f.chiedi::<Salute>(&t("Salute dei dischi"), domanda, |_, f| {
+            f.in_fondo::<Salute, Result<(), String>>(
+                &t("Salute dei dischi"),
+                false,
+                |_, _| {
+                    Ok(pianifica::aggiungi(&t("Salute dei dischi"), "12:00", &COMANDO).map(|_| ()).map_err(|e| e.to_string()))
+                },
+                |s, esito, f| {
+                    match esito {
+                        Ok(()) => f.stato(t("Ogni giorno alle 12:00 controllo i dischi.")),
+                        Err(e) => f.attenzione(&t("Salute dei dischi"), e),
+                    }
+                    s.avviso = avviso_pianificato();
+                },
+            );
+        });
+    }
+
+    /// «Non avvisarmi più».
+    pub fn togli_avviso(&mut self, f: &mut Finestra) {
+        let Some(id) = self.avviso.clone() else { return };
+        f.in_fondo::<Salute, Result<(), String>>(
+            &t("Salute dei dischi"),
+            false,
+            move |_, _| Ok(pianifica::togli(&id).map(|_| ()).map_err(|e| e.to_string())),
+            |s, esito, f| {
+                if let Err(e) = esito {
+                    f.attenzione(&t("Salute dei dischi"), e);
+                }
+                s.avviso = avviso_pianificato();
+            },
+        );
+    }
+
     /// `dettagli`: col permesso dell'amministratore, per temperatura, usura e ore.
     pub fn controlla(&mut self, dettagli: bool, f: &mut Finestra) {
         if smart::manca_smartctl() {
@@ -88,6 +140,10 @@ impl Scheda for Salute {
         "Salute"
     }
 
+    fn mostrata(&mut self, _f: &mut Finestra) {
+        self.avviso = avviso_pianificato();
+    }
+
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         ui.add(
@@ -109,6 +165,10 @@ impl Scheda for Salute {
             Some(0) => self.controlla(false, f),
             Some(1) => self.controlla(true, f),
             _ => {}
+        }
+        let voce = if self.avviso.is_some() { segna("Non avvisarmi più") } else { segna("Avvisami se un disco peggiora") };
+        if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {
+            if self.avviso.is_some() { self.togli_avviso(f) } else { self.attiva_avviso(f) }
         }
         self.tab.disegna(ui, p, f);
     }

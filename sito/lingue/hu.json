@@ -316,6 +316,12 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
+  "0.19.0": [
+   "Videó: kiválaszthatók a hangsávok és a feliratok (ITA 7.1, ENG 5.1…); az eredeti hang H.264 és H.265 esetén is megmarad, ha a formátum engedi; HDR-ből SDR; a lemezes sorozatok S01E01 számozást kapnak.",
+   "Munka közben látszik a hátralévő idő, a végén pedig a számítógép magától alvó állapotba léphet vagy kikapcsolhat, egy perc áll rendelkezésre a megszakításra.",
+   "PDF: egyesítés, felosztás, forgatás, jelszó beállítása és eltávolítása. Az eredetik megmaradnak.",
+   "Lemezek állapota: napi ellenőrzés, amely szól, ha egy lemez romlik."
+  ],
   "0.18.1": [
    "Blu-ray egyetlen fájlba: a filmet a lemez lejátszási listája alapján ismeri fel, és egészben alakítja át, fejezetekkel, minden hangsávval és nyelvvel; MKV-ban a feliratokkal is. Az extrákat kézzel kell kiválasztani.",
    "Minden indításkor ellenőrzi, van-e új verzió, és azonnal megkérdezi, telepítse-e.",

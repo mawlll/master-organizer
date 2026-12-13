@@ -316,6 +316,12 @@
   "don_copiato": "Kopioitu"
  },
  "novita": {
+  "0.19.0": [
+   "Video: ääniraidat ja tekstitykset voi valita (ITA 7.1, ENG 5.1…); alkuperäinen ääni säilyy myös H.264- ja H.265-muodoissa, kun tiedostomuoto sallii; HDR SDR:ksi; levyltä otetut sarjat numeroidaan S01E01.",
+   "Työn aikana näkyy jäljellä oleva aika, ja lopuksi tietokone voi mennä itse lepotilaan tai sammua, peruuttamiseen on minuutti aikaa.",
+   "PDF: yhdistä, jaa, kierrä, lisää ja poista salasana. Alkuperäiset säilyvät.",
+   "Levyjen kunto: päivittäinen tarkistus, joka varoittaa, jos levyn kunto heikkenee."
+  ],
   "0.18.1": [
    "Blu-ray yhdeksi tiedostoksi: elokuva tunnistetaan levyn soittolistasta ja muunnetaan kokonaan, mukana kappaleet, kaikki ääniraidat ja kielet; MKV:ssä myös tekstitykset. Lisämateriaalit valitaan käsin.",
    "Jokaisella käynnistyksellä ohjelma tarkistaa, onko uusi versio saatavilla, ja kysyy heti, asennetaanko se.",

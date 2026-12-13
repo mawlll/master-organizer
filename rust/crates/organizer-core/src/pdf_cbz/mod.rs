@@ -8,6 +8,8 @@
 //! - [`crea_cbz`]: ogni sottocartella diventa «<nome>.cbz»; la cartella va nel Cestino solo se
 //!   chiesto e solo dopo aver verificato l'archivio (e se nel frattempo non e' cambiata).
 
+pub mod strumenti;
+
 use std::fmt;
 use std::fs::{self, File};
 use std::io::{self, BufWriter, Write};
