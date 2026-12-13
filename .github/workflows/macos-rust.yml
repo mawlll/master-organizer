@@ -10,7 +10,36 @@ on:
 permissions:
   contents: read
 
+# Collaudi e .dmg in due lavori paralleli: si pubblica solo con l'esecuzione tutta verde. La cache
+# delle librerie compilate serve SOLO ai collaudi: il .dmg si compila sempre da zero, cosi' una
+# cache guasta o manomessa non entra mai nel programma pubblicato.
 jobs:
+  collaudi:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust 1.100.1
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          if [ "${{ matrix.arch }}" = x86_64 ]; then rustup target add x86_64-apple-darwin; fi
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target-mac
+          key: collaudi-${{ matrix.arch }}-1.100.1-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Collaudi, due volte
+        run: sh rust/mac/crea_dmg.sh ${{ matrix.arch }} collaudi
   dmg:
     strategy:
       fail-fast: false
@@ -27,8 +56,8 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal
           rustup default 1.100.1
           if [ "${{ matrix.arch }}" = x86_64 ]; then rustup target add x86_64-apple-darwin; fi
-      - name: Collaudi, app e .dmg
-        run: sh rust/mac/crea_dmg.sh ${{ matrix.arch }}
+      - name: App e .dmg
+        run: sh rust/mac/crea_dmg.sh ${{ matrix.arch }} app
       - uses: actions/upload-artifact@v4
         with:
           name: organizer-rust-${{ matrix.arch }}

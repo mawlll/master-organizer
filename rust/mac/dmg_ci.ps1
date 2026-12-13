@@ -31,6 +31,9 @@ for ($giro = 1; ; $giro++) {
     $lavori = (& $gh run view $Esecuzione -R $repo --json jobs | ConvertFrom-Json).jobs
     $caduti = @($lavori | Where-Object { $_.conclusion -ne 'success' })
     if ($caduti.Count -eq 0) { throw "non riesco a seguire l'esecuzione $Esecuzione" }
+    # annullata a mano (lavori con passi gia' eseguiti e poi interrotti): mai rilanciarla, si
+    # scaricherebbero i .dmg di un codice vecchio
+    if ($caduti | Where-Object { $_.steps | Where-Object { $_.conclusion -eq 'cancelled' } }) { throw "esecuzione $Esecuzione annullata" }
     # macchina mai assegnata = nessun passo eseguito e nessun collaudo caduto
     $senzaMacchina = @($caduti | Where-Object { -not ($_.steps | Where-Object { $_.conclusion -eq 'failure' }) })
     if ($senzaMacchina.Count -ne $caduti.Count) {
