@@ -82,28 +82,41 @@
         <li><a href="#s7">Integritet</a></li>
         <li><a href="#s8">Kontrollsummer</a></li>
         <li><a href="#s9">Arkiver</a></li>
-        <li><a href="#s10">Problematiske navn</a></li>
-        <li><a href="#s11">Sammenligning</a></li>
-        <li><a href="#s12">Plass</a></li>
-        <li><a href="#s13">Disk</a></li>
-        <li><a href="#s14">Analyse</a></li>
-        <li><a href="#s15">Overvåk</a></li>
-        <li><a href="#s16">Planlegg</a></li>
-        <li><a href="#s17">Medier</a></li>
-        <li><a href="#s18">Tagger</a></li>
-        <li><a href="#s19">Bilder</a></li>
-        <li><a href="#s20">Konverter video</a></li>
-        <li><a href="#s21">Konverter lyd</a></li>
-        <li><a href="#s22">PDF og tegneserier</a></li>
-        <li><a href="#s23">Programmer</a></li>
-        <li><a href="#s24">Installerte programmer</a></li>
-        <li><a href="#s25">Logg</a></li>
-        <li><a href="#s26">Innstillinger</a></li>
-        <li><a href="#s27">Sikkerhet og data</a></li>
-        <li><a href="#s28">Kommandolinje og snarveier</a></li>
-        <li><a href="#s29">Eksterne programmer</a></li>
-        <li><a href="#s30">Vanlige problemer</a></li>
-        <li><a href="#s31">Rapporter et problem</a></li>
+        <li><a href="#s10">Beskyttet mappe</a></li>
+        <li><a href="#s11">Problematiske navn</a></li>
+        <li><a href="#s12">Sammenligning</a></li>
+        <li><a href="#s13">Plass</a></li>
+        <li><a href="#s14">Disk</a></li>
+        <li><a href="#s15">Analyse</a></li>
+        <li><a href="#s16">Overvåk</a></li>
+        <li><a href="#s17">Utløp</a></li>
+        <li><a href="#s18">Planlegg</a></li>
+        <li><a href="#s19">Månedsrapport</a></li>
+        <li><a href="#s20">Medier</a></li>
+        <li><a href="#s21">Tagger</a></li>
+        <li><a href="#s22">Musikkbibliotek</a></li>
+        <li><a href="#s23">Bilder</a></li>
+        <li><a href="#s24">Vannmerke</a></li>
+        <li><a href="#s25">Konverter video</a></li>
+        <li><a href="#s26">Konverter lyd</a></li>
+        <li><a href="#s27">PDF og tegneserier</a></li>
+        <li><a href="#s28">Søkbare PDF-er</a></li>
+        <li><a href="#s29">Programmer</a></li>
+        <li><a href="#s30">Installerte programmer</a></li>
+        <li><a href="#s31">Nettverk</a></li>
+        <li><a href="#s32">Diskenes helse</a></li>
+        <li><a href="#s33">Midlertidig og hurtigminne</a></li>
+        <li><a href="#s34">Programmer ved oppstart</a></li>
+        <li><a href="#s35">Låste filer</a></li>
+        <li><a href="#s36">Flytting av PC</a></li>
+        <li><a href="#s37">PC-spesifikasjoner</a></li>
+        <li><a href="#s38">Logg</a></li>
+        <li><a href="#s39">Innstillinger</a></li>
+        <li><a href="#s40">Sikkerhet og data</a></li>
+        <li><a href="#s41">Kommandolinje og snarveier</a></li>
+        <li><a href="#s42">Eksterne programmer</a></li>
+        <li><a href="#s43">Vanlige problemer</a></li>
+        <li><a href="#s44">Rapporter et problem</a></li>
         </ol>
       </nav>
       <h2 id="s1">Installasjon og første oppstart</h2>
@@ -162,21 +175,25 @@
       <p>Linjen over tabellen forteller om 7-Zip ble funnet. Knappene <strong>Installer 7-Zip</strong> eller <strong>Oppdater 7-Zip</strong> og <strong>Installer WinRAR</strong> eller <strong>Oppdater WinRAR</strong> viser kommandoen og ber om bekreftelse før den kjøres: winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux. Det finnes ingen WinRAR for Linux: 7-Zip i distribusjonene åpner allerede rar-filer.</p>
       <p><strong>Forhåndsvisning</strong> leser hvert arkiv i sin helhet og kontrollerer innholdet; rader med problemer forblir låst. <strong>Kjør på de avmerkede</strong> pakker ut eller komprimerer. Med <strong>originalen til Papirkurven, bare hvis det lyktes</strong> går arkivene som ble pakket ut riktig (eller mappene som ble komprimert riktig), til Papirkurven og kan gjenopprettes fra Loggen; mappene og zip-filene som ble laget, kan derimot ikke angres fra Loggen.</p>
       <p>Sikkerhetsregler: utpakkingen skjer i en midlertidig mappe som først får sitt virkelige navn til slutt; ingenting skrives over eksisterende filer; stier som ville gå ut av målmappen, og lenker blir avvist eller hoppet over; hvis det oppgitte innholdet pluss en margin på 200 MB ikke får plass i den ledige plassen på disken, blir arkivet ikke pakket ut. Passordbeskyttede arkiver åpnes ikke: de vises som «skadet eller passordbeskyttet».</p>
-      <h2 id="s10">Problematiske navn</h2>
+      <h2 id="s10">Beskyttet mappe</h2>
+      <p>Velg <strong>Mappe</strong>, skriv passordet to ganger (minst 8 tegn) og trykk på <strong>Beskytt</strong>. Ved siden av lages det en .zip-fil, kryptert med AES-256 og lest gjennom igjen før du får beskjed om at den er i orden. Med <strong>skjul også filnavnene</strong> kan den som finner filen, ikke engang se hva den inneholder.</p>
+      <p>Passordet lagres ingen steder: hvis du glemmer det, kan filene ikke gjenopprettes. Den opprinnelige mappen blir stående, med mindre du velger å sende den til Papirkurven: så lenge Papirkurven ikke er tømt, kan den fortsatt leses derfra.</p>
+      <p>For å åpne den igjen velger du den <strong>Beskyttet fil</strong>, skriver passordet og trykker på <strong>Åpne igjen</strong>: filene kommer tilbake i en ny mappe ved siden av.</p>
+      <h2 id="s11">Problematiske navn</h2>
       <p>Finner navn som skaper problemer, særlig i Windows og med andre programmer: for lang sti (260 tegn eller mer), navn som slutter med punktum eller mellomrom, tegn som ikke er tillatt i Windows, reservert Windows-navn, tom fil (0 byte, med <strong>også tomme filer (0 byte)</strong>), lenke som ikke peker til noe.</p>
       <p>Trykk <strong>Søk</strong>, og så <strong>Rett de avmerkede</strong>:</p>
       <ul><li>forbudte tegn blir «_», punktum og mellomrom på slutten fjernes, et reservert navn blir «_NAVN»;</li><li>tomme filer går til Papirkurven: radene deres er ikke avmerket i starten, du merker dem av selv;</li><li>for lange stier og ødelagte lenker blir bare rapportert.</li></ul>
       <p>Hvis det nye navnet allerede er tatt, blir det «navn (2)», aldri oppå en annen fil. Navneendringer kan angres fra Loggen, tomme filer kan gjenopprettes fra Papirkurven.</p>
-      <h2 id="s11">Sammenligning</h2>
+      <h2 id="s12">Sammenligning</h2>
       <p>Sammenligner <strong>Mappe A</strong> og <strong>Mappe B</strong> fil for fil, etter plassering: den samme stien inne i de to mappene. Hver forskjell er en rad: «bare i A», «bare i B» eller «annerledes». Nederst ser du hvor mye de to mappene har felles.</p>
       <p>To filer regnes som like hvis de har samme størrelse og samme begynnelse; med <strong>grundig (leser alt, tregt)</strong> sammenlignes hele innholdet. <strong>bare filtyper</strong> begrenser sammenligningen.</p>
       <p>Radene starter uten merke. Så kan du velge:</p>
       <ul><li><strong>Kopier de avmerkede til den andre mappen</strong>: filene «bare i A» går til B, og filene «bare i B» går til A. Filer som er «annerledes», blir ignorert, en fil som allerede er der, blir ikke overskrevet, ingenting slettes;</li><li><strong>Speil: gjør B lik A (avmerkede)</strong>: kopierer til B det som mangler; for filer som er «annerledes», erstatter versjonen i A den i B, og den gamle i B går til Papirkurven; filene «bare i B» går til Papirkurven. A røres ikke. Alt som forlater B, kan gjenopprettes fra Loggen.</li></ul>
       <p>Hvis sammenligningen ikke var fullstendig (stoppet, eller mapper som ikke kan leses), fjerner ikke speilingen filene «bare i B», og den sier fra om det. I Windows og på FAT-stasjoner er «Foto.jpg» og «foto.jpg» den samme filen.</p>
-      <h2 id="s12">Plass</h2>
+      <h2 id="s13">Plass</h2>
       <p>Viser hvor plassen går. <strong>Mål</strong> beregner størrelsen på hver undermappe (løse filer i selve mappen er oppføringen «(fil her)») og tegner et blokkart, med større blokker for tyngre mapper. Et dobbeltklikk på en blokk går inn i den undermappen, <strong>Overordnet mappe</strong> går opp igjen.</p>
       <p>Under mappetabellen er de 100 største filene. Bare disse kan merkes av (ingen er avmerket i starten), for å sende dem til Papirkurven med <strong>Flytt de avmerkede filene til Papirkurven</strong> (de kan gjenopprettes fra Loggen) eller fjerne dem med <strong>Slett de avmerkede for godt</strong>. I Windows kan en svært lang sti (259 tegn eller mer) ikke gå til Papirkurven.</p>
-      <h2 id="s13">Disk</h2>
+      <h2 id="s14">Disk</h2>
       <p>Analyserer en hel disk, eller en mappe, fil for fil. Øverst er det en rute for hver disk på datamaskinen, med ledig plass og en stolpe for den brukte: et klikk på ruten analyserer hele den disken. For én mappe skriver du den i feltet <strong>Mappe</strong> og trykker <strong>Analyser</strong>. Lesingen bruker flere prosessorer samtidig: på en disk med millioner av filer tar det noen titalls sekunder. <strong>Stopp</strong> avbryter den, og størrelsene teller da bare det som allerede er lest.</p>
       <p>Rutekartet viser hver fil som et rektangel like stort som størrelsen, farget etter filendelsen; mapper åpnes inni, så lenge det er plass til å tegne dem. Når du holder musen over en blokk, ser du sti og størrelse. Et klikk velger elementet, et dobbeltklikk går inn i mappen; stien over kartet og <strong>Overordnet mappe</strong> tar deg tilbake.</p>
       <p>Under kartet er det tre lister:</p>
@@ -184,22 +201,28 @@
       <p>For ikke å fylle minnet forblir bare de 24 største filene i hver mappe egne elementer; de andre blir ett element, «N mindre filer», i grått. Mappenes størrelser teller alltid alt.</p>
       <p>Med det valgte elementet: <strong>Åpne mappen</strong> åpner den i filbehandleren (for en fil mappen som inneholder den); <strong>Send til Papirkurven</strong> sender filen eller hele mappen til Papirkurven, etter et spørsmål som sier hvor stor den er, og den kan gjenopprettes fra Loggen; <strong>Slett for godt</strong> gjelder bare filer. Roten på en disk, brukermappen og systemets mapper (Windows, Program Files, /usr og lignende) kan ikke slettes herfra. Etter en sletting oppdateres størrelsene uten at disken leses på nytt.</p>
       <p>Snarveier og junctions følges ikke, siden de ville telle den samme plassen to ganger; på Linux og på Mac heller ikke andre disker som er montert inne i mappen. Mapper som ikke kan leses på grunn av tillatelser, telles og nevnes til slutt.</p>
-      <h2 id="s14">Analyse</h2>
+      <h2 id="s15">Analyse</h2>
       <p>Viser hva som tar plass i en mappe: for hver filtype hvor mange filer det er og hvor mye de veier, fra den tyngste, og deretter de 50 største filene. Trykk <strong>Analyser</strong>. Den bare leser: den rører ingen filer.</p>
       <p><strong>Eksporter CSV</strong> lagrer resultatet i en CSV-fil (foreslått navn analysis_YYYYMMDD.csv), som kan åpnes med et regneark.</p>
-      <h2 id="s15">Overvåk</h2>
+      <h2 id="s16">Overvåk</h2>
       <p>Holder øye med en mappe (for eksempel Nedlastinger) og sorterer de nye filene som kommer. Velg <strong>Mappe som skal overvåkes</strong>, mappen <strong>Sorter i</strong> og <strong>Hvordan</strong>: etter filtype, fra A til Å, alle i én mappe, etter opptaksdato. <strong>bare filtyper</strong> begrenser filtypene.</p>
       <p>To arbeidsmåter:</p>
       <ul><li><strong>varsle meg og vent på mitt ok</strong>: nye filer samler seg i tabellen, og du flytter dem selv med <strong>Flytt de avmerkede</strong>;</li><li><strong>flytter selv (kan angres fra Loggen)</strong>: hver ny fil flyttes uten å spørre. Ved start ber programmet om bekreftelse.</li></ul>
       <p><strong>Start / Stopp</strong> slår overvåkingen på og av. <strong>kontroller hver (s)</strong> er hvor mange sekunder det går mellom hver gang mappen sjekkes (10 som standard). <strong>filen uendret i (s)</strong> er hvor mange sekunder en fil må være uendret før den regnes som ferdig (10 som standard); i Windows må den heller ikke være åpen for skriving i et annet program.</p>
       <p>Dette blir utelatt: filer som allerede var der da du slo på overvåkingen, undermapper, nedlastinger som pågår (.part, .crdownload, .tmp og lignende), filer som begynner med «~$» eller med et punktum, lenker og, i Windows, skjulte filer eller systemfiler. Høyst 50 filer per runde. Hvis navnet allerede er tatt, kommer filen fram som «navn (2)».</p>
       <p>Overvåkingen virker bare mens Master Organizer er åpent (også hvis du bruker en annen seksjon). Med programmet lukket skjer ingenting: for kontroller med programmet lukket finnes Planlegg.</p>
-      <h2 id="s16">Planlegg</h2>
+      <h2 id="s17">Utløp</h2>
+      <p>En regel sier: i denne mappen går filer som er eldre enn så mange dager, til Papirkurven. Du kan begrense den til noen filtyper. Den nyeste av opprettings- og endringsdatoen teller, så en fil du nettopp har lastet ned, utløper aldri med en gang.</p>
+      <p><strong>Se hva som er utløpt</strong> viser listen, og du bestemmer. Med <strong>hver dag av seg selv</strong> kjører regelen én gang om dagen mens Master Organizer er åpen, også i varslingsområdet; finner den mer enn 500 filer, stopper den og venter på deg. Kan angres fra Loggen. Fra kommandolinjen: <code>organizer scadenze</code>.</p>
+      <h2 id="s18">Planlegg</h2>
       <p>Kjører en kontroll hver dag til et fast klokkeslett, også med programmet lukket. Velg <strong>Kontroll</strong> (duplikater etter innhold, lignende bilder, ødelagte filer (rask kontroll), størrelse på mappene, analyse etter filtype), <strong>Mappe</strong> og klokkeslettet i <strong>hver dag kl.</strong> (24-timersformat TT:MM, 03:00 som standard), og så <strong>Legg til</strong>.</p>
       <p>En planlagt kontroll gir bare en forhåndsvisning: den sletter eller flytter aldri noe. <strong>Se det siste resultatet</strong> viser hva den fant sist; for å handle åpner du den tilsvarende seksjonen og bekrefter selv. <strong>Kjør nå</strong> starter kontrollen med en gang, <strong>Fjern</strong> sletter den.</p>
       <p>Hvor planen blir registrert:</p>
       <ul><li>Windows: Oppgaveplanlegging, i mappen Organizer;</li><li>Linux: en systemd-timer for brukeren (hvis datamaskinen var av på det planlagte tidspunktet, starter kontrollen så snart som mulig). Uten systemd sier programmet fra og foreslår å bruke cron;</li><li>macOS: en launchd-agent for brukeren.</li></ul>
-      <h2 id="s17">Medier</h2>
+      <h2 id="s19">Månedsrapport</h2>
+      <p><strong>Lag rapporten</strong> veier den valgte mappen og sier hva som har vokst sammenlignet med for omtrent en måned siden, hvor mye plass som er igjen på diskene, hvor mye som kan frigjøres og hvilke filer som er de største. Den bare leser; <strong>Lagre i en fil...</strong> lagrer den som tekst.</p>
+      <p>Den første rapporten brukes som sammenligning for de neste. For å få det gjort automatisk bruk Planlegg, eller <code>organizer rapporto</code> etterfulgt av mappen.</p>
+      <h2 id="s20">Medier</h2>
       <p>Rydder i samlinger av filmer og serier, musikk, lydbøker, bøker, tegneserier og manga, bilder. Velg <strong>Hva</strong>, <strong>handling</strong> og <strong>Mappe</strong>, trykk <strong>Forhåndsvisning</strong>, og så <strong>Kjør de avmerkede</strong>.</p>
       <p><strong>ordne i mapper</strong> flytter filene inn i strukturen som medieservere bruker (Jellyfin, Emby, Plex, Audiobookshelf, Komga), inne i mappen <strong>Ordne i (tomt = her)</strong>, som må ligge på den samme stasjonen. Tittel, år og episode leses fra filnavnet og fra .nfo-filen ved siden av, ikke fra internett. Eksempler:</p>
       <ul><li>filmer: Tittel (År)/Tittel (År).mkv;</li><li>serier: Tittel (År)/Season 01/Tittel - S01E02.mkv;</li><li>musikk: Artist/Album (År)/01 - Tittel.mp3 (trenger taggene for artist og album);</li><li>lydbøker: Forfatter/Tittel; bøker: Forfatter/Tittel/Tittel - Forfatter.epub;</li><li>tegneserier: Serie/Serie #001.cbz; bilder: år og dato.</li></ul>
@@ -208,17 +231,23 @@
       <ul><li>filmer og serier: TMDB. Du trenger en gratis nøkkel, som du ber om på themoviedb.org og skriver inn i feltet <strong>TMDB-nøkkel</strong>; <strong>språk</strong> velger mellom it-IT og en-US. Skriver .nfo-filer, plakat og bakgrunn;</li><li>musikk: MusicBrainz og Cover Art Archive (album.nfo og cover.jpg, bare hvis mappen ikke allerede har et omslag);</li><li>bøker og lydbøker: Open Library (.opf-infofil og omslag);</li><li>tegneserier og manga: AniList. Dataene går inn i filen ComicInfo.xml inne i .cbz-filen: et nytt, kontrollert arkiv lages, og originalen går til Papirkurven;</li><li>bilder: ingen data fra internett.</li></ul>
       <p>Nettjenestene mottar bare tittelen det søkes etter (og forfatter eller år der det trengs) og IP-adressen din.</p>
       <p><strong>samlingskontroll</strong> viser hva som mangler, hoppede numre og duplikater; <strong>teknisk info</strong> viser varighet, format, oppløsning, sider. Ingen av dem endrer noe. <strong>Lagre CSV-liste</strong> lagrer tabellen.</p>
-      <h2 id="s18">Tagger</h2>
+      <h2 id="s21">Tagger</h2>
       <p>Skriver taggene til mange filer på én gang: lydfiler mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, og metadataene i PDF- og EPUB-filer. Den slår ikke opp noe på nettet.</p>
       <p>Trykk <strong>Les mappen</strong> for å se de nåværende taggene. <strong>Last den valgte inn i feltene</strong> kopierer taggene fra den valgte raden inn i feltene. <strong>Handling</strong> er en av disse:</p>
       <ul><li><strong>skriv feltene ovenfor</strong>: Tittel, Artist, Album, Albumartist, År, Spor, Platenummer, Sjanger, Komponist, Kommentar. Et tomt felt endrer ingenting; for å tømme en tagg skriver du &lt;vuoto&gt;. I PDF-filer gjelder tittel, artist (forfatter), kommentar (emne) og sjanger (nøkkelord); i EPUB-filer også året;</li><li><strong>fra filens navn</strong>: henter taggene fra navnet etter <strong>mal</strong>, {artist} - {title} som standard;</li><li><strong>nummerer sporene</strong>: nummererer filene i hver mappe i navnerekkefølge, fra <strong>første nummer</strong>, med <strong>med total (3/12)</strong> hvis du også vil ha totalen.</li></ul>
       <p><strong>Omslag</strong> med <strong>Velg bilde...</strong> legger et JPG- eller PNG-bilde (høyst 10 MB) inn i mp3-, flac-, ogg-, opus-, m4a- og m4b-filer.</p>
       <p>Trykk <strong>Forhåndsvisning</strong> for å se hver endring (gammel og ny verdi), og så <strong>Kjør de avmerkede</strong>. Hvis du endrer feltene etter forhåndsvisningen, må den gjøres på nytt. Hver lydfil redigeres på en kopi, kontrolleres og erstatter så originalen; hvis noe ikke stemmer, forblir originalen som den var. For PDF og EPUB lagres en fullstendig kopi i programmets data. Alt kan angres fra Loggen, hvis filen ikke er endret i mellomtiden.</p>
-      <h2 id="s19">Bilder</h2>
+      <h2 id="s22">Musikkbibliotek</h2>
+      <p><strong>Sjekk sangene</strong> viser dem som mangler artist, album, tittel, spor, år eller omslag, og sier hva de ville blitt fylt ut med: de andre sangene i mappen, filnavnene og, hvis du lar haken stå, MusicBrainz og Cover Art Archive (de mottar artist, album og IP-adressen din). <strong>Fyll ut de avmerkede</strong> fyller bare ut tomme felt.</p>
+      <p><strong>Sorter etter artist og album...</strong> viser hvor sangene ville havnet og flytter dem, hvis du sier ja, til mapper etter Artist/Album. Alt kan angres fra Loggen.</p>
+      <h2 id="s23">Bilder</h2>
       <p>Endrer format og størrelse på bilder og fjerner skjulte data. Leser JPG, PNG, WebP, BMP, TIFF og GIF; skriver JPG, PNG og WebP. HEIC-filer kan ikke leses foreløpig.</p>
       <ul><li><strong>format</strong>: samme format, JPG, PNG, WebP. Gjennomsiktighet blir hvit bakgrunn i JPG;</li><li><strong>maks lang side (piksler, tomt = ikke forminsk)</strong>: forminsker, forstørrer aldri;</li><li><strong>kvalitet</strong>: fra 30 til 100, 90 som standard;</li><li>bildedata: <strong>behold bildets data</strong>, <strong>fjern posisjonen (GPS)</strong> eller <strong>fjern alle skjulte data</strong> (EXIF, XMP, IPTC og kommentarer; retningen beholdes). Når data fjernes fra en JPG, komprimeres den ikke på nytt: bildet forblir identisk;</li><li><strong>resultat</strong>: <strong>ny fil ved siden av originalen</strong> eller <strong>erstatt (originalen i Papirkurven)</strong>.</li></ul>
       <p>Trykk <strong>Forhåndsvisning</strong>, og så <strong>Kjør på de avmerkede</strong>. Den nye filen tar aldri navnet til en eksisterende fil (den blir «navn (2)»). Med «erstatt» går originalen til Papirkurven først etter at den nye filen er skrevet og kontrollert. Animerte bilder, 16-biters bilder, filer med flere bilder inni og bilder som allerede er slik du ber om, blir hoppet over, med årsaken.</p>
-      <h2 id="s20">Konverter video</h2>
+      <h2 id="s24">Vannmerke</h2>
+      <p>Setter en tekst eller en logo på bilder og PDF-er. Trykk på <strong>Vis filene</strong>, velg merket, hvor det skal sitte, hvor gjennomsiktig og hvor bredt det er, deretter <strong>Prøv på den første</strong> for å se resultatet og <strong>Kjør på de avmerkede</strong> for å gjøre alle.</p>
+      <p>De nye filene legges i undermappen «med vannmerke». I teksten kan du bruke <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> og <code>{pagine}</code>. I de nye bildene tas ikke posisjon og andre skjulte data med; i PDF-er forblir teksten tekst.</p>
+      <h2 id="s25">Konverter video</h2>
       <p>Konverterer video med FFmpeg. Øverst i seksjonen står FFmpeg-statusen: hvis den mangler, laster <strong>Installer FFmpeg</strong> den ned og installerer den for Master Organizer (se Eksterne programmer). Velg mappen, trykk <strong>Finn video</strong>, merk av filene, og så <strong>Konverter de avmerkede</strong>. <strong>Forhåndsvisning</strong> viser et bilde fra videoen, <strong>Åpne</strong> åpner videoen i systemets avspiller, <strong>Info</strong> viser spor, kodeker, bithastighet og språk, klart til å kopieres.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP4 (H.264): åpnes overalt;</li><li>MP4 (H.265/HEVC): halve plassen, tregere;</li><li>MP4 (AV1): den minste, for nyere avspillere;</li><li>WebM (VP9 + Opus): for nettet;</li><li>MKV (H.264), som beholder alle undertekster;</li><li>MKV uten omkoding (raskt, samme kvalitet): kopierer video, lyd og undertekster som de er. Hvis MKVToolNix er installert, lages kopien av mkvmerge, som beholder kapitler, språk og undertekster;</li><li>MP3 og M4A (AAC): bare lyd;</li><li>animert GIF, uten lyd;</li><li>Blu-ray (BDMV-mappe eller ISO-avbildning) og DVD-Video (VIDEO_TS-mappe eller ISO-avbildning).</li></ul>
@@ -231,7 +260,7 @@
       <p><strong>Jevn lydstyrke (EBU R128)</strong> bringer lydstyrken i det første lydsporet til et jevnt nivå. <strong>NTSC (Amerika, Japan) i stedet for PAL</strong> gjelder for DVD-er.</p>
       <p>Plater: DVD-er (VIDEO_TS) og Blu-ray-plater (BDMV) leses bare uten kopibeskyttelse; Master Organizer fjerner ikke CSS eller AACS. For å lage en Blu-ray trenger du tsMuxer (og i Linux, for ISO-avbildningen, xorriso); for en DVD-Video trenger du dvdauthor, i Linux og på Mac. I boksen «CD og brenning» finnes <strong>Brenn</strong> for å skrive en .iso-avbildning.</p>
       <p>Hvor filene havner: i <strong>Målmappe (tom = ved siden av originalene)</strong>. Filen skrives med et midlertidig navn og får sitt virkelige navn først når jobben lykkes; hvis navnet allerede er tatt, blir det «navn (2)». Originalene blir liggende der de er; med <strong>Fjern originalene etter konvertering (de flyttes til Papirkurven)</strong> går de til Papirkurven på slutten av kjøringen, bare de som ble konvertert riktig. <strong>Stopp</strong> forkaster filen som er under arbeid; de ferdige blir værende. En stoppet konvertering fortsetter ikke der den slapp.</p>
-      <h2 id="s21">Konverter lyd</h2>
+      <h2 id="s26">Konverter lyd</h2>
       <p>Konverterer musikk og andre lydfiler med FFmpeg. Den virker som Konverter video: mappe, <strong>Finn lyd</strong>, <strong>Konverter de avmerkede</strong>. Med <strong>også lyden i videoer</strong> tas også lyden fra videofiler med; videofilene blir liggende der de er.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP3: åpnes overalt;</li><li>M4A (AAC): telefoner og Apple;</li><li>Opus: den minste med samme kvalitet;</li><li>OGG (Vorbis);</li><li>FLAC: tapsfri, komprimert;</li><li>WAV: tapsfri, ukomprimert (16-biters).</li></ul>
@@ -239,46 +268,69 @@
       <p><strong>Maksimal størrelse</strong> gjelder også her (MP3, M4A, Opus, OGG): bithastigheten beregnes ut fra varigheten til hver fil for å holde seg innenfor grensen, mellom 32 og 320 kbit/s. <strong>Jevn lydstyrke (EBU R128)</strong> bringer alle spor til samme lydstyrke.</p>
       <p>I boksen «CD og brenning»: <strong>Importer lyd-CD</strong> leser sporene på en CD fra <strong>Stasjon</strong> (med cyanrip, i Windows og Linux; på Mac konverterer du bare CD-ens AIFF-filer), med spornavn fra MusicBrainz og AccurateRip-kontrollen hvis du merker av valget for nettet; <strong>Forbered lyd-CD</strong> klargjør filene for en lyd-CD (opptil 80 minutter); <strong>Brenn</strong> skriver den valgte avbildningen eller mappen.</p>
       <p>Navn, målmappe, originaler og Papirkurv følger de samme reglene som i Konverter video.</p>
-      <h2 id="s22">PDF og tegneserier</h2>
+      <h2 id="s27">PDF og tegneserier</h2>
       <p>To jobber, valgt i <strong>Modus</strong>:</p>
       <ul><li><strong>komprimer PDF</strong>: reduserer størrelsen på PDF-filer med Ghostscript. <strong>kvalitet</strong>: skjerm (72 dpi), ebook (150 dpi), trykk (300 dpi), prepress. Resultatet beholdes bare hvis det er mindre, kan åpnes og har like mange sider; ellers forblir originalen som den er. <strong>resultat</strong>: <strong>ved siden av x_compressed.pdf</strong> (ny fil ved siden av, aldri oppå en annen) eller <strong>erstatt (originalen til Papirkurven)</strong>. Filer som allerede har «_compressed» i navnet, blir hoppet over;</li><li><strong>mapper til .cbz-tegneserier</strong>: hver undermappe blir en .cbz-fil ved siden av den, med bildene lagt inn uten å komprimeres på nytt. Arkivet kontrolleres før det beholdes. Med <strong>mappen til Papirkurven etter det verifiserte arkivet</strong> går mappen til Papirkurven.</li></ul>
       <p>Hvis Ghostscript mangler, sier seksjonen fra og tilbyr <strong>Installer Ghostscript</strong> (winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux).</p>
-      <h2 id="s23">Programmer</h2>
+      <h2 id="s28">Søkbare PDF-er</h2>
+      <p>Gjør skanninger om til PDF-er der teksten kan søkes og kopieres. <strong>Forhåndsvisning</strong> sier hvor mange sider som ikke har tekst; <strong>Gjør de avmerkede søkbare</strong> lager ved siden av hver en ny fil som slutter på «_ocr». Sidenes utseende endres ikke, og originalene blir. Med <strong>også bilder (JPG, PNG, TIFF)</strong> blir hvert bilde av et dokument til en PDF.</p>
+      <p>Teksten leses av Tesseract på datamaskinen din: dokumentene går ikke ut på nettet. Tesseract og, for PDF-er, Ghostscript trengs: mangler de, installerer delen dem. Velg <strong>Dokumentenes språk</strong>; første gang lastes filen for språket ned fra GitHub.</p>
+      <h2 id="s29">Programmer</h2>
       <p>Installerer programmene du bruker, i én omgang, for eksempel på en nyoppsatt datamaskin. Du skriver listen én gang: <strong>Åpne listen</strong> åpner listefilen (og lager den hvis den mangler), <strong>Last inn på nytt</strong> leser den på nytt. I starten er listen tom.</p>
       <ul><li>Windows: winget brukes. Listen ligger ved siden av programmet, og hver oppføring trenger winget-ID-en, som du finner med kommandoen winget search fulgt av navnet. Windows ber om administratorrettigheter bare én gang. Hvis winget mangler, prøver programmet å installere det fra Microsoft. Programmer som allerede er installert, blir hoppet over;</li><li>Linux: apt (Ubuntu, Debian og avledede), dnf (Fedora), zypper (openSUSE) eller pacman (Arch og avledede). Passordet spørres om med pkexec, som må være installert;</li><li>macOS: Homebrew, som må være installert (brew.sh). Det spør ikke om passordet.</li></ul>
       <p><strong>Test (installerer ikke)</strong> viser hva det ville gjøre, uten å installere noe. <strong>Installer de avmerkede</strong> installerer. <strong>Søk etter oppdateringer</strong> og <strong>Oppdater de avmerkede</strong> oppdaterer programmene i listen. På Arch omfatter oppdateringen alltid hele systemet på én gang, og programmet advarer om det.</p>
-      <h2 id="s24">Installerte programmer</h2>
+      <h2 id="s30">Installerte programmer</h2>
       <p>Viser programmene som er installert på datamaskinen, med den nåværende versjonen og den tilgjengelige: med winget i Windows, apt, dnf, zypper eller pacman i Linux (med apt bare pakker installert manuelt), Homebrew på Mac. Kontrollen starter av seg selv første gang du åpner seksjonen; <strong>Se etter oppdateringer</strong> kjører den på nytt.</p>
       <p><strong>Søk</strong> filtrerer etter navn eller ID, <strong>Bare med oppdateringer</strong> skjuler de andre. <strong>Oppdater de avmerkede</strong> oppdaterer de valgte; <strong>Oppdater alle</strong> oppdaterer alt som har en ny versjon. I Windows åpnes oppdateringen i et eget vindu. Til slutt leses listen på nytt.</p>
       <p><strong>Avinstaller de avmerkede</strong> fjerner de avmerkede programmene fra datamaskinen, også de uten oppdateringer, etter et spørsmål med listen. På Windows åpnes avinstallasjonen i det separate vinduet, og noen programmer stiller egne spørsmål. På Linux med apt gjøres det først en prøvekjøring, og spørsmålet sier også hvilke andre pakker som ville forsvinne fordi de trenger de avmerkede; pacman og Homebrew nekter av seg selv hvis et annet program trenger det.</p>
       <p>En rad med en ny versjon, men en usikker ID (winget forkorter den noen ganger), kan ikke merkes av: den oppdateres bare med <strong>Oppdater alle</strong>.</p>
-      <h2 id="s25">Logg</h2>
+      <h2 id="s31">Nettverk</h2>
+      <p>Øverst hvor mye du laster ned og opp akkurat nå, med grafen for de to siste minuttene. Nedenfor, for hvert nettverkskort: adresser, ruter, DNS og trafikk siden datamaskinen ble slått på. <strong>Tilkoblede programmer</strong> viser hvilke programmer som har åpne forbindelser til internett, og med hvem.</p>
+      <p><strong>Test hastigheten</strong> måler forsinkelse, nedlasting og opplasting med speed.cloudflare.com. Den starter bare hvis du sier ja, og kan bruke opptil 500 MB: vær forsiktig med mobildata. Alt annet leses fra datamaskinen, uten å gå ut på nettet.</p>
+      <h2 id="s32">Diskenes helse</h2>
+      <p><strong>Hurtigsjekk</strong> spør diskene om de har det bra. <strong>Full sjekk</strong> legger til temperatur, slitasje, timer og feil, og til det ber systemet om administratorens tillatelse. Er en disk i fare, kopier de viktige filene et annet sted med en gang.</p>
+      <p>På Linux og macOS trengs smartmontools, som delen installerer. Noen USB-disker oppgir ingenting om seg selv. Fra kommandolinjen: <code>organizer dischi</code>.</p>
+      <h2 id="s33">Midlertidig og hurtigminne</h2>
+      <p><strong>Se hvor mye de tar</strong> veier de midlertidige filene, nettleserbufferne og systemets, og sier for hver hva som skjer hvis du fjerner den. <strong>Rydd de avmerkede</strong> sletter dem for godt, uten om Papirkurven. Nye filer og filer i bruk blir; dokumenter, passord, historikk og favoritter røres ikke.</p>
+      <h2 id="s34">Programmer ved oppstart</h2>
+      <p>Viser det som starter av seg selv når du slår på datamaskinen, og hvor det starter fra. <strong>Slå av de avmerkede</strong> stopper det, <strong>Slå på de avmerkede</strong> setter det på igjen: oppføringen blir stående, ingenting avinstalleres. Oppføringene for alle brukere kan bare endres av administratoren, fra systeminnstillingene.</p>
+      <h2 id="s35">Låste filer</h2>
+      <p>Når systemet sier at en fil er i bruk, velger du filen eller mappen og trykker på <strong>Hvem bruker den?</strong>: du ser programmene som holder den åpen. <strong>Be dem lukke</strong> lukker dem uten å tvinge. På Windows spør de deg selv hvis de har ulagret arbeid; på Linux og macOS lukkes de med en gang: lagre først. Systemets programmer lades i fred.</p>
+      <h2 id="s36">Flytting av PC</h2>
+      <p>Trykk på den gamle datamaskinen på <strong>Lagre programlisten...</strong> og kopier filen til en minnepinne. Trykk på den nye på <strong>Åpne en liste...</strong>: programmene som mangler, er avmerket, <strong>Installer de avmerkede</strong> installerer dem alle med winget, Homebrew eller pakkebehandleren i Linux.</p>
+      <p>Programmer som er installert manuelt, og som pakkebehandleren ikke kjenner, vises for seg. Listen gjelder mellom datamaskiner med samme pakkebehandler; den inneholder bare navn og versjoner, ikke programmenes data.</p>
+      <h2 id="s37">PC-spesifikasjoner</h2>
+      <p>Viser system, prosessor, minne, hovedkort, skjermkort og disker. <strong>Kopier alt</strong> legger det på utklippstavlen, klart til å limes inn når du ber om hjelp. Datamaskinens navn, serienumre og adresser utelates.</p>
+      <h2 id="s38">Logg</h2>
       <p>Her er listen over det Master Organizer har gjort med filene dine, nyeste først: navneendringer, flyttinger, tagger, filer sendt til Papirkurven. Kopier, permanente slettinger, arkiver som er laget eller pakket ut, og konverterte filer er ikke med: disse kan ikke angres herfra.</p>
       <ul><li><strong>Angre den valgte</strong> setter filene i en rad tilbake slik de var: navneendringer og flyttinger reverseres, også bytter og kjeder av navn, uten noen gang å skrive over en fil. Hvis en fil er forsvunnet eller plassen dens er tatt, blir den hoppet over, og du kan prøve igjen senere; raden blir «angret» først når alt er tilbake på plass;</li><li><strong>Kjøringens filer i Papirkurven...</strong> åpner listen over filer som en jobb sendte til Papirkurven; <strong>Sett de valgte tilbake der de var</strong> legger dem tilbake på plass, også bare noen av dem, aldri oppå en eksisterende fil;</li><li><strong>Oppdater</strong> leser listen på nytt, <strong>Åpne loggmappen</strong> åpner mappen der den er lagret.</li></ul>
-      <h2 id="s26">Innstillinger</h2>
+      <h2 id="s39">Innstillinger</h2>
       <ul><li><strong>Språk</strong>: automatisk (systemets språk) eller ett av de 27 språkene. Trer i kraft fra neste oppstart;</li><li><strong>Utseende</strong>: Flytende glass (standard), Klassisk, Hav, Solnedgang, Skog, Lavendel, Høy kontrast. Høy kontrast bruker helt svart og hvitt og kraftige kanter, for personer med nedsatt syn. Lyst eller mørkt endres med knappen nederst til høyre; i starten følges systemets tema;</li><li><strong>Størrelse</strong>: større eller mindre tekst og knapper, fra 80 % til 175 %;</li><li><strong>Ved oppstart</strong>: <strong>husker de siste verdiene i hver seksjon</strong> (på som standard) setter feltene tilbake slik de var da du lukket; <strong>Glem de lagrede verdiene</strong> sletter dem, men beholder forhåndsinnstillinger og profiler;</li><li><strong>Varsler</strong>: <strong>varsle når en lang jobb er ferdig (med vinduet i bakgrunnen)</strong>, av som standard;</li><li><strong>Sky</strong>: <strong>ikke les filer som bare finnes i skyen (OneDrive, iCloud...): lesing laster dem ned</strong>, på som standard (se nedenfor);</li><li><strong>Versjon</strong>: <strong>varsler når en ny versjon kommer</strong> og <strong>Kontroller nå</strong>;</li><li><strong>Utforsker</strong>, bare Windows: oppføringen «Åpne med Master Organizer» i mappemenyen (høyreklikk);</li><li><strong>Profiler</strong>: <strong>Lagre alle seksjoner som profil...</strong> husker feltene i alle seksjonene samlet under et navn; <strong>Last inn</strong> setter dem tilbake, <strong>Fjern</strong> sletter den valgte profilen.</li></ul>
       <p>Filer som bare finnes i skyen: med OneDrive (Filer ved behov), iCloud Drive og lignende tjenester ligger bare filnavnet på disken, og når innholdet leses, lastes filen ned, noen ganger flere gigabyte. Med valget på hopper seksjonene som leser innhold (kontrollsummer, integritet, duplikater, tagger, bilder, arkiver, forhåndsvisninger), over disse filene og sier hvor mange de hoppet over. Gi nytt navn, Flytt, Opprydding, Plass og Analyse leser ikke innhold og behandler dem som de andre. Gjenkjenningen virker i Windows og på Mac; i Linux finnes det ingen felles måte å gjenkjenne dem på.</p>
-      <h2 id="s27">Sikkerhet og data</h2>
+      <h2 id="s40">Sikkerhet og data</h2>
       <p>Regler som gjelder i alle seksjoner:</p>
       <ul><li>først forhåndsvisning: ingenting røres før du trykker knappen som kjører, og bekrefter;</li><li>aldri overskrive: hvis et navn allerede er tatt, blir filen «navn (2)»;</li><li>fjernede filer går vanligvis til systemets papirkurv (på Mac papirkurven i Finder, i Linux skrivebordets papirkurv), der en fil også kan gjenopprettes via Loggen. Der knappen <strong>Slett de avmerkede for godt</strong> finnes, går filen ikke via Papirkurven og kan ikke gjenopprettes, heller ikke fra Loggen;</li><li>navneendringer, flyttinger og tagger kan angres fra Loggen.</li></ul>
       <p>Hvor programmets data lagres (innstillinger, forhåndsinnstillinger, profiler, TMDB-nøkkel i filen settings.json; Loggen i mappen history; resultatene av planlagte kontroller):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>bærbar versjon for Windows: data-mappen ved siden av .exe-filen;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME).</li></ul>
       <p>Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, høyst én gang om dagen, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.</p>
+      <p>Alltid og bare på din forespørsel går også hastighetstesten (speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din.</p>
       <p>Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.</p>
       <p>Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere.</p>
-      <h2 id="s28">Kommandolinje og snarveier</h2>
+      <h2 id="s41">Kommandolinje og snarveier</h2>
       <p>Tastatursnarveier:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (på Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): søk etter en seksjon; <kbd>Enter</kbd> åpner den første som blir funnet, <kbd>Esc</kbd> lukker;</li><li>i menyen til venstre flytter pil opp og pil ned til neste oppføring, <kbd>Enter</kbd> eller <kbd>Space</kbd> åpner den; <kbd>Tab</kbd> flytter fra én kontroll til den neste.</li></ul>
       <p>Når Master Organizer startes med argumenter, arbeider det uten vindu, med de samme funksjonene. Uten --applica viser det bare forhåndsvisningen og rører ingenting; det som fjernes, går alltid til Papirkurven; <kbd>Ctrl</kbd>+<kbd>C</kbd> stopper jobben og beholder det delvise resultatet. --help viser kommandoene, --version viser versjonen, --json gir utdata i JSON. Avslutningskoder: 0 alt i orden, 1 feil under jobben, 2 feil kommando.</p>
       <p>Kommandoer: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Hver kommando har sin egen --help. Kommandoen apri fulgt av en mappe åpner i stedet vinduet, allerede på den mappen.</p>
+      <p>Andre kommandoer: <code>rapporto</code> etterfulgt av en mappe (hvor mye den veier og hva som har vokst), <code>scadenze</code> (de utløpte filene etter reglene dine; med --applica går de til Papirkurven), <code>dischi</code> (diskenes helse).</p>
       <p>I Windows skriver programmet til terminalen du startet det fra.</p>
-      <h2 id="s29">Eksterne programmer</h2>
+      <h2 id="s42">Eksterne programmer</h2>
       <p>Noen jobber bruker programmer laget av andre. De er ikke med i Master Organizer: det finner dem hvis de allerede finnes på datamaskinen, eller installerer dem når du ber om det, fra knappen i seksjonen som bruker dem. Før installasjonen viser programmet hva det vil gjøre, og ber om bekreftelse. Knappene <strong>Fjern</strong> fjerner bare kopier som er installert av Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): konverterer video og lyd. I Windows og Linux laster <strong>Installer FFmpeg</strong> ned GPL-utgaven av BtbN/FFmpeg-Builds fra GitHub, kontrollerer SHA-256-kontrollsummen og legger den i programmets data; på Mac bruker den Homebrew. En FFmpeg som allerede finnes på systemet, virker også. <strong>Se etter oppdateringer selv én gang om dagen</strong> gjelder den som er installert av Master Organizer;</li><li>ab-av1 (MIT): automatisk kvalitet med VMAF og søket etter maksimal størrelse. I Windows og Linux (64-biters Intel/AMD) lastes det ned fra GitHub med SHA-256-kontroll; på Mac og på ARM-datamaskiner installeres det med Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge for «MKV uten omkoding». winget i Windows, Homebrew på Mac, apt, dnf, zypper eller pacman i Linux. Knappen vises med det formatet;</li><li>7-Zip (LGPL-2.1 + unRAR): åpner 7z og rar i Arkiver. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) eller pacman (p7zip);</li><li>WinRAR / UnRAR (proprietær): åpner rar-filer når 7-Zip mangler. winget i Windows, Homebrew på Mac; ikke i Linux;</li><li>Ghostscript (AGPL-3.0): komprimerer PDF-filer. winget, Homebrew, apt, dnf, zypper eller pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): brukes for plater og lyd-CD-er.</li></ul>
+      <p>Søkbare PDF-er bruker Tesseract (Apache 2.0-lisens); Diskenes helse bruker på Linux og macOS smartmontools (GPL). De installeres fra sine deler, bare hvis du ber om det.</p>
       <p>På macOS kreves Homebrew: hvis det mangler, sier programmet fra (det installeres fra brew.sh). I Linux ber installasjonen om passordet med pkexec. Listen med lisensene finnes også i <strong>Informasjon og lisens</strong>, under <strong>Tredjepartsprogrammer og lisenser</strong>.</p>
-      <h2 id="s30">Vanlige problemer</h2>
+      <h2 id="s43">Vanlige problemer</h2>
       <ul><li>En seksjon sier at den hoppet over noen filer som bare finnes i skyen: det er filer fra OneDrive, iCloud eller lignende som ikke er lastet ned ennå. Last dem ned først, eller slå av valget i Innstillinger, med kunnskap om at lesing laster dem ned.</li><li>Språket endres ikke: det trer i kraft fra neste oppstart av programmet.</li><li>Et arkiv vises som «skadet eller passordbeskyttet»: passordbeskyttede arkiver åpnes ikke. 7z og rar trenger 7-Zip (eller WinRAR for rar).</li><li>Konverter video stopper med en feil ved AV1: FFmpeg-utgaven som brukes, har ikke SVT-AV1-koderen. Installer FFmpeg fra knappen i seksjonen.</li><li>«Maksimal størrelse for liten for denne filen»: velg en høyere prosentandel eller flere GB. Maksimal størrelse krever også at FFmpeg kan lese filens varighet.</li><li>En fil går ikke til Papirkurven i Windows fordi stien er for lang: forkort mappenavnene (seksjonen Problematiske navn finner dem).</li><li>HEIC-bilder vises ikke i Bilder: dette formatet kan ikke leses foreløpig.</li><li>I Linux sier Programmer at pkexec mangler: installer pakken polkit (pkexec). I Linux uten systemd kan Planlegg ikke registrere kontrollen: bruk cron med kommandoen den foreslår.</li><li>På Mac sier en installasjonsknapp «Homebrew kreves»: installer Homebrew fra brew.sh og prøv igjen.</li><li>En seksjon viser «feil» i stedet for innholdet sitt: velg den på nytt fra menyen for å prøve igjen, og hvis problemet vedvarer, rapporter det.</li></ul>
-      <h2 id="s31">Rapporter et problem</h2>
+      <h2 id="s44">Rapporter et problem</h2>
       <p>I <strong>Informasjon og lisens</strong> (nederst til høyre) finnes <strong>Kopier informasjon til rapporten</strong> og lenken <strong>Rapporter et problem</strong>, som åpner prosjektets side for saker på GitHub. Programmet sender ingenting av seg selv: du kopierer teksten og limer den inn i rapporten.</p>
       <p>Den kopierte teksten inneholder:</p>
       <ul><li>versjonen av Master Organizer, system og arkitektur;</li><li>språk, utseende og tema;</li><li>om det er den bærbare eller den installerte versjonen;</li><li>om FFmpeg, Ghostscript og 7-Zip ble funnet (på Mac også Homebrew);</li><li>seksjonsfeilene i denne økten.</li></ul>
@@ -287,7 +339,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.15.2 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.16.0 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
     <p>Fri programvare levert «som den er», uten garanti. Ingen tilknytning til Microsoft, Linux-distribusjoner eller de nevnte datakildene; varemerker tilhører sine eiere.</p>
     <p><a href="/no/docs.html">Dokumentasjon</a> · <a href="/no/privacy.html">Personvern og informasjonskapsler</a> · <a href="/no/legal.html">Juridisk informasjon</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

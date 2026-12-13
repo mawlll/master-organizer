@@ -22,6 +22,7 @@ strumenti/lingue/_numerate.json
 # Rust
 rust/target/
 rust/target-*/
+rust/t/
 **/target/
 **/target-*/
 rust/lingue/_delta*.json

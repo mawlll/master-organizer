@@ -82,28 +82,41 @@
         <li><a href="#s7">Integridade</a></li>
         <li><a href="#s8">Impressões digitais</a></li>
         <li><a href="#s9">Arquivos</a></li>
-        <li><a href="#s10">Nomes problemáticos</a></li>
-        <li><a href="#s11">Comparação</a></li>
-        <li><a href="#s12">Espaço</a></li>
-        <li><a href="#s13">Disco</a></li>
-        <li><a href="#s14">Análise</a></li>
-        <li><a href="#s15">Observar</a></li>
-        <li><a href="#s16">Agendar</a></li>
-        <li><a href="#s17">Multimédia</a></li>
-        <li><a href="#s18">Etiquetas</a></li>
-        <li><a href="#s19">Imagens</a></li>
-        <li><a href="#s20">Converter vídeos</a></li>
-        <li><a href="#s21">Converter áudio</a></li>
-        <li><a href="#s22">PDF e banda desenhada</a></li>
-        <li><a href="#s23">Programas</a></li>
-        <li><a href="#s24">Programas instalados</a></li>
-        <li><a href="#s25">Registo</a></li>
-        <li><a href="#s26">Definições</a></li>
-        <li><a href="#s27">Segurança e dados</a></li>
-        <li><a href="#s28">Linha de comandos e atalhos</a></li>
-        <li><a href="#s29">Programas externos</a></li>
-        <li><a href="#s30">Problemas frequentes</a></li>
-        <li><a href="#s31">Comunicar um problema</a></li>
+        <li><a href="#s10">Pasta protegida</a></li>
+        <li><a href="#s11">Nomes problemáticos</a></li>
+        <li><a href="#s12">Comparação</a></li>
+        <li><a href="#s13">Espaço</a></li>
+        <li><a href="#s14">Disco</a></li>
+        <li><a href="#s15">Análise</a></li>
+        <li><a href="#s16">Observar</a></li>
+        <li><a href="#s17">Prazos</a></li>
+        <li><a href="#s18">Agendar</a></li>
+        <li><a href="#s19">Relatório mensal</a></li>
+        <li><a href="#s20">Multimédia</a></li>
+        <li><a href="#s21">Etiquetas</a></li>
+        <li><a href="#s22">Biblioteca de música</a></li>
+        <li><a href="#s23">Imagens</a></li>
+        <li><a href="#s24">Marca de água</a></li>
+        <li><a href="#s25">Converter vídeos</a></li>
+        <li><a href="#s26">Converter áudio</a></li>
+        <li><a href="#s27">PDF e banda desenhada</a></li>
+        <li><a href="#s28">PDF pesquisáveis</a></li>
+        <li><a href="#s29">Programas</a></li>
+        <li><a href="#s30">Programas instalados</a></li>
+        <li><a href="#s31">Rede</a></li>
+        <li><a href="#s32">Saúde dos discos</a></li>
+        <li><a href="#s33">Temporários e caches</a></li>
+        <li><a href="#s34">Programas no arranque</a></li>
+        <li><a href="#s35">Ficheiros bloqueados</a></li>
+        <li><a href="#s36">Mudança de PC</a></li>
+        <li><a href="#s37">Ficha do PC</a></li>
+        <li><a href="#s38">Registo</a></li>
+        <li><a href="#s39">Definições</a></li>
+        <li><a href="#s40">Segurança e dados</a></li>
+        <li><a href="#s41">Linha de comandos e atalhos</a></li>
+        <li><a href="#s42">Programas externos</a></li>
+        <li><a href="#s43">Problemas frequentes</a></li>
+        <li><a href="#s44">Comunicar um problema</a></li>
         </ol>
       </nav>
       <h2 id="s1">Instalação e primeiro arranque</h2>
@@ -162,21 +175,25 @@
       <p>A linha por cima da tabela diz se o 7-Zip foi encontrado. Os botões <strong>Instalar 7-Zip</strong> ou <strong>Atualizar 7-Zip</strong> e <strong>Instalar WinRAR</strong> ou <strong>Atualizar WinRAR</strong> mostram o comando e pedem confirmação antes de o executar: winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux. No Linux não há WinRAR: o 7-Zip das distribuições já abre os rar.</p>
       <p><strong>Pré-visualização</strong> lê cada arquivo por completo e verifica o conteúdo; as linhas com problemas ficam bloqueadas. <strong>Executar nos assinalados</strong> extrai ou comprime. Com <strong>original para a Reciclagem, só se correr bem</strong>, os arquivos extraídos corretamente (ou as pastas comprimidas corretamente) vão para a Reciclagem e podem ser recuperados a partir do Registo; as pastas e os zip criados, no entanto, não podem ser anulados a partir do Registo.</p>
       <p>Regras de segurança: a extração vai para uma pasta temporária que só no fim recebe o nome verdadeiro; nada é escrito por cima de ficheiros existentes; os caminhos que sairiam da pasta de destino e as ligações são recusados ou saltados; se o conteúdo declarado, mais uma margem de 200 MB, não couber no espaço livre do disco, o arquivo não é extraído. Os arquivos com palavra-passe não abrem: aparecem como “estragado ou com palavra-passe”.</p>
-      <h2 id="s10">Nomes problemáticos</h2>
+      <h2 id="s10">Pasta protegida</h2>
+      <p>Escolha a <strong>Pasta</strong>, escreva a palavra-passe duas vezes (pelo menos 8 caracteres) e carregue em <strong>Proteger</strong>. Ao lado nasce um ficheiro .zip, cifrado com AES-256 e relido antes de lhe dizer que está bem. Com <strong>ocultar também os nomes dos ficheiros</strong> quem encontrar o ficheiro nem vê o que ele contém.</p>
+      <p>A palavra-passe não se guarda em lado nenhum: se se esquecer dela, os ficheiros não se recuperam. A pasta de origem fica onde está, a não ser que escolha enviá-la para a Reciclagem: enquanto a Reciclagem não for esvaziada, de lá ainda se lê.</p>
+      <p>Para a reabrir escolha o <strong>Ficheiro protegido</strong>, escreva a palavra-passe e carregue em <strong>Reabrir</strong>: os ficheiros voltam numa pasta nova ao lado.</p>
+      <h2 id="s11">Nomes problemáticos</h2>
       <p>Encontra nomes que dão problemas, sobretudo no Windows e com outros programas: caminho demasiado longo (260 carateres ou mais), nome que termina com um ponto ou um espaço, caráter não permitido no Windows, nome reservado do Windows, ficheiro vazio (0 bytes, com <strong>também os ficheiros vazios (0 bytes)</strong>), ligação que não aponta para nada.</p>
       <p>Prima <strong>Pesquisar</strong>, depois <strong>Corrigir os assinalados</strong>:</p>
       <ul><li>os carateres proibidos passam a “_”, os pontos e espaços finais são retirados, um nome reservado passa a “_NOME”;</li><li>os ficheiros vazios vão para a Reciclagem: as linhas deles não chegam assinaladas, é você que as assinala;</li><li>os caminhos demasiado longos e as ligações quebradas são apenas indicados.</li></ul>
       <p>Se o nome novo já estiver ocupado passa a “nome (2)”, nunca por cima de outro ficheiro. As mudanças de nome podem ser anuladas a partir do Registo, os ficheiros vazios podem ser recuperados da Reciclagem.</p>
-      <h2 id="s11">Comparação</h2>
+      <h2 id="s12">Comparação</h2>
       <p>Compara a <strong>Pasta A</strong> e a <strong>Pasta B</strong> ficheiro a ficheiro, por posição: o mesmo caminho dentro das duas pastas. Cada diferença é uma linha: “só em A”, “só em B” ou “diferente”. Em baixo vê quanto as duas pastas têm em comum.</p>
       <p>Dois ficheiros contam como iguais se tiverem a mesma dimensão e o mesmo início; com <strong>a fundo (lê tudo, lento)</strong> é comparado todo o conteúdo. <strong>só extensões</strong> limita a comparação.</p>
       <p>As linhas começam sem marca. Depois pode escolher:</p>
       <ul><li><strong>Copiar os assinalados para a outra pasta</strong>: os ficheiros “só em A” vão para B e os “só em B” vão para A. Os ficheiros “diferente” são ignorados, um ficheiro que já lá está não é substituído, nada é apagado;</li><li><strong>Espelho: tornar B igual a A (assinalados)</strong>: copia para B o que falta; nos ficheiros “diferente” a versão de A substitui a de B, e a antiga de B vai para a Reciclagem; os ficheiros “só em B” vão para a Reciclagem. Em A não se mexe. Tudo o que sai de B pode ser recuperado a partir do Registo.</li></ul>
       <p>Se a comparação não ficou completa (parada, ou pastas que não se conseguem ler), o espelho não retira os ficheiros “só em B” e indica-o. No Windows e nas unidades FAT, “Foto.jpg” e “foto.jpg” são o mesmo ficheiro.</p>
-      <h2 id="s12">Espaço</h2>
+      <h2 id="s13">Espaço</h2>
       <p>Mostra para onde vai o espaço. <strong>Medir</strong> calcula a dimensão de cada subpasta (os ficheiros soltos na própria pasta são a entrada “(ficheiros aqui)”) e desenha um mapa de blocos, com blocos maiores para as pastas mais pesadas. Um duplo clique num bloco entra nessa subpasta, <strong>Pasta superior</strong> volta para cima.</p>
       <p>Por baixo da tabela das pastas estão os 100 maiores ficheiros. Só estes podem ser assinalados (nenhum chega assinalado), para os enviar para a Reciclagem com <strong>Enviar os ficheiros assinalados para a Reciclagem</strong> (podem ser recuperados a partir do Registo) ou para os retirar com <strong>Eliminar para sempre os assinalados</strong>. No Windows, um caminho muito longo (259 carateres ou mais) não pode ir para a Reciclagem.</p>
-      <h2 id="s13">Disco</h2>
+      <h2 id="s14">Disco</h2>
       <p>Analisa um disco inteiro, ou uma pasta, ficheiro a ficheiro. Em cima há um quadro para cada disco do computador, com o espaço livre e uma barra do ocupado: um clique no quadro analisa todo esse disco. Para uma só pasta, escreva-a no campo <strong>Pasta</strong> e prima <strong>Analisar</strong>. A leitura usa vários processadores ao mesmo tempo: num disco com milhões de ficheiros demora algumas dezenas de segundos. <strong>Parar</strong> interrompe-a, e os tamanhos contam então só o que já foi lido.</p>
       <p>O mapa de mosaicos mostra cada ficheiro como um retângulo tão grande quanto o seu tamanho, colorido segundo a extensão; as pastas abrem-se lá dentro, enquanto houver espaço para as desenhar. Ao passar sobre um bloco veem-se o caminho e o tamanho. Um clique escolhe o item, um duplo clique entra na pasta; o caminho por cima do mapa e <strong>Pasta superior</strong> levam para trás.</p>
       <p>Por baixo do mapa há três listas:</p>
@@ -184,22 +201,28 @@
       <p>Para não encher a memória, de cada pasta só os 24 ficheiros maiores ficam como itens à parte; os outros tornam-se um único item, «N ficheiros mais pequenos», a cinzento. Os tamanhos das pastas contam sempre tudo.</p>
       <p>Com o item escolhido: <strong>Abrir a pasta</strong> abre-a no gestor de ficheiros (para um ficheiro, a pasta que o contém); <strong>Enviar para a Reciclagem</strong> envia para a Reciclagem o ficheiro ou a pasta inteira, depois de uma pergunta que diz quanto pesa, e recupera-se a partir do Registo; <strong>Eliminar para sempre</strong> vale só para os ficheiros. A raiz de um disco, a pasta do utilizador e as do sistema (Windows, Programas, /usr e semelhantes) não se apagam daqui. Depois de uma eliminação os tamanhos atualizam-se sem voltar a ler o disco.</p>
       <p>Não se entra nos atalhos nem nas junções, que fariam contar duas vezes o mesmo espaço; no Linux e no Mac também não noutros discos montados dentro da pasta. As pastas que não se podem ler por causa das permissões são contadas e indicadas no fim.</p>
-      <h2 id="s14">Análise</h2>
+      <h2 id="s15">Análise</h2>
       <p>Mostra o que ocupa espaço numa pasta: para cada extensão, quantos ficheiros há e quanto pesam, do mais pesado para o mais leve, e depois os 50 maiores ficheiros. Prima <strong>Analisar</strong>. É só de leitura: não mexe em nenhum ficheiro.</p>
       <p><strong>Exportar CSV</strong> guarda o resultado num ficheiro CSV (nome sugerido analysis_AAAAMMDD.csv), para abrir com uma folha de cálculo.</p>
-      <h2 id="s15">Observar</h2>
+      <h2 id="s16">Observar</h2>
       <p>Vigia uma pasta (por exemplo Transferências) e arruma os ficheiros novos que chegam. Escolha a <strong>Pasta a observar</strong>, a pasta <strong>Arrumar em</strong> e <strong>Como</strong>: por extensão, de A a Z, todos numa pasta, por data de captura. <strong>só extensões</strong> limita os tipos de ficheiro.</p>
       <p>Duas formas de trabalhar:</p>
       <ul><li><strong>avise-me e espero o meu OK</strong>: os ficheiros novos acumulam-se na tabela e é você que os move com <strong>Mover os assinalados</strong>;</li><li><strong>move sozinho (anula-se a partir do Registo)</strong>: cada ficheiro novo é movido sem perguntar. Ao iniciar, o programa pede confirmação.</li></ul>
       <p><strong>Iniciar / Parar</strong> liga e desliga a observação. <strong>verificar a cada (s)</strong> é quantos segundos passam entre uma olhadela à pasta e a seguinte (10 por predefinição). <strong>ficheiro parado há (s)</strong> é quantos segundos um ficheiro tem de ficar sem mudanças antes de contar como terminado (10 por predefinição); no Windows também não pode estar aberto para escrita por outro programa.</p>
       <p>O que fica de fora: os ficheiros que já lá estavam quando liga a observação, as subpastas, as transferências em curso (.part, .crdownload, .tmp e semelhantes), os ficheiros que começam por “~$” ou por um ponto, as ligações e, no Windows, os ficheiros ocultos ou de sistema. No máximo 50 ficheiros por ronda. Se o nome já estiver ocupado, o ficheiro chega como “nome (2)”.</p>
       <p>A observação só funciona enquanto o Master Organizer está aberto (mesmo que esteja a usar outra secção). Com o programa fechado não acontece nada: para verificações com o programa fechado existe Agendar.</p>
-      <h2 id="s16">Agendar</h2>
+      <h2 id="s17">Prazos</h2>
+      <p>Uma regra diz: nesta pasta, os ficheiros mais antigos do que tantos dias vão para a Reciclagem. Pode limitá-la a algumas extensões. Conta a data mais recente entre criação e modificação, por isso um ficheiro acabado de transferir nunca expira logo.</p>
+      <p><strong>Ver o que expirou</strong> mostra a lista e decide você. Com <strong>todos os dias sozinha</strong> a regra corre uma vez por dia enquanto o Master Organizer estiver aberto, também na área de notificação; se encontrar mais de 500 ficheiros, pára e espera por si. Anula-se a partir do Registo. Na linha de comandos: <code>organizer scadenze</code>.</p>
+      <h2 id="s18">Agendar</h2>
       <p>Executa uma verificação todos os dias a uma hora fixa, mesmo com o programa fechado. Escolha a <strong>Verificação</strong> (duplicados por conteúdo, fotografias semelhantes, ficheiros danificados (verificação rápida), dimensão das pastas, análise por extensão), a <strong>Pasta</strong> e a hora em <strong>todos os dias às</strong> (formato de 24 horas HH:MM, 03:00 por predefinição), depois <strong>Adicionar</strong>.</p>
       <p>Um agendamento só produz uma pré-visualização: nunca apaga nem move nada. <strong>Ver o último resultado</strong> mostra o que encontrou da última vez; para agir, abra a secção correspondente e confirme você mesmo. <strong>Executar agora</strong> inicia a verificação de imediato, <strong>Retirar</strong> apaga-a.</p>
       <p>Onde o agendamento fica registado:</p>
       <ul><li>Windows: Agendador de Tarefas, na pasta Organizer;</li><li>Linux: um temporizador systemd do utilizador (se o computador estava desligado à hora marcada, a verificação começa assim que possível). Sem systemd, o programa indica-o e sugere usar o cron;</li><li>macOS: um agente launchd do utilizador.</li></ul>
-      <h2 id="s17">Multimédia</h2>
+      <h2 id="s19">Relatório mensal</h2>
+      <p><strong>Fazer o relatório</strong> pesa a pasta escolhida e diz o que cresceu em relação a cerca de um mês antes, quanto espaço resta nos discos, quanto se pode libertar e quais são os maiores ficheiros. Só lê; <strong>Guardar num ficheiro...</strong> guarda-o como texto.</p>
+      <p>O primeiro relatório serve de comparação para os seguintes. Para o fazer sozinho use Agendar, ou <code>organizer rapporto</code> seguido da pasta.</p>
+      <h2 id="s20">Multimédia</h2>
       <p>Arruma coleções de filmes e séries, música, audiolivros, livros, banda desenhada e manga, fotografias. Escolha <strong>O quê</strong>, a <strong>ação</strong> e a <strong>Pasta</strong>, prima <strong>Pré-visualização</strong>, depois <strong>Executar os assinalados</strong>.</p>
       <p><strong>arrumar em pastas</strong> move os ficheiros para a estrutura usada pelos servidores multimédia (Jellyfin, Emby, Plex, Audiobookshelf, Komga), dentro da pasta <strong>Arrumar em (vazio = aqui)</strong>, que tem de estar na mesma unidade. Título, ano e episódio são lidos do nome do ficheiro e do ficheiro .nfo ao lado, não da internet. Exemplos:</p>
       <ul><li>filmes: Título (Ano)/Título (Ano).mkv;</li><li>séries: Título (Ano)/Season 01/Título - S01E02.mkv;</li><li>música: Artista/Álbum (Ano)/01 - Título.mp3 (precisa das etiquetas de artista e álbum);</li><li>audiolivros: Autor/Título; livros: Autor/Título/Título - Autor.epub;</li><li>banda desenhada: Série/Série #001.cbz; fotografias: ano e data.</li></ul>
@@ -208,17 +231,23 @@
       <ul><li>filmes e séries: TMDB. Precisa de uma chave gratuita, a pedir em themoviedb.org e a introduzir no campo <strong>chave TMDB</strong>; <strong>idioma</strong> escolhe entre it-IT e en-US. Escreve ficheiros .nfo, cartaz e fundo;</li><li>música: MusicBrainz e Cover Art Archive (album.nfo e cover.jpg, só se a pasta ainda não tiver uma capa);</li><li>livros e audiolivros: Open Library (ficheiro de informação .opf e capa);</li><li>banda desenhada e manga: AniList. Os dados vão para o ficheiro ComicInfo.xml dentro do .cbz: é criado um arquivo novo verificado e o original vai para a Reciclagem;</li><li>fotografias: nenhum dado da internet.</li></ul>
       <p>Os serviços online só recebem o título procurado (e o autor ou o ano, quando necessário) e o seu endereço IP.</p>
       <p><strong>verificação da coleção</strong> lista o que falta, números saltados e duplicados; <strong>informações técnicas</strong> mostra duração, formato, resolução, páginas. Nenhum dos dois muda nada. <strong>Guardar lista CSV</strong> guarda a tabela.</p>
-      <h2 id="s18">Etiquetas</h2>
+      <h2 id="s21">Etiquetas</h2>
       <p>Escreve as etiquetas de muitos ficheiros de uma vez: ficheiros áudio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, e os metadados dos ficheiros PDF e EPUB. Não procura nada online.</p>
       <p>Prima <strong>Ler a pasta</strong> para ver as etiquetas atuais. <strong>Carregar o selecionado nos campos</strong> copia para os campos as etiquetas da linha escolhida. A <strong>Operação</strong> é uma destas:</p>
       <ul><li><strong>escreva os campos acima</strong>: Título, Artista, Álbum, Artista do álbum, Ano, Faixa, Número do disco, Género, Compositor, Comentário. Um campo vazio não muda nada; para apagar uma etiqueta escreva &lt;vuoto&gt;. Nos PDF aplicam-se título, artista (autor), comentário (assunto) e género (palavras-chave); nos EPUB também o ano;</li><li><strong>pelo nome do ficheiro</strong>: obtém as etiquetas a partir do nome seguindo o <strong>modelo</strong>, {artist} - {title} por predefinição;</li><li><strong>numera as faixas</strong>: numera os ficheiros de cada pasta pela ordem do nome, a partir do <strong>primeiro número</strong>, com <strong>com total (3/12)</strong> se também quiser o total.</li></ul>
       <p><strong>Capa</strong> com <strong>Escolher imagem...</strong> coloca uma imagem JPG ou PNG (10 MB no máximo) nos ficheiros mp3, flac, ogg, opus, m4a e m4b.</p>
       <p>Prima <strong>Pré-visualização</strong> para ver cada alteração (valor antigo e novo), depois <strong>Executar os assinalados</strong>. Se mudar os campos depois da pré-visualização, tem de a fazer de novo. Cada ficheiro áudio é editado numa cópia, verificado, e depois substitui o original; se algo não bater certo, o original fica como estava. Para PDF e EPUB é guardada uma cópia completa nos dados do programa. Tudo pode ser anulado a partir do Registo, se o ficheiro não tiver mudado entretanto.</p>
-      <h2 id="s19">Imagens</h2>
+      <h2 id="s22">Biblioteca de música</h2>
+      <p><strong>Verificar as músicas</strong> lista as que não têm artista, álbum, título, faixa, ano ou capa, e diz com que as completaria: as outras músicas da pasta, o nome dos ficheiros e, se deixar a marca, o MusicBrainz e o Cover Art Archive (recebem artista, álbum e o seu endereço IP). <strong>Completar os assinalados</strong> só preenche os campos vazios.</p>
+      <p><strong>Reordenar por artista e álbum...</strong> mostra onde iriam as músicas e, se disser que sim, move-as para pastas Artista/Álbum. Tudo se anula a partir do Registo.</p>
+      <h2 id="s23">Imagens</h2>
       <p>Muda o formato e a dimensão das imagens e retira os dados ocultos. Lê JPG, PNG, WebP, BMP, TIFF e GIF; escreve JPG, PNG e WebP. Os ficheiros HEIC não podem ser lidos por agora.</p>
       <ul><li><strong>formato</strong>: mesmo formato, JPG, PNG, WebP. A transparência passa a fundo branco em JPG;</li><li><strong>lado maior máximo (píxeis, vazio = não reduzir)</strong>: reduz, nunca aumenta;</li><li><strong>qualidade</strong>: de 30 a 100, 90 por predefinição;</li><li>dados da fotografia: <strong>manter os dados da fotografia</strong>, <strong>retirar a localização (GPS)</strong> ou <strong>retirar todos os dados ocultos</strong> (EXIF, XMP, IPTC e comentários; a orientação fica). Retirar dados de um JPG não o volta a comprimir: a imagem fica idêntica;</li><li><strong>resultado</strong>: <strong>ficheiro novo ao lado do original</strong> ou <strong>substituir (original na Reciclagem)</strong>.</li></ul>
       <p>Prima <strong>Pré-visualização</strong>, depois <strong>Executar nos assinalados</strong>. O ficheiro novo nunca fica com o nome de um ficheiro existente (passa a “nome (2)”). Com “substituir”, o original vai para a Reciclagem só depois de o ficheiro novo ter sido escrito e verificado. As imagens animadas, as imagens de 16 bits, os ficheiros com várias imagens dentro e as imagens que já estão como pedido são saltados, com o motivo.</p>
-      <h2 id="s20">Converter vídeos</h2>
+      <h2 id="s24">Marca de água</h2>
+      <p>Coloca um texto ou um logótipo em fotografias e PDF. Carregue em <strong>Listar os ficheiros</strong>, escolha a marca, onde vai, quão transparente e quão larga é, depois <strong>Experimentar no primeiro</strong> para ver o resultado e <strong>Executar nos assinalados</strong> para os fazer todos.</p>
+      <p>Os ficheiros novos vão para a subpasta «com marca de água». No texto pode usar <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> e <code>{pagine}</code>. Nas fotografias novas não passam a localização nem outros dados ocultos; nos PDF o texto continua a ser texto.</p>
+      <h2 id="s25">Converter vídeos</h2>
       <p>Converte vídeos com o FFmpeg. No topo da secção está o estado do FFmpeg: se faltar, <strong>Instalar FFmpeg</strong> transfere-o e instala-o para o Master Organizer (ver Programas externos). Escolha a pasta, prima <strong>Procurar vídeos</strong>, assinale os ficheiros, depois <strong>Converter os assinalados</strong>. <strong>Pré-visualização</strong> mostra um fotograma, <strong>Abrir</strong> abre o vídeo no leitor do sistema, <strong>Info</strong> mostra faixas, codecs, débito e idiomas, prontos a copiar.</p>
       <p><strong>Formato</strong>:</p>
       <ul><li>MP4 (H.264): abre em todo o lado;</li><li>MP4 (H.265/HEVC): metade do espaço, mais lento;</li><li>MP4 (AV1): o mais pequeno, para leitores recentes;</li><li>WebM (VP9 + Opus): para a web;</li><li>MKV (H.264), que mantém todas as legendas;</li><li>MKV sem recodificar (rápido, mesma qualidade): copia vídeo, áudio e legendas tal como estão. Se o MKVToolNix estiver instalado, a cópia é feita pelo mkvmerge, que mantém capítulos, idiomas e legendas;</li><li>MP3 e M4A (AAC): só áudio;</li><li>GIF animado, sem áudio;</li><li>Blu-ray (pasta BDMV ou imagem ISO) e DVD-Video (pasta VIDEO_TS ou imagem ISO).</li></ul>
@@ -231,7 +260,7 @@
       <p><strong>Volume uniforme (EBU R128)</strong> leva o volume da primeira faixa áudio a um nível constante. <strong>NTSC (América, Japão) em vez de PAL</strong> aplica-se aos DVD.</p>
       <p>Discos: os DVD (VIDEO_TS) e os Blu-ray (BDMV) só são lidos sem proteção contra cópia; o Master Organizer não remove CSS nem AACS. Para criar um Blu-ray é preciso o tsMuxer (e no Linux, para a imagem ISO, o xorriso); para um DVD-Video é preciso o dvdauthor, no Linux e no Mac. Na caixa “CD e gravação” há <strong>Gravar</strong> para escrever uma imagem .iso.</p>
       <p>Onde ficam os ficheiros: na <strong>Pasta de destino (vazia = junto aos originais)</strong>. O ficheiro é escrito com um nome temporário e só recebe o nome verdadeiro quando o trabalho corre bem; se o nome já estiver ocupado passa a “nome (2)”. Os originais ficam onde estão; com <strong>Eliminar os originais após a conversão (vão para a Reciclagem)</strong> vão para a Reciclagem no fim da execução, só os convertidos corretamente. <strong>Parar</strong> descarta o ficheiro em curso; os terminados ficam. Uma conversão parada não recomeça do ponto onde ficou.</p>
-      <h2 id="s21">Converter áudio</h2>
+      <h2 id="s26">Converter áudio</h2>
       <p>Converte música e outros ficheiros áudio com o FFmpeg. Funciona como Converter vídeos: pasta, <strong>Procurar áudio</strong>, <strong>Converter os assinalados</strong>. Com <strong>também o áudio dos vídeos</strong> também é tirado o áudio dos ficheiros de vídeo; os ficheiros de vídeo ficam onde estão.</p>
       <p><strong>Formato</strong>:</p>
       <ul><li>MP3: abre em todo o lado;</li><li>M4A (AAC): telemóveis e Apple;</li><li>Opus: o mais pequeno com a mesma qualidade;</li><li>OGG (Vorbis);</li><li>FLAC: sem perdas, comprimido;</li><li>WAV: sem perdas, não comprimido (16 bits).</li></ul>
@@ -239,46 +268,69 @@
       <p>O <strong>Tamanho máximo</strong> também se aplica aqui (MP3, M4A, Opus, OGG): o débito é calculado a partir da duração de cada ficheiro para ficar dentro do limite, entre 32 e 320 kbit/s. <strong>Volume uniforme (EBU R128)</strong> leva todas as faixas ao mesmo volume.</p>
       <p>Na caixa “CD e gravação”: <strong>Importar CD áudio</strong> lê as faixas de um CD a partir da <strong>Unidade</strong> (com o cyanrip, no Windows e no Linux; no Mac basta converter os ficheiros AIFF do CD), com os nomes das faixas do MusicBrainz e a verificação AccurateRip se assinalar a opção online; <strong>Preparar CD áudio</strong> prepara os ficheiros para um CD áudio (até 80 minutos); <strong>Gravar</strong> escreve a imagem ou a pasta escolhida.</p>
       <p>Nomes, pasta de destino, originais e Reciclagem seguem as mesmas regras de Converter vídeos.</p>
-      <h2 id="s22">PDF e banda desenhada</h2>
+      <h2 id="s27">PDF e banda desenhada</h2>
       <p>Dois trabalhos, escolhidos em <strong>Modo</strong>:</p>
       <ul><li><strong>comprimir PDF</strong>: reduz o tamanho dos PDF com o Ghostscript. <strong>qualidade</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. O resultado só é mantido se for mais pequeno, abrir e tiver o mesmo número de páginas; caso contrário, o original fica como está. <strong>resultado</strong>: <strong>pôr x_compressed.pdf ao lado</strong> (ficheiro novo ao lado, nunca por cima de outro) ou <strong>substituir (original para a Reciclagem)</strong>. Os ficheiros que já têm “_compressed” no nome são saltados;</li><li><strong>pastas em banda desenhada .cbz</strong>: cada subpasta passa a ser um ficheiro .cbz ao lado, com as imagens colocadas lá dentro sem as voltar a comprimir. O arquivo é verificado antes de ser mantido. Com <strong>pasta para a Reciclagem depois de o arquivo ser verificado</strong> a pasta vai para a Reciclagem.</li></ul>
       <p>Se o Ghostscript faltar, a secção indica-o e propõe <strong>Instalar Ghostscript</strong> (winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux).</p>
-      <h2 id="s23">Programas</h2>
+      <h2 id="s28">PDF pesquisáveis</h2>
+      <p>Transforma as digitalizações em PDF onde se pode pesquisar e copiar o texto. <strong>Pré-visualização</strong> diz quantas páginas não têm texto; <strong>Tornar pesquisáveis os assinalados</strong> cria ao lado um ficheiro novo que termina em «_ocr». O aspeto das páginas não muda e os originais ficam. Com <strong>também as fotografias (JPG, PNG, TIFF)</strong> cada fotografia de um documento passa a ser um PDF.</p>
+      <p>O texto é lido pelo Tesseract no seu computador: os documentos não vão para a rede. São precisos o Tesseract e, para os PDF, o Ghostscript: se faltarem, a secção instala-os. Escolha o <strong>Idioma dos documentos</strong>; à primeira vez o seu ficheiro transfere-se do GitHub.</p>
+      <h2 id="s29">Programas</h2>
       <p>Instala de uma vez os programas que usa, por exemplo num computador acabado de configurar. Escreve a lista uma vez: <strong>Abrir lista</strong> abre o ficheiro da lista (e cria-o se faltar), <strong>Recarregar</strong> lê-o de novo. Ao início a lista está vazia.</p>
       <ul><li>Windows: é usado o winget. A lista fica ao lado do programa e cada entrada precisa do id do winget, que encontra com o comando winget search seguido do nome. O Windows pede direitos de administrador uma só vez. Se o winget faltar, o programa tenta instalá-lo a partir da Microsoft. Os programas já instalados são saltados;</li><li>Linux: apt (Ubuntu, Debian e derivadas), dnf (Fedora), zypper (openSUSE) ou pacman (Arch e derivadas). A palavra-passe é pedida com o pkexec, que tem de estar instalado;</li><li>macOS: Homebrew, que tem de estar instalado (brew.sh). Não pede a palavra-passe.</li></ul>
       <p><strong>Teste (não instala)</strong> mostra o que faria sem instalar nada. <strong>Instalar os assinalados</strong> instala. <strong>Procurar atualizações</strong> e <strong>Atualizar os assinalados</strong> atualizam os programas da lista. No Arch a atualização abrange sempre todo o sistema de uma vez, e o programa avisa disso.</p>
-      <h2 id="s24">Programas instalados</h2>
+      <h2 id="s30">Programas instalados</h2>
       <p>Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt, dnf, zypper ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. A verificação começa sozinha da primeira vez que abre a secção; <strong>Verificar atualizações</strong> executa-a de novo.</p>
       <p><strong>Pesquisar</strong> filtra por nome ou id, <strong>Só com atualizações</strong> esconde os outros. <strong>Atualizar os assinalados</strong> atualiza os escolhidos; <strong>Atualizar tudo</strong> atualiza tudo o que tem uma versão nova. No Windows a atualização abre numa janela à parte. No fim a lista é lida de novo.</p>
       <p><strong>Desinstalar os assinalados</strong> retira do computador os programas assinalados, também os que não têm atualizações, depois de uma pergunta com a lista. No Windows a desinstalação abre-se na janela à parte e alguns programas fazem as suas próprias perguntas. No Linux com apt primeiro faz-se uma simulação, e a pergunta diz também que outros pacotes sairiam porque precisam dos assinalados; o pacman e o Homebrew recusam sozinhos se outro programa precisar dele.</p>
       <p>Uma linha com uma versão nova mas um id incerto (o winget às vezes encurta-o) não pode ser assinalada: só é atualizada com <strong>Atualizar tudo</strong>.</p>
-      <h2 id="s25">Registo</h2>
+      <h2 id="s31">Rede</h2>
+      <p>Em cima, quanto está a transferir e a enviar neste momento, com o gráfico dos últimos dois minutos. Em baixo, para cada placa de rede: endereços, router, DNS e tráfego desde que o computador foi ligado. <strong>Programas ligados</strong> lista que programas têm ligações abertas para a internet, e com quem.</p>
+      <p><strong>Testar a velocidade</strong> mede latência, descarga e envio com speed.cloudflare.com. Só arranca se disser que sim e pode consumir até 500 MB: atenção aos dados móveis. Tudo o resto lê-se do computador, sem ir à rede.</p>
+      <h2 id="s32">Saúde dos discos</h2>
+      <p><strong>Verificação rápida</strong> pergunta aos discos se estão bem. <strong>Verificação completa</strong> acrescenta temperatura, desgaste, horas e erros, e por isso o sistema pede a permissão do administrador. Se um disco estiver em perigo, copie já para outro lado os ficheiros importantes.</p>
+      <p>No Linux e no macOS é preciso o smartmontools, que a secção instala. Alguns discos USB não dizem nada sobre si. Na linha de comandos: <code>organizer dischi</code>.</p>
+      <h2 id="s33">Temporários e caches</h2>
+      <p><strong>Ver quanto ocupam</strong> pesa os ficheiros temporários, as caches dos navegadores e as do sistema, e de cada uma diz o que acontece ao retirá-la. <strong>Limpar os assinalados</strong> apaga-os para sempre, sem passar pela Reciclagem. Os ficheiros recentes e os que estão em uso ficam; documentos, palavras-passe, histórico e favoritos não são tocados.</p>
+      <h2 id="s34">Programas no arranque</h2>
+      <p>Lista o que arranca sozinho quando liga o computador e de onde arranca. <strong>Desligar os assinalados</strong> pára-o, <strong>Ligar os assinalados</strong> volta a pô-lo: a entrada fica, nada se desinstala. As entradas de todos os utilizadores só o administrador as pode alterar, nas definições do sistema.</p>
+      <h2 id="s35">Ficheiros bloqueados</h2>
+      <p>Quando o sistema diz que um ficheiro está em uso, escolha o ficheiro ou a pasta e carregue em <strong>Quem o usa?</strong>: vê os programas que o mantêm aberto. <strong>Pedir que se fechem</strong> fecha-os sem forçar. No Windows, se tiverem trabalho por guardar, eles perguntam-lhe; no Linux e no macOS fecham-se logo: guarde primeiro. Os programas do sistema não se tocam.</p>
+      <h2 id="s36">Mudança de PC</h2>
+      <p>No computador antigo carregue em <strong>Guardar a lista de programas...</strong> e copie o ficheiro para uma pen. No novo carregue em <strong>Abrir uma lista...</strong>: os programas que faltam ficam assinalados, <strong>Instalar os assinalados</strong> instala-os todos com o winget, o Homebrew ou o gestor de pacotes do Linux.</p>
+      <p>Os programas postos à mão, que o gestor não conhece, são listados à parte. A lista vale entre computadores com o mesmo gestor; contém só nomes e versões, não os dados dos programas.</p>
+      <h2 id="s37">Ficha do PC</h2>
+      <p>Mostra sistema, processador, memória, placa-mãe, placa gráfica e discos. <strong>Copiar tudo</strong> põe-na na área de transferência, pronta a colar quando pede ajuda. O nome do computador, os números de série e os endereços ficam de fora.</p>
+      <h2 id="s38">Registo</h2>
       <p>Aqui está a lista do que o Master Organizer fez aos seus ficheiros, do mais recente para o mais antigo: mudanças de nome, movimentações, etiquetas, ficheiros enviados para a Reciclagem. Não entram as cópias, as eliminações definitivas, os arquivos criados ou extraídos e os ficheiros convertidos: esses não podem ser anulados a partir daqui.</p>
       <ul><li><strong>Anular o selecionado</strong> repõe os ficheiros de uma linha como estavam: as mudanças de nome e as movimentações são revertidas, incluindo trocas e cadeias de nomes, sem nunca escrever por cima de um ficheiro. Se um ficheiro desapareceu ou o seu lugar está ocupado, é saltado e pode tentar de novo mais tarde; a linha só passa a “anulado” quando tudo estiver de volta no lugar;</li><li><strong>Ficheiros da execução na Reciclagem...</strong> abre a lista dos ficheiros que um trabalho enviou para a Reciclagem; <strong>Repor os selecionados onde estavam</strong> devolve-os ao seu lugar, mesmo só alguns, nunca por cima de um ficheiro existente;</li><li><strong>Atualizar</strong> lê a lista de novo, <strong>Abrir pasta do registo</strong> abre a pasta onde está guardado.</li></ul>
-      <h2 id="s26">Definições</h2>
+      <h2 id="s39">Definições</h2>
       <ul><li><strong>Idioma</strong>: automático (idioma do sistema) ou um dos 27 idiomas. Tem efeito a partir do próximo arranque;</li><li><strong>Aspeto</strong>: Vidro líquido (o predefinido), Clássico, Oceano, Pôr do sol, Floresta, Lavanda, Alto contraste. O Alto contraste usa preto e branco sólidos e contornos fortes, para pessoas com baixa visão. Claro ou escuro muda-se com o botão em baixo à direita; ao início segue-se o tema do sistema;</li><li><strong>Tamanho</strong>: texto e botões maiores ou mais pequenos, de 80% a 175%;</li><li><strong>No arranque</strong>: <strong>memoriza os últimos valores de cada secção</strong> (ligado por predefinição) repõe os campos como estavam quando fechou; <strong>Esquecer os valores memorizados</strong> apaga-os, mantendo predefinições e perfis;</li><li><strong>Avisos</strong>: <strong>avisar quando um trabalho longo terminar (com a janela em segundo plano)</strong>, desligado por predefinição;</li><li><strong>Nuvem</strong>: <strong>não ler os ficheiros só na nuvem (OneDrive, iCloud...): lê-los descarrega-os</strong>, ligado por predefinição (ver abaixo);</li><li><strong>Versão</strong>: <strong>avisa quando sai uma versão nova</strong> e <strong>Verificar agora</strong>;</li><li><strong>Explorador de ficheiros</strong>, só no Windows: a entrada “Abrir com o Master Organizer” no menu das pastas (botão direito);</li><li><strong>Perfis</strong>: <strong>Guardar todas as secções como perfil...</strong> memoriza os campos de todas as secções em conjunto com um nome; <strong>Carregar</strong> repõe-nos, <strong>Eliminar</strong> apaga o perfil escolhido.</li></ul>
       <p>Ficheiros só na nuvem: com o OneDrive (Ficheiros a Pedido), o iCloud Drive e serviços semelhantes, no disco só está o nome do ficheiro, e ler o seu conteúdo descarrega-o, por vezes gigabytes. Com a opção ligada, as secções que leem o conteúdo (impressões digitais, integridade, duplicados, etiquetas, imagens, arquivos, pré-visualizações) saltam estes ficheiros e dizem quantos saltaram. Mudar o nome, Mover, Limpeza, Espaço e Análise não leem o conteúdo e tratam-nos como os outros. A deteção funciona no Windows e no Mac; no Linux não há uma forma comum de os detetar.</p>
-      <h2 id="s27">Segurança e dados</h2>
+      <h2 id="s40">Segurança e dados</h2>
       <p>Regras que valem em todas as secções:</p>
       <ul><li>primeiro a pré-visualização: não se mexe em nada até premir o botão que executa e confirmar;</li><li>nunca substituir: se um nome já estiver ocupado, o ficheiro passa a “nome (2)”;</li><li>os ficheiros retirados vão normalmente para a Reciclagem do sistema (no Mac o Lixo do Finder, no Linux o Lixo do ambiente de trabalho), de onde um ficheiro também pode ser recuperado através do Registo. Onde existe o botão <strong>Eliminar para sempre os assinalados</strong>, o ficheiro não passa pela Reciclagem e não pode ser recuperado, nem sequer a partir do Registo;</li><li>as mudanças de nome, as movimentações e as etiquetas podem ser anuladas a partir do Registo.</li></ul>
       <p>Onde ficam os dados do programa (definições, predefinições, perfis, chave TMDB no ficheiro settings.json; o Registo na pasta history; os resultados dos agendamentos):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>versão portátil para Windows: a pasta data ao lado do ficheiro .exe;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (ou a pasta definida por XDG_DATA_HOME).</li></ul>
       <p>Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, dnf, zypper, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, no máximo uma vez por dia, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.</p>
+      <p>Sempre e só a seu pedido vão também para a rede o teste de velocidade (speed.cloudflare.com), os ficheiros de idioma dos PDF pesquisáveis (GitHub) e a pesquisa de ano e capa da Biblioteca de música (MusicBrainz e Cover Art Archive): recebem o seu endereço IP.</p>
       <p>Quando sai uma versão nova, aparece um botão “Versão … disponível” na barra inferior. Se esta instalação sabe atualizar-se sozinha (instalador ou ficheiro único do Windows, AppImage, ficheiro único do Linux, pacote .deb, Arch ou .rpm, app do Mac), o programa pergunta “Transferir e instalar agora?”: com “Sim” transfere o ficheiro deste site, verifica a impressão digital SHA-256 e a assinatura digital (Ed25519, com a chave pública incluída no programa) e, se alguma não coincidir, apaga-o e não o abre. Depois instala: o instalador do Windows fecha-se e volta a abrir-se sozinho, o ficheiro único e o AppImage são substituídos, os pacotes Linux pedem a palavra-passe ao sistema (pkexec), a app do Mac é substituída em Aplicações. Dentro do Docker não há atualização: transfere-se a imagem nova. Onde não está prevista, mostra a impressão digital SHA-256 e abre a página de transferência.</p>
       <p>O Master Organizer é software livre (GPL-3.0-or-later), fornecido tal como está e sem garantia. Mantenha uma cópia de segurança dos ficheiros importantes, verifique a pré-visualização e use-o só em ficheiros que tem o direito de gerir.</p>
-      <h2 id="s28">Linha de comandos e atalhos</h2>
+      <h2 id="s41">Linha de comandos e atalhos</h2>
       <p>Atalhos de teclado:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (no Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): procurar uma secção; <kbd>Enter</kbd> abre a primeira encontrada, <kbd>Esc</kbd> fecha;</li><li>no menu à esquerda, as setas para cima e para baixo passam à entrada seguinte, <kbd>Enter</kbd> ou <kbd>Space</kbd> abre-a; <kbd>Tab</kbd> passa de um controlo para o seguinte.</li></ul>
       <p>Iniciado com argumentos, o Master Organizer trabalha sem janela, com as mesmas funcionalidades. Sem --applica só mostra a pré-visualização e não mexe em nada; o que é retirado vai sempre para a Reciclagem; <kbd>Ctrl</kbd>+<kbd>C</kbd> para o trabalho e mantém o resultado parcial. --help lista os comandos, --version mostra a versão, --json dá a saída em JSON. Códigos de saída: 0 tudo bem, 1 erros durante o trabalho, 2 comando errado.</p>
       <p>Comandos: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Cada comando tem o seu --help. O comando apri seguido de uma pasta abre, em vez disso, a janela, já nessa pasta.</p>
+      <p>Outros comandos: <code>rapporto</code> seguido de uma pasta (quanto pesa e o que cresceu), <code>scadenze</code> (os ficheiros expirados segundo as suas regras; com --applica vão para a Reciclagem), <code>dischi</code> (saúde dos discos).</p>
       <p>No Windows o programa escreve no terminal a partir do qual o iniciou.</p>
-      <h2 id="s29">Programas externos</h2>
+      <h2 id="s42">Programas externos</h2>
       <p>Alguns trabalhos usam programas de outros autores. Não estão incluídos no Master Organizer: encontra-os se já estiverem no computador, ou instala-os quando lhe pede, a partir do botão na secção que os usa. Antes de instalar, o programa mostra o que vai fazer e pede confirmação. Os botões <strong>Retirar</strong> só retiram as cópias instaladas pelo Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): converte vídeo e áudio. No Windows e no Linux, <strong>Instalar FFmpeg</strong> transfere a compilação GPL de BtbN/FFmpeg-Builds a partir do GitHub, verifica a sua impressão digital SHA-256 e coloca-a nos dados do programa; no Mac usa o Homebrew. Um FFmpeg já presente no sistema também serve. <strong>Procurar atualizações automaticamente uma vez por dia</strong> aplica-se ao instalado pelo Master Organizer;</li><li>ab-av1 (MIT): qualidade automática com VMAF e a procura do tamanho máximo. No Windows e no Linux (64 bits Intel/AMD) é transferido do GitHub com verificação SHA-256; no Mac e nos computadores ARM é instalado com o Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge para “MKV sem recodificar”. winget no Windows, Homebrew no Mac, apt, dnf, zypper ou pacman no Linux. O botão aparece com esse formato;</li><li>7-Zip (LGPL-2.1 + unRAR): abre 7z e rar em Arquivos. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ou pacman (p7zip);</li><li>WinRAR / UnRAR (proprietário): abre os rar quando o 7-Zip falta. winget no Windows, Homebrew no Mac; não no Linux;</li><li>Ghostscript (AGPL-3.0): comprime PDF. winget, Homebrew, apt, dnf, zypper ou pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): usados para discos e CD áudio.</li></ul>
+      <p>PDF pesquisáveis usa o Tesseract (licença Apache 2.0); Saúde dos discos, no Linux e no macOS, usa o smartmontools (GPL). Instalam-se a partir das suas secções, só se o pedir.</p>
       <p>No macOS o Homebrew é necessário: se faltar, o programa indica-o (instala-se a partir de brew.sh). No Linux a instalação pede a palavra-passe com o pkexec. A lista com as licenças está também em <strong>Informações e licença</strong>, em <strong>Programas de terceiros e licenças</strong>.</p>
-      <h2 id="s30">Problemas frequentes</h2>
+      <h2 id="s43">Problemas frequentes</h2>
       <ul><li>Uma secção diz que saltou alguns ficheiros só na nuvem: são ficheiros do OneDrive, iCloud ou semelhantes ainda não transferidos. Transfira-os primeiro, ou desligue a opção nas Definições, sabendo que lê-los os descarrega.</li><li>O idioma não muda: tem efeito a partir do próximo arranque do programa.</li><li>Um arquivo aparece como “estragado ou com palavra-passe”: os arquivos com palavra-passe não abrem. 7z e rar precisam do 7-Zip (ou do WinRAR para os rar).</li><li>Converter vídeos para com um erro no AV1: o FFmpeg em uso não tem o codificador SVT-AV1. Instale o FFmpeg a partir do botão da secção.</li><li>“Tamanho máximo demasiado pequeno para este ficheiro”: escolha uma percentagem mais alta ou mais GB. O tamanho máximo também precisa que o FFmpeg consiga ler a duração do ficheiro.</li><li>Um ficheiro não vai para a Reciclagem no Windows porque o caminho é demasiado longo: encurte os nomes das pastas (a secção Nomes problemáticos encontra-os).</li><li>As imagens HEIC não aparecem em Imagens: este formato não pode ser lido por agora.</li><li>No Linux, Programas diz que falta o pkexec: instale o pacote polkit (pkexec). No Linux sem systemd, Agendar não consegue registar a verificação: use o cron com o comando que sugere.</li><li>No Mac um botão de instalação diz “É necessário o Homebrew”: instale o Homebrew a partir de brew.sh e tente de novo.</li><li>Uma secção mostra “erro” em vez do seu conteúdo: escolha-a de novo no menu para tentar outra vez e, se o problema persistir, comunique-o.</li></ul>
-      <h2 id="s31">Comunicar um problema</h2>
+      <h2 id="s44">Comunicar um problema</h2>
       <p>Em <strong>Informações e licença</strong> (em baixo à direita) há <strong>Copiar informações para o relatório</strong> e a ligação <strong>Comunicar um problema</strong>, que abre a página de problemas do projeto no GitHub. O programa não envia nada sozinho: copia o texto e cola-o no relatório.</p>
       <p>O texto copiado contém:</p>
       <ul><li>versão do Master Organizer, sistema e arquitetura;</li><li>idioma, aspeto e tema;</li><li>se é a versão portátil ou a instalada;</li><li>se o FFmpeg, o Ghostscript e o 7-Zip foram encontrados (no Mac, também o Homebrew);</li><li>os erros das secções nesta sessão.</li></ul>
@@ -287,7 +339,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.15.2 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.16.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

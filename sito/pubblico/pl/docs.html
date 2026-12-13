@@ -82,28 +82,41 @@
         <li><a href="#s7">Integralność</a></li>
         <li><a href="#s8">Sumy kontrolne</a></li>
         <li><a href="#s9">Archiwa</a></li>
-        <li><a href="#s10">Problematyczne nazwy</a></li>
-        <li><a href="#s11">Porównanie</a></li>
-        <li><a href="#s12">Miejsce</a></li>
-        <li><a href="#s13">Dysk</a></li>
-        <li><a href="#s14">Analiza</a></li>
-        <li><a href="#s15">Obserwuj</a></li>
-        <li><a href="#s16">Zaplanuj</a></li>
-        <li><a href="#s17">Media</a></li>
-        <li><a href="#s18">Tag</a></li>
-        <li><a href="#s19">Obrazy</a></li>
-        <li><a href="#s20">Konwertuj wideo</a></li>
-        <li><a href="#s21">Konwertuj audio</a></li>
-        <li><a href="#s22">PDF i komiksy</a></li>
-        <li><a href="#s23">Programy</a></li>
-        <li><a href="#s24">Zainstalowane programy</a></li>
-        <li><a href="#s25">Dziennik</a></li>
-        <li><a href="#s26">Ustawienia</a></li>
-        <li><a href="#s27">Bezpieczeństwo i dane</a></li>
-        <li><a href="#s28">Wiersz poleceń i skróty</a></li>
-        <li><a href="#s29">Programy zewnętrzne</a></li>
-        <li><a href="#s30">Częste problemy</a></li>
-        <li><a href="#s31">Zgłoś problem</a></li>
+        <li><a href="#s10">Folder chroniony</a></li>
+        <li><a href="#s11">Problematyczne nazwy</a></li>
+        <li><a href="#s12">Porównanie</a></li>
+        <li><a href="#s13">Miejsce</a></li>
+        <li><a href="#s14">Dysk</a></li>
+        <li><a href="#s15">Analiza</a></li>
+        <li><a href="#s16">Obserwuj</a></li>
+        <li><a href="#s17">Wygasanie</a></li>
+        <li><a href="#s18">Zaplanuj</a></li>
+        <li><a href="#s19">Raport miesięczny</a></li>
+        <li><a href="#s20">Media</a></li>
+        <li><a href="#s21">Tag</a></li>
+        <li><a href="#s22">Biblioteka muzyczna</a></li>
+        <li><a href="#s23">Obrazy</a></li>
+        <li><a href="#s24">Znak wodny</a></li>
+        <li><a href="#s25">Konwertuj wideo</a></li>
+        <li><a href="#s26">Konwertuj audio</a></li>
+        <li><a href="#s27">PDF i komiksy</a></li>
+        <li><a href="#s28">Przeszukiwalne pliki PDF</a></li>
+        <li><a href="#s29">Programy</a></li>
+        <li><a href="#s30">Zainstalowane programy</a></li>
+        <li><a href="#s31">Sieć</a></li>
+        <li><a href="#s32">Stan dysków</a></li>
+        <li><a href="#s33">Tymczasowe i pamięć podręczna</a></li>
+        <li><a href="#s34">Programy przy uruchomieniu</a></li>
+        <li><a href="#s35">Zablokowane pliki</a></li>
+        <li><a href="#s36">Przeprowadzka PC</a></li>
+        <li><a href="#s37">Specyfikacja PC</a></li>
+        <li><a href="#s38">Dziennik</a></li>
+        <li><a href="#s39">Ustawienia</a></li>
+        <li><a href="#s40">Bezpieczeństwo i dane</a></li>
+        <li><a href="#s41">Wiersz poleceń i skróty</a></li>
+        <li><a href="#s42">Programy zewnętrzne</a></li>
+        <li><a href="#s43">Częste problemy</a></li>
+        <li><a href="#s44">Zgłoś problem</a></li>
         </ol>
       </nav>
       <h2 id="s1">Instalacja i pierwsze uruchomienie</h2>
@@ -162,21 +175,25 @@
       <p>Wiersz nad tabelą mówi, czy znaleziono 7-Zip. Przyciski <strong>Zainstaluj 7-Zip</strong> lub <strong>Zaktualizuj 7-Zip</strong> oraz <strong>Zainstaluj WinRAR</strong> lub <strong>Aktualizuj WinRAR</strong> pokazują polecenie i proszą o potwierdzenie przed jego wykonaniem: winget w Windows, Homebrew na Macu, apt, dnf, zypper lub pacman w Linuksie. W Linuksie nie ma WinRAR: 7-Zip z dystrybucji już otwiera pliki rar.</p>
       <p><strong>Podgląd</strong> czyta każde archiwum w całości i sprawdza jego zawartość; wiersze z problemami pozostają zablokowane. <strong>Wykonaj dla zaznaczonych</strong> wypakowuje lub kompresuje. Z opcją <strong>oryginał do Kosza, tylko jeśli się udało</strong> poprawnie wypakowane archiwa (lub poprawnie skompresowane foldery) trafiają do Kosza i można je odzyskać z Dziennika; utworzonych folderów i zipów nie można jednak cofnąć z Dziennika.</p>
       <p>Zasady bezpieczeństwa: wypakowanie odbywa się do folderu tymczasowego, który dostaje właściwą nazwę dopiero na końcu; nic nie jest zapisywane na istniejących plikach; ścieżki, które wychodziłyby poza folder docelowy, oraz dowiązania są odrzucane lub pomijane; jeśli deklarowana zawartość wraz z zapasem 200 MB nie mieści się w wolnym miejscu na dysku, archiwum nie jest wypakowywane. Archiwa chronione hasłem się nie otwierają: są pokazywane jako „uszkodzone lub chronione hasłem”.</p>
-      <h2 id="s10">Problematyczne nazwy</h2>
+      <h2 id="s10">Folder chroniony</h2>
+      <p>Wybierz <strong>Folder</strong>, wpisz hasło dwa razy (co najmniej 8 znaków) i naciśnij <strong>Chroń</strong>. Obok powstaje plik .zip, zaszyfrowany AES-256 i odczytany ponownie, zanim dowiesz się, że jest w porządku. Z opcją <strong>ukryj także nazwy plików</strong> ten, kto znajdzie plik, nie zobaczy nawet, co zawiera.</p>
+      <p>Hasło nie jest nigdzie zapisane: jeśli je zapomnisz, plików nie da się odzyskać. Folder źródłowy zostaje na miejscu, chyba że zdecydujesz się wysłać go do Kosza: dopóki Kosz nie zostanie opróżniony, można go stamtąd nadal odczytać.</p>
+      <p>Aby otworzyć go ponownie, wybierz <strong>Plik chroniony</strong>, wpisz hasło i naciśnij <strong>Otwórz ponownie</strong>: pliki wracają do nowego folderu obok.</p>
+      <h2 id="s11">Problematyczne nazwy</h2>
       <p>Znajduje nazwy, które sprawiają kłopoty, zwłaszcza w Windows i w innych programach: zbyt długa ścieżka (260 znaków lub więcej), nazwa zakończona kropką lub spacją, znak niedozwolony w Windows, zarezerwowana nazwa Windows, pusty plik (0 bajtów, z opcją <strong>także puste pliki (0 bajtów)</strong>), dowiązanie wskazujące donikąd.</p>
       <p>Naciśnij <strong>Szukaj</strong>, a potem <strong>Napraw zaznaczone</strong>:</p>
       <ul><li>niedozwolone znaki zmieniają się w „_”, końcowe kropki i spacje są usuwane, zarezerwowana nazwa staje się „_NAZWA”;</li><li>puste pliki trafiają do Kosza: ich wiersze początkowo nie są zaznaczone, zaznaczasz je sam;</li><li>zbyt długie ścieżki i zepsute dowiązania są tylko zgłaszane.</li></ul>
       <p>Jeśli nowa nazwa jest już zajęta, staje się „nazwa (2)”, nigdy nie trafia na inny plik. Zmiany nazw można cofnąć z Dziennika, puste pliki można odzyskać z Kosza.</p>
-      <h2 id="s11">Porównanie</h2>
+      <h2 id="s12">Porównanie</h2>
       <p>Porównuje <strong>Folder A</strong> i <strong>Folder B</strong> plik po pliku, według położenia: ta sama ścieżka wewnątrz obu folderów. Każda różnica to jeden wiersz: „tylko w A”, „tylko w B” lub „różne”. Na dole widać, ile oba foldery mają wspólnego.</p>
       <p>Dwa pliki uznaje się za równe, jeśli mają ten sam rozmiar i ten sam początek; z opcją <strong>dokładnie (czyta wszystko, wolno)</strong> porównywana jest cała zawartość. <strong>tylko rozszerzenia</strong> ogranicza porównanie.</p>
       <p>Wiersze początkowo nie są zaznaczone. Potem możesz wybrać:</p>
       <ul><li><strong>Kopiuj zaznaczone do drugiego folderu</strong>: pliki „tylko w A” trafiają do B, a pliki „tylko w B” do A. Pliki „różne” są pomijane, plik, który już tam jest, nie jest nadpisywany, nic nie jest usuwane;</li><li><strong>Kopia lustrzana: zrównaj B z A (zaznaczone)</strong>: kopiuje do B to, czego brakuje; dla plików „różne” wersja z A zastępuje tę z B, a stara wersja z B trafia do Kosza; pliki „tylko w B” trafiają do Kosza. A nie jest ruszany. Wszystko, co opuszcza B, można odzyskać z Dziennika.</li></ul>
       <p>Jeśli porównanie nie było pełne (zatrzymane albo z folderami, których nie można odczytać), kopia lustrzana nie usuwa plików „tylko w B” i o tym informuje. W Windows i na dyskach FAT „Foto.jpg” i „foto.jpg” to ten sam plik.</p>
-      <h2 id="s12">Miejsce</h2>
+      <h2 id="s13">Miejsce</h2>
       <p>Pokazuje, gdzie podziewa się miejsce. <strong>Zmierz</strong> oblicza rozmiar każdego podfolderu (luźne pliki w samym folderze to pozycja „(pliki tutaj)”) i rysuje mapę bloków, z większymi blokami dla cięższych folderów. Dwukrotne kliknięcie bloku wchodzi do tego podfolderu, <strong>Folder nadrzędny</strong> wraca wyżej.</p>
       <p>Pod tabelą folderów jest 100 największych plików. Tylko je można zaznaczyć (początkowo żaden nie jest zaznaczony), aby wysłać je do Kosza przyciskiem <strong>Do Kosza zaznaczone pliki</strong> (można je odzyskać z Dziennika) albo usunąć przyciskiem <strong>Usuń zaznaczone na zawsze</strong>. W Windows bardzo długa ścieżka (259 znaków lub więcej) nie może trafić do Kosza.</p>
-      <h2 id="s13">Dysk</h2>
+      <h2 id="s14">Dysk</h2>
       <p>Analizuje cały dysk lub folder, plik po pliku. Na górze jest kafelek dla każdego dysku komputera, z wolnym miejscem i paskiem zajętego miejsca: kliknięcie kafelka analizuje cały ten dysk. Aby przeanalizować jeden folder, wpisz go w polu <strong>Folder</strong> i naciśnij <strong>Analizuj</strong>. Odczyt używa kilku procesorów naraz: na dysku z milionami plików trwa to kilkadziesiąt sekund. <strong>Stop</strong> go przerywa, a rozmiary obejmują wtedy tylko to, co już odczytano.</p>
       <p>Mapa kafelkowa pokazuje każdy plik jako prostokąt tak duży jak jego rozmiar, pokolorowany według rozszerzenia; foldery otwierają się w środku, dopóki jest miejsce, by je narysować. Po najechaniu na blok widać ścieżkę i rozmiar. Kliknięcie wybiera pozycję, dwukrotne kliknięcie wchodzi do folderu; ścieżka nad mapą i <strong>Folder nadrzędny</strong> prowadzą z powrotem.</p>
       <p>Pod mapą są trzy listy:</p>
@@ -184,22 +201,28 @@
       <p>Aby nie zapełniać pamięci, z każdego folderu jako osobne pozycje zostaje tylko 24 największych plików; pozostałe stają się jedną szarą pozycją „Mniejsze pliki: N”. Rozmiary folderów zawsze liczą wszystko.</p>
       <p>Z wybraną pozycją: <strong>Otwórz folder</strong> otwiera go w menedżerze plików (dla pliku folder, który go zawiera); <strong>Wyślij do Kosza</strong> wysyła plik lub cały folder do Kosza po pytaniu, które podaje jego rozmiar, i można go odzyskać z Dziennika; <strong>Usuń na zawsze</strong> działa tylko dla plików. Katalogu głównego dysku, folderu użytkownika i folderów systemowych (Windows, Program Files, /usr i podobnych) nie można stąd usunąć. Po usunięciu rozmiary aktualizują się bez ponownego odczytu dysku.</p>
       <p>Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu.</p>
-      <h2 id="s14">Analiza</h2>
+      <h2 id="s15">Analiza</h2>
       <p>Pokazuje, co zajmuje miejsce w folderze: dla każdego rozszerzenia, ile jest plików i ile ważą, od najcięższych, a potem 50 największych plików. Naciśnij <strong>Analizuj</strong>. Działa tylko do odczytu: nie rusza żadnego pliku.</p>
       <p><strong>Eksportuj CSV</strong> zapisuje wynik do pliku CSV (proponowana nazwa analysis_YYYYMMDD.csv), do otwarcia w arkuszu kalkulacyjnym.</p>
-      <h2 id="s15">Obserwuj</h2>
+      <h2 id="s16">Obserwuj</h2>
       <p>Pilnuje folderu (na przykład Pobrane) i sortuje nowe pliki, które się w nim pojawiają. Wybierz <strong>Folder do obserwowania</strong>, folder <strong>Sortuj do</strong> i <strong>Jak</strong>: według rozszerzenia, od A do Z, wszystko w jednym folderze, według daty wykonania. <strong>tylko rozszerzenia</strong> ogranicza typy plików.</p>
       <p>Dwa sposoby działania:</p>
       <ul><li><strong>powiadom mnie i czekaj na moją zgodę</strong>: nowe pliki gromadzą się w tabeli, a ty przenosisz je sam przyciskiem <strong>Przenieś zaznaczone</strong>;</li><li><strong>przenosi sam (można cofnąć z Dziennika)</strong>: każdy nowy plik jest przenoszony bez pytania. Przy uruchamianiu program prosi o potwierdzenie.</li></ul>
       <p><strong>Start / Stop</strong> włącza i wyłącza obserwowanie. <strong>sprawdzaj co (s)</strong> to liczba sekund między kolejnymi sprawdzeniami folderu (domyślnie 10). <strong>plik nieruszany od (s)</strong> to liczba sekund, przez które plik musi pozostać niezmieniony, zanim zostanie uznany za gotowy (domyślnie 10); w Windows nie może też być otwarty do zapisu przez inny program.</p>
       <p>Co jest pomijane: pliki, które już były w folderze, gdy włączasz obserwowanie, podfoldery, trwające pobierania (.part, .crdownload, .tmp i podobne), pliki zaczynające się od „~$” lub od kropki, dowiązania oraz, w Windows, pliki ukryte lub systemowe. Najwyżej 50 plików na jeden przebieg. Jeśli nazwa jest już zajęta, plik trafia jako „nazwa (2)”.</p>
       <p>Obserwowanie działa tylko wtedy, gdy Master Organizer jest otwarty (nawet jeśli korzystasz z innej sekcji). Przy zamkniętym programie nic się nie dzieje: do kontroli przy zamkniętym programie służy sekcja Zaplanuj.</p>
-      <h2 id="s16">Zaplanuj</h2>
+      <h2 id="s17">Wygasanie</h2>
+      <p>Reguła mówi: w tym folderze pliki starsze niż tyle dni trafiają do Kosza. Możesz ją ograniczyć do wybranych rozszerzeń. Liczy się nowsza z dat utworzenia i modyfikacji, więc świeżo pobrany plik nigdy nie wygasa od razu.</p>
+      <p><strong>Zobacz, co wygasło</strong> pokazuje listę, a decydujesz Ty. Z opcją <strong>codziennie samo</strong> reguła działa raz dziennie, gdy Master Organizer jest otwarty, także w obszarze powiadomień; jeśli znajdzie ponad 500 plików, zatrzymuje się i czeka na Ciebie. Można cofnąć z Dziennika. Z wiersza poleceń: <code>organizer scadenze</code>.</p>
+      <h2 id="s18">Zaplanuj</h2>
       <p>Wykonuje kontrolę codziennie o stałej godzinie, nawet przy zamkniętym programie. Wybierz <strong>Kontrola</strong> (duplikaty według zawartości, podobne zdjęcia, uszkodzone pliki (szybka kontrola), rozmiar folderów, analiza według rozszerzeń), <strong>Folder</strong> i godzinę w polu <strong>codziennie o</strong> (format 24-godzinny HH:MM, domyślnie 03:00), a potem <strong>Dodaj</strong>.</p>
       <p>Zaplanowane zadanie tworzy tylko podgląd: nigdy niczego nie usuwa ani nie przenosi. <strong>Zobacz ostatni wynik</strong> pokazuje, co znalazło ostatnim razem; aby działać, otwórz odpowiednią sekcję i potwierdź sam. <strong>Wykonaj teraz</strong> uruchamia kontrolę od razu, <strong>Usuń z listy</strong> ją kasuje.</p>
       <p>Gdzie zaplanowane zadanie jest zapisywane:</p>
       <ul><li>Windows: Harmonogram zadań, w folderze Organizer;</li><li>Linux: timer systemd użytkownika (jeśli komputer był wyłączony o zaplanowanej godzinie, kontrola rusza jak najszybciej). Bez systemd program o tym mówi i proponuje użycie cron;</li><li>macOS: agent launchd użytkownika.</li></ul>
-      <h2 id="s17">Media</h2>
+      <h2 id="s19">Raport miesięczny</h2>
+      <p><strong>Zrób raport</strong> waży wybrany folder i mówi, co urosło w porównaniu z mniej więcej miesiąc wcześniej, ile miejsca zostało na dyskach, ile można zwolnić i które pliki są największe. Tylko czyta; <strong>Zapisz do pliku...</strong> zachowuje go jako tekst.</p>
+      <p>Pierwszy raport służy za punkt odniesienia dla kolejnych. Aby robić to samo, użyj Zaplanuj albo <code>organizer rapporto</code> z nazwą folderu.</p>
+      <h2 id="s20">Media</h2>
       <p>Porządkuje kolekcje filmów i seriali, muzyki, audiobooków, książek, komiksów i mangi oraz zdjęć. Wybierz <strong>Co</strong>, <strong>czynność</strong> i <strong>Folder</strong>, naciśnij <strong>Podgląd</strong>, a potem <strong>Wykonaj dla zaznaczonych</strong>.</p>
       <p><strong>uporządkuj w foldery</strong> przenosi pliki do struktury używanej przez serwery multimediów (Jellyfin, Emby, Plex, Audiobookshelf, Komga), wewnątrz folderu <strong>Uporządkuj w (puste = tutaj)</strong>, który musi być na tym samym dysku. Tytuł, rok i odcinek są odczytywane z nazwy pliku i z leżącego obok pliku .nfo, nie z internetu. Przykłady:</p>
       <ul><li>filmy: Tytuł (Rok)/Tytuł (Rok).mkv;</li><li>seriale: Tytuł (Rok)/Season 01/Tytuł - S01E02.mkv;</li><li>muzyka: Wykonawca/Album (Rok)/01 - Tytuł.mp3 (wymaga tagów wykonawcy i albumu);</li><li>audiobooki: Autor/Tytuł; książki: Autor/Tytuł/Tytuł - Autor.epub;</li><li>komiksy: Seria/Seria #001.cbz; zdjęcia: rok i data.</li></ul>
@@ -208,17 +231,23 @@
       <ul><li>filmy i seriale: TMDB. Potrzebny jest darmowy klucz, o który trzeba poprosić na themoviedb.org i wpisać go w polu <strong>klucz TMDB</strong>; <strong>język</strong> wybiera między it-IT a en-US. Zapisuje pliki .nfo, plakat i tło;</li><li>muzyka: MusicBrainz i Cover Art Archive (album.nfo i cover.jpg, tylko jeśli folder nie ma jeszcze okładki);</li><li>książki i audiobooki: Open Library (plik z informacjami .opf i okładka);</li><li>komiksy i manga: AniList. Dane trafiają do pliku ComicInfo.xml wewnątrz .cbz: tworzone jest nowe, sprawdzone archiwum, a oryginał trafia do Kosza;</li><li>zdjęcia: brak danych z internetu.</li></ul>
       <p>Usługi w sieci otrzymują tylko szukany tytuł (oraz autora lub rok, gdy to potrzebne) i twój adres IP.</p>
       <p><strong>kontrola kolekcji</strong> wymienia, czego brakuje, pominięte numery i duplikaty; <strong>informacje techniczne</strong> pokazuje czas trwania, format, rozdzielczość, strony. Żadna z nich niczego nie zmienia. <strong>Zapisz listę CSV</strong> zapisuje tabelę.</p>
-      <h2 id="s18">Tag</h2>
+      <h2 id="s21">Tag</h2>
       <p>Zapisuje tagi wielu plików naraz: pliki audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc oraz metadane plików PDF i EPUB. Niczego nie wyszukuje w sieci.</p>
       <p>Naciśnij <strong>Wczytaj folder</strong>, aby zobaczyć obecne tagi. <strong>Wczytaj zaznaczone do pól</strong> kopiuje do pól tagi wybranego wiersza. <strong>Operacja</strong> to jedna z tych:</p>
       <ul><li><strong>wpisz pola powyżej</strong>: Tytuł, Wykonawca, Album, Wykonawca albumu, Rok, Utwór, Numer płyty, Gatunek, Kompozytor, Komentarz. Puste pole niczego nie zmienia; aby wyczyścić tag, wpisz &lt;vuoto&gt;. W plikach PDF obowiązują tytuł, wykonawca (autor), komentarz (temat) i gatunek (słowa kluczowe); w plikach EPUB także rok;</li><li><strong>z nazwy pliku</strong>: pobiera tagi z nazwy według <strong>wzorzec</strong>, domyślnie {artist} - {title};</li><li><strong>numeruj utwory</strong>: numeruje pliki w każdym folderze w kolejności nazw, od <strong>pierwszy numer</strong>, z <strong>z sumą (3/12)</strong>, jeśli chcesz też liczbę wszystkich utworów.</li></ul>
       <p><strong>Okładka</strong> z <strong>Wybierz obraz...</strong> umieszcza obraz JPG lub PNG (najwyżej 10 MB) w plikach mp3, flac, ogg, opus, m4a i m4b.</p>
       <p>Naciśnij <strong>Podgląd</strong>, aby zobaczyć każdą zmianę (starą i nową wartość), a potem <strong>Wykonaj dla zaznaczonych</strong>. Jeśli zmienisz pola po podglądzie, trzeba go wykonać ponownie. Każdy plik audio jest edytowany na kopii, sprawdzany, a następnie zastępuje oryginał; jeśli coś się nie zgadza, oryginał pozostaje bez zmian. W przypadku PDF i EPUB pełna kopia jest przechowywana w danych programu. Wszystko można cofnąć z Dziennika, jeśli plik w międzyczasie się nie zmienił.</p>
-      <h2 id="s19">Obrazy</h2>
+      <h2 id="s22">Biblioteka muzyczna</h2>
+      <p><strong>Sprawdź utwory</strong> wypisuje te, którym brakuje wykonawcy, albumu, tytułu, numeru utworu, roku lub okładki, i mówi, czym by je uzupełnił: innymi utworami z folderu, nazwami plików i, jeśli zostawisz zaznaczenie, MusicBrainz oraz Cover Art Archive (otrzymują wykonawcę, album i Twój adres IP). <strong>Uzupełnij zaznaczone</strong> wypełnia tylko puste pola.</p>
+      <p><strong>Uporządkuj według wykonawcy i albumu...</strong> pokazuje, gdzie trafiłyby utwory, a po Twoim „tak” przenosi je do folderów Wykonawca/Album. Wszystko można cofnąć z Dziennika.</p>
+      <h2 id="s23">Obrazy</h2>
       <p>Zmienia format i rozmiar obrazów oraz usuwa ukryte dane. Czyta JPG, PNG, WebP, BMP, TIFF i GIF; zapisuje JPG, PNG i WebP. Plików HEIC na razie nie można odczytać.</p>
       <ul><li><strong>format</strong>: ten sam format, JPG, PNG, WebP. Przezroczystość w JPG zmienia się w białe tło;</li><li><strong>maksymalny dłuższy bok (piksele, puste = nie zmniejszaj)</strong>: zmniejsza, nigdy nie powiększa;</li><li><strong>jakość</strong>: od 30 do 100, domyślnie 90;</li><li>dane zdjęcia: <strong>zachowaj dane zdjęcia</strong>, <strong>usuń lokalizację (GPS)</strong> lub <strong>usuń wszystkie ukryte dane</strong> (EXIF, XMP, IPTC i komentarze; orientacja zostaje). Usunięcie danych z JPG nie kompresuje go ponownie: obraz pozostaje identyczny;</li><li><strong>wynik</strong>: <strong>nowy plik obok oryginału</strong> lub <strong>zastąp (oryginał w Koszu)</strong>.</li></ul>
       <p>Naciśnij <strong>Podgląd</strong>, a potem <strong>Wykonaj dla zaznaczonych</strong>. Nowy plik nigdy nie przyjmuje nazwy istniejącego pliku (staje się „nazwa (2)”). Przy „zastąp” oryginał trafia do Kosza dopiero po zapisaniu i sprawdzeniu nowego pliku. Obrazy animowane, obrazy 16-bitowe, pliki z kilkoma obrazami w środku i obrazy już w żądanej postaci są pomijane, z podaną przyczyną.</p>
-      <h2 id="s20">Konwertuj wideo</h2>
+      <h2 id="s24">Znak wodny</h2>
+      <p>Nakłada tekst lub logo na zdjęcia i PDF. Naciśnij <strong>Wypisz pliki</strong>, wybierz znak, miejsce, przezroczystość i szerokość, potem <strong>Spróbuj na pierwszym</strong>, aby zobaczyć efekt, i <strong>Wykonaj dla zaznaczonych</strong>, aby zrobić wszystkie.</p>
+      <p>Nowe pliki trafiają do podfolderu „ze znakiem wodnym”. W tekście możesz używać <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> i <code>{pagine}</code>. Do nowych zdjęć nie przechodzi lokalizacja ani inne ukryte dane; w PDF tekst pozostaje tekstem.</p>
+      <h2 id="s25">Konwertuj wideo</h2>
       <p>Konwertuje wideo za pomocą FFmpeg. Na górze sekcji jest stan FFmpeg: jeśli go brakuje, <strong>Zainstaluj FFmpeg</strong> pobiera go i instaluje dla Master Organizer (zobacz Programy zewnętrzne). Wybierz folder, naciśnij <strong>Szukaj wideo</strong>, zaznacz pliki, a potem <strong>Konwertuj zaznaczone</strong>. <strong>Podgląd</strong> pokazuje klatkę, <strong>Otwórz</strong> otwiera wideo w systemowym odtwarzaczu, <strong>Info</strong> pokazuje ścieżki, kodeki, bitrate i języki, gotowe do skopiowania.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP4 (H.264): otwiera się wszędzie;</li><li>MP4 (H.265/HEVC): o połowę mniej miejsca, wolniej;</li><li>MP4 (AV1): najmniejszy, dla nowszych odtwarzaczy;</li><li>WebM (VP9 + Opus): do internetu;</li><li>MKV (H.264), który zachowuje wszystkie napisy;</li><li>MKV bez ponownego kodowania (szybko, ta sama jakość): kopiuje wideo, dźwięk i napisy bez zmian. Jeśli zainstalowano MKVToolNix, kopię wykonuje mkvmerge, który zachowuje rozdziały, języki i napisy;</li><li>MP3 i M4A (AAC): tylko dźwięk;</li><li>animowany GIF, bez dźwięku;</li><li>Blu-ray (folder BDMV lub obraz ISO) i DVD-Video (folder VIDEO_TS lub obraz ISO).</li></ul>
@@ -231,7 +260,7 @@
       <p><strong>Wyrównana głośność (EBU R128)</strong> doprowadza głośność pierwszej ścieżki dźwiękowej do stałego poziomu. <strong>NTSC (Ameryka, Japonia) zamiast PAL</strong> dotyczy płyt DVD.</p>
       <p>Płyty: DVD (VIDEO_TS) i Blu-ray (BDMV) są odczytywane tylko bez zabezpieczenia przed kopiowaniem; Master Organizer nie usuwa CSS ani AACS. Do utworzenia Blu-ray potrzebny jest tsMuxer (a w Linuksie, dla obrazu ISO, xorriso); do DVD-Video potrzebny jest dvdauthor, w Linuksie i na Macu. W ramce „CD i nagrywanie” jest przycisk <strong>Nagraj</strong> do zapisania obrazu .iso.</p>
       <p>Gdzie trafiają pliki: do <strong>Folder docelowy (pusty = obok oryginałów)</strong>. Plik jest zapisywany pod nazwą tymczasową i dostaje właściwą nazwę dopiero, gdy zadanie się powiedzie; jeśli nazwa jest już zajęta, staje się „nazwa (2)”. Oryginały zostają tam, gdzie są; z opcją <strong>Usuń oryginały po konwersji (trafiają do Kosza)</strong> trafiają do Kosza na końcu przebiegu, tylko te poprawnie skonwertowane. <strong>Stop</strong> odrzuca plik w trakcie konwersji; ukończone zostają. Zatrzymana konwersja nie wznawia się od miejsca, w którym przerwała.</p>
-      <h2 id="s21">Konwertuj audio</h2>
+      <h2 id="s26">Konwertuj audio</h2>
       <p>Konwertuje muzykę i inne pliki audio za pomocą FFmpeg. Działa jak Konwertuj wideo: folder, <strong>Szukaj audio</strong>, <strong>Konwertuj zaznaczone</strong>. Z opcją <strong>także dźwięk z wideo</strong> pobierany jest też dźwięk z plików wideo; pliki wideo zostają tam, gdzie są.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP3: otwiera się wszędzie;</li><li>M4A (AAC): telefony i Apple;</li><li>Opus: najmniejszy przy tej samej jakości;</li><li>OGG (Vorbis);</li><li>FLAC: bezstratny, skompresowany;</li><li>WAV: bezstratny, nieskompresowany (16-bitowy).</li></ul>
@@ -239,46 +268,69 @@
       <p><strong>Maksymalny rozmiar</strong> działa także tutaj (MP3, M4A, Opus, OGG): bitrate jest obliczany na podstawie czasu trwania każdego pliku, aby zmieścić się w limicie, w zakresie od 32 do 320 kbit/s. <strong>Wyrównana głośność (EBU R128)</strong> doprowadza wszystkie utwory do tej samej głośności.</p>
       <p>W ramce „CD i nagrywanie”: <strong>Importuj płytę CD audio</strong> odczytuje utwory z płyty CD w polu <strong>Napęd</strong> (za pomocą cyanrip, w Windows i Linuksie; na Macu wystarczy skonwertować pliki AIFF z płyty), z nazwami utworów z MusicBrainz i kontrolą AccurateRip, jeśli zaznaczysz opcję sieciową; <strong>Przygotuj płytę CD audio</strong> przygotowuje pliki do płyty CD audio (do 80 minut); <strong>Nagraj</strong> zapisuje wybrany obraz lub folder.</p>
       <p>Nazwy, folder docelowy, oryginały i Kosz podlegają tym samym zasadom co w Konwertuj wideo.</p>
-      <h2 id="s22">PDF i komiksy</h2>
+      <h2 id="s27">PDF i komiksy</h2>
       <p>Dwa zadania, wybierane w polu <strong>Tryb</strong>:</p>
       <ul><li><strong>kompresuj PDF</strong>: zmniejsza rozmiar plików PDF za pomocą Ghostscript. <strong>jakość</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Wynik jest zachowywany tylko wtedy, gdy jest mniejszy, otwiera się i ma tę samą liczbę stron; w przeciwnym razie oryginał pozostaje bez zmian. <strong>wynik</strong>: <strong>obok x_compressed.pdf</strong> (nowy plik obok, nigdy na miejscu innego) lub <strong>zastąp (oryginał do Kosza)</strong>. Pliki, które mają już „_compressed” w nazwie, są pomijane;</li><li><strong>foldery do komiksów .cbz</strong>: każdy podfolder staje się plikiem .cbz obok niego, z obrazami umieszczonymi w środku bez ponownej kompresji. Archiwum jest sprawdzane, zanim zostanie zachowane. Z opcją <strong>folder do Kosza po zweryfikowanym archiwum</strong> folder trafia do Kosza.</li></ul>
       <p>Jeśli brakuje Ghostscript, sekcja o tym mówi i proponuje <strong>Zainstaluj Ghostscript</strong> (winget w Windows, Homebrew na Macu, apt, dnf, zypper lub pacman w Linuksie).</p>
-      <h2 id="s23">Programy</h2>
+      <h2 id="s28">Przeszukiwalne pliki PDF</h2>
+      <p>Zamienia skany w PDF, w których można wyszukiwać i kopiować tekst. <strong>Podgląd</strong> pokazuje, ile stron nie ma tekstu; <strong>Zrób zaznaczone przeszukiwalnymi</strong> tworzy obok nowy plik z końcówką „_ocr”. Wygląd stron się nie zmienia, a oryginały zostają. Z opcją <strong>także zdjęcia (JPG, PNG, TIFF)</strong> każde zdjęcie dokumentu staje się plikiem PDF.</p>
+      <p>Tekst odczytuje Tesseract na Twoim komputerze: dokumenty nie trafiają do sieci. Potrzebne są Tesseract i, dla PDF, Ghostscript: jeśli ich brakuje, sekcja je zainstaluje. Wybierz <strong>Język dokumentów</strong>; za pierwszym razem jego plik jest pobierany z GitHub.</p>
+      <h2 id="s29">Programy</h2>
       <p>Instaluje używane przez ciebie programy za jednym razem, na przykład na świeżo przygotowanym komputerze. Listę piszesz raz: <strong>Otwórz listę</strong> otwiera plik z listą (i tworzy go, jeśli go brakuje), <strong>Przeładuj</strong> wczytuje go ponownie. Na początku lista jest pusta.</p>
       <ul><li>Windows: używany jest winget. Lista leży obok programu, a każda pozycja wymaga identyfikatora winget, który znajdziesz poleceniem winget search, a po nim nazwa. Windows prosi o uprawnienia administratora tylko raz. Jeśli brakuje winget, program próbuje zainstalować go od Microsoftu. Już zainstalowane programy są pomijane;</li><li>Linux: apt (Ubuntu, Debian i pochodne), dnf (Fedora), zypper (openSUSE) lub pacman (Arch i pochodne). Hasło jest pobierane przez pkexec, który musi być zainstalowany;</li><li>macOS: Homebrew, który musi być zainstalowany (brew.sh). Nie prosi o hasło.</li></ul>
       <p><strong>Próba (nie instaluje)</strong> pokazuje, co by zrobił, niczego nie instalując. <strong>Zainstaluj zaznaczone</strong> instaluje. <strong>Sprawdź aktualizacje</strong> i <strong>Zaktualizuj zaznaczone</strong> aktualizują programy z listy. W Arch aktualizacja zawsze obejmuje od razu cały system, a program o tym ostrzega.</p>
-      <h2 id="s24">Zainstalowane programy</h2>
+      <h2 id="s30">Zainstalowane programy</h2>
       <p>Pokazuje programy zainstalowane na komputerze z obecną i dostępną wersją: za pomocą winget w Windows, apt, dnf, zypper lub pacman w Linuksie (z apt tylko pakiety zainstalowane ręcznie), Homebrew na Macu. Kontrola rusza sama przy pierwszym otwarciu sekcji; <strong>Szukaj aktualizacji</strong> uruchamia ją ponownie.</p>
       <p><strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. W Windows aktualizacja otwiera się w osobnym oknie. Na końcu lista jest wczytywana ponownie.</p>
       <p><strong>Odinstaluj zaznaczone</strong> usuwa z komputera zaznaczone programy, także te bez aktualizacji, po pytaniu z ich listą. W Windows odinstalowanie otwiera się w osobnym oknie, a niektóre programy zadają własne pytania. W Linuksie z apt najpierw wykonywana jest próba na sucho, a pytanie podaje też, które inne pakiety zostałyby usunięte, bo potrzebują zaznaczonych; pacman i Homebrew same odmawiają, jeśli inny program ich potrzebuje.</p>
       <p>Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>.</p>
-      <h2 id="s25">Dziennik</h2>
+      <h2 id="s31">Sieć</h2>
+      <p>U góry widać, ile teraz pobierasz i wysyłasz, z wykresem ostatnich dwóch minut. Niżej, dla każdej karty sieciowej: adresy, router, DNS i ruch od włączenia komputera. <strong>Połączone programy</strong> wypisuje, które programy mają otwarte połączenia z internetem, i z kim.</p>
+      <p><strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez speed.cloudflare.com. Rusza tylko po Twoim „tak” i może zużyć do 500 MB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci.</p>
+      <h2 id="s32">Stan dysków</h2>
+      <p><strong>Szybka kontrola</strong> pyta dyski, czy są w dobrym stanie. <strong>Pełna kontrola</strong> dodaje temperaturę, zużycie, godziny pracy i błędy, i dlatego system prosi o zgodę administratora. Jeśli dysk jest zagrożony, skopiuj od razu ważne pliki w inne miejsce.</p>
+      <p>Na Linuksie i macOS potrzebny jest smartmontools, który sekcja instaluje. Niektóre dyski USB nic o sobie nie mówią. Z wiersza poleceń: <code>organizer dischi</code>.</p>
+      <h2 id="s33">Tymczasowe i pamięć podręczna</h2>
+      <p><strong>Zobacz, ile zajmują</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza.</p>
+      <h2 id="s34">Programy przy uruchomieniu</h2>
+      <p>Wypisuje to, co uruchamia się samo po włączeniu komputera, i skąd się uruchamia. <strong>Wyłącz zaznaczone</strong> zatrzymuje to, <strong>Włącz zaznaczone</strong> przywraca: wpis zostaje, nic się nie odinstalowuje. Wpisy dla wszystkich użytkowników może zmienić tylko administrator, w ustawieniach systemu.</p>
+      <h2 id="s35">Zablokowane pliki</h2>
+      <p>Gdy system mówi, że plik jest w użyciu, wybierz plik lub folder i naciśnij <strong>Kto go używa?</strong>: zobaczysz programy, które go trzymają otwartego. <strong>Poproś o zamknięcie</strong> zamyka je bez wymuszania. W Windows, jeśli mają niezapisaną pracę, same o to zapytają; w Linuksie i macOS zamykają się od razu: najpierw zapisz. Programów systemowych się nie rusza.</p>
+      <h2 id="s36">Przeprowadzka PC</h2>
+      <p>Na starym komputerze naciśnij <strong>Zapisz listę programów...</strong> i skopiuj plik na pendrive'a. Na nowym naciśnij <strong>Otwórz listę...</strong>: brakujące programy są zaznaczone, <strong>Zainstaluj zaznaczone</strong> instaluje je wszystkie przez winget, Homebrew lub menedżer pakietów Linuksa.</p>
+      <p>Programy zainstalowane ręcznie, których menedżer nie zna, są wypisane osobno. Lista działa między komputerami z tym samym menedżerem pakietów; zawiera tylko nazwy i wersje, nie dane programów.</p>
+      <h2 id="s37">Specyfikacja PC</h2>
+      <p>Pokazuje system, procesor, pamięć, płytę główną, kartę graficzną i dyski. <strong>Kopiuj wszystko</strong> umieszcza to w schowku, gotowe do wklejenia, gdy prosisz o pomoc. Nazwa komputera, numery seryjne i adresy zostają poza nią.</p>
+      <h2 id="s38">Dziennik</h2>
       <p>Tu jest lista tego, co Master Organizer zrobił z twoimi plikami, od najnowszych: zmiany nazw, przeniesienia, tagi, pliki wysłane do Kosza. Nie ma tu kopii, trwałych usunięć, utworzonych lub wypakowanych archiwów ani skonwertowanych plików: tych nie można stąd cofnąć.</p>
       <ul><li><strong>Cofnij zaznaczone</strong> przywraca pliki z danego wiersza do poprzedniego stanu: zmiany nazw i przeniesienia są odwracane, także zamiany i łańcuchy nazw, nigdy nie zapisując na innym pliku. Jeśli plik zniknął albo jego miejsce jest zajęte, jest pomijany i możesz spróbować ponownie później; wiersz staje się „cofnięty” dopiero wtedy, gdy wszystko wróci na miejsce;</li><li><strong>Pliki przebiegu w Koszu...</strong> otwiera listę plików, które zadanie wysłało do Kosza; <strong>Przywróć zaznaczone na dawne miejsce</strong> odkłada je na ich miejsce, nawet tylko niektóre, nigdy na istniejący plik;</li><li><strong>Odśwież</strong> wczytuje listę ponownie, <strong>Otwórz folder dziennika</strong> otwiera folder, w którym jest zapisana.</li></ul>
-      <h2 id="s26">Ustawienia</h2>
+      <h2 id="s39">Ustawienia</h2>
       <ul><li><strong>Język</strong>: automatyczny (język systemu) lub jeden z 27 języków. Zmiana działa od następnego uruchomienia;</li><li><strong>Wygląd</strong>: Liquid glass (domyślny), Klasyczny, Ocean, Zachód słońca, Las, Lawenda, Wysoki kontrast. Wysoki kontrast używa jednolitej czerni i bieli oraz wyraźnych krawędzi, dla osób słabowidzących. Jasny lub ciemny motyw zmienia się przyciskiem w prawym dolnym rogu; na początku stosowany jest motyw systemu;</li><li><strong>Rozmiar</strong>: większy lub mniejszy tekst i przyciski, od 80% do 175%;</li><li><strong>Przy uruchomieniu</strong>: <strong>pamięta ostatnie wartości każdej sekcji</strong> (domyślnie włączone) przywraca pola do stanu z chwili zamknięcia; <strong>Zapomnij zapamiętane wartości</strong> je kasuje, zachowując ustawienia wstępne i profile;</li><li><strong>Powiadomienia</strong>: <strong>powiadom, gdy skończy się długie zadanie (gdy okno jest w tle)</strong>, domyślnie wyłączone;</li><li><strong>Chmura</strong>: <strong>nie czytaj plików tylko w chmurze (OneDrive, iCloud...): odczyt je pobiera</strong>, domyślnie włączone (zobacz niżej);</li><li><strong>Wersja</strong>: <strong>powiadom, gdy wyjdzie nowa wersja</strong> i <strong>Sprawdź teraz</strong>;</li><li><strong>Eksplorator plików</strong>, tylko Windows: pozycja „Otwórz w Master Organizer” w menu folderów (prawy przycisk);</li><li><strong>Profile</strong>: <strong>Zapisz wszystkie sekcje jako profil...</strong> zapamiętuje pola wszystkich sekcji razem pod jedną nazwą; <strong>Wczytaj</strong> je przywraca, <strong>Usuń</strong> kasuje wybrany profil.</li></ul>
       <p>Pliki tylko w chmurze: w OneDrive (Pliki na żądanie), iCloud Drive i podobnych usługach na dysku jest tylko nazwa pliku, a odczyt jego zawartości go pobiera, czasem gigabajty. Przy włączonej opcji sekcje, które czytają zawartość (sumy kontrolne, integralność, duplikaty, tagi, obrazy, archiwa, podglądy), pomijają te pliki i podają, ile ich pominęły. Zmień nazwy, Przenieś, Czyszczenie, Miejsce i Analiza nie czytają zawartości i traktują je jak pozostałe. Wykrywanie działa w Windows i na Macu; w Linuksie nie ma wspólnego sposobu ich wykrywania.</p>
-      <h2 id="s27">Bezpieczeństwo i dane</h2>
+      <h2 id="s40">Bezpieczeństwo i dane</h2>
       <p>Zasady obowiązujące w każdej sekcji:</p>
       <ul><li>najpierw podgląd: nic nie jest ruszane, dopóki nie naciśniesz przycisku wykonania i nie potwierdzisz;</li><li>nigdy nie nadpisuj: jeśli nazwa jest już zajęta, plik staje się „nazwa (2)”;</li><li>usunięte pliki zwykle trafiają do systemowego Kosza (na Macu do Kosza Findera, w Linuksie do Kosza środowiska graficznego), skąd plik można też odzyskać przez Dziennik. Tam, gdzie jest przycisk <strong>Usuń zaznaczone na zawsze</strong>, plik nie przechodzi przez Kosz i nie można go odzyskać, nawet z Dziennika;</li><li>zmiany nazw, przeniesienia i tagi można cofnąć z Dziennika.</li></ul>
       <p>Gdzie przechowywane są dane programu (ustawienia, ustawienia wstępne, profile, klucz TMDB w pliku settings.json; Dziennik w folderze history; wyniki zaplanowanych kontroli):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>wersja przenośna dla Windows: folder data obok pliku .exe;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (lub folder ustawiony przez XDG_DATA_HOME).</li></ul>
       <p>Prywatność: bez konta i bez telemetrii. Program łączy się z siecią tylko wtedy, gdy go o to poprosisz: winget, apt, dnf, zypper, pacman lub Homebrew do instalacji, pobieranie FFmpeg i ab-av1 z GitHub oraz usługi sekcji Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), które otrzymują szukany tytuł i twój adres IP. Sam z siebie, najwyżej raz dziennie, odczytuje numer najnowszej wersji ze strony Master Organizer: strona otrzymuje twój adres IP i używaną przez ciebie wersję. Można to wyłączyć w Ustawieniach.</p>
+      <p>Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.</p>
       <p>Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Jeśli ta instalacja umie aktualizować się sama (instalator lub pojedynczy plik dla Windows, AppImage, pojedynczy plik dla Linuksa, pakiet .deb, Arch lub .rpm, aplikacja na Maca), program pyta „Pobrać i zainstalować teraz?”: po wybraniu „Tak” pobiera plik z tej strony, sprawdza sumę kontrolną SHA-256 i podpis cyfrowy (Ed25519, z kluczem publicznym wpisanym w program) i, jeśli któreś się nie zgadza, usuwa plik i nigdy go nie otwiera. Potem instaluje: instalator Windows sam się zamyka i otwiera ponownie, pojedynczy plik i AppImage są podmieniane, pakiety Linuksa proszą system o hasło (pkexec), aplikacja na Maca jest podmieniana w Programach. W Dockerze nie ma aktualizacji: pobiera się nowy obraz. Tam, gdzie nie jest to przewidziane, pokazuje sumę kontrolną SHA-256 i otwiera stronę pobierania.</p>
       <p>Master Organizer to wolne oprogramowanie (GPL-3.0-or-later), dostarczane w stanie, w jakim jest, i bez gwarancji. Miej kopię zapasową ważnych plików, sprawdzaj podgląd i używaj go tylko na plikach, którymi masz prawo zarządzać.</p>
-      <h2 id="s28">Wiersz poleceń i skróty</h2>
+      <h2 id="s41">Wiersz poleceń i skróty</h2>
       <p>Skróty klawiszowe:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>): szukaj sekcji; <kbd>Enter</kbd> otwiera pierwszą znalezioną, <kbd>Esc</kbd> zamyka;</li><li>w menu po lewej strzałki w górę i w dół przechodzą do następnej pozycji, <kbd>Enter</kbd> lub <kbd>Space</kbd> ją otwiera; <kbd>Tab</kbd> przechodzi od jednej kontrolki do następnej.</li></ul>
       <p>Uruchomiony z argumentami Master Organizer działa bez okna, z tymi samymi funkcjami. Bez --applica pokazuje tylko podgląd i niczego nie rusza; to, co jest usuwane, zawsze trafia do Kosza; <kbd>Ctrl</kbd>+<kbd>C</kbd> zatrzymuje zadanie i zachowuje częściowy wynik. --help wyświetla polecenia, --version pokazuje wersję, --json zwraca wynik w formacie JSON. Kody wyjścia: 0 wszystko w porządku, 1 błędy podczas zadania, 2 błędne polecenie.</p>
       <p>Polecenia: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Każde polecenie ma własne --help. Polecenie apri, a po nim folder, otwiera zamiast tego okno, od razu na tym folderze.</p>
+      <p>Inne polecenia: <code>rapporto</code> z nazwą folderu (ile zajmuje i co urosło), <code>scadenze</code> (pliki, które wygasły według Twoich reguł; z --applica trafiają do Kosza), <code>dischi</code> (stan dysków).</p>
       <p>W Windows program pisze do terminala, z którego został uruchomiony.</p>
-      <h2 id="s29">Programy zewnętrzne</h2>
+      <h2 id="s42">Programy zewnętrzne</h2>
       <p>Niektóre zadania korzystają z programów innych autorów. Nie są one dołączone do Master Organizer: program znajduje je, jeśli są już na komputerze, albo instaluje je na twoją prośbę przyciskiem w sekcji, która z nich korzysta. Przed instalacją program pokazuje, co zrobi, i prosi o potwierdzenie. Przyciski <strong>Usuń</strong> usuwają tylko kopie zainstalowane przez Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): konwertuje wideo i dźwięk. W Windows i Linuksie <strong>Zainstaluj FFmpeg</strong> pobiera z GitHub kompilację GPL z BtbN/FFmpeg-Builds, sprawdza jej sumę kontrolną SHA-256 i umieszcza ją w danych programu; na Macu używa Homebrew. Działa też FFmpeg już obecny w systemie. <strong>Sprawdzaj aktualizacje sam raz dziennie</strong> dotyczy tego zainstalowanego przez Master Organizer;</li><li>ab-av1 (MIT): automatyczna jakość z VMAF i wyszukiwanie dla maksymalnego rozmiaru. W Windows i Linuksie (64-bitowy Intel/AMD) jest pobierany z GitHub z kontrolą SHA-256; na Macu i na komputerach ARM jest instalowany przez Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge dla „MKV bez ponownego kodowania”. winget w Windows, Homebrew na Macu, apt, dnf, zypper lub pacman w Linuksie. Przycisk pojawia się przy tym formacie;</li><li>7-Zip (LGPL-2.1 + unRAR): otwiera 7z i rar w sekcji Archiwa. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) lub pacman (p7zip);</li><li>WinRAR / UnRAR (zamknięty): otwiera pliki rar, gdy brakuje 7-Zip. winget w Windows, Homebrew na Macu; nie w Linuksie;</li><li>Ghostscript (AGPL-3.0): kompresuje pliki PDF. winget, Homebrew, apt, dnf, zypper lub pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): używane do płyt i płyt CD audio.</li></ul>
+      <p>Przeszukiwalne pliki PDF używają Tesseract (licencja Apache 2.0); Stan dysków, na Linuksie i macOS, używa smartmontools (GPL). Instalują się z własnych sekcji, tylko na Twoje życzenie.</p>
       <p>W macOS wymagany jest Homebrew: jeśli go brakuje, program o tym mówi (instaluje się go ze strony brew.sh). W Linuksie instalacja prosi o hasło przez pkexec. Lista z licencjami jest też w <strong>Informacje i licencja</strong>, w części <strong>Programy innych firm i licencje</strong>.</p>
-      <h2 id="s30">Częste problemy</h2>
+      <h2 id="s43">Częste problemy</h2>
       <ul><li>Sekcja informuje, że pominęła niektóre pliki tylko w chmurze: to pliki OneDrive, iCloud lub podobne, jeszcze niepobrane. Najpierw je pobierz albo wyłącz opcję w Ustawieniach, pamiętając, że ich odczyt je pobiera.</li><li>Język się nie zmienia: zmiana działa od następnego uruchomienia programu.</li><li>Archiwum jest pokazywane jako „uszkodzone lub chronione hasłem”: archiwa chronione hasłem się nie otwierają. 7z i rar wymagają 7-Zip (lub WinRAR w przypadku rar).</li><li>Konwertuj wideo zatrzymuje się z błędem przy AV1: używany FFmpeg nie ma kodera SVT-AV1. Zainstaluj FFmpeg przyciskiem w sekcji.</li><li>„Maksymalny rozmiar za mały dla tego pliku”: wybierz wyższy procent lub więcej GB. Maksymalny rozmiar wymaga też, by FFmpeg mógł odczytać czas trwania pliku.</li><li>Plik nie trafia do Kosza w Windows, ponieważ ścieżka jest za długa: skróć nazwy folderów (sekcja Problematyczne nazwy je znajduje).</li><li>Obrazy HEIC nie pojawiają się w sekcji Obrazy: tego formatu na razie nie można odczytać.</li><li>W Linuksie sekcja Programy mówi, że brakuje pkexec: zainstaluj pakiet polkit (pkexec). W Linuksie bez systemd sekcja Zaplanuj nie może zapisać kontroli: użyj cron z poleceniem, które proponuje.</li><li>Na Macu przycisk instalacji mówi „Wymagany jest Homebrew”: zainstaluj Homebrew ze strony brew.sh i spróbuj ponownie.</li><li>Sekcja pokazuje „błąd” zamiast swojej zawartości: wybierz ją ponownie z menu, aby spróbować jeszcze raz, a jeśli problem się powtarza, zgłoś go.</li></ul>
-      <h2 id="s31">Zgłoś problem</h2>
+      <h2 id="s44">Zgłoś problem</h2>
       <p>W <strong>Informacje i licencja</strong> (w prawym dolnym rogu) są <strong>Kopiuj informacje do zgłoszenia</strong> oraz łącze <strong>Zgłoś problem</strong>, które otwiera stronę zgłoszeń projektu w GitHub. Program sam niczego nie wysyła: kopiujesz tekst i wklejasz go do zgłoszenia.</p>
       <p>Skopiowany tekst zawiera:</p>
       <ul><li>wersję Master Organizer, system i architekturę;</li><li>język, wygląd i motyw;</li><li>czy jest to wersja przenośna, czy zainstalowana;</li><li>czy znaleziono FFmpeg, Ghostscript i 7-Zip (na Macu także Homebrew);</li><li>błędy sekcji w tej sesji.</li></ul>
@@ -287,7 +339,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.15.2 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.16.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

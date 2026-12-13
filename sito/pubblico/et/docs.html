@@ -82,28 +82,41 @@
         <li><a href="#s7">Terviklikkus</a></li>
         <li><a href="#s8">Kontrollsummad</a></li>
         <li><a href="#s9">Arhiivid</a></li>
-        <li><a href="#s10">Probleemsed nimed</a></li>
-        <li><a href="#s11">Võrdlus</a></li>
-        <li><a href="#s12">Ruum</a></li>
-        <li><a href="#s13">Ketas</a></li>
-        <li><a href="#s14">Analüüs</a></li>
-        <li><a href="#s15">Jälgi</a></li>
-        <li><a href="#s16">Ajasta</a></li>
-        <li><a href="#s17">Meedia</a></li>
-        <li><a href="#s18">Sildid</a></li>
-        <li><a href="#s19">Pildid</a></li>
-        <li><a href="#s20">Teisenda videod</a></li>
-        <li><a href="#s21">Teisenda heli</a></li>
-        <li><a href="#s22">PDF ja koomiksid</a></li>
-        <li><a href="#s23">Programmid</a></li>
-        <li><a href="#s24">Paigaldatud programmid</a></li>
-        <li><a href="#s25">Logi</a></li>
-        <li><a href="#s26">Seaded</a></li>
-        <li><a href="#s27">Turvalisus ja andmed</a></li>
-        <li><a href="#s28">Käsurida ja kiirklahvid</a></li>
-        <li><a href="#s29">Välised programmid</a></li>
-        <li><a href="#s30">Sagedased probleemid</a></li>
-        <li><a href="#s31">Teata probleemist</a></li>
+        <li><a href="#s10">Kaitstud kaust</a></li>
+        <li><a href="#s11">Probleemsed nimed</a></li>
+        <li><a href="#s12">Võrdlus</a></li>
+        <li><a href="#s13">Ruum</a></li>
+        <li><a href="#s14">Ketas</a></li>
+        <li><a href="#s15">Analüüs</a></li>
+        <li><a href="#s16">Jälgi</a></li>
+        <li><a href="#s17">Aegumine</a></li>
+        <li><a href="#s18">Ajasta</a></li>
+        <li><a href="#s19">Kuuaruanne</a></li>
+        <li><a href="#s20">Meedia</a></li>
+        <li><a href="#s21">Sildid</a></li>
+        <li><a href="#s22">Muusikaraamatukogu</a></li>
+        <li><a href="#s23">Pildid</a></li>
+        <li><a href="#s24">Vesimärk</a></li>
+        <li><a href="#s25">Teisenda videod</a></li>
+        <li><a href="#s26">Teisenda heli</a></li>
+        <li><a href="#s27">PDF ja koomiksid</a></li>
+        <li><a href="#s28">Otsitavad PDF-id</a></li>
+        <li><a href="#s29">Programmid</a></li>
+        <li><a href="#s30">Paigaldatud programmid</a></li>
+        <li><a href="#s31">Võrk</a></li>
+        <li><a href="#s32">Ketaste seisukord</a></li>
+        <li><a href="#s33">Ajutised failid ja vahemälu</a></li>
+        <li><a href="#s34">Käivitusprogrammid</a></li>
+        <li><a href="#s35">Lukustatud failid</a></li>
+        <li><a href="#s36">Arvuti kolimine</a></li>
+        <li><a href="#s37">Arvuti kaart</a></li>
+        <li><a href="#s38">Logi</a></li>
+        <li><a href="#s39">Seaded</a></li>
+        <li><a href="#s40">Turvalisus ja andmed</a></li>
+        <li><a href="#s41">Käsurida ja kiirklahvid</a></li>
+        <li><a href="#s42">Välised programmid</a></li>
+        <li><a href="#s43">Sagedased probleemid</a></li>
+        <li><a href="#s44">Teata probleemist</a></li>
         </ol>
       </nav>
       <h2 id="s1">Paigaldamine ja esimene käivitus</h2>
@@ -162,21 +175,25 @@
       <p>Tabeli kohal olev rida ütleb, kas 7-Zip leiti. Nupud <strong>Paigalda 7-Zip</strong> või <strong>Uuenda 7-Zip</strong> ja <strong>Paigalda WinRAR</strong> või <strong>Uuenda WinRAR</strong> näitavad käsku ja küsivad enne käivitamist kinnitust: Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman. Linuxis WinRARi pole: distributsioonide 7-Zip avab rar-failid juba ise.</p>
       <p><strong>Eelvaade</strong> loeb iga arhiivi täielikult ja kontrollib selle sisu; probleemidega read jäävad lukku. <strong>Käivita märgitutel</strong> pakib lahti või kokku. Valikuga <strong>originaal Prügikasti, ainult kui õnnestus</strong> lähevad õigesti lahti pakitud arhiivid (või õigesti kokku pakitud kaustad) Prügikasti ja neid saab Logist taastada; loodud kaustu ja zip-faile aga Logist tagasi võtta ei saa.</p>
       <p>Ohutusreeglid: lahtipakkimine käib ajutisse kausta, mis saab oma õige nime alles lõpus; olemasolevate failide peale ei kirjutata midagi; asukohad, mis viiksid sihtkaustast välja, ja lingid lükatakse tagasi või jäetakse vahele; kui deklareeritud sisu koos 200 MB varuga ei mahu kettale vabasse ruumi, arhiivi lahti ei pakita. Parooliga kaitstud arhiivid ei avane: need on kirjas kui „rikutud või parooliga”.</p>
-      <h2 id="s10">Probleemsed nimed</h2>
+      <h2 id="s10">Kaitstud kaust</h2>
+      <p>Vali <strong>Kaust</strong>, kirjuta parool kaks korda (vähemalt 8 märki) ja vajuta <strong>Kaitse</strong>. Kõrvale tekib .zip-fail, krüptitud AES-256-ga ja uuesti läbi loetud enne, kui sulle öeldakse, et kõik on korras. Valikuga <strong>peida ka failinimed</strong> ei näe faili leidja isegi seda, mis selles on.</p>
+      <p>Parooli ei salvestata kuhugi: kui unustad selle, ei saa faile taastada. Lähtekaust jääb oma kohale, kui sa just ei vali selle Prügikasti saatmist: kuni Prügikast pole tühjendatud, saab seda sealt veel lugeda.</p>
+      <p>Uuesti avamiseks vali <strong>Kaitstud fail</strong>, kirjuta parool ja vajuta <strong>Ava uuesti</strong>: failid tulevad tagasi uude kausta kõrvale.</p>
+      <h2 id="s11">Probleemsed nimed</h2>
       <p>Leiab nimed, mis tekitavad probleeme, eriti Windowsis ja teiste programmidega: liiga pikk asukoht (260 märki või rohkem), punkti või tühikuga lõppev nimi, Windowsis lubamatu märk, Windowsi reserveeritud nimi, tühi fail (0 baiti, valikuga <strong>ka tühjad failid (0 baiti)</strong>), link, mis ei osuta millelegi.</p>
       <p>Vajuta <strong>Otsi</strong>, seejärel <strong>Paranda märgitud</strong>:</p>
       <ul><li>keelatud märgid muutuvad märgiks „_”, lõpus olevad punktid ja tühikud eemaldatakse, reserveeritud nimest saab „_NIMI”;</li><li>tühjad failid lähevad Prügikasti: nende read pole alguses märgitud, märgid need ise;</li><li>liiga pikkadest asukohtadest ja katkistest linkidest ainult antakse teada.</li></ul>
       <p>Kui uus nimi on juba võetud, saab sellest „nimi (2)”, kunagi mitte teise faili peale. Ümbernimetamisi saab Logist tagasi võtta, tühje faile saab Prügikastist taastada.</p>
-      <h2 id="s11">Võrdlus</h2>
+      <h2 id="s12">Võrdlus</h2>
       <p>Võrdleb kaustu <strong>Kaust A</strong> ja <strong>Kaust B</strong> faili haaval asukoha järgi: sama asukoht kahe kausta sees. Iga erinevus on rida: „ainult A-s”, „ainult B-s” või „erinev”. All näed, kui palju on kahel kaustal ühist.</p>
       <p>Kaks faili loetakse võrdseks, kui neil on sama suurus ja sama algus; valikuga <strong>põhjalikult (loeb kõik, aeglane)</strong> võrreldakse kogu sisu. <strong>ainult laiendid</strong> piirab võrdlust.</p>
       <p>Read on alguses märkimata. Seejärel saad valida:</p>
       <ul><li><strong>Kopeeri märgitud teise kausta</strong>: „ainult A-s” failid lähevad kausta B ja „ainult B-s” failid kausta A. „erinev” faile eiratakse, juba olemasolevat faili üle ei kirjutata, midagi ei kustutata;</li><li><strong>Peegel: tee B samaks nagu A (märgitud)</strong>: kopeerib kausta B selle, mis puudub; „erinev” failide puhul asendab A versioon B oma ja vana B versioon läheb Prügikasti; „ainult B-s” failid lähevad Prügikasti. A-d ei puudutata. Kõik, mis B-st lahkub, on Logist taastatav.</li></ul>
       <p>Kui võrdlus polnud täielik (peatatud või kaustad, mida ei saa lugeda), ei eemalda peegeldamine „ainult B-s” faile ja ütleb seda. Windowsis ja FAT-ketastel on „Foto.jpg” ja „foto.jpg” sama fail.</p>
-      <h2 id="s12">Ruum</h2>
+      <h2 id="s13">Ruum</h2>
       <p>Näitab, kuhu ruum kulub. <strong>Mõõda</strong> arvutab iga alamkausta suuruse (kaustas endas lahtiselt olevad failid on kirje „(failid siin)”) ja joonistab plokkidega kaardi, kus raskematel kaustadel on suuremad plokid. Plokil topeltklõps viib sellesse alamkausta, <strong>Ülemine kaust</strong> viib tagasi üles.</p>
       <p>Kaustade tabeli all on 100 suurimat faili. Ainult neid saab märkida (alguses pole ükski märgitud), et saata need Prügikasti nupuga <strong>Märgitud failid Prügikasti</strong> (neid saab Logist taastada) või eemaldada nupuga <strong>Kustuta märgitud jäädavalt</strong>. Windowsis ei saa väga pikk asukoht (259 märki või rohkem) Prügikasti minna.</p>
-      <h2 id="s13">Ketas</h2>
+      <h2 id="s14">Ketas</h2>
       <p>Analüüsib terve ketta või kausta fail-faililt. Üleval on iga arvuti ketta jaoks paan vaba ruumi ja kasutatud ruumi ribaga: klõps paanil analüüsib kogu selle ketta. Ühe kausta jaoks kirjuta see väljale <strong>Kaust</strong> ja vajuta <strong>Analüüsi</strong>. Lugemine kasutab mitut protsessorit korraga: miljonite failidega kettal võtab see mõnikümmend sekundit. <strong>Peata</strong> katkestab selle ja suurused arvestavad siis ainult juba loetut.</p>
       <p>Ruudukaart näitab iga faili ristkülikuna, mis on sama suur kui fail, värvitud laiendi järgi; kaustad avanevad sees, kuni neid on ruumi joonistada. Ruudu kohal hõljudes näed teed ja suurust. Klõps valib kirje, topeltklõps läheb kausta; kaardi kohal olev tee ja <strong>Ülemine kaust</strong> viivad tagasi.</p>
       <p>Kaardi all on kolm loendit:</p>
@@ -184,22 +201,28 @@
       <p>Mälu säästmiseks jäävad igast kaustast eraldi kirjeteks ainult 24 suurimat faili; ülejäänud saavad üheks halliks kirjeks „N väiksemat faili“. Kaustade suurused arvestavad alati kõike.</p>
       <p>Valitud kirjega: <strong>Ava kaust</strong> avab selle failihalduris (faili puhul kausta, kus see asub); <strong>Saada Prügikasti</strong> saadab faili või terve kausta Prügikasti pärast küsimust, mis ütleb selle suuruse, ja selle saab taastada Logist; <strong>Kustuta jäädavalt</strong> toimib ainult failidele. Ketta juurt, kasutaja kausta ja süsteemi kaustu (Windows, Program Files, /usr jms) siit kustutada ei saa. Pärast kustutamist suurused uuenevad ketast uuesti lugemata.</p>
       <p>Linkidesse ja ühenduskohtadesse (junction) ei minda, sest need loeksid sama ruumi kaks korda; Linuxis ja Macis ka mitte teistesse kausta sisse ühendatud ketastesse. Kaustad, mida õiguste tõttu lugeda ei saa, loetakse kokku ja öeldakse lõpus.</p>
-      <h2 id="s14">Analüüs</h2>
+      <h2 id="s15">Analüüs</h2>
       <p>Näitab, mis kaustas ruumi võtab: iga laiendi kohta, mitu faili on ja kui palju need kaaluvad, alates raskeimast, ning seejärel 50 suurimat faili. Vajuta <strong>Analüüsi</strong>. See ainult loeb: ühtegi faili ei puudutata.</p>
       <p><strong>Ekspordi CSV</strong> salvestab tulemuse CSV-faili (soovitatud nimi analysis_YYYYMMDD.csv), mida saab avada tabelarvutusprogrammiga.</p>
-      <h2 id="s15">Jälgi</h2>
+      <h2 id="s16">Jälgi</h2>
       <p>Hoiab silma peal kaustal (näiteks Allalaadimised) ja sorteerib saabuvad uued failid. Vali <strong>Jälgitav kaust</strong>, kaust <strong>Sorteeri kausta</strong> ja <strong>Kuidas</strong>: laiendi järgi, A-st Z-ni, kõik ühte kausta, foto tegemise kuupäeva järgi. <strong>ainult laiendid</strong> piirab failitüüpe.</p>
       <p>Kaks töötamise viisi:</p>
       <ul><li><strong>teavita mind ja oota minu kinnitust</strong>: uued failid kogunevad tabelisse ja sina teisaldad need ise nupuga <strong>Teisalda märgitud</strong>;</li><li><strong>teisaldab ise (võib Logist tagasi võtta)</strong>: iga uus fail teisaldatakse küsimata. Käivitamisel küsib programm kinnitust.</li></ul>
       <p><strong>Käivita / Peata</strong> lülitab jälgimise sisse ja välja. <strong>kontrolli iga (s)</strong> on see, mitu sekundit möödub kausta vaatamiste vahel (vaikimisi 10). <strong>fail muutumatu vähemalt (s)</strong> on see, mitu sekundit peab fail muutumatuna püsima, enne kui seda loetakse valmis olevaks (vaikimisi 10); Windowsis ei tohi see olla ka mõne teise programmi poolt kirjutamiseks avatud.</p>
       <p>Mis jäetakse välja: failid, mis olid juba olemas, kui jälgimise sisse lülitasid, alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”.</p>
       <p>Jälgimine töötab ainult siis, kui Master Organizer on avatud (ka siis, kui kasutad mõnda teist jaotist). Kui programm on suletud, ei juhtu midagi: kontrollideks suletud programmiga on olemas Ajasta.</p>
-      <h2 id="s16">Ajasta</h2>
+      <h2 id="s17">Aegumine</h2>
+      <p>Reegel ütleb: selles kaustas lähevad teatud arvust päevadest vanemad failid Prügikasti. Võid selle piirata teatud laienditega. Loeb loomise ja muutmise hilisem kuupäev, nii et äsja alla laaditud fail ei aegu kunagi kohe.</p>
+      <p><strong>Vaata, mis on aegunud</strong> näitab loendit ja otsustad sina. Valikuga <strong>iga päev ise</strong> töötab reegel kord päevas, kuni Master Organizer on avatud, ka teavitusalas; kui see leiab üle 500 faili, peatub ja ootab sind. Saab Logist tagasi võtta. Käsureal: <code>organizer scadenze</code>.</p>
+      <h2 id="s18">Ajasta</h2>
       <p>Käivitab kontrolli iga päev kindlal kellaajal, ka siis, kui programm on suletud. Vali <strong>Kontroll</strong> (duplikaadid sisu järgi, sarnased fotod, katkised failid (kiire kontroll), kaustade suurus, analüüs laiendi järgi), <strong>Kaust</strong> ja kellaaeg väljal <strong>iga päev kell</strong> (24 tunni vorming HH:MM, vaikimisi 03:00), seejärel <strong>Lisa</strong>.</p>
       <p>Ajastus teeb ainult eelvaate: see ei kustuta ega teisalda kunagi midagi. <strong>Vaata viimast tulemust</strong> näitab, mida see eelmisel korral leidis; tegutsemiseks ava vastav jaotis ja kinnita ise. <strong>Käivita kohe</strong> alustab kontrolli kohe, <strong>Eemalda</strong> kustutab selle.</p>
       <p>Kuhu ajastus registreeritakse:</p>
       <ul><li>Windows: Tööajastur, kaustas Organizer;</li><li>Linux: kasutaja systemd taimer (kui arvuti oli ajastatud ajal välja lülitatud, alustab kontroll esimesel võimalusel). Ilma systemd-ta ütleb programm seda ja soovitab kasutada cron-i;</li><li>macOS: kasutaja launchd agent.</li></ul>
-      <h2 id="s17">Meedia</h2>
+      <h2 id="s19">Kuuaruanne</h2>
+      <p><strong>Tee aruanne</strong> kaalub valitud kausta ja ütleb, mis on kasvanud umbes kuu aja taguse seisuga võrreldes, kui palju ruumi ketastel on jäänud, kui palju saab vabastada ja millised on suurimad failid. Ainult loeb; <strong>Salvesta faili...</strong> hoiab seda tekstina.</p>
+      <p>Esimene aruanne on võrdlusalus järgmistele. Et see käiks ise, kasuta Ajasta või <code>organizer rapporto</code> ja kausta.</p>
+      <h2 id="s20">Meedia</h2>
       <p>Korrastab filmide ja sarjade, muusika, audioraamatute, raamatute, koomiksite ja manga ning fotode kogusid. Vali <strong>Mis</strong>, <strong>tegevus</strong> ja <strong>Kaust</strong>, vajuta <strong>Eelvaade</strong>, seejärel <strong>Käivita märgitud</strong>.</p>
       <p><strong>korrasta kaustadesse</strong> teisaldab failid meediaserverite (Jellyfin, Emby, Plex, Audiobookshelf, Komga) kasutatavasse struktuuri kaustas <strong>Korrasta kausta (tühi = siia)</strong>, mis peab olema samal kettal. Pealkiri, aasta ja osa loetakse faili nimest ja selle kõrval olevast .nfo-failist, mitte internetist. Näited:</p>
       <ul><li>filmid: Pealkiri (Aasta)/Pealkiri (Aasta).mkv;</li><li>sarjad: Pealkiri (Aasta)/Season 01/Pealkiri - S01E02.mkv;</li><li>muusika: Esitaja/Album (Aasta)/01 - Pealkiri.mp3 (vajab esitaja ja albumi silte);</li><li>audioraamatud: Autor/Pealkiri; raamatud: Autor/Pealkiri/Pealkiri - Autor.epub;</li><li>koomiksid: Sari/Sari #001.cbz; fotod: aasta ja kuupäev.</li></ul>
@@ -208,17 +231,23 @@
       <ul><li>filmid ja sarjad: TMDB. Vaja on tasuta võtit, mida saab taotleda saidil themoviedb.org ja sisestada väljale <strong>TMDB võti</strong>; <strong>keel</strong> valib it-IT ja en-US vahel. Kirjutab .nfo-failid, plakati ja tausta;</li><li>muusika: MusicBrainz ja Cover Art Archive (album.nfo ja cover.jpg, ainult kui kaustas pole juba kaanepilti);</li><li>raamatud ja audioraamatud: Open Library (.opf-infofail ja kaanepilt);</li><li>koomiksid ja manga: AniList. Andmed lähevad .cbz-i sees olevasse faili ComicInfo.xml: luuakse uus kontrollitud arhiiv ja originaal läheb Prügikasti;</li><li>fotod: andmeid internetist ei võeta.</li></ul>
       <p>Võrguteenused saavad ainult otsitud pealkirja (ja vajadusel autori või aasta) ning sinu IP-aadressi.</p>
       <p><strong>kogu kontroll</strong> loetleb, mis puudub, vahele jäänud numbrid ja duplikaadid; <strong>tehniline teave</strong> näitab kestust, vormingut, eraldusvõimet, lehekülgi. Kumbki ei muuda midagi. <strong>Salvesta loend CSV-na</strong> salvestab tabeli.</p>
-      <h2 id="s18">Sildid</h2>
+      <h2 id="s21">Sildid</h2>
       <p>Kirjutab korraga paljude failide silte: helifailid mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc ning PDF- ja EPUB-failide metaandmed. See ei otsi midagi internetist.</p>
       <p>Vajuta <strong>Loe kaust</strong>, et näha praeguseid silte. <strong>Laadi valitu väljadele</strong> kopeerib valitud rea sildid väljadele. <strong>Toiming</strong> on üks järgmistest:</p>
       <ul><li><strong>täida ülal olevad väljad</strong>: Pealkiri, Esitaja, Album, Albumi esitaja, Aasta, Lugu, Plaadi number, Žanr, Helilooja, Kommentaar. Tühi väli ei muuda midagi; sildi tühjendamiseks kirjuta &lt;vuoto&gt;. PDF-ides kehtivad pealkiri, esitaja (autor), kommentaar (teema) ja žanr (märksõnad); EPUB-ides ka aasta;</li><li><strong>faili nime järgi</strong>: võtab sildid nimest välja <strong>muster</strong> järgi, vaikimisi {artist} - {title};</li><li><strong>nummerda lood</strong>: nummerdab igas kaustas failid nime järjekorras, alates väärtusest <strong>esimene number</strong>, valikuga <strong>koos kogusummaga (3/12)</strong>, kui tahad ka kogusummat.</li></ul>
       <p><strong>Kaanepilt</strong> koos nupuga <strong>Vali pilt...</strong> paneb JPG- või PNG-pildi (kuni 10 MB) mp3-, flac-, ogg-, opus-, m4a- ja m4b-failidesse.</p>
       <p>Vajuta <strong>Eelvaade</strong>, et näha iga muudatust (vana ja uus väärtus), seejärel <strong>Käivita märgitud</strong>. Kui muudad välju pärast eelvaadet, tuleb see uuesti teha. Iga helifaili muudetakse koopial, kontrollitakse ja seejärel asendab see originaali; kui miski ei klapi, jääb originaal endiseks. PDF-i ja EPUB-i puhul hoitakse programmi andmetes täielikku koopiat. Kõike saab Logist tagasi võtta, kui fail pole vahepeal muutunud.</p>
-      <h2 id="s19">Pildid</h2>
+      <h2 id="s22">Muusikaraamatukogu</h2>
+      <p><strong>Kontrolli lugusid</strong> loetleb need, millel puudub esitaja, album, pealkiri, loo number, aasta või kaanepilt, ja ütleb, millega need täidetaks: kausta teised lood, failinimed ja, kui jätad linnukese, MusicBrainz ja Cover Art Archive (nad saavad esitaja, albumi ja sinu IP-aadressi). <strong>Täida märgitud</strong> täidab ainult tühjad väljad.</p>
+      <p><strong>Korralda esitaja ja albumi järgi...</strong> näitab, kuhu lood läheksid, ja kui ütled jah, teisaldab need kaustadesse Esitaja/Album. Kõik saab Logist tagasi võtta.</p>
+      <h2 id="s23">Pildid</h2>
       <p>Muudab piltide vormingut ja suurust ning eemaldab peidetud andmeid. Loeb JPG, PNG, WebP, BMP, TIFF ja GIF; kirjutab JPG, PNG ja WebP. HEIC-faile praegu lugeda ei saa.</p>
       <ul><li><strong>vorming</strong>: sama vorming, JPG, PNG, WebP. JPG-s muutub läbipaistvus valgeks taustaks;</li><li><strong>pikima külje maksimum (pikslid, tühi = ära vähenda)</strong>: vähendab, kunagi ei suurenda;</li><li><strong>kvaliteet</strong>: 30 kuni 100, vaikimisi 90;</li><li>foto andmed: <strong>jäta foto andmed</strong>, <strong>eemalda asukoht (GPS)</strong> või <strong>eemalda kõik peidetud andmed</strong> (EXIF, XMP, IPTC ja kommentaarid; suund jääb alles). Andmete eemaldamine JPG-st ei paki seda uuesti kokku: pilt jääb identseks;</li><li><strong>tulemus</strong>: <strong>uus fail originaali kõrvale</strong> või <strong>asenda (originaal Prügikastis)</strong>.</li></ul>
       <p>Vajuta <strong>Eelvaade</strong>, seejärel <strong>Käivita märgitutel</strong>. Uus fail ei võta kunagi olemasoleva faili nime (sellest saab „nimi (2)”). Valikuga „asenda” läheb originaal Prügikasti alles siis, kui uus fail on kirjutatud ja kontrollitud. Animeeritud pildid, 16-bitised pildid, mitut pilti sisaldavad failid ja juba soovitud kujul pildid jäetakse vahele koos põhjusega.</p>
-      <h2 id="s20">Teisenda videod</h2>
+      <h2 id="s24">Vesimärk</h2>
+      <p>Paneb teksti või logo fotodele ja PDF-idele. Vajuta <strong>Loetle failid</strong>, vali märk, kuhu see läheb, kui läbipaistev ja kui lai see on, siis <strong>Proovi esimesel</strong>, et näha tulemust, ja <strong>Käivita märgitutel</strong>, et teha kõik.</p>
+      <p>Uued failid lähevad alamkausta «vesimärgiga». Tekstis saad kasutada <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> ja <code>{pagine}</code>. Uutesse fotodesse ei kandu asukoht ja muud peidetud andmed; PDF-ides jääb tekst tekstiks.</p>
+      <h2 id="s25">Teisenda videod</h2>
       <p>Teisendab videoid FFmpegiga. Jaotise ülaosas on FFmpegi olek: kui see puudub, laadib <strong>Paigalda FFmpeg</strong> selle alla ja paigaldab Master Organizeri jaoks (vt Välised programmid). Vali kaust, vajuta <strong>Otsi videoid</strong>, märgi failid, seejärel <strong>Teisenda märgitud</strong>. <strong>Eelvaade</strong> näitab kaadrit, <strong>Ava</strong> avab video süsteemi mängijas, <strong>Teave</strong> näitab radu, koodekeid, bitikiirust ja keeli, kopeerimiseks valmis.</p>
       <p><strong>Vorming</strong>:</p>
       <ul><li>MP4 (H.264): avaneb kõikjal;</li><li>MP4 (H.265/HEVC): pool ruumi, aeglasem;</li><li>MP4 (AV1): kõige väiksem, uuematele mängijatele;</li><li>WebM (VP9 + Opus): veebi jaoks;</li><li>MKV (H.264), mis säilitab kõik subtiitrid;</li><li>MKV ilma ümberkodeerimiseta (kiire, sama kvaliteet): kopeerib video, heli ja subtiitrid nii, nagu need on. Kui MKVToolNix on paigaldatud, teeb koopia mkvmerge, mis säilitab peatükid, keeled ja subtiitrid;</li><li>MP3 ja M4A (AAC): ainult heli;</li><li>animeeritud GIF, ilma helita;</li><li>Blu-ray (BDMV-kaust või ISO-tõmmis) ja DVD-Video (VIDEO_TS-kaust või ISO-tõmmis).</li></ul>
@@ -231,7 +260,7 @@
       <p><strong>Ühtlane helitugevus (EBU R128)</strong> viib esimese heliraja helitugevuse püsivale tasemele. <strong>NTSC (Ameerika, Jaapan) PAL-i asemel</strong> kehtib DVD-de puhul.</p>
       <p>Kettad: DVD-sid (VIDEO_TS) ja Blu-ray'sid (BDMV) loetakse ainult ilma kopeerimiskaitseta; Master Organizer ei eemalda CSS-i ega AACS-i. Blu-ray loomiseks on vaja tsMuxerit (ja Linuxis ISO-tõmmise jaoks xorrisot); DVD-Video jaoks on vaja dvdauthorit, Linuxis ja Macis. Kastis „CD ja kirjutamine” on <strong>Kirjuta</strong>, et kirjutada .iso-tõmmis.</p>
       <p>Kuhu failid satuvad: kausta <strong>Sihtkaust (tühi = originaalide kõrval)</strong>. Fail kirjutatakse ajutise nimega ja saab oma õige nime alles siis, kui töö õnnestub; kui nimi on juba võetud, saab sellest „nimi (2)”. Originaalid jäävad oma kohale; valikuga <strong>Kustuta originaalid pärast teisendamist (lähevad Prügikasti)</strong> lähevad need käivituse lõpus Prügikasti, ainult õigesti teisendatud. <strong>Peata</strong> loobub pooleli olevast failist; valmis failid jäävad alles. Peatatud teisendamine ei jätku sealt, kus see pooleli jäi.</p>
-      <h2 id="s21">Teisenda heli</h2>
+      <h2 id="s26">Teisenda heli</h2>
       <p>Teisendab muusikat ja muid helifaile FFmpegiga. See töötab nagu Teisenda videod: kaust, <strong>Otsi heli</strong>, <strong>Teisenda märgitud</strong>. Valikuga <strong>ka videote heli</strong> võetakse ka videofailide heli; videofailid jäävad oma kohale.</p>
       <p><strong>Vorming</strong>:</p>
       <ul><li>MP3: avaneb kõikjal;</li><li>M4A (AAC): telefonid ja Apple;</li><li>Opus: sama kvaliteedi juures kõige väiksem;</li><li>OGG (Vorbis);</li><li>FLAC: kadudeta, tihendatud;</li><li>WAV: kadudeta, tihendamata (16-bitine).</li></ul>
@@ -239,46 +268,69 @@
       <p><strong>Maksimaalne suurus</strong> kehtib ka siin (MP3, M4A, Opus, OGG): bitikiirus arvutatakse iga faili kestuse järgi, et piiri sisse jääda, vahemikus 32 kuni 320 kbit/s. <strong>Ühtlane helitugevus (EBU R128)</strong> viib kõik lood sama helitugevuseni.</p>
       <p>Kastis „CD ja kirjutamine”: <strong>Impordi audio-CD</strong> loeb CD lood seadmest <strong>Draiv</strong> (cyanripiga, Windowsis ja Linuxis; Macis teisenda lihtsalt CD AIFF-failid), lugude nimedega MusicBrainzist ja AccurateRipi kontrolliga, kui märgid võrguvaliku; <strong>Valmista audio-CD</strong> valmistab failid ette audio-CD jaoks (kuni 80 minutit); <strong>Kirjuta</strong> kirjutab valitud tõmmise või kausta.</p>
       <p>Nimed, sihtkaust, originaalid ja Prügikast järgivad samu reegleid nagu Teisenda videod.</p>
-      <h2 id="s22">PDF ja koomiksid</h2>
+      <h2 id="s27">PDF ja koomiksid</h2>
       <p>Kaks tööd, valitakse väljal <strong>Režiim</strong>:</p>
       <ul><li><strong>tihenda PDF</strong>: vähendab PDF-ide suurust Ghostscriptiga. <strong>kvaliteet</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Tulemus jäetakse alles ainult siis, kui see on väiksem, avaneb ja sellel on sama arv lehekülgi; vastasel korral jääb originaal nagu on. <strong>tulemus</strong>: <strong>x_compressed.pdf kõrvale</strong> (uus fail kõrvale, kunagi mitte teise peale) või <strong>asenda (originaal Prügikasti)</strong>. Failid, mille nimes on juba „_compressed”, jäetakse vahele;</li><li><strong>kaustad .cbz koomiksiteks</strong>: iga alamkaust saab selle kõrval .cbz-failiks, pildid pannakse sisse ilma neid uuesti tihendamata. Arhiivi kontrollitakse enne, kui see alles jäetakse. Valikuga <strong>kaust Prügikasti pärast kontrollitud arhiivi</strong> läheb kaust Prügikasti.</li></ul>
       <p>Kui Ghostscript puudub, ütleb jaotis seda ja pakub nuppu <strong>Paigalda Ghostscript</strong> (Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman).</p>
-      <h2 id="s23">Programmid</h2>
+      <h2 id="s28">Otsitavad PDF-id</h2>
+      <p>Muudab skaneeringud PDF-ideks, milles saab teksti otsida ja kopeerida. <strong>Eelvaade</strong> ütleb, mitmel leheküljel pole teksti; <strong>Tee märgitud otsitavaks</strong> loob kõrvale uue faili, mis lõpeb «_ocr». Lehtede välimus ei muutu ja originaalid jäävad. Valikuga <strong>ka fotod (JPG, PNG, TIFF)</strong> saab iga dokumendifotost PDF.</p>
+      <p>Teksti loeb Tesseract sinu arvutis: dokumendid ei lähe internetti. Vaja on Tesseracti ja PDF-ide jaoks Ghostscripti: kui need puuduvad, paigaldab jaotis need. Vali <strong>Dokumentide keel</strong>; esimesel korral laaditakse selle fail alla GitHubist.</p>
+      <h2 id="s29">Programmid</h2>
       <p>Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Laadi uuesti</strong> loeb selle uuesti. Alguses on loend tühi.</p>
       <ul><li>Windows: kasutatakse wingetit. Loend asub programmi kõrval ja iga kirje vajab wingeti id-d, mille leiad käsuga winget search ja selle järel nimi. Windows küsib administraatoriõigusi ainult ühe korra. Kui winget puudub, proovib programm selle Microsoftist paigaldada. Juba paigaldatud programmid jäetakse vahele;</li><li>Linux: apt (Ubuntu, Debian ja nende tuletised), dnf (Fedora), zypper (openSUSE) või pacman (Arch ja selle tuletised). Parooli küsitakse pkexec-iga, mis peab olema paigaldatud;</li><li>macOS: Homebrew, mis peab olema paigaldatud (brew.sh). See ei küsi parooli.</li></ul>
       <p><strong>Proov (ei paigalda)</strong> näitab, mida see teeks, midagi paigaldamata. <strong>Paigalda märgitud</strong> paigaldab. <strong>Otsi uuendusi</strong> ja <strong>Uuenda märgitud</strong> uuendavad loendis olevaid programme. Archis hõlmab uuendamine alati kogu süsteemi korraga ja programm hoiatab selle eest.</p>
-      <h2 id="s24">Paigaldatud programmid</h2>
+      <h2 id="s30">Paigaldatud programmid</h2>
       <p>Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Kontroll algab ise, kui jaotise esimest korda avad; <strong>Kontrolli uuendusi</strong> käivitab selle uuesti.</p>
       <p><strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. Windowsis avaneb uuendus eraldi aknas. Lõpus loetakse loend uuesti.</p>
       <p><strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.</p>
       <p>Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>.</p>
-      <h2 id="s25">Logi</h2>
+      <h2 id="s31">Võrk</h2>
+      <p>Üleval on näha, kui palju praegu alla ja üles laed, viimase kahe minuti graafikuga. Allpool iga võrgukaardi kohta: aadressid, ruuter, DNS ja liiklus arvuti sisselülitamisest saadik. <strong>Ühendatud programmid</strong> loetleb, millistel programmidel on internetti avatud ühendused ja kellega.</p>
+      <p><strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist aadressiga speed.cloudflare.com. Käivitub ainult siis, kui ütled jah, ja võib kulutada kuni 500 MB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata.</p>
+      <h2 id="s32">Ketaste seisukord</h2>
+      <p><strong>Kiire kontroll</strong> küsib ketaste käest, kas nad on terved. <strong>Täielik kontroll</strong> lisab temperatuuri, kulumise, töötunnid ja vead, ja selle jaoks küsib süsteem administraatori luba. Kui ketas on ohus, kopeeri olulised failid kohe mujale.</p>
+      <p>Linuxis ja macOS-is on vaja smartmontoolsi, mille jaotis paigaldab. Mõni USB-ketas ei ütle enda kohta midagi. Käsureal: <code>organizer dischi</code>.</p>
+      <h2 id="s33">Ajutised failid ja vahemälu</h2>
+      <p><strong>Vaata, kui palju võtavad</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa.</p>
+      <h2 id="s34">Käivitusprogrammid</h2>
+      <p>Loetleb, mis käivitub arvuti sisselülitamisel ise ja kust. <strong>Lülita märgitud välja</strong> peatab selle, <strong>Lülita märgitud sisse</strong> toob tagasi: kirje jääb, midagi ei eemaldata. Kõigi kasutajate kirjeid saab muuta ainult administraator, süsteemiseadetest.</p>
+      <h2 id="s35">Lukustatud failid</h2>
+      <p>Kui süsteem ütleb, et fail on kasutuses, vali fail või kaust ja vajuta <strong>Kes seda kasutab?</strong>: näed programme, mis seda avatuna hoiavad. <strong>Palu sulguda</strong> sulgeb need jõudu kasutamata. Windowsis küsivad nad salvestamata töö korral ise; Linuxis ja macOS-is sulguvad need kohe: salvesta esmalt. Süsteemi programme ei puututa.</p>
+      <h2 id="s36">Arvuti kolimine</h2>
+      <p>Vanas arvutis vajuta <strong>Salvesta programmide loend...</strong> ja kopeeri fail mälupulgale. Uues vajuta <strong>Ava loend...</strong>: puuduvad programmid on märgitud, <strong>Paigalda märgitud</strong> paigaldab need kõik wingeti, Homebrew või Linuxi paketihalduriga.</p>
+      <p>Käsitsi paigaldatud programmid, mida paketihaldur ei tunne, loetletakse eraldi. Loend sobib samasuguse paketihalduriga arvutite vahel; see sisaldab ainult nimesid ja versioone, mitte programmide andmeid.</p>
+      <h2 id="s37">Arvuti kaart</h2>
+      <p>Näitab süsteemi, protsessorit, mälu, emaplaati, videokaarti ja kettaid. <strong>Kopeeri kõik</strong> paneb selle lõikelauale, valmis kleepimiseks, kui abi küsid. Arvuti nimi, seerianumbrid ja aadressid jäetakse välja.</p>
+      <h2 id="s38">Logi</h2>
       <p>Siin on loend sellest, mida Master Organizer sinu failidega on teinud, uusimad eespool: ümbernimetamised, teisaldamised, sildid, Prügikasti saadetud failid. Kopeerimised, jäädavad kustutamised, loodud või lahti pakitud arhiivid ja teisendatud failid pole kaasas: neid ei saa siit tagasi võtta.</p>
       <ul><li><strong>Võta valitud tagasi</strong> paneb rea failid tagasi endiseks: ümbernimetamised ja teisaldamised pööratakse ümber, ka vahetused ja nimede ahelad, kunagi ühegi faili peale kirjutamata. Kui fail on kadunud või selle koht on võetud, jäetakse see vahele ja saad hiljem uuesti proovida; rida muutub „tagasi võetud” olekusse alles siis, kui kõik on tagasi oma kohal;</li><li><strong>Käivituse failid Prügikastis...</strong> avab loendi failidest, mille töö Prügikasti saatis; <strong>Pane valitud tagasi, kus nad olid</strong> viib need tagasi oma kohale, ka ainult osa neist, kunagi mitte olemasoleva faili peale;</li><li><strong>Värskenda</strong> loeb loendi uuesti, <strong>Ava logi kaust</strong> avab kausta, kuhu see on salvestatud.</li></ul>
-      <h2 id="s26">Seaded</h2>
+      <h2 id="s39">Seaded</h2>
       <ul><li><strong>Keel</strong>: automaatne (süsteemi keel) või üks 27 keelest. Jõustub järgmisest käivitusest;</li><li><strong>Välimus</strong>: Vedel klaas (vaikimisi), Klassikaline, Ookean, Päikeseloojang, Mets, Lavendel, Kõrge kontrast. Kõrge kontrast kasutab puhast musta ja valget ning tugevaid ääriseid, nõrgema nägemisega inimestele. Heledat või tumedat vahetatakse all paremal oleva nupuga; alguses järgitakse süsteemi teemat;</li><li><strong>Suurus</strong>: suurem või väiksem tekst ja nupud, 80%-st 175%-ni;</li><li><strong>Käivitamisel</strong>: <strong>jäta meelde iga jaotise viimased väärtused</strong> (vaikimisi sees) paneb väljad tagasi nii, nagu need olid sulgemisel; <strong>Unusta meelde jäetud väärtused</strong> kustutab need, jättes alles eelseadistused ja profiilid;</li><li><strong>Teavitused</strong>: <strong>teavita, kui pikk töö on lõppenud (kui aken on taustal)</strong>, vaikimisi väljas;</li><li><strong>Pilv</strong>: <strong>ära loe ainult pilves olevaid faile (OneDrive, iCloud...): lugemine laadib need alla</strong>, vaikimisi sees (vt allpool);</li><li><strong>Versioon</strong>: <strong>teavitab, kui ilmub uus versioon</strong> ja <strong>Kontrolli kohe</strong>;</li><li><strong>Failihaldur</strong>, ainult Windowsis: kirje „Ava Master Organizeriga” kausta menüüs (paremklõps);</li><li><strong>Profiilid</strong>: <strong>Salvesta kõik jaotised profiilina...</strong> jätab kõigi jaotiste väljad koos ühe nime all meelde; <strong>Laadi</strong> paneb need tagasi, <strong>Kustuta</strong> kustutab valitud profiili.</li></ul>
       <p>Ainult pilves olevad failid: OneDrive'i (Failid nõudmisel), iCloud Drive'i ja sarnaste teenuste puhul on kettal ainult faili nimi ning selle sisu lugemine laadib selle alla, mõnikord gigabaite. Kui valik on sees, jätavad sisu lugevad jaotised (kontrollsummad, terviklikkus, duplikaadid, sildid, pildid, arhiivid, eelvaated) need failid vahele ja ütlevad, mitu nad vahele jätsid. Nimeta ümber, Teisalda, Puhastus, Ruum ja Analüüs sisu ei loe ja käsitlevad neid nagu teisi. Tuvastamine töötab Windowsis ja Macis; Linuxis pole ühist viisi nende tuvastamiseks.</p>
-      <h2 id="s27">Turvalisus ja andmed</h2>
+      <h2 id="s40">Turvalisus ja andmed</h2>
       <p>Reeglid, mis kehtivad igas jaotises:</p>
       <ul><li>kõigepealt eelvaade: midagi ei puudutata enne, kui vajutad käivitavat nuppu ja kinnitad;</li><li>kunagi ei kirjutata üle: kui nimi on juba võetud, saab failist „nimi (2)”;</li><li>eemaldatud failid lähevad tavaliselt süsteemi Prügikasti (Macis Finderi prügikasti, Linuxis töölaua prügikasti), kust faili saab taastada ka Logi kaudu. Kus on nupp <strong>Kustuta märgitud jäädavalt</strong>, ei lähe fail läbi Prügikasti ja seda ei saa taastada, isegi mitte Logist;</li><li>ümbernimetamisi, teisaldamisi ja silte saab Logist tagasi võtta.</li></ul>
       <p>Kus programmi andmeid hoitakse (seaded, eelseadistused, profiilid, TMDB võti failis settings.json; Logi kaustas history; ajastuste tulemused):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>Windowsi kaasaskantav versioon: .exe-faili kõrval olev kaust data;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust).</li></ul>
       <p>Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, kõige rohkem kord päevas, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.</p>
+      <p>Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.</p>
       <p>Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.</p>
       <p>Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata.</p>
-      <h2 id="s28">Käsurida ja kiirklahvid</h2>
+      <h2 id="s41">Käsurida ja kiirklahvid</h2>
       <p>Kiirklahvid:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (Macis <kbd>Cmd</kbd>+<kbd>K</kbd>): otsi jaotist; <kbd>Enter</kbd> avab esimese leitud, <kbd>Esc</kbd> sulgeb;</li><li>vasakpoolses menüüs liiguvad üles- ja allanooled järgmisele kirjele, <kbd>Enter</kbd> või <kbd>Space</kbd> avab selle; <kbd>Tab</kbd> liigub ühelt juhtelemendilt järgmisele.</li></ul>
       <p>Argumentidega käivitatuna töötab Master Organizer ilma aknata, samade funktsioonidega. Ilma valikuta --applica näitab see ainult eelvaadet ja ei puuduta midagi; eemaldatu läheb alati Prügikasti; <kbd>Ctrl</kbd>+<kbd>C</kbd> peatab töö ja säilitab osalise tulemuse. --help loetleb käsud, --version näitab versiooni, --json annab väljundi JSON-is. Väljumiskoodid: 0 kõik korras, 1 vead töö ajal, 2 vale käsk.</p>
       <p>Käsud: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Igal käsul on oma --help. Käsk apri, millele järgneb kaust, avab hoopis akna, kohe selle kaustaga.</p>
+      <p>Muud käsud: <code>rapporto</code> ja kaust (kui palju kaalub ja mis on kasvanud), <code>scadenze</code> (sinu reeglite järgi aegunud failid; koos --applica lähevad need Prügikasti), <code>dischi</code> (ketaste seisukord).</p>
       <p>Windowsis kirjutab programm terminali, kust see käivitati.</p>
-      <h2 id="s29">Välised programmid</h2>
+      <h2 id="s42">Välised programmid</h2>
       <p>Mõned tööd kasutavad teiste autorite programme. Need ei kuulu Master Organizeri koosseisu: see leiab need, kui need on arvutis juba olemas, või paigaldab need, kui palud, seda kasutava jaotise nupust. Enne paigaldamist näitab programm, mida see teeb, ja küsib kinnitust. Nupud <strong>Eemalda</strong> eemaldavad ainult Master Organizeri paigaldatud koopiad.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): teisendab videot ja heli. Windowsis ja Linuxis laadib <strong>Paigalda FFmpeg</strong> GitHubist alla BtbN/FFmpeg-Buildsi GPL-versiooni, kontrollib selle SHA-256 kontrollsummat ja paneb selle programmi andmetesse; Macis kasutab see Homebrew'd. Töötab ka süsteemis juba olemas olev FFmpeg. <strong>Kontrolli uuendusi ise kord päevas</strong> kehtib Master Organizeri paigaldatud versiooni kohta;</li><li>ab-av1 (MIT): automaatne kvaliteet VMAF-iga ja maksimaalse suuruse otsing. Windowsis ja Linuxis (64-bitine Intel/AMD) laaditakse see GitHubist alla SHA-256 kontrolliga; Macis ja ARM-arvutites paigaldatakse see Homebrew'ga;</li><li>MKVToolNix (GPL-2.0): mkvmerge valiku „MKV ilma ümberkodeerimiseta” jaoks. Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman. Nupp ilmub selle vorminguga;</li><li>7-Zip (LGPL-2.1 + unRAR): avab jaotises Arhiivid 7z- ja rar-faile. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) või pacman (p7zip);</li><li>WinRAR / UnRAR (omanduslik): avab rar-faile, kui 7-Zip puudub. Windowsis winget, Macis Homebrew; Linuxis mitte;</li><li>Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt, dnf, zypper või pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): kasutatakse ketaste ja audio-CD-de jaoks.</li></ul>
+      <p>Otsitavad PDF-id kasutab Tesseracti (Apache 2.0 litsents); Ketaste seisukord Linuxis ja macOS-is kasutab smartmontoolsi (GPL). Need paigaldatakse oma jaotistest, ainult kui seda palud.</p>
       <p>macOS-is on Homebrew vajalik: kui see puudub, ütleb programm seda (see paigaldatakse saidilt brew.sh). Linuxis küsib paigaldamine parooli pkexec-iga. Litsentsidega loend on ka jaotises <strong>Teave ja litsents</strong>, osas <strong>Kolmanda osapoole programmid ja litsentsid</strong>.</p>
-      <h2 id="s30">Sagedased probleemid</h2>
+      <h2 id="s43">Sagedased probleemid</h2>
       <ul><li>Jaotis ütleb, et jättis vahele mõned ainult pilves olevad failid: need on OneDrive'i, iCloudi või sarnased failid, mida pole veel alla laaditud. Laadi need kõigepealt alla või lülita valik Seadetes välja, teades, et nende lugemine laadib need alla.</li><li>Keel ei muutu: see jõustub programmi järgmisest käivitusest.</li><li>Arhiiv on kirjas kui „rikutud või parooliga”: parooliga kaitstud arhiivid ei avane. 7z ja rar vajavad 7-Zipi (või rar-i jaoks WinRARi).</li><li>Teisenda videod peatub AV1 puhul veaga: kasutataval FFmpegil pole SVT-AV1 kodeerijat. Paigalda FFmpeg jaotise nupust.</li><li>„Maksimaalne suurus on selle faili jaoks liiga väike”: vali suurem protsent või rohkem GB-d. Maksimaalne suurus vajab ka, et FFmpeg suudaks lugeda faili kestust.</li><li>Fail ei lähe Windowsis Prügikasti, sest asukoht on liiga pikk: lühenda kaustade nimesid (jaotis Probleemsed nimed leiab need).</li><li>HEIC-pildid ei ilmu jaotises Pildid: seda vormingut praegu lugeda ei saa.</li><li>Linuxis ütleb Programmid, et pkexec puudub: paigalda pakett polkit (pkexec). Linuxis ilma systemd-ta ei saa Ajasta kontrolli registreerida: kasuta cron-i koos soovitatud käsuga.</li><li>Macis ütleb paigaldusnupp „Vaja on Homebrew'd”: paigalda Homebrew saidilt brew.sh ja proovi uuesti.</li><li>Jaotis näitab oma sisu asemel „viga”: vali see uuesti menüüst, et uuesti proovida, ja kui probleem püsib, teata sellest.</li></ul>
-      <h2 id="s31">Teata probleemist</h2>
+      <h2 id="s44">Teata probleemist</h2>
       <p>Jaotises <strong>Teave ja litsents</strong> (all paremal) on <strong>Kopeeri teave aruande jaoks</strong> ja link <strong>Teata probleemist</strong>, mis avab projekti probleemide lehe GitHubis. Programm ei saada ise midagi: sina kopeerid teksti ja kleebid selle aruandesse.</p>
       <p>Kopeeritud tekst sisaldab:</p>
       <ul><li>Master Organizeri versioon, süsteem ja arhitektuur;</li><li>keel, välimus ja teema;</li><li>kas tegemist on kaasaskantava või paigaldatud versiooniga;</li><li>kas FFmpeg, Ghostscript ja 7-Zip leiti (Macis ka Homebrew);</li><li>jaotiste vead selles seansis.</li></ul>
@@ -287,7 +339,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.15.2 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
+  <div class="giro">Master Organizer 0.16.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
     <p>Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.</p>
     <p><a href="/et/docs.html">Dokumentatsioon</a> · <a href="/et/privacy.html">Privaatsus ja küpsised</a> · <a href="/et/legal.html">Õiguslik teave</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

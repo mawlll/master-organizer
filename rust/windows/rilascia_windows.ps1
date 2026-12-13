@@ -19,7 +19,9 @@ if (-not $v) { throw 'Versione non trovata in rust\Cargo.toml' }
 
 $cargoBin = Join-Path $env:USERPROFILE '.cargo\bin'
 if (Test-Path -LiteralPath $cargoBin) { $env:PATH = "$cargoBin;$env:PATH" }
-$env:CARGO_TARGET_DIR = Join-Path $rust 'target-rilascio'
+# nome corto apposta: cargo-auditable passa a rustc tutte le librerie sulla riga di comando e Windows
+# si ferma a 32767 caratteri (la 0.16.0 con «target-rilascio» li superava)
+$env:CARGO_TARGET_DIR = Join-Path $rust 't'
 $exe = Join-Path $env:CARGO_TARGET_DIR 'release\organizer.exe'
 $unico = Join-Path $out "Master-Organizer-$v-portable.exe"
 $cartella = Join-Path $out 'cartella-rust\Organizer'

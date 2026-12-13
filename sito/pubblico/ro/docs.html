@@ -82,28 +82,41 @@
         <li><a href="#s7">Integritate</a></li>
         <li><a href="#s8">Sume de control</a></li>
         <li><a href="#s9">Arhive</a></li>
-        <li><a href="#s10">Nume problematice</a></li>
-        <li><a href="#s11">Comparație</a></li>
-        <li><a href="#s12">Spațiu</a></li>
-        <li><a href="#s13">Disc</a></li>
-        <li><a href="#s14">Analiză</a></li>
-        <li><a href="#s15">Urmărește</a></li>
-        <li><a href="#s16">Programează</a></li>
-        <li><a href="#s17">Media</a></li>
-        <li><a href="#s18">Etichetă</a></li>
-        <li><a href="#s19">Imagini</a></li>
-        <li><a href="#s20">Convertește video</a></li>
-        <li><a href="#s21">Convertește audio</a></li>
-        <li><a href="#s22">PDF și benzi desenate</a></li>
-        <li><a href="#s23">Programe</a></li>
-        <li><a href="#s24">Programe instalate</a></li>
-        <li><a href="#s25">Jurnal</a></li>
-        <li><a href="#s26">Setări</a></li>
-        <li><a href="#s27">Siguranță și date</a></li>
-        <li><a href="#s28">Linia de comandă și scurtături</a></li>
-        <li><a href="#s29">Programe externe</a></li>
-        <li><a href="#s30">Probleme frecvente</a></li>
-        <li><a href="#s31">Raportează o problemă</a></li>
+        <li><a href="#s10">Dosar protejat</a></li>
+        <li><a href="#s11">Nume problematice</a></li>
+        <li><a href="#s12">Comparație</a></li>
+        <li><a href="#s13">Spațiu</a></li>
+        <li><a href="#s14">Disc</a></li>
+        <li><a href="#s15">Analiză</a></li>
+        <li><a href="#s16">Urmărește</a></li>
+        <li><a href="#s17">Expirări</a></li>
+        <li><a href="#s18">Programează</a></li>
+        <li><a href="#s19">Raport lunar</a></li>
+        <li><a href="#s20">Media</a></li>
+        <li><a href="#s21">Etichetă</a></li>
+        <li><a href="#s22">Bibliotecă muzicală</a></li>
+        <li><a href="#s23">Imagini</a></li>
+        <li><a href="#s24">Filigran</a></li>
+        <li><a href="#s25">Convertește video</a></li>
+        <li><a href="#s26">Convertește audio</a></li>
+        <li><a href="#s27">PDF și benzi desenate</a></li>
+        <li><a href="#s28">PDF-uri căutabile</a></li>
+        <li><a href="#s29">Programe</a></li>
+        <li><a href="#s30">Programe instalate</a></li>
+        <li><a href="#s31">Rețea</a></li>
+        <li><a href="#s32">Starea discurilor</a></li>
+        <li><a href="#s33">Temporare și cache</a></li>
+        <li><a href="#s34">Programe la pornire</a></li>
+        <li><a href="#s35">Fișiere blocate</a></li>
+        <li><a href="#s36">Mutare PC</a></li>
+        <li><a href="#s37">Fișa PC-ului</a></li>
+        <li><a href="#s38">Jurnal</a></li>
+        <li><a href="#s39">Setări</a></li>
+        <li><a href="#s40">Siguranță și date</a></li>
+        <li><a href="#s41">Linia de comandă și scurtături</a></li>
+        <li><a href="#s42">Programe externe</a></li>
+        <li><a href="#s43">Probleme frecvente</a></li>
+        <li><a href="#s44">Raportează o problemă</a></li>
         </ol>
       </nav>
       <h2 id="s1">Instalare și prima pornire</h2>
@@ -162,21 +175,25 @@
       <p>Rândul de deasupra tabelului spune dacă 7-Zip a fost găsit. Butoanele <strong>Instalează 7-Zip</strong> sau <strong>Actualizează 7-Zip</strong> și <strong>Instalează WinRAR</strong> sau <strong>Actualizează WinRAR</strong> arată comanda și cer confirmare înainte să o execute: winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux. Pe Linux nu există WinRAR: 7-Zip din distribuții deschide deja fișierele rar.</p>
       <p><strong>Previzualizare</strong> citește fiecare arhivă în întregime și îi verifică conținutul; rândurile cu probleme rămân blocate. <strong>Execută pe cele bifate</strong> extrage sau comprimă. Cu <strong>originalul în Coșul de reciclare, doar dacă a reușit</strong> arhivele extrase corect (sau dosarele comprimate corect) merg în Coșul de reciclare și se pot recupera din Jurnal; dosarele și zip-urile create, în schimb, nu se pot anula din Jurnal.</p>
       <p>Reguli de siguranță: extragerea se face într-un dosar temporar care primește numele adevărat doar la final; nu se scrie nimic peste fișierele existente; căile care ar ieși din dosarul de destinație și legăturile sunt refuzate sau sărite; dacă conținutul declarat, plus o marjă de 200 MB, nu încape în spațiul liber de pe disc, arhiva nu este extrasă. Arhivele protejate cu parolă nu se deschid: apar ca „deteriorată sau protejată cu parolă”.</p>
-      <h2 id="s10">Nume problematice</h2>
+      <h2 id="s10">Dosar protejat</h2>
+      <p>Alege <strong>Dosar</strong>, scrie parola de două ori (cel puțin 8 caractere) și apasă <strong>Protejează</strong>. Alături apare un fișier .zip, criptat cu AES-256 și recitit înainte să ți se spună că este în regulă. Cu <strong>ascunde și numele fișierelor</strong>, cine găsește fișierul nu vede nici măcar ce conține.</p>
+      <p>Parola nu se salvează nicăieri: dacă o uiți, fișierele nu se pot recupera. Dosarul de pornire rămâne unde este, dacă nu alegi să-l trimiți în Coșul de reciclare: cât timp Coșul nu este golit, se poate citi încă de acolo.</p>
+      <p>Ca să-l redeschizi alege <strong>Fișier protejat</strong>, scrie parola și apasă <strong>Redeschide</strong>: fișierele revin într-un dosar nou alături.</p>
+      <h2 id="s11">Nume problematice</h2>
       <p>Găsește numele care creează probleme, mai ales pe Windows și cu alte programe: cale prea lungă (260 de caractere sau mai mult), nume care se termină cu punct sau spațiu, caracter nepermis pe Windows, nume rezervat de Windows, fișier gol (0 octeți, cu <strong>și fișierele goale (0 octeți)</strong>), legătură care nu duce nicăieri.</p>
       <p>Apasă <strong>Caută</strong>, apoi <strong>Rezolvă cele bifate</strong>:</p>
       <ul><li>caracterele interzise devin „_”, punctele și spațiile de la final sunt scoase, un nume rezervat devine „_NUME”;</li><li>fișierele goale merg în Coșul de reciclare: rândurile lor nu sunt bifate la început, le bifezi tu;</li><li>căile prea lungi și legăturile rupte sunt doar semnalate.</li></ul>
       <p>Dacă numele nou este deja ocupat devine „nume (2)”, niciodată peste alt fișier. Redenumirile se pot anula din Jurnal, fișierele goale se pot recupera din Coșul de reciclare.</p>
-      <h2 id="s11">Comparație</h2>
+      <h2 id="s12">Comparație</h2>
       <p>Compară <strong>Dosar A</strong> și <strong>Dosar B</strong> fișier cu fișier, după poziție: aceeași cale în interiorul celor două dosare. Fiecare diferență este un rând: „doar în A”, „doar în B” sau „diferit”. Jos vezi cât au în comun cele două dosare.</p>
       <p>Două fișiere sunt considerate egale dacă au aceeași dimensiune și același început; cu <strong>în profunzime (citește tot, lent)</strong> se compară tot conținutul. <strong>doar extensii</strong> limitează comparația.</p>
       <p>Rândurile pornesc nebifate. Apoi poți alege:</p>
       <ul><li><strong>Copiază cele bifate în celălalt dosar</strong>: fișierele „doar în A” merg în B, iar cele „doar în B” merg în A. Fișierele „diferit” sunt ignorate, un fișier deja existent nu este suprascris, nu se șterge nimic;</li><li><strong>Oglindă: fă B identic cu A (bifate)</strong>: copiază în B ce lipsește; pentru fișierele „diferit” versiunea din A o înlocuiește pe cea din B, iar vechea versiune din B merge în Coșul de reciclare; fișierele „doar în B” merg în Coșul de reciclare. A nu este atins. Tot ce iese din B se poate recupera din Jurnal.</li></ul>
       <p>Dacă comparația nu a fost completă (oprită sau dosare care nu se pot citi), oglinda nu scoate fișierele „doar în B” și o spune. Pe Windows și pe unitățile FAT „Foto.jpg” și „foto.jpg” sunt același fișier.</p>
-      <h2 id="s12">Spațiu</h2>
+      <h2 id="s13">Spațiu</h2>
       <p>Arată unde se duce spațiul. <strong>Măsoară</strong> calculează dimensiunea fiecărui subdosar (fișierele aflate direct în dosar sunt intrarea „(fișiere aici)”) și desenează o hartă cu blocuri, cu blocuri mai mari pentru dosarele mai grele. Dublu clic pe un bloc intră în acel subdosar, <strong>Dosar părinte</strong> urcă înapoi.</p>
       <p>Sub tabelul dosarelor sunt cele mai mari 100 de fișiere. Doar acestea pot fi bifate (la început niciunul nu este bifat), ca să le trimiți în Coșul de reciclare cu <strong>Fișierele bifate în Coșul de reciclare</strong> (se pot recupera din Jurnal) sau să le elimini cu <strong>Șterge definitiv cele bifate</strong>. Pe Windows o cale foarte lungă (259 de caractere sau mai mult) nu poate merge în Coșul de reciclare.</p>
-      <h2 id="s13">Disc</h2>
+      <h2 id="s14">Disc</h2>
       <p>Analizează un disc întreg sau un dosar, fișier cu fișier. Sus este câte o casetă pentru fiecare disc al calculatorului, cu spațiul liber și o bară a spațiului ocupat: un clic pe casetă analizează tot discul respectiv. Pentru un singur dosar scrie-l în câmpul <strong>Dosar</strong> și apasă <strong>Analizează</strong>. Citirea folosește mai multe procesoare deodată: pe un disc cu milioane de fișiere durează câteva zeci de secunde. <strong>Oprește</strong> o întrerupe, iar dimensiunile socotesc atunci doar ce s-a citit deja.</p>
       <p>Harta în blocuri arată fiecare fișier ca un dreptunghi cât de mare e fișierul, colorat după extensie; dosarele se deschid înăuntru, cât timp există loc să fie desenate. Trecând peste un bloc vezi calea și dimensiunea. Un clic alege elementul, un dublu clic intră în dosar; calea de deasupra hărții și <strong>Dosar părinte</strong> te duc înapoi.</p>
       <p>Sub hartă sunt trei liste:</p>
@@ -184,22 +201,28 @@
       <p>Ca să nu se umple memoria, din fiecare dosar rămân elemente separate doar cele mai mari 24 de fișiere; celelalte devin un singur element gri, „N fișiere mai mici”. Dimensiunile dosarelor socotesc mereu tot.</p>
       <p>Cu elementul ales: <strong>Deschide dosarul</strong> îl deschide în managerul de fișiere (pentru un fișier, dosarul care îl conține); <strong>Trimite în Coșul de reciclare</strong> trimite fișierul sau tot dosarul în Coșul de reciclare, după o întrebare care spune cât ocupă, și se poate recupera din Jurnal; <strong>Șterge definitiv</strong> merge doar pentru fișiere. Rădăcina unui disc, dosarul utilizatorului și dosarele sistemului (Windows, Program Files, /usr și altele asemenea) nu se pot șterge de aici. După o ștergere dimensiunile se actualizează fără a reciti discul.</p>
       <p>Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final.</p>
-      <h2 id="s14">Analiză</h2>
+      <h2 id="s15">Analiză</h2>
       <p>Arată ce ocupă spațiu într-un dosar: pentru fiecare extensie câte fișiere sunt și cât cântăresc, de la cea mai grea, apoi cele mai mari 50 de fișiere. Apasă <strong>Analizează</strong>. Este doar citire: nu atinge niciun fișier.</p>
       <p><strong>Exportă CSV</strong> salvează rezultatul într-un fișier CSV (nume propus analysis_YYYYMMDD.csv), de deschis cu un program de calcul tabelar.</p>
-      <h2 id="s15">Urmărește</h2>
+      <h2 id="s16">Urmărește</h2>
       <p>Supraveghează un dosar (de exemplu Descărcări) și sortează fișierele noi care sosesc. Alege <strong>Dosar de urmărit</strong>, dosarul <strong>Sortează în</strong> și <strong>Cum</strong>: după extensie, de la A la Z, toate într-un dosar, după data realizării. <strong>doar extensii</strong> limitează tipurile de fișiere.</p>
       <p>Două feluri de lucru:</p>
       <ul><li><strong>avertizează-mă și așteaptă acordul meu</strong>: fișierele noi se adună în tabel și le muți tu cu <strong>Mută cele bifate</strong>;</li><li><strong>mută singur (se anulează din Jurnal)</strong>: fiecare fișier nou este mutat fără să se ceară nimic. La pornire programul cere confirmare.</li></ul>
       <p><strong>Pornește / Oprește</strong> pornește și oprește urmărirea. <strong>verifică la fiecare (s)</strong> este numărul de secunde dintre două priviri în dosar (implicit 10). <strong>fișier neschimbat de (s)</strong> este numărul de secunde în care un fișier trebuie să rămână neschimbat ca să fie considerat terminat (implicit 10); pe Windows nu trebuie nici să fie deschis pentru scriere de alt program.</p>
       <p>Ce rămâne pe dinafară: fișierele care erau deja acolo când pornești urmărirea, subdosarele, descărcările în curs (.part, .crdownload, .tmp și altele asemănătoare), fișierele care încep cu „~$” sau cu punct, legăturile și, pe Windows, fișierele ascunse sau de sistem. Cel mult 50 de fișiere pe tură. Dacă numele este deja ocupat, fișierul ajunge ca „nume (2)”.</p>
       <p>Urmărirea funcționează doar cât timp Master Organizer este deschis (chiar dacă folosești altă secțiune). Cu programul închis nu se întâmplă nimic: pentru verificări cu programul închis există Programează.</p>
-      <h2 id="s16">Programează</h2>
+      <h2 id="s17">Expirări</h2>
+      <p>O regulă spune: în acest dosar, fișierele mai vechi de un anumit număr de zile merg în Coșul de reciclare. O poți limita la anumite extensii. Contează cea mai recentă dată dintre creare și modificare, deci un fișier abia descărcat nu expiră niciodată imediat.</p>
+      <p><strong>Vezi ce a expirat</strong> arată lista și decizi tu. Cu <strong>în fiecare zi singur</strong> regula rulează o dată pe zi cât timp Master Organizer este deschis, chiar și în zona de notificare; dacă găsește mai mult de 500 de fișiere, se oprește și te așteaptă. Se anulează din Jurnal. Din linia de comandă: <code>organizer scadenze</code>.</p>
+      <h2 id="s18">Programează</h2>
       <p>Execută o verificare în fiecare zi la o oră fixă, chiar și cu programul închis. Alege <strong>Verificare</strong> (duplicate după conținut, fotografii similare, fișiere defecte (verificare rapidă), dimensiunea dosarelor, analiză după extensie), <strong>Dosar</strong> și ora în <strong>în fiecare zi la</strong> (format de 24 de ore HH:MM, implicit 03:00), apoi <strong>Adaugă</strong>.</p>
       <p>O programare produce doar o previzualizare: nu șterge și nu mută niciodată nimic. <strong>Vezi ultimul rezultat</strong> arată ce a găsit ultima dată; ca să acționezi, deschide secțiunea potrivită și confirmă tu. <strong>Execută acum</strong> pornește verificarea imediat, <strong>Scoate</strong> o șterge.</p>
       <p>Unde este înregistrată programarea:</p>
       <ul><li>Windows: Programatorul de activități, în dosarul Organizer;</li><li>Linux: un timer systemd al utilizatorului (dacă calculatorul era oprit la ora programată, verificarea pornește cât mai curând). Fără systemd programul o spune și sugerează folosirea cron;</li><li>macOS: un agent launchd al utilizatorului.</li></ul>
-      <h2 id="s17">Media</h2>
+      <h2 id="s19">Raport lunar</h2>
+      <p><strong>Fă raportul</strong> măsoară dosarul ales și spune ce a crescut față de acum aproximativ o lună, cât loc a mai rămas pe discuri, cât se poate elibera și care sunt cele mai mari fișiere. Doar citește; <strong>Salvează într-un fișier...</strong> îl păstrează ca text.</p>
+      <p>Primul raport servește drept comparație pentru următoarele. Ca să se facă singur folosește Programează sau <code>organizer rapporto</code> urmat de dosar.</p>
+      <h2 id="s20">Media</h2>
       <p>Pune ordine în colecțiile de filme și seriale, muzică, cărți audio, cărți, benzi desenate și manga, fotografii. Alege <strong>Ce</strong>, <strong>acțiune</strong> și <strong>Dosar</strong>, apasă <strong>Previzualizare</strong>, apoi <strong>Execută cele bifate</strong>.</p>
       <p><strong>aranjează în dosare</strong> mută fișierele în structura folosită de serverele media (Jellyfin, Emby, Plex, Audiobookshelf, Komga), în dosarul <strong>Aranjează în (gol = aici)</strong>, care trebuie să fie pe aceeași unitate. Titlul, anul și episodul sunt citite din numele fișierului și din fișierul .nfo de alături, nu de pe internet. Exemple:</p>
       <ul><li>filme: Titlu (An)/Titlu (An).mkv;</li><li>seriale: Titlu (An)/Season 01/Titlu - S01E02.mkv;</li><li>muzică: Artist/Album (An)/01 - Titlu.mp3 (are nevoie de etichetele artist și album);</li><li>cărți audio: Autor/Titlu; cărți: Autor/Titlu/Titlu - Autor.epub;</li><li>benzi desenate: Serie/Serie #001.cbz; fotografii: an și dată.</li></ul>
@@ -208,17 +231,23 @@
       <ul><li>filme și seriale: TMDB. Ai nevoie de o cheie gratuită, de cerut pe themoviedb.org și de introdus în câmpul <strong>cheie TMDB</strong>; <strong>limbă</strong> alege între it-IT și en-US. Scrie fișiere .nfo, poster și fundal;</li><li>muzică: MusicBrainz și Cover Art Archive (album.nfo și cover.jpg, doar dacă dosarul nu are deja o copertă);</li><li>cărți și cărți audio: Open Library (fișier de informații .opf și copertă);</li><li>benzi desenate și manga: AniList. Datele intră în fișierul ComicInfo.xml din interiorul .cbz: se creează o arhivă nouă verificată, iar originalul merge în Coșul de reciclare;</li><li>fotografii: fără date de pe internet.</li></ul>
       <p>Serviciile online primesc doar titlul căutat (și autorul sau anul unde e nevoie) și adresa ta IP.</p>
       <p><strong>verificarea colecției</strong> arată ce lipsește, numerele sărite și duplicatele; <strong>informații tehnice</strong> arată durata, formatul, rezoluția, paginile. Niciuna nu schimbă nimic. <strong>Salvează lista CSV</strong> salvează tabelul.</p>
-      <h2 id="s18">Etichetă</h2>
+      <h2 id="s21">Etichetă</h2>
       <p>Scrie etichetele multor fișiere deodată: fișiere audio mp3, m4a, m4b, flac, ogg, oga, opus, wv, mpc, și metadatele fișierelor PDF și EPUB. Nu caută nimic online.</p>
       <p>Apasă <strong>Citește dosarul</strong> ca să vezi etichetele actuale. <strong>Încarcă cel selectat în câmpuri</strong> copiază etichetele rândului ales în câmpuri. <strong>Operație</strong> este una dintre acestea:</p>
       <ul><li><strong>completează câmpurile de mai sus</strong>: Titlu, Artist, Album, Artist album, An, Piesă, Numărul discului, Gen, Compozitor, Comentariu. Un câmp gol nu schimbă nimic; ca să golești o etichetă scrie &lt;vuoto&gt;. În PDF se aplică titlul, artistul (autorul), comentariul (subiectul) și genul (cuvintele cheie); în EPUB și anul;</li><li><strong>din numele fișierului</strong>: ia etichetele din nume după <strong>model</strong>, implicit {artist} - {title};</li><li><strong>numerotează piesele</strong>: numerotează fișierele din fiecare dosar în ordinea numelor, de la <strong>primul număr</strong>, cu <strong>cu total (3/12)</strong> dacă vrei și totalul.</li></ul>
       <p><strong>Copertă</strong> cu <strong>Alege imaginea...</strong> pune o imagine JPG sau PNG (cel mult 10 MB) în fișierele mp3, flac, ogg, opus, m4a și m4b.</p>
       <p>Apasă <strong>Previzualizare</strong> ca să vezi fiecare schimbare (valoarea veche și cea nouă), apoi <strong>Execută cele bifate</strong>. Dacă schimbi câmpurile după previzualizare, aceasta trebuie refăcută. Fiecare fișier audio este modificat pe o copie, verificat și apoi înlocuiește originalul; dacă ceva nu se potrivește, originalul rămâne cum era. Pentru PDF și EPUB se păstrează o copie completă în datele programului. Totul se poate anula din Jurnal, dacă fișierul nu s-a schimbat între timp.</p>
-      <h2 id="s19">Imagini</h2>
+      <h2 id="s22">Bibliotecă muzicală</h2>
+      <p><strong>Verifică piesele</strong> listează piesele cărora le lipsesc artistul, albumul, titlul, numărul piesei, anul sau coperta și spune cu ce le-ar completa: celelalte piese din dosar, numele fișierelor și, dacă lași bifa, MusicBrainz și Cover Art Archive (primesc artistul, albumul și adresa ta IP). <strong>Completează cele bifate</strong> umple doar câmpurile goale.</p>
+      <p><strong>Reorganizează după artist și album...</strong> arată unde ar merge piesele și, dacă spui da, le mută în dosare Artist/Album. Totul se anulează din Jurnal.</p>
+      <h2 id="s23">Imagini</h2>
       <p>Schimbă formatul și dimensiunea imaginilor și scoate datele ascunse. Citește JPG, PNG, WebP, BMP, TIFF și GIF; scrie JPG, PNG și WebP. Fișierele HEIC nu pot fi citite deocamdată.</p>
       <ul><li><strong>format</strong>: același format, JPG, PNG, WebP. Transparența devine fundal alb în JPG;</li><li><strong>latura lungă maximă (pixeli, gol = nu micșora)</strong>: micșorează, nu mărește niciodată;</li><li><strong>calitate</strong>: de la 30 la 100, implicit 90;</li><li>datele fotografiei: <strong>păstrează datele fotografiei</strong>, <strong>scoate poziția (GPS)</strong> sau <strong>scoate toate datele ascunse</strong> (EXIF, XMP, IPTC și comentariile; orientarea rămâne). Scoaterea datelor dintr-un JPG nu îl recomprimă: imaginea rămâne identică;</li><li><strong>rezultat</strong>: <strong>fișier nou lângă original</strong> sau <strong>înlocuiește (originalul în Coșul de reciclare)</strong>.</li></ul>
       <p>Apasă <strong>Previzualizare</strong>, apoi <strong>Execută pe cele bifate</strong>. Fișierul nou nu ia niciodată numele unui fișier existent (devine „nume (2)”). Cu „înlocuiește” originalul merge în Coșul de reciclare doar după ce fișierul nou a fost scris și verificat. Imaginile animate, imaginile pe 16 biți, fișierele cu mai multe imagini în interior și imaginile care sunt deja cum s-a cerut sunt sărite, cu motivul.</p>
-      <h2 id="s20">Convertește video</h2>
+      <h2 id="s24">Filigran</h2>
+      <p>Pune un text sau un logo pe fotografii și PDF-uri. Apasă <strong>Listează fișierele</strong>, alege semnul, unde se pune, cât de transparent și cât de lat este, apoi <strong>Încearcă pe primul</strong> ca să vezi cum a ieșit și <strong>Execută pe cele bifate</strong> ca să le faci pe toate.</p>
+      <p>Fișierele noi merg în subdosarul «cu filigran». În text poți folosi <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> și <code>{pagine}</code>. În fotografiile noi nu se păstrează locația și alte date ascunse; în PDF-uri textul rămâne text.</p>
+      <h2 id="s25">Convertește video</h2>
       <p>Convertește videoclipuri cu FFmpeg. Sus în secțiune este starea FFmpeg: dacă lipsește, <strong>Instalează FFmpeg</strong> îl descarcă și îl instalează pentru Master Organizer (vezi Programe externe). Alege dosarul, apasă <strong>Caută video</strong>, bifează fișierele, apoi <strong>Convertește cele bifate</strong>. <strong>Previzualizare</strong> arată un cadru, <strong>Deschide</strong> deschide videoclipul în playerul sistemului, <strong>Info</strong> arată pistele, codecurile, rata de biți și limbile, gata de copiat.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP4 (H.264): se deschide oriunde;</li><li>MP4 (H.265/HEVC): jumătate din spațiu, mai lent;</li><li>MP4 (AV1): cel mai mic, pentru playere recente;</li><li>WebM (VP9 + Opus): pentru web;</li><li>MKV (H.264), care păstrează toate subtitrările;</li><li>MKV fără recodare (rapid, aceeași calitate): copiază video, audio și subtitrările așa cum sunt. Dacă MKVToolNix este instalat, copierea o face mkvmerge, care păstrează capitolele, limbile și subtitrările;</li><li>MP3 și M4A (AAC): doar audio;</li><li>GIF animat, fără audio;</li><li>Blu-ray (dosar BDMV sau imagine ISO) și DVD-Video (dosar VIDEO_TS sau imagine ISO).</li></ul>
@@ -231,7 +260,7 @@
       <p><strong>Volum uniform (EBU R128)</strong> aduce volumul primei piste audio la un nivel constant. <strong>NTSC (America, Japonia) în loc de PAL</strong> se aplică DVD-urilor.</p>
       <p>Discuri: DVD-urile (VIDEO_TS) și Blu-ray-urile (BDMV) sunt citite doar fără protecție la copiere; Master Organizer nu scoate CSS sau AACS. Pentru a crea un Blu-ray ai nevoie de tsMuxer (iar pe Linux, pentru imaginea ISO, de xorriso); pentru un DVD-Video ai nevoie de dvdauthor, pe Linux și Mac. În caseta „CD și inscripționare” este <strong>Inscripționează</strong> pentru a scrie o imagine .iso.</p>
       <p>Unde ajung fișierele: în <strong>Dosar de destinație (gol = lângă originale)</strong>. Fișierul este scris cu un nume temporar și primește numele adevărat doar când lucrarea reușește; dacă numele este deja ocupat devine „nume (2)”. Originalele rămân unde sunt; cu <strong>Șterge originalele după conversie (merg în Coșul de reciclare)</strong> merg în Coșul de reciclare la finalul rulării, doar cele convertite corect. <strong>Oprește</strong> renunță la fișierul în curs; cele terminate rămân. O conversie oprită nu se reia de unde a rămas.</p>
-      <h2 id="s21">Convertește audio</h2>
+      <h2 id="s26">Convertește audio</h2>
       <p>Convertește muzică și alte fișiere audio cu FFmpeg. Funcționează ca Convertește video: dosar, <strong>Caută audio</strong>, <strong>Convertește cele bifate</strong>. Cu <strong>și audio din videoclipuri</strong> se ia și sunetul fișierelor video; fișierele video rămân unde sunt.</p>
       <p><strong>Format</strong>:</p>
       <ul><li>MP3: se deschide oriunde;</li><li>M4A (AAC): telefoane și Apple;</li><li>Opus: cel mai mic la aceeași calitate;</li><li>OGG (Vorbis);</li><li>FLAC: fără pierderi, comprimat;</li><li>WAV: fără pierderi, necomprimat (16 biți).</li></ul>
@@ -239,46 +268,69 @@
       <p><strong>Dimensiune maximă</strong> se aplică și aici (MP3, M4A, Opus, OGG): rata de biți este calculată din durata fiecărui fișier ca să rămână în limită, între 32 și 320 kbit/s. <strong>Volum uniform (EBU R128)</strong> aduce toate piesele la același volum.</p>
       <p>În caseta „CD și inscripționare”: <strong>Importă CD audio</strong> citește piesele unui CD din <strong>Unitate</strong> (cu cyanrip, pe Windows și Linux; pe Mac este de ajuns să convertești fișierele AIFF ale CD-ului), cu numele pieselor din MusicBrainz și verificarea AccurateRip dacă bifezi opțiunea online; <strong>Pregătește CD audio</strong> pregătește fișierele pentru un CD audio (până la 80 de minute); <strong>Inscripționează</strong> scrie imaginea sau dosarul ales.</p>
       <p>Numele, dosarul de destinație, originalele și Coșul de reciclare urmează aceleași reguli ca la Convertește video.</p>
-      <h2 id="s22">PDF și benzi desenate</h2>
+      <h2 id="s27">PDF și benzi desenate</h2>
       <p>Două lucrări, de ales în <strong>Mod</strong>:</p>
       <ul><li><strong>comprimă PDF</strong>: reduce dimensiunea PDF-urilor cu Ghostscript. <strong>calitate</strong>: screen (72 dpi), ebook (150 dpi), print (300 dpi), prepress. Rezultatul este păstrat doar dacă este mai mic, se deschide și are același număr de pagini; altfel originalul rămâne cum este. <strong>rezultat</strong>: <strong>lângă x_compressed.pdf</strong> (fișier nou alături, niciodată peste altul) sau <strong>înlocuiește (originalul în Coșul de reciclare)</strong>. Fișierele care au deja „_compressed” în nume sunt sărite;</li><li><strong>dosare în benzi desenate .cbz</strong>: fiecare subdosar devine un fișier .cbz alături, cu imaginile puse înăuntru fără recomprimare. Arhiva este verificată înainte să fie păstrată. Cu <strong>dosarul în Coșul de reciclare după arhiva verificată</strong> dosarul merge în Coșul de reciclare.</li></ul>
       <p>Dacă Ghostscript lipsește, secțiunea o spune și oferă <strong>Instalează Ghostscript</strong> (winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux).</p>
-      <h2 id="s23">Programe</h2>
+      <h2 id="s28">PDF-uri căutabile</h2>
+      <p>Transformă scanările în PDF-uri în care textul poate fi căutat și copiat. <strong>Previzualizare</strong> spune câte pagini nu au text; <strong>Fă căutabile cele bifate</strong> creează alături un fișier nou care se termină cu «_ocr». Aspectul paginilor nu se schimbă, iar originalele rămân. Cu <strong>și fotografiile (JPG, PNG, TIFF)</strong>, fiecare fotografie a unui document devine un PDF.</p>
+      <p>Textul îl citește Tesseract pe computerul tău: documentele nu merg pe internet. Sunt necesare Tesseract și, pentru PDF-uri, Ghostscript: dacă lipsesc, secțiunea le instalează. Alege <strong>Limba documentelor</strong>; prima dată fișierul ei se descarcă de pe GitHub.</p>
+      <h2 id="s29">Programe</h2>
       <p>Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Reîncarcă</strong> îl citește din nou. La început lista este goală.</p>
       <ul><li>Windows: se folosește winget. Lista stă lângă program și fiecare intrare are nevoie de id-ul winget, pe care îl găsești cu comanda winget search urmată de nume. Windows cere drepturi de administrator o singură dată. Dacă winget lipsește, programul încearcă să-l instaleze de la Microsoft. Programele deja instalate sunt sărite;</li><li>Linux: apt (Ubuntu, Debian și derivate), dnf (Fedora), zypper (openSUSE) sau pacman (Arch și derivate). Parola este cerută cu pkexec, care trebuie să fie instalat;</li><li>macOS: Homebrew, care trebuie să fie instalat (brew.sh). Nu cere parola.</li></ul>
       <p><strong>Probă (nu instalează)</strong> arată ce ar face fără să instaleze nimic. <strong>Instalează cele bifate</strong> instalează. <strong>Caută actualizări</strong> și <strong>Actualizează cele bifate</strong> actualizează programele din listă. Pe Arch actualizarea cuprinde mereu tot sistemul deodată, iar programul avertizează despre asta.</p>
-      <h2 id="s24">Programe instalate</h2>
+      <h2 id="s30">Programe instalate</h2>
       <p>Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt, dnf, zypper sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Verificarea pornește singură prima dată când deschizi secțiunea; <strong>Verifică actualizările</strong> o rulează din nou.</p>
       <p><strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Pe Windows actualizarea se deschide într-o fereastră separată. La final lista este citită din nou.</p>
       <p><strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.</p>
       <p>Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>.</p>
-      <h2 id="s25">Jurnal</h2>
+      <h2 id="s31">Rețea</h2>
+      <p>Sus, cât descarci și încarci în acest moment, cu graficul ultimelor două minute. Dedesubt, pentru fiecare placă de rețea: adrese, router, DNS și traficul de când este pornit computerul. <strong>Programe conectate</strong> listează ce programe au conexiuni deschise spre internet și cu cine.</p>
+      <p><strong>Testează viteza</strong> măsoară latența, descărcarea și încărcarea cu speed.cloudflare.com. Pornește doar dacă spui da și poate consuma până la 500 MB: atenție la datele mobile. Tot restul se citește de pe computer, fără a merge pe internet.</p>
+      <h2 id="s32">Starea discurilor</h2>
+      <p><strong>Verificare rapidă</strong> întreabă discurile dacă sunt în regulă. <strong>Verificare completă</strong> adaugă temperatura, uzura, orele și erorile, iar pentru asta sistemul cere permisiunea administratorului. Dacă un disc este în pericol, copiază imediat în altă parte fișierele importante.</p>
+      <p>Pe Linux și macOS este nevoie de smartmontools, pe care secțiunea îl instalează. Unele discuri USB nu spun nimic despre ele. Din linia de comandă: <code>organizer dischi</code>.</p>
+      <h2 id="s33">Temporare și cache</h2>
+      <p><strong>Vezi cât ocupă</strong> măsoară fișierele temporare, cache-urile browserelor și cele ale sistemului și pentru fiecare spune ce se întâmplă dacă o ștergi. <strong>Curăță cele bifate</strong> le șterge definitiv, fără să treacă prin Coșul de reciclare. Fișierele recente și cele în uz rămân; documentele, parolele, istoricul și favoritele nu se ating.</p>
+      <h2 id="s34">Programe la pornire</h2>
+      <p>Listează ce pornește singur când pornești computerul și de unde pornește. <strong>Oprește cele bifate</strong> îl oprește, <strong>Pornește cele bifate</strong> îl pune la loc: intrarea rămâne, nu se dezinstalează nimic. Intrările pentru toți utilizatorii le poate schimba doar administratorul, din setările sistemului.</p>
+      <h2 id="s35">Fișiere blocate</h2>
+      <p>Când sistemul spune că un fișier este în uz, alege fișierul sau dosarul și apasă <strong>Cine îl folosește?</strong>: vezi programele care îl țin deschis. <strong>Cere să se închidă</strong> le închide fără a forța. Pe Windows, dacă au lucru nesalvat, te întreabă ele; pe Linux și macOS se închid imediat: salvează mai întâi. Programele sistemului nu se ating.</p>
+      <h2 id="s36">Mutare PC</h2>
+      <p>Pe computerul vechi apasă <strong>Salvează lista programelor...</strong> și copiază fișierul pe un stick USB. Pe cel nou apasă <strong>Deschide o listă...</strong>: programele care lipsesc sunt bifate, <strong>Instalează cele bifate</strong> le instalează pe toate cu winget, Homebrew sau managerul de pachete Linux.</p>
+      <p>Programele instalate manual, necunoscute managerului de pachete, sunt listate separat. Lista este valabilă între computere cu același manager de pachete; conține doar nume și versiuni, nu datele programelor.</p>
+      <h2 id="s37">Fișa PC-ului</h2>
+      <p>Arată sistemul, procesorul, memoria, placa de bază, placa video și discurile. <strong>Copiază tot</strong> o pune în clipboard, gata de lipit când ceri ajutor. Numele computerului, numerele de serie și adresele rămân pe dinafară.</p>
+      <h2 id="s38">Jurnal</h2>
       <p>Aici este lista cu ce a făcut Master Organizer fișierelor tale, cele mai noi primele: redenumiri, mutări, etichete, fișiere trimise în Coșul de reciclare. Copierile, ștergerile definitive, arhivele create sau extrase și fișierele convertite nu sunt incluse: acestea nu se pot anula de aici.</p>
       <ul><li><strong>Anulează cel selectat</strong> pune fișierele unui rând înapoi cum erau: redenumirile și mutările sunt inversate, inclusiv schimburile și lanțurile de nume, fără să se scrie vreodată peste un fișier. Dacă un fișier a dispărut sau locul lui este ocupat, este sărit și poți încerca din nou mai târziu; rândul devine „anulat” doar când totul este înapoi la locul lui;</li><li><strong>Fișierele rulării în Coșul de reciclare...</strong> deschide lista fișierelor pe care o lucrare le-a trimis în Coșul de reciclare; <strong>Pune selectatele înapoi unde erau</strong> le readuce la locul lor, chiar și doar o parte dintre ele, niciodată peste un fișier existent;</li><li><strong>Reîmprospătează</strong> citește din nou lista, <strong>Deschide dosarul jurnalului</strong> deschide dosarul în care este salvat.</li></ul>
-      <h2 id="s26">Setări</h2>
+      <h2 id="s39">Setări</h2>
       <ul><li><strong>Limbă</strong>: automată (limba sistemului) sau una dintre cele 27 de limbi. Intră în vigoare de la următoarea pornire;</li><li><strong>Aspect</strong>: Sticlă lichidă (implicit), Clasic, Ocean, Apus, Pădure, Lavandă, Contrast ridicat. Contrastul ridicat folosește negru și alb plin și margini puternice, pentru persoanele cu vedere slabă. Modul deschis sau închis se schimbă cu butonul din dreapta jos; la început se urmează tema sistemului;</li><li><strong>Dimensiune</strong>: text și butoane mai mari sau mai mici, de la 80% la 175%;</li><li><strong>La pornire</strong>: <strong>ține minte ultimele valori ale fiecărei secțiuni</strong> (activată implicit) pune câmpurile înapoi cum erau la închidere; <strong>Uită valorile reținute</strong> le șterge, păstrând presetările și profilurile;</li><li><strong>Notificări</strong>: <strong>notifică la terminarea unei lucrări lungi (cu fereastra în fundal)</strong>, oprită implicit;</li><li><strong>Cloud</strong>: <strong>nu citi fișierele doar în cloud (OneDrive, iCloud...): citirea le descarcă</strong>, activată implicit (vezi mai jos);</li><li><strong>Versiune</strong>: <strong>avertizează când iese o versiune nouă</strong> și <strong>Verifică acum</strong>;</li><li><strong>Explorator de fișiere</strong>, doar pe Windows: intrarea „Deschide cu Master Organizer” în meniul dosarelor (clic dreapta);</li><li><strong>Profiluri</strong>: <strong>Salvează toate secțiunile ca profil...</strong> ține minte câmpurile tuturor secțiunilor împreună sub un nume; <strong>Încarcă</strong> le pune înapoi, <strong>Șterge</strong> șterge profilul ales.</li></ul>
       <p>Fișiere doar în cloud: cu OneDrive (Fișiere la cerere), iCloud Drive și servicii asemănătoare, pe disc este doar numele fișierului, iar citirea conținutului îl descarcă, uneori gigaocteți. Cu opțiunea activată, secțiunile care citesc conținutul (sume de control, integritate, duplicate, etichete, imagini, arhive, previzualizări) sar peste aceste fișiere și spun câte au sărit. Redenumește, Mută, Curățare, Spațiu și Analiză nu citesc conținutul și le tratează ca pe celelalte. Detectarea funcționează pe Windows și pe Mac; pe Linux nu există o metodă comună de a le detecta.</p>
-      <h2 id="s27">Siguranță și date</h2>
+      <h2 id="s40">Siguranță și date</h2>
       <p>Reguli care se aplică în fiecare secțiune:</p>
       <ul><li>întâi previzualizarea: nu se atinge nimic până nu apeși butonul care execută și confirmi;</li><li>nicio suprascriere: dacă un nume este deja ocupat, fișierul devine „nume (2)”;</li><li>fișierele eliminate merg de obicei în Coșul de reciclare al sistemului (pe Mac Coșul din Finder, pe Linux Coșul desktopului), din care un fișier se poate recupera și prin Jurnal. Unde există butonul <strong>Șterge definitiv cele bifate</strong> fișierul nu trece prin Coșul de reciclare și nu se mai poate recupera, nici din Jurnal;</li><li>redenumirile, mutările și etichetele se pot anula din Jurnal.</li></ul>
       <p>Unde sunt păstrate datele programului (setările, presetările, profilurile, cheia TMDB în fișierul settings.json; Jurnalul în dosarul history; rezultatele programărilor):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>versiunea portabilă pentru Windows: dosarul data de lângă fișierul .exe;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (sau dosarul stabilit de XDG_DATA_HOME).</li></ul>
       <p>Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, dnf, zypper, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, cel mult o dată pe zi, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.</p>
+      <p>Mereu și doar la cererea ta merg pe internet și testul de viteză (speed.cloudflare.com), fișierele de limbă pentru PDF-uri căutabile (GitHub) și căutarea anului și a coperții din Bibliotecă muzicală (MusicBrainz și Cover Art Archive): primesc adresa ta IP.</p>
       <p>Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Dacă această instalare se poate actualiza singură (instalator sau fișier unic de Windows, AppImage, fișier unic de Linux, pachet .deb, Arch sau .rpm, aplicația de Mac), programul întreabă „Descarc și instalez acum?”: cu „Da” descarcă fișierul de pe acest site, verifică suma de control SHA-256 și semnătura digitală (Ed25519, cu cheia publică scrisă în program) și, dacă una nu se potrivește, îl șterge și nu îl deschide. Apoi instalează: instalatorul de Windows se închide și se redeschide singur, fișierul unic și AppImage se înlocuiesc, pachetele Linux cer parola sistemului (pkexec), aplicația de Mac se înlocuiește în Applications. În Docker nu există actualizare: se descarcă imaginea nouă. Unde nu este prevăzută, arată suma de control SHA-256 și deschide pagina de descărcare.</p>
       <p>Master Organizer este software liber (GPL-3.0-or-later), oferit ca atare și fără garanție. Păstrează o copie de rezervă a fișierelor importante, verifică previzualizarea și folosește-l doar pe fișiere pe care ai dreptul să le gestionezi.</p>
-      <h2 id="s28">Linia de comandă și scurtături</h2>
+      <h2 id="s41">Linia de comandă și scurtături</h2>
       <p>Scurtături de tastatură:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (pe Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): caută o secțiune; <kbd>Enter</kbd> o deschide pe prima găsită, <kbd>Esc</kbd> închide;</li><li>în meniul din stânga săgețile sus și jos trec la intrarea următoare, <kbd>Enter</kbd> sau <kbd>Space</kbd> o deschide; <kbd>Tab</kbd> trece de la un control la următorul.</li></ul>
       <p>Pornit cu argumente, Master Organizer lucrează fără fereastră, cu aceleași funcții. Fără --applica arată doar previzualizarea și nu atinge nimic; ce se elimină merge mereu în Coșul de reciclare; <kbd>Ctrl</kbd>+<kbd>C</kbd> oprește lucrarea și păstrează rezultatul parțial. --help afișează comenzile, --version arată versiunea, --json dă rezultatul în JSON. Coduri de ieșire: 0 totul în regulă, 1 erori în timpul lucrării, 2 comandă greșită.</p>
       <p>Comenzi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Fiecare comandă are propriul --help. Comanda apri urmată de un dosar deschide în schimb fereastra, direct pe acel dosar.</p>
+      <p>Alte comenzi: <code>rapporto</code> urmat de un dosar (cât ocupă și ce a crescut), <code>scadenze</code> (fișierele expirate conform regulilor tale; cu --applica merg în Coșul de reciclare), <code>dischi</code> (starea discurilor).</p>
       <p>Pe Windows programul scrie în terminalul din care l-ai pornit.</p>
-      <h2 id="s29">Programe externe</h2>
+      <h2 id="s42">Programe externe</h2>
       <p>Unele lucrări folosesc programe ale altor autori. Ele nu sunt incluse în Master Organizer: le găsește dacă sunt deja pe calculator sau le instalează când îi ceri, din butonul secțiunii care le folosește. Înainte de instalare, programul arată ce va face și cere confirmare. Butoanele <strong>Scoate</strong> scot doar copiile instalate de Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): convertește video și audio. Pe Windows și Linux <strong>Instalează FFmpeg</strong> descarcă versiunea GPL din BtbN/FFmpeg-Builds de pe GitHub, îi verifică suma de control SHA-256 și o pune în datele programului; pe Mac folosește Homebrew. Merge și un FFmpeg deja prezent în sistem. <strong>Verifică singur actualizările o dată pe zi</strong> se aplică celui instalat de Master Organizer;</li><li>ab-av1 (MIT): calitate automată cu VMAF și căutarea pentru dimensiunea maximă. Pe Windows și Linux (64 de biți Intel/AMD) se descarcă de pe GitHub cu verificare SHA-256; pe Mac și pe calculatoarele ARM se instalează cu Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge pentru „MKV fără recodare”. winget pe Windows, Homebrew pe Mac, apt, dnf, zypper sau pacman pe Linux. Butonul apare cu acel format;</li><li>7-Zip (LGPL-2.1 + unRAR): deschide 7z și rar în Arhive. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) sau pacman (p7zip);</li><li>WinRAR / UnRAR (proprietar): deschide fișierele rar când 7-Zip lipsește. winget pe Windows, Homebrew pe Mac; nu pe Linux;</li><li>Ghostscript (AGPL-3.0): comprimă PDF-uri. winget, Homebrew, apt, dnf, zypper sau pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): folosite pentru discuri și CD-uri audio.</li></ul>
+      <p>PDF-uri căutabile folosește Tesseract (licență Apache 2.0); Starea discurilor, pe Linux și macOS, folosește smartmontools (GPL). Se instalează din secțiunile lor, doar dacă ceri.</p>
       <p>Pe macOS Homebrew este obligatoriu: dacă lipsește, programul o spune (se instalează de pe brew.sh). Pe Linux instalarea cere parola cu pkexec. Lista cu licențele este și în <strong>Informații și licență</strong>, la <strong>Programe terțe și licențe</strong>.</p>
-      <h2 id="s30">Probleme frecvente</h2>
+      <h2 id="s43">Probleme frecvente</h2>
       <ul><li>O secțiune spune că a sărit peste unele fișiere doar în cloud: sunt fișiere OneDrive, iCloud sau asemănătoare încă nedescărcate. Descarcă-le întâi sau oprește opțiunea din Setări, știind că citirea lor le descarcă.</li><li>Limba nu se schimbă: intră în vigoare de la următoarea pornire a programului.</li><li>O arhivă apare ca „deteriorată sau protejată cu parolă”: arhivele protejate cu parolă nu se deschid. 7z și rar au nevoie de 7-Zip (sau de WinRAR pentru rar).</li><li>Convertește video se oprește cu o eroare la AV1: FFmpeg-ul folosit nu are codorul SVT-AV1. Instalează FFmpeg din butonul secțiunii.</li><li>„Dimensiune maximă prea mică pentru acest fișier”: alege un procent mai mare sau mai mulți GB. Dimensiunea maximă are nevoie și ca FFmpeg să poată citi durata fișierului.</li><li>Un fișier nu merge în Coșul de reciclare pe Windows pentru că are calea prea lungă: scurtează numele dosarelor (secțiunea Nume problematice le găsește).</li><li>Imaginile HEIC nu apar în Imagini: acest format nu poate fi citit deocamdată.</li><li>Pe Linux, Programe spune că lipsește pkexec: instalează pachetul polkit (pkexec). Pe Linux fără systemd, Programează nu poate înregistra verificarea: folosește cron cu comanda pe care o sugerează.</li><li>Pe Mac un buton de instalare spune „Este nevoie de Homebrew”: instalează Homebrew de pe brew.sh și încearcă din nou.</li><li>O secțiune arată „eroare” în locul conținutului: alege-o din nou din meniu ca să reîncerci, iar dacă problema persistă, raporteaz-o.</li></ul>
-      <h2 id="s31">Raportează o problemă</h2>
+      <h2 id="s44">Raportează o problemă</h2>
       <p>În <strong>Informații și licență</strong> (dreapta jos) sunt <strong>Copiază informațiile pentru raportare</strong> și legătura <strong>Raportează o problemă</strong>, care deschide pagina de probleme a proiectului pe GitHub. Programul nu trimite nimic singur: copiezi textul și îl lipești în raport.</p>
       <p>Textul copiat conține:</p>
       <ul><li>versiunea Master Organizer, sistemul și arhitectura;</li><li>limba, aspectul și tema;</li><li>dacă este versiunea portabilă sau cea instalată;</li><li>dacă FFmpeg, Ghostscript și 7-Zip au fost găsite (pe Mac, și Homebrew);</li><li>erorile secțiunilor din această sesiune.</li></ul>
@@ -287,7 +339,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.15.2 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.16.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

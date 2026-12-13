@@ -217,9 +217,10 @@ pub const PAGINE: [&str; 8] = [
 ];
 
 /// I nomi nei file delle schermate delle sezioni, nell'ordine del menu (Rinomina e Disco a parte).
-const FOTO_SEZIONI: [&str; 22] = [
-    "duplicati", "sposta", "pulizia", "integrita", "impronte", "archivi", "nomi", "confronto", "spazio", "analisi", "osserva",
-    "pianifica", "media", "tag", "immagini", "video", "audio", "pdf", "programmi", "installati", "registro", "impostazioni",
+const FOTO_SEZIONI: [&str; 30] = [
+    "duplicati", "sposta", "pulizia", "integrita", "impronte", "archivi", "nomi", "protetta", "confronto", "spazio",
+    "analisi", "rapporto", "osserva", "scadenze", "pianifica", "media", "tag", "immagini", "video", "audio",
+    "musica", "pdf", "ocr", "filigrana", "programmi", "installati", "bloccati", "trasloco", "registro", "impostazioni",
 ];
 
 /// I nomi nei file delle schermate della pagina principale del programma, uno per aspetto.
