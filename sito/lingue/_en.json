@@ -316,7 +316,10 @@
   "don_copiato": "Copied"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identical files: if the same file is already in the destination, Master Organizer asks whether to replace it or keep both; the replaced copy goes to the Recycle Bin.",
+   "Watch: several folders at once; pending files stay listed even after stopping and starting again; empty files (downloads not started yet) are ignored.",
+   "New section About: website, source code, licences of third-party programs and donations.",
    "Hardware monitor: Processor, memory, graphics card, disks and network live, also in a desktop widget.",
    "Programs: At first it holds about twenty common programs, none ticked; <strong>Add the ones on this PC</strong> adds the ones installed on the computer.",
    "Move to a new PC: <strong>Start search</strong> shows the programs on this computer: only the ones you leave ticked go into the file.",
@@ -640,7 +643,7 @@
       "<strong>sort by date taken (Year/Month)</strong>: folders like 2026/2026-12, using the date the photo was taken or, if missing, the modification date."
      ],
      "<strong>also subfolders</strong> and <strong>extensions only (e.g. pdf, epub)</strong> choose the files. <strong>copy instead of move</strong> leaves the originals where they are.",
-     "Press <strong>Preview</strong> to see where each file goes, then <strong>Run the checked ones</strong>. If the destination already has a file with the same name, the row is red and the file will arrive as “name (2)”: nothing is overwritten. Between different drives the file is first copied, checked, and only then is the original removed.",
+     "Press <strong>Preview</strong> to see where each file goes, then <strong>Run the checked ones</strong>. If the destination already has a file with the same name, the row is red and the file will arrive as “name (2)”: nothing is overwritten. Between different drives the file is first copied, checked, and only then is the original removed. If a file is identical (byte for byte) to one already there, before moving you choose <strong>Replace</strong> (the old copy goes to the Recycle Bin) or <strong>Keep both</strong>.",
      "Moves can be undone from the Log; copies cannot (the originals stayed where they were).",
      "<strong>remove folders left empty</strong> only applies when moving: at the end it removes all empty subfolders inside the <strong>From</strong> folder, including those that were already empty before. Empty folders are removed directly, they do not go through the Recycle Bin."
     ]
@@ -768,8 +771,8 @@
       "<strong>alert me and wait for my ok</strong>: new files pile up in the table and you move them yourself with <strong>Move checked</strong>;",
       "<strong>moves by itself (undo from the Log)</strong>: every new file is moved without asking. When starting, the program asks for confirmation."
      ],
-     "<strong>Start / Stop</strong> turns watching on and off. <strong>check every (s)</strong> is how many seconds pass between looks at the folder (10 by default). <strong>file idle for (s)</strong> is how many seconds a file must stay unchanged before it counts as finished (10 by default); on Windows it must also not be open for writing by another program.",
-     "What is left out: files already there when you turn watching on, subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”.",
+     "<strong>Start / Stop</strong> turns watching on and off. <strong>check every (s)</strong> is how many seconds pass between looks at the folder (10 by default). <strong>file idle for (s)</strong> is how many seconds a file must stay unchanged before it counts as finished (10 by default); on Windows it must also not be open for writing by another program. Several folders can be watched at once: change the folder to watch and press again; each one has its own <strong>Stop</strong> button.",
+     "What is left out: files already there when you turn watching on, subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”. Empty files are left out too. For files identical to ones already in the destination, when it moves by itself you choose beforehand in <strong>identical files</strong>; otherwise it asks at that moment.",
      "Watching only works while Master Organizer is open (even if you are using another section). With the program closed nothing happens: for checks with the program closed there is Schedule."
     ]
    ],

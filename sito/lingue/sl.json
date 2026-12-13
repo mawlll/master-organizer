@@ -316,7 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Enake datoteke: če je ista datoteka že na cilju, Master Organizer vpraša, ali naj jo zamenja ali obdrži obe; zamenjana kopija gre v Koš.",
+   "Spremljanje: več map hkrati; čakajoče datoteke ostanejo na seznamu tudi po ustavitvi in ponovnem zagonu; prazne datoteke (še nezačeti prenosi) ne štejejo.",
+   "Nov razdelek O programu: spletno mesto, izvorna koda, licence programov tretjih oseb in donacije.",
    "Nadzor strojne opreme: Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju.",
    "Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; <strong>Dodaj tiste s tega računalnika</strong> doda tiste, ki so nameščeni v računalniku.",
    "Selitev računalnika: <strong>Začni iskanje</strong> pokaže programe v tem računalniku: v datoteko gredo samo označeni.",
@@ -640,7 +643,7 @@
       "<strong>razvrsti po datumu posnetka (Leto/Mesec)</strong>: mape, kot je 2026/2026-12, po datumu posnetka fotografije ali, če ga ni, po datumu spremembe."
      ],
      "<strong>tudi podmape</strong> in <strong>samo končnice (npr. pdf, epub)</strong> izbereta datoteke. <strong>kopiraj namesto premika</strong> pusti izvirnike, kjer so.",
-     "Pritisnite <strong>Predogled</strong>, da vidite, kam gre vsaka datoteka, nato <strong>Izvedi označene</strong>. Če je v cilju že datoteka z istim imenom, je vrstica rdeča in datoteka bo prispela kot „ime (2)“: nič se ne prepiše. Med različnimi pogoni se datoteka najprej kopira, preveri in šele nato se izvirnik odstrani.",
+     "Pritisnite <strong>Predogled</strong>, da vidite, kam gre vsaka datoteka, nato <strong>Izvedi označene</strong>. Če je v cilju že datoteka z istim imenom, je vrstica rdeča in datoteka bo prispela kot „ime (2)“: nič se ne prepiše. Med različnimi pogoni se datoteka najprej kopira, preveri in šele nato se izvirnik odstrani. Če je datoteka bajt za bajtom enaka obstoječi, pred premikom izberete <strong>Zamenjaj</strong> (stara kopija gre v Koš) ali <strong>Obdrži obe</strong>.",
      "Premike je mogoče razveljaviti iz Dnevnika; kopij ne (izvirniki so ostali, kjer so bili).",
      "<strong>odstrani ostale prazne mape</strong> velja samo pri premikanju: na koncu odstrani vse prazne podmape v mapi <strong>Od</strong>, tudi tiste, ki so bile prazne že prej. Prazne mape se odstranijo neposredno, ne gredo skozi Koš."
     ]
@@ -768,8 +771,8 @@
       "<strong>obvesti me in počakaj na moj ok</strong>: nove datoteke se nabirajo v tabeli in jih premaknete sami s <strong>Premakni označene</strong>;",
       "<strong>premakne samo (razveljavi se iz Dnevnika)</strong>: vsaka nova datoteka se premakne brez vprašanja. Ob zagonu program prosi za potrditev."
      ],
-     "<strong>Zaženi / Ustavi</strong> vklopi in izklopi spremljanje. <strong>preverjaj vsakih (s)</strong> je, koliko sekund mine med pogledi v mapo (privzeto 10). <strong>datoteka nespremenjena že (s)</strong> je, koliko sekund mora datoteka ostati nespremenjena, preden šteje za dokončano (privzeto 10); v Windows je tudi ne sme imeti odprte za pisanje drug program.",
-     "Kaj je izpuščeno: datoteke, ki so bile tam že ob vklopu spremljanja, podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“.",
+     "<strong>Zaženi / Ustavi</strong> vklopi in izklopi spremljanje. <strong>preverjaj vsakih (s)</strong> je, koliko sekund mine med pogledi v mapo (privzeto 10). <strong>datoteka nespremenjena že (s)</strong> je, koliko sekund mora datoteka ostati nespremenjena, preden šteje za dokončano (privzeto 10); v Windows je tudi ne sme imeti odprte za pisanje drug program. Hkrati lahko spremljate več map: zamenjajte spremljano mapo in znova pritisnite; vsaka ima svoj gumb <strong>Ustavi</strong>.",
+     "Kaj je izpuščeno: datoteke, ki so bile tam že ob vklopu spremljanja, podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“. Izpuščene so tudi prazne datoteke. Za datoteke, enake tistim na cilju, pri samodejnem premikanju izberete vnaprej v <strong>enake datoteke</strong>; sicer vpraša takrat.",
      "Spremljanje deluje samo, ko je Master Organizer odprt (tudi če uporabljate drug razdelek). Ko je program zaprt, se nič ne zgodi: za preverjanja pri zaprtem programu je Načrtuj."
     ]
    ],

@@ -316,7 +316,10 @@
   "don_copiato": "Skopírované"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identické súbory: ak je v cieli už rovnaký súbor, Master Organizer sa opýta, či ho nahradiť, alebo ponechať oba; nahradená kópia ide do Koša.",
+   "Sledovanie: viac priečinkov naraz; čakajúce súbory zostávajú v zozname aj po zastavení a novom spustení; prázdne súbory (ešte nezačaté sťahovania) sa nepočítajú.",
+   "Nová sekcia O programe: web, zdrojový kód, licencie programov tretích strán a dary.",
    "Monitor hardvéru: Procesor, pamäť, grafická karta, disky a sieť naživo, aj vo widgete na ploche.",
    "Programy: Na začiatku obsahuje asi dvadsať bežných programov, žiadny nie je zaškrtnutý; <strong>Pridať programy z tohto PC</strong> pridá tie, ktoré sú v počítači nainštalované.",
    "Sťahovanie PC: <strong>Spustiť hľadanie</strong> ukáže programy v tomto počítači: do súboru sa uložia len zaškrtnuté.",
@@ -640,7 +643,7 @@
       "<strong>triediť podľa dátumu vyhotovenia (Rok/Mesiac)</strong>: priečinky ako 2026/2026-12, podľa dátumu vyhotovenia fotky, alebo dátumu zmeny, ak chýba."
      ],
      "<strong>aj podpriečinky</strong> a <strong>len prípony (napr. pdf, epub)</strong> určujú súbory. <strong>kopírovať namiesto presunu</strong> ponechá originály tam, kde sú.",
-     "Stlačte <strong>Náhľad</strong> a uvidíte, kam pôjde každý súbor, potom <strong>Vykonať pre zaškrtnuté</strong>. Ak v cieli už je súbor s rovnakým názvom, riadok je červený a súbor príde ako „názov (2)“: nič sa neprepíše. Medzi rôznymi jednotkami sa súbor najprv skopíruje, skontroluje a až potom sa originál odstráni.",
+     "Stlačte <strong>Náhľad</strong> a uvidíte, kam pôjde každý súbor, potom <strong>Vykonať pre zaškrtnuté</strong>. Ak v cieli už je súbor s rovnakým názvom, riadok je červený a súbor príde ako „názov (2)“: nič sa neprepíše. Medzi rôznymi jednotkami sa súbor najprv skopíruje, skontroluje a až potom sa originál odstráni. Ak je súbor bajt po bajte rovnaký ako ten v cieli, pred presunom si vyberiete <strong>Nahradiť</strong> (stará kópia ide do Koša) alebo <strong>Ponechať oba</strong>.",
      "Presuny sa dajú vrátiť späť z Denníka; kópie nie (originály zostali tam, kde boli).",
      "<strong>odobrať zostávajúce prázdne priečinky</strong> platí len pri presune: na konci odstráni všetky prázdne podpriečinky v priečinku <strong>Od</strong>, vrátane tých, ktoré boli prázdne už predtým. Prázdne priečinky sa odstránia priamo, nejdú cez Kôš."
     ]
@@ -768,8 +771,8 @@
       "<strong>upozorniť ma a počkať na moje potvrdenie</strong>: nové súbory sa hromadia v tabuľke a presúvate ich sami pomocou <strong>Presunúť zaškrtnuté</strong>;",
       "<strong>presúva samo (možno vrátiť späť z Denníka)</strong>: každý nový súbor sa presunie bez pýtania. Pri spustení si program vyžiada potvrdenie."
      ],
-     "<strong>Spustiť / Zastaviť</strong> zapína a vypína sledovanie. <strong>kontrolovať každých (s)</strong> je počet sekúnd medzi pohľadmi do priečinka (predvolene 10). <strong>súbor bez zmeny po dobu (s)</strong> je počet sekúnd, počas ktorých musí súbor zostať nezmenený, aby sa považoval za hotový (predvolene 10); vo Windows ho navyše nesmie mať otvorený na zápis iný program.",
-     "Čo sa vynecháva: súbory, ktoré tam už boli pri zapnutí sledovania, podpriečinky, prebiehajúce sťahovania (.part, .crdownload, .tmp a podobné), súbory začínajúce na „~$“ alebo bodkou, odkazy a vo Windows skryté alebo systémové súbory. Najviac 50 súborov za kolo. Ak je názov už obsadený, súbor príde ako „názov (2)“.",
+     "<strong>Spustiť / Zastaviť</strong> zapína a vypína sledovanie. <strong>kontrolovať každých (s)</strong> je počet sekúnd medzi pohľadmi do priečinka (predvolene 10). <strong>súbor bez zmeny po dobu (s)</strong> je počet sekúnd, počas ktorých musí súbor zostať nezmenený, aby sa považoval za hotový (predvolene 10); vo Windows ho navyše nesmie mať otvorený na zápis iný program. Dá sa sledovať viac priečinkov naraz: zmeňte sledovaný priečinok a stlačte znova; každý má svoje tlačidlo <strong>Zastaviť</strong>.",
+     "Čo sa vynecháva: súbory, ktoré tam už boli pri zapnutí sledovania, podpriečinky, prebiehajúce sťahovania (.part, .crdownload, .tmp a podobné), súbory začínajúce na „~$“ alebo bodkou, odkazy a vo Windows skryté alebo systémové súbory. Najviac 50 súborov za kolo. Ak je názov už obsadený, súbor príde ako „názov (2)“. Vynechané sú aj prázdne súbory. Pri súboroch identických s tými v cieli si pri automatickom presune vyberáte vopred v poli <strong>identické súbory</strong>; inak sa opýta v danej chvíli.",
      "Sledovanie funguje len vtedy, keď je Master Organizer otvorený (aj keď používate inú sekciu). Pri zatvorenom programe sa nič nedeje: na kontroly pri zatvorenom programe slúži Naplánovať."
     ]
    ],

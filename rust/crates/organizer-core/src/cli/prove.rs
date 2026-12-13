@@ -182,9 +182,9 @@ fn test_osserva_una_volta_avviso_e_automatico() {
     let base =
         ["osserva", &s(&p.d), &s(&dest), "--una-volta", "--stabile", "0", "--stato", &s(&stato)].map(String::from);
     let base: Vec<&str> = base.iter().map(String::as_str).collect();
-    p.file("gia.txt", "");
+    p.file("gia.txt", "g");
     esegui(&base); // baseline
-    let nuovo = p.file("nuovo.txt", "");
+    let nuovo = p.file("nuovo.txt", "n");
     esegui(&base); // visto
     let (codice, out, _) = esegui(&base); // solo avviso
     assert_eq!(codice, 0);

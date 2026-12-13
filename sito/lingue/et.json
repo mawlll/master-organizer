@@ -316,7 +316,10 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identsed failid: kui sama fail on sihtkohas juba olemas, küsib Master Organizer, kas see asendada või mõlemad säilitada; asendatud koopia läheb Prügikasti.",
+   "Jälgimine: mitu kausta korraga; ootel failid jäävad loendisse ka pärast peatamist ja uut käivitamist; tühje faile (veel alustamata allalaadimisi) ei arvestata.",
+   "Uus jaotis Teave: veebileht, lähtekood, kolmandate osapoolte programmide litsentsid ja annetused.",
    "Riistvara jälgimine: Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas.",
    "Programmid: Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.",
    "Arvuti kolimine: <strong>Alusta otsingut</strong> näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.",
@@ -640,7 +643,7 @@
       "<strong>sorteeri foto tegemise kuupäeva järgi (Aasta/Kuu)</strong>: kaustad nagu 2026/2026-12, kasutades foto tegemise kuupäeva või selle puudumisel muutmise kuupäeva."
      ],
      "<strong>ka alamkaustad</strong> ja <strong>ainult laiendid (nt pdf, epub)</strong> valivad failid. <strong>kopeeri teisaldamise asemel</strong> jätab originaalid oma kohale.",
-     "Vajuta <strong>Eelvaade</strong>, et näha, kuhu iga fail läheb, seejärel <strong>Käivita märgitud</strong>. Kui sihtkohas on juba sama nimega fail, on rida punane ja fail saabub nimega „nimi (2)”: midagi ei kirjutata üle. Eri ketaste vahel fail kõigepealt kopeeritakse, kontrollitakse ja alles seejärel eemaldatakse originaal.",
+     "Vajuta <strong>Eelvaade</strong>, et näha, kuhu iga fail läheb, seejärel <strong>Käivita märgitud</strong>. Kui sihtkohas on juba sama nimega fail, on rida punane ja fail saabub nimega „nimi (2)”: midagi ei kirjutata üle. Eri ketaste vahel fail kõigepealt kopeeritakse, kontrollitakse ja alles seejärel eemaldatakse originaal. Kui fail on baidi täpsusega sama mis olemasolev, valite enne teisaldamist <strong>Asenda</strong> (vana koopia läheb Prügikasti) või <strong>Säilita mõlemad</strong>.",
      "Teisaldamisi saab Logist tagasi võtta, kopeerimisi mitte (originaalid jäid oma kohale).",
      "<strong>eemalda tühjaks jäänud kaustad</strong> kehtib ainult teisaldamisel: lõpus eemaldab see kõik tühjad alamkaustad kaustas <strong>Alates</strong>, ka need, mis olid juba enne tühjad. Tühjad kaustad eemaldatakse otse, need ei lähe läbi Prügikasti."
     ]
@@ -768,8 +771,8 @@
       "<strong>teavita mind ja oota minu kinnitust</strong>: uued failid kogunevad tabelisse ja sina teisaldad need ise nupuga <strong>Teisalda märgitud</strong>;",
       "<strong>teisaldab ise (võib Logist tagasi võtta)</strong>: iga uus fail teisaldatakse küsimata. Käivitamisel küsib programm kinnitust."
      ],
-     "<strong>Käivita / Peata</strong> lülitab jälgimise sisse ja välja. <strong>kontrolli iga (s)</strong> on see, mitu sekundit möödub kausta vaatamiste vahel (vaikimisi 10). <strong>fail muutumatu vähemalt (s)</strong> on see, mitu sekundit peab fail muutumatuna püsima, enne kui seda loetakse valmis olevaks (vaikimisi 10); Windowsis ei tohi see olla ka mõne teise programmi poolt kirjutamiseks avatud.",
-     "Mis jäetakse välja: failid, mis olid juba olemas, kui jälgimise sisse lülitasid, alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”.",
+     "<strong>Käivita / Peata</strong> lülitab jälgimise sisse ja välja. <strong>kontrolli iga (s)</strong> on see, mitu sekundit möödub kausta vaatamiste vahel (vaikimisi 10). <strong>fail muutumatu vähemalt (s)</strong> on see, mitu sekundit peab fail muutumatuna püsima, enne kui seda loetakse valmis olevaks (vaikimisi 10); Windowsis ei tohi see olla ka mõne teise programmi poolt kirjutamiseks avatud. Korraga saab jälgida mitut kausta: muutke jälgitavat kausta ja vajutage uuesti; igaühel on oma nupp <strong>Peata</strong>.",
+     "Mis jäetakse välja: failid, mis olid juba olemas, kui jälgimise sisse lülitasid, alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”. Välja jäävad ka tühjad failid. Sihtkohas olevatega identsete failide puhul valite automaatsel teisaldamisel ette väljal <strong>identsed failid</strong>; muidu küsitakse sel hetkel.",
      "Jälgimine töötab ainult siis, kui Master Organizer on avatud (ka siis, kui kasutad mõnda teist jaotist). Kui programm on suletud, ei juhtu midagi: kontrollideks suletud programmiga on olemas Ajasta."
     ]
    ],

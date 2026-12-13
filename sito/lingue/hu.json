@@ -316,7 +316,10 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Azonos fájlok: ha ugyanaz a fájl már a célhelyen van, a Master Organizer megkérdezi, lecserélje-e vagy mindkettőt megtartsa; a lecserélt példány a Lomtárba kerül.",
+   "Figyelés: egyszerre több mappa; a várakozó fájlok leállítás és újraindítás után is a listában maradnak; az üres fájlok (még el nem indult letöltések) nem számítanak.",
+   "Új szakasz: Névjegy – weboldal, forráskód, külső programok licencei és adományok.",
    "Hardverfigyelő: Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is.",
    "Programok: Kezdetben mintegy húsz gyakori programot tartalmaz, egyik sincs bejelölve; az <strong>A gép programjainak hozzáadása</strong> hozzáadja a számítógépre telepítetteket.",
    "PC-költöztetés: Az <strong>Keresés indítása</strong> megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.",
@@ -640,7 +643,7 @@
       "<strong>rendezés készítési dátum szerint (Év/Hónap)</strong>: olyan mappák, mint a 2026/2026-12, a fotó készítésének dátuma, vagy ha az nincs, a módosítás dátuma alapján."
      ],
      "Az <strong>almappák is</strong> és a <strong>csak kiterjesztések (pl. pdf, epub)</strong> választja ki a fájlokat. A <strong>másolás áthelyezés helyett</strong> az eredetiket a helyükön hagyja.",
-     "Nyomd meg az <strong>Előnézet</strong> gombot, hogy lásd, hová kerül az egyes fájl, majd a <strong>Bejelöltek végrehajtása</strong> gombot. Ha a célhelyen már van azonos nevű fájl, a sor piros, és a fájl „név (2)” néven érkezik: semmi sem íródik felül. Különböző meghajtók között a fájlt előbb átmásolja, ellenőrzi, és csak azután távolítja el az eredetit.",
+     "Nyomd meg az <strong>Előnézet</strong> gombot, hogy lásd, hová kerül az egyes fájl, majd a <strong>Bejelöltek végrehajtása</strong> gombot. Ha a célhelyen már van azonos nevű fájl, a sor piros, és a fájl „név (2)” néven érkezik: semmi sem íródik felül. Különböző meghajtók között a fájlt előbb átmásolja, ellenőrzi, és csak azután távolítja el az eredetit. Ha egy fájl bájtról bájtra azonos a már meglévővel, áthelyezés előtt választ: <strong>Csere</strong> (a régi példány a Lomtárba kerül) vagy <strong>Mindkettő megtartása</strong>.",
      "Az áthelyezések visszavonhatók a Naplóból, a másolások nem (az eredetik a helyükön maradtak).",
      "A <strong>megmaradt üres mappák törlése</strong> csak áthelyezéskor érvényes: a végén eltávolítja az <strong>Ettől</strong> mappán belüli összes üres almappát, azokat is, amelyek már korábban is üresek voltak. Az üres mappák közvetlenül törlődnek, nem mennek át a Lomtáron."
     ]
@@ -768,8 +771,8 @@
       "<strong>értesítsen, és várja meg a jóváhagyásomat</strong>: az új fájlok gyűlnek a táblázatban, és te helyezed át őket a <strong>Bejelöltek áthelyezése</strong> gombbal;",
       "<strong>magától áthelyez (visszavonható a Naplóból)</strong>: minden új fájlt kérdés nélkül áthelyez. Indításkor a program megerősítést kér."
      ],
-     "Az <strong>Indítás / Leállítás</strong> be- és kikapcsolja a figyelést. Az <strong>ellenőrzés ennyi másodpercenként</strong> azt adja meg, hány másodperc telik el a mappa két megtekintése között (alapból 10). Az <strong>ennyi másodperce nem változó fájl</strong> azt adja meg, hány másodpercig kell egy fájlnak változatlannak maradnia, hogy késznek számítson (alapból 10); Windowson ráadásul más program sem tarthatja nyitva írásra.",
-     "Mi marad ki: a figyelés bekapcsolásakor már ott lévő fájlok, az almappák, a folyamatban lévő letöltések (.part, .crdownload, .tmp és hasonlók), a „~$” jellel vagy ponttal kezdődő fájlok, a hivatkozások és Windowson a rejtett vagy rendszerfájlok. Körönként legfeljebb 50 fájl. Ha a név már foglalt, a fájl „név (2)” néven érkezik.",
+     "Az <strong>Indítás / Leállítás</strong> be- és kikapcsolja a figyelést. Az <strong>ellenőrzés ennyi másodpercenként</strong> azt adja meg, hány másodperc telik el a mappa két megtekintése között (alapból 10). Az <strong>ennyi másodperce nem változó fájl</strong> azt adja meg, hány másodpercig kell egy fájlnak változatlannak maradnia, hogy késznek számítson (alapból 10); Windowson ráadásul más program sem tarthatja nyitva írásra. Egyszerre több mappa is figyelhető: módosítsa a figyelt mappát, és nyomja meg újra; mindegyiknek saját <strong>Leállítás</strong> gombja van.",
+     "Mi marad ki: a figyelés bekapcsolásakor már ott lévő fájlok, az almappák, a folyamatban lévő letöltések (.part, .crdownload, .tmp és hasonlók), a „~$” jellel vagy ponttal kezdődő fájlok, a hivatkozások és Windowson a rejtett vagy rendszerfájlok. Körönként legfeljebb 50 fájl. Ha a név már foglalt, a fájl „név (2)” néven érkezik. Az üres fájlok is kimaradnak. A célhelyen lévőkkel azonos fájlokról automatikus áthelyezéskor előre dönt itt: <strong>azonos fájlok</strong>; különben ott helyben kérdez rá.",
      "A figyelés csak akkor működik, amíg a Master Organizer nyitva van (akkor is, ha egy másik szakaszt használsz). Bezárt programmal semmi sem történik: a bezárt programmal végzett ellenőrzésekre ott az Ütemezés."
     ]
    ],

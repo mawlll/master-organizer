@@ -316,7 +316,10 @@
   "don_copiato": "Copiada"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Archivos idénticos: si el mismo archivo ya está en el destino, Master Organizer pregunta si sustituirlo o conservar ambos; la copia sustituida va a la Papelera.",
+   "Vigilar: varias carpetas a la vez; los archivos en espera siguen en la lista aunque se pare y se vuelva a iniciar; los archivos vacíos (descargas sin empezar) no cuentan.",
+   "Nueva sección Acerca de: sitio web, código fuente, licencias de programas de terceros y donaciones.",
    "Monitor de hardware: Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio.",
    "Programas: Al principio contiene unos veinte programas comunes, ninguno marcado; <strong>Añadir los de este PC</strong> añade los instalados en el equipo.",
    "Mudanza del PC: <strong>Iniciar búsqueda</strong> muestra los programas de este equipo: al archivo van solo los que dejes marcados.",
@@ -640,7 +643,7 @@
       "<strong>clasificar por fecha de toma (Año/Mes)</strong>: carpetas como 2026/2026-12, usando la fecha en que se tomó la foto o, si falta, la fecha de modificación."
      ],
      "<strong>también subcarpetas</strong> y <strong>solo extensiones (p. ej. pdf, epub)</strong> eligen los archivos. <strong>copia en lugar de mover</strong> deja los originales donde están.",
-     "Pulsa <strong>Vista previa</strong> para ver adónde va cada archivo, luego <strong>Ejecutar los marcados</strong>. Si en el destino ya hay un archivo con el mismo nombre, la fila sale en rojo y el archivo llegará como «nombre (2)»: no se sobrescribe nada. Entre unidades distintas el archivo primero se copia, se comprueba y solo entonces se quita el original.",
+     "Pulsa <strong>Vista previa</strong> para ver adónde va cada archivo, luego <strong>Ejecutar los marcados</strong>. Si en el destino ya hay un archivo con el mismo nombre, la fila sale en rojo y el archivo llegará como «nombre (2)»: no se sobrescribe nada. Entre unidades distintas el archivo primero se copia, se comprueba y solo entonces se quita el original. Si un archivo es idéntico (byte a byte) al que ya está, antes de mover eliges <strong>Sustituir</strong> (la copia antigua va a la Papelera) o <strong>Conservar ambos</strong>.",
      "Los movimientos se pueden deshacer desde el Registro; las copias no (los originales se quedaron donde estaban).",
      "<strong>quitar carpetas que queden vacías</strong> solo vale al mover: al final quita todas las subcarpetas vacías dentro de la carpeta <strong>De</strong>, también las que ya estaban vacías antes. Las carpetas vacías se quitan directamente, no pasan por la Papelera de reciclaje."
     ]
@@ -768,8 +771,8 @@
       "<strong>avísame y espero mi visto bueno</strong>: los archivos nuevos se acumulan en la tabla y los mueves tú con <strong>Mover los marcados</strong>;",
       "<strong>mueve por sí solo (se deshace desde el Registro)</strong>: cada archivo nuevo se mueve sin preguntar. Al iniciar, el programa pide confirmación."
      ],
-     "<strong>Iniciar / Detener</strong> activa y desactiva la vigilancia. <strong>comprobar cada (s)</strong> es cuántos segundos pasan entre una mirada a la carpeta y la siguiente (10 por defecto). <strong>archivo quieto desde hace (s)</strong> es cuántos segundos debe quedar un archivo sin cambios antes de darlo por terminado (10 por defecto); en Windows además no debe estar abierto para escritura por otro programa.",
-     "Lo que queda fuera: los archivos que ya estaban al activar la vigilancia, las subcarpetas, las descargas en curso (.part, .crdownload, .tmp y parecidos), los archivos que empiezan por «~$» o por un punto, los enlaces y, en Windows, los archivos ocultos o de sistema. Como máximo 50 archivos por pasada. Si el nombre ya está ocupado el archivo llega como «nombre (2)».",
+     "<strong>Iniciar / Detener</strong> activa y desactiva la vigilancia. <strong>comprobar cada (s)</strong> es cuántos segundos pasan entre una mirada a la carpeta y la siguiente (10 por defecto). <strong>archivo quieto desde hace (s)</strong> es cuántos segundos debe quedar un archivo sin cambios antes de darlo por terminado (10 por defecto); en Windows además no debe estar abierto para escritura por otro programa. Se pueden vigilar varias carpetas a la vez: cambia la carpeta a vigilar y pulsa otra vez; cada una tiene su botón <strong>Detener</strong>.",
+     "Lo que queda fuera: los archivos que ya estaban al activar la vigilancia, las subcarpetas, las descargas en curso (.part, .crdownload, .tmp y parecidos), los archivos que empiezan por «~$» o por un punto, los enlaces y, en Windows, los archivos ocultos o de sistema. Como máximo 50 archivos por pasada. Si el nombre ya está ocupado el archivo llega como «nombre (2)». También quedan fuera los archivos vacíos. Para los archivos idénticos a los del destino, cuando mueve solo eliges antes en <strong>archivos idénticos</strong>; si no, pregunta en ese momento.",
      "La vigilancia solo funciona mientras Master Organizer está abierto (aunque estés usando otra sección). Con el programa cerrado no pasa nada: para comprobaciones con el programa cerrado está Programar."
     ]
    ],

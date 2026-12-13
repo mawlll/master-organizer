@@ -16,8 +16,9 @@ use std::sync::Arc;
 use unicode_normalization::UnicodeNormalization;
 
 use crate::base::{Avanzamento, Errore, Esito, Ferma, nome, ordina_percorsi, suffisso, suffisso_minuscolo};
-use crate::lingua::tf;
-use crate::sicuro::{assoluto, cammina, nome_libero, scrivi_registro, sposta_file, tutti};
+use crate::lingua::{t, tf};
+use crate::nuvola::solo_cloud;
+use crate::sicuro::{GiroCestino, assoluto, cammina, cestino, nome_libero, scrivi_registro, sposta_file, tutti};
 
 #[cfg(test)]
 mod prove;
@@ -223,6 +224,85 @@ pub struct Esiti {
     pub registro: Option<PathBuf>,
 }
 
+/// Cosa fare di un file identico, byte per byte, a quello che a destinazione ha il suo nome.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Uguali {
+    /// restano tutti e due: il nuovo prende « (2)»
+    Affianca,
+    /// la copia vecchia va nel Cestino e il nuovo prende il suo posto
+    Sostituisci,
+    /// il file resta dov'è
+    Lascia,
+}
+
+/// Il posto che il file avrebbe col suo nome, senza il « (2)».
+fn originale(da: &Path, a: &Path) -> Option<PathBuf> {
+    Some(a.parent()?.join(da.file_name()?))
+}
+
+/// Stessi byte. Un collegamento, un file solo cloud (leggerlo lo scarica) o illeggibile non è
+/// mai «uguale».
+fn stesso_contenuto(uno: &Path, altro: &Path, ferma: Option<&Ferma>) -> bool {
+    use std::io::Read;
+    let (Ok(m1), Ok(m2)) = (fs::symlink_metadata(uno), fs::symlink_metadata(altro)) else { return false };
+    if !m1.is_file() || !m2.is_file() || m1.len() != m2.len() || solo_cloud(&m1) || solo_cloud(&m2) {
+        return false;
+    }
+    let (Ok(mut a), Ok(mut b)) = (fs::File::open(uno), fs::File::open(altro)) else { return false };
+    let (mut x, mut y) = (vec![0u8; 1 << 16], vec![0u8; 1 << 16]);
+    loop {
+        if ferma.is_some_and(Ferma::richiesto) {
+            return false;
+        }
+        let Ok(n) = a.read(&mut x) else { return false };
+        if n == 0 {
+            // anche l'altro deve essere finito: uno dei due potrebbe stare crescendo
+            return b.read(&mut y).is_ok_and(|resto| resto == 0);
+        }
+        if b.read_exact(&mut y[..n]).is_err() || x[..n] != y[..n] {
+            return false;
+        }
+    }
+}
+
+/// Le mosse (posizioni nel piano) il cui file c'è già, identico e con lo stesso nome, a
+/// destinazione.
+pub fn identici(piano: &[Mossa], ferma: Option<&Ferma>) -> Vec<usize> {
+    piano
+        .iter()
+        .enumerate()
+        .filter(|(_, (da, a))| originale(da, a).is_some_and(|o| o != *a && stesso_contenuto(da, &o, ferma)))
+        .map(|(i, _)| i)
+        .collect()
+}
+
+/// Applica la scelta ai file identici. Ritorna il piano da eseguire e le destinazioni la cui
+/// copia vecchia va prima nel Cestino (una sola mossa per destinazione: le altre restano « (2)»).
+pub fn con_uguali(mut piano: Vec<Mossa>, uguali: &[usize], scelta: Uguali) -> (Vec<Mossa>, HashSet<PathBuf>) {
+    let mut sostituire = HashSet::new();
+    let mut presi = HashSet::new();
+    match scelta {
+        Uguali::Affianca => {}
+        Uguali::Sostituisci => {
+            for &i in uguali {
+                if let Some((da, a)) = piano.get_mut(i)
+                    && let Some(o) = originale(da, a)
+                    // Windows e Mac non distinguono maiuscole e minuscole nei nomi
+                    && presi.insert(o.to_string_lossy().to_lowercase())
+                {
+                    sostituire.insert(o.clone());
+                    *a = o;
+                }
+            }
+        }
+        Uguali::Lascia => {
+            let fuori: HashSet<usize> = uguali.iter().copied().collect();
+            piano = piano.into_iter().enumerate().filter(|(i, _)| !fuori.contains(i)).map(|(_, m)| m).collect();
+        }
+    }
+    (piano, sostituire)
+}
+
 /// Sposta (o copia) secondo il piano. Copia = nessun registro (l'originale resta).
 /// `togli_vuote_da`: dopo lo spostamento toglie le sottocartelle rimaste vuote.
 pub fn esegui(
@@ -232,13 +312,37 @@ pub fn esegui(
     ferma: Option<&Ferma>,
     avanzamento: Avanzamento,
 ) -> Esiti {
+    esegui_sostituendo(piano, &HashSet::new(), copia, togli_vuote_da, ferma, avanzamento)
+}
+
+/// [`esegui`], mandando prima nel Cestino le copie identiche indicate da [`con_uguali`]. Se il
+/// Cestino non c'è, o i due file non sono più uguali, quella mossa non si fa.
+pub fn esegui_sostituendo(
+    piano: &[Mossa],
+    sostituire: &HashSet<PathBuf>,
+    copia: bool,
+    togli_vuote_da: Option<&Path>,
+    ferma: Option<&Ferma>,
+    avanzamento: Avanzamento,
+) -> Esiti {
     let mut fatte = Vec::new();
     let mut esiti = Esiti::default();
+    // le copie sostituite finiscono in un registro del Cestino: si rimettono dalla scheda Registro
+    let _giro = (!sostituire.is_empty()).then(|| GiroCestino::nuovo(&t("File identici")));
     for (i, (da, a)) in piano.iter().enumerate() {
         if ferma.is_some_and(Ferma::richiesto) {
             break;
         }
-        let esito = a.parent().map_or(Ok(()), fs::create_dir_all).and_then(|()| sposta_file(da, a, copia));
+        let esito = a.parent().map_or(Ok(()), fs::create_dir_all).and_then(|()| {
+            if sostituire.contains(a) && a.exists() {
+                // ricontrollo: fra la domanda e adesso uno dei due può essere cambiato
+                if !stesso_contenuto(da, a, ferma) {
+                    return Err(std::io::Error::other(t("i due file non sono più identici: non tocco niente")));
+                }
+                cestino(a, true)?;
+            }
+            sposta_file(da, a, copia)
+        });
         match esito {
             Ok(()) => fatte.push((da.clone(), a.clone())),
             Err(e) => esiti.errori.push(format!("{}: {e}", nome(da))),

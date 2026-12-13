@@ -316,7 +316,10 @@
   "don_copiato": "Kopioitu"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identtiset tiedostot: jos sama tiedosto on jo kohteessa, Master Organizer kysyy, korvataanko se vai säilytetäänkö molemmat; korvattu kopio siirretään Roskakoriin.",
+   "Seuranta: useita kansioita kerralla; odottavat tiedostot pysyvät luettelossa myös pysäytyksen ja uudelleenkäynnistyksen jälkeen; tyhjiä tiedostoja (vielä alkamattomia latauksia) ei lasketa.",
+   "Uusi osio Tietoja: verkkosivusto, lähdekoodi, kolmansien osapuolten ohjelmien lisenssit ja lahjoitukset.",
    "Laitteistomonitori: Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa.",
    "Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; <strong>Lisää tämän tietokoneen ohjelmat</strong> lisää tietokoneelle asennetut.",
    "Tietokoneen vaihto: <strong>Aloita haku</strong> näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.",
@@ -640,7 +643,7 @@
       "<strong>lajittele kuvauspäivän mukaan (Vuosi/Kuukausi)</strong>: kansiot kuten 2026/2026-12, valokuvan kuvauspäivän mukaan tai, jos sitä ei ole, muokkauspäivän mukaan."
      ],
      "<strong>myös alikansiot</strong> ja <strong>vain tiedostopäätteet (esim. pdf, epub)</strong> valitsevat tiedostot. <strong>kopioi siirtämisen sijaan</strong> jättää alkuperäiset paikoilleen.",
-     "Paina <strong>Esikatselu</strong> nähdäksesi, minne kukin tiedosto menee, sitten <strong>Suorita valitut</strong>. Jos kohteessa on jo samanniminen tiedosto, rivi on punainen ja tiedosto tulee nimellä ”nimi (2)”: mitään ei korvata. Eri asemien välillä tiedosto ensin kopioidaan ja tarkistetaan, ja vasta sitten alkuperäinen poistetaan.",
+     "Paina <strong>Esikatselu</strong> nähdäksesi, minne kukin tiedosto menee, sitten <strong>Suorita valitut</strong>. Jos kohteessa on jo samanniminen tiedosto, rivi on punainen ja tiedosto tulee nimellä ”nimi (2)”: mitään ei korvata. Eri asemien välillä tiedosto ensin kopioidaan ja tarkistetaan, ja vasta sitten alkuperäinen poistetaan. Jos tiedosto on tavu tavulta sama kuin kohteessa oleva, ennen siirtoa valitset <strong>Korvaa</strong> (vanha kopio siirretään Roskakoriin) tai <strong>Säilytä molemmat</strong>.",
      "Siirrot voi kumota Lokista; kopioita ei (alkuperäiset jäivät paikoilleen).",
      "<strong>poista tyhjiksi jääneet kansiot</strong> koskee vain siirtämistä: lopuksi se poistaa kaikki tyhjät alikansiot <strong>Alkaen</strong>-kansion sisältä, myös ne, jotka olivat tyhjiä jo ennestään. Tyhjät kansiot poistetaan suoraan, ne eivät kulje Roskakorin kautta."
     ]
@@ -768,8 +771,8 @@
       "<strong>ilmoita minulle ja odota hyväksyntääni</strong>: uudet tiedostot kertyvät taulukkoon ja siirrät ne itse painikkeella <strong>Siirrä valitut</strong>;",
       "<strong>siirtää itse (voi kumota Lokista)</strong>: jokainen uusi tiedosto siirretään kysymättä. Käynnistettäessä ohjelma pyytää vahvistuksen."
      ],
-     "<strong>Käynnistä / Pysäytä</strong> kytkee tarkkailun päälle ja pois. <strong>tarkista joka (s)</strong> on sekuntimäärä, joka kuluu kansion tarkistusten välillä (oletuksena 10). <strong>tiedosto ennallaan (s)</strong> on sekuntimäärä, jonka tiedoston täytyy pysyä muuttumattomana ennen kuin se katsotaan valmiiksi (oletuksena 10); Windowsissa se ei myöskään saa olla toisen ohjelman auki kirjoittamista varten.",
-     "Mitä jätetään pois: tiedostot, jotka olivat jo paikalla, kun kytket tarkkailun päälle, alikansiot, keskeneräiset lataukset (.part, .crdownload, .tmp ja vastaavat), tiedostot, jotka alkavat merkeillä ”~$” tai pisteellä, linkit sekä Windowsissa piilotetut tiedostot ja järjestelmätiedostot. Enintään 50 tiedostoa kierrosta kohden. Jos nimi on jo käytössä, tiedosto tulee nimellä ”nimi (2)”.",
+     "<strong>Käynnistä / Pysäytä</strong> kytkee tarkkailun päälle ja pois. <strong>tarkista joka (s)</strong> on sekuntimäärä, joka kuluu kansion tarkistusten välillä (oletuksena 10). <strong>tiedosto ennallaan (s)</strong> on sekuntimäärä, jonka tiedoston täytyy pysyä muuttumattomana ennen kuin se katsotaan valmiiksi (oletuksena 10); Windowsissa se ei myöskään saa olla toisen ohjelman auki kirjoittamista varten. Useita kansioita voi seurata kerralla: vaihda seurattava kansio ja paina uudelleen; jokaisella on oma <strong>Pysäytä</strong>-painikkeensa.",
+     "Mitä jätetään pois: tiedostot, jotka olivat jo paikalla, kun kytket tarkkailun päälle, alikansiot, keskeneräiset lataukset (.part, .crdownload, .tmp ja vastaavat), tiedostot, jotka alkavat merkeillä ”~$” tai pisteellä, linkit sekä Windowsissa piilotetut tiedostot ja järjestelmätiedostot. Enintään 50 tiedostoa kierrosta kohden. Jos nimi on jo käytössä, tiedosto tulee nimellä ”nimi (2)”. Myös tyhjät tiedostot jätetään pois. Kohteessa olevien kanssa identtisistä tiedostoista päätät automaattisessa siirrossa etukäteen kohdassa <strong>identtiset tiedostot</strong>; muuten asiaa kysytään silloin.",
      "Tarkkailu toimii vain, kun Master Organizer on auki (vaikka käyttäisit toista osiota). Kun ohjelma on suljettu, mitään ei tapahdu: tarkistuksiin ohjelman ollessa suljettuna on Ajasta."
     ]
    ],

@@ -123,6 +123,8 @@ pub enum TipoDialogo {
     Domanda,
     /// `simpledialog.askstring`: un testo da scrivere, poi OK o Annulla.
     Testo,
+    /// Più di due risposte: un pulsante per scelta, più «Annulla e chiudi».
+    Scelta,
 }
 
 /// Cose che solo la finestra intera sa fare, chieste da una sezione (Impostazioni).
@@ -148,6 +150,7 @@ pub enum Richiesta {
 
 type Richiamo = Box<dyn FnOnce(&mut dyn Scheda, &mut Finestra)>;
 type RichiamoTesto = Box<dyn FnOnce(&mut dyn Scheda, String, &mut Finestra)>;
+type RichiamoScelta = Box<dyn FnOnce(&mut dyn Scheda, usize, &mut Finestra)>;
 type Fine = Box<dyn FnOnce(&mut dyn Scheda, Box<dyn Any + Send>, &mut Finestra)>;
 
 /// Un messaggio che aspetta una risposta. Le finestre sono una alla volta, in ordine.
@@ -162,6 +165,9 @@ pub struct Dialogo {
     scheda: Option<usize>,
     si: Option<Richiamo>,
     si_testo: Option<RichiamoTesto>,
+    /// I pulsanti dei dialoghi `Scelta`, e cosa fare con quello premuto.
+    pub scelte: Vec<String>,
+    si_scelta: Option<RichiamoScelta>,
 }
 
 /// Messaggi del filo del lavoro alla finestra.
@@ -515,6 +521,8 @@ impl Finestra {
             scheda: Some(scheda),
             si,
             si_testo: None,
+            scelte: Vec::new(),
+            si_scelta: None,
         });
         self.ctx.request_repaint();
     }
@@ -556,6 +564,8 @@ impl Finestra {
             scheda: Some(scheda),
             si: None,
             si_testo: Some(Box::new(ok)),
+            scelte: Vec::new(),
+            si_scelta: None,
         });
         self.ctx.request_repaint();
     }
@@ -612,6 +622,35 @@ impl Finestra {
             }
         });
         self.metti(TipoDialogo::Domanda, titolo, testo.into(), Some(richiamo));
+    }
+
+    /// Una domanda con più risposte: `fatto(sezione, posizione della scelta, finestra)`.
+    /// «Annulla e chiudi» (o Esc) non chiama niente.
+    pub fn scegli<S: Scheda>(
+        &mut self,
+        titolo: &str,
+        testo: impl Into<String>,
+        scelte: Vec<String>,
+        fatto: impl FnOnce(&mut S, usize, &mut Finestra) + 'static,
+    ) {
+        self.metti(TipoDialogo::Scelta, titolo, testo.into(), None);
+        if let Some(d) = self.dialoghi.back_mut() {
+            d.scelte = scelte;
+            d.si_scelta = Some(Box::new(move |s: &mut dyn Scheda, i, f: &mut Finestra| {
+                let s: &mut dyn Any = s;
+                if let Some(s) = s.downcast_mut::<S>() {
+                    fatto(s, i, f);
+                }
+            }));
+        }
+    }
+
+    /// Chiude il dialogo `Scelta` in cima: `None` = annullato.
+    pub fn rispondi_scelta(&mut self, scelta: Option<usize>) {
+        let Some(d) = self.dialoghi.pop_front() else { return };
+        if let (Some(i), Some(richiamo), Some(scheda)) = (scelta, d.si_scelta, d.scheda) {
+            self.pendenti.push((scheda, Box::new(move |s: &mut dyn Scheda, f: &mut Finestra| richiamo(s, i, f))));
+        }
     }
 
     /// Il messaggio in cima (quello che si vede), se c'e'.

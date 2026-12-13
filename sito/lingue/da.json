@@ -316,7 +316,10 @@
   "don_copiato": "Kopieret"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identiske filer: findes den samme fil allerede i målet, spørger Master Organizer, om den skal erstattes, eller om begge skal beholdes; den erstattede kopi flyttes til Papirkurven.",
+   "Overvågning: flere mapper på én gang; ventende filer bliver på listen, også efter stop og genstart; tomme filer (endnu ikke begyndte downloads) tæller ikke.",
+   "Ny sektion Om programmet: websted, kildekode, licenser for tredjepartsprogrammer og donationer.",
    "Hardwareovervågning: Processor, hukommelse, grafikkort, diske og netværk i realtid, også i en widget på skrivebordet.",
    "Programmer: Fra starten rummer den omkring tyve almindelige programmer, ingen markeret; <strong>Tilføj dem fra denne pc</strong> tilføjer dem, der er installeret på computeren.",
    "Flytning af pc: <strong>Start søgning</strong> viser computerens programmer: kun de markerede kommer med i filen.",
@@ -640,7 +643,7 @@
       "<strong>sortér efter optagelsesdato (År/Måned)</strong>: mapper som 2026/2026-12, ud fra datoen, hvor fotoet blev taget, eller, hvis den mangler, ændringsdatoen."
      ],
      "<strong>også undermapper</strong> og <strong>kun filendelser (f.eks. pdf, epub)</strong> vælger filerne. <strong>kopiér i stedet for at flytte</strong> lader originalerne blive, hvor de er.",
-     "Tryk på <strong>Forhåndsvisning</strong> for at se, hvor hver fil havner, derefter <strong>Kør de afkrydsede</strong>. Hvis destinationen allerede har en fil med samme navn, er rækken rød, og filen ankommer som »navn (2)«: intet overskrives. Mellem forskellige drev bliver filen først kopieret, kontrolleret, og først derefter fjernes originalen.",
+     "Tryk på <strong>Forhåndsvisning</strong> for at se, hvor hver fil havner, derefter <strong>Kør de afkrydsede</strong>. Hvis destinationen allerede har en fil med samme navn, er rækken rød, og filen ankommer som »navn (2)«: intet overskrives. Mellem forskellige drev bliver filen først kopieret, kontrolleret, og først derefter fjernes originalen. Er en fil identisk (byte for byte) med den, der allerede findes, vælger du før flytningen <strong>Erstat</strong> (den gamle kopi flyttes til Papirkurven) eller <strong>Behold begge</strong>.",
      "Flytninger kan fortrydes fra Loggen; kopier kan ikke (originalerne blev, hvor de var).",
      "<strong>fjern mapper, der er blevet tomme</strong> gælder kun ved flytning: til sidst fjerner den alle tomme undermapper i mappen <strong>Fra</strong>, også dem, der allerede var tomme før. Tomme mapper fjernes direkte, de går ikke via papirkurven."
     ]
@@ -768,8 +771,8 @@
       "<strong>giv mig besked og vent på mit ok</strong>: nye filer samles i tabellen, og du flytter dem selv med <strong>Flyt de afkrydsede</strong>;",
       "<strong>flytter selv (kan fortrydes fra Loggen)</strong>: hver ny fil flyttes uden at spørge. Ved start beder programmet om bekræftelse."
      ],
-     "<strong>Start / Stop</strong> slår overvågningen til og fra. <strong>tjek hver (s)</strong> er, hvor mange sekunder der går mellem hvert kig på mappen (10 som standard). <strong>filen uændret i (s)</strong> er, hvor mange sekunder en fil skal være uændret, før den tæller som færdig (10 som standard); på Windows må den heller ikke være åben for skrivning i et andet program.",
-     "Det udelades: filer, der allerede var der, da du slog overvågningen til, undermapper, downloads i gang (.part, .crdownload, .tmp og lignende), filer, der starter med »~$« eller med et punktum, links og, på Windows, skjulte filer eller systemfiler. Højst 50 filer pr. runde. Hvis navnet allerede er optaget, ankommer filen som »navn (2)«.",
+     "<strong>Start / Stop</strong> slår overvågningen til og fra. <strong>tjek hver (s)</strong> er, hvor mange sekunder der går mellem hvert kig på mappen (10 som standard). <strong>filen uændret i (s)</strong> er, hvor mange sekunder en fil skal være uændret, før den tæller som færdig (10 som standard); på Windows må den heller ikke være åben for skrivning i et andet program. Flere mapper kan overvåges på én gang: skift den overvågede mappe og tryk igen; hver har sin egen knap <strong>Stop</strong>.",
+     "Det udelades: filer, der allerede var der, da du slog overvågningen til, undermapper, downloads i gang (.part, .crdownload, .tmp og lignende), filer, der starter med »~$« eller med et punktum, links og, på Windows, skjulte filer eller systemfiler. Højst 50 filer pr. runde. Hvis navnet allerede er optaget, ankommer filen som »navn (2)«. Tomme filer udelades også. For filer, der er identiske med dem i målet, vælger du ved automatisk flytning på forhånd under <strong>identiske filer</strong>; ellers spørger programmet i øjeblikket.",
      "Overvågningen virker kun, mens Master Organizer er åben (også hvis du bruger en anden sektion). Med programmet lukket sker der intet: til kontroller med programmet lukket findes Planlæg."
     ]
    ],

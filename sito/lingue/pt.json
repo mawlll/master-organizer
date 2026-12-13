@@ -316,7 +316,10 @@
   "don_copiato": "Copiado"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Ficheiros idênticos: se o mesmo ficheiro já estiver no destino, o Master Organizer pergunta se deve substituir ou manter ambos; a cópia substituída vai para a Reciclagem.",
+   "Vigiar: várias pastas ao mesmo tempo; os ficheiros em espera continuam na lista mesmo depois de parar e reiniciar; os ficheiros vazios (transferências ainda não iniciadas) não contam.",
+   "Nova secção Acerca: site, código-fonte, licenças de programas de terceiros e donativos.",
    "Monitor de hardware: Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho.",
    "Programas: No início contém cerca de vinte programas comuns, nenhum marcado; <strong>Adicionar os deste PC</strong> acrescenta os instalados no computador.",
    "Mudança de PC: <strong>Iniciar pesquisa</strong> mostra os programas deste computador: no ficheiro ficam só os que deixar marcados.",
@@ -640,7 +643,7 @@
       "<strong>arrumar por data de captura (Ano/Mês)</strong>: pastas como 2026/2026-12, com a data em que a fotografia foi tirada ou, se faltar, a data de modificação."
      ],
      "<strong>também subpastas</strong> e <strong>só extensões (ex. pdf, epub)</strong> escolhem os ficheiros. <strong>copiar em vez de mover</strong> deixa os originais onde estão.",
-     "Prima <strong>Pré-visualização</strong> para ver para onde vai cada ficheiro, depois <strong>Executar os assinalados</strong>. Se o destino já tiver um ficheiro com o mesmo nome, a linha fica a vermelho e o ficheiro chega como “nome (2)”: nada é substituído. Entre unidades diferentes, o ficheiro é primeiro copiado, verificado, e só depois o original é retirado.",
+     "Prima <strong>Pré-visualização</strong> para ver para onde vai cada ficheiro, depois <strong>Executar os assinalados</strong>. Se o destino já tiver um ficheiro com o mesmo nome, a linha fica a vermelho e o ficheiro chega como “nome (2)”: nada é substituído. Entre unidades diferentes, o ficheiro é primeiro copiado, verificado, e só depois o original é retirado. Se um ficheiro for idêntico (byte a byte) ao que já existe, antes de mover escolhe <strong>Substituir</strong> (a cópia antiga vai para a Reciclagem) ou <strong>Manter ambos</strong>.",
      "As movimentações podem ser anuladas a partir do Registo; as cópias não (os originais ficaram onde estavam).",
      "<strong>retirar pastas que ficaram vazias</strong> só se aplica ao mover: no fim retira todas as subpastas vazias dentro da pasta <strong>De</strong>, incluindo as que já estavam vazias antes. As pastas vazias são retiradas diretamente, não passam pela Reciclagem."
     ]
@@ -768,8 +771,8 @@
       "<strong>avise-me e espero o meu OK</strong>: os ficheiros novos acumulam-se na tabela e é você que os move com <strong>Mover os assinalados</strong>;",
       "<strong>move sozinho (anula-se a partir do Registo)</strong>: cada ficheiro novo é movido sem perguntar. Ao iniciar, o programa pede confirmação."
      ],
-     "<strong>Iniciar / Parar</strong> liga e desliga a observação. <strong>verificar a cada (s)</strong> é quantos segundos passam entre uma olhadela à pasta e a seguinte (10 por predefinição). <strong>ficheiro parado há (s)</strong> é quantos segundos um ficheiro tem de ficar sem mudanças antes de contar como terminado (10 por predefinição); no Windows também não pode estar aberto para escrita por outro programa.",
-     "O que fica de fora: os ficheiros que já lá estavam quando liga a observação, as subpastas, as transferências em curso (.part, .crdownload, .tmp e semelhantes), os ficheiros que começam por “~$” ou por um ponto, as ligações e, no Windows, os ficheiros ocultos ou de sistema. No máximo 50 ficheiros por ronda. Se o nome já estiver ocupado, o ficheiro chega como “nome (2)”.",
+     "<strong>Iniciar / Parar</strong> liga e desliga a observação. <strong>verificar a cada (s)</strong> é quantos segundos passam entre uma olhadela à pasta e a seguinte (10 por predefinição). <strong>ficheiro parado há (s)</strong> é quantos segundos um ficheiro tem de ficar sem mudanças antes de contar como terminado (10 por predefinição); no Windows também não pode estar aberto para escrita por outro programa. É possível vigiar várias pastas ao mesmo tempo: mude a pasta a vigiar e prima de novo; cada uma tem o seu botão <strong>Parar</strong>.",
+     "O que fica de fora: os ficheiros que já lá estavam quando liga a observação, as subpastas, as transferências em curso (.part, .crdownload, .tmp e semelhantes), os ficheiros que começam por “~$” ou por um ponto, as ligações e, no Windows, os ficheiros ocultos ou de sistema. No máximo 50 ficheiros por ronda. Se o nome já estiver ocupado, o ficheiro chega como “nome (2)”. Os ficheiros vazios também ficam de fora. Para ficheiros idênticos aos do destino, quando move sozinho escolhe antes em <strong>ficheiros idênticos</strong>; caso contrário pergunta na altura.",
      "A observação só funciona enquanto o Master Organizer está aberto (mesmo que esteja a usar outra secção). Com o programa fechado não acontece nada: para verificações com o programa fechado existe Agendar."
     ]
    ],

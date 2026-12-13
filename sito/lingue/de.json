@@ -316,7 +316,10 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identische Dateien: Liegt dieselbe Datei schon im Ziel, fragt Master Organizer, ob ersetzt oder beide behalten werden sollen; die ersetzte Kopie kommt in den Papierkorb.",
+   "Überwachen: mehrere Ordner gleichzeitig; wartende Dateien bleiben auch nach Stoppen und Neustart in der Liste; leere Dateien (noch nicht begonnene Downloads) zählen nicht.",
+   "Neuer Bereich Info: Website, Quellcode, Lizenzen fremder Programme und Spenden.",
    "Hardwaremonitor: Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop.",
    "Programme: Anfangs enthält sie etwa zwanzig gängige Programme, keines angehakt; <strong>Programme dieses PCs hinzufügen</strong> nimmt die auf dem Computer installierten hinzu.",
    "Umzug auf neuen PC: <strong>Suche starten</strong> zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.",
@@ -640,7 +643,7 @@
       "<strong>nach Aufnahmedatum sortieren (Jahr/Monat)</strong>: Ordner wie 2026/2026-12, nach dem Aufnahmedatum des Fotos oder, falls es fehlt, nach dem Änderungsdatum."
      ],
      "<strong>auch Unterordner</strong> und <strong>nur Endungen (z. B. pdf, epub)</strong> wählen die Dateien. <strong>kopieren statt verschieben</strong> lässt die Originale, wo sie sind.",
-     "Drücke <strong>Vorschau</strong>, um zu sehen, wohin jede Datei geht, dann <strong>Markierte ausführen</strong>. Wenn im Ziel schon eine Datei mit demselben Namen liegt, ist die Zeile rot, und die Datei kommt als „Name (2)“ an: Nichts wird überschrieben. Zwischen verschiedenen Laufwerken wird die Datei zuerst kopiert, geprüft und erst dann das Original entfernt.",
+     "Drücke <strong>Vorschau</strong>, um zu sehen, wohin jede Datei geht, dann <strong>Markierte ausführen</strong>. Wenn im Ziel schon eine Datei mit demselben Namen liegt, ist die Zeile rot, und die Datei kommt als „Name (2)“ an: Nichts wird überschrieben. Zwischen verschiedenen Laufwerken wird die Datei zuerst kopiert, geprüft und erst dann das Original entfernt. Ist eine Datei Byte für Byte identisch mit der vorhandenen, wählen Sie vor dem Verschieben <strong>Ersetzen</strong> (die alte Kopie kommt in den Papierkorb) oder <strong>Beide behalten</strong>.",
      "Verschiebungen lassen sich im Protokoll rückgängig machen, Kopien nicht (die Originale sind geblieben, wo sie waren).",
      "<strong>leer gebliebene Ordner entfernen</strong> gilt nur beim Verschieben: Am Ende entfernt es alle leeren Unterordner im Ordner <strong>Von</strong>, auch die, die schon vorher leer waren. Leere Ordner werden direkt entfernt, sie gehen nicht über den Papierkorb."
     ]
@@ -768,8 +771,8 @@
       "<strong>benachrichtige mich und warte auf mein OK</strong>: Neue Dateien sammeln sich in der Tabelle, und du verschiebst sie selbst mit <strong>Markierte verschieben</strong>;",
       "<strong>verschiebt von selbst (im Protokoll rückgängig zu machen)</strong>: Jede neue Datei wird ohne Nachfrage verschoben. Beim Starten bittet das Programm um Bestätigung."
      ],
-     "<strong>Starten / Anhalten</strong> schaltet das Beobachten ein und aus. <strong>Prüfung alle (s)</strong> ist, wie viele Sekunden zwischen zwei Blicken in den Ordner vergehen (standardmäßig 10). <strong>Datei unverändert seit (s)</strong> ist, wie viele Sekunden eine Datei unverändert bleiben muss, bevor sie als fertig gilt (standardmäßig 10); unter Windows darf sie außerdem nicht von einem anderen Programm zum Schreiben geöffnet sein.",
-     "Was ausgelassen wird: Dateien, die schon da waren, als du das Beobachten eingeschaltet hast, Unterordner, laufende Downloads (.part, .crdownload, .tmp und ähnliche), Dateien, die mit „~$“ oder einem Punkt beginnen, Verknüpfungen und unter Windows versteckte oder Systemdateien. Höchstens 50 Dateien pro Runde. Wenn der Name schon vergeben ist, kommt die Datei als „Name (2)“ an.",
+     "<strong>Starten / Anhalten</strong> schaltet das Beobachten ein und aus. <strong>Prüfung alle (s)</strong> ist, wie viele Sekunden zwischen zwei Blicken in den Ordner vergehen (standardmäßig 10). <strong>Datei unverändert seit (s)</strong> ist, wie viele Sekunden eine Datei unverändert bleiben muss, bevor sie als fertig gilt (standardmäßig 10); unter Windows darf sie außerdem nicht von einem anderen Programm zum Schreiben geöffnet sein. Mehrere Ordner lassen sich gleichzeitig überwachen: den zu überwachenden Ordner ändern und erneut drücken; jeder hat seine eigene Schaltfläche <strong>Anhalten</strong>.",
+     "Was ausgelassen wird: Dateien, die schon da waren, als du das Beobachten eingeschaltet hast, Unterordner, laufende Downloads (.part, .crdownload, .tmp und ähnliche), Dateien, die mit „~$“ oder einem Punkt beginnen, Verknüpfungen und unter Windows versteckte oder Systemdateien. Höchstens 50 Dateien pro Runde. Wenn der Name schon vergeben ist, kommt die Datei als „Name (2)“ an. Auch leere Dateien bleiben außen vor. Für Dateien, die mit vorhandenen identisch sind, wählen Sie beim automatischen Verschieben vorher unter <strong>identische Dateien</strong>; sonst wird im Moment gefragt.",
      "Das Beobachten funktioniert nur, solange Master Organizer offen ist (auch wenn du einen anderen Bereich benutzt). Bei geschlossenem Programm passiert nichts: Für Prüfungen bei geschlossenem Programm gibt es Planen."
     ]
    ],

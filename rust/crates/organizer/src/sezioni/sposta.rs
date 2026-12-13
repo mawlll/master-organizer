@@ -6,10 +6,10 @@
 use std::path::{Path, PathBuf};
 
 use egui::Ui;
-use organizer_core::sposta::{self, Esiti, Mossa};
+use organizer_core::sposta::{self, Mossa};
 use organizer_core::{nuvola, t, tf};
 
-use super::con_cloud;
+use super::{con_cloud, uguali};
 use crate::campi::{Campi, lista_est};
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -91,13 +91,12 @@ impl Sposta {
             if copia { tf("Copiare {0} file?", &[&piano.len()]) } else { tf("Spostare {0} file?", &[&piano.len()]) };
         let vuote = self.campi.spunta("vuote").then(|| PathBuf::from(self.campi.testo("sorg").trim_matches('"')));
         f.chiedi::<Sposta>(&t("Sposta"), domanda, move |_, f| {
-            f.in_fondo::<Sposta, Esiti>(
+            uguali::esegui::<Sposta>(
+                f,
                 &t("Spostamento"),
-                true,
-                move |ferma, av| {
-                    let g = av.come_fn();
-                    Ok(sposta::esegui(&piano, copia, vuote.as_deref(), Some(ferma), Some(&g)))
-                },
+                piano,
+                copia,
+                vuote,
                 move |s, r, f| {
                     let mut stato = tf("Fatti {0}.", &[&r.fatti]);
                     if !r.errori.is_empty() {

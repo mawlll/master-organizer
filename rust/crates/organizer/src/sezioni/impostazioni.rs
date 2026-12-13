@@ -350,18 +350,26 @@ impl Impostazioni {
         });
         ui.add_space(14.0);
         ui.separator();
-        ui.label(RichText::new(t("Donazioni")).font(egui::FontId::new(15.0, crate::caratteri::forte())));
-        nota(ui, t("Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta."));
-        nota(ui, t("Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare."));
-        for (moneta, rete, indirizzo) in organizer_core::DONAZIONI {
-            ui.horizontal_wrapped(|ui| {
-                ui.add_sized([largo, 20.0], egui::Label::new(format!("{moneta} · {rete}")));
-                if ui.add(Pulsante::new(t("Copia"), p)).clicked() {
-                    Self::copia_indirizzo(f, moneta, indirizzo);
-                }
-                ui.add(egui::Label::new(RichText::new(indirizzo).monospace()).selectable(true));
-            });
-        }
+        donazioni(ui, f);
+    }
+}
+
+/// Il riquadro delle donazioni, uguale in Impostazioni e in Informazioni.
+pub fn donazioni(ui: &mut Ui, f: &mut Finestra) {
+    let p = f.palette();
+    let largo = 180.0;
+    ui.label(RichText::new(t("Donazioni")).font(egui::FontId::new(15.0, crate::caratteri::forte())));
+    let nota = |ui: &mut Ui, testo: String| ui.label(RichText::new(testo).color(p.tenue));
+    nota(ui, t("Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta."));
+    nota(ui, t("Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare."));
+    for (moneta, rete, indirizzo) in organizer_core::DONAZIONI {
+        ui.horizontal_wrapped(|ui| {
+            ui.add_sized([largo, 20.0], egui::Label::new(format!("{moneta} · {rete}")));
+            if ui.add(Pulsante::new(t("Copia"), p)).clicked() {
+                Impostazioni::copia_indirizzo(f, moneta, indirizzo);
+            }
+            ui.add(egui::Label::new(RichText::new(indirizzo).monospace()).selectable(true));
+        });
     }
 }
 

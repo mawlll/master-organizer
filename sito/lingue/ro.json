@@ -316,7 +316,10 @@
   "don_copiato": "Copiată"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Fișiere identice: dacă același fișier este deja la destinație, Master Organizer întreabă dacă să îl înlocuiască sau să păstreze ambele; copia înlocuită ajunge în Coșul de reciclare.",
+   "Urmărire: mai multe dosare odată; fișierele în așteptare rămân în listă și după oprire și repornire; fișierele goale (descărcări neîncepute) nu contează.",
+   "Secțiune nouă Despre: site, cod sursă, licențele programelor terțe și donații.",
    "Monitor hardware: Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop.",
    "Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; <strong>Adaugă cele de pe acest PC</strong> le adaugă pe cele instalate pe calculator.",
    "Mutare PC: <strong>Pornește căutarea</strong> arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.",
@@ -640,7 +643,7 @@
       "<strong>sortează după data realizării (An/Lună)</strong>: dosare ca 2026/2026-12, după data în care a fost făcută fotografia sau, dacă lipsește, după data modificării."
      ],
      "<strong>și subdosare</strong> și <strong>doar extensii (ex. pdf, epub)</strong> aleg fișierele. <strong>copiază în loc să muți</strong> lasă originalele unde sunt.",
-     "Apasă <strong>Previzualizare</strong> ca să vezi unde merge fiecare fișier, apoi <strong>Execută cele bifate</strong>. Dacă la destinație există deja un fișier cu același nume, rândul este roșu și fișierul va ajunge ca „nume (2)”: nimic nu este suprascris. Între unități diferite fișierul este întâi copiat, verificat și abia apoi originalul este eliminat.",
+     "Apasă <strong>Previzualizare</strong> ca să vezi unde merge fiecare fișier, apoi <strong>Execută cele bifate</strong>. Dacă la destinație există deja un fișier cu același nume, rândul este roșu și fișierul va ajunge ca „nume (2)”: nimic nu este suprascris. Între unități diferite fișierul este întâi copiat, verificat și abia apoi originalul este eliminat. Dacă un fișier este identic (octet cu octet) cu cel existent, înainte de mutare alegi <strong>Înlocuiește</strong> (copia veche ajunge în Coș) sau <strong>Păstrează ambele</strong>.",
      "Mutările se pot anula din Jurnal; copierile nu (originalele au rămas unde erau).",
      "<strong>scoate dosarele rămase goale</strong> se aplică doar la mutare: la final scoate toate subdosarele goale din dosarul <strong>De la</strong>, inclusiv cele care erau goale și înainte. Dosarele goale sunt scoase direct, nu trec prin Coșul de reciclare."
     ]
@@ -768,8 +771,8 @@
       "<strong>avertizează-mă și așteaptă acordul meu</strong>: fișierele noi se adună în tabel și le muți tu cu <strong>Mută cele bifate</strong>;",
       "<strong>mută singur (se anulează din Jurnal)</strong>: fiecare fișier nou este mutat fără să se ceară nimic. La pornire programul cere confirmare."
      ],
-     "<strong>Pornește / Oprește</strong> pornește și oprește urmărirea. <strong>verifică la fiecare (s)</strong> este numărul de secunde dintre două priviri în dosar (implicit 10). <strong>fișier neschimbat de (s)</strong> este numărul de secunde în care un fișier trebuie să rămână neschimbat ca să fie considerat terminat (implicit 10); pe Windows nu trebuie nici să fie deschis pentru scriere de alt program.",
-     "Ce rămâne pe dinafară: fișierele care erau deja acolo când pornești urmărirea, subdosarele, descărcările în curs (.part, .crdownload, .tmp și altele asemănătoare), fișierele care încep cu „~$” sau cu punct, legăturile și, pe Windows, fișierele ascunse sau de sistem. Cel mult 50 de fișiere pe tură. Dacă numele este deja ocupat, fișierul ajunge ca „nume (2)”.",
+     "<strong>Pornește / Oprește</strong> pornește și oprește urmărirea. <strong>verifică la fiecare (s)</strong> este numărul de secunde dintre două priviri în dosar (implicit 10). <strong>fișier neschimbat de (s)</strong> este numărul de secunde în care un fișier trebuie să rămână neschimbat ca să fie considerat terminat (implicit 10); pe Windows nu trebuie nici să fie deschis pentru scriere de alt program. Poți urmări mai multe dosare odată: schimbă dosarul urmărit și apasă din nou; fiecare are butonul său <strong>Oprește</strong>.",
+     "Ce rămâne pe dinafară: fișierele care erau deja acolo când pornești urmărirea, subdosarele, descărcările în curs (.part, .crdownload, .tmp și altele asemănătoare), fișierele care încep cu „~$” sau cu punct, legăturile și, pe Windows, fișierele ascunse sau de sistem. Cel mult 50 de fișiere pe tură. Dacă numele este deja ocupat, fișierul ajunge ca „nume (2)”. Rămân pe dinafară și fișierele goale. Pentru fișierele identice cu cele de la destinație, la mutarea automată alegi dinainte la <strong>fișiere identice</strong>; altfel întreabă pe loc.",
      "Urmărirea funcționează doar cât timp Master Organizer este deschis (chiar dacă folosești altă secțiune). Cu programul închis nu se întâmplă nimic: pentru verificări cu programul închis există Programează."
     ]
    ],

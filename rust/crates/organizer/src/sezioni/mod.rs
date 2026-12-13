@@ -17,6 +17,7 @@ pub mod filigrana;
 pub mod home;
 pub mod immagini;
 pub mod impostazioni;
+pub mod informazioni;
 pub mod impronte;
 pub mod installati;
 pub mod integrita;
@@ -41,6 +42,7 @@ pub mod scheda_pc;
 pub mod segnaposto;
 pub mod spazio;
 pub mod sposta;
+pub mod uguali;
 pub mod sposta_programmi;
 pub mod tag;
 pub mod temporanei;
@@ -111,6 +113,7 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Sposta programmi", "SpostaProgrammi"),
         ("Registro", "Registro"),
         ("Impostazioni", "Impostazioni"),
+        ("Informazioni", "Informazioni"),
     ]
 }
 
@@ -126,6 +129,7 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Pianifica" => Box::new(pianifica::Pianifica::default()),
         "Registro" => Box::new(registro::Registro::default()),
         "Impostazioni" => Box::new(impostazioni::Impostazioni::default()),
+        "Informazioni" => Box::new(informazioni::Informazioni),
         "Programmi" => Box::new(programmi::Programmi::winget()),
         "ProgrammiLinux" => Box::new(programmi::Programmi::linux()),
         "Installati" => Box::new(installati::Installati::default()),

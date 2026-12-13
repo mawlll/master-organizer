@@ -316,7 +316,10 @@
   "don_copiato": "Copiato"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "File identici: se a destinazione c'è già lo stesso file, Master Organizer chiede se sostituirlo o affiancarlo; la copia sostituita va nel Cestino.",
+   "Osserva: più cartelle insieme; i file in attesa restano in lista anche fermando e riavviando; i file vuoti (download non ancora partiti) non contano.",
+   "Nuova sezione Informazioni: sito, codice sorgente, licenze dei programmi di terzi e donazioni.",
    "Monitor hardware: Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop.",
    "Programmi: All'inizio contiene una ventina di programmi comuni, nessuno spuntato; <strong>Aggiungi quelli di questo PC</strong> ci mette quelli installati sul computer.",
    "Trasloco PC: <strong>Avvia ricerca</strong> mostra i programmi di questo computer: nel file vanno solo quelli che lasci spuntati.",
@@ -640,7 +643,7 @@
       "<strong>smista per data di scatto (Anno/Mese)</strong>: cartelle come 2026/2026-12, con la data di scatto delle foto o, se manca, la data di modifica."
      ],
      "<strong>anche sottocartelle</strong> e <strong>solo estensioni (es. pdf, epub)</strong> scelgono i file. <strong>copia invece di spostare</strong> lascia gli originali dove sono.",
-     "Premi <strong>Anteprima</strong> per vedere dove va ogni file, poi <strong>Esegui gli spuntati</strong>. Se nella destinazione c'è già un file con lo stesso nome, la riga è rossa e il file arriverà come «nome (2)»: niente viene sovrascritto. Fra dischi diversi il file prima si copia, si controlla, e solo dopo si toglie l'originale.",
+     "Premi <strong>Anteprima</strong> per vedere dove va ogni file, poi <strong>Esegui gli spuntati</strong>. Se nella destinazione c'è già un file con lo stesso nome, la riga è rossa e il file arriverà come «nome (2)»: niente viene sovrascritto. Fra dischi diversi il file prima si copia, si controlla, e solo dopo si toglie l'originale. Se un file è identico (byte per byte) a quello che c'è già, prima di spostare scegli <strong>Sostituisci</strong> (la copia vecchia va nel Cestino) o <strong>Affianca</strong>.",
      "Gli spostamenti si annullano dal Registro; le copie no (gli originali sono rimasti al loro posto).",
      "<strong>togli cartelle rimaste vuote</strong> vale solo spostando: alla fine toglie tutte le sottocartelle vuote dentro la cartella <strong>Da</strong>, anche quelle che erano vuote già prima. Le cartelle vuote si tolgono direttamente, non passano dal Cestino."
     ]
@@ -768,8 +771,8 @@
       "<strong>avvisami e aspetto il mio ok</strong>: i file nuovi si accumulano nella tabella e li sposti tu con <strong>Sposta gli spuntati</strong>;",
       "<strong>sposta da solo (si annulla dal Registro)</strong>: ogni file nuovo viene spostato senza chiedere. All'avvio il programma chiede conferma."
      ],
-     "<strong>Avvia / Ferma</strong> accende e spegne l'osservazione. <strong>controlla ogni (s)</strong> è ogni quanti secondi si guarda la cartella (di partenza 10). <strong>file fermo da (s)</strong> è da quanti secondi un file deve restare uguale prima di essere considerato finito (di partenza 10); su Windows deve anche non essere aperto in scrittura da un altro programma.",
-     "Cosa resta fuori: i file presenti quando accendi l'osservazione, le sottocartelle, i download in corso (.part, .crdownload, .tmp e simili), i file che iniziano con «~$» o con un punto, i collegamenti e, su Windows, i file nascosti o di sistema. Al massimo 50 file per giro. Se il nome è già preso il file arriva come «nome (2)».",
+     "<strong>Avvia / Ferma</strong> accende e spegne l'osservazione. <strong>controlla ogni (s)</strong> è ogni quanti secondi si guarda la cartella (di partenza 10). <strong>file fermo da (s)</strong> è da quanti secondi un file deve restare uguale prima di essere considerato finito (di partenza 10); su Windows deve anche non essere aperto in scrittura da un altro programma. Si possono osservare più cartelle insieme: cambia la cartella da osservare e premi di nuovo; ognuna ha il suo pulsante <strong>Ferma</strong>.",
+     "Cosa resta fuori: i file presenti quando accendi l'osservazione, le sottocartelle, i download in corso (.part, .crdownload, .tmp e simili), i file che iniziano con «~$» o con un punto, i collegamenti e, su Windows, i file nascosti o di sistema. Al massimo 50 file per giro. Se il nome è già preso il file arriva come «nome (2)». Restano fuori anche i file vuoti. Per i file identici a quelli già a destinazione, quando sposta da solo scegli prima in <strong>file identici</strong>; altrimenti te lo chiede al momento.",
      "L'osservazione funziona solo con Master Organizer aperto (anche se stai usando un'altra sezione). A programma chiuso non succede niente: per i controlli a programma chiuso c'è Pianifica."
     ]
    ],

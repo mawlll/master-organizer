@@ -61,7 +61,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
             ("Sposta programmi", "mov"),
         ],
     ),
-    ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set")]),
+    ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set"), ("Informazioni", "inf")]),
 ];
 
 // i testi qui sopra si traducono a video: segnati per chi controlla i cataloghi
@@ -1017,8 +1017,10 @@ impl App {
     fn dialogo(&mut self, ctx: &egui::Context) {
         let Some(d) = self.finestra.dialogo() else { return };
         let (tipo, titolo, testo, irreversibile) = (d.tipo, d.titolo.clone(), d.testo.clone(), d.irreversibile);
+        let scelte = d.scelte.clone();
         let p = self.finestra.palette();
         let mut risposta = None;
+        let mut scelta = None;
         let modale = egui::Modal::new(Id::unique("organizer.dialogo")).show(ctx, |ui| {
             ui.set_max_width(520.0);
             ui.label(RichText::new(&titolo).font(egui::FontId::new(15.0, caratteri::forte())).color(p.testo));
@@ -1050,6 +1052,19 @@ impl App {
                     if annulla.clicked() {
                         risposta = Some(false);
                     }
+                } else if tipo == TipoDialogo::Scelta {
+                    let annulla = ui.add(Pulsante::new(t("Annulla e chiudi"), p));
+                    if !ui.memory(|m| m.focused().is_some()) {
+                        annulla.request_focus(); // Invio non fa niente per sbaglio
+                    }
+                    if annulla.clicked() {
+                        risposta = Some(false);
+                    }
+                    for (i, voce) in scelte.iter().enumerate().rev() {
+                        if ui.add(Pulsante::new(voce.clone(), p)).clicked() {
+                            scelta = Some(i);
+                        }
+                    }
                 } else if tipo == TipoDialogo::Domanda {
                     let no = ui.add(Pulsante::new(t("No"), p));
                     let stile = if irreversibile { Stile::Pericolo } else { Stile::Accento };
@@ -1075,6 +1090,12 @@ impl App {
                 }
             });
         });
+        if tipo == TipoDialogo::Scelta {
+            if scelta.is_some() || risposta.is_some() || modale.should_close() {
+                self.finestra.rispondi_scelta(scelta);
+            }
+            return;
+        }
         if risposta.is_none() && modale.should_close() {
             // Esc o clic fuori: «No» per le domande, «OK» per gli avvisi
             risposta = Some(!matches!(tipo, TipoDialogo::Domanda | TipoDialogo::Testo));

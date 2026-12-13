@@ -316,7 +316,10 @@
   "don_copiato": "Copiée"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Fichiers identiques : si le même fichier est déjà dans la destination, Master Organizer demande s'il faut le remplacer ou garder les deux ; la copie remplacée va à la Corbeille.",
+   "Surveiller : plusieurs dossiers à la fois ; les fichiers en attente restent dans la liste même après un arrêt et une relance ; les fichiers vides (téléchargements pas encore commencés) sont ignorés.",
+   "Nouvelle section À propos : site, code source, licences des programmes tiers et dons.",
    "Moniteur matériel: Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau.",
    "Programmes: Au départ elle contient une vingtaine de programmes courants, aucun coché ; <strong>Ajouter ceux de ce PC</strong> y ajoute ceux installés sur l'ordinateur.",
    "Déménagement du PC: <strong>Lancer la recherche</strong> affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.",
@@ -640,7 +643,7 @@
       "<strong>trier par date de prise de vue (Année/Mois)</strong> : des dossiers comme 2026/2026-12, avec la date de prise de vue de la photo ou, si elle manque, la date de modification."
      ],
      "<strong>avec les sous-dossiers</strong> et <strong>extensions seulement (ex. pdf, epub)</strong> choisissent les fichiers. <strong>copier au lieu de déplacer</strong> laisse les originaux où ils sont.",
-     "Appuyez sur <strong>Aperçu</strong> pour voir où va chaque fichier, puis <strong>Exécuter les cochés</strong>. Si la destination a déjà un fichier du même nom, la ligne est rouge et le fichier arrivera comme « nom (2) » : rien n'est écrasé. Entre deux disques différents, le fichier est d'abord copié, vérifié, et seulement ensuite l'original est retiré.",
+     "Appuyez sur <strong>Aperçu</strong> pour voir où va chaque fichier, puis <strong>Exécuter les cochés</strong>. Si la destination a déjà un fichier du même nom, la ligne est rouge et le fichier arrivera comme « nom (2) » : rien n'est écrasé. Entre deux disques différents, le fichier est d'abord copié, vérifié, et seulement ensuite l'original est retiré. Si un fichier est identique (octet par octet) à celui déjà présent, avant de déplacer vous choisissez <strong>Remplacer</strong> (l'ancienne copie va à la Corbeille) ou <strong>Garder les deux</strong>.",
      "Les déplacements s'annulent depuis le Journal ; les copies non (les originaux sont restés où ils étaient).",
      "<strong>retirer les dossiers restés vides</strong> ne vaut que pour le déplacement : à la fin, il retire tous les sous-dossiers vides dans le dossier <strong>De</strong>, y compris ceux qui étaient déjà vides avant. Les dossiers vides sont retirés directement, ils ne passent pas par la Corbeille."
     ]
@@ -768,8 +771,8 @@
       "<strong>avertissez-moi et j'attends mon accord</strong> : les nouveaux fichiers s'accumulent dans le tableau et c'est vous qui les déplacez avec <strong>Déplacer les cochés</strong> ;",
       "<strong>déplace tout seul (annulable depuis le Journal)</strong> : chaque nouveau fichier est déplacé sans demander. Au démarrage, le programme demande une confirmation."
      ],
-     "<strong>Démarrer / Arrêter</strong> allume et éteint la surveillance. <strong>contrôler toutes les (s)</strong> indique combien de secondes passent entre deux coups d'œil au dossier (10 au départ). <strong>fichier inchangé depuis (s)</strong> indique combien de secondes un fichier doit rester sans changement avant de compter comme terminé (10 au départ) ; sous Windows, il ne doit pas non plus être ouvert en écriture par un autre programme.",
-     "Ce qui est laissé de côté : les fichiers déjà présents quand vous allumez la surveillance, les sous-dossiers, les téléchargements en cours (.part, .crdownload, .tmp et semblables), les fichiers qui commencent par « ~$ » ou par un point, les liens et, sous Windows, les fichiers cachés ou système. Au plus 50 fichiers par tour. Si le nom est déjà pris, le fichier arrive comme « nom (2) ».",
+     "<strong>Démarrer / Arrêter</strong> allume et éteint la surveillance. <strong>contrôler toutes les (s)</strong> indique combien de secondes passent entre deux coups d'œil au dossier (10 au départ). <strong>fichier inchangé depuis (s)</strong> indique combien de secondes un fichier doit rester sans changement avant de compter comme terminé (10 au départ) ; sous Windows, il ne doit pas non plus être ouvert en écriture par un autre programme. Plusieurs dossiers peuvent être surveillés à la fois : changez le dossier à surveiller et appuyez de nouveau ; chacun a son bouton <strong>Arrêter</strong>.",
+     "Ce qui est laissé de côté : les fichiers déjà présents quand vous allumez la surveillance, les sous-dossiers, les téléchargements en cours (.part, .crdownload, .tmp et semblables), les fichiers qui commencent par « ~$ » ou par un point, les liens et, sous Windows, les fichiers cachés ou système. Au plus 50 fichiers par tour. Si le nom est déjà pris, le fichier arrive comme « nom (2) ». Les fichiers vides sont aussi laissés de côté. Pour les fichiers identiques à ceux de la destination, en déplacement automatique vous choisissez à l'avance dans <strong>fichiers identiques</strong> ; sinon la question est posée au moment voulu.",
      "La surveillance ne fonctionne que tant que Master Organizer est ouvert (même si vous utilisez une autre section). Programme fermé, rien ne se passe : pour des contrôles programme fermé, il y a Planifier."
     ]
    ],

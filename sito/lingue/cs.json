@@ -316,7 +316,10 @@
   "don_copiato": "Zkopírováno"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identické soubory: je-li v cíli už stejný soubor, Master Organizer se zeptá, zda ho nahradit, nebo ponechat oba; nahrazená kopie jde do Koše.",
+   "Sledování: více složek najednou; čekající soubory zůstávají v seznamu i po zastavení a novém spuštění; prázdné soubory (dosud nezačatá stahování) se nepočítají.",
+   "Nová sekce O programu: web, zdrojový kód, licence programů třetích stran a dary.",
    "Monitor hardwaru: Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše.",
    "Programy: Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; <strong>Přidat programy z tohoto PC</strong> přidá ty, které jsou v počítači nainstalované.",
    "Stěhování PC: <strong>Spustit hledání</strong> ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.",
@@ -640,7 +643,7 @@
       "<strong>třídit podle data pořízení (Rok/Měsíc)</strong>: složky jako 2026/2026-12, podle data pořízení fotky, nebo když chybí, podle data změny."
      ],
      "<strong>i podsložky</strong> a <strong>jen přípony (např. pdf, epub)</strong> určují soubory. <strong>kopírovat místo přesunu</strong> nechá originály tam, kde jsou.",
-     "Stiskněte <strong>Náhled</strong>, abyste viděli, kam který soubor půjde, potom <strong>Provést u zaškrtnutých</strong>. Pokud v cíli už je soubor se stejným názvem, řádek je červený a soubor dorazí jako „název (2)“: nic se nepřepíše. Mezi různými disky se soubor nejdřív zkopíruje, zkontroluje a teprve potom se originál odebere.",
+     "Stiskněte <strong>Náhled</strong>, abyste viděli, kam který soubor půjde, potom <strong>Provést u zaškrtnutých</strong>. Pokud v cíli už je soubor se stejným názvem, řádek je červený a soubor dorazí jako „název (2)“: nic se nepřepíše. Mezi různými disky se soubor nejdřív zkopíruje, zkontroluje a teprve potom se originál odebere. Je-li soubor bajt po bajtu stejný jako ten v cíli, před přesunem zvolíte <strong>Nahradit</strong> (stará kopie jde do Koše) nebo <strong>Ponechat oba</strong>.",
      "Přesuny lze vrátit zpět z Protokolu; kopie ne (originály zůstaly tam, kde byly).",
      "<strong>odebrat zbylé prázdné složky</strong> platí jen při přesunu: na konci odebere všechny prázdné podsložky ve složce <strong>Od</strong>, včetně těch, které byly prázdné už předtím. Prázdné složky se odebírají přímo, nejdou přes Koš."
     ]
@@ -768,8 +771,8 @@
       "<strong>upozornit mě a počkat na mé potvrzení</strong>: nové soubory se hromadí v tabulce a přesunete je sami pomocí <strong>Přesunout zaškrtnuté</strong>;",
       "<strong>přesouvá samo (lze vrátit zpět z Protokolu)</strong>: každý nový soubor se přesune bez ptaní. Při spuštění program žádá o potvrzení."
      ],
-     "<strong>Spustit / Zastavit</strong> zapíná a vypíná sledování. <strong>kontrolovat každých (s)</strong> je počet sekund mezi pohledy do složky (ve výchozím stavu 10). <strong>soubor beze změny po dobu (s)</strong> je počet sekund, po který se soubor nesmí změnit, aby se považoval za hotový (ve výchozím stavu 10); ve Windows navíc nesmí být otevřený pro zápis jiným programem.",
-     "Co se vynechává: soubory, které tam byly už při zapnutí sledování, podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“.",
+     "<strong>Spustit / Zastavit</strong> zapíná a vypíná sledování. <strong>kontrolovat každých (s)</strong> je počet sekund mezi pohledy do složky (ve výchozím stavu 10). <strong>soubor beze změny po dobu (s)</strong> je počet sekund, po který se soubor nesmí změnit, aby se považoval za hotový (ve výchozím stavu 10); ve Windows navíc nesmí být otevřený pro zápis jiným programem. Lze sledovat více složek najednou: změňte sledovanou složku a stiskněte znovu; každá má své tlačítko <strong>Zastavit</strong>.",
+     "Co se vynechává: soubory, které tam byly už při zapnutí sledování, podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“. Vynechány jsou i prázdné soubory. U souborů identických s těmi v cíli při automatickém přesunu volíte předem v poli <strong>identické soubory</strong>; jinak se zeptá ve chvíli přesunu.",
      "Sledování funguje jen tehdy, když je Master Organizer otevřený (i když používáte jinou sekci). Se zavřeným programem se nic neděje: pro kontroly se zavřeným programem je tu Naplánovat."
     ]
    ],

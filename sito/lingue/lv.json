@@ -316,7 +316,10 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identiski faili: ja tāds pats fails jau ir mērķī, Master Organizer jautā, vai to aizstāt vai paturēt abus; aizstātā kopija nonāk Atkritnē.",
+   "Uzraudzība: vairākas mapes vienlaikus; gaidošie faili paliek sarakstā arī pēc apturēšanas un atkārtotas palaišanas; tukši faili (vēl nesāktas lejupielādes) netiek skaitīti.",
+   "Jauna sadaļa Par programmu: vietne, pirmkods, trešo pušu programmu licences un ziedojumi.",
    "Aparatūras monitors: Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas.",
    "Programmas: Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; <strong>Pievienot šī datora programmas</strong> pievieno datorā instalētās.",
    "Datora pārcelšana: <strong>Sākt meklēšanu</strong> parāda šī datora programmas: failā nonāk tikai atzīmētās.",
@@ -640,7 +643,7 @@
       "<strong>kārtot pēc uzņemšanas datuma (Gads/Mēnesis)</strong>: mapes, piemēram, 2026/2026-12, izmantojot foto uzņemšanas datumu vai, ja tā nav, izmaiņu datumu."
      ],
      "<strong>arī apakšmapes</strong> un <strong>tikai paplašinājumi (piem., pdf, epub)</strong> nosaka, kuri faili tiek ņemti. <strong>kopēt, nevis pārvietot</strong> atstāj oriģinālus savā vietā.",
-     "Nospiediet <strong>Priekšskatījums</strong>, lai redzētu, kur nonāks katrs fails, tad <strong>Izpildīt atzīmētos</strong>. Ja mērķa vietā jau ir fails ar tādu pašu nosaukumu, rinda ir sarkana un fails tiks saglabāts kā „nosaukums (2)”: nekas netiek pārrakstīts. Starp dažādiem diskiem fails vispirms tiek nokopēts, pārbaudīts un tikai tad oriģināls tiek noņemts.",
+     "Nospiediet <strong>Priekšskatījums</strong>, lai redzētu, kur nonāks katrs fails, tad <strong>Izpildīt atzīmētos</strong>. Ja mērķa vietā jau ir fails ar tādu pašu nosaukumu, rinda ir sarkana un fails tiks saglabāts kā „nosaukums (2)”: nekas netiek pārrakstīts. Starp dažādiem diskiem fails vispirms tiek nokopēts, pārbaudīts un tikai tad oriģināls tiek noņemts. Ja fails baitu pa baitam sakrīt ar esošo, pirms pārvietošanas izvēlaties <strong>Aizstāt</strong> (vecā kopija nonāk Atkritnē) vai <strong>Paturēt abus</strong>.",
      "Pārvietošanu var atsaukt no Žurnāla; kopēšanu nevar (oriģināli palika savā vietā).",
      "<strong>noņemt palikušās tukšās mapes</strong> darbojas tikai pārvietojot: beigās tas noņem visas tukšās apakšmapes mapē <strong>No</strong>, arī tās, kas bija tukšas jau iepriekš. Tukšās mapes tiek noņemtas uzreiz, tās nenonāk Atkritnē."
     ]
@@ -768,8 +771,8 @@
       "<strong>paziņot man un gaidīt manu apstiprinājumu</strong>: jaunie faili uzkrājas tabulā, un jūs tos pārvietojat paši ar <strong>Pārvietot atzīmētos</strong>;",
       "<strong>pārvieto pats (var atsaukt no Žurnāla)</strong>: katrs jauns fails tiek pārvietots, neko nejautājot. Sākot programma lūdz apstiprinājumu."
      ],
-     "<strong>Sākt / Apturēt</strong> ieslēdz un izslēdz vērošanu. <strong>pārbaudīt ik pēc (s)</strong> ir sekunžu skaits starp mapes pārbaudēm (pēc noklusējuma 10). <strong>fails nemainīgs vismaz (s)</strong> ir sekunžu skaits, cik ilgi failam jāpaliek nemainīgam, lai to uzskatītu par pabeigtu (pēc noklusējuma 10); Windows sistēmā tas arī nedrīkst būt atvērts rakstīšanai citā programmā.",
-     "Kas netiek ņemts: faili, kas jau bija mapē, kad ieslēdzāt vērošanu, apakšmapes, notiekošas lejupielādes (.part, .crdownload, .tmp un līdzīgi), faili, kuru nosaukums sākas ar „~$” vai ar punktu, saites un Windows sistēmā slēptie vai sistēmas faili. Vienā reizē ne vairāk kā 50 faili. Ja nosaukums jau ir aizņemts, fails tiek saglabāts kā „nosaukums (2)”.",
+     "<strong>Sākt / Apturēt</strong> ieslēdz un izslēdz vērošanu. <strong>pārbaudīt ik pēc (s)</strong> ir sekunžu skaits starp mapes pārbaudēm (pēc noklusējuma 10). <strong>fails nemainīgs vismaz (s)</strong> ir sekunžu skaits, cik ilgi failam jāpaliek nemainīgam, lai to uzskatītu par pabeigtu (pēc noklusējuma 10); Windows sistēmā tas arī nedrīkst būt atvērts rakstīšanai citā programmā. Vienlaikus var uzraudzīt vairākas mapes: nomainiet uzraugāmo mapi un nospiediet vēlreiz; katrai ir sava poga <strong>Apturēt</strong>.",
+     "Kas netiek ņemts: faili, kas jau bija mapē, kad ieslēdzāt vērošanu, apakšmapes, notiekošas lejupielādes (.part, .crdownload, .tmp un līdzīgi), faili, kuru nosaukums sākas ar „~$” vai ar punktu, saites un Windows sistēmā slēptie vai sistēmas faili. Vienā reizē ne vairāk kā 50 faili. Ja nosaukums jau ir aizņemts, fails tiek saglabāts kā „nosaukums (2)”. Izlaisti tiek arī tukši faili. Par failiem, kas identiski mērķī esošajiem, automātiskā pārvietošanā izvēlaties iepriekš laukā <strong>identiski faili</strong>; citādi jautā tajā brīdī.",
      "Vērošana darbojas tikai tad, kad Master Organizer ir atvērts (arī ja izmantojat citu sadaļu). Kad programma ir aizvērta, nekas nenotiek: pārbaudēm ar aizvērtu programmu ir sadaļa Plānot."
     ]
    ],

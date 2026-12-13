@@ -3,6 +3,7 @@
 //! Osserva (`SchedaOsserva`): guarda una cartella e smista i file nuovi appena sono fermi.
 //! I file già presenti all'avvio non si toccano. Due modi: propone e aspetta l'ok, oppure
 //! sposta da solo (si annulla dal Registro). Il controllo gira anche a sezione nascosta.
+//! Si possono osservare piu' cartelle insieme, ognuna con le sue scelte.
 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -10,10 +11,14 @@ use std::time::{Duration, Instant};
 use egui::{RichText, Ui};
 use organizer_core::analisi;
 use organizer_core::osserva::{self, Stato};
-use organizer_core::sposta::{self, Esiti, Mossa};
+use organizer_core::sposta::{self, Esiti, Mossa, Uguali};
+use serde_json::{Map, Value, json};
+use organizer_core::lingua::segna;
 use organizer_core::{t, tf};
 
+use super::uguali;
 use crate::campi::{Campi, lista_est};
+use crate::pulsanti::Pulsante;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella};
 
@@ -26,6 +31,10 @@ pub const REGOLE: [(&str, &str); 4] = [
 ];
 pub const MODI: [&str; 2] = ["avvisami e aspetto il mio ok", "sposta da solo (si annulla dal Registro)"];
 
+/// Cosa fare, quando sposta da solo, di un file identico a uno gia' a destinazione.
+pub const DOPPIONI: [&str; 3] =
+    [segna("affianca"), segna("sostituisci (la vecchia va nel Cestino)"), segna("lascia dov'è")];
+
 /// Le opzioni con cui la sorveglianza e' stata accesa.
 #[derive(Clone)]
 struct Cfg {
@@ -36,6 +45,16 @@ struct Cfg {
     ogni: f64,
     stabile: f64,
     auto: bool,
+    uguali: Uguali,
+}
+
+/// Una cartella sorvegliata.
+struct Attiva {
+    cfg: Cfg,
+    /// I campi com'erano all'avvio: servono a riaccenderla.
+    valori: Map<String, Value>,
+    visti: Stato,
+    prossimo: Instant,
 }
 
 pub struct Osserva {
@@ -45,9 +64,7 @@ pub struct Osserva {
     pub stato_testo: String,
     /// Per i collaudi: l'ora (in secondi) da usare nei controlli al posto di quella vera.
     pub adesso: Option<f64>,
-    visti: Stato,
-    cfg: Option<Cfg>,
-    prossimo: Option<Instant>,
+    attive: Vec<Attiva>,
     /// Riaccesa da sola all'avvio del computer: la domanda «sposto senza chiedere?» l'utente
     /// l'aveva gia' avuta quando l'ha accesa.
     senza_domanda: bool,
@@ -63,15 +80,14 @@ impl Default for Osserva {
                 .con_scelta("regola", &regole)
                 .con_testo("est", "")
                 .con_scelta("modo", &MODI)
+                .con_scelta("uguali", &DOPPIONI)
                 .con_testo("ogni", "10")
                 .con_testo("stabile", "10"),
             tab: Tabella::new(&["file", "verso", "dimensione"], &[360.0, 360.0, 100.0]),
             attiva: false,
             stato_testo: t("Spenta. I file già presenti all'avvio non si toccano."),
             adesso: None,
-            visti: Stato::new(),
-            cfg: None,
-            prossimo: None,
+            attive: Vec::new(),
             senza_domanda: false,
         }
     }
@@ -94,62 +110,86 @@ fn secondi(testo: &str) -> Option<f64> {
 }
 
 impl Osserva {
-    /// Scrive (o toglie) il ricordo «accesa». Un errore qui non ferma niente: al peggio non riparte.
-    fn ricorda_accesa(&self, si: bool) {
+    /// Scrive (o toglie) il ricordo «accesa»: i campi di ogni cartella e i file in lista.
+    /// Un errore qui non ferma niente: al peggio non riparte.
+    fn ricorda_accesa(&self) {
         let Some(file) = file_acceso() else { return };
-        if si {
-            let dati = serde_json::Value::Object(self.campi.valori(false));
-            if let Ok(testo) = serde_json::to_string(&dati) {
-                let _ = std::fs::write(&file, testo);
-            }
-        } else {
+        if self.attive.is_empty() && self.tab.is_empty() {
             let _ = std::fs::remove_file(&file);
+            return;
+        }
+        let voci: Vec<Value> = self.attive.iter().map(|a| json!({ "campi": a.valori })).collect();
+        let lista: Vec<[String; 2]> = self
+            .tab
+            .righe
+            .iter()
+            .map(|r| [r.ogg.0.display().to_string(), r.ogg.1.display().to_string()])
+            .collect();
+        if let Ok(testo) = serde_json::to_string(&json!({ "osservazioni": voci, "lista": lista })) {
+            let _ = std::fs::write(&file, testo);
         }
     }
 
-    /// All'avvio del computer: se la sorveglianza era accesa la riaccende con gli stessi campi.
+    /// I file di una cartella che sono in lista ad aspettare l'ok.
+    fn in_attesa(&self, cartella: &Path) -> Vec<PathBuf> {
+        self.tab
+            .righe
+            .iter()
+            .map(|r| r.ogg.0.clone())
+            .filter(|p| p.parent().is_some_and(|c| sposta::stessa_cartella(c, cartella)))
+            .collect()
+    }
+
+    /// All'avvio del computer: riaccende le sorveglianze che erano accese, con gli stessi campi.
     pub fn riaccendi(&mut self, f: &mut Finestra) {
         let Some(file) = file_acceso() else { return };
         let Ok(testo) = std::fs::read_to_string(&file) else { return };
-        let Ok(serde_json::Value::Object(valori)) = serde_json::from_str::<serde_json::Value>(&testo) else { return };
-        self.campi.metti_valori(&valori, false);
+        let Ok(Value::Object(dati)) = serde_json::from_str::<Value>(&testo) else { return };
+        // fino alla 0.16 il file erano i campi di una cartella sola
+        let voci: Vec<Map<String, Value>> = match dati.get("osservazioni").and_then(Value::as_array) {
+            Some(elenco) => elenco
+                .iter()
+                .filter_map(|v| v.get("campi")?.as_object().cloned())
+                .collect(),
+            None => vec![dati.clone()],
+        };
+        // prima i file in lista (accendendo una cartella il ricordo si riscrive)
+        if let Some(lista) = dati.get("lista").and_then(Value::as_array) {
+            for coppia in lista {
+                if let (Some(da), Some(a)) = (coppia[0].as_str(), coppia[1].as_str()) {
+                    self.aggiungi((PathBuf::from(da), PathBuf::from(a)));
+                }
+            }
+        }
         self.senza_domanda = true;
-        self.alterna(f);
+        for campi in &voci {
+            self.campi.metti_valori(campi, false);
+            if self.gia_accesa().is_none() {
+                self.alterna(f);
+            }
+        }
         self.senza_domanda = false;
     }
 
-    /// «Avvia / Ferma».
+    /// La sorveglianza della cartella scritta nel campo, se c'e'. Col campo vuoto e una sola
+    /// accesa, quella.
+    fn gia_accesa(&self) -> Option<usize> {
+        let testo = self.campi.testo("cartella");
+        let testo = testo.trim().trim_matches('"');
+        if testo.is_empty() {
+            return (self.attive.len() == 1).then_some(0);
+        }
+        self.attive.iter().position(|a| sposta::stessa_cartella(&a.cfg.cartella, Path::new(testo)))
+    }
+
+    /// «Avvia / Ferma»: vale per la cartella scritta nel campo.
     pub fn alterna(&mut self, f: &mut Finestra) {
-        if self.attiva {
-            self.attiva = false;
-            self.prossimo = None;
-            self.stato_testo = t("Spenta.");
-            self.ricorda_accesa(false);
+        if let Some(i) = self.gia_accesa() {
+            self.ferma(i, f);
             return;
         }
-        let Some(c) = self.campi.cartella_valida("cartella", f, "cartella da osservare") else { return };
-        let dest = self.campi.testo("destinazione");
-        if dest.trim().is_empty() {
-            f.attenzione("Master Organizer", t("Scegli la cartella da osservare e dove smistare."));
-            return;
-        }
-        let (Some(ogni), Some(stabile)) = (secondi(&self.campi.testo("ogni")), secondi(&self.campi.testo("stabile")))
-        else {
-            f.attenzione("Master Organizer", t("I tempi sono numeri di secondi."));
-            return;
-        };
-        let auto = self.campi.indice("modo") == 1;
-        let regola = REGOLE.get(self.campi.indice("regola")).map_or("estensione", |r| r.1);
-        let cfg = Cfg {
-            cartella: c,
-            destinazione: PathBuf::from(dest.trim().trim_matches('"')),
-            regola,
-            est: lista_est(&self.campi.testo("est")),
-            ogni: ogni.max(2.0),
-            stabile: stabile.max(0.0),
-            auto,
-        };
-        if auto && !self.senza_domanda {
+        let Some(cfg) = self.leggi_campi(f) else { return };
+        if cfg.auto && !self.senza_domanda {
             f.chiedi::<Osserva>(
                 &t("Osserva"),
                 t("Ogni file nuovo e fermo verrà spostato senza chiedere.\nSi può annullare dal Registro. Avviare?"),
@@ -160,31 +200,159 @@ impl Osserva {
         }
     }
 
+    /// Spegne una sorveglianza. I file in attesa restano in lista.
+    fn ferma(&mut self, i: usize, f: &mut Finestra) {
+        self.attive.remove(i);
+        self.attiva = !self.attive.is_empty();
+        self.stato_testo = match self.attive.len() {
+            0 => t("Spenta."),
+            1 => t("Accesa: guardo la cartella."),
+            n => tf("Accesa: guardo {0} cartelle.", &[&n]),
+        };
+        self.ricorda_accesa();
+        f.stato(self.stato_testo.clone());
+    }
+
+    /// Le scelte dei campi, gia' controllate; `None` con il messaggio di cosa manca.
+    fn leggi_campi(&mut self, f: &mut Finestra) -> Option<Cfg> {
+        let c = self.campi.cartella_valida("cartella", f, "cartella da osservare")?;
+        let dest = self.campi.testo("destinazione");
+        if dest.trim().is_empty() {
+            f.attenzione("Master Organizer", t("Scegli la cartella da osservare e dove smistare."));
+            return None;
+        }
+        let (Some(ogni), Some(stabile)) = (secondi(&self.campi.testo("ogni")), secondi(&self.campi.testo("stabile")))
+        else {
+            f.attenzione("Master Organizer", t("I tempi sono numeri di secondi."));
+            return None;
+        };
+        let cfg = Cfg {
+            cartella: c,
+            destinazione: PathBuf::from(dest.trim().trim_matches('"')),
+            regola: REGOLE.get(self.campi.indice("regola")).map_or("estensione", |r| r.1),
+            est: lista_est(&self.campi.testo("est")),
+            ogni: ogni.max(2.0),
+            stabile: stabile.max(0.0),
+            auto: self.campi.indice("modo") == 1,
+            uguali: match self.campi.indice("uguali") {
+                1 => Uguali::Sostituisci,
+                2 => Uguali::Lascia,
+                _ => Uguali::Affianca,
+            },
+        };
+        if cfg.auto && self.in_tondo(&cfg) {
+            let testo = t("Così i file girerebbero in tondo fra le cartelle osservate: scegli un'altra destinazione.");
+            f.attenzione("Master Organizer", testo);
+            return None;
+        }
+        Some(cfg)
+    }
+
     fn accendi(&mut self, cfg: Cfg, f: &mut Finestra) {
-        self.visti = Stato::new();
-        self.tab.svuota(f, self.campi.firma());
-        // i file che ci sono adesso sono «già presenti»: non si propongono mai
-        osserva::passo(&cfg.cartella, &mut self.visti, self.adesso, cfg.stabile, true, &cfg.est[..]);
-        self.prossimo = Some(Instant::now() + Duration::from_secs_f64(cfg.ogni));
-        self.cfg = Some(cfg);
+        let mut visti = Stato::new();
+        // i file che ci sono adesso sono «già presenti»: non si propongono mai...
+        osserva::passo(&cfg.cartella, &mut visti, self.adesso, cfg.stabile, true, &cfg.est[..]);
+        // ...tranne quelli che stavano gia' aspettando l'ok: restano, con le scelte di adesso
+        let attesa: Vec<PathBuf> = self.in_attesa(&cfg.cartella).into_iter().filter(|p| p.is_file()).collect();
+        let cartella = cfg.cartella.clone();
+        self.tab.togli(|m| m.0.parent().is_some_and(|c| sposta::stessa_cartella(c, &cartella)));
+        for p in &attesa {
+            if let Some(v) = visti.get_mut(&p.display().to_string()) {
+                v.gia = false;
+            }
+        }
+        self.in_lista(&attesa, &cfg);
+        let prossimo = Instant::now() + Duration::from_secs_f64(cfg.ogni);
+        self.attive.push(Attiva { cfg, valori: self.campi.valori(false), visti, prossimo });
         self.attiva = true;
-        self.ricorda_accesa(true);
-        self.stato_testo = t("Accesa: guardo la cartella.");
+        self.ricorda_accesa();
+        self.stato_testo = match self.attive.len() {
+            1 => t("Accesa: guardo la cartella."),
+            n => tf("Accesa: guardo {0} cartelle.", &[&n]),
+        };
+        // il messaggio in basso non resta quello di prima
+        match self.tab.len() {
+            0 => f.stato(self.stato_testo.clone()),
+            n => f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&n])),
+        }
         f.ctx().request_repaint();
     }
 
-    /// Un controllo della cartella (`_tick` di Python). Mai un errore che ferma la finestra:
-    /// diventa il testo accanto ai tempi.
-    pub fn giro(&mut self, f: &mut Finestra) {
-        let Some(cfg) = self.cfg.clone() else { return };
-        if !self.attiva || f.occupato() {
+    /// Mette in lista (ad aspettare l'ok) i file che non ci sono gia'.
+    fn in_lista(&mut self, file: &[PathBuf], cfg: &Cfg) {
+        let Ok(mosse) = osserva::piano(file, cfg.regola, &cfg.destinazione) else { return };
+        for mossa in mosse {
+            self.aggiungi(mossa);
+        }
+    }
+
+    /// Una riga in lista, se il file c'e' e non c'e' gia'.
+    fn aggiungi(&mut self, (da, a): Mossa) {
+        if self.tab.righe.iter().any(|r| r.ogg.0 == da) {
             return;
         }
-        let pronti = osserva::passo(&cfg.cartella, &mut self.visti, self.adesso, cfg.stabile, false, &cfg.est[..]);
+        let Ok(md) = da.metadata() else { return };
+        let valori = vec![nome(&da), a.display().to_string(), analisi::misura(md.len() as f64)];
+        self.tab.aggiungi((da, a), valori, Come::default());
+    }
+
+    /// Con `nuova` accesa i file girerebbero in tondo fra le cartelle che spostano da sole?
+    fn in_tondo(&self, nuova: &Cfg) -> bool {
+        let dentro = |cartella: &Path, di: &Path| cartella.ancestors().any(|c| sposta::stessa_cartella(c, di));
+        let mut da_vedere = vec![nuova.destinazione.clone()];
+        let mut visti = vec![false; self.attive.len()];
+        while let Some(destinazione) = da_vedere.pop() {
+            for (i, a) in self.attive.iter().enumerate() {
+                if visti[i] || !a.cfg.auto || !dentro(&a.cfg.cartella, &destinazione) {
+                    continue;
+                }
+                visti[i] = true;
+                if dentro(&nuova.cartella, &a.cfg.destinazione) {
+                    return true;
+                }
+                da_vedere.push(a.cfg.destinazione.clone());
+            }
+        }
+        false
+    }
+
+    /// Un controllo di tutte le cartelle (`_tick` di Python).
+    pub fn giro(&mut self, f: &mut Finestra) {
+        for i in 0..self.attive.len() {
+            self.giro_di(i, f);
+        }
+    }
+
+    /// Un controllo di una cartella. Mai un errore che ferma la finestra: diventa il testo
+    /// accanto ai tempi.
+    fn giro_di(&mut self, i: usize, f: &mut Finestra) {
+        if f.occupato() {
+            return;
+        }
+        // spostato o cancellato da altri: via dalla lista
+        let prima = self.tab.len();
+        self.tab.togli(|m| !m.0.exists());
+        if self.tab.len() != prima {
+            self.ricorda_accesa();
+            f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
+        }
+        let adesso = self.adesso;
+        let Some(a) = self.attive.get_mut(i) else { return };
+        let cfg = a.cfg.clone();
+        let pronti = osserva::passo(&cfg.cartella, &mut a.visti, adesso, cfg.stabile, false, &cfg.est[..]);
         if pronti.is_empty() {
             return;
         }
         let primi = &pronti[..pronti.len().min(50)];
+        if !cfg.auto {
+            let prima = self.tab.len();
+            self.in_lista(primi, &cfg);
+            if self.tab.len() != prima {
+                self.ricorda_accesa();
+                f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
+            }
+            return;
+        }
         let mosse = match osserva::piano(primi, cfg.regola, &cfg.destinazione) {
             Ok(m) => m,
             Err(e) => {
@@ -195,33 +363,39 @@ impl Osserva {
         if mosse.is_empty() {
             return;
         }
-        if cfg.auto {
-            f.in_fondo::<Osserva, Esiti>(
-                &t("Sposta (cartella osservata)"),
-                true,
-                move |ferma, av| {
-                    let g = av.come_fn();
-                    Ok(sposta::esegui(&mosse, false, None, Some(ferma), Some(&g)))
-                },
-                |_, r, f| {
-                    let mut stato = tf("Osserva: spostati {0}.", &[&r.fatti]);
-                    if !r.errori.is_empty() {
-                        stato.push_str(&tf(" Errori {0}.", &[&r.errori.len()]));
+        let scelta = cfg.uguali;
+        f.in_fondo::<Osserva, (Esiti, Vec<PathBuf>)>(
+            &t("Sposta (cartella osservata)"),
+            true,
+            move |ferma, av| {
+                let g = av.come_fn();
+                let doppi = if scelta == Uguali::Affianca { Vec::new() } else { sposta::identici(&mosse, Some(ferma)) };
+                let lasciati: Vec<PathBuf> = if scelta == Uguali::Lascia {
+                    doppi.iter().filter_map(|&i| mosse.get(i).map(|m| m.0.clone())).collect()
+                } else {
+                    Vec::new()
+                };
+                let (mosse, sostituire) = sposta::con_uguali(mosse, &doppi, scelta);
+                let r = sposta::esegui_sostituendo(&mosse, &sostituire, false, None, Some(ferma), Some(&g));
+                Ok((r, lasciati))
+            },
+            |s, (r, lasciati), f| {
+                // quelli lasciati dove sono non si ripropongono
+                for p in &lasciati {
+                    let k = p.display().to_string();
+                    for a in &mut s.attive {
+                        if let Some(v) = a.visti.get_mut(&k) {
+                            v.gia = true;
+                        }
                     }
-                    f.stato(stato);
-                },
-            );
-            return;
-        }
-        for (da, a) in mosse {
-            if self.tab.righe.iter().any(|r| r.ogg.0 == da) {
-                continue;
-            }
-            let Ok(md) = da.metadata() else { continue };
-            let valori = vec![nome(&da), a.display().to_string(), analisi::misura(md.len() as f64)];
-            self.tab.aggiungi((da, a), valori, Come::default());
-        }
-        f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
+                }
+                let mut stato = tf("Osserva: spostati {0}.", &[&r.fatti]);
+                if !r.errori.is_empty() {
+                    stato.push_str(&tf(" Errori {0}.", &[&r.errori.len()]));
+                }
+                f.stato(stato);
+            },
+        );
     }
 
     /// «Sposta gli spuntati».
@@ -233,14 +407,15 @@ impl Osserva {
         if mosse.is_empty() {
             return;
         }
+        // le righe sono nate in momenti diversi: due non devono avere lo stesso posto
+        let mosse = sposta::piano(mosse);
         let fatte: Vec<PathBuf> = mosse.iter().map(|m| m.0.clone()).collect();
-        f.in_fondo::<Osserva, Esiti>(
+        uguali::esegui::<Osserva>(
+            f,
             &t("Sposta"),
-            true,
-            move |ferma, av| {
-                let g = av.come_fn();
-                Ok(sposta::esegui(&mosse, false, None, Some(ferma), Some(&g)))
-            },
+            mosse,
+            false,
+            None,
             move |s, r, f| {
                 let mut stato = tf("Spostati {0}.", &[&r.fatti]);
                 if !r.errori.is_empty() {
@@ -252,6 +427,7 @@ impl Osserva {
                     f.attenzione(&t("Osserva"), primi.join("\n"));
                 }
                 s.tab.togli(|m| fatte.contains(&m.0));
+                s.ricorda_accesa();
             },
         );
     }
@@ -281,16 +457,18 @@ impl Scheda for Osserva {
     }
 
     fn tic(&mut self, f: &mut Finestra) {
-        let (true, Some(quando), Some(cfg)) = (self.attiva, self.prossimo, self.cfg.as_ref()) else { return };
-        let ogni = Duration::from_secs_f64(cfg.ogni);
-        let ora = Instant::now();
-        if ora < quando {
-            f.ctx().request_repaint_after(quando - ora);
+        if !self.attiva {
             return;
         }
-        self.giro(f);
-        self.prossimo = Some(ora + ogni);
-        f.ctx().request_repaint_after(ogni);
+        // una cartella per passaggio: le altre scadute al prossimo
+        let ora = Instant::now();
+        if let Some(i) = self.attive.iter().position(|a| a.prossimo <= ora) {
+            self.attive[i].prossimo = ora + Duration::from_secs_f64(self.attive[i].cfg.ogni);
+            self.giro_di(i, f);
+        }
+        if let Some(quando) = self.attive.iter().map(|a| a.prossimo).min() {
+            f.ctx().request_repaint_after(quando.saturating_duration_since(ora));
+        }
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
@@ -302,6 +480,9 @@ impl Scheda for Osserva {
             self.campi.tendina(ui, "regola", "", 170.0);
             self.campi.campo(ui, "est", &t("solo estensioni"), 110.0);
             self.campi.tendina(ui, "modo", "", 280.0);
+            if self.campi.indice("modo") == 1 {
+                self.campi.tendina(ui, "uguali", &t("file identici"), 260.0);
+            }
         });
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Tempi"));
@@ -314,6 +495,20 @@ impl Scheda for Osserva {
             Some(0) => self.alterna(f),
             Some(1) => self.esegui(f),
             _ => {}
+        }
+        let mut spegni = None;
+        for (i, a) in self.attive.iter().enumerate() {
+            ui.horizontal_wrapped(|ui| {
+                if ui.add(Pulsante::new(t("Ferma"), p)).clicked() {
+                    spegni = Some(i);
+                }
+                let modo = t(MODI[usize::from(a.cfg.auto)]);
+                let testo = format!("{} → {} · {modo}", a.cfg.cartella.display(), a.cfg.destinazione.display());
+                ui.label(RichText::new(testo).color(p.tenue));
+            });
+        }
+        if let Some(i) = spegni {
+            self.ferma(i, f);
         }
         self.tab.disegna(ui, p, f);
     }

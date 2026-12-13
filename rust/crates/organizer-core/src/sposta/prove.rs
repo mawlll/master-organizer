@@ -114,3 +114,33 @@ fn test_togli_cartelle_vuote() {
     assert_eq!(togli_cartelle_vuote(&p.d), 3);
     assert!(p.d.join("d/pieno.txt").exists() && !p.d.join("a").exists());
 }
+
+#[test]
+fn file_identici_sostituisci_affianca_o_lascia() {
+    let p = Prova::nuova();
+    let prepara = || {
+        p.file("in/uguale.txt", "stesso");
+        p.file("in/diverso.txt", "nuovo");
+        p.file("fuori/uguale.txt", "stesso");
+        p.file("fuori/diverso.txt", "vecchio");
+        piano_raccogli::<&str>(&p.d.join("in"), &p.d.join("fuori"), &[], true)
+    };
+    let mosse = prepara();
+    let doppi = identici(&mosse, None);
+    assert_eq!(doppi.len(), 1);
+    assert_eq!(mosse[doppi[0]].0, p.d.join("in/uguale.txt"));
+    let (lasciato, _) = con_uguali(mosse.clone(), &doppi, Uguali::Lascia);
+    assert_eq!(lasciato.len(), 1);
+    let (affiancato, via) = con_uguali(mosse.clone(), &doppi, Uguali::Affianca);
+    assert_eq!((affiancato, via.len()), (mosse.clone(), 0));
+    let (piano, via) = con_uguali(mosse, &doppi, Uguali::Sostituisci);
+    let e = esegui_sostituendo(&piano, &via, false, None, None, None);
+    assert_eq!((e.fatti, e.errori.len()), (2, 0));
+    assert!(p.d.join("fuori/uguale.txt").is_file());
+    assert!(!p.d.join("fuori/uguale (2).txt").exists());
+    assert!(p.d.join("fuori/diverso (2).txt").is_file()); // diversi: mai sostituiti
+    assert!(p.cestino.join("uguale.txt").is_file());
+    // la copia sostituita ha il suo registro, oltre a quello dello spostamento
+    let nomi = p.nomi(Some(&p.dati.join("history")));
+    assert!(nomi.iter().any(|n| n.contains("cestino")), "{nomi:?}");
+}

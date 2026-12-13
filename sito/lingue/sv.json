@@ -316,7 +316,10 @@
   "don_copiato": "Kopierad"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identiska filer: finns samma fil redan i målmappen frågar Master Organizer om den ska ersättas eller båda behållas; den ersatta kopian läggs i Papperskorgen.",
+   "Bevakning: flera mappar samtidigt; väntande filer ligger kvar i listan även efter stopp och omstart; tomma filer (nedladdningar som inte börjat) räknas inte.",
+   "Nytt avsnitt Om programmet: webbplats, källkod, licenser för tredjepartsprogram och donationer.",
    "Hårdvaruövervakning: Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet.",
    "Program: Från början finns ett tjugotal vanliga program i den, inget förkryssat; <strong>Lägg till datorns program</strong> lägger till de som är installerade på datorn.",
    "Flytt av dator: <strong>Starta sökning</strong> visar datorns program: bara de förkryssade hamnar i filen.",
@@ -640,7 +643,7 @@
       "<strong>sortera efter tagningsdatum (År/Månad)</strong>: mappar som 2026/2026-12, efter datumet då fotot togs eller, om det saknas, ändringsdatumet."
      ],
      "<strong>även undermappar</strong> och <strong>bara filändelser (t.ex. pdf, epub)</strong> väljer filerna. <strong>kopiera i stället för att flytta</strong> lämnar originalen där de är.",
-     "Tryck på <strong>Förhandsgranskning</strong> för att se vart varje fil går, sedan <strong>Kör de markerade</strong>. Om målet redan har en fil med samma namn blir raden röd och filen kommer fram som ”namn (2)”: ingenting skrivs över. Mellan olika enheter kopieras filen först, kontrolleras, och först därefter tas originalet bort.",
+     "Tryck på <strong>Förhandsgranskning</strong> för att se vart varje fil går, sedan <strong>Kör de markerade</strong>. Om målet redan har en fil med samma namn blir raden röd och filen kommer fram som ”namn (2)”: ingenting skrivs över. Mellan olika enheter kopieras filen först, kontrolleras, och först därefter tas originalet bort. Är en fil identisk (byte för byte) med den som redan finns väljer du före flytten <strong>Ersätt</strong> (den gamla kopian läggs i Papperskorgen) eller <strong>Behåll båda</strong>.",
      "Flyttningar kan ångras från Loggen; kopior kan inte det (originalen blev kvar där de var).",
      "<strong>ta bort mappar som blivit tomma</strong> gäller bara vid flytt: till sist tar den bort alla tomma undermappar i mappen <strong>Från</strong>, även de som redan var tomma innan. Tomma mappar tas bort direkt, de går inte via Papperskorgen."
     ]
@@ -768,8 +771,8 @@
       "<strong>avisera mig och vänta på mitt ok</strong>: nya filer samlas i tabellen och du flyttar dem själv med <strong>Flytta de markerade</strong>;",
       "<strong>flyttar själv (kan ångras från Loggen)</strong>: varje ny fil flyttas utan att fråga. Vid start ber programmet om bekräftelse."
      ],
-     "<strong>Starta / Stoppa</strong> slår på och av bevakningen. <strong>kontrollera var (s)</strong> är hur många sekunder som går mellan varje titt i mappen (10 som standard). <strong>filen oförändrad sedan (s)</strong> är hur många sekunder en fil måste förbli oförändrad innan den räknas som färdig (10 som standard); på Windows får den dessutom inte vara öppen för skrivning i ett annat program.",
-     "Det som utelämnas: filer som redan fanns när du slog på bevakningen, undermappar, pågående nedladdningar (.part, .crdownload, .tmp och liknande), filer som börjar med ”~$” eller med en punkt, länkar och, på Windows, dolda filer eller systemfiler. Högst 50 filer per varv. Om namnet redan är upptaget kommer filen fram som ”namn (2)”.",
+     "<strong>Starta / Stoppa</strong> slår på och av bevakningen. <strong>kontrollera var (s)</strong> är hur många sekunder som går mellan varje titt i mappen (10 som standard). <strong>filen oförändrad sedan (s)</strong> är hur många sekunder en fil måste förbli oförändrad innan den räknas som färdig (10 som standard); på Windows får den dessutom inte vara öppen för skrivning i ett annat program. Flera mappar kan bevakas samtidigt: byt mappen som bevakas och tryck igen; var och en har sin egen knapp <strong>Stoppa</strong>.",
+     "Det som utelämnas: filer som redan fanns när du slog på bevakningen, undermappar, pågående nedladdningar (.part, .crdownload, .tmp och liknande), filer som börjar med ”~$” eller med en punkt, länkar och, på Windows, dolda filer eller systemfiler. Högst 50 filer per varv. Om namnet redan är upptaget kommer filen fram som ”namn (2)”. Även tomma filer lämnas utanför. För filer identiska med dem i målmappen väljer du vid automatisk flytt i förväg under <strong>identiska filer</strong>; annars frågar programmet i stunden.",
      "Bevakningen fungerar bara medan Master Organizer är öppet (även om du använder en annan sektion). När programmet är stängt händer ingenting: för kontroller med programmet stängt finns Schemalägg."
     ]
    ],

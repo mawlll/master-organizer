@@ -316,7 +316,10 @@
   "don_copiato": "Skopiowano"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identyczne pliki: jeśli ten sam plik jest już w miejscu docelowym, Master Organizer pyta, czy go zastąpić, czy zachować oba; zastąpiona kopia trafia do Kosza.",
+   "Obserwowanie: kilka folderów naraz; oczekujące pliki zostają na liście także po zatrzymaniu i ponownym uruchomieniu; puste pliki (jeszcze nierozpoczęte pobrania) nie są liczone.",
+   "Nowa sekcja O programie: strona, kod źródłowy, licencje programów innych firm i darowizny.",
    "Monitor sprzętu: Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie.",
    "Programy: Na początku zawiera około dwudziestu popularnych programów, żaden nie jest zaznaczony; <strong>Dodaj te z tego komputera</strong> dodaje te zainstalowane na komputerze.",
    "Przeprowadzka PC: <strong>Rozpocznij wyszukiwanie</strong> pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.",
@@ -640,7 +643,7 @@
       "<strong>sortuj według daty wykonania (Rok/Miesiąc)</strong>: foldery takie jak 2026/2026-12, według daty wykonania zdjęcia albo, jeśli jej brak, daty modyfikacji."
      ],
      "<strong>także podfoldery</strong> i <strong>tylko rozszerzenia (np. pdf, epub)</strong> wybierają pliki. <strong>kopiuj zamiast przenosić</strong> zostawia oryginały tam, gdzie są.",
-     "Naciśnij <strong>Podgląd</strong>, aby zobaczyć, dokąd trafi każdy plik, a potem <strong>Wykonaj dla zaznaczonych</strong>. Jeśli w miejscu docelowym jest już plik o tej samej nazwie, wiersz jest czerwony, a plik trafi tam jako „nazwa (2)”: nic nie jest nadpisywane. Między różnymi dyskami plik jest najpierw kopiowany, sprawdzany i dopiero potem oryginał jest usuwany.",
+     "Naciśnij <strong>Podgląd</strong>, aby zobaczyć, dokąd trafi każdy plik, a potem <strong>Wykonaj dla zaznaczonych</strong>. Jeśli w miejscu docelowym jest już plik o tej samej nazwie, wiersz jest czerwony, a plik trafi tam jako „nazwa (2)”: nic nie jest nadpisywane. Między różnymi dyskami plik jest najpierw kopiowany, sprawdzany i dopiero potem oryginał jest usuwany. Jeśli plik jest identyczny (bajt w bajt) z już istniejącym, przed przeniesieniem wybierasz <strong>Zastąp</strong> (stara kopia trafia do Kosza) albo <strong>Zachowaj oba</strong>.",
      "Przeniesienia można cofnąć z Dziennika; kopii nie (oryginały zostały tam, gdzie były).",
      "<strong>usuń pozostałe puste foldery</strong> działa tylko przy przenoszeniu: na końcu usuwa wszystkie puste podfoldery wewnątrz folderu <strong>Od</strong>, także te, które były puste już wcześniej. Puste foldery są usuwane bezpośrednio, nie przechodzą przez Kosz."
     ]
@@ -768,8 +771,8 @@
       "<strong>powiadom mnie i czekaj na moją zgodę</strong>: nowe pliki gromadzą się w tabeli, a ty przenosisz je sam przyciskiem <strong>Przenieś zaznaczone</strong>;",
       "<strong>przenosi sam (można cofnąć z Dziennika)</strong>: każdy nowy plik jest przenoszony bez pytania. Przy uruchamianiu program prosi o potwierdzenie."
      ],
-     "<strong>Start / Stop</strong> włącza i wyłącza obserwowanie. <strong>sprawdzaj co (s)</strong> to liczba sekund między kolejnymi sprawdzeniami folderu (domyślnie 10). <strong>plik nieruszany od (s)</strong> to liczba sekund, przez które plik musi pozostać niezmieniony, zanim zostanie uznany za gotowy (domyślnie 10); w Windows nie może też być otwarty do zapisu przez inny program.",
-     "Co jest pomijane: pliki, które już były w folderze, gdy włączasz obserwowanie, podfoldery, trwające pobierania (.part, .crdownload, .tmp i podobne), pliki zaczynające się od „~$” lub od kropki, dowiązania oraz, w Windows, pliki ukryte lub systemowe. Najwyżej 50 plików na jeden przebieg. Jeśli nazwa jest już zajęta, plik trafia jako „nazwa (2)”.",
+     "<strong>Start / Stop</strong> włącza i wyłącza obserwowanie. <strong>sprawdzaj co (s)</strong> to liczba sekund między kolejnymi sprawdzeniami folderu (domyślnie 10). <strong>plik nieruszany od (s)</strong> to liczba sekund, przez które plik musi pozostać niezmieniony, zanim zostanie uznany za gotowy (domyślnie 10); w Windows nie może też być otwarty do zapisu przez inny program. Można obserwować kilka folderów naraz: zmień obserwowany folder i naciśnij ponownie; każdy ma swój przycisk <strong>Stop</strong>.",
+     "Co jest pomijane: pliki, które już były w folderze, gdy włączasz obserwowanie, podfoldery, trwające pobierania (.part, .crdownload, .tmp i podobne), pliki zaczynające się od „~$” lub od kropki, dowiązania oraz, w Windows, pliki ukryte lub systemowe. Najwyżej 50 plików na jeden przebieg. Jeśli nazwa jest już zajęta, plik trafia jako „nazwa (2)”. Puste pliki też są pomijane. Dla plików identycznych z tymi w miejscu docelowym przy automatycznym przenoszeniu wybierasz wcześniej w polu <strong>identyczne pliki</strong>; w przeciwnym razie pyta w danej chwili.",
      "Obserwowanie działa tylko wtedy, gdy Master Organizer jest otwarty (nawet jeśli korzystasz z innej sekcji). Przy zamkniętym programie nic się nie dzieje: do kontroli przy zamkniętym programie służy sekcja Zaplanuj."
     ]
    ],

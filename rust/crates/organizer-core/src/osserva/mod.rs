@@ -122,8 +122,15 @@ pub fn passo<S: AsRef<str>>(
     let mut visti = HashSet::new();
     for p in candidati(cartella, estensioni) {
         let k = p.display().to_string();
+        let Ok(md) = fs::metadata(&p) else {
+            visti.insert(k);
+            continue;
+        };
+        // vuoto = download non ancora partito o segnaposto: non conta, nemmeno fra i «già presenti»
+        if md.len() == 0 {
+            continue;
+        }
         visti.insert(k.clone());
-        let Ok(md) = fs::metadata(&p) else { continue };
         let ns = md
             .modified()
             .ok()

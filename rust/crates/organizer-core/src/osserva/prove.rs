@@ -17,11 +17,11 @@ fn giro(d: &Path, stato: &mut Stato, adesso: f64, stabile: f64) -> Vec<PathBuf> 
 #[test]
 fn test_baseline_poi_nuovo_e_stabile() {
     let p = Prova::nuova();
-    p.file("vecchio.pdf", "");
+    p.file("vecchio.pdf", "x");
     let mut stato = Stato::new();
     assert!(passo(&p.d, &mut stato, Some(100.0), 10.0, true, TUTTE).is_empty());
     assert!(giro(&p.d, &mut stato, 200.0, 10.0).is_empty()); // il vecchio non conta mai
-    let nuovo = p.file("nuovo.pdf", "");
+    let nuovo = p.file("nuovo.pdf", "x");
     assert!(giro(&p.d, &mut stato, 300.0, 10.0).is_empty()); // appena visto
     assert!(giro(&p.d, &mut stato, 305.0, 10.0).is_empty()); // fermo da 5 s: presto
     assert_eq!(giro(&p.d, &mut stato, 311.0, 10.0), [nuovo]); // fermo da 11 s
@@ -45,9 +45,9 @@ fn test_temporanei_e_nascosti_mai() {
     let mut stato = Stato::new();
     passo(&p.d, &mut stato, Some(0.0), 0.0, true, TUTTE);
     for n in ["a.crdownload", "b.part", "~$c.docx", ".nascosto", "d.tmp"] {
-        p.file(n, "");
+        p.file(n, "x");
     }
-    let ok = p.file("e.txt", "");
+    let ok = p.file("e.txt", "x");
     giro(&p.d, &mut stato, 10.0, 0.0);
     assert_eq!(giro(&p.d, &mut stato, 20.0, 0.0), [ok]);
 }
@@ -57,9 +57,9 @@ fn test_cartelle_e_filtro_estensioni() {
     let p = Prova::nuova();
     let mut stato = Stato::new();
     passo(&p.d, &mut stato, Some(0.0), 0.0, true, PDF);
-    p.file("sotto/x.pdf", "");
-    p.file("a.txt", "");
-    let b = p.file("b.pdf", "");
+    p.file("sotto/x.pdf", "x");
+    p.file("a.txt", "x");
+    let b = p.file("b.pdf", "x");
     passo(&p.d, &mut stato, Some(10.0), 0.0, false, PDF);
     assert_eq!(passo(&p.d, &mut stato, Some(20.0), 0.0, false, PDF), [b]);
 }
@@ -69,7 +69,7 @@ fn test_file_sparito_si_dimentica() {
     let p = Prova::nuova();
     let mut stato = Stato::new();
     passo(&p.d, &mut stato, Some(0.0), 0.0, true, TUTTE);
-    let f = p.file("a.txt", "");
+    let f = p.file("a.txt", "x");
     giro(&p.d, &mut stato, 1.0, 0.0);
     fs::remove_file(f).unwrap();
     giro(&p.d, &mut stato, 2.0, 0.0);
@@ -79,8 +79,8 @@ fn test_file_sparito_si_dimentica() {
 #[test]
 fn test_piano_regole_senza_sovrascrivere() {
     let p = Prova::nuova();
-    let a = p.file("Foto.JPG", "");
-    let b = p.file("zeta.pdf", "");
+    let a = p.file("Foto.JPG", "x");
+    let b = p.file("zeta.pdf", "x");
     let dest = p.t.join("ordinati");
     fs::create_dir_all(dest.join("PDF")).unwrap();
     fs::write(dest.join("PDF/zeta.pdf"), "").unwrap(); // c'e' gia': nome (2)
@@ -118,8 +118,8 @@ fn test_osserva_cartella_scritta_in_due_modi_non_rinomina() {
 #[test]
 fn test_osserva_una_data_impossibile_non_ferma_gli_altri() {
     let p = Prova::nuova();
-    let buono = p.file("in/buono.txt", "");
-    let storto = p.file("in/storto.txt", "");
+    let buono = p.file("in/buono.txt", "x");
+    let storto = p.file("in/storto.txt", "x");
     let finto: DataImpossibile = Arc::new(|q: &Path| nome(q) == "storto.txt");
     p.innesta("sposta.data_impossibile", finto);
     let mosse = piano(&[buono, storto], "data", &p.d.join("fuori")).unwrap();

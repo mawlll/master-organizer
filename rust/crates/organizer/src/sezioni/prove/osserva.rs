@@ -147,3 +147,94 @@ fn il_controllo_gira_anche_a_sezione_nascosta() {
     }
     assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 1);
 }
+
+#[test]
+fn riavviando_i_file_in_attesa_restano_e_gli_zero_byte_non_contano() {
+    let p = Prova::nuova();
+    p.file("in/.keep", "");
+    p.file("in/vuoto.pdf", "");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    premi(&mut h, &t("Avvia / Ferma"));
+    p.file("in/nuovo.pdf", "n");
+    due_giri(&mut h);
+    assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 1);
+    premi(&mut h, &t("Avvia / Ferma")); // ferma
+    premi(&mut h, &t("Avvia / Ferma")); // riavvia
+    assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 1);
+    assert_eq!(banco::stato(&mut h).trim_end(), tf("Osserva: {0} file in attesa del tuo ok.", &[&1]));
+    // il vuoto, riempito, e' un file nuovo
+    p.file("in/vuoto.pdf", "adesso c'e'");
+    banco::sezione::<Osserva>(&mut h).adesso = Some(ORA + 200.0);
+    banco::usa::<Osserva, _>(&mut h, |s, f| s.giro(f));
+    banco::sezione::<Osserva>(&mut h).adesso = Some(ORA + 300.0);
+    banco::usa::<Osserva, _>(&mut h, |s, f| s.giro(f));
+    assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 2);
+    // anche dopo la chiusura del programma: i file in attesa tornano in lista
+    let mut h2 = banco::apri("Osserva");
+    banco::usa::<Osserva, _>(&mut h2, |s, f| s.riaccendi(f));
+    assert_eq!(banco::sezione::<Osserva>(&mut h2).tab.len(), 2);
+    assert!(banco::sezione::<Osserva>(&mut h2).attiva);
+}
+
+#[test]
+fn due_cartelle_insieme() {
+    let p = Prova::nuova();
+    p.file("in/.keep", "");
+    p.file("altra/.keep", "");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    premi(&mut h, &t("Avvia / Ferma"));
+    banco::sezione::<Osserva>(&mut h).campi.metti_testo("cartella", &p.d.join("altra").display().to_string());
+    premi(&mut h, &t("Avvia / Ferma"));
+    assert_eq!(banco::sezione::<Osserva>(&mut h).stato_testo, tf("Accesa: guardo {0} cartelle.", &[&2]));
+    p.file("in/uno.pdf", "1");
+    p.file("altra/due.pdf", "2");
+    due_giri(&mut h);
+    assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 2);
+    premi(&mut h, &t("Avvia / Ferma")); // ferma solo quella scritta nel campo
+    assert!(banco::sezione::<Osserva>(&mut h).attiva);
+    assert_eq!(banco::sezione::<Osserva>(&mut h).stato_testo, t("Accesa: guardo la cartella."));
+}
+
+#[test]
+fn mai_in_tondo_fra_due_cartelle_che_spostano_da_sole() {
+    let p = Prova::nuova();
+    p.file("in/.keep", "");
+    p.file("fuori/.keep", "");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    banco::sezione::<Osserva>(&mut h).campi.metti_indice("modo", 1);
+    premi(&mut h, &t("Avvia / Ferma"));
+    banco::si(&mut h);
+    let s = banco::sezione::<Osserva>(&mut h);
+    s.campi.metti_testo("cartella", &p.d.join("fuori").display().to_string());
+    s.campi.metti_testo("destinazione", &p.d.join("in").display().to_string());
+    premi(&mut h, &t("Avvia / Ferma"));
+    assert!(banco::messaggio(&mut h).is_some_and(|m| m.contains(&t(
+        "Così i file girerebbero in tondo fra le cartelle osservate: scegli un'altra destinazione."
+    ))));
+}
+
+#[test]
+fn file_identici_al_mio_ok_chiede_cosa_fare() {
+    let p = Prova::nuova();
+    p.file("in/.keep", "");
+    p.file("fuori/PDF/a.pdf", "stesso");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    premi(&mut h, &t("Avvia / Ferma"));
+    p.file("in/a.pdf", "stesso");
+    due_giri(&mut h);
+    premi(&mut h, &t("Sposta gli spuntati"));
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).is_some());
+    premi(&mut h, &t("Annulla e chiudi"));
+    assert!(p.d.join("in/a.pdf").is_file()); // annullato: non si muove niente
+    premi(&mut h, &t("Sposta gli spuntati"));
+    aspetta(&mut h);
+    premi(&mut h, &t("Affianca"));
+    aspetta(&mut h);
+    assert!(p.d.join("fuori/PDF/a (2).pdf").is_file());
+    assert!(!p.d.join("in/a.pdf").exists());
+}

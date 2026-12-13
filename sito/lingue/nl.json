@@ -316,7 +316,10 @@
   "don_copiato": "Gekopieerd"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identieke bestanden: staat hetzelfde bestand al in de doelmap, dan vraagt Master Organizer of je het wilt vervangen of beide bewaren; de vervangen kopie gaat naar de Prullenbak.",
+   "Bewaken: meerdere mappen tegelijk; wachtende bestanden blijven in de lijst, ook na stoppen en opnieuw starten; lege bestanden (nog niet begonnen downloads) tellen niet.",
+   "Nieuw onderdeel Over: website, broncode, licenties van programma's van derden en donaties.",
    "Hardwaremonitor: Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad.",
    "Programma's: In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; <strong>Die van deze pc toevoegen</strong> voegt de op de computer geïnstalleerde toe.",
    "Verhuizing pc: <strong>Zoeken starten</strong> toont de programma's van deze computer: alleen de aangevinkte komen in het bestand.",
@@ -640,7 +643,7 @@
       "<strong>sorteer op opnamedatum (Jaar/Maand)</strong>: mappen zoals 2026/2026-12, met de datum waarop de foto is gemaakt of, als die ontbreekt, de wijzigingsdatum."
      ],
      "<strong>ook submappen</strong> en <strong>alleen extensies (bijv. pdf, epub)</strong> kiezen de bestanden. <strong>kopiëren in plaats van verplaatsen</strong> laat de originelen staan waar ze zijn.",
-     "Druk op <strong>Voorvertoning</strong> om te zien waar elk bestand naartoe gaat, daarna op <strong>Aangevinkte uitvoeren</strong>. Als de bestemming al een bestand met dezelfde naam heeft, is de rij rood en komt het bestand aan als “naam (2)”: er wordt niets overschreven. Tussen verschillende schijven wordt het bestand eerst gekopieerd, gecontroleerd, en pas daarna wordt het origineel verwijderd.",
+     "Druk op <strong>Voorvertoning</strong> om te zien waar elk bestand naartoe gaat, daarna op <strong>Aangevinkte uitvoeren</strong>. Als de bestemming al een bestand met dezelfde naam heeft, is de rij rood en komt het bestand aan als “naam (2)”: er wordt niets overschreven. Tussen verschillende schijven wordt het bestand eerst gekopieerd, gecontroleerd, en pas daarna wordt het origineel verwijderd. Is een bestand byte voor byte identiek aan wat er al staat, dan kies je vóór het verplaatsen <strong>Vervangen</strong> (de oude kopie gaat naar de Prullenbak) of <strong>Beide bewaren</strong>.",
      "Verplaatsingen kunnen ongedaan worden gemaakt via het Logboek; kopieën niet (de originelen zijn gebleven waar ze waren).",
      "<strong>leeggebleven mappen weghalen</strong> geldt alleen bij verplaatsen: aan het eind verwijdert het alle lege submappen in de map <strong>Van</strong>, ook die al leeg waren. Lege mappen worden direct verwijderd, ze gaan niet via de Prullenbak."
     ]
@@ -768,8 +771,8 @@
       "<strong>waarschuw me en wacht op mijn akkoord</strong>: nieuwe bestanden stapelen zich op in de tabel en je verplaatst ze zelf met <strong>Aangevinkte verplaatsen</strong>;",
       "<strong>verplaatst zelf (ongedaan te maken via het Logboek)</strong>: elk nieuw bestand wordt verplaatst zonder te vragen. Bij het starten vraagt het programma om bevestiging."
      ],
-     "<strong>Starten / Stoppen</strong> zet het observeren aan en uit. <strong>controleer elke (s)</strong> is hoeveel seconden er tussen twee blikken op de map zitten (standaard 10). <strong>bestand ongewijzigd sinds (s)</strong> is hoeveel seconden een bestand ongewijzigd moet blijven voordat het als klaar geldt (standaard 10); op Windows mag het ook niet door een ander programma open staan om te schrijven.",
-     "Wat buiten beschouwing blijft: bestanden die er al waren toen je het observeren aanzette, submappen, downloads die bezig zijn (.part, .crdownload, .tmp en dergelijke), bestanden die beginnen met “~$” of met een punt, koppelingen en, op Windows, verborgen bestanden of systeembestanden. Hooguit 50 bestanden per ronde. Als de naam al in gebruik is, komt het bestand aan als “naam (2)”.",
+     "<strong>Starten / Stoppen</strong> zet het observeren aan en uit. <strong>controleer elke (s)</strong> is hoeveel seconden er tussen twee blikken op de map zitten (standaard 10). <strong>bestand ongewijzigd sinds (s)</strong> is hoeveel seconden een bestand ongewijzigd moet blijven voordat het als klaar geldt (standaard 10); op Windows mag het ook niet door een ander programma open staan om te schrijven. Je kunt meerdere mappen tegelijk bewaken: wijzig de te bewaken map en druk opnieuw; elke map heeft zijn eigen knop <strong>Stoppen</strong>.",
+     "Wat buiten beschouwing blijft: bestanden die er al waren toen je het observeren aanzette, submappen, downloads die bezig zijn (.part, .crdownload, .tmp en dergelijke), bestanden die beginnen met “~$” of met een punt, koppelingen en, op Windows, verborgen bestanden of systeembestanden. Hooguit 50 bestanden per ronde. Als de naam al in gebruik is, komt het bestand aan als “naam (2)”. Ook lege bestanden blijven buiten beschouwing. Voor bestanden die identiek zijn aan die in de doelmap kies je bij automatisch verplaatsen vooraf bij <strong>identieke bestanden</strong>; anders wordt het op dat moment gevraagd.",
      "Het observeren werkt alleen zolang Master Organizer open is (ook als je een andere sectie gebruikt). Met het programma dicht gebeurt er niets: voor controles met het programma dicht is er Plannen."
     ]
    ],

@@ -316,7 +316,10 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identiški failai: jei toks pat failas jau yra paskirties vietoje, Master Organizer paklausia, ar jį pakeisti, ar palikti abu; pakeista kopija keliauja į Šiukšlinę.",
+   "Stebėjimas: keli aplankai vienu metu; laukiantys failai lieka sąraše net sustabdžius ir paleidus iš naujo; tušti failai (dar nepradėti atsisiuntimai) neskaičiuojami.",
+   "Naujas skyrius Apie: svetainė, pirminis kodas, trečiųjų šalių programų licencijos ir parama.",
    "Aparatinės įrangos stebėjimas: Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje.",
    "Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; <strong>Pridėti šio kompiuterio programas</strong> prideda kompiuteryje įdiegtas.",
    "Kompiuterio perkėlimas: <strong>Pradėti paiešką</strong> parodo šio kompiuterio programas: į failą patenka tik pažymėtos.",
@@ -640,7 +643,7 @@
       "<strong>rūšiuoti pagal nuotraukos datą (Metai/Mėnuo)</strong>: aplankai, pavyzdžiui, 2026/2026-12, pagal nuotraukos padarymo datą arba, jei jos nėra, pakeitimo datą."
      ],
      "<strong>taip pat poaplankiai</strong> ir <strong>tik plėtiniai (pvz. pdf, epub)</strong> parenka failus. <strong>kopijuoti vietoj perkėlimo</strong> palieka originalus vietoje.",
-     "Paspauskite <strong>Peržiūra</strong>, kad pamatytumėte, kur keliauja kiekvienas failas, tada <strong>Vykdyti pažymėtus</strong>. Jei paskirties vietoje jau yra failas tuo pačiu pavadinimu, eilutė raudona, o failas atkeliaus kaip „pavadinimas (2)“: niekas neperrašoma. Tarp skirtingų diskų failas pirmiausia nukopijuojamas, patikrinamas ir tik tada pašalinamas originalas.",
+     "Paspauskite <strong>Peržiūra</strong>, kad pamatytumėte, kur keliauja kiekvienas failas, tada <strong>Vykdyti pažymėtus</strong>. Jei paskirties vietoje jau yra failas tuo pačiu pavadinimu, eilutė raudona, o failas atkeliaus kaip „pavadinimas (2)“: niekas neperrašoma. Tarp skirtingų diskų failas pirmiausia nukopijuojamas, patikrinamas ir tik tada pašalinamas originalas. Jei failas baitas į baitą sutampa su esančiu, prieš perkeldami pasirenkate <strong>Pakeisti</strong> (sena kopija keliauja į Šiukšlinę) arba <strong>Palikti abu</strong>.",
      "Perkėlimus galima atšaukti per Žurnalą; kopijų – ne (originalai liko savo vietose).",
      "<strong>pašalinti likusius tuščius aplankus</strong> taikoma tik perkeliant: pabaigoje pašalina visus tuščius poaplankius aplanke <strong>Nuo</strong>, įskaitant ir tuos, kurie buvo tušti jau anksčiau. Tušti aplankai šalinami tiesiogiai, jie nekeliauja per Šiukšlinę."
     ]
@@ -768,8 +771,8 @@
       "<strong>pranešti man ir laukti mano patvirtinimo</strong>: nauji failai kaupiasi lentelėje, o perkeliate juos patys su <strong>Perkelti pažymėtus</strong>;",
       "<strong>perkelia pats (atšaukiama per Žurnalą)</strong>: kiekvienas naujas failas perkeliamas neklausiant. Paleidžiant programa prašo patvirtinimo."
      ],
-     "<strong>Paleisti / Stabdyti</strong> įjungia ir išjungia stebėjimą. <strong>tikrinti kas (s)</strong> – kiek sekundžių praeina tarp aplanko patikrinimų (numatytai 10). <strong>failas nesikeičia nuo (s)</strong> – kiek sekundžių failas turi likti nepakitęs, kad būtų laikomas baigtu (numatytai 10); Windows sistemoje jis taip pat neturi būti atidarytas rašymui kitoje programoje.",
-     "Kas praleidžiama: failai, kurie jau buvo įjungiant stebėjimą, poaplankiai, vykstantys atsisiuntimai (.part, .crdownload, .tmp ir panašūs), failai, prasidedantys „~$“ arba tašku, nuorodos ir, Windows sistemoje, paslėpti ar sisteminiai failai. Daugiausia 50 failų per kartą. Jei pavadinimas jau užimtas, failas atkeliauja kaip „pavadinimas (2)“.",
+     "<strong>Paleisti / Stabdyti</strong> įjungia ir išjungia stebėjimą. <strong>tikrinti kas (s)</strong> – kiek sekundžių praeina tarp aplanko patikrinimų (numatytai 10). <strong>failas nesikeičia nuo (s)</strong> – kiek sekundžių failas turi likti nepakitęs, kad būtų laikomas baigtu (numatytai 10); Windows sistemoje jis taip pat neturi būti atidarytas rašymui kitoje programoje. Vienu metu galima stebėti kelis aplankus: pakeiskite stebimą aplanką ir paspauskite dar kartą; kiekvienas turi savo mygtuką <strong>Stabdyti</strong>.",
+     "Kas praleidžiama: failai, kurie jau buvo įjungiant stebėjimą, poaplankiai, vykstantys atsisiuntimai (.part, .crdownload, .tmp ir panašūs), failai, prasidedantys „~$“ arba tašku, nuorodos ir, Windows sistemoje, paslėpti ar sisteminiai failai. Daugiausia 50 failų per kartą. Jei pavadinimas jau užimtas, failas atkeliauja kaip „pavadinimas (2)“. Tušti failai taip pat praleidžiami. Dėl failų, identiškų esantiems paskirties vietoje, automatinio perkėlimo atveju pasirenkate iš anksto lauke <strong>identiški failai</strong>; kitaip paklausiama tuo metu.",
      "Stebėjimas veikia tik tol, kol Master Organizer atidaryta (net jei naudojatės kitu skyriumi). Kai programa uždaryta, nieko nevyksta: patikroms uždarius programą yra Planuoti."
     ]
    ],

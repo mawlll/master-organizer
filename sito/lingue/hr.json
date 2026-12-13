@@ -316,7 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
-  "0.17.0": [
+  "0.18.0": [
+   "Identične datoteke: ako je ista datoteka već na odredištu, Master Organizer pita treba li je zamijeniti ili zadržati obje; zamijenjena kopija ide u Koš za smeće.",
+   "Praćenje: više mapa odjednom; datoteke na čekanju ostaju na popisu i nakon zaustavljanja i ponovnog pokretanja; prazne datoteke (još nezapočeta preuzimanja) ne računaju se.",
+   "Novi odjeljak O programu: web-mjesto, izvorni kod, licence programa trećih strana i donacije.",
    "Nadzor hardvera: Procesor, memorija, grafička kartica, diskovi i mreža uživo, i u widgetu na radnoj površini.",
    "Programi: Na početku sadrži dvadesetak uobičajenih programa, nijedan označen; <strong>Dodaj one s ovog računala</strong> dodaje one instalirane na računalu.",
    "Selidba računala: <strong>Pokreni pretragu</strong> prikazuje programe s ovog računala: u datoteku idu samo oni koje ostavite označene.",
@@ -640,7 +643,7 @@
       "<strong>razvrstaj po datumu snimanja (Godina/Mjesec)</strong>: mape poput 2026/2026-12, prema datumu snimanja fotografije ili, ako ga nema, prema datumu izmjene."
      ],
      "<strong>i podmape</strong> i <strong>samo ekstenzije (npr. pdf, epub)</strong> biraju datoteke. <strong>kopiraj umjesto premještanja</strong> ostavlja originale gdje jesu.",
-     "Pritisnite <strong>Pregled</strong> da vidite kamo ide svaka datoteka, zatim <strong>Izvrši označene</strong>. Ako na odredištu već postoji datoteka istog naziva, redak je crven, a datoteka će stići kao „naziv (2)”: ništa se ne prepisuje. Između različitih diskova datoteka se najprije kopira, provjeri, i tek tada se original uklanja.",
+     "Pritisnite <strong>Pregled</strong> da vidite kamo ide svaka datoteka, zatim <strong>Izvrši označene</strong>. Ako na odredištu već postoji datoteka istog naziva, redak je crven, a datoteka će stići kao „naziv (2)”: ništa se ne prepisuje. Između različitih diskova datoteka se najprije kopira, provjeri, i tek tada se original uklanja. Ako je datoteka bajt po bajt jednaka postojećoj, prije premještanja birate <strong>Zamijeni</strong> (stara kopija ide u Koš) ili <strong>Zadrži oboje</strong>.",
      "Premještanja se mogu poništiti iz Dnevnika; kopiranja ne (originali su ostali gdje su bili).",
      "<strong>ukloni preostale prazne mape</strong> vrijedi samo pri premještanju: na kraju uklanja sve prazne podmape unutar mape <strong>Od</strong>, uključujući one koje su bile prazne i prije. Prazne mape uklanjaju se izravno, ne prolaze kroz koš za smeće."
     ]
@@ -768,8 +771,8 @@
       "<strong>obavijesti me i čekaj moj ok</strong>: nove datoteke skupljaju se u tablici, a premještate ih sami gumbom <strong>Premjesti označene</strong>;",
       "<strong>premješta samo (poništava se iz Dnevnika)</strong>: svaka nova datoteka premješta se bez pitanja. Pri pokretanju program traži potvrdu."
      ],
-     "<strong>Pokreni / Zaustavi</strong> uključuje i isključuje praćenje. <strong>provjeravaj svakih (s)</strong> je broj sekundi između dva pogleda na mapu (prema zadanim postavkama 10). <strong>datoteka nepromijenjena od (s)</strong> je broj sekundi koliko datoteka mora ostati nepromijenjena da bi se smatrala gotovom (prema zadanim postavkama 10); na Windowsu je osim toga ne smije držati otvorenom za pisanje neki drugi program.",
-     "Što se izostavlja: datoteke koje su već bile tamo kad uključite praćenje, podmape, preuzimanja u tijeku (.part, .crdownload, .tmp i slično), datoteke koje počinju s „~$” ili točkom, poveznice i, na Windowsu, skrivene ili sistemske datoteke. Najviše 50 datoteka po krugu. Ako je naziv već zauzet, datoteka stiže kao „naziv (2)”.",
+     "<strong>Pokreni / Zaustavi</strong> uključuje i isključuje praćenje. <strong>provjeravaj svakih (s)</strong> je broj sekundi između dva pogleda na mapu (prema zadanim postavkama 10). <strong>datoteka nepromijenjena od (s)</strong> je broj sekundi koliko datoteka mora ostati nepromijenjena da bi se smatrala gotovom (prema zadanim postavkama 10); na Windowsu je osim toga ne smije držati otvorenom za pisanje neki drugi program. Može se pratiti više mapa odjednom: promijenite praćenu mapu i pritisnite ponovno; svaka ima svoj gumb <strong>Zaustavi</strong>.",
+     "Što se izostavlja: datoteke koje su već bile tamo kad uključite praćenje, podmape, preuzimanja u tijeku (.part, .crdownload, .tmp i slično), datoteke koje počinju s „~$” ili točkom, poveznice i, na Windowsu, skrivene ili sistemske datoteke. Najviše 50 datoteka po krugu. Ako je naziv već zauzet, datoteka stiže kao „naziv (2)”. Izostavljaju se i prazne datoteke. Za datoteke identične onima na odredištu pri automatskom premještanju birate unaprijed u <strong>identične datoteke</strong>; inače pita u tom trenutku.",
      "Praćenje radi samo dok je Master Organizer otvoren (čak i ako koristite drugi odjeljak). Kad je program zatvoren, ništa se ne događa: za provjere dok je program zatvoren postoji Planiraj."
     ]
    ],

@@ -186,7 +186,7 @@ impl Scheda for Pianifica {
         self.campi.cartella(ui, p, "cartella", &t("Cartella"));
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Quando"));
-            self.campi.campo(ui, "ora", &t("ogni giorno alle"), 50.0);
+            self.campi.campo(ui, "ora", &t("ogni giorno alle"), 70.0);
             ui.label(
                 RichText::new(t(
                     "Solo anteprima: la pianificazione non cancella e non sposta mai. Per agire apri la scheda e conferma.",

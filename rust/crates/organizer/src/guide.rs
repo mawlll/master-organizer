@@ -44,6 +44,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Sposta programmi", segna("Porta un programma su un altro disco senza reinstallarlo, solo se si può fare senza rischi, e lo rimette dov'era.")),
     ("Trasloco PC", segna("Salva l'elenco dei tuoi programmi e li reinstalla tutti insieme sul computer nuovo.")),
     ("Registro", segna("L'elenco di tutto quello che Organizer ha fatto sui tuoi file, con la possibilità di annullare.")),
+    ("Informazioni", segna("Cos'è il programma, sito e codice sorgente, licenze e donazioni.")),
     ("Impostazioni", segna("Lingua, aspetto, profili e avvisi. Qui scegli anche la grafica: vetro liquido, colori e chiaro o scuro.")),
 ];
 
