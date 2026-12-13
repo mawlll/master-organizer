@@ -324,7 +324,7 @@
       <ul><li>先预览：在你按下执行按钮并确认之前，不会改动任何东西；</li><li>绝不覆盖：如果名称已被占用，文件会变成“名称 (2)”；</li><li>移除的文件通常会进入系统回收站（Mac 上为访达的废纸篓，Linux 上为桌面环境的回收站），也可以通过日志从中恢复文件。有<strong>永久删除已勾选项</strong>按钮的地方，文件不经过回收站，无法恢复，即使从日志中也不行；</li><li>重命名、移动和标签可以在日志中撤销。</li></ul>
       <p>程序数据的存放位置（设置、预设、配置文件、TMDB 密钥保存在 settings.json 文件中；日志在 history 文件夹中；还有计划的结果）：</p>
       <ul><li>Windows：%LOCALAPPDATA%\organizer；</li><li>Windows 便携版：.exe 文件旁边的 data 文件夹；</li><li>macOS：~/Library/Application Support/organizer；</li><li>Linux：~/.local/share/organizer（或 XDG_DATA_HOME 设置的文件夹）。</li></ul>
-      <p>隐私：没有账户，没有遥测。程序只在你要求时联网：用 winget、apt、dnf、zypper、pacman 或 Homebrew 安装，从 GitHub 下载 FFmpeg 和 ab-av1，以及“媒体”中的服务（TMDB、MusicBrainz、Cover Art Archive、Open Library、AniList），这些服务会收到所搜索的标题和你的 IP 地址。程序自己最多每天一次从 Master Organizer 网站读取最新版本号：网站会收到你的 IP 地址和你使用的版本。可以在“设置”中关闭此功能。</p>
+      <p>隐私：没有账户，没有遥测。程序只在你要求时联网：用 winget、apt、dnf、zypper、pacman 或 Homebrew 安装，从 GitHub 下载 FFmpeg 和 ab-av1，以及“媒体”中的服务（TMDB、MusicBrainz、Cover Art Archive、Open Library、AniList），这些服务会收到所搜索的标题和你的 IP 地址。程序自己每次启动时从 Master Organizer 网站读取最新版本号：网站会收到你的 IP 地址和你使用的版本。可以在“设置”中关闭此功能。</p>
       <p>速度测试（speed.cloudflare.com）、「可搜索 PDF」的语言包（GitHub）以及「音乐库」中年份和封面的查找（MusicBrainz 和 Cover Art Archive）也始终只在你要求时才联网：它们会收到你的 IP 地址。</p>
       <p>有新版本发布时，底部栏会出现“版本 … 可用”按钮。如果当前安装能够自行更新（Windows 安装程序或单文件、AppImage、Linux 单文件、.deb、Arch 或 .rpm 软件包、Mac 应用），程序会询问“现在下载并安装吗？”：选择“是”后，它会从本站下载文件，检查 SHA-256 校验值和数字签名（Ed25519，使用内置于程序中的公钥），如有任何一项不符，就会删除文件且不会打开。随后进行安装：Windows 安装程序会自行关闭并重新打开，单文件和 AppImage 会被替换，Linux 软件包会向系统请求密码（pkexec），Mac 应用会在“应用程序”中被替换。Docker 内没有更新功能：请拉取新的镜像。在不支持的情况下，它会显示 SHA-256 校验值并打开下载页面。</p>
       <p>Master Organizer 是自由软件（GPL-3.0-or-later），按原样提供，不提供任何担保。请备份重要文件，检查预览，并只对你有权管理的文件使用它。</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.18.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.18.1 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
