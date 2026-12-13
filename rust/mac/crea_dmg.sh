@@ -1,13 +1,20 @@
 #!/bin/sh
 # Organizer (Rust) per macOS: collaudi due volte, app firmata ad hoc, prova dell'app, .dmg.
 # Gira su un Mac (GitHub Actions: .github/workflows/macos-rust.yml), dalla radice del progetto.
+# Uso: sh rust/mac/crea_dmg.sh [arm64|x86_64]   (senza niente: quella di questo Mac; x86_64 su un
+# Mac Apple Silicon si compila li' e gira, collaudi compresi, sotto Rosetta)
 # Esce in rilascio/Master-Organizer-<versione>-macos-<arm64|x86_64>.dmg con la sua impronta SHA-256.
 set -eu
 RADICE=$(pwd)
 cd "$RADICE/rust"
 V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1 | tr -d '\r')
 [ -n "$V" ] || { echo "versione non trovata in rust/Cargo.toml"; exit 1; }
-ARCH=$(uname -m)                               # arm64 (Apple Silicon) o x86_64 (Intel)
+ARCH=${1:-$(uname -m)}                          # arm64 (Apple Silicon) o x86_64 (Intel)
+case "$ARCH" in
+  arm64) BERSAGLIO=aarch64-apple-darwin ;;
+  x86_64) BERSAGLIO=x86_64-apple-darwin ;;
+  *) echo "architettura sconosciuta: $ARCH"; exit 1 ;;
+esac
 export CARGO_TARGET_DIR="$RADICE/rust/target-mac"
 LAVORO=$(mktemp -d)
 trap 'rm -rf "$LAVORO"' EXIT
@@ -16,11 +23,12 @@ trap 'rm -rf "$LAVORO"' EXIT
 export ORGANIZER_SENZA_RETE=1
 for giro in 1 2; do
   echo "collaudi, giro $giro"
-  cargo test -q --locked -p organizer-core --features tutto
-  cargo test -q --locked -p organizer --lib
+  cargo test -q --locked --target "$BERSAGLIO" -p organizer-core --features tutto
+  cargo test -q --locked --target "$BERSAGLIO" -p organizer --lib
 done
-cargo build -q --release --locked -p organizer
-BIN="$CARGO_TARGET_DIR/release/organizer"
+cargo build -q --release --locked --target "$BERSAGLIO" -p organizer
+BIN="$CARGO_TARGET_DIR/$BERSAGLIO/release/organizer"
+[ "$(lipo -archs "$BIN")" = "$ARCH" ] || { echo "architettura del programma sbagliata: $(lipo -archs "$BIN")"; exit 1; }
 
 # icona dal PNG di sempre
 SET="$LAVORO/Organizer.iconset"
