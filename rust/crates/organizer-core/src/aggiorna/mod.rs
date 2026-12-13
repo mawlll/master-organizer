@@ -16,7 +16,11 @@ use crate::pacchetti_linux::{self, NOME_RPM_OK, combacia, nome_ok, nome_valido, 
 use crate::processo::{self, Opzioni};
 use crate::t;
 
+pub mod coda;
+#[cfg(windows)]
+pub mod console;
 pub mod installati;
+pub mod urgenza;
 
 /// Un aggiornamento disponibile: (nome, id, versione installata, versione disponibile).
 pub type Aggiornamento = (String, String, String, String);

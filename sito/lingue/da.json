@@ -125,6 +125,10 @@
     "Temperatur, slid, timer og fejl for hver disk, med en vurdering i almindelige ord, før den går i stykker."
    ],
    [
+    "Hardwareovervågning",
+    "Processor, hukommelse, grafikkort, diske og netværk i realtid, også i en widget på skrivebordet."
+   ],
+   [
     "Midlertidigt og cache",
     "Hvor meget plads midlertidige filer og browsercache fylder, og oprydning af det, du vælger."
    ],
@@ -139,6 +143,10 @@
    [
     "Flytning af pc",
     "Gemmer listen over installerede programmer og sætter dem alle på igen på den nye computer på én gang."
+   ],
+   [
+    "Flyt programmer",
+    "Flytter et program til et andet drev uden geninstallation, kun når det kan gøres uden risiko, og sætter det tilbage."
    ],
    [
     "Pc-specifikationer",
@@ -241,6 +249,7 @@
   "m_avv_t": "Ved første start kan macOS sige, at udvikleren ikke kan bekræftes.",
   "m_avv": "Det sker med apps, der ikke er signeret af Apple. Tjek, at SHA-256-fingeraftrykket svarer til det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åbn derefter Systemindstillinger, Anonymitet &amp; sikkerhed, og vælg »Åbn alligevel«.",
   "d_github": "Eller: hent fra GitHub",
+  "d_conto": "downloads i alt, alle versioner (vi tæller kun antallet, intet om hvem der henter)",
   "cap": [
    "Omdøb: otte fotos med rodede navne og ved siden af hvert det nye navn. Intet ændres, før du bekræfter.",
    "Disk: kortet over pladsen med en blok pr. fil efter dens størrelse og mappetræet nedenunder.",
@@ -295,6 +304,8 @@
    "Installerede programmer: Viser programmerne på din computer: opdater dem med en ny version, eller afinstaller dem, du ikke bruger.",
    "Låste filer: Siger, hvilket program der holder en fil åben, som ikke kan flyttes eller slettes, og beder det lukke.",
    "Flytning af pc: Gemmer listen over dine programmer og geninstallerer dem alle på én gang på den nye computer.",
+   "Flyt programmer: Flytter et program til et andet drev uden geninstallation, kun når det kan gøres uden risiko, og sætter det tilbage.",
+   "Hardwareovervågning: Processor, hukommelse, grafikkort, diske og netværk i realtid, også i en widget på skrivebordet.",
    "Log: Listen over alt, hvad Organizer har gjort ved dine filer, med mulighed for at fortryde.",
    "Indstillinger: Sprog, udseende, profiler og beskeder. Her vælger du også grafikken: flydende glas, farver og lys eller mørk."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopieret"
  },
  "novita": {
+  "0.17.0": [
+   "Hardwareovervågning: Processor, hukommelse, grafikkort, diske og netværk i realtid, også i en widget på skrivebordet.",
+   "Programmer: Fra starten rummer den omkring tyve almindelige programmer, ingen markeret; <strong>Tilføj dem fra denne pc</strong> tilføjer dem, der er installeret på computeren.",
+   "Flytning af pc: <strong>Start søgning</strong> viser computerens programmer: kun de markerede kommer med i filen.",
+   "Diskenes helbred: Temperatur, driftstimer og fejl læses også uden administratorrettigheder, når drevet oplyser dem.",
+   "Ny sektion Flyt programmer (Windows): flytter et program til et andet drev uden geninstallation, kun når det kan gøres uden risiko.",
+   "Opdateringer med winget og Homebrew uden sort vindue: en linje ved hvert program og knappen Stop.",
+   "Programnavne bliver røde eller orange, når en opdatering er vigtig eller har manglet i måneder.",
+   "I Indstillinger findes knappen ”Søg efter opdatering”; søgninger starter kun med ”Start søgning”, aldrig af sig selv."
+  ],
   "0.16.0": [
    "Tretten nye afsnit. Netværk: hvor meget du henter og sender lige nu, netværkskortenes data, tilsluttede programmer og hastighedstesten.",
    "Flytning af pc: gemmer programlisten og geninstallerer dem på den nye computer. Programmer ved start: hvad der starter af sig selv, til at slå fra og til.",
@@ -564,7 +585,7 @@
       "træk en mappe hen på vinduet (en fil tæller som sin mappe). Inde i en sektion går mappen til den sektion; fra Start går den til alle sektioner, og den første, Omdøb, åbner;",
       "på Windows: højreklik på en mappe i Stifinder, og vælg »Åbn med Master Organizer«, hvis du har slået det til i Indstillinger: vinduet åbner allerede på den mappe."
      ],
-     "Arbejdet følger altid samme mønster: først forhåndsvisning, derefter udførelse. Forhåndsvisningsknappen (<strong>Forhåndsvisning</strong>, <strong>Søg</strong>, <strong>Tjek</strong> afhængigt af sektionen) viser i en tabel, hvad der ville ske med hver fil, uden at røre noget. Kun det, der forbliver afkrydset, bliver udført. Rækker med et problem (navnet er optaget, filen kan ikke læses) forbliver låst, og kolonnen med noter siger hvorfor. Før programmet handler, beder det om bekræftelse.",
+     "Arbejdet følger altid samme mønster: først forhåndsvisning, derefter udførelse. Forhåndsvisningsknappen (<strong>Forhåndsvisning</strong>, <strong>Start søgning</strong> afhængigt af sektionen) viser i en tabel, hvad der ville ske med hver fil, uden at røre noget. Kun det, der forbliver afkrydset, bliver udført. Rækker med et problem (navnet er optaget, filen kan ikke læses) forbliver låst, og kolonnen med noter siger hvorfor. Før programmet handler, beder det om bekræftelse.",
      "Job kører i baggrunden: vinduet kan stadig bruges, og linjen nederst viser fremskridtet. <strong>Stop</strong> afbryder det aktuelle job. Det, der allerede er gjort, forbliver gjort og kommer i Loggen; resten røres ikke.",
      "Hvis et job varer mindst 20 sekunder, og vinduet imens ikke er i forgrunden, kan programmet sende en systemnotifikation, når det er færdigt. Notifikationen slås til i Indstillinger (den er slået fra som standard).",
      "Øverst til højre i hver sektion med felter er <strong>Forudindstillinger</strong>: <strong>Gem...</strong> husker sektionens værdier under et navn, når du vælger et navn i menuen, sættes de tilbage, <strong>Fjern</strong> sletter den valgte."
@@ -595,7 +616,7 @@
    [
     "Dubletter",
     [
-     "Finder dublerede filer og efterlader dig én kopi. Vælg <strong>Tilstand</strong>, og tryk på <strong>Søg</strong>: i hver gruppe er filen i grønt den, der bliver, de andre er afkrydset.",
+     "Finder dublerede filer og efterlader dig én kopi. Vælg <strong>Tilstand</strong>, og tryk på <strong>Start søgning</strong>: i hver gruppe er filen i grønt den, der bliver, de andre er afkrydset.",
      [
       "<strong>identisk indhold (sikkert)</strong>: filer, der er ens byte for byte, også med forskellige navne. Tomme filer (0 bytes) medregnes ikke.",
       "<strong>lignende navn: x (1), x_compressed</strong>: kopier som »x (1).pdf« eller »x_compressed.pdf« ved siden af »x.pdf«. Kopier med andet indhold rapporteres og røres ikke.",
@@ -633,7 +654,7 @@
       "<strong>filer ændret mellem to datoer</strong>: filer ændret mellem <strong>fra</strong> og <strong>til</strong> (dag/måned/år, begge datoer medregnet);",
       "<strong>tomme mapper</strong>: tomme mapper, også dem, der kun indeholder andre tomme mapper."
      ],
-     "Tryk på <strong>Forhåndsvisning</strong>: rækkerne kommer alle afkrydset; fjern afkrydsningen ved det, du vil beholde. Derefter <strong>Papirkurv for de afkrydsede</strong> (kan gendannes fra Loggen) eller <strong>Slet de afkrydsede permanent</strong> (kan ikke gendannes). En mappe, der imens ikke længere er tom, springes over."
+     "Tryk på <strong>Start søgning</strong>: rækkerne kommer alle afkrydset; fjern afkrydsningen ved det, du vil beholde. Derefter <strong>Papirkurv for de afkrydsede</strong> (kan gendannes fra Loggen) eller <strong>Slet de afkrydsede permanent</strong> (kan ikke gendannes). En mappe, der imens ikke længere er tom, springes over."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Kontrollerer, at filer ikke er beskadigede eller afkortede: PDF, EPUB, CBZ og ZIP, MOBI, AZW og AZW3, billeder i JPG, PNG, GIF og BMP. <strong>kun filendelser</strong> begrænser kontrollen til de typer.",
      "Den normale kontrol ser på starten og slutningen af filen og på arkivernes indeks. <strong>grundigt (læser alt, langsomt)</strong> læser alt: det verificerer arkivernes indhold og afkoder billederne.",
-     "Tryk på <strong>Tjek</strong>: filer med et problem vises i rødt med årsagen. Ingen er afkrydset: du bestemmer, hvad der skal fjernes, med <strong>Papirkurv for de afkrydsede</strong> eller <strong>Slet de afkrydsede permanent</strong>. En fil, som programmet ikke kan kontrollere (ukendt format, krypteret PDF, fil låst af et andet program), markeres aldrig som defekt."
+     "Tryk på <strong>Start søgning</strong>: filer med et problem vises i rødt med årsagen. Ingen er afkrydset: du bestemmer, hvad der skal fjernes, med <strong>Papirkurv for de afkrydsede</strong> eller <strong>Slet de afkrydsede permanent</strong>. En fil, som programmet ikke kan kontrollere (ukendt format, krypteret PDF, fil låst af et andet program), markeres aldrig som defekt."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematiske navne",
     [
      "Finder navne, der skaber problemer, især på Windows og med andre programmer: for lang sti (260 tegn eller mere), navn, der slutter med punktum eller mellemrum, tegn, der ikke er tilladt på Windows, reserveret Windows-navn, tom fil (0 bytes, med <strong>også tomme filer (0 bytes)</strong>), link, der ikke peger på noget.",
-     "Tryk på <strong>Søg</strong>, derefter <strong>Ret de afkrydsede</strong>:",
+     "Tryk på <strong>Start søgning</strong>, derefter <strong>Ret de afkrydsede</strong>:",
      [
       "forbudte tegn bliver til »_«, punktummer og mellemrum til sidst fjernes, et reserveret navn bliver til »_NAVN«;",
       "tomme filer flyttes til papirkurven: deres rækker er ikke afkrydset fra start, du afkrydser dem selv;",
@@ -711,14 +732,14 @@
    [
     "Plads",
     [
-     "Viser, hvor pladsen går hen. <strong>Mål</strong> beregner størrelsen på hver undermappe (løse filer i selve mappen er posten »(fil her)«) og tegner et kort med blokke, med større blokke for tungere mapper. Dobbeltklik på en blok går ind i den undermappe, <strong>Overordnet mappe</strong> går et niveau op.",
+     "Viser, hvor pladsen går hen. <strong>Start søgning</strong> beregner størrelsen på hver undermappe (løse filer i selve mappen er posten »(fil her)«) og tegner et kort med blokke, med større blokke for tungere mapper. Dobbeltklik på en blok går ind i den undermappe, <strong>Overordnet mappe</strong> går et niveau op.",
      "Under tabellen med mapper står de 100 største filer. Kun disse kan afkrydses (ingen er afkrydset fra start), for at flytte dem til papirkurven med <strong>Flyt de afkrydsede filer til Papirkurven</strong> (kan gendannes fra Loggen) eller fjerne dem med <strong>Slet de afkrydsede permanent</strong>. På Windows kan en meget lang sti (259 tegn eller mere) ikke flyttes til papirkurven."
     ]
    ],
    [
     "Disk",
     [
-     "Analyserer en hel disk, eller en mappe, fil for fil. Øverst er der en flise for hver disk på computeren med den ledige plads og en bjælke for den brugte: et klik på flisen analyserer hele den disk. For en enkelt mappe skriver du den i feltet <strong>Mappe</strong> og trykker på <strong>Analysér</strong>. Læsningen bruger flere processorer på én gang: på en disk med millioner af filer tager det et par snese sekunder. <strong>Stop</strong> afbryder den, og størrelserne tæller så kun det, der allerede er læst.",
+     "Analyserer en hel disk, eller en mappe, fil for fil. Øverst er der en flise for hver disk på computeren med den ledige plads og en bjælke for den brugte: et klik på flisen analyserer hele den disk. For en enkelt mappe skriver du den i feltet <strong>Mappe</strong> og trykker på <strong>Start søgning</strong>. Læsningen bruger flere processorer på én gang: på en disk med millioner af filer tager det et par snese sekunder. <strong>Stop</strong> afbryder den, og størrelserne tæller så kun det, der allerede er læst.",
      "Flisekortet viser hver fil som et rektangel lige så stort som dens størrelse, farvet efter filendelsen; mapper åbner sig indeni, så længe der er plads til at tegne dem. Når du holder musen over en blok, ser du sti og størrelse. Et klik vælger elementet, et dobbeltklik går ind i mappen; stien over kortet og <strong>Overordnet mappe</strong> fører tilbage.",
      "Under kortet er der tre lister:",
      [
@@ -734,7 +755,7 @@
    [
     "Analyse",
     [
-     "Viser, hvad der fylder i en mappe: for hver filendelse hvor mange filer der er, og hvor meget de vejer, fra den tungeste, og derefter de 50 største filer. Tryk på <strong>Analysér</strong>. Den læser kun: den rører ingen filer.",
+     "Viser, hvad der fylder i en mappe: for hver filendelse hvor mange filer der er, og hvor meget de vejer, fra den tungeste, og derefter de 50 største filer. Tryk på <strong>Start søgning</strong>. Den læser kun: den rører ingen filer.",
      "<strong>Eksportér CSV</strong> gemmer resultatet i en CSV-fil (foreslået navn analysis_YYYYMMDD.csv), der kan åbnes med et regneark."
     ]
    ],
@@ -756,7 +777,7 @@
     "Udløb",
     [
      "En regel siger: i denne mappe går filer, der er ældre end så mange dage, til Papirkurven. Du kan begrænse den til nogle filtypenavne. Den nyeste af oprettelses- og ændringsdatoen tæller, så en fil, du lige har hentet, udløber aldrig med det samme.",
-     "<strong>Se hvad der er udløbet</strong> viser listen, og du bestemmer. Med <strong>hver dag af sig selv</strong> kører reglen én gang om dagen, mens Master Organizer er åben, også i meddelelsesområdet; finder den mere end 500 filer, stopper den og venter på dig. Kan fortrydes fra Loggen. Fra kommandolinjen: <code>organizer scadenze</code>."
+     "<strong>Start søgning</strong> viser listen, og du bestemmer. Med <strong>hver dag af sig selv</strong> kører reglen én gang om dagen, mens Master Organizer er åben, også i meddelelsesområdet; finder den mere end 500 filer, stopper den og venter på dig. Kan fortrydes fra Loggen. Fra kommandolinjen: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Musikbibliotek",
     [
-     "<strong>Tjek sangene</strong> viser dem, hvor kunstner, album, titel, spor, år eller omslag mangler, og siger, hvad de ville blive udfyldt med: de andre sange i mappen, filnavnene og, hvis du lader fluebenet stå, MusicBrainz og Cover Art Archive (de modtager kunstner, album og din IP-adresse). <strong>Udfyld de afkrydsede</strong> udfylder kun tomme felter.",
+     "<strong>Start søgning</strong> viser dem, hvor kunstner, album, titel, spor, år eller omslag mangler, og siger, hvad de ville blive udfyldt med: de andre sange i mappen, filnavnene og, hvis du lader fluebenet stå, MusicBrainz og Cover Art Archive (de modtager kunstner, album og din IP-adresse). <strong>Udfyld de afkrydsede</strong> udfylder kun tomme felter.",
      "<strong>Sortér efter kunstner og album...</strong> viser, hvor sangene ville komme hen, og flytter dem, hvis du siger ja, til mapper efter Kunstner/Album. Alt kan fortrydes fra Loggen."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Konvertér video",
     [
-     "Konverterer videoer med FFmpeg. Øverst i sektionen står FFmpegs status: hvis det mangler, downloader <strong>Installér FFmpeg</strong> det og installerer det til Master Organizer (se Eksterne programmer). Vælg mappen, tryk på <strong>Find video</strong>, afkryds filerne, derefter <strong>Konvertér de afkrydsede</strong>. <strong>Forhåndsvisning</strong> viser et billede, <strong>Åbn</strong> åbner videoen i systemets afspiller, <strong>Info</strong> viser spor, codecs, bitrate og sprog, klar til at kopiere.",
+     "Konverterer videoer med FFmpeg. Øverst i sektionen står FFmpegs status: hvis det mangler, downloader <strong>Installér FFmpeg</strong> det og installerer det til Master Organizer (se Eksterne programmer). Vælg mappen, tryk på <strong>Start søgning</strong>, afkryds filerne, derefter <strong>Konvertér de afkrydsede</strong>. <strong>Forhåndsvisning</strong> viser et billede, <strong>Åbn</strong> åbner videoen i systemets afspiller, <strong>Info</strong> viser spor, codecs, bitrate og sprog, klar til at kopiere.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): åbner overalt;",
@@ -918,7 +939,7 @@
    [
     "Programmer",
     [
-     "Installerer de programmer, du bruger, i ét hug, for eksempel på en nyopsat computer. Du skriver listen én gang: <strong>Åbn listen</strong> åbner listefilen (og opretter den, hvis den mangler), <strong>Genindlæs</strong> læser den igen. Fra start er listen tom.",
+     "Installerer de programmer, du bruger, i ét hug, for eksempel på en nyopsat computer. Du skriver listen én gang: <strong>Åbn listen</strong> åbner listefilen (og opretter den, hvis den mangler), <strong>Start søgning</strong> læser den igen. Fra starten rummer den omkring tyve almindelige programmer, ingen markeret; <strong>Tilføj dem fra denne pc</strong> tilføjer dem, der er installeret på computeren.",
      [
       "Windows: winget bruges. Listen ligger ved siden af programmet, og hver post skal have winget-id'et, som du finder med kommandoen winget search efterfulgt af navnet. Windows beder kun om administratorrettigheder én gang. Hvis winget mangler, prøver programmet at installere det fra Microsoft. Programmer, der allerede er installeret, springes over;",
       "Linux: apt (Ubuntu, Debian og afledte), dnf (Fedora), zypper (openSUSE) eller pacman (Arch og afledte). Adgangskoden spørges der om med pkexec, som skal være installeret;",
@@ -930,8 +951,8 @@
    [
     "Installerede programmer",
     [
-     "Viser de programmer, der er installeret på computeren, med den nuværende version og den tilgængelige: med winget på Windows, apt, dnf, zypper eller pacman på Linux (med apt kun manuelt installerede pakker), Homebrew på Mac. Kontrollen starter af sig selv første gang, du åbner sektionen; <strong>Søg efter opdateringer</strong> kører den igen.",
-     "<strong>Søg</strong> filtrerer efter navn eller id, <strong>Kun med opdateringer</strong> skjuler de andre. <strong>Opdater de afkrydsede</strong> opdaterer de valgte; <strong>Opdater alle</strong> opdaterer alt, der har en ny version. På Windows åbner opdateringen i et separat vindue. Til sidst læses listen igen.",
+     "Viser de programmer, der er installeret på computeren, med den nuværende version og den tilgængelige: med winget på Windows, apt, dnf, zypper eller pacman på Linux (med apt kun manuelt installerede pakker), Homebrew på Mac. Tryk på <strong>Start søgning</strong> for at læse listen. Rød: vigtig opdatering (sikkerhed eller ny hovedversion). Orange: ikke opdateret i over 6 måneder.",
+     "<strong>Søg</strong> filtrerer efter navn eller id, <strong>Kun med opdateringer</strong> skjuler de andre. <strong>Opdater de afkrydsede</strong> opdaterer de valgte; <strong>Opdater alle</strong> opdaterer alt, der har en ny version. Med winget og Homebrew kører opdateringen uden et separat vindue, med en statuslinje på hver række. «Stop» afbryder en download med det samme; en påbegyndt installation gøres færdig, og de andre springes over. Til sidst læses listen igen.",
      "<strong>Afinstaller de afkrydsede</strong> fjerner de afkrydsede programmer fra computeren, også dem uden opdateringer, efter et spørgsmål med listen. På Windows åbner afinstallationen i det separate vindue, og nogle programmer stiller deres egne spørgsmål. På Linux med apt laves der først en prøvekørsel, og spørgsmålet siger også, hvilke andre pakker der ville forsvinde, fordi de har brug for de afkrydsede; pacman og Homebrew nægter af sig selv, hvis et andet program har brug for det.",
      "En række med en ny version, men et usikkert id (winget forkorter det nogle gange), kan ikke afkrydses: den opdateres kun med <strong>Opdater alle</strong>."
     ]
@@ -947,13 +968,22 @@
     "Diskenes helbred",
     [
      "<strong>Hurtigt tjek</strong> spørger diskene, om de har det godt. <strong>Fuldt tjek</strong> tilføjer temperatur, slid, timer og fejl, og til det beder systemet om administratorens tilladelse. Er en disk i fare, så kopiér straks de vigtige filer et andet sted hen.",
+     "Temperatur, driftstimer og fejl læses også uden administratorrettigheder, når drevet oplyser dem.",
      "På Linux og macOS kræves smartmontools, som afsnittet installerer. Nogle USB-diske oplyser intet om sig selv. Fra kommandolinjen: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Hardwareovervågning",
+    [
+     "Processor, hukommelse, grafikkort, diske og netværk i realtid, også i en widget på skrivebordet. Tryk på “Start overvågning” for at se data i realtid.",
+     "Widget på skrivebordet: træk den derhen, du vil; luk med dens ×.",
+     "Processorens temperatur kan ikke læses her uden en systemdriver."
     ]
    ],
    [
     "Midlertidigt og cache",
     [
-     "<strong>Se hvor meget de fylder</strong> vejer de midlertidige filer, browsernes cache og systemets, og siger for hver, hvad der sker, hvis du fjerner den. <strong>Ryd de afkrydsede</strong> sletter dem permanent, uden om Papirkurven. Nye filer og filer i brug bliver; dokumenter, adgangskoder, historik og favoritter røres ikke."
+     "<strong>Start søgning</strong> vejer de midlertidige filer, browsernes cache og systemets, og siger for hver, hvad der sker, hvis du fjerner den. <strong>Ryd de afkrydsede</strong> sletter dem permanent, uden om Papirkurven. Nye filer og filer i brug bliver; dokumenter, adgangskoder, historik og favoritter røres ikke."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Flytning af pc",
     [
+     "<strong>Start søgning</strong> viser computerens programmer: kun de markerede kommer med i filen.",
      "Tryk på den gamle computer på <strong>Gem programlisten...</strong> og kopiér filen til en USB-nøgle. Tryk på den nye på <strong>Åbn en liste...</strong>: de manglende programmer er afkrydset, <strong>Installér de afkrydsede</strong> installerer dem alle med winget, Homebrew eller Linux' pakkehåndtering.",
      "Programmer, der er installeret manuelt, og som pakkehåndteringen ikke kender, vises for sig. Listen gælder mellem computere med den samme pakkehåndtering; den indeholder kun navne og versioner, ikke programmernes data."
+    ]
+   ],
+   [
+    "Flyt programmer",
+    [
+     "Flytter et program til et andet drev uden geninstallation, kun når det kan gøres uden risiko, og sætter det tilbage.",
+     "Tryk på <strong>Start søgning</strong>, sæt hak ved programmerne, vælg drevet under <strong>Flyt til</strong> og tryk på <strong>Flyt de afkrydsede</strong>. <strong>Sæt tilbage</strong> henter dem tilbage. Luk programmet først, og prøv det, før du tømmer Papirkurven.",
+     "Kun programmer installeret for din bruger, uden tjenester eller drivere. Antivirus, VPN, anti-snyd, skysynkronisering og Windows-komponenter er udelukket. Efter en opdatering kan et program vende tilbage til det tidligere drev. Browsere, adgangskodehåndteringer og programmer med egen opdatering udelades også."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Ved start</strong>: <strong>husker de seneste værdier i hver sektion</strong> (slået til som standard) sætter felterne tilbage, som de var, da du lukkede; <strong>Glem de huskede værdier</strong> sletter dem og beholder forudindstillinger og profiler;",
       "<strong>Notifikationer</strong>: <strong>giv besked, når et langt job er færdigt (med vinduet i baggrunden)</strong>, slået fra som standard;",
       "<strong>Cloud</strong>: <strong>læs ikke filer, der kun findes i skyen (OneDrive, iCloud...): at læse dem downloader dem</strong>, slået til som standard (se nedenfor);",
-      "<strong>Version</strong>: <strong>giv besked, når en ny version udkommer</strong> og <strong>Tjek nu</strong>;",
+      "<strong>Version</strong>: <strong>giv besked, når en ny version udkommer</strong> og <strong>Søg efter opdatering</strong>;",
       "<strong>Stifinder</strong>, kun Windows: posten »Åbn med Master Organizer« i mappemenuen (højreklik);",
       "<strong>Profiler</strong>: <strong>Gem alle sektioner som profil...</strong> husker felterne i alle sektioner samlet under et navn; <strong>Indlæs</strong> sætter dem tilbage, <strong>Fjern</strong> sletter den valgte profil."
      ],

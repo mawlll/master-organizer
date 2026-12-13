@@ -20,7 +20,7 @@ fn prepara(p: &Prova) -> banco::Finestra {
     let s = banco::sezione::<Confronto>(&mut h);
     s.campi.metti_testo("cartella", &p.d.join("A").display().to_string());
     s.campi.metti_testo("cartella2", &p.d.join("B").display().to_string());
-    premi(&mut h, &t("Confronta"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     h
 }

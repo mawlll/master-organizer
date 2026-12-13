@@ -125,6 +125,10 @@
     "Iga ketta temperatuur, kulumine, töötunnid ja vead, hinnang lihtsate sõnadega enne, kui see rikki läheb."
    ],
    [
+    "Riistvara jälgimine",
+    "Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas."
+   ],
+   [
     "Ajutised failid ja vahemälu",
     "Kui palju ruumi võtavad ajutised failid ja brauserite vahemälud ning valitute puhastamine."
    ],
@@ -139,6 +143,10 @@
    [
     "Arvuti kolimine",
     "Salvestab paigaldatud programmide loendi ja paneb need kõik korraga uude arvutisse tagasi."
+   ],
+   [
+    "Teisalda programme",
+    "Viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba, ja paneb tagasi."
    ],
    [
     "Arvuti kaart",
@@ -241,6 +249,7 @@
   "m_avv_t": "Esimesel käivitamisel võib macOS öelda, et ei saa arendajat kontrollida.",
   "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”.",
   "d_github": "Või: laadi alla GitHubist",
+  "d_conto": "allalaadimist kokku, kõik versioonid (loeme ainult arvu, mitte midagi laadija kohta)",
   "cap": [
    "Ümbernimetamine: kaheksa segaste nimedega fotot ja iga kõrval uus nimi. Midagi ei muutu enne kinnitamist.",
    "Ketas: ruumikaart, kus igal failil on selle suurusele vastav plokk, ja all kaustapuu.",
@@ -295,6 +304,8 @@
    "Paigaldatud programmid: Näitab arvutis olevaid programme: uuenda neid, millel on uus versioon, või eemalda need, mida sa ei kasuta.",
    "Lukustatud failid: Ütleb, milline programm hoiab avatuna faili, mida ei saa teisaldada ega kustutada, ja palub sellel sulguda.",
    "Arvuti kolimine: Salvestab sinu programmide loendi ja paigaldab need kõik korraga uude arvutisse.",
+   "Teisalda programme: Viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba, ja paneb tagasi.",
+   "Riistvara jälgimine: Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas.",
    "Logi: Loend kõigest, mida Organizer sinu failidega on teinud, koos tagasivõtmise võimalusega.",
    "Seaded: Keel, välimus, profiilid ja teated. Siin valid ka kujunduse: vedel klaas, värvid ning hele või tume."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
+  "0.17.0": [
+   "Riistvara jälgimine: Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas.",
+   "Programmid: Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.",
+   "Arvuti kolimine: <strong>Alusta otsingut</strong> näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.",
+   "Ketaste seisukord: Temperatuuri, töötunde ja vigu loetakse ka ilma administraatoriõigusteta, kui ketas need annab.",
+   "Uus jaotis Teisalda programme (Windows): viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba.",
+   "wingeti ja Homebrew uuendused musta aknata: riba iga programmi juures ja nupp Peata.",
+   "Programmide nimed muutuvad punaseks või oranžiks, kui uuendus on oluline või on kuid puudunud.",
+   "Seadetes on nupp „Otsi uuendust“; otsingud algavad ainult nupuga „Alusta otsingut“, mitte kunagi iseenesest."
+  ],
   "0.16.0": [
    "Kolmteist uut jaotist. Võrk: kui palju praegu alla ja üles laed, võrgukaartide andmed, ühendatud programmid ja kiirustest.",
    "Arvuti kolimine: salvestab programmide loendi ja paigaldab need uues arvutis uuesti. Käivitusprogrammid: mis käivitub ise, välja ja uuesti sisse lülitatav.",
@@ -564,7 +585,7 @@
       "lohista kaust aknale (fail loeb oma kaustana). Jaotise sees läheb kaust sellele jaotisele; lehelt Algus läheb see kõigile jaotistele ja avaneb esimene, Nimeta ümber;",
       "Windowsis tee failihalduris kaustal paremklõps ja vali „Ava Master Organizeriga”, kui oled selle Seadetes sisse lülitanud: aken avaneb kohe selle kaustaga."
      ],
-     "Töö käib alati sama mustri järgi: kõigepealt eelvaade, siis käivitamine. Eelvaate nupp (<strong>Eelvaade</strong>, <strong>Otsi</strong>, <strong>Kontrolli</strong> sõltuvalt jaotisest) näitab tabelis, mis iga failiga juhtuks, midagi puudutamata. Käivitatakse ainult see, mis jääb märgituks. Probleemiga read (nimi juba võetud, loetamatu fail) jäävad lukku ja märkuste veerg ütleb, miks. Enne tegutsemist küsib programm kinnitust.",
+     "Töö käib alati sama mustri järgi: kõigepealt eelvaade, siis käivitamine. Eelvaate nupp (<strong>Eelvaade</strong>, <strong>Alusta otsingut</strong> sõltuvalt jaotisest) näitab tabelis, mis iga failiga juhtuks, midagi puudutamata. Käivitatakse ainult see, mis jääb märgituks. Probleemiga read (nimi juba võetud, loetamatu fail) jäävad lukku ja märkuste veerg ütleb, miks. Enne tegutsemist küsib programm kinnitust.",
      "Tööd käivad taustal: aken jääb kasutatavaks ja all olev riba näitab edenemist. <strong>Peata</strong> katkestab käimasoleva töö. Juba tehtu jääb tehtuks ja läheb Logisse; ülejäänut ei puudutata.",
      "Kui töö kestab vähemalt 20 sekundit ja aken pole vahepeal esiplaanil, saab programm lõppedes saata süsteemiteavituse. Teavituse saab sisse lülitada Seadetes (vaikimisi on see väljas).",
      "Iga väljadega jaotise paremas ülanurgas on <strong>Eelseadistused</strong>: <strong>Salvesta...</strong> jätab jaotise väärtused nime all meelde, nime valimine menüüst paneb need tagasi, <strong>Eemalda</strong> kustutab valitu."
@@ -595,7 +616,7 @@
    [
     "Duplikaadid",
     [
-     "Leiab topeltfailid ja jätab sulle ühe koopia. Vali <strong>Režiim</strong> ja vajuta <strong>Otsi</strong>: igas rühmas on roheline fail see, mis jääb, teised on märgitud.",
+     "Leiab topeltfailid ja jätab sulle ühe koopia. Vali <strong>Režiim</strong> ja vajuta <strong>Alusta otsingut</strong>: igas rühmas on roheline fail see, mis jääb, teised on märgitud.",
      [
       "<strong>identne sisu (kindel)</strong>: failid, mis on baidi haaval samad, ka erinevate nimedega. Tühje faile (0 baiti) ei arvestata.",
       "<strong>sarnane nimi: x (1), x_compressed</strong>: koopiad nagu „x (1).pdf” või „x_compressed.pdf” faili „x.pdf” kõrval. Erineva sisuga koopiatest antakse teada ja neid ei puudutata.",
@@ -633,7 +654,7 @@
       "<strong>kahe kuupäeva vahel muudetud failid</strong>: failid, mida muudeti ajavahemikus <strong>alates</strong> kuni <strong>kuni</strong> (päev/kuu/aasta, mõlemad otsad kaasa arvatud);",
       "<strong>tühjad kaustad</strong>: tühjad kaustad, ka need, milles on ainult teisi tühje kaustu."
      ],
-     "Vajuta <strong>Eelvaade</strong>: kõik read saabuvad märgituna; eemalda märge sellelt, mida tahad alles jätta. Seejärel <strong>Märgitud Prügikasti</strong> (saab Logist taastada) või <strong>Kustuta märgitud jäädavalt</strong> (ei saa taastada). Kaust, mis pole vahepeal enam tühi, jäetakse vahele."
+     "Vajuta <strong>Alusta otsingut</strong>: kõik read saabuvad märgituna; eemalda märge sellelt, mida tahad alles jätta. Seejärel <strong>Märgitud Prügikasti</strong> (saab Logist taastada) või <strong>Kustuta märgitud jäädavalt</strong> (ei saa taastada). Kaust, mis pole vahepeal enam tühi, jäetakse vahele."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Kontrollib, et failid pole rikutud ega poolikud: PDF, EPUB, CBZ ja ZIP, MOBI, AZW ja AZW3, JPG-, PNG-, GIF- ja BMP-pildid. <strong>ainult laiendid</strong> piirab kontrolli nende tüüpidega.",
      "Tavaline kontroll vaatab faili algust ja lõppu ning arhiivide sisukorda. <strong>põhjalikult (loeb kõik, aeglane)</strong> loeb kõik: kontrollib arhiivide sisu ja dekodeerib pildid.",
-     "Vajuta <strong>Kontrolli</strong>: probleemiga failid ilmuvad punasena koos põhjusega. Ükski pole märgitud: sina otsustad, mida eemaldada nupuga <strong>Märgitud Prügikasti</strong> või <strong>Kustuta märgitud jäädavalt</strong>. Faili, mida programm ei saa kontrollida (tundmatu vorming, krüpteeritud PDF, teise programmi poolt lukustatud fail), ei märgita kunagi katkiseks."
+     "Vajuta <strong>Alusta otsingut</strong>: probleemiga failid ilmuvad punasena koos põhjusega. Ükski pole märgitud: sina otsustad, mida eemaldada nupuga <strong>Märgitud Prügikasti</strong> või <strong>Kustuta märgitud jäädavalt</strong>. Faili, mida programm ei saa kontrollida (tundmatu vorming, krüpteeritud PDF, teise programmi poolt lukustatud fail), ei märgita kunagi katkiseks."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Probleemsed nimed",
     [
      "Leiab nimed, mis tekitavad probleeme, eriti Windowsis ja teiste programmidega: liiga pikk asukoht (260 märki või rohkem), punkti või tühikuga lõppev nimi, Windowsis lubamatu märk, Windowsi reserveeritud nimi, tühi fail (0 baiti, valikuga <strong>ka tühjad failid (0 baiti)</strong>), link, mis ei osuta millelegi.",
-     "Vajuta <strong>Otsi</strong>, seejärel <strong>Paranda märgitud</strong>:",
+     "Vajuta <strong>Alusta otsingut</strong>, seejärel <strong>Paranda märgitud</strong>:",
      [
       "keelatud märgid muutuvad märgiks „_”, lõpus olevad punktid ja tühikud eemaldatakse, reserveeritud nimest saab „_NIMI”;",
       "tühjad failid lähevad Prügikasti: nende read pole alguses märgitud, märgid need ise;",
@@ -711,14 +732,14 @@
    [
     "Ruum",
     [
-     "Näitab, kuhu ruum kulub. <strong>Mõõda</strong> arvutab iga alamkausta suuruse (kaustas endas lahtiselt olevad failid on kirje „(failid siin)”) ja joonistab plokkidega kaardi, kus raskematel kaustadel on suuremad plokid. Plokil topeltklõps viib sellesse alamkausta, <strong>Ülemine kaust</strong> viib tagasi üles.",
+     "Näitab, kuhu ruum kulub. <strong>Alusta otsingut</strong> arvutab iga alamkausta suuruse (kaustas endas lahtiselt olevad failid on kirje „(failid siin)”) ja joonistab plokkidega kaardi, kus raskematel kaustadel on suuremad plokid. Plokil topeltklõps viib sellesse alamkausta, <strong>Ülemine kaust</strong> viib tagasi üles.",
      "Kaustade tabeli all on 100 suurimat faili. Ainult neid saab märkida (alguses pole ükski märgitud), et saata need Prügikasti nupuga <strong>Märgitud failid Prügikasti</strong> (neid saab Logist taastada) või eemaldada nupuga <strong>Kustuta märgitud jäädavalt</strong>. Windowsis ei saa väga pikk asukoht (259 märki või rohkem) Prügikasti minna."
     ]
    ],
    [
     "Ketas",
     [
-     "Analüüsib terve ketta või kausta fail-faililt. Üleval on iga arvuti ketta jaoks paan vaba ruumi ja kasutatud ruumi ribaga: klõps paanil analüüsib kogu selle ketta. Ühe kausta jaoks kirjuta see väljale <strong>Kaust</strong> ja vajuta <strong>Analüüsi</strong>. Lugemine kasutab mitut protsessorit korraga: miljonite failidega kettal võtab see mõnikümmend sekundit. <strong>Peata</strong> katkestab selle ja suurused arvestavad siis ainult juba loetut.",
+     "Analüüsib terve ketta või kausta fail-faililt. Üleval on iga arvuti ketta jaoks paan vaba ruumi ja kasutatud ruumi ribaga: klõps paanil analüüsib kogu selle ketta. Ühe kausta jaoks kirjuta see väljale <strong>Kaust</strong> ja vajuta <strong>Alusta otsingut</strong>. Lugemine kasutab mitut protsessorit korraga: miljonite failidega kettal võtab see mõnikümmend sekundit. <strong>Peata</strong> katkestab selle ja suurused arvestavad siis ainult juba loetut.",
      "Ruudukaart näitab iga faili ristkülikuna, mis on sama suur kui fail, värvitud laiendi järgi; kaustad avanevad sees, kuni neid on ruumi joonistada. Ruudu kohal hõljudes näed teed ja suurust. Klõps valib kirje, topeltklõps läheb kausta; kaardi kohal olev tee ja <strong>Ülemine kaust</strong> viivad tagasi.",
      "Kaardi all on kolm loendit:",
      [
@@ -734,7 +755,7 @@
    [
     "Analüüs",
     [
-     "Näitab, mis kaustas ruumi võtab: iga laiendi kohta, mitu faili on ja kui palju need kaaluvad, alates raskeimast, ning seejärel 50 suurimat faili. Vajuta <strong>Analüüsi</strong>. See ainult loeb: ühtegi faili ei puudutata.",
+     "Näitab, mis kaustas ruumi võtab: iga laiendi kohta, mitu faili on ja kui palju need kaaluvad, alates raskeimast, ning seejärel 50 suurimat faili. Vajuta <strong>Alusta otsingut</strong>. See ainult loeb: ühtegi faili ei puudutata.",
      "<strong>Ekspordi CSV</strong> salvestab tulemuse CSV-faili (soovitatud nimi analysis_YYYYMMDD.csv), mida saab avada tabelarvutusprogrammiga."
     ]
    ],
@@ -756,7 +777,7 @@
     "Aegumine",
     [
      "Reegel ütleb: selles kaustas lähevad teatud arvust päevadest vanemad failid Prügikasti. Võid selle piirata teatud laienditega. Loeb loomise ja muutmise hilisem kuupäev, nii et äsja alla laaditud fail ei aegu kunagi kohe.",
-     "<strong>Vaata, mis on aegunud</strong> näitab loendit ja otsustad sina. Valikuga <strong>iga päev ise</strong> töötab reegel kord päevas, kuni Master Organizer on avatud, ka teavitusalas; kui see leiab üle 500 faili, peatub ja ootab sind. Saab Logist tagasi võtta. Käsureal: <code>organizer scadenze</code>."
+     "<strong>Alusta otsingut</strong> näitab loendit ja otsustad sina. Valikuga <strong>iga päev ise</strong> töötab reegel kord päevas, kuni Master Organizer on avatud, ka teavitusalas; kui see leiab üle 500 faili, peatub ja ootab sind. Saab Logist tagasi võtta. Käsureal: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Muusikaraamatukogu",
     [
-     "<strong>Kontrolli lugusid</strong> loetleb need, millel puudub esitaja, album, pealkiri, loo number, aasta või kaanepilt, ja ütleb, millega need täidetaks: kausta teised lood, failinimed ja, kui jätad linnukese, MusicBrainz ja Cover Art Archive (nad saavad esitaja, albumi ja sinu IP-aadressi). <strong>Täida märgitud</strong> täidab ainult tühjad väljad.",
+     "<strong>Alusta otsingut</strong> loetleb need, millel puudub esitaja, album, pealkiri, loo number, aasta või kaanepilt, ja ütleb, millega need täidetaks: kausta teised lood, failinimed ja, kui jätad linnukese, MusicBrainz ja Cover Art Archive (nad saavad esitaja, albumi ja sinu IP-aadressi). <strong>Täida märgitud</strong> täidab ainult tühjad väljad.",
      "<strong>Korralda esitaja ja albumi järgi...</strong> näitab, kuhu lood läheksid, ja kui ütled jah, teisaldab need kaustadesse Esitaja/Album. Kõik saab Logist tagasi võtta."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Teisenda videod",
     [
-     "Teisendab videoid FFmpegiga. Jaotise ülaosas on FFmpegi olek: kui see puudub, laadib <strong>Paigalda FFmpeg</strong> selle alla ja paigaldab Master Organizeri jaoks (vt Välised programmid). Vali kaust, vajuta <strong>Otsi videoid</strong>, märgi failid, seejärel <strong>Teisenda märgitud</strong>. <strong>Eelvaade</strong> näitab kaadrit, <strong>Ava</strong> avab video süsteemi mängijas, <strong>Teave</strong> näitab radu, koodekeid, bitikiirust ja keeli, kopeerimiseks valmis.",
+     "Teisendab videoid FFmpegiga. Jaotise ülaosas on FFmpegi olek: kui see puudub, laadib <strong>Paigalda FFmpeg</strong> selle alla ja paigaldab Master Organizeri jaoks (vt Välised programmid). Vali kaust, vajuta <strong>Alusta otsingut</strong>, märgi failid, seejärel <strong>Teisenda märgitud</strong>. <strong>Eelvaade</strong> näitab kaadrit, <strong>Ava</strong> avab video süsteemi mängijas, <strong>Teave</strong> näitab radu, koodekeid, bitikiirust ja keeli, kopeerimiseks valmis.",
      "<strong>Vorming</strong>:",
      [
       "MP4 (H.264): avaneb kõikjal;",
@@ -918,7 +939,7 @@
    [
     "Programmid",
     [
-     "Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Laadi uuesti</strong> loeb selle uuesti. Alguses on loend tühi.",
+     "Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Alusta otsingut</strong> loeb selle uuesti. Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.",
      [
       "Windows: kasutatakse wingetit. Loend asub programmi kõrval ja iga kirje vajab wingeti id-d, mille leiad käsuga winget search ja selle järel nimi. Windows küsib administraatoriõigusi ainult ühe korra. Kui winget puudub, proovib programm selle Microsoftist paigaldada. Juba paigaldatud programmid jäetakse vahele;",
       "Linux: apt (Ubuntu, Debian ja nende tuletised), dnf (Fedora), zypper (openSUSE) või pacman (Arch ja selle tuletised). Parooli küsitakse pkexec-iga, mis peab olema paigaldatud;",
@@ -930,8 +951,8 @@
    [
     "Paigaldatud programmid",
     [
-     "Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Kontroll algab ise, kui jaotise esimest korda avad; <strong>Kontrolli uuendusi</strong> käivitab selle uuesti.",
-     "<strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. Windowsis avaneb uuendus eraldi aknas. Lõpus loetakse loend uuesti.",
+     "Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Loendi lugemiseks vajutage <strong>Alusta otsingut</strong>. Punane: oluline uuendus (turvalisus või uus põhiversioon). Oranž: pole uuendatud üle 6 kuu.",
+     "<strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. wingeti ja Homebrew'ga käib uuendamine eraldi aknata, igal real on edenemisriba. «Peata» katkestab allalaadimise kohe; alanud paigaldus viiakse lõpule ja ülejäänud jäetakse vahele. Lõpus loetakse loend uuesti.",
      "<strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.",
      "Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>."
     ]
@@ -947,13 +968,22 @@
     "Ketaste seisukord",
     [
      "<strong>Kiire kontroll</strong> küsib ketaste käest, kas nad on terved. <strong>Täielik kontroll</strong> lisab temperatuuri, kulumise, töötunnid ja vead, ja selle jaoks küsib süsteem administraatori luba. Kui ketas on ohus, kopeeri olulised failid kohe mujale.",
+     "Temperatuuri, töötunde ja vigu loetakse ka ilma administraatoriõigusteta, kui ketas need annab.",
      "Linuxis ja macOS-is on vaja smartmontoolsi, mille jaotis paigaldab. Mõni USB-ketas ei ütle enda kohta midagi. Käsureal: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Riistvara jälgimine",
+    [
+     "Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas. Vajutage „Käivita jälgimine“, et näha andmeid reaalajas.",
+     "Vidin töölaual: lohistage, kuhu soovite; sulgege selle ×-st.",
+     "Protsessori temperatuuri ei saa siin ilma süsteemidraiverita lugeda."
     ]
    ],
    [
     "Ajutised failid ja vahemälu",
     [
-     "<strong>Vaata, kui palju võtavad</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa."
+     "<strong>Alusta otsingut</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Arvuti kolimine",
     [
+     "<strong>Alusta otsingut</strong> näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.",
      "Vanas arvutis vajuta <strong>Salvesta programmide loend...</strong> ja kopeeri fail mälupulgale. Uues vajuta <strong>Ava loend...</strong>: puuduvad programmid on märgitud, <strong>Paigalda märgitud</strong> paigaldab need kõik wingeti, Homebrew või Linuxi paketihalduriga.",
      "Käsitsi paigaldatud programmid, mida paketihaldur ei tunne, loetletakse eraldi. Loend sobib samasuguse paketihalduriga arvutite vahel; see sisaldab ainult nimesid ja versioone, mitte programmide andmeid."
+    ]
+   ],
+   [
+    "Teisalda programme",
+    [
+     "Viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba, ja paneb tagasi.",
+     "Vajutage <strong>Alusta otsingut</strong>, märkige programmid, valige ketas väljal <strong>Teisalda kettale</strong> ja vajutage <strong>Teisalda märgitud</strong>. <strong>Pane tagasi</strong> toob need tagasi. Sulgege programm enne ja proovige seda enne prügikasti tühjendamist.",
+     "Ainult teie kasutajale installitud programmid ilma teenuste ja draiveriteta. Välja jäetud on viirusetõrje, VPN, pettusevastane tarkvara, pilvesünkroonimine ja Windowsi osad. Pärast uuendust võib programm naasta eelmisele kettale. Välja jäävad ka brauserid, paroolihaldurid ja oma uuendajaga programmid."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Käivitamisel</strong>: <strong>jäta meelde iga jaotise viimased väärtused</strong> (vaikimisi sees) paneb väljad tagasi nii, nagu need olid sulgemisel; <strong>Unusta meelde jäetud väärtused</strong> kustutab need, jättes alles eelseadistused ja profiilid;",
       "<strong>Teavitused</strong>: <strong>teavita, kui pikk töö on lõppenud (kui aken on taustal)</strong>, vaikimisi väljas;",
       "<strong>Pilv</strong>: <strong>ära loe ainult pilves olevaid faile (OneDrive, iCloud...): lugemine laadib need alla</strong>, vaikimisi sees (vt allpool);",
-      "<strong>Versioon</strong>: <strong>teavitab, kui ilmub uus versioon</strong> ja <strong>Kontrolli kohe</strong>;",
+      "<strong>Versioon</strong>: <strong>teavitab, kui ilmub uus versioon</strong> ja <strong>Otsi uuendust</strong>;",
       "<strong>Failihaldur</strong>, ainult Windowsis: kirje „Ava Master Organizeriga” kausta menüüs (paremklõps);",
       "<strong>Profiilid</strong>: <strong>Salvesta kõik jaotised profiilina...</strong> jätab kõigi jaotiste väljad koos ühe nime all meelde; <strong>Laadi</strong> paneb need tagasi, <strong>Kustuta</strong> kustutab valitud profiili."
      ],

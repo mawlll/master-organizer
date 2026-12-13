@@ -23,7 +23,7 @@ fn contenuto_tieni_il_selezionato_e_cestina() {
     p.file("c/altro.txt", "diverso");
     let mut h = banco::apri("Duplicati");
     banco::sezione::<Duplicati>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Cerca"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Duplicati>(&mut h);
     assert_eq!(s.gruppi.len(), 1);
@@ -62,13 +62,13 @@ fn seconda_cartella_obbligatoria_e_soglia_numero() {
     let s = banco::sezione::<Duplicati>(&mut h);
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_indice("modo", 4);
-    premi(&mut h, &t("Cerca"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("seconda cartella")));
     banco::ok(&mut h);
     let s = banco::sezione::<Duplicati>(&mut h);
     s.campi.metti_indice("modo", 5);
     s.campi.metti_testo("soglia", "molto");
-    premi(&mut h, &t("Cerca"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert_eq!(banco::messaggio(&mut h).unwrap(), t("La somiglianza è un numero da 0 a 12."));
 }
 
@@ -81,7 +81,7 @@ fn foto_simili_affiancate() {
     let s = banco::sezione::<Duplicati>(&mut h);
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_indice("modo", 5);
-    premi(&mut h, &t("Cerca"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Duplicati>(&mut h);
     assert_eq!(s.gruppi.len(), 1);

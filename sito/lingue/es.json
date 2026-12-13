@@ -125,6 +125,10 @@
     "Temperatura, desgaste, horas y errores de cada disco, con un veredicto en palabras sencillas antes de que se rompa."
    ],
    [
+    "Monitor de hardware",
+    "Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio."
+   ],
+   [
     "Temporales y cachés",
     "Cuánto ocupan los archivos temporales y las cachés de los navegadores, y la limpieza de los que elijas."
    ],
@@ -139,6 +143,10 @@
    [
     "Mudanza del PC",
     "Guarda la lista de programas instalados y los vuelve a poner todos juntos en el ordenador nuevo."
+   ],
+   [
+    "Mover programas",
+    "Lleva un programa a otro disco sin reinstalarlo, solo si se puede sin riesgos, y lo devuelve a su sitio."
    ],
    [
     "Ficha del PC",
@@ -241,6 +249,7 @@
   "m_avv_t": "La primera vez que lo abres, macOS puede decir que no puede verificar al desarrollador.",
   "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente».",
   "d_github": "O bien: descargar desde GitHub",
+  "d_conto": "descargas en total, todas las versiones (solo contamos el número, nada sobre quién descarga)",
   "cap": [
    "Renombrar: ocho fotos con nombres desordenados y, al lado, el nombre nuevo de cada una. Nada cambia hasta que confirmes.",
    "Disco: el mapa del espacio, con un bloque por archivo según su peso, y debajo el árbol de carpetas.",
@@ -295,6 +304,8 @@
    "Programas instalados: Muestra los programas que tienes en el ordenador: actualiza los que tienen una versión nueva o desinstala los que no usas.",
    "Archivos bloqueados: Dice qué programa mantiene abierto un archivo que no se deja mover ni borrar, y le pide que se cierre.",
    "Mudanza del PC: Guarda la lista de tus programas y los reinstala todos juntos en el ordenador nuevo.",
+   "Mover programas: Lleva un programa a otro disco sin reinstalarlo, solo si se puede sin riesgos, y lo devuelve a su sitio.",
+   "Monitor de hardware: Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio.",
    "Registro: La lista de todo lo que Organizer ha hecho con tus archivos, con la posibilidad de deshacer.",
    "Ajustes: Idioma, aspecto, perfiles y avisos. Aquí eliges también el estilo gráfico: cristal líquido, colores y claro u oscuro."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Copiada"
  },
  "novita": {
+  "0.17.0": [
+   "Monitor de hardware: Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio.",
+   "Programas: Al principio contiene unos veinte programas comunes, ninguno marcado; <strong>Añadir los de este PC</strong> añade los instalados en el equipo.",
+   "Mudanza del PC: <strong>Iniciar búsqueda</strong> muestra los programas de este equipo: al archivo van solo los que dejes marcados.",
+   "Salud de los discos: La temperatura, las horas y los errores se leen incluso sin permisos de administrador, cuando el disco los facilita.",
+   "Nueva sección Mover programas (Windows): lleva un programa a otro disco sin reinstalarlo, solo cuando se puede sin riesgos.",
+   "Actualizaciones con winget y Homebrew sin ventana negra: una barra en cada programa y el botón Detener.",
+   "Los nombres de los programas se ponen en rojo o naranja cuando la actualización es importante o falta desde hace meses.",
+   "En Ajustes, el botón «Buscar actualización»; las búsquedas solo empiezan con «Iniciar búsqueda», nunca solas."
+  ],
   "0.16.0": [
    "Trece secciones nuevas. Red: cuánto descargas y subes ahora, los datos de las tarjetas de red, los programas conectados y la prueba de velocidad.",
    "Mudanza del PC: guarda la lista de programas y los reinstala en el ordenador nuevo. Programas al inicio: lo que arranca solo, para apagar y volver a encender.",
@@ -564,7 +585,7 @@
       "arrastra una carpeta a la ventana (un archivo cuenta como su carpeta). Dentro de una sección la carpeta va a esa sección; desde Inicio va a todas las secciones y se abre la primera, Renombrar;",
       "en Windows, haz clic derecho en una carpeta en el Explorador de archivos y elige «Abrir con Master Organizer», si lo activaste en Ajustes: la ventana se abre ya en esa carpeta."
      ],
-     "El trabajo sigue siempre el mismo esquema: primero la vista previa, después la ejecución. El botón de vista previa (<strong>Vista previa</strong>, <strong>Buscar</strong>, <strong>Comprobar</strong> según la sección) muestra en una tabla lo que pasaría con cada archivo, sin tocar nada. Solo se ejecuta lo que queda marcado. Las filas con un problema (nombre ya ocupado, archivo ilegible) quedan bloqueadas y la columna de notas dice por qué. Antes de actuar el programa pide confirmación.",
+     "El trabajo sigue siempre el mismo esquema: primero la vista previa, después la ejecución. El botón de vista previa (<strong>Vista previa</strong>, <strong>Iniciar búsqueda</strong> según la sección) muestra en una tabla lo que pasaría con cada archivo, sin tocar nada. Solo se ejecuta lo que queda marcado. Las filas con un problema (nombre ya ocupado, archivo ilegible) quedan bloqueadas y la columna de notas dice por qué. Antes de actuar el programa pide confirmación.",
      "Los trabajos se ejecutan en segundo plano: la ventana sigue siendo usable y la barra de abajo muestra el progreso. <strong>Detener</strong> interrumpe el trabajo en curso. Lo ya hecho queda hecho y pasa al Registro; el resto no se toca.",
      "Si un trabajo dura al menos 20 segundos y mientras tanto la ventana no está en primer plano, el programa puede enviar una notificación del sistema al terminar. La notificación se activa en Ajustes (viene desactivada).",
      "Arriba a la derecha de cada sección con campos está <strong>Preajustes</strong>: <strong>Guardar...</strong> recuerda los valores de la sección con un nombre, elegir un nombre del menú los vuelve a poner, <strong>Quitar</strong> borra el elegido."
@@ -595,7 +616,7 @@
    [
     "Duplicados",
     [
-     "Encuentra archivos duplicados y te deja una sola copia. Elige el <strong>Modo</strong> y pulsa <strong>Buscar</strong>: en cada grupo el archivo en verde es el que se queda, los demás están marcados.",
+     "Encuentra archivos duplicados y te deja una sola copia. Elige el <strong>Modo</strong> y pulsa <strong>Iniciar búsqueda</strong>: en cada grupo el archivo en verde es el que se queda, los demás están marcados.",
      [
       "<strong>contenido idéntico (seguro)</strong>: archivos iguales byte a byte, aunque tengan nombres distintos. No se tienen en cuenta los archivos vacíos (0 bytes).",
       "<strong>nombre parecido: x (1), x_compressed</strong>: copias como «x (1).pdf» o «x_compressed.pdf» junto a «x.pdf». Las copias con contenido distinto se señalan y no se tocan.",
@@ -633,7 +654,7 @@
       "<strong>archivos modificados entre dos fechas</strong>: archivos modificados entre <strong>de</strong> y <strong>al</strong> (día/mes/año, ambos extremos incluidos);",
       "<strong>carpetas vacías</strong>: carpetas vacías, también las que solo contienen otras carpetas vacías."
      ],
-     "Pulsa <strong>Vista previa</strong>: las filas llegan todas marcadas; desmarca lo que quieras conservar. Luego <strong>Enviar los marcados a la Papelera</strong> (se puede recuperar desde el Registro) o <strong>Eliminar para siempre los marcados</strong> (no se puede recuperar). Una carpeta que mientras tanto ya no está vacía se salta."
+     "Pulsa <strong>Iniciar búsqueda</strong>: las filas llegan todas marcadas; desmarca lo que quieras conservar. Luego <strong>Enviar los marcados a la Papelera</strong> (se puede recuperar desde el Registro) o <strong>Eliminar para siempre los marcados</strong> (no se puede recuperar). Una carpeta que mientras tanto ya no está vacía se salta."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Comprueba que los archivos no estén dañados o truncados: PDF, EPUB, CBZ y ZIP, MOBI, AZW y AZW3, imágenes JPG, PNG, GIF y BMP. <strong>solo extensiones</strong> limita la comprobación a esos tipos.",
      "La comprobación normal mira el principio y el final del archivo y el índice de los archivos comprimidos. <strong>a fondo (lee todo, lento)</strong> lo lee todo: verifica el contenido de los archivos comprimidos y decodifica las imágenes.",
-     "Pulsa <strong>Comprobar</strong>: los archivos con un problema salen en rojo, con el motivo. Ninguno está marcado: tú decides qué quitar con <strong>Enviar los marcados a la Papelera</strong> o <strong>Eliminar para siempre los marcados</strong>. Un archivo que el programa no puede comprobar (formato desconocido, PDF cifrado, archivo bloqueado por otro programa) nunca se marca como dañado."
+     "Pulsa <strong>Iniciar búsqueda</strong>: los archivos con un problema salen en rojo, con el motivo. Ninguno está marcado: tú decides qué quitar con <strong>Enviar los marcados a la Papelera</strong> o <strong>Eliminar para siempre los marcados</strong>. Un archivo que el programa no puede comprobar (formato desconocido, PDF cifrado, archivo bloqueado por otro programa) nunca se marca como dañado."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Nombres problemáticos",
     [
      "Encuentra los nombres que dan problemas, sobre todo en Windows y con otros programas: ruta demasiado larga (260 caracteres o más), nombre que termina en punto o en espacio, carácter no permitido en Windows, nombre reservado de Windows, archivo vacío (0 bytes, con <strong>también los archivos vacíos (0 bytes)</strong>), enlace que no apunta a nada.",
-     "Pulsa <strong>Buscar</strong>, luego <strong>Arreglar los marcados</strong>:",
+     "Pulsa <strong>Iniciar búsqueda</strong>, luego <strong>Arreglar los marcados</strong>:",
      [
       "los caracteres prohibidos pasan a ser «_», los puntos y espacios finales se quitan, un nombre reservado pasa a ser «_NOMBRE»;",
       "los archivos vacíos van a la Papelera de reciclaje: sus filas no están marcadas al principio, las marcas tú;",
@@ -711,14 +732,14 @@
    [
     "Espacio",
     [
-     "Muestra adónde va el espacio. <strong>Medir</strong> calcula el tamaño de cada subcarpeta (los archivos sueltos de la propia carpeta son la entrada «(archivos aquí)») y dibuja un mapa de bloques, con bloques más grandes para las carpetas más pesadas. Un doble clic en un bloque entra en esa subcarpeta, <strong>Carpeta superior</strong> vuelve arriba.",
+     "Muestra adónde va el espacio. <strong>Iniciar búsqueda</strong> calcula el tamaño de cada subcarpeta (los archivos sueltos de la propia carpeta son la entrada «(archivos aquí)») y dibuja un mapa de bloques, con bloques más grandes para las carpetas más pesadas. Un doble clic en un bloque entra en esa subcarpeta, <strong>Carpeta superior</strong> vuelve arriba.",
      "Debajo de la tabla de carpetas están los 100 archivos más grandes. Solo estos se pueden marcar (al principio ninguno está marcado), para enviarlos a la Papelera de reciclaje con <strong>Enviar los archivos marcados a la Papelera de reciclaje</strong> (se pueden recuperar desde el Registro) o quitarlos con <strong>Eliminar para siempre los marcados</strong>. En Windows una ruta muy larga (259 caracteres o más) no puede ir a la Papelera de reciclaje."
     ]
    ],
    [
     "Disco",
     [
-     "Analiza un disco entero, o una carpeta, archivo por archivo. Arriba hay un recuadro por cada disco del ordenador, con el espacio libre y una barra del ocupado: un clic en el recuadro analiza todo ese disco. Para una sola carpeta escríbela en el campo <strong>Carpeta</strong> y pulsa <strong>Analizar</strong>. La lectura usa varios procesadores a la vez: en un disco con millones de archivos tarda algunas decenas de segundos. <strong>Detener</strong> la interrumpe, y los tamaños cuentan entonces solo lo que ya se ha leído.",
+     "Analiza un disco entero, o una carpeta, archivo por archivo. Arriba hay un recuadro por cada disco del ordenador, con el espacio libre y una barra del ocupado: un clic en el recuadro analiza todo ese disco. Para una sola carpeta escríbela en el campo <strong>Carpeta</strong> y pulsa <strong>Iniciar búsqueda</strong>. La lectura usa varios procesadores a la vez: en un disco con millones de archivos tarda algunas decenas de segundos. <strong>Detener</strong> la interrumpe, y los tamaños cuentan entonces solo lo que ya se ha leído.",
      "El mapa de mosaicos muestra cada archivo como un rectángulo tan grande como su tamaño, coloreado según la extensión; las carpetas se abren dentro, mientras haya espacio para dibujarlas. Al pasar sobre un bloque se ven la ruta y el tamaño. Un clic elige el elemento, un doble clic entra en la carpeta; la ruta encima del mapa y <strong>Carpeta superior</strong> llevan atrás.",
      "Debajo del mapa hay tres listas:",
      [
@@ -734,7 +755,7 @@
    [
     "Análisis",
     [
-     "Muestra qué ocupa espacio en una carpeta: para cada extensión cuántos archivos hay y cuánto pesan, del más pesado al más ligero, y luego los 50 archivos más grandes. Pulsa <strong>Analizar</strong>. Es solo de lectura: no toca ningún archivo.",
+     "Muestra qué ocupa espacio en una carpeta: para cada extensión cuántos archivos hay y cuánto pesan, del más pesado al más ligero, y luego los 50 archivos más grandes. Pulsa <strong>Iniciar búsqueda</strong>. Es solo de lectura: no toca ningún archivo.",
      "<strong>Exportar CSV</strong> guarda el resultado en un archivo CSV (nombre sugerido analysis_AAAAMMDD.csv), para abrirlo con una hoja de cálculo."
     ]
    ],
@@ -756,7 +777,7 @@
     "Caducidades",
     [
      "Una regla dice: en esta carpeta, los archivos más viejos de tantos días van a la Papelera de reciclaje. Puedes limitarla a algunas extensiones. Cuenta la fecha más reciente entre creación y modificación, así que un archivo recién descargado nunca caduca de inmediato.",
-     "<strong>Ver qué ha caducado</strong> muestra la lista y decides tú. Con <strong>cada día por sí sola</strong> la regla se ejecuta una vez al día mientras Master Organizer esté abierto, también en el área de notificación; si encuentra más de 500 archivos se detiene y te espera. Se puede deshacer desde el Registro. Desde la línea de comandos: <code>organizer scadenze</code>."
+     "<strong>Iniciar búsqueda</strong> muestra la lista y decides tú. Con <strong>cada día por sí sola</strong> la regla se ejecuta una vez al día mientras Master Organizer esté abierto, también en el área de notificación; si encuentra más de 500 archivos se detiene y te espera. Se puede deshacer desde el Registro. Desde la línea de comandos: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Biblioteca musical",
     [
-     "<strong>Revisar las canciones</strong> lista las que no tienen artista, álbum, título, pista, año o portada, y dice con qué las completaría: las otras canciones de la carpeta, el nombre de los archivos y, si dejas la marca, MusicBrainz y Cover Art Archive (reciben artista, álbum y tu dirección IP). <strong>Completar los marcados</strong> solo rellena los campos vacíos.",
+     "<strong>Iniciar búsqueda</strong> lista las que no tienen artista, álbum, título, pista, año o portada, y dice con qué las completaría: las otras canciones de la carpeta, el nombre de los archivos y, si dejas la marca, MusicBrainz y Cover Art Archive (reciben artista, álbum y tu dirección IP). <strong>Completar los marcados</strong> solo rellena los campos vacíos.",
      "<strong>Ordenar por artista y álbum...</strong> muestra dónde irían las canciones y, si dices que sí, las mueve a carpetas Artista/Álbum. Todo se puede deshacer desde el Registro."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Convertir vídeos",
     [
-     "Convierte vídeos con FFmpeg. Arriba de la sección está el estado de FFmpeg: si falta, <strong>Instalar FFmpeg</strong> lo descarga y lo instala para Master Organizer (ver Programas externos). Elige la carpeta, pulsa <strong>Buscar vídeos</strong>, marca los archivos, luego <strong>Convertir los marcados</strong>. <strong>Vista previa</strong> muestra un fotograma, <strong>Abrir</strong> abre el vídeo en el reproductor del sistema, <strong>Info</strong> muestra pistas, códecs, tasa de bits e idiomas, listos para copiar.",
+     "Convierte vídeos con FFmpeg. Arriba de la sección está el estado de FFmpeg: si falta, <strong>Instalar FFmpeg</strong> lo descarga y lo instala para Master Organizer (ver Programas externos). Elige la carpeta, pulsa <strong>Iniciar búsqueda</strong>, marca los archivos, luego <strong>Convertir los marcados</strong>. <strong>Vista previa</strong> muestra un fotograma, <strong>Abrir</strong> abre el vídeo en el reproductor del sistema, <strong>Info</strong> muestra pistas, códecs, tasa de bits e idiomas, listos para copiar.",
      "<strong>Formato</strong>:",
      [
       "MP4 (H.264): se abre en todas partes;",
@@ -918,7 +939,7 @@
    [
     "Programas",
     [
-     "Instala de una vez los programas que usas, por ejemplo en un ordenador recién preparado. La lista la escribes una sola vez: <strong>Abrir lista</strong> abre el archivo de la lista (y lo crea si falta), <strong>Recargar</strong> lo vuelve a leer. Al principio la lista está vacía.",
+     "Instala de una vez los programas que usas, por ejemplo en un ordenador recién preparado. La lista la escribes una sola vez: <strong>Abrir lista</strong> abre el archivo de la lista (y lo crea si falta), <strong>Iniciar búsqueda</strong> lo vuelve a leer. Al principio contiene unos veinte programas comunes, ninguno marcado; <strong>Añadir los de este PC</strong> añade los instalados en el equipo.",
      [
       "Windows: se usa winget. La lista está junto al programa y cada entrada necesita el id de winget, que encuentras con el comando winget search seguido del nombre. Windows pide permisos de administrador una sola vez. Si falta winget, el programa intenta instalarlo desde Microsoft. Los programas ya instalados se saltan;",
       "Linux: apt (Ubuntu, Debian y derivadas), dnf (Fedora), zypper (openSUSE) o pacman (Arch y derivadas). La contraseña se pide con pkexec, que debe estar instalado;",
@@ -930,8 +951,8 @@
    [
     "Programas instalados",
     [
-     "Muestra los programas instalados en el ordenador con la versión actual y la disponible: con winget en Windows, apt, dnf, zypper o pacman en Linux (con apt solo los paquetes instalados a mano), Homebrew en el Mac. La comprobación arranca sola la primera vez que abres la sección; <strong>Comprobar actualizaciones</strong> la vuelve a ejecutar.",
-     "<strong>Buscar</strong> filtra por nombre o id, <strong>Solo con actualizaciones</strong> oculta los demás. <strong>Actualizar los marcados</strong> actualiza los elegidos; <strong>Actualizar todo</strong> actualiza todo lo que tiene una versión nueva. En Windows la actualización se abre en una ventana aparte. Al final la lista se vuelve a leer.",
+     "Muestra los programas instalados en el ordenador con la versión actual y la disponible: con winget en Windows, apt, dnf, zypper o pacman en Linux (con apt solo los paquetes instalados a mano), Homebrew en el Mac. Pulsa <strong>Iniciar búsqueda</strong> para leer la lista. Rojo: actualización importante (seguridad o nueva versión principal). Naranja: sin actualizar desde hace más de 6 meses.",
+     "<strong>Buscar</strong> filtra por nombre o id, <strong>Solo con actualizaciones</strong> oculta los demás. <strong>Actualizar los marcados</strong> actualiza los elegidos; <strong>Actualizar todo</strong> actualiza todo lo que tiene una versión nueva. Con winget y Homebrew la actualización se hace sin ventana aparte, con una barra de progreso en cada fila. «Detener» cancela al momento la descarga; si la instalación ya empezó, ese programa se termina y los demás se omiten. Al final la lista se vuelve a leer.",
      "<strong>Desinstalar los marcados</strong> quita del ordenador los programas marcados, también los que no tienen actualizaciones, tras una pregunta con la lista. En Windows la desinstalación se abre en la ventana aparte y algunos programas hacen sus propias preguntas. En Linux con apt primero se hace una prueba en vacío, y la pregunta dice también qué otros paquetes se irían porque necesitan los marcados; pacman y Homebrew se niegan solos si otro programa lo necesita.",
      "Una fila con una versión nueva pero un id dudoso (winget a veces lo acorta) no se puede marcar: solo se actualiza con <strong>Actualizar todo</strong>."
     ]
@@ -947,13 +968,22 @@
     "Salud de los discos",
     [
      "<strong>Revisión rápida</strong> pregunta a los discos si están bien. <strong>Revisión completa</strong> añade temperatura, desgaste, horas y errores, y por eso el sistema pide el permiso del administrador. Si un disco está en peligro, copia ya a otro sitio los archivos importantes.",
+     "La temperatura, las horas y los errores se leen incluso sin permisos de administrador, cuando el disco los facilita.",
      "En Linux y macOS hace falta smartmontools, que la sección instala. Algunos discos USB no dicen nada de sí mismos. Desde la línea de comandos: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Monitor de hardware",
+    [
+     "Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio. Pulsa «Iniciar monitor» para ver los datos en directo.",
+     "Widget en el escritorio: arrástralo donde quieras; se cierra con su ×.",
+     "La temperatura del procesador no se puede leer aquí sin un controlador de sistema."
     ]
    ],
    [
     "Temporales y cachés",
     [
-     "<strong>Ver cuánto ocupan</strong> pesa los archivos temporales, las cachés de los navegadores y las del sistema, y de cada una dice qué pasa al quitarla. <strong>Limpiar los marcados</strong> los borra para siempre, sin pasar por la Papelera de reciclaje. Los archivos recientes y los que están en uso se quedan; documentos, contraseñas, historial y favoritos no se tocan."
+     "<strong>Iniciar búsqueda</strong> pesa los archivos temporales, las cachés de los navegadores y las del sistema, y de cada una dice qué pasa al quitarla. <strong>Limpiar los marcados</strong> los borra para siempre, sin pasar por la Papelera de reciclaje. Los archivos recientes y los que están en uso se quedan; documentos, contraseñas, historial y favoritos no se tocan."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Mudanza del PC",
     [
+     "<strong>Iniciar búsqueda</strong> muestra los programas de este equipo: al archivo van solo los que dejes marcados.",
      "En el ordenador viejo pulsa <strong>Guardar la lista de programas...</strong> y copia el archivo en un pendrive. En el nuevo pulsa <strong>Abrir una lista...</strong>: los programas que faltan quedan marcados, <strong>Instalar los marcados</strong> los instala todos con winget, Homebrew o el gestor de paquetes de Linux.",
      "Los programas puestos a mano, que el gestor no conoce, se listan aparte. La lista vale entre ordenadores con el mismo gestor; solo contiene nombres y versiones, no los datos de los programas."
+    ]
+   ],
+   [
+    "Mover programas",
+    [
+     "Lleva un programa a otro disco sin reinstalarlo, solo si se puede sin riesgos, y lo devuelve a su sitio.",
+     "Pulsa <strong>Iniciar búsqueda</strong>, marca los programas, elige el disco en <strong>Mover a</strong> y pulsa <strong>Mover los marcados</strong>. <strong>Devolver a su sitio</strong> los devuelve. Cierra antes el programa y pruébalo antes de vaciar la Papelera.",
+     "Solo programas instalados para tu usuario, sin servicios ni controladores. Se excluyen antivirus, VPN, anti-trampas, sincronización en la nube y componentes de Windows. Tras una actualización un programa puede volver al disco anterior. También quedan fuera los navegadores, los gestores de contraseñas y los programas con actualizador propio."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Al iniciar</strong>: <strong>recuerda los últimos valores de cada sección</strong> (activado por defecto) vuelve a poner los campos como estaban al cerrar; <strong>Olvidar los valores recordados</strong> los borra, conservando preajustes y perfiles;",
       "<strong>Avisos</strong>: <strong>avisar cuando termine un trabajo largo (con la ventana en segundo plano)</strong>, desactivado por defecto;",
       "<strong>Nube</strong>: <strong>no leer los archivos solo en la nube (OneDrive, iCloud...): leerlos los descarga</strong>, activado por defecto (ver más abajo);",
-      "<strong>Versión</strong>: <strong>avisa cuando sale una versión nueva</strong> y <strong>Comprobar ahora</strong>;",
+      "<strong>Versión</strong>: <strong>avisa cuando sale una versión nueva</strong> y <strong>Buscar actualización</strong>;",
       "<strong>Explorador de archivos</strong>, solo Windows: la entrada «Abrir con Master Organizer» en el menú de las carpetas (clic derecho);",
       "<strong>Perfiles</strong>: <strong>Guardar todas las secciones como perfil...</strong> recuerda juntos los campos de todas las secciones con un nombre; <strong>Cargar</strong> los vuelve a poner, <strong>Eliminar</strong> borra el perfil elegido."
      ],

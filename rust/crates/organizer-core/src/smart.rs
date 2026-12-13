@@ -39,6 +39,8 @@ pub enum Giudizio {
     Pericolo,
 }
 
+pub mod ioctl;
+
 /// Un disco fisico.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Disco {
@@ -110,7 +112,7 @@ pub fn leggi(amministratore: bool) -> Esito<Vec<Disco>> {
 /// Un oggetto JSON per disco. Niente numeri di serie.
 const COMANDO: &str = "$ErrorActionPreference='SilentlyContinue'; \
 $d=@(Get-PhysicalDisk | ForEach-Object { $c=$_ | Get-StorageReliabilityCounter; \
-[pscustomobject]@{nome=$_.FriendlyName; tipo=[string]$_.MediaType; byte=[uint64]$_.Size; stato=[string]$_.HealthStatus; \
+[pscustomobject]@{numero=$_.DeviceId; nome=$_.FriendlyName; tipo=[string]$_.MediaType; byte=[uint64]$_.Size; stato=[string]$_.HealthStatus; \
 gradi=$c.Temperature; usura=$c.Wear; ore=$c.PowerOnHours; errori=$c.ReadErrorsUncorrected} }); ConvertTo-Json -InputObject $d -Compress";
 
 fn windows(amministratore: bool) -> Esito<Vec<Disco>> {
@@ -125,9 +127,38 @@ fn windows(amministratore: bool) -> Esito<Vec<Disco>> {
     } else {
         processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &format!("{prologo}{COMANDO}")], attesa)?.out
     };
-    let v: Value = serde_json::from_str(u.trim_start_matches('\u{feff}').trim())
+    let mut v: Value = serde_json::from_str(u.trim_start_matches('\u{feff}').trim())
         .map_err(|_| Errore::esecuzione(t("Windows non dice niente dei dischi")))?;
+    completa(&mut v);
     Ok(analizza_windows(&v))
+}
+
+/// I buchi che Windows lascia si riempiono chiedendo direttamente al disco.
+fn completa(v: &mut Value) {
+    let voci: Vec<&mut Value> = match v {
+        Value::Array(a) => a.iter_mut().collect(),
+        altro => vec![altro],
+    };
+    for d in voci {
+        let numero = d.get("numero").and_then(|n| n.as_u64().or_else(|| n.as_str()?.parse().ok()));
+        let Some(fisico) = numero.and_then(|n| u32::try_from(n).ok()).and_then(ioctl::leggi) else { continue };
+        let Some(d) = d.as_object_mut() else { continue };
+        for (chiave, valore) in [
+            ("gradi", fisico.gradi),
+            ("usura", fisico.usura),
+            ("ore", fisico.ore.and_then(|n| i64::try_from(n).ok())),
+            ("errori", fisico.errori.and_then(|n| i64::try_from(n).ok())),
+        ] {
+            // usura, ore ed errori arrivano solo dal registro NVMe, cioe' dal disco stesso: vincono
+            // su Windows (che per certi SSD dice usura 0 quando e' a meta' vita)
+            let manca = chiave != "gradi"
+                || d.get(chiave).is_none_or(Value::is_null)
+                || d.get(chiave).and_then(Value::as_i64) == Some(0);
+            if let Some(n) = valore.filter(|_| manca) {
+                d.insert(chiave.into(), Value::from(n));
+            }
+        }
+    }
 }
 
 /// Il comando che fa girare `COMANDO` con il permesso di amministratore e ne scrive la risposta.

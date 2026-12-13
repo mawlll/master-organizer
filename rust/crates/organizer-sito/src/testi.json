@@ -34,6 +34,30 @@
  },
  "versioni": [
   {
+   "versione": "0.17.0",
+   "data": "2026-12-13",
+   "it": [
+    "Monitor hardware: Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop.",
+    "Programmi: All'inizio contiene una ventina di programmi comuni, nessuno spuntato; <strong>Aggiungi quelli di questo PC</strong> ci mette quelli installati sul computer.",
+    "Trasloco PC: <strong>Avvia ricerca</strong> mostra i programmi di questo computer: nel file vanno solo quelli che lasci spuntati.",
+    "Salute dei dischi: Temperatura, ore ed errori si leggono anche senza permessi di amministratore, quando il disco li fornisce.",
+    "Nuova sezione Sposta programmi (Windows): porta un programma su un altro disco senza reinstallarlo, solo quando si può fare senza rischi.",
+    "Aggiornamenti con winget e Homebrew senza finestra nera: una barra su ogni programma e il pulsante Ferma.",
+    "I nomi dei programmi diventano rossi o arancioni quando l'aggiornamento è importante o manca da mesi.",
+    "Nelle Impostazioni il pulsante «Cerca aggiornamento»; le ricerche partono solo con «Avvia ricerca», mai da sole."
+   ],
+   "en": [
+    "Hardware monitor: Processor, memory, graphics card, disks and network live, also in a desktop widget.",
+    "Programs: At first it holds about twenty common programs, none ticked; <strong>Add the ones on this PC</strong> adds the ones installed on the computer.",
+    "Move to a new PC: <strong>Start search</strong> shows the programs on this computer: only the ones you leave ticked go into the file.",
+    "Disk health: Temperature, hours and errors are read even without administrator rights, when the drive provides them.",
+    "New section Move programs (Windows): moves a program to another drive without reinstalling it, only when it can be done without risk.",
+    "Updates with winget and Homebrew without the black window: a bar on every program and the Stop button.",
+    "Program names turn red or orange when an update is important or has been missing for months.",
+    "Settings now has the “Check for update” button; searches start only with “Start search”, never on their own."
+   ]
+  },
+  {
    "versione": "0.16.0",
    "data": "2026-12-13",
    "it": [
@@ -481,6 +505,10 @@
       "Temperatura, usura, ore ed errori di ogni disco, con un giudizio in parole semplici prima che si rompa."
      ],
      [
+      "Monitor hardware",
+      "Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop."
+     ],
+     [
       "Temporanei e cache",
       "Quanto occupano i file temporanei e le cache dei browser, e la pulizia di quelli che scegli."
      ],
@@ -495,6 +523,10 @@
      [
       "Trasloco PC",
       "Salva l'elenco dei programmi installati e li rimette tutti insieme sul computer nuovo."
+     ],
+     [
+      "Sposta programmi",
+      "Porta un programma su un altro disco senza reinstallarlo, solo se si può fare senza rischi, e lo rimette dov'era."
      ],
      [
       "Scheda del PC",
@@ -594,6 +626,7 @@
     ],
     "l_vecchia": "Per Linux è disponibile la versione {v}: la scheda Media arriverà in seguito.",
     "d_github": "In alternativa: scarica da GitHub",
+    "d_conto": "download in totale, tutte le versioni (contiamo solo il numero, niente su chi scarica)",
     "cap": [
      "Rinomina: otto foto con nomi disordinati e, accanto, il nome nuovo di ognuna. Niente cambia finché non confermi.",
      "Disco: la mappa dello spazio, con un blocco per ogni file grande quanto il suo peso, e sotto l'albero delle cartelle.",
@@ -648,6 +681,8 @@
      "Programmi installati: Mostra i programmi che hai sul computer: aggiorna quelli che hanno una versione nuova o disinstalla quelli che non usi.",
      "File bloccati: Dice quale programma tiene aperto un file che non si lascia spostare o cancellare, e gli chiede di chiudersi.",
      "Trasloco PC: Salva l'elenco dei tuoi programmi e li reinstalla tutti insieme sul computer nuovo.",
+     "Sposta programmi: Porta un programma su un altro disco senza reinstallarlo, solo se si può fare senza rischi, e lo rimette dov'era.",
+     "Monitor hardware: Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop.",
      "Registro: L'elenco di tutto quello che Organizer ha fatto sui tuoi file, con la possibilità di annullare.",
      "Impostazioni: Lingua, aspetto, profili e avvisi. Qui scegli anche la grafica: vetro liquido, colori e chiaro o scuro."
     ],
@@ -798,7 +833,7 @@
         "trascinare una cartella sulla finestra (un file vale per la sua cartella). Dentro una sezione la cartella va in quella sezione; da Inizio va in tutte le sezioni e si apre la prima, Rinomina;",
         "su Windows, col tasto destro su una cartella in Esplora risorse, voce «Apri con Master Organizer», se l'hai accesa nelle Impostazioni: la finestra si apre già su quella cartella."
        ],
-       "Il lavoro segue sempre lo stesso schema: prima l'anteprima, poi l'esecuzione. Il pulsante di anteprima (<strong>Anteprima</strong>, <strong>Cerca</strong>, <strong>Controlla</strong> a seconda della sezione) mostra in una tabella cosa succederebbe a ogni file, senza toccare niente. Si esegue solo quello che resta spuntato. Le righe con un problema (nome già preso, file illeggibile) restano bloccate e la colonna delle note dice perché. Prima di agire il programma chiede conferma.",
+       "Il lavoro segue sempre lo stesso schema: prima l'anteprima, poi l'esecuzione. Il pulsante di anteprima (<strong>Anteprima</strong>, <strong>Avvia ricerca</strong> a seconda della sezione) mostra in una tabella cosa succederebbe a ogni file, senza toccare niente. Si esegue solo quello che resta spuntato. Le righe con un problema (nome già preso, file illeggibile) restano bloccate e la colonna delle note dice perché. Prima di agire il programma chiede conferma.",
        "I lavori girano in sottofondo: la finestra resta usabile e la barra in basso mostra l'avanzamento. <strong>Ferma</strong> interrompe il lavoro in corso. Quello che è già stato fatto resta fatto e finisce nel Registro, il resto non si tocca.",
        "Se un lavoro dura almeno 20 secondi e nel frattempo la finestra non è in primo piano, il programma può mandare un avviso del sistema quando finisce. L'avviso si accende nelle Impostazioni (di fabbrica è spento).",
        "In alto a destra di ogni sezione con campi c'è <strong>Preimpostazioni</strong>: <strong>Salva...</strong> ricorda i valori della sezione con un nome, scegliere un nome dal menu li rimette, <strong>Togli</strong> cancella quello scelto."
@@ -829,7 +864,7 @@
      [
       "Duplicati",
       [
-       "Trova i file doppi e ti lascia una copia sola. Scegli il <strong>Modo</strong>, premi <strong>Cerca</strong>: in ogni gruppo il file in verde è quello che resta, gli altri sono spuntati.",
+       "Trova i file doppi e ti lascia una copia sola. Scegli il <strong>Modo</strong>, premi <strong>Avvia ricerca</strong>: in ogni gruppo il file in verde è quello che resta, gli altri sono spuntati.",
        [
         "<strong>contenuto identico (sicuro)</strong>: file uguali byte per byte, anche con nomi diversi. I file vuoti (0 byte) non si considerano.",
         "<strong>nome simile: x (1), x_compressed</strong>: copie come «x (1).pdf» o «x_compressed.pdf» accanto a «x.pdf». Le copie con contenuto diverso si segnalano e non si toccano.",
@@ -867,7 +902,7 @@
         "<strong>file modificati fra due date</strong>: i file modificati fra <strong>dal</strong> e <strong>al</strong> (giorno/mese/anno, estremi compresi);",
         "<strong>cartelle vuote</strong>: le cartelle vuote, comprese quelle che contengono solo altre cartelle vuote."
        ],
-       "Premi <strong>Anteprima</strong>: le righe arrivano tutte spuntate, togli la spunta a quello che vuoi tenere. Poi <strong>Cestina gli spuntati</strong> (si recupera dal Registro) o <strong>Elimina per sempre gli spuntati</strong> (non si recupera). Una cartella che nel frattempo non è più vuota viene saltata."
+       "Premi <strong>Avvia ricerca</strong>: le righe arrivano tutte spuntate, togli la spunta a quello che vuoi tenere. Poi <strong>Cestina gli spuntati</strong> (si recupera dal Registro) o <strong>Elimina per sempre gli spuntati</strong> (non si recupera). Una cartella che nel frattempo non è più vuota viene saltata."
       ]
      ],
      [
@@ -875,7 +910,7 @@
       [
        "Controlla che i file non siano rovinati o troncati: PDF, EPUB, CBZ e ZIP, MOBI, AZW e AZW3, immagini JPG, PNG, GIF e BMP. <strong>solo estensioni</strong> restringe il controllo a quei tipi.",
        "Il controllo normale guarda inizio e fine del file e l'indice degli archivi. <strong>a fondo (legge tutto, lento)</strong> legge tutto: verifica il contenuto degli archivi e decodifica le immagini.",
-       "Premi <strong>Controlla</strong>: i file con un problema compaiono in rosso, con il motivo. Nessuno è spuntato: decidi tu cosa togliere con <strong>Cestina gli spuntati</strong> o <strong>Elimina per sempre gli spuntati</strong>. Un file che il programma non sa controllare (formato sconosciuto, PDF cifrato, file bloccato da un altro programma) non viene mai segnato come rotto."
+       "Premi <strong>Avvia ricerca</strong>: i file con un problema compaiono in rosso, con il motivo. Nessuno è spuntato: decidi tu cosa togliere con <strong>Cestina gli spuntati</strong> o <strong>Elimina per sempre gli spuntati</strong>. Un file che il programma non sa controllare (formato sconosciuto, PDF cifrato, file bloccato da un altro programma) non viene mai segnato come rotto."
       ]
      ],
      [
@@ -920,7 +955,7 @@
       "Nomi problematici",
       [
        "Trova i nomi che danno problemi, soprattutto su Windows e con altri programmi: percorso troppo lungo (260 caratteri o più), nome che finisce con punto o spazio, carattere non ammesso su Windows, nome riservato di Windows, file vuoto (0 byte, con <strong>anche i file vuoti (0 byte)</strong>), collegamento che non porta a niente.",
-       "Premi <strong>Cerca</strong>, poi <strong>Sistema gli spuntati</strong>:",
+       "Premi <strong>Avvia ricerca</strong>, poi <strong>Sistema gli spuntati</strong>:",
        [
         "i caratteri vietati diventano «_», i punti e gli spazi finali si tolgono, un nome riservato diventa «_NOME»;",
         "i file vuoti vanno nel Cestino: le loro righe non sono spuntate all'inizio, le spunti tu;",
@@ -945,14 +980,14 @@
      [
       "Spazio",
       [
-       "Mostra dove va lo spazio. <strong>Misura</strong> calcola il peso di ogni sottocartella (i file sciolti nella cartella stessa sono la voce «(file qui)») e disegna una mappa a blocchi, più grandi per le cartelle più pesanti. Un doppio clic su un blocco entra in quella sottocartella, <strong>Cartella superiore</strong> risale.",
+       "Mostra dove va lo spazio. <strong>Avvia ricerca</strong> calcola il peso di ogni sottocartella (i file sciolti nella cartella stessa sono la voce «(file qui)») e disegna una mappa a blocchi, più grandi per le cartelle più pesanti. Un doppio clic su un blocco entra in quella sottocartella, <strong>Cartella superiore</strong> risale.",
        "Sotto la tabella delle cartelle ci sono i 100 file più grandi. Solo questi si possono spuntare (all'inizio non lo è nessuno), per mandarli al Cestino con <strong>Cestina i file spuntati</strong> (si recuperano dal Registro) o toglierli con <strong>Elimina per sempre gli spuntati</strong>. Su Windows un percorso molto lungo (259 caratteri o più) non può andare nel Cestino."
       ]
      ],
      [
       "Disco",
       [
-       "Analizza un disco intero, o una cartella, file per file. In alto c'è un riquadro per ogni disco del computer, con lo spazio libero e una barra dell'occupato: un clic sul riquadro analizza tutto quel disco. Per una cartella sola scrivila nel campo <strong>Cartella</strong> e premi <strong>Analizza</strong>. La lettura usa più processori insieme: su un disco con milioni di file ci vogliono alcune decine di secondi. <strong>Ferma</strong> la interrompe, e i pesi contano allora solo quello già letto.",
+       "Analizza un disco intero, o una cartella, file per file. In alto c'è un riquadro per ogni disco del computer, con lo spazio libero e una barra dell'occupato: un clic sul riquadro analizza tutto quel disco. Per una cartella sola scrivila nel campo <strong>Cartella</strong> e premi <strong>Avvia ricerca</strong>. La lettura usa più processori insieme: su un disco con milioni di file ci vogliono alcune decine di secondi. <strong>Ferma</strong> la interrompe, e i pesi contano allora solo quello già letto.",
        "La mappa a blocchi mostra ogni file come un rettangolo grande quanto il suo peso, colorato secondo l'estensione; le cartelle si aprono dentro, finché c'è spazio per disegnarle. Passando sopra un blocco si vedono percorso e peso. Un clic sceglie la voce, un doppio clic entra nella cartella; il percorso sopra la mappa e <strong>Cartella superiore</strong> riportano indietro.",
        "Sotto la mappa ci sono tre elenchi:",
        [
@@ -968,7 +1003,7 @@
      [
       "Analisi",
       [
-       "Mostra cosa occupa spazio in una cartella: per ogni estensione quanti file ci sono e quanto pesano, dalla più pesante, e poi i 50 file più grandi. Premi <strong>Analizza</strong>. È solo lettura: non tocca nessun file.",
+       "Mostra cosa occupa spazio in una cartella: per ogni estensione quanti file ci sono e quanto pesano, dalla più pesante, e poi i 50 file più grandi. Premi <strong>Avvia ricerca</strong>. È solo lettura: non tocca nessun file.",
        "<strong>Esporta CSV</strong> salva il risultato in un file CSV (nome proposto analysis_AAAAMMGG.csv), da aprire con un foglio di calcolo."
       ]
      ],
@@ -990,7 +1025,7 @@
       "Scadenze",
       [
        "Una regola dice: in questa cartella, i file più vecchi di tanti giorni vanno nel Cestino. Puoi limitarla ad alcune estensioni. Conta la data più recente fra creazione e modifica, quindi un file appena scaricato non scade mai subito.",
-       "<strong>Guarda cosa è scaduto</strong> mostra l'elenco e decidi tu. Con <strong>ogni giorno da sola</strong> la regola gira una volta al giorno mentre Master Organizer è aperto, anche nell'area di notifica; se trova più di 500 file si ferma e aspetta te. Si annulla dal Registro. Dalla riga di comando: <code>organizer scadenze</code>."
+       "<strong>Avvia ricerca</strong> mostra l'elenco e decidi tu. Con <strong>ogni giorno da sola</strong> la regola gira una volta al giorno mentre Master Organizer è aperto, anche nell'area di notifica; se trova più di 500 file si ferma e aspetta te. Si annulla dal Registro. Dalla riga di comando: <code>organizer scadenze</code>."
       ]
      ],
      [
@@ -1055,7 +1090,7 @@
      [
       "Libreria musicale",
       [
-       "<strong>Controlla i brani</strong> elenca quelli a cui manca artista, album, titolo, traccia, anno o copertina, e dice con cosa li completerebbe: gli altri brani della cartella, il nome dei file e, se lasci la spunta, MusicBrainz e Cover Art Archive (ricevono artista, album e il tuo indirizzo IP). <strong>Completa gli spuntati</strong> riempie solo i campi vuoti.",
+       "<strong>Avvia ricerca</strong> elenca quelli a cui manca artista, album, titolo, traccia, anno o copertina, e dice con cosa li completerebbe: gli altri brani della cartella, il nome dei file e, se lasci la spunta, MusicBrainz e Cover Art Archive (ricevono artista, album e il tuo indirizzo IP). <strong>Completa gli spuntati</strong> riempie solo i campi vuoti.",
        "<strong>Riordina per artista e album...</strong> mostra dove andrebbero i brani e, se dici di sì, li sposta in cartelle Artista/Album. Tutto si annulla dal Registro."
       ]
      ],
@@ -1083,7 +1118,7 @@
      [
       "Converti video",
       [
-       "Converte video con FFmpeg. In cima alla sezione c'è lo stato di FFmpeg: se manca, <strong>Installa FFmpeg</strong> lo scarica e lo installa per Master Organizer (vedi Programmi esterni). Scegli la cartella, premi <strong>Cerca video</strong>, spunta i file, poi <strong>Converti gli spuntati</strong>. <strong>Anteprima</strong> mostra un fotogramma, <strong>Apri</strong> apre il video col lettore del sistema, <strong>Info</strong> mostra tracce, codec, bitrate e lingue, da copiare.",
+       "Converte video con FFmpeg. In cima alla sezione c'è lo stato di FFmpeg: se manca, <strong>Installa FFmpeg</strong> lo scarica e lo installa per Master Organizer (vedi Programmi esterni). Scegli la cartella, premi <strong>Avvia ricerca</strong>, spunta i file, poi <strong>Converti gli spuntati</strong>. <strong>Anteprima</strong> mostra un fotogramma, <strong>Apri</strong> apre il video col lettore del sistema, <strong>Info</strong> mostra tracce, codec, bitrate e lingue, da copiare.",
        "<strong>Formato</strong>:",
        [
         "MP4 (H.264): si apre ovunque;",
@@ -1152,7 +1187,7 @@
      [
       "Programmi",
       [
-       "Installa in un colpo i programmi che usi, per esempio su un computer appena preparato. L'elenco lo scrivi tu una volta: <strong>Apri elenco</strong> apre il file dell'elenco (e lo crea se manca), <strong>Ricarica</strong> lo rilegge. All'inizio l'elenco è vuoto.",
+       "Installa in un colpo i programmi che usi, per esempio su un computer appena preparato. L'elenco lo scrivi tu una volta: <strong>Apri elenco</strong> apre il file dell'elenco (e lo crea se manca), <strong>Avvia ricerca</strong> lo rilegge. All'inizio contiene una ventina di programmi comuni, nessuno spuntato; <strong>Aggiungi quelli di questo PC</strong> ci mette quelli installati sul computer.",
        [
         "Windows: si usa winget. L'elenco sta accanto al programma e per ogni voce serve l'id winget, che si trova con il comando winget search seguito dal nome. Windows chiede i permessi di amministratore una volta sola. Se winget manca, il programma prova a installarlo da Microsoft. I programmi già installati si saltano;",
         "Linux: apt (Ubuntu, Debian e derivate), dnf (Fedora), zypper (openSUSE) o pacman (Arch e derivate). La password si chiede con pkexec, che deve essere installato;",
@@ -1164,8 +1199,8 @@
      [
       "Programmi installati",
       [
-       "Mostra i programmi installati sul computer con la versione attuale e quella disponibile: con winget su Windows, apt, dnf, zypper o pacman su Linux (su apt solo i pacchetti installati a mano), Homebrew sul Mac. Il controllo parte da solo la prima volta che apri la sezione; <strong>Controlla aggiornamenti</strong> lo rifà.",
-       "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Su Windows l'aggiornamento si apre in una finestra a parte. Alla fine l'elenco si rilegge.",
+       "Mostra i programmi installati sul computer con la versione attuale e quella disponibile: con winget su Windows, apt, dnf, zypper o pacman su Linux (su apt solo i pacchetti installati a mano), Homebrew sul Mac. Premi <strong>Avvia ricerca</strong> per leggere l'elenco. Rosso: aggiornamento importante (sicurezza o versione principale nuova). Arancione: non aggiornato da più di 6 mesi.",
+       "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Con winget e Homebrew l'aggiornamento avviene senza finestre a parte, con una barra di avanzamento su ogni riga. «Ferma» annulla subito lo scaricamento; a installazione iniziata finisce quel programma e salta gli altri. Alla fine l'elenco si rilegge.",
        "<strong>Disinstalla gli spuntati</strong> toglie dal computer i programmi spuntati, anche quelli senza aggiornamenti, dopo una domanda con l'elenco. Su Windows la disinstallazione si apre nella finestra a parte e alcuni programmi fanno le loro domande. Su Linux con apt prima si prova a vuoto, e la domanda dice anche quali altri pacchetti se ne andrebbero perché hanno bisogno di quelli spuntati; pacman e Homebrew si rifiutano da soli se un altro programma ne ha bisogno.",
        "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
       ]
@@ -1181,13 +1216,22 @@
       "Salute dei dischi",
       [
        "<strong>Controllo veloce</strong> chiede ai dischi se stanno bene. <strong>Controllo completo</strong> aggiunge temperatura, usura, ore ed errori, e per questo il sistema chiede il permesso dell'amministratore. Se un disco è in pericolo copia subito altrove i file importanti.",
+       "Temperatura, ore ed errori si leggono anche senza permessi di amministratore, quando il disco li fornisce.",
        "Su Linux e macOS serve smartmontools, che la sezione installa. Alcuni dischi USB non dicono niente di sé. Dalla riga di comando: <code>organizer dischi</code>."
+      ]
+     ],
+     [
+      "Monitor hardware",
+      [
+       "Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop. Premi «Avvia monitor» per vedere i dati dal vivo.",
+       "Widget sul desktop: trascinalo dove vuoi; si chiude dalla sua ×.",
+       "La temperatura del processore qui non si può leggere senza un driver di sistema."
       ]
      ],
      [
       "Temporanei e cache",
       [
-       "<strong>Guarda quanto occupano</strong> pesa i file temporanei, le cache dei browser e quelle del sistema, e per ognuna dice cosa succede a toglierla. <strong>Pulisci gli spuntati</strong> le cancella per sempre, senza passare dal Cestino. I file recenti e quelli in uso restano; documenti, password, cronologia e preferiti non si toccano."
+       "<strong>Avvia ricerca</strong> pesa i file temporanei, le cache dei browser e quelle del sistema, e per ognuna dice cosa succede a toglierla. <strong>Pulisci gli spuntati</strong> le cancella per sempre, senza passare dal Cestino. I file recenti e quelli in uso restano; documenti, password, cronologia e preferiti non si toccano."
       ]
      ],
      [
@@ -1205,8 +1249,17 @@
      [
       "Trasloco PC",
       [
+       "<strong>Avvia ricerca</strong> mostra i programmi di questo computer: nel file vanno solo quelli che lasci spuntati.",
        "Sul computer vecchio premi <strong>Salva l'elenco dei programmi...</strong> e copia il file su una chiavetta. Su quello nuovo premi <strong>Apri un elenco...</strong>: i programmi che mancano sono spuntati, <strong>Installa gli spuntati</strong> li installa tutti con winget, Homebrew o il gestore di pacchetti di Linux.",
        "I programmi messi a mano, che il gestore non conosce, vengono elencati a parte. L'elenco vale fra computer con lo stesso gestore; contiene solo nomi e versioni, non i dati dei programmi."
+      ]
+     ],
+     [
+      "Sposta programmi",
+      [
+       "Porta un programma su un altro disco senza reinstallarlo, solo se si può fare senza rischi, e lo rimette dov'era.",
+       "Premi <strong>Avvia ricerca</strong>, spunta i programmi, scegli il disco in <strong>Sposta su</strong> e premi <strong>Sposta gli spuntati</strong>. <strong>Rimetti dov'era</strong> li riporta indietro. Chiudi prima il programma e provalo prima di svuotare il Cestino.",
+       "Solo programmi installati per il tuo utente, senza servizi né driver. Esclusi antivirus, VPN, anti-cheat, sincronizzazione cloud e componenti di Windows. Dopo un aggiornamento un programma può tornare sul disco di prima. Restano fuori anche i browser, i gestori di password e i programmi con un aggiornatore proprio."
       ]
      ],
      [
@@ -1236,7 +1289,7 @@
         "<strong>All'avvio</strong>: <strong>ricorda gli ultimi valori di ogni sezione</strong> (acceso di fabbrica) rimette i campi com'erano alla chiusura; <strong>Dimentica i valori ricordati</strong> li cancella, lasciando preimpostazioni e profili;",
         "<strong>Avvisi</strong>: <strong>avvisa quando finisce un lavoro lungo (con la finestra in secondo piano)</strong>, spento di fabbrica;",
         "<strong>Cloud</strong>: <strong>non leggere i file solo cloud (OneDrive, iCloud...): leggerli li scarica</strong>, acceso di fabbrica (vedi sotto);",
-        "<strong>Versione</strong>: <strong>avvisa quando esce una versione nuova</strong> e <strong>Controlla adesso</strong>;",
+        "<strong>Versione</strong>: <strong>avvisa quando esce una versione nuova</strong> e <strong>Cerca aggiornamento</strong>;",
         "<strong>Esplora risorse</strong>, solo su Windows: la voce «Apri con Master Organizer» nel menu delle cartelle (tasto destro);",
         "<strong>Profili</strong>: <strong>Salva tutte le sezioni come profilo...</strong> ricorda i campi di tutte le sezioni insieme con un nome; <strong>Carica</strong> li rimette, <strong>Elimina</strong> cancella il profilo scelto."
        ],
@@ -1462,6 +1515,10 @@
       "Temperature, wear, hours and errors of every disk, with a verdict in plain words before it fails."
      ],
      [
+      "Hardware monitor",
+      "Processor, memory, graphics card, disks and network live, also in a desktop widget."
+     ],
+     [
       "Temporary files and caches",
       "How much space temporary files and browser caches take, and a cleanup of the ones you choose."
      ],
@@ -1476,6 +1533,10 @@
      [
       "Move to a new PC",
       "Saves the list of installed programs and puts them all back on the new computer in one go."
+     ],
+     [
+      "Move programs",
+      "Moves a program to another drive without reinstalling it, only when it can be done without risk, and puts it back."
      ],
      [
       "PC specs",
@@ -1575,6 +1636,7 @@
     ],
     "l_vecchia": "Linux is currently at version {v}: the Media tab will follow.",
     "d_github": "Or download from GitHub",
+    "d_conto": "downloads in total, all versions (we only count the number, nothing about who downloads)",
     "cap": [
      "Rename: eight photos with messy names and, next to each, its new name. Nothing changes until you confirm.",
      "Disk: the space map, one block per file sized by its weight, with the folder tree below.",
@@ -1629,6 +1691,8 @@
      "Installed programs: Shows the programs on your computer: update the ones with a new version or uninstall the ones you don't use.",
      "Locked files: Tells you which program is holding a file that won't move or be deleted, and asks it to close.",
      "Move to a new PC: Saves the list of your programs and reinstalls them all together on the new computer.",
+     "Move programs: Moves a program to another drive without reinstalling it, only when it can be done without risk, and puts it back.",
+     "Hardware monitor: Processor, memory, graphics card, disks and network live, also in a desktop widget.",
      "Log: The list of everything Organizer has done to your files, with the option to undo.",
      "Settings: Language, appearance, profiles and notifications. Here you also choose the look: liquid glass, colors and light or dark."
     ],
@@ -1779,7 +1843,7 @@
         "drag a folder onto the window (a file counts as its folder). Inside a section the folder goes to that section; from Home it goes to all sections and the first one, Rename, opens;",
         "on Windows, right-click a folder in File Explorer and choose “Open with Master Organizer”, if you turned it on in Settings: the window opens already on that folder."
        ],
-       "Work always follows the same pattern: preview first, then run. The preview button (<strong>Preview</strong>, <strong>Search</strong>, <strong>Check</strong> depending on the section) shows in a table what would happen to each file, without touching anything. Only what stays checked is run. Rows with a problem (name already taken, unreadable file) stay locked and the notes column says why. Before acting the program asks for confirmation.",
+       "Work always follows the same pattern: preview first, then run. The preview button (<strong>Preview</strong>, <strong>Start search</strong> depending on the section) shows in a table what would happen to each file, without touching anything. Only what stays checked is run. Rows with a problem (name already taken, unreadable file) stay locked and the notes column says why. Before acting the program asks for confirmation.",
        "Jobs run in the background: the window stays usable and the bar at the bottom shows the progress. <strong>Stop</strong> interrupts the current job. What has already been done stays done and goes into the Log; the rest is not touched.",
        "If a job lasts at least 20 seconds and meanwhile the window is not in the foreground, the program can send a system notification when it finishes. The notification is turned on in Settings (it is off by default).",
        "At the top right of every section with fields there is <strong>Presets</strong>: <strong>Save...</strong> remembers the section's values under a name, choosing a name from the menu puts them back, <strong>Remove</strong> deletes the chosen one."
@@ -1810,7 +1874,7 @@
      [
       "Duplicates",
       [
-       "Finds duplicate files and leaves you a single copy. Choose the <strong>Mode</strong> and press <strong>Search</strong>: in each group the file in green is the one that stays, the others are checked.",
+       "Finds duplicate files and leaves you a single copy. Choose the <strong>Mode</strong> and press <strong>Start search</strong>: in each group the file in green is the one that stays, the others are checked.",
        [
         "<strong>identical content (safe)</strong>: files that are the same byte for byte, even with different names. Empty files (0 bytes) are not considered.",
         "<strong>similar name: x (1), x_compressed</strong>: copies like “x (1).pdf” or “x_compressed.pdf” next to “x.pdf”. Copies with different content are reported and not touched.",
@@ -1848,7 +1912,7 @@
         "<strong>files modified between two dates</strong>: files modified between <strong>from</strong> and <strong>to</strong> (day/month/year, both ends included);",
         "<strong>empty folders</strong>: empty folders, including those that only contain other empty folders."
        ],
-       "Press <strong>Preview</strong>: the rows all arrive checked; uncheck what you want to keep. Then <strong>Recycle checked</strong> (can be recovered from the Log) or <strong>Delete checked permanently</strong> (cannot be recovered). A folder that is no longer empty in the meantime is skipped."
+       "Press <strong>Start search</strong>: the rows all arrive checked; uncheck what you want to keep. Then <strong>Recycle checked</strong> (can be recovered from the Log) or <strong>Delete checked permanently</strong> (cannot be recovered). A folder that is no longer empty in the meantime is skipped."
       ]
      ],
      [
@@ -1856,7 +1920,7 @@
       [
        "Checks that files are not damaged or truncated: PDF, EPUB, CBZ and ZIP, MOBI, AZW and AZW3, JPG, PNG, GIF and BMP images. <strong>extensions only</strong> limits the check to those types.",
        "The normal check looks at the start and end of the file and at the index of archives. <strong>thorough (reads everything, slow)</strong> reads everything: it verifies the content of archives and decodes images.",
-       "Press <strong>Check</strong>: files with a problem appear in red, with the reason. None is checked: you decide what to remove with <strong>Recycle checked</strong> or <strong>Delete checked permanently</strong>. A file the program cannot check (unknown format, encrypted PDF, file locked by another program) is never marked as broken."
+       "Press <strong>Start search</strong>: files with a problem appear in red, with the reason. None is checked: you decide what to remove with <strong>Recycle checked</strong> or <strong>Delete checked permanently</strong>. A file the program cannot check (unknown format, encrypted PDF, file locked by another program) is never marked as broken."
       ]
      ],
      [
@@ -1901,7 +1965,7 @@
       "Problem names",
       [
        "Finds names that cause trouble, especially on Windows and with other programs: path too long (260 characters or more), name ending with a dot or space, character not allowed on Windows, reserved Windows name, empty file (0 bytes, with <strong>also empty files (0 bytes)</strong>), link that points to nothing.",
-       "Press <strong>Search</strong>, then <strong>Fix checked</strong>:",
+       "Press <strong>Start search</strong>, then <strong>Fix checked</strong>:",
        [
         "forbidden characters become “_”, trailing dots and spaces are removed, a reserved name becomes “_NAME”;",
         "empty files go to the Recycle Bin: their rows are not checked at first, you check them yourself;",
@@ -1926,14 +1990,14 @@
      [
       "Space",
       [
-       "Shows where the space goes. <strong>Measure</strong> calculates the size of each subfolder (loose files in the folder itself are the “(files here)” entry) and draws a block map, with bigger blocks for heavier folders. Double-clicking a block goes into that subfolder, <strong>Parent folder</strong> goes back up.",
+       "Shows where the space goes. <strong>Start search</strong> calculates the size of each subfolder (loose files in the folder itself are the “(files here)” entry) and draws a block map, with bigger blocks for heavier folders. Double-clicking a block goes into that subfolder, <strong>Parent folder</strong> goes back up.",
        "Below the folder table are the 100 largest files. Only these can be checked (none is checked at first), to send them to the Recycle Bin with <strong>Recycle the checked files</strong> (they can be recovered from the Log) or remove them with <strong>Delete checked permanently</strong>. On Windows a very long path (259 characters or more) cannot go to the Recycle Bin."
       ]
      ],
      [
       "Disk",
       [
-       "Analyzes a whole disk, or a folder, file by file. At the top there is a tile for each disk of the computer, with the free space and a bar of the used space: a click on the tile analyzes that whole disk. For a single folder write it in the <strong>Folder</strong> field and press <strong>Analyze</strong>. The scan uses several processors at once: on a disk with millions of files it takes a few tens of seconds. <strong>Stop</strong> interrupts it, and the sizes then count only what was already read.",
+       "Analyzes a whole disk, or a folder, file by file. At the top there is a tile for each disk of the computer, with the free space and a bar of the used space: a click on the tile analyzes that whole disk. For a single folder write it in the <strong>Folder</strong> field and press <strong>Start search</strong>. The scan uses several processors at once: on a disk with millions of files it takes a few tens of seconds. <strong>Stop</strong> interrupts it, and the sizes then count only what was already read.",
        "The block map shows every file as a rectangle as big as its size, colored by extension; folders open inside, as long as there is room to draw them. Hovering over a block shows path and size. A click chooses the item, a double click goes into the folder; the path above the map and <strong>Parent folder</strong> take you back.",
        "Below the map there are three lists:",
        [
@@ -1949,7 +2013,7 @@
      [
       "Analysis",
       [
-       "Shows what takes up space in a folder: for each extension how many files there are and how much they weigh, from the heaviest, and then the 50 largest files. Press <strong>Analyze</strong>. It is read-only: it does not touch any file.",
+       "Shows what takes up space in a folder: for each extension how many files there are and how much they weigh, from the heaviest, and then the 50 largest files. Press <strong>Start search</strong>. It is read-only: it does not touch any file.",
        "<strong>Export CSV</strong> saves the result to a CSV file (suggested name analysis_YYYYMMDD.csv), to open with a spreadsheet."
       ]
      ],
@@ -1971,7 +2035,7 @@
       "Expiry rules",
       [
        "A rule says: in this folder, files older than so many days go to the Recycle Bin. You can limit it to certain extensions. The more recent of the creation and modification dates counts, so a file you have just downloaded never expires right away.",
-       "<strong>See what has expired</strong> shows the list and you decide. With <strong>every day by itself</strong> the rule runs once a day while Master Organizer is open, also in the notification area; if it finds more than 500 files it stops and waits for you. It can be undone from the Log. From the command line: <code>organizer scadenze</code>."
+       "<strong>Start search</strong> shows the list and you decide. With <strong>every day by itself</strong> the rule runs once a day while Master Organizer is open, also in the notification area; if it finds more than 500 files it stops and waits for you. It can be undone from the Log. From the command line: <code>organizer scadenze</code>."
       ]
      ],
      [
@@ -2036,7 +2100,7 @@
      [
       "Music library",
       [
-       "<strong>Check the songs</strong> lists those missing artist, album, title, track, year or cover, and says what it would fill them with: the other songs in the folder, the file names and, if you leave the box ticked, MusicBrainz and Cover Art Archive (they receive the artist, the album and your IP address). <strong>Complete checked</strong> only fills empty fields.",
+       "<strong>Start search</strong> lists those missing artist, album, title, track, year or cover, and says what it would fill them with: the other songs in the folder, the file names and, if you leave the box ticked, MusicBrainz and Cover Art Archive (they receive the artist, the album and your IP address). <strong>Complete checked</strong> only fills empty fields.",
        "<strong>Sort by artist and album...</strong> shows where the songs would go and, if you say yes, moves them into Artist/Album folders. Everything can be undone from the Log."
       ]
      ],
@@ -2064,7 +2128,7 @@
      [
       "Convert videos",
       [
-       "Converts videos with FFmpeg. At the top of the section is the FFmpeg status: if it is missing, <strong>Install FFmpeg</strong> downloads it and installs it for Master Organizer (see External programs). Choose the folder, press <strong>Find videos</strong>, check the files, then <strong>Convert the checked ones</strong>. <strong>Preview</strong> shows a frame, <strong>Open</strong> opens the video in the system player, <strong>Info</strong> shows tracks, codecs, bitrate and languages, ready to copy.",
+       "Converts videos with FFmpeg. At the top of the section is the FFmpeg status: if it is missing, <strong>Install FFmpeg</strong> downloads it and installs it for Master Organizer (see External programs). Choose the folder, press <strong>Start search</strong>, check the files, then <strong>Convert the checked ones</strong>. <strong>Preview</strong> shows a frame, <strong>Open</strong> opens the video in the system player, <strong>Info</strong> shows tracks, codecs, bitrate and languages, ready to copy.",
        "<strong>Format</strong>:",
        [
         "MP4 (H.264): opens everywhere;",
@@ -2133,7 +2197,7 @@
      [
       "Programs",
       [
-       "Installs the programs you use in one go, for example on a freshly set up computer. You write the list once: <strong>Open list</strong> opens the list file (and creates it if missing), <strong>Reload</strong> reads it again. At first the list is empty.",
+       "Installs the programs you use in one go, for example on a freshly set up computer. You write the list once: <strong>Open list</strong> opens the list file (and creates it if missing), <strong>Start search</strong> reads it again. At first it holds about twenty common programs, none ticked; <strong>Add the ones on this PC</strong> adds the ones installed on the computer.",
        [
         "Windows: winget is used. The list sits next to the program and each entry needs the winget id, which you find with the command winget search followed by the name. Windows asks for administrator rights only once. If winget is missing, the program tries to install it from Microsoft. Programs already installed are skipped;",
         "Linux: apt (Ubuntu, Debian and derivatives), dnf (Fedora), zypper (openSUSE) or pacman (Arch and derivatives). The password is asked with pkexec, which must be installed;",
@@ -2145,8 +2209,8 @@
      [
       "Installed programs",
       [
-       "Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt, dnf, zypper or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. The check starts by itself the first time you open the section; <strong>Check for updates</strong> runs it again.",
-       "<strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. On Windows the update opens in a separate window. At the end the list is read again.",
+       "Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt, dnf, zypper or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. Press <strong>Start search</strong> to read the list. Red: important update (security or new major version). Orange: not updated for more than 6 months.",
+       "<strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. With winget and Homebrew the update runs without a separate window, with a progress bar on every row. «Stop» cancels a download right away; once an installation has started, that program is finished and the others are skipped. At the end the list is read again.",
        "<strong>Uninstall checked</strong> removes the checked programs from the computer, also those without updates, after a question with the list. On Windows the uninstall opens in the separate window and some programs ask their own questions. On Linux with apt there is a dry run first, and the question also says which other packages would go because they need the checked ones; pacman and Homebrew refuse by themselves if another program needs it.",
        "A row with a new version but an uncertain id (winget sometimes shortens it) cannot be checked: it is only updated with <strong>Update all</strong>."
       ]
@@ -2162,13 +2226,22 @@
       "Disk health",
       [
        "<strong>Quick check</strong> asks the disks whether they are well. <strong>Full check</strong> adds temperature, wear, hours and errors, and for this the system asks for administrator permission. If a disk is in danger, copy your important files elsewhere at once.",
+       "Temperature, hours and errors are read even without administrator rights, when the drive provides them.",
        "Linux and macOS need smartmontools, which the section installs. Some USB disks say nothing about themselves. From the command line: <code>organizer dischi</code>."
+      ]
+     ],
+     [
+      "Hardware monitor",
+      [
+       "Processor, memory, graphics card, disks and network live, also in a desktop widget. Press “Start monitor” to see live data.",
+       "Widget on the desktop: drag it wherever you like; close it with its ×.",
+       "The processor temperature cannot be read here without a system driver."
       ]
      ],
      [
       "Temporary files and caches",
       [
-       "<strong>See how much they take</strong> weighs the temporary files, the browser caches and the system ones, and for each says what happens if you remove it. <strong>Clean checked</strong> deletes them for good, without going through the Recycle Bin. Recent files and those in use stay; documents, passwords, history and bookmarks are not touched."
+       "<strong>Start search</strong> weighs the temporary files, the browser caches and the system ones, and for each says what happens if you remove it. <strong>Clean checked</strong> deletes them for good, without going through the Recycle Bin. Recent files and those in use stay; documents, passwords, history and bookmarks are not touched."
       ]
      ],
      [
@@ -2186,8 +2259,17 @@
      [
       "Move to a new PC",
       [
+       "<strong>Start search</strong> shows the programs on this computer: only the ones you leave ticked go into the file.",
        "On the old computer press <strong>Save the list of programs...</strong> and copy the file to a USB stick. On the new one press <strong>Open a list...</strong>: the missing programs are ticked, <strong>Install checked</strong> installs them all with winget, Homebrew or the Linux package manager.",
        "Programs installed by hand, unknown to the package manager, are listed separately. The list works between computers with the same package manager; it contains only names and versions, not the programs' data."
+      ]
+     ],
+     [
+      "Move programs",
+      [
+       "Moves a program to another drive without reinstalling it, only when it can be done without risk, and puts it back.",
+       "Press <strong>Start search</strong>, tick the programs, choose the drive in <strong>Move to</strong> and press <strong>Move checked</strong>. <strong>Put back</strong> brings them back. Close the program first and try it before emptying the Recycle Bin.",
+       "Only programs installed for your user, with no services or drivers. Antivirus, VPN, anti-cheat, cloud sync and Windows components are excluded. After an update a program may go back to the previous drive. Browsers, password managers and programs with their own updater are left out too."
       ]
      ],
      [
@@ -2217,7 +2299,7 @@
         "<strong>At startup</strong>: <strong>remember the last values of each section</strong> (on by default) puts the fields back as they were when you closed; <strong>Forget remembered values</strong> deletes them, keeping presets and profiles;",
         "<strong>Notifications</strong>: <strong>notify when a long job finishes (with the window in the background)</strong>, off by default;",
         "<strong>Cloud</strong>: <strong>don't read cloud-only files (OneDrive, iCloud...): reading them downloads them</strong>, on by default (see below);",
-        "<strong>Version</strong>: <strong>alert when a new version comes out</strong> and <strong>Check now</strong>;",
+        "<strong>Version</strong>: <strong>alert when a new version comes out</strong> and <strong>Check for update</strong>;",
         "<strong>File Explorer</strong>, Windows only: the “Open with Master Organizer” entry in the folder menu (right-click);",
         "<strong>Profiles</strong>: <strong>Save all sections as a profile...</strong> remembers the fields of all sections together under a name; <strong>Load</strong> puts them back, <strong>Delete</strong> deletes the chosen profile."
        ],

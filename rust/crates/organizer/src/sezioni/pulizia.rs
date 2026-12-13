@@ -150,7 +150,7 @@ impl Scheda for Pulizia {
             self.campi.casella(ui, "sotto", &t("anche sottocartelle"));
         });
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Anteprima", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
             Some(0) => self.anteprima(f),
             Some(1) => self.esegui(f),
             Some(2) => self.elimina(f),

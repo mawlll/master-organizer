@@ -17,6 +17,8 @@ pub struct Trasloco {
     pub tab: Tabella<String>,
     /// il gestore che ha fatto l'elenco aperto
     pub gestore: String,
+    /// l'elenco a video e' quello letto da questo computer, non quello di un file
+    pub di_qui: bool,
 }
 
 impl Default for Trasloco {
@@ -24,6 +26,7 @@ impl Default for Trasloco {
         Trasloco {
             tab: Tabella::new(&["programma", "id", "versione di allora", "qui"], &[320.0, 320.0, 150.0, 160.0]),
             gestore: String::new(),
+            di_qui: false,
         }
     }
 }
@@ -39,11 +42,45 @@ fn installati_ora() -> Esito<(String, Vec<installati::Installato>)> {
 }
 
 impl Trasloco {
-    pub fn salva(&mut self, f: &mut Finestra) {
+    /// «Avvia ricerca»: i programmi di questo computer, spuntati quelli che si possono salvare.
+    pub fn cerca(&mut self, f: &mut Finestra) {
         f.in_fondo::<Trasloco, (Elenco, Vec<String>)>(
             &t("Lettura dei programmi"),
             false,
             |_, _| installati_ora().map(|(g, v)| trasloco::prepara(&g, &v)),
+            |s, (elenco, fuori), f| {
+                s.gestore.clone_from(&elenco.gestore);
+                s.di_qui = true;
+                s.tab.svuota(f, Vec::new());
+                let quanti = elenco.programmi.len() + fuori.len();
+                for p in elenco.programmi {
+                    let valori = vec![p.nome, p.id.clone(), p.versione, t("già installato")];
+                    s.tab.aggiungi(p.id, valori, Come::default());
+                }
+                for nome in fuori {
+                    let valori = vec![nome, String::new(), String::new(), t("da rimettere a mano")];
+                    s.tab.aggiungi(String::new(), valori, Come::spenta().bloccato(true).tag(Tag::Spento));
+                }
+                f.stato(tf("{0} programmi installati.", &[&quanti]));
+            },
+        );
+    }
+
+    pub fn salva(&mut self, f: &mut Finestra) {
+        // dopo «Avvia ricerca» si salvano solo gli spuntati
+        let scelti: Option<HashSet<String>> =
+            self.di_qui.then(|| self.tab.scelti(f, &Vec::new()).into_iter().cloned().collect());
+        f.in_fondo::<Trasloco, (Elenco, Vec<String>)>(
+            &t("Lettura dei programmi"),
+            false,
+            move |_, _| {
+                let (g, v) = installati_ora()?;
+                let (mut elenco, fuori) = trasloco::prepara(&g, &v);
+                if let Some(scelti) = &scelti {
+                    elenco.programmi.retain(|p| scelti.contains(&p.id));
+                }
+                Ok((elenco, fuori))
+            },
             |_, (elenco, fuori), f| {
                 if elenco.programmi.is_empty() {
                     f.avviso(&t("Trasloco PC"), t("Nessun programma da salvare."));
@@ -81,6 +118,7 @@ impl Trasloco {
             },
             |s, (e, scartati, qui), f| {
                 s.gestore.clone_from(&e.gestore);
+                s.di_qui = false;
                 s.tab.svuota(f, Vec::new());
                 let mut mancano = 0;
                 for p in e.programmi {
@@ -103,6 +141,10 @@ impl Trasloco {
     }
 
     pub fn installa(&mut self, f: &mut Finestra) {
+        if self.di_qui {
+            f.avviso(&t("Trasloco PC"), t("Questi programmi sono già su questo computer: salva l'elenco e aprilo sul computer nuovo."));
+            return;
+        }
         let ids: Vec<String> = self.tab.scelti(f, &Vec::new()).into_iter().cloned().collect();
         if ids.is_empty() {
             return;
@@ -177,11 +219,12 @@ impl Scheda for Trasloco {
             .wrap(),
         );
         ui.add_space(6.0);
-        let voci = ["Salva l'elenco dei programmi...", "Apri un elenco...", "Installa gli spuntati"];
+        let voci = ["Avvia ricerca", "Salva l'elenco dei programmi...", "Apri un elenco...", "Installa gli spuntati"];
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
-            Some(0) => self.salva(f),
-            Some(1) => self.apri(f),
-            Some(2) => self.installa(f),
+            Some(0) => self.cerca(f),
+            Some(1) => self.salva(f),
+            Some(2) => self.apri(f),
+            Some(3) => self.installa(f),
             _ => {}
         }
         self.tab.disegna(ui, p, f);

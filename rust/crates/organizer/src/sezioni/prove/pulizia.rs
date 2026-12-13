@@ -17,7 +17,7 @@ fn tieni_solo_poi_cestina() {
     let s = banco::sezione::<Pulizia>(&mut h);
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_testo("est", "pdf");
-    premi(&mut h, &t("Anteprima"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Pulizia>(&mut h);
     assert_eq!(s.tab.len(), 2);
@@ -41,7 +41,7 @@ fn elimina_per_sempre_chiede_e_non_usa_il_cestino() {
     let s = banco::sezione::<Pulizia>(&mut h);
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_testo("est", "pdf");
-    premi(&mut h, &t("Anteprima"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     // «No»: non si tocca niente
     premi(&mut h, &t("Elimina per sempre gli spuntati"));
@@ -50,6 +50,12 @@ Non vanno nel Cestino e non si possono recuperare, nemmeno dal Registro.").repla
     premi(&mut h, &t("No"));
     h.run_ok();
     assert!(p.d.join("b.txt").exists());
+    // Invio di slancio: la domanda parte da «No»
+    premi(&mut h, &t("Elimina per sempre gli spuntati"));
+    h.key_press(egui::Key::Enter);
+    h.run_ok();
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).is_none() && p.d.join("b.txt").exists());
     // «Sì»: sparisce, e il Cestino di prova resta vuoto
     premi(&mut h, &t("Elimina per sempre gli spuntati"));
     banco::si(&mut h);
@@ -70,12 +76,12 @@ fn date_sbagliate_e_cartelle_vuote() {
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_indice("modo", 1);
     s.campi.metti_testo("da", "31/02/2026");
-    premi(&mut h, &t("Anteprima"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert!(banco::messaggio(&mut h).is_some());
     banco::ok(&mut h);
     let s = banco::sezione::<Pulizia>(&mut h);
     s.campi.metti_indice("modo", 2);
-    premi(&mut h, &t("Anteprima"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Pulizia>(&mut h);
     assert_eq!(s.tab.len(), 1);

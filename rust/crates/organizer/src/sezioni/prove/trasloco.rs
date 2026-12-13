@@ -73,3 +73,20 @@ fn un_elenco_storto_non_installa_niente() {
     assert!(banco::messaggio(&mut h).is_some());
     assert!(banco::sezione::<Trasloco>(&mut h).tab.is_empty());
 }
+
+#[test]
+fn avvia_ricerca_mostra_i_programmi_di_questo_computer() {
+    let p = Prova::nuova();
+    let mut h = banco::apri("Trasloco");
+    mac(&p);
+    premi(&mut h, &t("Avvia ricerca"));
+    aspetta(&mut h);
+    let s = banco::sezione::<Trasloco>(&mut h);
+    assert!(s.di_qui);
+    assert!(s.tab.righe.iter().any(|r| r.ogg == "wget" && r.attivo));
+    premi(&mut h, &t("Installa gli spuntati"));
+    assert_eq!(
+        banco::messaggio(&mut h),
+        Some(t("Questi programmi sono già su questo computer: salva l'elenco e aprilo sul computer nuovo."))
+    );
+}

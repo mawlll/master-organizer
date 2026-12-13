@@ -125,6 +125,10 @@
     "Jokaisen levyn lämpötila, kuluminen, tunnit ja virheet, arvio tavallisin sanoin ennen kuin se hajoaa."
    ],
    [
+    "Laitteistomonitori",
+    "Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa."
+   ],
+   [
     "Tilapäiset ja välimuisti",
     "Kuinka paljon tilaa tilapäiset tiedostot ja selainten välimuistit vievät, ja valitsemiesi siivous."
    ],
@@ -139,6 +143,10 @@
    [
     "Tietokoneen vaihto",
     "Tallentaa asennettujen ohjelmien luettelon ja asentaa ne kaikki kerralla uudelle tietokoneelle."
+   ],
+   [
+    "Siirrä ohjelmia",
+    "Siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä, ja palauttaa sen."
    ],
    [
     "Tietokoneen tiedot",
@@ -241,6 +249,7 @@
   "m_avv_t": "Ensimmäisellä käynnistyskerralla macOS voi ilmoittaa, ettei se voi vahvistaa kehittäjää.",
   "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”.",
   "d_github": "Tai: lataa GitHubista",
+  "d_conto": "latausta yhteensä, kaikki versiot (laskemme vain määrän, emme mitään lataajasta)",
   "cap": [
    "Nimeä uudelleen: kahdeksan sekavasti nimettyä kuvaa ja kunkin vieressä uusi nimi. Mikään ei muutu ennen vahvistusta.",
    "Levy: tilakartta, jossa jokaisella tiedostolla on kokonsa mukainen lohko, ja alla kansiopuu.",
@@ -295,6 +304,8 @@
    "Asennetut ohjelmat: Näyttää tietokoneesi ohjelmat: päivitä ne, joista on uusi versio, tai poista niiden asennus, joita et käytä.",
    "Lukitut tiedostot: Kertoo, mikä ohjelma pitää auki tiedostoa, jota ei voi siirtää tai poistaa, ja pyytää sitä sulkeutumaan.",
    "Tietokoneen vaihto: Tallentaa ohjelmiesi luettelon ja asentaa ne kaikki kerralla uudelle tietokoneelle.",
+   "Siirrä ohjelmia: Siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä, ja palauttaa sen.",
+   "Laitteistomonitori: Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa.",
    "Loki: Luettelo kaikesta, mitä Organizer on tehnyt tiedostoillesi, ja mahdollisuus perua.",
    "Asetukset: Kieli, ulkoasu, profiilit ja ilmoitukset. Täällä valitset myös grafiikan: nestemäinen lasi, värit sekä vaalea tai tumma."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopioitu"
  },
  "novita": {
+  "0.17.0": [
+   "Laitteistomonitori: Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa.",
+   "Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; <strong>Lisää tämän tietokoneen ohjelmat</strong> lisää tietokoneelle asennetut.",
+   "Tietokoneen vaihto: <strong>Aloita haku</strong> näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.",
+   "Levyjen kunto: Lämpötila, käyttötunnit ja virheet luetaan myös ilman järjestelmänvalvojan oikeuksia, kun levy antaa ne.",
+   "Uusi osio Siirrä ohjelmia (Windows): siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä.",
+   "Päivitykset wingetillä ja Homebrew'lla ilman mustaa ikkunaa: palkki joka ohjelmalla ja Pysäytä-painike.",
+   "Ohjelmien nimet muuttuvat punaisiksi tai oransseiksi, kun päivitys on tärkeä tai puuttunut kuukausia.",
+   "Asetuksissa on painike ”Tarkista päivitys”; haut käynnistyvät vain painikkeella ”Aloita haku”, eivät koskaan itsestään."
+  ],
   "0.16.0": [
    "Kolmetoista uutta osiota. Verkko: kuinka paljon lataat ja lähetät juuri nyt, verkkokorttien tiedot, yhdistetyt ohjelmat ja nopeustesti.",
    "Tietokoneen vaihto: tallentaa ohjelmaluettelon ja asentaa ohjelmat uudelleen uudelle tietokoneelle. Käynnistyksessä alkavat ohjelmat: mikä käynnistyy itsestään, sammutettavissa ja kytkettävissä takaisin.",
@@ -564,7 +585,7 @@
       "vedä kansio ikkunaan (tiedosto tarkoittaa sen kansiota). Osion sisällä kansio menee kyseiseen osioon; Etusivulta se menee kaikkiin osioihin ja ensimmäinen, Nimeä uudelleen, avautuu;",
       "Windowsissa napsauta kansiota hiiren oikealla painikkeella Resurssienhallinnassa ja valitse ”Avaa Master Organizerilla”, jos olet ottanut sen käyttöön asetuksissa: ikkuna avautuu valmiiksi siihen kansioon."
      ],
-     "Työ etenee aina samalla tavalla: ensin esikatselu, sitten suoritus. Esikatselupainike (<strong>Esikatselu</strong>, <strong>Hae</strong> tai <strong>Tarkista</strong> osiosta riippuen) näyttää taulukossa, mitä kullekin tiedostolle tapahtuisi, koskematta mihinkään. Vain valituksi jäänyt suoritetaan. Rivit, joissa on ongelma (nimi on jo käytössä, tiedostoa ei voi lukea), pysyvät lukittuina ja huomautussarake kertoo syyn. Ennen toimintaa ohjelma pyytää vahvistuksen.",
+     "Työ etenee aina samalla tavalla: ensin esikatselu, sitten suoritus. Esikatselupainike (<strong>Esikatselu</strong>, <strong>Aloita haku</strong> osiosta riippuen) näyttää taulukossa, mitä kullekin tiedostolle tapahtuisi, koskematta mihinkään. Vain valituksi jäänyt suoritetaan. Rivit, joissa on ongelma (nimi on jo käytössä, tiedostoa ei voi lukea), pysyvät lukittuina ja huomautussarake kertoo syyn. Ennen toimintaa ohjelma pyytää vahvistuksen.",
      "Työt tehdään taustalla: ikkunaa voi käyttää koko ajan ja alhaalla oleva palkki näyttää edistymisen. <strong>Pysäytä</strong> keskeyttää meneillään olevan työn. Jo tehty pysyy tehtynä ja menee Lokiin; muuhun ei kosketa.",
      "Jos työ kestää vähintään 20 sekuntia eikä ikkuna ole sillä välin etualalla, ohjelma voi lähettää järjestelmäilmoituksen, kun työ valmistuu. Ilmoitus otetaan käyttöön asetuksissa (oletuksena se on pois päältä).",
      "Jokaisen kentällisen osion oikeassa yläkulmassa on <strong>Esiasetukset</strong>: <strong>Tallenna...</strong> muistaa osion arvot nimellä, nimen valitseminen valikosta palauttaa ne ja <strong>Poista</strong> poistaa valitun."
@@ -595,7 +616,7 @@
    [
     "Kaksoiskappaleet",
     [
-     "Etsii kaksoiskappaleet ja jättää sinulle yhden kopion. Valitse <strong>Tila</strong> ja paina <strong>Hae</strong>: kussakin ryhmässä vihreä tiedosto on se, joka jää, muut ovat valittuina.",
+     "Etsii kaksoiskappaleet ja jättää sinulle yhden kopion. Valitse <strong>Tila</strong> ja paina <strong>Aloita haku</strong>: kussakin ryhmässä vihreä tiedosto on se, joka jää, muut ovat valittuina.",
      [
       "<strong>identtinen sisältö (varma)</strong>: tiedostot, jotka ovat tavu tavulta samat, vaikka niiden nimet eroaisivat. Tyhjiä tiedostoja (0 tavua) ei huomioida.",
       "<strong>samankaltainen nimi: x (1), x_compressed</strong>: kopiot kuten ”x (1).pdf” tai ”x_compressed.pdf” tiedoston ”x.pdf” vieressä. Kopiot, joiden sisältö eroaa, ilmoitetaan eikä niihin kosketa.",
@@ -633,7 +654,7 @@
       "<strong>kahden päivämäärän välillä muuttuneet tiedostot</strong>: tiedostot, joita on muokattu päivien <strong>alkaen</strong> ja <strong>asti</strong> välillä (päivä/kuukausi/vuosi, molemmat päivät mukaan lukien);",
       "<strong>tyhjät kansiot</strong>: tyhjät kansiot, myös ne, joissa on vain muita tyhjiä kansioita."
      ],
-     "Paina <strong>Esikatselu</strong>: rivit tulevat kaikki valittuina; poista valinta niistä, jotka haluat säilyttää. Sitten <strong>Valitut Roskakoriin</strong> (voi palauttaa Lokista) tai <strong>Poista valitut pysyvästi</strong> (ei voi palauttaa). Kansio, joka ei ole enää tyhjä, ohitetaan."
+     "Paina <strong>Aloita haku</strong>: rivit tulevat kaikki valittuina; poista valinta niistä, jotka haluat säilyttää. Sitten <strong>Valitut Roskakoriin</strong> (voi palauttaa Lokista) tai <strong>Poista valitut pysyvästi</strong> (ei voi palauttaa). Kansio, joka ei ole enää tyhjä, ohitetaan."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Tarkistaa, etteivät tiedostot ole vioittuneita tai katkenneita: PDF, EPUB, CBZ ja ZIP, MOBI, AZW ja AZW3, JPG-, PNG-, GIF- ja BMP-kuvat. <strong>vain tiedostopäätteet</strong> rajaa tarkistuksen näihin tyyppeihin.",
      "Tavallinen tarkistus katsoo tiedoston alun ja lopun sekä arkistojen hakemiston. <strong>perusteellinen (lukee kaiken, hidas)</strong> lukee kaiken: se tarkistaa arkistojen sisällön ja purkaa kuvat.",
-     "Paina <strong>Tarkista</strong>: ongelmalliset tiedostot näkyvät punaisina syyn kanssa. Yksikään ei ole valittuna: päätät itse, mitä poistat painikkeella <strong>Valitut Roskakoriin</strong> tai <strong>Poista valitut pysyvästi</strong>. Tiedostoa, jota ohjelma ei pysty tarkistamaan (tuntematon muoto, salattu PDF, toisen ohjelman lukitsema tiedosto), ei koskaan merkitä vioittuneeksi."
+     "Paina <strong>Aloita haku</strong>: ongelmalliset tiedostot näkyvät punaisina syyn kanssa. Yksikään ei ole valittuna: päätät itse, mitä poistat painikkeella <strong>Valitut Roskakoriin</strong> tai <strong>Poista valitut pysyvästi</strong>. Tiedostoa, jota ohjelma ei pysty tarkistamaan (tuntematon muoto, salattu PDF, toisen ohjelman lukitsema tiedosto), ei koskaan merkitä vioittuneeksi."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Ongelmalliset nimet",
     [
      "Etsii nimet, jotka aiheuttavat ongelmia etenkin Windowsissa ja muissa ohjelmissa: liian pitkä polku (260 merkkiä tai enemmän), nimi, joka päättyy pisteeseen tai välilyöntiin, Windowsissa kielletty merkki, Windowsin varattu nimi, tyhjä tiedosto (0 tavua, valinnalla <strong>myös tyhjät tiedostot (0 tavua)</strong>), linkki, joka ei osoita mihinkään.",
-     "Paina <strong>Hae</strong>, sitten <strong>Korjaa valitut</strong>:",
+     "Paina <strong>Aloita haku</strong>, sitten <strong>Korjaa valitut</strong>:",
      [
       "kielletyistä merkeistä tulee ”_”, lopussa olevat pisteet ja välilyönnit poistetaan, varatusta nimestä tulee ”_NIMI”;",
       "tyhjät tiedostot menevät Roskakoriin: niiden rivit eivät ole aluksi valittuina, valitset ne itse;",
@@ -711,14 +732,14 @@
    [
     "Tila",
     [
-     "Näyttää, mihin levytila kuluu. <strong>Mittaa</strong> laskee jokaisen alikansion koon (kansiossa itsessään olevat irralliset tiedostot ovat kohta ”(tiedosto tässä)”) ja piirtää lohkokartan, jossa raskaammilla kansioilla on suuremmat lohkot. Lohkon kaksoisnapsautus vie kyseiseen alikansioon, <strong>Ylempi kansio</strong> palaa ylöspäin.",
+     "Näyttää, mihin levytila kuluu. <strong>Aloita haku</strong> laskee jokaisen alikansion koon (kansiossa itsessään olevat irralliset tiedostot ovat kohta ”(tiedosto tässä)”) ja piirtää lohkokartan, jossa raskaammilla kansioilla on suuremmat lohkot. Lohkon kaksoisnapsautus vie kyseiseen alikansioon, <strong>Ylempi kansio</strong> palaa ylöspäin.",
      "Kansiotaulukon alla ovat 100 suurinta tiedostoa. Vain ne voi valita (aluksi mitään ei ole valittu), jotta ne voi lähettää Roskakoriin painikkeella <strong>Siirrä valitut tiedostot Roskakoriin</strong> (ne voi palauttaa Lokista) tai poistaa painikkeella <strong>Poista valitut pysyvästi</strong>. Windowsissa hyvin pitkää polkua (259 merkkiä tai enemmän) ei voi siirtää Roskakoriin."
     ]
    ],
    [
     "Levy",
     [
-     "Analysoi kokonaisen levyn tai kansion tiedosto tiedostolta. Ylhäällä on ruutu jokaiselle tietokoneen levylle, ja siinä vapaa tila ja käytetyn tilan palkki: napsautus ruutuun analysoi koko levyn. Yksittäisen kansion voit kirjoittaa kenttään <strong>Kansio</strong> ja painaa <strong>Analysoi</strong>. Luku käyttää useita suorittimia yhtä aikaa: levyllä, jolla on miljoonia tiedostoja, se kestää muutamia kymmeniä sekunteja. <strong>Pysäytä</strong> keskeyttää sen, ja koot lasketaan silloin vain jo luetusta.",
+     "Analysoi kokonaisen levyn tai kansion tiedosto tiedostolta. Ylhäällä on ruutu jokaiselle tietokoneen levylle, ja siinä vapaa tila ja käytetyn tilan palkki: napsautus ruutuun analysoi koko levyn. Yksittäisen kansion voit kirjoittaa kenttään <strong>Kansio</strong> ja painaa <strong>Aloita haku</strong>. Luku käyttää useita suorittimia yhtä aikaa: levyllä, jolla on miljoonia tiedostoja, se kestää muutamia kymmeniä sekunteja. <strong>Pysäytä</strong> keskeyttää sen, ja koot lasketaan silloin vain jo luetusta.",
      "Ruutukartta näyttää jokaisen tiedoston suorakulmiona, joka on yhtä suuri kuin tiedoston koko, väritettynä tiedostopäätteen mukaan; kansiot avautuvat sisäkkäin niin kauan kuin niille on tilaa. Kun viet osoittimen ruudun päälle, näet polun ja koon. Napsautus valitsee kohteen, kaksoisnapsautus siirtyy kansioon; kartan yläpuolella oleva polku ja <strong>Ylempi kansio</strong> vievät takaisin.",
      "Kartan alla on kolme luetteloa:",
      [
@@ -734,7 +755,7 @@
    [
     "Analyysi",
     [
-     "Näyttää, mikä vie tilaa kansiossa: kunkin tiedostopäätteen osalta, montako tiedostoa on ja paljonko ne vievät, raskaimmasta alkaen, ja sitten 50 suurinta tiedostoa. Paina <strong>Analysoi</strong>. Se vain lukee: se ei koske yhteenkään tiedostoon.",
+     "Näyttää, mikä vie tilaa kansiossa: kunkin tiedostopäätteen osalta, montako tiedostoa on ja paljonko ne vievät, raskaimmasta alkaen, ja sitten 50 suurinta tiedostoa. Paina <strong>Aloita haku</strong>. Se vain lukee: se ei koske yhteenkään tiedostoon.",
      "<strong>Vie CSV</strong> tallentaa tuloksen CSV-tiedostoon (ehdotettu nimi analysis_YYYYMMDD.csv), jonka voi avata taulukkolaskentaohjelmalla."
     ]
    ],
@@ -756,7 +777,7 @@
     "Vanhenemiset",
     [
      "Sääntö sanoo: tässä kansiossa tiettyä päivämäärää vanhemmat tiedostot menevät Roskakoriin. Sen voi rajata joihinkin tiedostopäätteisiin. Luonti- ja muokkauspäivästä lasketaan uudempi, joten juuri ladattu tiedosto ei vanhene koskaan heti.",
-     "<strong>Katso, mikä on vanhentunut</strong> näyttää luettelon ja sinä päätät. Valinnalla <strong>joka päivä itsestään</strong> sääntö ajetaan kerran päivässä Master Organizerin ollessa auki, myös ilmoitusalueella; jos se löytää yli 500 tiedostoa, se pysähtyy ja odottaa sinua. Voi kumota Lokista. Komentoriviltä: <code>organizer scadenze</code>."
+     "<strong>Aloita haku</strong> näyttää luettelon ja sinä päätät. Valinnalla <strong>joka päivä itsestään</strong> sääntö ajetaan kerran päivässä Master Organizerin ollessa auki, myös ilmoitusalueella; jos se löytää yli 500 tiedostoa, se pysähtyy ja odottaa sinua. Voi kumota Lokista. Komentoriviltä: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Musiikkikirjasto",
     [
-     "<strong>Tarkista kappaleet</strong> luettelee kappaleet, joilta puuttuu artisti, albumi, nimi, raita, vuosi tai kansikuva, ja kertoo, millä ne täydennettäisiin: kansion muut kappaleet, tiedostojen nimet ja, jos jätät valinnan päälle, MusicBrainz ja Cover Art Archive (ne saavat artistin, albumin ja IP-osoitteesi). <strong>Täydennä valitut</strong> täyttää vain tyhjät kentät.",
+     "<strong>Aloita haku</strong> luettelee kappaleet, joilta puuttuu artisti, albumi, nimi, raita, vuosi tai kansikuva, ja kertoo, millä ne täydennettäisiin: kansion muut kappaleet, tiedostojen nimet ja, jos jätät valinnan päälle, MusicBrainz ja Cover Art Archive (ne saavat artistin, albumin ja IP-osoitteesi). <strong>Täydennä valitut</strong> täyttää vain tyhjät kentät.",
      "<strong>Järjestä artistin ja albumin mukaan...</strong> näyttää, minne kappaleet menisivät, ja siirtää ne, jos sanot kyllä, kansioihin Artisti/Albumi. Kaiken voi kumota Lokista."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Muunna videot",
     [
-     "Muuntaa videoita FFmpegillä. Osion yläosassa näkyy FFmpegin tila: jos se puuttuu, <strong>Asenna FFmpeg</strong> lataa ja asentaa sen Master Organizeria varten (katso Ulkoiset ohjelmat). Valitse kansio, paina <strong>Hae videot</strong>, valitse tiedostot ja sitten <strong>Muunna valitut</strong>. <strong>Esikatselu</strong> näyttää ruudun, <strong>Avaa</strong> avaa videon järjestelmän soittimessa, <strong>Tiedot</strong> näyttää raidat, koodekit, bittinopeuden ja kielet kopioitavassa muodossa.",
+     "Muuntaa videoita FFmpegillä. Osion yläosassa näkyy FFmpegin tila: jos se puuttuu, <strong>Asenna FFmpeg</strong> lataa ja asentaa sen Master Organizeria varten (katso Ulkoiset ohjelmat). Valitse kansio, paina <strong>Aloita haku</strong>, valitse tiedostot ja sitten <strong>Muunna valitut</strong>. <strong>Esikatselu</strong> näyttää ruudun, <strong>Avaa</strong> avaa videon järjestelmän soittimessa, <strong>Tiedot</strong> näyttää raidat, koodekit, bittinopeuden ja kielet kopioitavassa muodossa.",
      "<strong>Muoto</strong>:",
      [
       "MP4 (H.264): avautuu kaikkialla;",
@@ -918,7 +939,7 @@
    [
     "Ohjelmat",
     [
-     "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Lataa uudelleen</strong> lukee sen uudelleen. Aluksi luettelo on tyhjä.",
+     "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Aloita haku</strong> lukee sen uudelleen. Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; <strong>Lisää tämän tietokoneen ohjelmat</strong> lisää tietokoneelle asennetut.",
      [
       "Windows: käytetään wingetiä. Luettelo on ohjelman vieressä ja jokainen rivi tarvitsee winget-tunnuksen, jonka löydät komennolla winget search ja perään nimi. Windows pyytää järjestelmänvalvojan oikeudet vain kerran. Jos winget puuttuu, ohjelma yrittää asentaa sen Microsoftilta. Jo asennetut ohjelmat ohitetaan;",
       "Linux: apt (Ubuntu, Debian ja johdannaiset), dnf (Fedora), zypper (openSUSE) tai pacman (Arch ja johdannaiset). Salasana kysytään pkexecillä, jonka täytyy olla asennettuna;",
@@ -930,8 +951,8 @@
    [
     "Asennetut ohjelmat",
     [
-     "Näyttää tietokoneelle asennetut ohjelmat nykyisen ja saatavilla olevan version kanssa: wingetillä Windowsissa, aptilla tai pacmanilla Linuxissa (aptilla vain käsin asennetut paketit), Homebrew’lla Macissa. Tarkistus käynnistyy itsestään, kun avaat osion ensimmäisen kerran; <strong>Tarkista päivitykset</strong> suorittaa sen uudelleen.",
-     "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. Windowsissa päivitys avautuu erilliseen ikkunaan. Lopuksi luettelo luetaan uudelleen.",
+     "Näyttää tietokoneelle asennetut ohjelmat nykyisen ja saatavilla olevan version kanssa: wingetillä Windowsissa, aptilla tai pacmanilla Linuxissa (aptilla vain käsin asennetut paketit), Homebrew’lla Macissa. Lue luettelo painamalla <strong>Aloita haku</strong>. Punainen: tärkeä päivitys (turvallisuus tai uusi pääversio). Oranssi: ei päivitetty yli 6 kuukauteen.",
+     "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. wingetillä ja Homebrew'lla päivitys tehdään ilman erillistä ikkunaa, ja joka rivillä on edistymispalkki. «Pysäytä» keskeyttää latauksen heti; jo alkanut asennus viedään loppuun ja muut ohitetaan. Lopuksi luettelo luetaan uudelleen.",
      "<strong>Poista valittujen asennus</strong> poistaa valitut ohjelmat tietokoneelta, myös ne, joille ei ole päivityksiä, kysymyksen jälkeen, jossa on niiden luettelo. Windowsissa asennuksen poisto avautuu erilliseen ikkunaan, ja jotkin ohjelmat esittävät omia kysymyksiään. Linuxissa aptilla tehdään ensin kuivaharjoitus, ja kysymys kertoo myös, mitkä muut paketit poistuisivat, koska ne tarvitsevat valittuja; pacman ja Homebrew kieltäytyvät itse, jos jokin muu ohjelma tarvitsee niitä.",
      "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>."
     ]
@@ -947,13 +968,22 @@
     "Levyjen kunto",
     [
      "<strong>Pikatarkistus</strong> kysyy levyiltä, voivatko ne hyvin. <strong>Täysi tarkistus</strong> lisää lämpötilan, kulumisen, tunnit ja virheet, ja siihen järjestelmä pyytää järjestelmänvalvojan luvan. Jos levy on vaarassa, kopioi tärkeät tiedostot heti muualle.",
+     "Lämpötila, käyttötunnit ja virheet luetaan myös ilman järjestelmänvalvojan oikeuksia, kun levy antaa ne.",
      "Linuxissa ja macOS:ssä tarvitaan smartmontools, jonka osio asentaa. Jotkin USB-levyt eivät kerro itsestään mitään. Komentoriviltä: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Laitteistomonitori",
+    [
+     "Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa. Näet reaaliaikaiset tiedot painamalla ”Käynnistä monitori”.",
+     "Pienoisohjelma työpöydällä: raahaa se haluamaasi paikkaan; suljetaan sen ×-painikkeesta.",
+     "Suorittimen lämpötilaa ei voi lukea täällä ilman järjestelmäajuria."
     ]
    ],
    [
     "Tilapäiset ja välimuisti",
     [
-     "<strong>Katso, kuinka paljon ne vievät</strong> punnitsee tilapäiset tiedostot, selainten välimuistit ja järjestelmän omat, ja kertoo jokaisesta, mitä tapahtuu, jos sen poistaa. <strong>Siivoa valitut</strong> poistaa ne pysyvästi, Roskakorin kautta kulkematta. Tuoreet ja käytössä olevat tiedostot säilyvät; asiakirjoihin, salasanoihin, historiaan ja kirjanmerkkeihin ei kosketa."
+     "<strong>Aloita haku</strong> punnitsee tilapäiset tiedostot, selainten välimuistit ja järjestelmän omat, ja kertoo jokaisesta, mitä tapahtuu, jos sen poistaa. <strong>Siivoa valitut</strong> poistaa ne pysyvästi, Roskakorin kautta kulkematta. Tuoreet ja käytössä olevat tiedostot säilyvät; asiakirjoihin, salasanoihin, historiaan ja kirjanmerkkeihin ei kosketa."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Tietokoneen vaihto",
     [
+     "<strong>Aloita haku</strong> näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.",
      "Paina vanhalla tietokoneella <strong>Tallenna ohjelmaluettelo...</strong> ja kopioi tiedosto muistitikulle. Paina uudella <strong>Avaa luettelo...</strong>: puuttuvat ohjelmat on valittu, <strong>Asenna valitut</strong> asentaa ne kaikki wingetillä, Homebrew'lla tai Linuxin pakettienhallinnalla.",
      "Käsin asennetut ohjelmat, joita pakettienhallinta ei tunne, luetellaan erikseen. Luettelo toimii tietokoneiden välillä, joilla on sama pakettienhallinta; se sisältää vain nimet ja versiot, ei ohjelmien tietoja."
+    ]
+   ],
+   [
+    "Siirrä ohjelmia",
+    [
+     "Siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä, ja palauttaa sen.",
+     "Paina <strong>Aloita haku</strong>, valitse ohjelmat ja levy kohdassa <strong>Siirrä kohteeseen</strong> ja paina <strong>Siirrä valitut</strong>. <strong>Palauta paikalleen</strong> tuo ne takaisin. Sulje ohjelma ensin ja kokeile sitä ennen roskakorin tyhjentämistä.",
+     "Vain omalle käyttäjällesi asennetut ohjelmat, joissa ei ole palveluita eikä ajureita. Virustorjunta, VPN, huijauksenesto, pilvisynkronointi ja Windowsin osat on jätetty pois. Päivityksen jälkeen ohjelma voi palata edelliselle levylle. Myös selaimet, salasanojen hallintaohjelmat ja omalla päivittäjällä varustetut ohjelmat jätetään pois."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Käynnistyksessä</strong>: <strong>muistaa kunkin osion viimeisimmät arvot</strong> (oletuksena päällä) palauttaa kentät sellaisiksi kuin ne olivat sulkiessasi; <strong>Unohda muistetut arvot</strong> poistaa ne mutta säilyttää esiasetukset ja profiilit;",
       "<strong>Ilmoitukset</strong>: <strong>ilmoita, kun pitkä työ valmistuu (kun ikkuna on taustalla)</strong>, oletuksena pois päältä;",
       "<strong>Pilvi</strong>: <strong>älä lue vain pilvessä olevia tiedostoja (OneDrive, iCloud...): lukeminen lataa ne</strong>, oletuksena päällä (katso alta);",
-      "<strong>Versio</strong>: <strong>ilmoita, kun uusi versio ilmestyy</strong> ja <strong>Tarkista nyt</strong>;",
+      "<strong>Versio</strong>: <strong>ilmoita, kun uusi versio ilmestyy</strong> ja <strong>Tarkista päivitys</strong>;",
       "<strong>Resurssienhallinta</strong>, vain Windows: kohta ”Avaa Master Organizerilla” kansion valikossa (hiiren oikea painike);",
       "<strong>Profiilit</strong>: <strong>Tallenna kaikki osiot profiiliksi...</strong> muistaa kaikkien osioiden kentät yhdessä nimellä; <strong>Lataa</strong> palauttaa ne, <strong>Poista</strong> poistaa valitun profiilin."
      ],

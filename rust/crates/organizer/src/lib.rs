@@ -24,6 +24,7 @@ pub mod sezioni;
 pub mod tabella;
 pub mod tema;
 pub mod vassoio;
+pub mod widget;
 
 #[cfg(test)]
 #[path = "prove/banco.rs"]

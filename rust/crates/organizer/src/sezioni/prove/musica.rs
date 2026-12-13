@@ -22,7 +22,7 @@ fn completa_dai_nomi_e_poi_riordina() {
     let s = banco::sezione::<Musica>(&mut h);
     s.campi.metti_testo("cartella", &p.d.display().to_string());
     s.campi.metti_spunta("rete", false);
-    premi(&mut h, &t("Controlla i brani"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Musica>(&mut h);
     assert_eq!(s.tab.len(), 1);

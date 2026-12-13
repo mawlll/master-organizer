@@ -125,6 +125,10 @@
     "Temperatura, obraba, ure delovanja in napake vsakega diska, z oceno v preprostih besedah, preden se pokvari."
    ],
    [
+    "Nadzor strojne opreme",
+    "Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju."
+   ],
+   [
     "Začasne datoteke in predpomnilnik",
     "Koliko prostora zasedajo začasne datoteke in predpomnilnik brskalnikov ter čiščenje izbranih."
    ],
@@ -139,6 +143,10 @@
    [
     "Selitev računalnika",
     "Shrani seznam nameščenih programov in jih vse skupaj znova namesti na novem računalniku."
+   ],
+   [
+    "Premakni programe",
+    "Premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja, in ga vrne."
    ],
    [
     "Kartica računalnika",
@@ -241,6 +249,7 @@
   "m_avv_t": "Ob prvem zagonu lahko macOS sporoči, da ne more preveriti razvijalca.",
   "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“.",
   "d_github": "Ali: prenesi z GitHuba",
+  "d_conto": "prenosov skupaj, vse različice (štejemo le število, ničesar o tem, kdo prenaša)",
   "cap": [
    "Preimenovanje: osem fotografij z neurejenimi imeni in ob vsaki novo ime. Nič se ne spremeni, dokler ne potrdite.",
    "Disk: zemljevid prostora z blokom za vsako datoteko glede na njeno velikost, spodaj drevo map.",
@@ -295,6 +304,8 @@
    "Nameščeni programi: Pokaže programe v računalniku: posodobite tiste z novo različico ali odstranite tiste, ki jih ne uporabljate.",
    "Zaklenjene datoteke: Pove, kateri program drži odprto datoteko, ki je ni mogoče premakniti ali izbrisati, in ga prosi, naj se zapre.",
    "Selitev računalnika: Shrani seznam tvojih programov in jih vse skupaj znova namesti na novem računalniku.",
+   "Premakni programe: Premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja, in ga vrne.",
+   "Nadzor strojne opreme: Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju.",
    "Dnevnik: Seznam vsega, kar je Organizer naredil z tvojimi datotekami, z možnostjo razveljavitve.",
    "Nastavitve: Jezik, videz, profili in obvestila. Tukaj izbereš tudi grafiko: tekoče steklo, barve ter svetlo ali temno temo."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.17.0": [
+   "Nadzor strojne opreme: Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju.",
+   "Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; <strong>Dodaj tiste s tega računalnika</strong> doda tiste, ki so nameščeni v računalniku.",
+   "Selitev računalnika: <strong>Začni iskanje</strong> pokaže programe v tem računalniku: v datoteko gredo samo označeni.",
+   "Zdravje diskov: Temperaturo, ure delovanja in napake je mogoče prebrati tudi brez skrbniških pravic, kadar jih disk posreduje.",
+   "Nov razdelek Premakni programe (Windows): premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja.",
+   "Posodobitve z winget in Homebrew brez črnega okna: vrstica pri vsakem programu in gumb Ustavi.",
+   "Imena programov postanejo rdeča ali oranžna, ko je posodobitev pomembna ali manjka že mesece.",
+   "V Nastavitvah je gumb »Preveri posodobitev«; iskanja se začnejo le z »Začni iskanje«, nikoli sama."
+  ],
   "0.16.0": [
    "Trinajst novih razdelkov. Omrežje: koliko trenutno prenašaš in nalagaš, podatki omrežnih kartic, povezani programi in preizkus hitrosti.",
    "Selitev računalnika: shrani seznam programov in jih znova namesti na novem računalniku. Programi ob zagonu: kaj se zažene samo, za izklop in vklop.",
@@ -564,7 +585,7 @@
       "povlecite mapo na okno (datoteka šteje kot njena mapa). V razdelku gre mapa v ta razdelek; s strani Domov gre v vse razdelke in odpre se prvi, Preimenuj;",
       "v sistemu Windows z desnim klikom na mapo v Raziskovalcu izberite „Odpri z Master Organizerjem“, če ste to vklopili v Nastavitvah: okno se odpre že na tej mapi."
      ],
-     "Delo vedno poteka po istem vzorcu: najprej predogled, nato izvedba. Gumb za predogled (<strong>Predogled</strong>, <strong>Išči</strong>, <strong>Preveri</strong>, odvisno od razdelka) v tabeli pokaže, kaj bi se zgodilo z vsako datoteko, ne da bi se česar koli dotaknil. Izvede se samo tisto, kar ostane označeno. Vrstice s težavo (ime je že zasedeno, datoteke ni mogoče prebrati) ostanejo zaklenjene, stolpec opomb pa pove zakaj. Pred dejanjem program prosi za potrditev.",
+     "Delo vedno poteka po istem vzorcu: najprej predogled, nato izvedba. Gumb za predogled (<strong>Predogled</strong>, <strong>Začni iskanje</strong>, odvisno od razdelka) v tabeli pokaže, kaj bi se zgodilo z vsako datoteko, ne da bi se česar koli dotaknil. Izvede se samo tisto, kar ostane označeno. Vrstice s težavo (ime je že zasedeno, datoteke ni mogoče prebrati) ostanejo zaklenjene, stolpec opomb pa pove zakaj. Pred dejanjem program prosi za potrditev.",
      "Opravila tečejo v ozadju: okno ostane uporabno, vrstica spodaj pa kaže napredek. <strong>Ustavi</strong> prekine trenutno opravilo. Kar je že narejeno, ostane narejeno in gre v Dnevnik; preostalega se ne dotakne.",
      "Če opravilo traja vsaj 20 sekund in okno medtem ni v ospredju, lahko program ob koncu pošlje sistemsko obvestilo. Obvestilo se vklopi v Nastavitvah (privzeto je izklopljeno).",
      "Zgoraj desno v vsakem razdelku s polji so <strong>Prednastavitve</strong>: <strong>Shrani...</strong> si zapomni vrednosti razdelka pod imenom, izbira imena v meniju jih vrne, <strong>Odstrani</strong> izbriše izbrano."
@@ -595,7 +616,7 @@
    [
     "Dvojniki",
     [
-     "Najde podvojene datoteke in vam pusti eno samo kopijo. Izberite <strong>Način</strong> in pritisnite <strong>Išči</strong>: v vsaki skupini je zelena datoteka tista, ki ostane, druge so označene.",
+     "Najde podvojene datoteke in vam pusti eno samo kopijo. Izberite <strong>Način</strong> in pritisnite <strong>Začni iskanje</strong>: v vsaki skupini je zelena datoteka tista, ki ostane, druge so označene.",
      [
       "<strong>enaka vsebina (zanesljivo)</strong>: datoteke, ki so enake bajt za bajtom, tudi z različnimi imeni. Prazne datoteke (0 bajtov) se ne upoštevajo.",
       "<strong>podobno ime: x (1), x_compressed</strong>: kopije, kot sta „x (1).pdf“ ali „x_compressed.pdf“ ob „x.pdf“. Kopije z drugačno vsebino so sporočene in se jih ne dotakne.",
@@ -633,7 +654,7 @@
       "<strong>datoteke, spremenjene med dvema datumoma</strong>: datoteke, spremenjene med <strong>od</strong> in <strong>do</strong> (dan/mesec/leto, oba konca vključena);",
       "<strong>prazne mape</strong>: prazne mape, tudi tiste, ki vsebujejo samo druge prazne mape."
      ],
-     "Pritisnite <strong>Predogled</strong>: vse vrstice prispejo označene; odznačite, kar želite obdržati. Nato <strong>V Koš označene</strong> (mogoče jih je obnoviti iz Dnevnika) ali <strong>Izbriši označene za vedno</strong> (ni jih mogoče obnoviti). Mapa, ki medtem ni več prazna, se preskoči."
+     "Pritisnite <strong>Začni iskanje</strong>: vse vrstice prispejo označene; odznačite, kar želite obdržati. Nato <strong>V Koš označene</strong> (mogoče jih je obnoviti iz Dnevnika) ali <strong>Izbriši označene za vedno</strong> (ni jih mogoče obnoviti). Mapa, ki medtem ni več prazna, se preskoči."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Preveri, ali datoteke niso poškodovane ali okrnjene: PDF, EPUB, CBZ in ZIP, MOBI, AZW in AZW3, slike JPG, PNG, GIF in BMP. <strong>samo končnice</strong> omeji preverjanje na te vrste.",
      "Običajno preverjanje pogleda začetek in konec datoteke ter kazalo arhivov. <strong>temeljito (prebere vse, počasi)</strong> prebere vse: preveri vsebino arhivov in dekodira slike.",
-     "Pritisnite <strong>Preveri</strong>: datoteke s težavo so prikazane rdeče, z razlogom. Nobena ni označena: sami odločite, kaj odstraniti z <strong>V Koš označene</strong> ali <strong>Izbriši označene za vedno</strong>. Datoteka, ki je program ne more preveriti (neznana oblika, šifriran PDF, datoteka, ki jo je zaklenil drug program), nikoli ni označena kot pokvarjena."
+     "Pritisnite <strong>Začni iskanje</strong>: datoteke s težavo so prikazane rdeče, z razlogom. Nobena ni označena: sami odločite, kaj odstraniti z <strong>V Koš označene</strong> ali <strong>Izbriši označene za vedno</strong>. Datoteka, ki je program ne more preveriti (neznana oblika, šifriran PDF, datoteka, ki jo je zaklenil drug program), nikoli ni označena kot pokvarjena."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Težavna imena",
     [
      "Najde imena, ki povzročajo težave, zlasti v Windows in z drugimi programi: predolga pot (260 znakov ali več), ime, ki se konča s piko ali presledkom, znak, ki v Windows ni dovoljen, rezervirano ime v Windows, prazna datoteka (0 bajtov, s <strong>tudi prazne datoteke (0 bajtov)</strong>), povezava, ki ne kaže nikamor.",
-     "Pritisnite <strong>Išči</strong>, nato <strong>Popravi označene</strong>:",
+     "Pritisnite <strong>Začni iskanje</strong>, nato <strong>Popravi označene</strong>:",
      [
       "prepovedani znaki postanejo „_“, pike in presledki na koncu se odstranijo, rezervirano ime postane „_IME“;",
       "prazne datoteke gredo v Koš: njihove vrstice na začetku niso označene, označite jih sami;",
@@ -711,14 +732,14 @@
    [
     "Prostor",
     [
-     "Pokaže, kam gre prostor. <strong>Izmeri</strong> izračuna velikost vsake podmape (posamezne datoteke v sami mapi so vnos „(datoteke tukaj)“) in nariše zemljevid blokov, z večjimi bloki za težje mape. Dvoklik na blok gre v to podmapo, <strong>Nadrejena mapa</strong> se vrne navzgor.",
+     "Pokaže, kam gre prostor. <strong>Začni iskanje</strong> izračuna velikost vsake podmape (posamezne datoteke v sami mapi so vnos „(datoteke tukaj)“) in nariše zemljevid blokov, z večjimi bloki za težje mape. Dvoklik na blok gre v to podmapo, <strong>Nadrejena mapa</strong> se vrne navzgor.",
      "Pod tabelo map je 100 največjih datotek. Samo te je mogoče označiti (na začetku ni označena nobena), da jih pošljete v Koš z <strong>V Koš označene datoteke</strong> (mogoče jih je obnoviti iz Dnevnika) ali odstranite z <strong>Izbriši označene za vedno</strong>. V Windows zelo dolga pot (259 znakov ali več) ne more v Koš."
     ]
    ],
    [
     "Disk",
     [
-     "Analizira cel disk ali mapo, datoteko za datoteko. Zgoraj je ploščica za vsak disk računalnika, s prostim prostorom in vrstico zasedenega: klik na ploščico analizira ves ta disk. Za eno samo mapo jo vpišite v polje <strong>Mapa</strong> in pritisnite <strong>Analiziraj</strong>. Branje uporablja več procesorjev hkrati: na disku z milijoni datotek traja nekaj deset sekund. <strong>Ustavi</strong> ga prekine in velikosti tedaj štejejo le že prebrano.",
+     "Analizira cel disk ali mapo, datoteko za datoteko. Zgoraj je ploščica za vsak disk računalnika, s prostim prostorom in vrstico zasedenega: klik na ploščico analizira ves ta disk. Za eno samo mapo jo vpišite v polje <strong>Mapa</strong> in pritisnite <strong>Začni iskanje</strong>. Branje uporablja več procesorjev hkrati: na disku z milijoni datotek traja nekaj deset sekund. <strong>Ustavi</strong> ga prekine in velikosti tedaj štejejo le že prebrano.",
      "Zemljevid blokov prikaže vsako datoteko kot pravokotnik, velik toliko kot njena velikost, obarvan glede na končnico; mape se odpirajo znotraj, dokler je prostor, da se narišejo. Ko z miško preidete čez blok, vidite pot in velikost. Klik izbere element, dvojni klik vstopi v mapo; pot nad zemljevidom in <strong>Nadrejena mapa</strong> vrneta nazaj.",
      "Pod zemljevidom so trije seznami:",
      [
@@ -734,7 +755,7 @@
    [
     "Analiza",
     [
-     "Pokaže, kaj zaseda prostor v mapi: za vsako končnico, koliko je datotek in koliko tehtajo, od najtežje naprej, nato pa 50 največjih datotek. Pritisnite <strong>Analiziraj</strong>. Je samo za branje: ne dotakne se nobene datoteke.",
+     "Pokaže, kaj zaseda prostor v mapi: za vsako končnico, koliko je datotek in koliko tehtajo, od najtežje naprej, nato pa 50 največjih datotek. Pritisnite <strong>Začni iskanje</strong>. Je samo za branje: ne dotakne se nobene datoteke.",
      "<strong>Izvozi CSV</strong> shrani rezultat v datoteko CSV (predlagano ime analysis_LLLLMMDD.csv), ki jo odprete s preglednico."
     ]
    ],
@@ -756,7 +777,7 @@
     "Zapadlost",
     [
      "Pravilo pravi: v tej mapi gredo datoteke, starejše od toliko dni, v Koš. Omejiš ga lahko na nekatere končnice. Šteje novejši od datuma ustvarjanja in spremembe, zato pravkar prenesena datoteka nikoli ne zapade takoj.",
-     "<strong>Poglej, kaj je zapadlo</strong> pokaže seznam, odločiš pa ti. Z možnostjo <strong>vsak dan samo</strong> se pravilo izvede enkrat na dan, dokler je Master Organizer odprt, tudi v obvestilnem območju; če najde več kot 500 datotek, se ustavi in počaka nate. Lahko se razveljavi iz Dnevnika. Iz ukazne vrstice: <code>organizer scadenze</code>."
+     "<strong>Začni iskanje</strong> pokaže seznam, odločiš pa ti. Z možnostjo <strong>vsak dan samo</strong> se pravilo izvede enkrat na dan, dokler je Master Organizer odprt, tudi v obvestilnem območju; če najde več kot 500 datotek, se ustavi in počaka nate. Lahko se razveljavi iz Dnevnika. Iz ukazne vrstice: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Glasbena knjižnica",
     [
-     "<strong>Preveri skladbe</strong> izpiše tiste, ki jim manjka izvajalec, album, naslov, številka skladbe, leto ali naslovnica, in pove, s čim bi jih dopolnil: z drugimi skladbami v mapi, z imeni datotek in, če pustiš kljukico, z MusicBrainz in Cover Art Archive (prejmeta izvajalca, album in tvoj naslov IP). <strong>Dopolni označene</strong> izpolni samo prazna polja.",
+     "<strong>Začni iskanje</strong> izpiše tiste, ki jim manjka izvajalec, album, naslov, številka skladbe, leto ali naslovnica, in pove, s čim bi jih dopolnil: z drugimi skladbami v mapi, z imeni datotek in, če pustiš kljukico, z MusicBrainz in Cover Art Archive (prejmeta izvajalca, album in tvoj naslov IP). <strong>Dopolni označene</strong> izpolni samo prazna polja.",
      "<strong>Razvrsti po izvajalcu in albumu...</strong> pokaže, kam bi šle skladbe, in če rečeš da, jih premakne v mape Izvajalec/Album. Vse se lahko razveljavi iz Dnevnika."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Pretvori videe",
     [
-     "Pretvarja videe s FFmpeg. Na vrhu razdelka je stanje FFmpeg: če manjka, ga <strong>Namesti FFmpeg</strong> prenese in namesti za Master Organizer (glejte Zunanji programi). Izberite mapo, pritisnite <strong>Poišči videe</strong>, označite datoteke, nato <strong>Pretvori označene</strong>. <strong>Predogled</strong> pokaže sličico, <strong>Odpri</strong> odpre video v sistemskem predvajalniku, <strong>Info</strong> pokaže sledi, kodeke, bitno hitrost in jezike, pripravljeno za kopiranje.",
+     "Pretvarja videe s FFmpeg. Na vrhu razdelka je stanje FFmpeg: če manjka, ga <strong>Namesti FFmpeg</strong> prenese in namesti za Master Organizer (glejte Zunanji programi). Izberite mapo, pritisnite <strong>Začni iskanje</strong>, označite datoteke, nato <strong>Pretvori označene</strong>. <strong>Predogled</strong> pokaže sličico, <strong>Odpri</strong> odpre video v sistemskem predvajalniku, <strong>Info</strong> pokaže sledi, kodeke, bitno hitrost in jezike, pripravljeno za kopiranje.",
      "<strong>Oblika</strong>:",
      [
       "MP4 (H.264): odpre se povsod;",
@@ -918,7 +939,7 @@
    [
     "Programi",
     [
-     "Namesti programe, ki jih uporabljate, v enem koraku, na primer na pravkar nastavljenem računalniku. Seznam napišete enkrat: <strong>Odpri seznam</strong> odpre datoteko s seznamom (in jo ustvari, če manjka), <strong>Znova naloži</strong> jo znova prebere. Na začetku je seznam prazen.",
+     "Namesti programe, ki jih uporabljate, v enem koraku, na primer na pravkar nastavljenem računalniku. Seznam napišete enkrat: <strong>Odpri seznam</strong> odpre datoteko s seznamom (in jo ustvari, če manjka), <strong>Začni iskanje</strong> jo znova prebere. Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; <strong>Dodaj tiste s tega računalnika</strong> doda tiste, ki so nameščeni v računalniku.",
      [
       "Windows: uporablja se winget. Seznam je ob programu, vsak vnos pa potrebuje id winget, ki ga najdete z ukazom winget search, ki mu sledi ime. Windows skrbniške pravice zahteva samo enkrat. Če winget manjka, ga program poskuša namestiti od Microsofta. Že nameščeni programi se preskočijo;",
       "Linux: apt (Ubuntu, Debian in izpeljanke), dnf (Fedora), zypper (openSUSE) ali pacman (Arch in izpeljanke). Geslo se zahteva s pkexec, ki mora biti nameščen;",
@@ -930,8 +951,8 @@
    [
     "Nameščeni programi",
     [
-     "Pokaže programe, nameščene v računalniku, s trenutno in razpoložljivo različico: z winget v Windows, apt, dnf, zypper ali pacman v Linuxu (z apt samo ročno nameščeni paketi), Homebrew na Macu. Preverjanje se zažene samo, ko prvič odprete razdelek; <strong>Preveri posodobitve</strong> ga izvede znova.",
-     "<strong>Išči</strong> filtrira po imenu ali id, <strong>Samo s posodobitvami</strong> skrije druge. <strong>Posodobi označene</strong> posodobi izbrane; <strong>Posodobi vse</strong> posodobi vse, kar ima novo različico. V Windows se posodobitev odpre v ločenem oknu. Na koncu se seznam znova prebere.",
+     "Pokaže programe, nameščene v računalniku, s trenutno in razpoložljivo različico: z winget v Windows, apt, dnf, zypper ali pacman v Linuxu (z apt samo ročno nameščeni paketi), Homebrew na Macu. Seznam preberete z gumbom <strong>Začni iskanje</strong>. Rdeča: pomembna posodobitev (varnost ali nova glavna različica). Oranžna: ni posodobljeno več kot 6 mesecev.",
+     "<strong>Išči</strong> filtrira po imenu ali id, <strong>Samo s posodobitvami</strong> skrije druge. <strong>Posodobi označene</strong> posodobi izbrane; <strong>Posodobi vse</strong> posodobi vse, kar ima novo različico. Z winget in Homebrew posodobitev teče brez posebnega okna, z vrstico napredka v vsaki vrstici seznama. «Ustavi» takoj prekine prenos; začeta namestitev se dokonča, druge pa se preskočijo. Na koncu se seznam znova prebere.",
      "<strong>Odstrani označene</strong> odstrani z računalnika označene programe, tudi tiste brez posodobitev, po vprašanju s seznamom. V Windows se odstranitev odpre v ločenem oknu in nekateri programi postavljajo svoja vprašanja. V Linuxu z apt se najprej izvede poskus na prazno, vprašanje pa pove tudi, kateri drugi paketi bi odšli, ker potrebujejo označene; pacman in Homebrew sama zavrneta, če program potrebuje drug program.",
      "Vrstice z novo različico, a negotovim id (winget ga včasih skrajša), ni mogoče označiti: posodobi se samo s <strong>Posodobi vse</strong>."
     ]
@@ -947,13 +968,22 @@
     "Zdravje diskov",
     [
      "<strong>Hiter pregled</strong> vpraša diske, ali so v redu. <strong>Popoln pregled</strong> doda temperaturo, obrabo, ure delovanja in napake, zato sistem zahteva dovoljenje skrbnika. Če je disk v nevarnosti, takoj kopiraj pomembne datoteke drugam.",
+     "Temperaturo, ure delovanja in napake je mogoče prebrati tudi brez skrbniških pravic, kadar jih disk posreduje.",
      "V Linuxu in macOS je potreben smartmontools, ki ga razdelek namesti. Nekateri diski USB o sebi ne povedo nič. Iz ukazne vrstice: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Nadzor strojne opreme",
+    [
+     "Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju. Pritisnite »Zaženi nadzor« za podatke v živo.",
+     "Gradnik na namizju: povlecite ga kamor želite; zapre se z njegovim ×.",
+     "Temperature procesorja tukaj ni mogoče prebrati brez sistemskega gonilnika."
     ]
    ],
    [
     "Začasne datoteke in predpomnilnik",
     [
-     "<strong>Poglej, koliko zasedajo</strong> stehta začasne datoteke, predpomnilnik brskalnikov in sistema ter pri vsakem pove, kaj se zgodi, če ga odstraniš. <strong>Počisti označene</strong> jih izbriše za vedno, mimo Koša. Sveže datoteke in tiste v uporabi ostanejo; dokumenti, gesla, zgodovina in zaznamki se ne dotaknejo."
+     "<strong>Začni iskanje</strong> stehta začasne datoteke, predpomnilnik brskalnikov in sistema ter pri vsakem pove, kaj se zgodi, če ga odstraniš. <strong>Počisti označene</strong> jih izbriše za vedno, mimo Koša. Sveže datoteke in tiste v uporabi ostanejo; dokumenti, gesla, zgodovina in zaznamki se ne dotaknejo."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Selitev računalnika",
     [
+     "<strong>Začni iskanje</strong> pokaže programe v tem računalniku: v datoteko gredo samo označeni.",
      "Na starem računalniku pritisni <strong>Shrani seznam programov...</strong> in kopiraj datoteko na ključek. Na novem pritisni <strong>Odpri seznam...</strong>: manjkajoči programi so označeni, <strong>Namesti označene</strong> jih vse namesti prek winget, Homebrew ali upravitelja paketov v Linuxu.",
      "Programi, nameščeni ročno, ki jih upravitelj ne pozna, so izpisani posebej. Seznam velja med računalniki z istim upraviteljem; vsebuje samo imena in različice, ne podatkov programov."
+    ]
+   ],
+   [
+    "Premakni programe",
+    [
+     "Premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja, in ga vrne.",
+     "Pritisnite <strong>Začni iskanje</strong>, označite programe, izberite disk v <strong>Premakni na</strong> in pritisnite <strong>Premakni označene</strong>. <strong>Vrni nazaj</strong> jih vrne. Najprej zaprite program in ga preizkusite, preden izpraznite Koš.",
+     "Samo programi, nameščeni za vašega uporabnika, brez storitev in gonilnikov. Izključeni so protivirusni programi, VPN, anti-cheat, sinhronizacija v oblaku in deli sistema Windows. Po posodobitvi se lahko program vrne na prejšnji disk. Izpuščeni so tudi brskalniki, upravljalniki gesel in programi z lastnim posodabljalnikom."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Ob zagonu</strong>: <strong>si zapomni zadnje vrednosti vsakega razdelka</strong> (privzeto vklopljeno) vrne polja, kot so bila ob zaprtju; <strong>Pozabi shranjene vrednosti</strong> jih izbriše, prednastavitve in profili pa ostanejo;",
       "<strong>Obvestila</strong>: <strong>obvesti, ko se dolgo opravilo konča (ko je okno v ozadju)</strong>, privzeto izklopljeno;",
       "<strong>Oblak</strong>: <strong>ne beri datotek, ki so samo v oblaku (OneDrive, iCloud...): branje jih prenese</strong>, privzeto vklopljeno (glejte spodaj);",
-      "<strong>Različica</strong>: <strong>obvesti, ko izide nova različica</strong> in <strong>Preveri zdaj</strong>;",
+      "<strong>Različica</strong>: <strong>obvesti, ko izide nova različica</strong> in <strong>Preveri posodobitev</strong>;",
       "<strong>Raziskovalec</strong>, samo Windows: vnos „Odpri z Master Organizerjem“ v meniju map (desni klik);",
       "<strong>Profili</strong>: <strong>Shrani vse razdelke kot profil...</strong> si zapomni polja vseh razdelkov skupaj pod imenom; <strong>Naloži</strong> jih vrne, <strong>Izbriši</strong> izbriše izbrani profil."
      ],

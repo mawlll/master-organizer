@@ -69,15 +69,9 @@ impl Scheda for SchedaPc {
         "SchedaPc"
     }
 
-    fn mostrata(&mut self, f: &mut Finestra) {
-        if !self.letta && !f.occupato() {
-            self.leggi(f);
-        }
-    }
-
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
-        match Tabella::<()>::pulsanti(ui, p, &["Rileggi", "Salva in un file...", "Copia tutto"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Salva in un file...", "Copia tutto"], true) {
             Some(0) => self.leggi(f),
             Some(1) => self.salva(f),
             Some(2) => self.copia(f),

@@ -202,6 +202,16 @@ pub struct Palette {
 }
 
 impl Palette {
+    /// L'arancione degli avvisi: chiaro sui fondi scuri, scuro su quelli chiari (si legge in tutti i temi).
+    pub fn avviso(&self) -> Color32 {
+        let f = self.fondo;
+        if u16::from(f.r()) + u16::from(f.g()) + u16::from(f.b()) < 384 {
+            Color32::from_rgb(0xff, 0xa9, 0x40)
+        } else {
+            Color32::from_rgb(0xa8, 0x50, 0x00)
+        }
+    }
+
     /// I colori per nome, nell'ordine di tema.py (collaudi e sezioni che li scelgono per nome).
     pub fn voci(&self) -> [(&'static str, Color32); 20] {
         [

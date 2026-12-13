@@ -376,7 +376,7 @@ impl Disco {
             pittore.text(
                 spazio.center(),
                 Align2::CENTER_CENTER,
-                t("Scegli un disco qui sopra, o una cartella, e premi «Analizza»."),
+                t("Scegli un disco qui sopra, o una cartella, e premi «Avvia ricerca»."),
                 FontId::proportional(14.0),
                 p.tenue,
             );
@@ -653,7 +653,7 @@ impl Scheda for Disco {
                 segna("Apri la cartella"),
                 segna("Manda al Cestino"),
                 segna("Elimina per sempre"),
-                segna("Analizza"),
+                segna("Avvia ricerca"),
             ],
             !f.occupato(),
         ) {

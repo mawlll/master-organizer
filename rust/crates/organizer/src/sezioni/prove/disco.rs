@@ -10,7 +10,7 @@ use crate::banco::{self, aspetta, premi};
 fn analizzata(p: &Prova) -> banco::Finestra {
     let mut h = banco::apri("Disco");
     banco::sezione::<Disco>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Analizza"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     h
 }

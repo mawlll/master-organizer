@@ -199,10 +199,17 @@ pub fn controlla(attuale: &str, forza: bool) -> Option<Risposta> {
     if !forza && !da_controllare(None) {
         return None;
     }
+    controlla_esito(attuale).ok().flatten()
+}
+
+/// Il controllo chiesto a mano: la versione nuova, `None` se si ha gia' l'ultima, `Err` se il sito
+/// non si e' potuto leggere (per non dire «sei aggiornato» senza saperlo).
+#[allow(clippy::result_unit_err)]
+pub fn controlla_esito(attuale: &str) -> Result<Option<Risposta>, ()> {
     let r = scarica(attuale);
     // se non si riesce a scrivere l'ora, al prossimo avvio si riprova: niente di grave
     let _ = impostazioni::metti("ultimo_controllo", Value::from(adesso() as i64));
-    r.filter(|r| piu_nuova(&r.versione, attuale))
+    r.map(|r| Some(r).filter(|r| piu_nuova(&r.versione, attuale))).ok_or(())
 }
 
 pub mod aggiorna;

@@ -1,3 +1,15 @@
 {
-  "programmi": []
+  "programmi": [
+    {"nome": "Firefox", "apt": "firefox-esr", "dnf": "firefox", "zypper": "MozillaFirefox", "pacman": "firefox", "brew": "firefox", "spuntato": false},
+    {"nome": "Thunderbird", "apt": "thunderbird", "dnf": "thunderbird", "zypper": "MozillaThunderbird", "pacman": "thunderbird", "brew": "thunderbird", "spuntato": false},
+    {"nome": "VLC", "apt": "vlc", "dnf": "vlc", "zypper": "vlc", "pacman": "vlc", "brew": "vlc", "spuntato": false},
+    {"nome": "LibreOffice", "apt": "libreoffice", "dnf": "libreoffice", "zypper": "libreoffice", "pacman": "libreoffice-fresh", "brew": "libreoffice", "spuntato": false},
+    {"nome": "GIMP", "apt": "gimp", "dnf": "gimp", "zypper": "gimp", "pacman": "gimp", "brew": "gimp", "spuntato": false},
+    {"nome": "Inkscape", "apt": "inkscape", "dnf": "inkscape", "zypper": "inkscape", "pacman": "inkscape", "brew": "inkscape", "spuntato": false},
+    {"nome": "Audacity", "apt": "audacity", "dnf": "audacity", "zypper": "audacity", "pacman": "audacity", "brew": "audacity", "spuntato": false},
+    {"nome": "OBS Studio", "apt": "obs-studio", "dnf": "obs-studio", "zypper": "obs-studio", "pacman": "obs-studio", "brew": "obs", "spuntato": false},
+    {"nome": "KeePassXC", "apt": "keepassxc", "dnf": "keepassxc", "zypper": "keepassxc", "pacman": "keepassxc", "brew": "keepassxc", "spuntato": false},
+    {"nome": "qBittorrent", "apt": "qbittorrent", "dnf": "qbittorrent", "zypper": "qbittorrent", "pacman": "qbittorrent", "brew": "qbittorrent", "spuntato": false},
+    {"nome": "Git", "apt": "git", "dnf": "git", "zypper": "git", "pacman": "git", "brew": "git", "spuntato": false}
+  ]
 }

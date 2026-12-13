@@ -125,6 +125,10 @@
     "Temperatura, desgaste, horas e erros de cada disco, com um veredicto em palavras simples antes de avariar."
    ],
    [
+    "Monitor de hardware",
+    "Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho."
+   ],
+   [
     "Temporários e caches",
     "Quanto ocupam os ficheiros temporários e as caches dos navegadores, e a limpeza dos que escolher."
    ],
@@ -139,6 +143,10 @@
    [
     "Mudança de PC",
     "Guarda a lista dos programas instalados e volta a pô-los todos juntos no computador novo."
+   ],
+   [
+    "Mover programas",
+    "Leva um programa para outro disco sem o reinstalar, só se for possível sem riscos, e volta a pô-lo no lugar."
    ],
    [
     "Ficha do PC",
@@ -241,6 +249,7 @@
   "m_avv_t": "Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.",
   "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma».",
   "d_github": "Em alternativa: descarregar do GitHub",
+  "d_conto": "transferências no total, todas as versões (contamos só o número, nada sobre quem transfere)",
   "cap": [
    "Mudar nomes: oito fotografias com nomes desarrumados e, ao lado, o novo nome de cada uma. Nada muda até confirmar.",
    "Disco: o mapa do espaço, com um bloco por ficheiro proporcional ao seu peso, e por baixo a árvore de pastas.",
@@ -295,6 +304,8 @@
    "Programas instalados: Mostra os programas que tem no computador: atualize os que têm uma versão nova ou desinstale os que não usa.",
    "Ficheiros bloqueados: Diz que programa mantém aberto um ficheiro que não se deixa mover nem apagar, e pede-lhe que se feche.",
    "Mudança de PC: Guarda a lista dos seus programas e reinstala-os todos juntos no computador novo.",
+   "Mover programas: Leva um programa para outro disco sem o reinstalar, só se for possível sem riscos, e volta a pô-lo no lugar.",
+   "Monitor de hardware: Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho.",
    "Registo: A lista de tudo o que o Organizer fez nos teus ficheiros, com a possibilidade de anular.",
    "Definições: Idioma, aspeto, perfis e avisos. Aqui escolhes também o estilo gráfico: vidro líquido, cores e claro ou escuro."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Copiado"
  },
  "novita": {
+  "0.17.0": [
+   "Monitor de hardware: Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho.",
+   "Programas: No início contém cerca de vinte programas comuns, nenhum marcado; <strong>Adicionar os deste PC</strong> acrescenta os instalados no computador.",
+   "Mudança de PC: <strong>Iniciar pesquisa</strong> mostra os programas deste computador: no ficheiro ficam só os que deixar marcados.",
+   "Saúde dos discos: A temperatura, as horas e os erros leem-se mesmo sem permissões de administrador, quando o disco os fornece.",
+   "Nova secção Mover programas (Windows): leva um programa para outro disco sem o reinstalar, só quando é possível sem riscos.",
+   "Atualizações com winget e Homebrew sem janela preta: uma barra em cada programa e o botão Parar.",
+   "Os nomes dos programas ficam vermelhos ou laranja quando a atualização é importante ou falta há meses.",
+   "Nas Definições, o botão «Procurar atualização»; as pesquisas só começam com «Iniciar pesquisa», nunca sozinhas."
+  ],
   "0.16.0": [
    "Treze secções novas. Rede: quanto transfere e envia agora, os dados das placas de rede, os programas ligados e o teste de velocidade.",
    "Mudança de PC: guarda a lista de programas e reinstala-os no computador novo. Programas no arranque: o que arranca sozinho, para desligar e voltar a ligar.",
@@ -564,7 +585,7 @@
       "arraste uma pasta para a janela (um ficheiro conta como a sua pasta). Dentro de uma secção, a pasta vai para essa secção; a partir do Início vai para todas as secções e abre a primeira, Mudar o nome;",
       "no Windows, clique com o botão direito numa pasta no Explorador de Ficheiros e escolha “Abrir com o Master Organizer”, se o ativou nas Definições: a janela abre já nessa pasta."
      ],
-     "O trabalho segue sempre o mesmo esquema: primeiro a pré-visualização, depois a execução. O botão de pré-visualização (<strong>Pré-visualização</strong>, <strong>Pesquisar</strong>, <strong>Verificar</strong>, conforme a secção) mostra numa tabela o que aconteceria a cada ficheiro, sem mexer em nada. Só é executado o que fica assinalado. As linhas com um problema (nome já ocupado, ficheiro ilegível) ficam bloqueadas e a coluna das notas diz porquê. Antes de agir, o programa pede confirmação.",
+     "O trabalho segue sempre o mesmo esquema: primeiro a pré-visualização, depois a execução. O botão de pré-visualização (<strong>Pré-visualização</strong>, <strong>Iniciar pesquisa</strong>, conforme a secção) mostra numa tabela o que aconteceria a cada ficheiro, sem mexer em nada. Só é executado o que fica assinalado. As linhas com um problema (nome já ocupado, ficheiro ilegível) ficam bloqueadas e a coluna das notas diz porquê. Antes de agir, o programa pede confirmação.",
      "Os trabalhos correm em segundo plano: a janela continua utilizável e a barra em baixo mostra o progresso. <strong>Parar</strong> interrompe o trabalho em curso. O que já foi feito fica feito e entra no Registo; no resto não se mexe.",
      "Se um trabalho durar pelo menos 20 segundos e entretanto a janela não estiver em primeiro plano, o programa pode enviar uma notificação do sistema quando terminar. A notificação ativa-se nas Definições (está desligada por predefinição).",
      "No canto superior direito de cada secção com campos há <strong>Predefinições</strong>: <strong>Guardar...</strong> memoriza os valores da secção com um nome, escolher um nome no menu repõe-nos, <strong>Retirar</strong> apaga o escolhido."
@@ -595,7 +616,7 @@
    [
     "Duplicados",
     [
-     "Encontra ficheiros duplicados e deixa-lhe uma única cópia. Escolha o <strong>Modo</strong> e prima <strong>Pesquisar</strong>: em cada grupo, o ficheiro a verde é o que fica, os outros ficam assinalados.",
+     "Encontra ficheiros duplicados e deixa-lhe uma única cópia. Escolha o <strong>Modo</strong> e prima <strong>Iniciar pesquisa</strong>: em cada grupo, o ficheiro a verde é o que fica, os outros ficam assinalados.",
      [
       "<strong>conteúdo idêntico (seguro)</strong>: ficheiros iguais byte a byte, mesmo com nomes diferentes. Os ficheiros vazios (0 bytes) não são considerados.",
       "<strong>nome parecido: x (1), x_compressed</strong>: cópias como “x (1).pdf” ou “x_compressed.pdf” ao lado de “x.pdf”. As cópias com conteúdo diferente são indicadas e não se mexe nelas.",
@@ -633,7 +654,7 @@
       "<strong>ficheiros modificados entre duas datas</strong>: ficheiros modificados entre <strong>do</strong> e <strong>ao</strong> (dia/mês/ano, ambos os extremos incluídos);",
       "<strong>pastas vazias</strong>: pastas vazias, incluindo as que só contêm outras pastas vazias."
      ],
-     "Prima <strong>Pré-visualização</strong>: as linhas chegam todas assinaladas; retire a marca ao que quer manter. Depois <strong>Enviar os assinalados para a Reciclagem</strong> (podem ser recuperados a partir do Registo) ou <strong>Eliminar para sempre os assinalados</strong> (não podem ser recuperados). Uma pasta que entretanto deixou de estar vazia é saltada."
+     "Prima <strong>Iniciar pesquisa</strong>: as linhas chegam todas assinaladas; retire a marca ao que quer manter. Depois <strong>Enviar os assinalados para a Reciclagem</strong> (podem ser recuperados a partir do Registo) ou <strong>Eliminar para sempre os assinalados</strong> (não podem ser recuperados). Uma pasta que entretanto deixou de estar vazia é saltada."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Verifica que os ficheiros não estão danificados nem truncados: PDF, EPUB, CBZ e ZIP, MOBI, AZW e AZW3, imagens JPG, PNG, GIF e BMP. <strong>só extensões</strong> limita a verificação a esses tipos.",
      "A verificação normal olha para o início e o fim do ficheiro e para o índice dos arquivos. <strong>a fundo (lê tudo, lento)</strong> lê tudo: verifica o conteúdo dos arquivos e descodifica as imagens.",
-     "Prima <strong>Verificar</strong>: os ficheiros com um problema aparecem a vermelho, com o motivo. Nenhum fica assinalado: é você que decide o que retirar com <strong>Enviar os assinalados para a Reciclagem</strong> ou <strong>Eliminar para sempre os assinalados</strong>. Um ficheiro que o programa não consegue verificar (formato desconhecido, PDF cifrado, ficheiro bloqueado por outro programa) nunca é marcado como danificado."
+     "Prima <strong>Iniciar pesquisa</strong>: os ficheiros com um problema aparecem a vermelho, com o motivo. Nenhum fica assinalado: é você que decide o que retirar com <strong>Enviar os assinalados para a Reciclagem</strong> ou <strong>Eliminar para sempre os assinalados</strong>. Um ficheiro que o programa não consegue verificar (formato desconhecido, PDF cifrado, ficheiro bloqueado por outro programa) nunca é marcado como danificado."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Nomes problemáticos",
     [
      "Encontra nomes que dão problemas, sobretudo no Windows e com outros programas: caminho demasiado longo (260 carateres ou mais), nome que termina com um ponto ou um espaço, caráter não permitido no Windows, nome reservado do Windows, ficheiro vazio (0 bytes, com <strong>também os ficheiros vazios (0 bytes)</strong>), ligação que não aponta para nada.",
-     "Prima <strong>Pesquisar</strong>, depois <strong>Corrigir os assinalados</strong>:",
+     "Prima <strong>Iniciar pesquisa</strong>, depois <strong>Corrigir os assinalados</strong>:",
      [
       "os carateres proibidos passam a “_”, os pontos e espaços finais são retirados, um nome reservado passa a “_NOME”;",
       "os ficheiros vazios vão para a Reciclagem: as linhas deles não chegam assinaladas, é você que as assinala;",
@@ -711,14 +732,14 @@
    [
     "Espaço",
     [
-     "Mostra para onde vai o espaço. <strong>Medir</strong> calcula a dimensão de cada subpasta (os ficheiros soltos na própria pasta são a entrada “(ficheiros aqui)”) e desenha um mapa de blocos, com blocos maiores para as pastas mais pesadas. Um duplo clique num bloco entra nessa subpasta, <strong>Pasta superior</strong> volta para cima.",
+     "Mostra para onde vai o espaço. <strong>Iniciar pesquisa</strong> calcula a dimensão de cada subpasta (os ficheiros soltos na própria pasta são a entrada “(ficheiros aqui)”) e desenha um mapa de blocos, com blocos maiores para as pastas mais pesadas. Um duplo clique num bloco entra nessa subpasta, <strong>Pasta superior</strong> volta para cima.",
      "Por baixo da tabela das pastas estão os 100 maiores ficheiros. Só estes podem ser assinalados (nenhum chega assinalado), para os enviar para a Reciclagem com <strong>Enviar os ficheiros assinalados para a Reciclagem</strong> (podem ser recuperados a partir do Registo) ou para os retirar com <strong>Eliminar para sempre os assinalados</strong>. No Windows, um caminho muito longo (259 carateres ou mais) não pode ir para a Reciclagem."
     ]
    ],
    [
     "Disco",
     [
-     "Analisa um disco inteiro, ou uma pasta, ficheiro a ficheiro. Em cima há um quadro para cada disco do computador, com o espaço livre e uma barra do ocupado: um clique no quadro analisa todo esse disco. Para uma só pasta, escreva-a no campo <strong>Pasta</strong> e prima <strong>Analisar</strong>. A leitura usa vários processadores ao mesmo tempo: num disco com milhões de ficheiros demora algumas dezenas de segundos. <strong>Parar</strong> interrompe-a, e os tamanhos contam então só o que já foi lido.",
+     "Analisa um disco inteiro, ou uma pasta, ficheiro a ficheiro. Em cima há um quadro para cada disco do computador, com o espaço livre e uma barra do ocupado: um clique no quadro analisa todo esse disco. Para uma só pasta, escreva-a no campo <strong>Pasta</strong> e prima <strong>Iniciar pesquisa</strong>. A leitura usa vários processadores ao mesmo tempo: num disco com milhões de ficheiros demora algumas dezenas de segundos. <strong>Parar</strong> interrompe-a, e os tamanhos contam então só o que já foi lido.",
      "O mapa de mosaicos mostra cada ficheiro como um retângulo tão grande quanto o seu tamanho, colorido segundo a extensão; as pastas abrem-se lá dentro, enquanto houver espaço para as desenhar. Ao passar sobre um bloco veem-se o caminho e o tamanho. Um clique escolhe o item, um duplo clique entra na pasta; o caminho por cima do mapa e <strong>Pasta superior</strong> levam para trás.",
      "Por baixo do mapa há três listas:",
      [
@@ -734,7 +755,7 @@
    [
     "Análise",
     [
-     "Mostra o que ocupa espaço numa pasta: para cada extensão, quantos ficheiros há e quanto pesam, do mais pesado para o mais leve, e depois os 50 maiores ficheiros. Prima <strong>Analisar</strong>. É só de leitura: não mexe em nenhum ficheiro.",
+     "Mostra o que ocupa espaço numa pasta: para cada extensão, quantos ficheiros há e quanto pesam, do mais pesado para o mais leve, e depois os 50 maiores ficheiros. Prima <strong>Iniciar pesquisa</strong>. É só de leitura: não mexe em nenhum ficheiro.",
      "<strong>Exportar CSV</strong> guarda o resultado num ficheiro CSV (nome sugerido analysis_AAAAMMDD.csv), para abrir com uma folha de cálculo."
     ]
    ],
@@ -756,7 +777,7 @@
     "Prazos",
     [
      "Uma regra diz: nesta pasta, os ficheiros mais antigos do que tantos dias vão para a Reciclagem. Pode limitá-la a algumas extensões. Conta a data mais recente entre criação e modificação, por isso um ficheiro acabado de transferir nunca expira logo.",
-     "<strong>Ver o que expirou</strong> mostra a lista e decide você. Com <strong>todos os dias sozinha</strong> a regra corre uma vez por dia enquanto o Master Organizer estiver aberto, também na área de notificação; se encontrar mais de 500 ficheiros, pára e espera por si. Anula-se a partir do Registo. Na linha de comandos: <code>organizer scadenze</code>."
+     "<strong>Iniciar pesquisa</strong> mostra a lista e decide você. Com <strong>todos os dias sozinha</strong> a regra corre uma vez por dia enquanto o Master Organizer estiver aberto, também na área de notificação; se encontrar mais de 500 ficheiros, pára e espera por si. Anula-se a partir do Registo. Na linha de comandos: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Biblioteca de música",
     [
-     "<strong>Verificar as músicas</strong> lista as que não têm artista, álbum, título, faixa, ano ou capa, e diz com que as completaria: as outras músicas da pasta, o nome dos ficheiros e, se deixar a marca, o MusicBrainz e o Cover Art Archive (recebem artista, álbum e o seu endereço IP). <strong>Completar os assinalados</strong> só preenche os campos vazios.",
+     "<strong>Iniciar pesquisa</strong> lista as que não têm artista, álbum, título, faixa, ano ou capa, e diz com que as completaria: as outras músicas da pasta, o nome dos ficheiros e, se deixar a marca, o MusicBrainz e o Cover Art Archive (recebem artista, álbum e o seu endereço IP). <strong>Completar os assinalados</strong> só preenche os campos vazios.",
      "<strong>Reordenar por artista e álbum...</strong> mostra onde iriam as músicas e, se disser que sim, move-as para pastas Artista/Álbum. Tudo se anula a partir do Registo."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Converter vídeos",
     [
-     "Converte vídeos com o FFmpeg. No topo da secção está o estado do FFmpeg: se faltar, <strong>Instalar FFmpeg</strong> transfere-o e instala-o para o Master Organizer (ver Programas externos). Escolha a pasta, prima <strong>Procurar vídeos</strong>, assinale os ficheiros, depois <strong>Converter os assinalados</strong>. <strong>Pré-visualização</strong> mostra um fotograma, <strong>Abrir</strong> abre o vídeo no leitor do sistema, <strong>Info</strong> mostra faixas, codecs, débito e idiomas, prontos a copiar.",
+     "Converte vídeos com o FFmpeg. No topo da secção está o estado do FFmpeg: se faltar, <strong>Instalar FFmpeg</strong> transfere-o e instala-o para o Master Organizer (ver Programas externos). Escolha a pasta, prima <strong>Iniciar pesquisa</strong>, assinale os ficheiros, depois <strong>Converter os assinalados</strong>. <strong>Pré-visualização</strong> mostra um fotograma, <strong>Abrir</strong> abre o vídeo no leitor do sistema, <strong>Info</strong> mostra faixas, codecs, débito e idiomas, prontos a copiar.",
      "<strong>Formato</strong>:",
      [
       "MP4 (H.264): abre em todo o lado;",
@@ -918,7 +939,7 @@
    [
     "Programas",
     [
-     "Instala de uma vez os programas que usa, por exemplo num computador acabado de configurar. Escreve a lista uma vez: <strong>Abrir lista</strong> abre o ficheiro da lista (e cria-o se faltar), <strong>Recarregar</strong> lê-o de novo. Ao início a lista está vazia.",
+     "Instala de uma vez os programas que usa, por exemplo num computador acabado de configurar. Escreve a lista uma vez: <strong>Abrir lista</strong> abre o ficheiro da lista (e cria-o se faltar), <strong>Iniciar pesquisa</strong> lê-o de novo. No início contém cerca de vinte programas comuns, nenhum marcado; <strong>Adicionar os deste PC</strong> acrescenta os instalados no computador.",
      [
       "Windows: é usado o winget. A lista fica ao lado do programa e cada entrada precisa do id do winget, que encontra com o comando winget search seguido do nome. O Windows pede direitos de administrador uma só vez. Se o winget faltar, o programa tenta instalá-lo a partir da Microsoft. Os programas já instalados são saltados;",
       "Linux: apt (Ubuntu, Debian e derivadas), dnf (Fedora), zypper (openSUSE) ou pacman (Arch e derivadas). A palavra-passe é pedida com o pkexec, que tem de estar instalado;",
@@ -930,8 +951,8 @@
    [
     "Programas instalados",
     [
-     "Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt, dnf, zypper ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. A verificação começa sozinha da primeira vez que abre a secção; <strong>Verificar atualizações</strong> executa-a de novo.",
-     "<strong>Pesquisar</strong> filtra por nome ou id, <strong>Só com atualizações</strong> esconde os outros. <strong>Atualizar os assinalados</strong> atualiza os escolhidos; <strong>Atualizar tudo</strong> atualiza tudo o que tem uma versão nova. No Windows a atualização abre numa janela à parte. No fim a lista é lida de novo.",
+     "Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt, dnf, zypper ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. Prima <strong>Iniciar pesquisa</strong> para ler a lista. Vermelho: atualização importante (segurança ou nova versão principal). Laranja: sem atualização há mais de 6 meses.",
+     "<strong>Pesquisar</strong> filtra por nome ou id, <strong>Só com atualizações</strong> esconde os outros. <strong>Atualizar os assinalados</strong> atualiza os escolhidos; <strong>Atualizar tudo</strong> atualiza tudo o que tem uma versão nova. Com winget e Homebrew a atualização faz-se sem janela à parte, com uma barra de progresso em cada linha. «Parar» cancela logo a transferência; se a instalação já começou, esse programa é concluído e os outros são ignorados. No fim a lista é lida de novo.",
      "<strong>Desinstalar os assinalados</strong> retira do computador os programas assinalados, também os que não têm atualizações, depois de uma pergunta com a lista. No Windows a desinstalação abre-se na janela à parte e alguns programas fazem as suas próprias perguntas. No Linux com apt primeiro faz-se uma simulação, e a pergunta diz também que outros pacotes sairiam porque precisam dos assinalados; o pacman e o Homebrew recusam sozinhos se outro programa precisar dele.",
      "Uma linha com uma versão nova mas um id incerto (o winget às vezes encurta-o) não pode ser assinalada: só é atualizada com <strong>Atualizar tudo</strong>."
     ]
@@ -947,13 +968,22 @@
     "Saúde dos discos",
     [
      "<strong>Verificação rápida</strong> pergunta aos discos se estão bem. <strong>Verificação completa</strong> acrescenta temperatura, desgaste, horas e erros, e por isso o sistema pede a permissão do administrador. Se um disco estiver em perigo, copie já para outro lado os ficheiros importantes.",
+     "A temperatura, as horas e os erros leem-se mesmo sem permissões de administrador, quando o disco os fornece.",
      "No Linux e no macOS é preciso o smartmontools, que a secção instala. Alguns discos USB não dizem nada sobre si. Na linha de comandos: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Monitor de hardware",
+    [
+     "Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho. Prima «Iniciar monitor» para ver os dados em direto.",
+     "Widget no ambiente de trabalho: arraste-o para onde quiser; fecha-se no ×.",
+     "A temperatura do processador não pode ser lida aqui sem um controlador de sistema."
     ]
    ],
    [
     "Temporários e caches",
     [
-     "<strong>Ver quanto ocupam</strong> pesa os ficheiros temporários, as caches dos navegadores e as do sistema, e de cada uma diz o que acontece ao retirá-la. <strong>Limpar os assinalados</strong> apaga-os para sempre, sem passar pela Reciclagem. Os ficheiros recentes e os que estão em uso ficam; documentos, palavras-passe, histórico e favoritos não são tocados."
+     "<strong>Iniciar pesquisa</strong> pesa os ficheiros temporários, as caches dos navegadores e as do sistema, e de cada uma diz o que acontece ao retirá-la. <strong>Limpar os assinalados</strong> apaga-os para sempre, sem passar pela Reciclagem. Os ficheiros recentes e os que estão em uso ficam; documentos, palavras-passe, histórico e favoritos não são tocados."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Mudança de PC",
     [
+     "<strong>Iniciar pesquisa</strong> mostra os programas deste computador: no ficheiro ficam só os que deixar marcados.",
      "No computador antigo carregue em <strong>Guardar a lista de programas...</strong> e copie o ficheiro para uma pen. No novo carregue em <strong>Abrir uma lista...</strong>: os programas que faltam ficam assinalados, <strong>Instalar os assinalados</strong> instala-os todos com o winget, o Homebrew ou o gestor de pacotes do Linux.",
      "Os programas postos à mão, que o gestor não conhece, são listados à parte. A lista vale entre computadores com o mesmo gestor; contém só nomes e versões, não os dados dos programas."
+    ]
+   ],
+   [
+    "Mover programas",
+    [
+     "Leva um programa para outro disco sem o reinstalar, só se for possível sem riscos, e volta a pô-lo no lugar.",
+     "Prima <strong>Iniciar pesquisa</strong>, marque os programas, escolha o disco em <strong>Mover para</strong> e prima <strong>Mover os assinalados</strong>. <strong>Repor no lugar</strong> trá-los de volta. Feche antes o programa e teste-o antes de esvaziar a Reciclagem.",
+     "Só programas instalados para o seu utilizador, sem serviços nem controladores. Ficam de fora antivírus, VPN, anti-batota, sincronização na nuvem e componentes do Windows. Após uma atualização um programa pode voltar ao disco anterior. Ficam também de fora os navegadores, os gestores de palavras-passe e os programas com atualizador próprio."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>No arranque</strong>: <strong>memoriza os últimos valores de cada secção</strong> (ligado por predefinição) repõe os campos como estavam quando fechou; <strong>Esquecer os valores memorizados</strong> apaga-os, mantendo predefinições e perfis;",
       "<strong>Avisos</strong>: <strong>avisar quando um trabalho longo terminar (com a janela em segundo plano)</strong>, desligado por predefinição;",
       "<strong>Nuvem</strong>: <strong>não ler os ficheiros só na nuvem (OneDrive, iCloud...): lê-los descarrega-os</strong>, ligado por predefinição (ver abaixo);",
-      "<strong>Versão</strong>: <strong>avisa quando sai uma versão nova</strong> e <strong>Verificar agora</strong>;",
+      "<strong>Versão</strong>: <strong>avisa quando sai uma versão nova</strong> e <strong>Procurar atualização</strong>;",
       "<strong>Explorador de ficheiros</strong>, só no Windows: a entrada “Abrir com o Master Organizer” no menu das pastas (botão direito);",
       "<strong>Perfis</strong>: <strong>Guardar todas as secções como perfil...</strong> memoriza os campos de todas as secções em conjunto com um nome; <strong>Carregar</strong> repõe-nos, <strong>Eliminar</strong> apaga o perfil escolhido."
      ],

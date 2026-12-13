@@ -125,6 +125,10 @@
     "Teplota, opotřebení, hodiny provozu a chyby každého disku, s hodnocením jednoduchými slovy dřív, než se porouchá."
    ],
    [
+    "Monitor hardwaru",
+    "Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše."
+   ],
+   [
     "Dočasné soubory a mezipaměť",
     "Kolik místa zabírají dočasné soubory a mezipaměť prohlížečů a vyčištění těch, které vybereš."
    ],
@@ -139,6 +143,10 @@
    [
     "Stěhování PC",
     "Uloží seznam nainstalovaných programů a nainstaluje je všechny najednou na novém počítači."
+   ],
+   [
+    "Přesunout programy",
+    "Přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika, a vrátí ho zpět."
    ],
    [
     "Karta počítače",
@@ -241,6 +249,7 @@
   "m_avv_t": "Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.",
   "m_avv": "Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 {f}</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“.",
   "d_github": "Nebo stáhnout z GitHubu",
+  "d_conto": "stažení celkem, všechny verze (počítáme jen číslo, nic o tom, kdo stahuje)",
   "cap": [
    "Přejmenování: osm fotek s neuspořádanými názvy a vedle každé nový název. Dokud nepotvrdíte, nic se nezmění.",
    "Disk: mapa místa s blokem pro každý soubor podle jeho velikosti a pod ní strom složek.",
@@ -295,6 +304,8 @@
    "Nainstalované programy: Zobrazí programy v počítači: aktualizujte ty, které mají novou verzi, nebo odinstalujte ty, které nepoužíváte.",
    "Zamčené soubory: Řekne, který program drží otevřený soubor, který nejde přesunout ani smazat, a požádá ho o zavření.",
    "Stěhování PC: Uloží seznam tvých programů a nainstaluje je všechny najednou na novém počítači.",
+   "Přesunout programy: Přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika, a vrátí ho zpět.",
+   "Monitor hardwaru: Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše.",
    "Protokol: Seznam všeho, co Organizer udělal s tvými soubory, s možností vrátit zpět.",
    "Nastavení: Jazyk, vzhled, profily a oznámení. Tady vybereš i grafiku: tekuté sklo, barvy a světlý nebo tmavý režim."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Zkopírováno"
  },
  "novita": {
+  "0.17.0": [
+   "Monitor hardwaru: Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše.",
+   "Programy: Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; <strong>Přidat programy z tohoto PC</strong> přidá ty, které jsou v počítači nainstalované.",
+   "Stěhování PC: <strong>Spustit hledání</strong> ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.",
+   "Zdraví disků: Teplotu, hodiny provozu a chyby lze přečíst i bez oprávnění správce, pokud je disk poskytuje.",
+   "Nová sekce Přesunout programy (Windows): přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika.",
+   "Aktualizace přes winget a Homebrew bez černého okna: ukazatel u každého programu a tlačítko Zastavit.",
+   "Názvy programů zčervenají nebo zoranžoví, když je aktualizace důležitá nebo chybí měsíce.",
+   "V Nastavení je tlačítko „Zkontrolovat aktualizaci“; hledání se spouští jen tlačítkem „Spustit hledání“, nikdy samo."
+  ],
   "0.16.0": [
    "Třináct nových sekcí. Síť: kolik právě stahuješ a odesíláš, údaje o síťových kartách, připojené programy a test rychlosti.",
    "Stěhování PC: uloží seznam programů a nainstaluje je znovu na novém počítači. Programy při spuštění: co se spouští samo, k vypnutí a zapnutí.",
@@ -564,7 +585,7 @@
       "přetáhněte složku do okna (soubor platí jako jeho složka). Uvnitř sekce jde složka do této sekce; z Úvodu jde do všech sekcí a otevře se první z nich, Přejmenovat;",
       "ve Windows klikněte pravým tlačítkem na složku v Průzkumníku a zvolte „Otevřít v Master Organizeru“, pokud jste to zapnuli v Nastavení: okno se otevře rovnou na této složce."
      ],
-     "Práce má vždy stejný postup: nejdřív náhled, potom provedení. Tlačítko náhledu (<strong>Náhled</strong>, <strong>Hledat</strong>, <strong>Zkontrolovat</strong> podle sekce) ukáže v tabulce, co by se stalo s každým souborem, aniž by se čehokoli dotklo. Provede se jen to, co zůstane zaškrtnuté. Řádky s problémem (název už je obsazený, soubor nelze přečíst) zůstanou zamčené a sloupec poznámek říká proč. Před provedením program žádá o potvrzení.",
+     "Práce má vždy stejný postup: nejdřív náhled, potom provedení. Tlačítko náhledu (<strong>Náhled</strong>, <strong>Spustit hledání</strong> podle sekce) ukáže v tabulce, co by se stalo s každým souborem, aniž by se čehokoli dotklo. Provede se jen to, co zůstane zaškrtnuté. Řádky s problémem (název už je obsazený, soubor nelze přečíst) zůstanou zamčené a sloupec poznámek říká proč. Před provedením program žádá o potvrzení.",
      "Úlohy běží na pozadí: okno zůstává použitelné a lišta dole ukazuje průběh. <strong>Zastavit</strong> přeruší aktuální úlohu. Co už bylo hotové, zůstává hotové a zapíše se do Protokolu; zbytku se program nedotkne.",
      "Pokud úloha trvá aspoň 20 sekund a okno mezitím není v popředí, program může po dokončení poslat systémové oznámení. Oznámení se zapíná v Nastavení (ve výchozím stavu je vypnuté).",
      "Vpravo nahoře v každé sekci s poli jsou <strong>Předvolby</strong>: <strong>Uložit...</strong> si zapamatuje hodnoty sekce pod názvem, výběr názvu z nabídky je vrátí zpět, <strong>Odebrat</strong> smaže zvolenou předvolbu."
@@ -595,7 +616,7 @@
    [
     "Duplikáty",
     [
-     "Najde duplicitní soubory a nechá vám jedinou kopii. Zvolte <strong>Režim</strong> a stiskněte <strong>Hledat</strong>: v každé skupině je zeleně soubor, který zůstane, ostatní jsou zaškrtnuté.",
+     "Najde duplicitní soubory a nechá vám jedinou kopii. Zvolte <strong>Režim</strong> a stiskněte <strong>Spustit hledání</strong>: v každé skupině je zeleně soubor, který zůstane, ostatní jsou zaškrtnuté.",
      [
       "<strong>identický obsah (jisté)</strong>: soubory shodné bajt po bajtu, i s různými názvy. Prázdné soubory (0 bajtů) se neberou v úvahu.",
       "<strong>podobný název: x (1), x_compressed</strong>: kopie jako „x (1).pdf“ nebo „x_compressed.pdf“ vedle „x.pdf“. Kopie s jiným obsahem se nahlásí a zůstanou nedotčené.",
@@ -633,7 +654,7 @@
       "<strong>soubory změněné mezi dvěma daty</strong>: soubory změněné mezi <strong>od</strong> a <strong>do</strong> (den/měsíc/rok, oba konce včetně);",
       "<strong>prázdné složky</strong>: prázdné složky, včetně těch, které obsahují jen další prázdné složky."
      ],
-     "Stiskněte <strong>Náhled</strong>: všechny řádky přijdou zaškrtnuté; odškrtněte, co si chcete ponechat. Potom <strong>Zaškrtnuté do Koše</strong> (lze obnovit z Protokolu) nebo <strong>Smazat navždy zaškrtnuté</strong> (nelze obnovit). Složka, která mezitím přestala být prázdná, se přeskočí."
+     "Stiskněte <strong>Spustit hledání</strong>: všechny řádky přijdou zaškrtnuté; odškrtněte, co si chcete ponechat. Potom <strong>Zaškrtnuté do Koše</strong> (lze obnovit z Protokolu) nebo <strong>Smazat navždy zaškrtnuté</strong> (nelze obnovit). Složka, která mezitím přestala být prázdná, se přeskočí."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Zkontroluje, že soubory nejsou poškozené ani useknuté: PDF, EPUB, CBZ a ZIP, MOBI, AZW a AZW3, obrázky JPG, PNG, GIF a BMP. <strong>jen přípony</strong> omezí kontrolu na tyto typy.",
      "Běžná kontrola se dívá na začátek a konec souboru a na index archivů. <strong>důkladně (čte vše, pomalu)</strong> přečte vše: ověří obsah archivů a dekóduje obrázky.",
-     "Stiskněte <strong>Zkontrolovat</strong>: soubory s problémem se zobrazí červeně, s důvodem. Žádný není zaškrtnutý: o odebrání rozhodnete sami pomocí <strong>Zaškrtnuté do Koše</strong> nebo <strong>Smazat navždy zaškrtnuté</strong>. Soubor, který program nedokáže zkontrolovat (neznámý formát, šifrované PDF, soubor zamčený jiným programem), se nikdy neoznačí jako poškozený."
+     "Stiskněte <strong>Spustit hledání</strong>: soubory s problémem se zobrazí červeně, s důvodem. Žádný není zaškrtnutý: o odebrání rozhodnete sami pomocí <strong>Zaškrtnuté do Koše</strong> nebo <strong>Smazat navždy zaškrtnuté</strong>. Soubor, který program nedokáže zkontrolovat (neznámý formát, šifrované PDF, soubor zamčený jiným programem), se nikdy neoznačí jako poškozený."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematické názvy",
     [
      "Najde názvy, které dělají potíže, hlavně ve Windows a s jinými programy: příliš dlouhá cesta (260 znaků nebo víc), název končící tečkou nebo mezerou, znak nepovolený ve Windows, vyhrazený název Windows, prázdný soubor (0 bajtů, s volbou <strong>i prázdné soubory (0 bajtů)</strong>), odkaz, který nikam nevede.",
-     "Stiskněte <strong>Hledat</strong>, potom <strong>Opravit zaškrtnuté</strong>:",
+     "Stiskněte <strong>Spustit hledání</strong>, potom <strong>Opravit zaškrtnuté</strong>:",
      [
       "zakázané znaky se změní na „_“, tečky a mezery na konci se odstraní, vyhrazený název se změní na „_NÁZEV“;",
       "prázdné soubory jdou do Koše: jejich řádky na začátku nejsou zaškrtnuté, zaškrtnete je sami;",
@@ -711,14 +732,14 @@
    [
     "Místo",
     [
-     "Ukáže, kam se ztrácí místo. <strong>Změřit</strong> spočítá velikost každé podsložky (volné soubory v samotné složce jsou položka „(soubory zde)“) a nakreslí mapu z bloků, s většími bloky pro těžší složky. Dvojklik na blok přejde do této podsložky, <strong>Nadřazená složka</strong> se vrátí o úroveň výš.",
+     "Ukáže, kam se ztrácí místo. <strong>Spustit hledání</strong> spočítá velikost každé podsložky (volné soubory v samotné složce jsou položka „(soubory zde)“) a nakreslí mapu z bloků, s většími bloky pro těžší složky. Dvojklik na blok přejde do této podsložky, <strong>Nadřazená složka</strong> se vrátí o úroveň výš.",
      "Pod tabulkou složek je 100 největších souborů. Zaškrtnout lze jen tyto (na začátku není zaškrtnutý žádný), abyste je poslali do Koše pomocí <strong>Zaškrtnuté soubory do Koše</strong> (lze je obnovit z Protokolu) nebo je odebrali pomocí <strong>Smazat navždy zaškrtnuté</strong>. Ve Windows nemůže velmi dlouhá cesta (259 znaků nebo víc) jít do Koše."
     ]
    ],
    [
     "Disk",
     [
-     "Analyzuje celý disk nebo složku, soubor po souboru. Nahoře je dlaždice pro každý disk počítače s volným místem a pruhem obsazeného místa: kliknutí na dlaždici analyzuje celý ten disk. Pro jednu složku ji napište do pole <strong>Složka</strong> a stiskněte <strong>Analyzovat</strong>. Čtení používá několik procesorů najednou: na disku s miliony souborů to trvá několik desítek sekund. <strong>Zastavit</strong> ho přeruší a velikosti pak počítají jen to, co už bylo přečteno.",
+     "Analyzuje celý disk nebo složku, soubor po souboru. Nahoře je dlaždice pro každý disk počítače s volným místem a pruhem obsazeného místa: kliknutí na dlaždici analyzuje celý ten disk. Pro jednu složku ji napište do pole <strong>Složka</strong> a stiskněte <strong>Spustit hledání</strong>. Čtení používá několik procesorů najednou: na disku s miliony souborů to trvá několik desítek sekund. <strong>Zastavit</strong> ho přeruší a velikosti pak počítají jen to, co už bylo přečteno.",
      "Mapa z dlaždic ukazuje každý soubor jako obdélník tak velký, jak velký je soubor, obarvený podle přípony; složky se otevírají uvnitř, dokud je místo je nakreslit. Po najetí na blok se zobrazí cesta a velikost. Kliknutí vybere položku, dvojklik vstoupí do složky; cesta nad mapou a <strong>Nadřazená složka</strong> vedou zpět.",
      "Pod mapou jsou tři seznamy:",
      [
@@ -734,7 +755,7 @@
    [
     "Analýza",
     [
-     "Ukáže, co ve složce zabírá místo: pro každou příponu, kolik je souborů a kolik váží, od nejtěžších, a potom 50 největších souborů. Stiskněte <strong>Analyzovat</strong>. Jen čte: nedotkne se žádného souboru.",
+     "Ukáže, co ve složce zabírá místo: pro každou příponu, kolik je souborů a kolik váží, od nejtěžších, a potom 50 největších souborů. Stiskněte <strong>Spustit hledání</strong>. Jen čte: nedotkne se žádného souboru.",
      "<strong>Exportovat CSV</strong> uloží výsledek do souboru CSV (navržený název analysis_YYYYMMDD.csv), který otevřete v tabulkovém procesoru."
     ]
    ],
@@ -756,7 +777,7 @@
     "Expirace",
     [
      "Pravidlo říká: v této složce soubory starší než tolik dnů jdou do Koše. Můžeš ho omezit na některé přípony. Počítá se novější z data vytvoření a změny, takže právě stažený soubor nikdy nepropadne hned.",
-     "<strong>Zobrazit, co propadlo</strong> ukáže seznam a rozhodneš ty. S volbou <strong>každý den sama</strong> pravidlo běží jednou denně, dokud je Master Organizer otevřený, i v oznamovací oblasti; když najde víc než 500 souborů, zastaví se a počká na tebe. Lze vrátit zpět z Protokolu. Z příkazového řádku: <code>organizer scadenze</code>."
+     "<strong>Spustit hledání</strong> ukáže seznam a rozhodneš ty. S volbou <strong>každý den sama</strong> pravidlo běží jednou denně, dokud je Master Organizer otevřený, i v oznamovací oblasti; když najde víc než 500 souborů, zastaví se a počká na tebe. Lze vrátit zpět z Protokolu. Z příkazového řádku: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Hudební knihovna",
     [
-     "<strong>Zkontrolovat skladby</strong> vypíše ty, kterým chybí interpret, album, název, číslo stopy, rok nebo obal, a řekne, čím by je doplnila: ostatními skladbami ve složce, názvy souborů a, když necháš zaškrtnuto, MusicBrainz a Cover Art Archive (dostanou interpreta, album a tvou IP adresu). <strong>Doplnit zaškrtnuté</strong> vyplní jen prázdná pole.",
+     "<strong>Spustit hledání</strong> vypíše ty, kterým chybí interpret, album, název, číslo stopy, rok nebo obal, a řekne, čím by je doplnila: ostatními skladbami ve složce, názvy souborů a, když necháš zaškrtnuto, MusicBrainz a Cover Art Archive (dostanou interpreta, album a tvou IP adresu). <strong>Doplnit zaškrtnuté</strong> vyplní jen prázdná pole.",
      "<strong>Uspořádat podle interpreta a alba...</strong> ukáže, kam by skladby šly, a když řekneš ano, přesune je do složek Interpret/Album. Vše lze vrátit zpět z Protokolu."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Převést videa",
     [
-     "Převádí videa pomocí FFmpeg. Nahoře v sekci je stav FFmpeg: pokud chybí, <strong>Nainstalovat FFmpeg</strong> ho stáhne a nainstaluje pro Master Organizer (viz Externí programy). Zvolte složku, stiskněte <strong>Najít videa</strong>, zaškrtněte soubory, potom <strong>Převést zaškrtnuté</strong>. <strong>Náhled</strong> ukáže snímek, <strong>Otevřít</strong> otevře video v systémovém přehrávači, <strong>Info</strong> ukáže stopy, kodeky, datový tok a jazyky, připravené ke zkopírování.",
+     "Převádí videa pomocí FFmpeg. Nahoře v sekci je stav FFmpeg: pokud chybí, <strong>Nainstalovat FFmpeg</strong> ho stáhne a nainstaluje pro Master Organizer (viz Externí programy). Zvolte složku, stiskněte <strong>Spustit hledání</strong>, zaškrtněte soubory, potom <strong>Převést zaškrtnuté</strong>. <strong>Náhled</strong> ukáže snímek, <strong>Otevřít</strong> otevře video v systémovém přehrávači, <strong>Info</strong> ukáže stopy, kodeky, datový tok a jazyky, připravené ke zkopírování.",
      "<strong>Formát</strong>:",
      [
       "MP4 (H.264): otevře se všude;",
@@ -918,7 +939,7 @@
    [
     "Programy",
     [
-     "Nainstaluje programy, které používáte, najednou, například na nově nastaveném počítači. Seznam napíšete jednou: <strong>Otevřít seznam</strong> otevře soubor se seznamem (a vytvoří ho, pokud chybí), <strong>Znovu načíst</strong> ho přečte znovu. Na začátku je seznam prázdný.",
+     "Nainstaluje programy, které používáte, najednou, například na nově nastaveném počítači. Seznam napíšete jednou: <strong>Otevřít seznam</strong> otevře soubor se seznamem (a vytvoří ho, pokud chybí), <strong>Spustit hledání</strong> ho přečte znovu. Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; <strong>Přidat programy z tohoto PC</strong> přidá ty, které jsou v počítači nainstalované.",
      [
       "Windows: používá se winget. Seznam je vedle programu a každá položka potřebuje id z wingetu, které najdete příkazem winget search a za ním název. Windows žádá o oprávnění správce jen jednou. Pokud winget chybí, program se ho pokusí nainstalovat od Microsoftu. Už nainstalované programy se přeskočí;",
       "Linux: apt (Ubuntu, Debian a odvozené), dnf (Fedora), zypper (openSUSE) nebo pacman (Arch a odvozené). Heslo se žádá pomocí pkexec, který musí být nainstalovaný;",
@@ -930,8 +951,8 @@
    [
     "Nainstalované programy",
     [
-     "Ukáže programy nainstalované v počítači se současnou a dostupnou verzí: pomocí winget ve Windows, apt, dnf, zypper nebo pacman v Linuxu (u apt jen ručně nainstalované balíčky), Homebrew na Macu. Kontrola se spustí sama při prvním otevření sekce; <strong>Zkontrolovat aktualizace</strong> ji spustí znovu.",
-     "<strong>Hledat</strong> filtruje podle názvu nebo id, <strong>Jen s aktualizacemi</strong> skryje ostatní. <strong>Aktualizovat zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovat vše</strong> aktualizuje vše, co má novou verzi. Ve Windows se aktualizace otevře v samostatném okně. Na konci se seznam načte znovu.",
+     "Ukáže programy nainstalované v počítači se současnou a dostupnou verzí: pomocí winget ve Windows, apt, dnf, zypper nebo pacman v Linuxu (u apt jen ručně nainstalované balíčky), Homebrew na Macu. Seznam načtete tlačítkem <strong>Spustit hledání</strong>. Červená: důležitá aktualizace (zabezpečení nebo nová hlavní verze). Oranžová: neaktualizováno déle než 6 měsíců.",
+     "<strong>Hledat</strong> filtruje podle názvu nebo id, <strong>Jen s aktualizacemi</strong> skryje ostatní. <strong>Aktualizovat zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovat vše</strong> aktualizuje vše, co má novou verzi. S winget a Homebrew proběhne aktualizace bez zvláštního okna, s ukazatelem průběhu na každém řádku. «Zastavit» okamžitě zruší stahování; zahájená instalace se dokončí a ostatní se přeskočí. Na konci se seznam načte znovu.",
      "<strong>Odinstalovat zaškrtnuté</strong> odebere z počítače zaškrtnuté programy, i ty bez aktualizací, po otázce s jejich seznamem. Ve Windows se odinstalace otevře v samostatném okně a některé programy kladou vlastní otázky. V Linuxu s apt se nejprve provede zkouška naprázdno a otázka řekne i to, které další balíčky by zmizely, protože potřebují zaškrtnuté; pacman a Homebrew samy odmítnou, pokud je potřebuje jiný program.",
      "Řádek s novou verzí, ale nejistým id (winget ho někdy zkracuje) nelze zaškrtnout: aktualizuje se jen pomocí <strong>Aktualizovat vše</strong>."
     ]
@@ -947,13 +968,22 @@
     "Zdraví disků",
     [
      "<strong>Rychlá kontrola</strong> se disků zeptá, jestli jsou v pořádku. <strong>Úplná kontrola</strong> přidá teplotu, opotřebení, hodiny provozu a chyby, a proto systém žádá o oprávnění správce. Pokud je disk v ohrožení, hned zkopíruj důležité soubory jinam.",
+     "Teplotu, hodiny provozu a chyby lze přečíst i bez oprávnění správce, pokud je disk poskytuje.",
      "V Linuxu a macOS je potřeba smartmontools, který sekce nainstaluje. Některé disky USB o sobě nic neříkají. Z příkazového řádku: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Monitor hardwaru",
+    [
+     "Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše. Stisknutím „Spustit monitor“ zobrazíte živá data.",
+     "Widget na ploše: přetáhněte ho, kam chcete; zavře se jeho ×.",
+     "Teplotu procesoru zde nelze číst bez systémového ovladače."
     ]
    ],
    [
     "Dočasné soubory a mezipaměť",
     [
-     "<strong>Zobrazit, kolik zabírají</strong> zváží dočasné soubory, mezipaměť prohlížečů a systému a u každé řekne, co se stane po jejím odstranění. <strong>Vyčistit zaškrtnuté</strong> je smaže navždy, bez průchodu Košem. Čerstvé soubory a ty, které se používají, zůstanou; dokumenty, hesla, historie a oblíbené se nemění."
+     "<strong>Spustit hledání</strong> zváží dočasné soubory, mezipaměť prohlížečů a systému a u každé řekne, co se stane po jejím odstranění. <strong>Vyčistit zaškrtnuté</strong> je smaže navždy, bez průchodu Košem. Čerstvé soubory a ty, které se používají, zůstanou; dokumenty, hesla, historie a oblíbené se nemění."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Stěhování PC",
     [
+     "<strong>Spustit hledání</strong> ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.",
      "Na starém počítači stiskni <strong>Uložit seznam programů...</strong> a zkopíruj soubor na flashku. Na novém stiskni <strong>Otevřít seznam...</strong>: chybějící programy jsou zaškrtnuté, <strong>Nainstalovat zaškrtnuté</strong> je nainstaluje všechny přes winget, Homebrew nebo správce balíčků Linuxu.",
      "Programy nainstalované ručně, které správce nezná, se vypíšou zvlášť. Seznam platí mezi počítači se stejným správcem; obsahuje jen názvy a verze, ne data programů."
+    ]
+   ],
+   [
+    "Přesunout programy",
+    [
+     "Přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika, a vrátí ho zpět.",
+     "Stiskněte <strong>Spustit hledání</strong>, zaškrtněte programy, vyberte disk v <strong>Přesunout na</strong> a stiskněte <strong>Přesunout zaškrtnuté</strong>. <strong>Vrátit zpět</strong> je vrátí zpět. Program nejdřív zavřete a vyzkoušejte ho před vysypáním Koše.",
+     "Jen programy nainstalované pro vašeho uživatele, bez služeb a ovladačů. Vyloučeny jsou antiviry, VPN, anti-cheat, cloudová synchronizace a součásti Windows. Po aktualizaci se program může vrátit na původní disk. Vynechány jsou i prohlížeče, správci hesel a programy s vlastním aktualizátorem."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Při spuštění</strong>: <strong>pamatuje si poslední hodnoty každé sekce</strong> (ve výchozím stavu zapnuto) vrátí pole tak, jak byla při zavření; <strong>Zapomenout zapamatované hodnoty</strong> je smaže a ponechá předvolby a profily;",
       "<strong>Oznámení</strong>: <strong>upozornit, až skončí dlouhá úloha (když je okno na pozadí)</strong>, ve výchozím stavu vypnuto;",
       "<strong>Cloud</strong>: <strong>nečíst soubory pouze v cloudu (OneDrive, iCloud...): čtení je stáhne</strong>, ve výchozím stavu zapnuto (viz níže);",
-      "<strong>Verze</strong>: <strong>upozornit, když vyjde nová verze</strong> a <strong>Zkontrolovat hned</strong>;",
+      "<strong>Verze</strong>: <strong>upozornit, když vyjde nová verze</strong> a <strong>Zkontrolovat aktualizaci</strong>;",
       "<strong>Průzkumník</strong>, jen Windows: položka „Otevřít v Master Organizeru“ v nabídce složky (pravé tlačítko);",
       "<strong>Profily</strong>: <strong>Uložit všechny sekce jako profil...</strong> si zapamatuje pole všech sekcí najednou pod názvem; <strong>Načíst</strong> je vrátí, <strong>Smazat</strong> smaže zvolený profil."
      ],

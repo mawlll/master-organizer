@@ -25,7 +25,7 @@ fn misura_e_pulisce_solo_gli_spuntati() {
     };
     p.innesta("temporanei.posti", vec![posto("Primo", "a", true), posto("Secondo", "b", false)]);
     let mut h = banco::apri("Temporanei");
-    premi(&mut h, &t("Guarda quanto occupano"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Temporanei>(&mut h);
     assert_eq!(s.tab.len(), 2);

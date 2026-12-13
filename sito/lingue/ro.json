@@ -125,6 +125,10 @@
     "Temperatura, uzura, orele și erorile fiecărui disc, cu un verdict în cuvinte simple înainte să se defecteze."
    ],
    [
+    "Monitor hardware",
+    "Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop."
+   ],
+   [
     "Temporare și cache",
     "Cât ocupă fișierele temporare și cache-urile browserelor și curățarea celor pe care le alegi."
    ],
@@ -139,6 +143,10 @@
    [
     "Mutare PC",
     "Salvează lista programelor instalate și le pune la loc pe toate odată pe computerul nou."
+   ],
+   [
+    "Mută programe",
+    "Mută un program pe alt disc fără reinstalare, doar dacă se poate fără riscuri, și îl pune la loc."
    ],
    [
     "Fișa PC-ului",
@@ -241,6 +249,7 @@
   "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
   "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.",
   "d_github": "Sau: descarcă de pe GitHub",
+  "d_conto": "descărcări în total, toate versiunile (numărăm doar numărul, nimic despre cine descarcă)",
   "cap": [
    "Redenumire: opt fotografii cu nume dezordonate și, alături, noul nume al fiecăreia. Nimic nu se schimbă până nu confirmați.",
    "Disc: harta spațiului, cu un bloc pentru fiecare fișier pe măsura dimensiunii lui, iar dedesubt arborele dosarelor.",
@@ -295,6 +304,8 @@
    "Programe instalate: Arată programele de pe computer: actualizează-le pe cele cu versiune nouă sau dezinstalează-le pe cele pe care nu le folosești.",
    "Fișiere blocate: Spune ce program ține deschis un fișier care nu se lasă mutat sau șters și îi cere să se închidă.",
    "Mutare PC: Salvează lista programelor tale și le reinstalează pe toate odată pe computerul nou.",
+   "Mută programe: Mută un program pe alt disc fără reinstalare, doar dacă se poate fără riscuri, și îl pune la loc.",
+   "Monitor hardware: Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop.",
    "Jurnal: Lista cu tot ce a făcut Organizer cu fișierele tale, cu posibilitatea de a anula.",
    "Setări: Limbă, aspect, profiluri și notificări. Aici alegi și grafica: sticlă lichidă, culori și temă deschisă sau închisă."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Copiată"
  },
  "novita": {
+  "0.17.0": [
+   "Monitor hardware: Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop.",
+   "Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; <strong>Adaugă cele de pe acest PC</strong> le adaugă pe cele instalate pe calculator.",
+   "Mutare PC: <strong>Pornește căutarea</strong> arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.",
+   "Starea discurilor: Temperatura, orele și erorile se citesc și fără drepturi de administrator, când discul le oferă.",
+   "Secțiune nouă Mută programe (Windows): mută un program pe alt disc fără reinstalare, doar când se poate fără riscuri.",
+   "Actualizări cu winget și Homebrew fără fereastra neagră: o bară la fiecare program și butonul Oprește.",
+   "Numele programelor devin roșii sau portocalii când actualizarea este importantă sau lipsește de luni de zile.",
+   "În Setări, butonul „Caută actualizare”; căutările pornesc doar cu „Pornește căutarea”, niciodată singure."
+  ],
   "0.16.0": [
    "Treisprezece secțiuni noi. Rețea: cât descarci și încarci acum, datele plăcilor de rețea, programele conectate și testul de viteză.",
    "Mutare PC: salvează lista programelor și le reinstalează pe computerul nou. Programe la pornire: ce pornește singur, de oprit și repornit.",
@@ -564,7 +585,7 @@
       "tragi un dosar peste fereastră (un fișier contează ca dosarul lui). Într-o secțiune dosarul merge la acea secțiune; din Acasă merge la toate secțiunile și se deschide prima, Redenumește;",
       "pe Windows, clic dreapta pe un dosar în Explorer și alegi „Deschide cu Master Organizer”, dacă ai activat opțiunea în Setări: fereastra se deschide direct pe acel dosar."
      ],
-     "Lucrul urmează mereu același tipar: întâi previzualizarea, apoi execuția. Butonul de previzualizare (<strong>Previzualizare</strong>, <strong>Caută</strong>, <strong>Verifică</strong> după secțiune) arată într-un tabel ce s-ar întâmpla cu fiecare fișier, fără să atingă nimic. Se execută doar ce rămâne bifat. Rândurile cu o problemă (nume deja ocupat, fișier care nu se poate citi) rămân blocate, iar coloana de note spune de ce. Înainte să acționeze, programul cere confirmare.",
+     "Lucrul urmează mereu același tipar: întâi previzualizarea, apoi execuția. Butonul de previzualizare (<strong>Previzualizare</strong>, <strong>Pornește căutarea</strong> după secțiune) arată într-un tabel ce s-ar întâmpla cu fiecare fișier, fără să atingă nimic. Se execută doar ce rămâne bifat. Rândurile cu o problemă (nume deja ocupat, fișier care nu se poate citi) rămân blocate, iar coloana de note spune de ce. Înainte să acționeze, programul cere confirmare.",
      "Lucrările rulează în fundal: fereastra rămâne utilizabilă, iar bara de jos arată progresul. <strong>Oprește</strong> întrerupe lucrarea în curs. Ce s-a făcut deja rămâne făcut și intră în Jurnal; restul nu este atins.",
      "Dacă o lucrare durează cel puțin 20 de secunde și între timp fereastra nu este în prim-plan, programul poate trimite o notificare de sistem când termină. Notificarea se activează din Setări (implicit este oprită).",
      "Sus în dreapta, în fiecare secțiune cu câmpuri, este <strong>Presetări</strong>: <strong>Salvează...</strong> ține minte valorile secțiunii sub un nume, alegerea unui nume din meniu le pune înapoi, <strong>Scoate</strong> îl șterge pe cel ales."
@@ -595,7 +616,7 @@
    [
     "Duplicate",
     [
-     "Găsește fișierele duplicate și îți lasă o singură copie. Alege <strong>Mod</strong> și apasă <strong>Caută</strong>: în fiecare grup fișierul verde este cel care rămâne, celelalte sunt bifate.",
+     "Găsește fișierele duplicate și îți lasă o singură copie. Alege <strong>Mod</strong> și apasă <strong>Pornește căutarea</strong>: în fiecare grup fișierul verde este cel care rămâne, celelalte sunt bifate.",
      [
       "<strong>conținut identic (sigur)</strong>: fișiere identice octet cu octet, chiar și cu nume diferite. Fișierele goale (0 octeți) nu sunt luate în calcul.",
       "<strong>nume asemănător: x (1), x_compressed</strong>: copii ca „x (1).pdf” sau „x_compressed.pdf” lângă „x.pdf”. Copiile cu conținut diferit sunt semnalate și nu sunt atinse.",
@@ -633,7 +654,7 @@
       "<strong>fișiere modificate între două date</strong>: fișierele modificate între <strong>de la</strong> și <strong>la</strong> (zi/lună/an, ambele capete incluse);",
       "<strong>dosare goale</strong>: dosarele goale, inclusiv cele care conțin doar alte dosare goale."
      ],
-     "Apasă <strong>Previzualizare</strong>: toate rândurile vin bifate; debifează ce vrei să păstrezi. Apoi <strong>Bifatele în Coșul de reciclare</strong> (se pot recupera din Jurnal) sau <strong>Șterge definitiv cele bifate</strong> (nu se mai pot recupera). Un dosar care între timp nu mai este gol este sărit."
+     "Apasă <strong>Pornește căutarea</strong>: toate rândurile vin bifate; debifează ce vrei să păstrezi. Apoi <strong>Bifatele în Coșul de reciclare</strong> (se pot recupera din Jurnal) sau <strong>Șterge definitiv cele bifate</strong> (nu se mai pot recupera). Un dosar care între timp nu mai este gol este sărit."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Verifică dacă fișierele nu sunt deteriorate sau trunchiate: PDF, EPUB, CBZ și ZIP, MOBI, AZW și AZW3, imagini JPG, PNG, GIF și BMP. <strong>doar extensii</strong> limitează verificarea la acele tipuri.",
      "Verificarea normală se uită la începutul și la sfârșitul fișierului și la indexul arhivelor. <strong>în profunzime (citește tot, lent)</strong> citește totul: verifică conținutul arhivelor și decodează imaginile.",
-     "Apasă <strong>Verifică</strong>: fișierele cu o problemă apar cu roșu, cu motivul. Niciunul nu este bifat: tu decizi ce elimini cu <strong>Bifatele în Coșul de reciclare</strong> sau <strong>Șterge definitiv cele bifate</strong>. Un fișier pe care programul nu îl poate verifica (format necunoscut, PDF criptat, fișier blocat de alt program) nu este marcat niciodată ca defect."
+     "Apasă <strong>Pornește căutarea</strong>: fișierele cu o problemă apar cu roșu, cu motivul. Niciunul nu este bifat: tu decizi ce elimini cu <strong>Bifatele în Coșul de reciclare</strong> sau <strong>Șterge definitiv cele bifate</strong>. Un fișier pe care programul nu îl poate verifica (format necunoscut, PDF criptat, fișier blocat de alt program) nu este marcat niciodată ca defect."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Nume problematice",
     [
      "Găsește numele care creează probleme, mai ales pe Windows și cu alte programe: cale prea lungă (260 de caractere sau mai mult), nume care se termină cu punct sau spațiu, caracter nepermis pe Windows, nume rezervat de Windows, fișier gol (0 octeți, cu <strong>și fișierele goale (0 octeți)</strong>), legătură care nu duce nicăieri.",
-     "Apasă <strong>Caută</strong>, apoi <strong>Rezolvă cele bifate</strong>:",
+     "Apasă <strong>Pornește căutarea</strong>, apoi <strong>Rezolvă cele bifate</strong>:",
      [
       "caracterele interzise devin „_”, punctele și spațiile de la final sunt scoase, un nume rezervat devine „_NUME”;",
       "fișierele goale merg în Coșul de reciclare: rândurile lor nu sunt bifate la început, le bifezi tu;",
@@ -711,14 +732,14 @@
    [
     "Spațiu",
     [
-     "Arată unde se duce spațiul. <strong>Măsoară</strong> calculează dimensiunea fiecărui subdosar (fișierele aflate direct în dosar sunt intrarea „(fișiere aici)”) și desenează o hartă cu blocuri, cu blocuri mai mari pentru dosarele mai grele. Dublu clic pe un bloc intră în acel subdosar, <strong>Dosar părinte</strong> urcă înapoi.",
+     "Arată unde se duce spațiul. <strong>Pornește căutarea</strong> calculează dimensiunea fiecărui subdosar (fișierele aflate direct în dosar sunt intrarea „(fișiere aici)”) și desenează o hartă cu blocuri, cu blocuri mai mari pentru dosarele mai grele. Dublu clic pe un bloc intră în acel subdosar, <strong>Dosar părinte</strong> urcă înapoi.",
      "Sub tabelul dosarelor sunt cele mai mari 100 de fișiere. Doar acestea pot fi bifate (la început niciunul nu este bifat), ca să le trimiți în Coșul de reciclare cu <strong>Fișierele bifate în Coșul de reciclare</strong> (se pot recupera din Jurnal) sau să le elimini cu <strong>Șterge definitiv cele bifate</strong>. Pe Windows o cale foarte lungă (259 de caractere sau mai mult) nu poate merge în Coșul de reciclare."
     ]
    ],
    [
     "Disc",
     [
-     "Analizează un disc întreg sau un dosar, fișier cu fișier. Sus este câte o casetă pentru fiecare disc al calculatorului, cu spațiul liber și o bară a spațiului ocupat: un clic pe casetă analizează tot discul respectiv. Pentru un singur dosar scrie-l în câmpul <strong>Dosar</strong> și apasă <strong>Analizează</strong>. Citirea folosește mai multe procesoare deodată: pe un disc cu milioane de fișiere durează câteva zeci de secunde. <strong>Oprește</strong> o întrerupe, iar dimensiunile socotesc atunci doar ce s-a citit deja.",
+     "Analizează un disc întreg sau un dosar, fișier cu fișier. Sus este câte o casetă pentru fiecare disc al calculatorului, cu spațiul liber și o bară a spațiului ocupat: un clic pe casetă analizează tot discul respectiv. Pentru un singur dosar scrie-l în câmpul <strong>Dosar</strong> și apasă <strong>Pornește căutarea</strong>. Citirea folosește mai multe procesoare deodată: pe un disc cu milioane de fișiere durează câteva zeci de secunde. <strong>Oprește</strong> o întrerupe, iar dimensiunile socotesc atunci doar ce s-a citit deja.",
      "Harta în blocuri arată fiecare fișier ca un dreptunghi cât de mare e fișierul, colorat după extensie; dosarele se deschid înăuntru, cât timp există loc să fie desenate. Trecând peste un bloc vezi calea și dimensiunea. Un clic alege elementul, un dublu clic intră în dosar; calea de deasupra hărții și <strong>Dosar părinte</strong> te duc înapoi.",
      "Sub hartă sunt trei liste:",
      [
@@ -734,7 +755,7 @@
    [
     "Analiză",
     [
-     "Arată ce ocupă spațiu într-un dosar: pentru fiecare extensie câte fișiere sunt și cât cântăresc, de la cea mai grea, apoi cele mai mari 50 de fișiere. Apasă <strong>Analizează</strong>. Este doar citire: nu atinge niciun fișier.",
+     "Arată ce ocupă spațiu într-un dosar: pentru fiecare extensie câte fișiere sunt și cât cântăresc, de la cea mai grea, apoi cele mai mari 50 de fișiere. Apasă <strong>Pornește căutarea</strong>. Este doar citire: nu atinge niciun fișier.",
      "<strong>Exportă CSV</strong> salvează rezultatul într-un fișier CSV (nume propus analysis_YYYYMMDD.csv), de deschis cu un program de calcul tabelar."
     ]
    ],
@@ -756,7 +777,7 @@
     "Expirări",
     [
      "O regulă spune: în acest dosar, fișierele mai vechi de un anumit număr de zile merg în Coșul de reciclare. O poți limita la anumite extensii. Contează cea mai recentă dată dintre creare și modificare, deci un fișier abia descărcat nu expiră niciodată imediat.",
-     "<strong>Vezi ce a expirat</strong> arată lista și decizi tu. Cu <strong>în fiecare zi singur</strong> regula rulează o dată pe zi cât timp Master Organizer este deschis, chiar și în zona de notificare; dacă găsește mai mult de 500 de fișiere, se oprește și te așteaptă. Se anulează din Jurnal. Din linia de comandă: <code>organizer scadenze</code>."
+     "<strong>Pornește căutarea</strong> arată lista și decizi tu. Cu <strong>în fiecare zi singur</strong> regula rulează o dată pe zi cât timp Master Organizer este deschis, chiar și în zona de notificare; dacă găsește mai mult de 500 de fișiere, se oprește și te așteaptă. Se anulează din Jurnal. Din linia de comandă: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Bibliotecă muzicală",
     [
-     "<strong>Verifică piesele</strong> listează piesele cărora le lipsesc artistul, albumul, titlul, numărul piesei, anul sau coperta și spune cu ce le-ar completa: celelalte piese din dosar, numele fișierelor și, dacă lași bifa, MusicBrainz și Cover Art Archive (primesc artistul, albumul și adresa ta IP). <strong>Completează cele bifate</strong> umple doar câmpurile goale.",
+     "<strong>Pornește căutarea</strong> listează piesele cărora le lipsesc artistul, albumul, titlul, numărul piesei, anul sau coperta și spune cu ce le-ar completa: celelalte piese din dosar, numele fișierelor și, dacă lași bifa, MusicBrainz și Cover Art Archive (primesc artistul, albumul și adresa ta IP). <strong>Completează cele bifate</strong> umple doar câmpurile goale.",
      "<strong>Reorganizează după artist și album...</strong> arată unde ar merge piesele și, dacă spui da, le mută în dosare Artist/Album. Totul se anulează din Jurnal."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Convertește video",
     [
-     "Convertește videoclipuri cu FFmpeg. Sus în secțiune este starea FFmpeg: dacă lipsește, <strong>Instalează FFmpeg</strong> îl descarcă și îl instalează pentru Master Organizer (vezi Programe externe). Alege dosarul, apasă <strong>Caută video</strong>, bifează fișierele, apoi <strong>Convertește cele bifate</strong>. <strong>Previzualizare</strong> arată un cadru, <strong>Deschide</strong> deschide videoclipul în playerul sistemului, <strong>Info</strong> arată pistele, codecurile, rata de biți și limbile, gata de copiat.",
+     "Convertește videoclipuri cu FFmpeg. Sus în secțiune este starea FFmpeg: dacă lipsește, <strong>Instalează FFmpeg</strong> îl descarcă și îl instalează pentru Master Organizer (vezi Programe externe). Alege dosarul, apasă <strong>Pornește căutarea</strong>, bifează fișierele, apoi <strong>Convertește cele bifate</strong>. <strong>Previzualizare</strong> arată un cadru, <strong>Deschide</strong> deschide videoclipul în playerul sistemului, <strong>Info</strong> arată pistele, codecurile, rata de biți și limbile, gata de copiat.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): se deschide oriunde;",
@@ -918,7 +939,7 @@
    [
     "Programe",
     [
-     "Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Reîncarcă</strong> îl citește din nou. La început lista este goală.",
+     "Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Pornește căutarea</strong> îl citește din nou. La început conține vreo douăzeci de programe obișnuite, niciunul bifat; <strong>Adaugă cele de pe acest PC</strong> le adaugă pe cele instalate pe calculator.",
      [
       "Windows: se folosește winget. Lista stă lângă program și fiecare intrare are nevoie de id-ul winget, pe care îl găsești cu comanda winget search urmată de nume. Windows cere drepturi de administrator o singură dată. Dacă winget lipsește, programul încearcă să-l instaleze de la Microsoft. Programele deja instalate sunt sărite;",
       "Linux: apt (Ubuntu, Debian și derivate), dnf (Fedora), zypper (openSUSE) sau pacman (Arch și derivate). Parola este cerută cu pkexec, care trebuie să fie instalat;",
@@ -930,8 +951,8 @@
    [
     "Programe instalate",
     [
-     "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt, dnf, zypper sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Verificarea pornește singură prima dată când deschizi secțiunea; <strong>Verifică actualizările</strong> o rulează din nou.",
-     "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Pe Windows actualizarea se deschide într-o fereastră separată. La final lista este citită din nou.",
+     "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt, dnf, zypper sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Apasă <strong>Pornește căutarea</strong> pentru a citi lista. Roșu: actualizare importantă (securitate sau versiune majoră nouă). Portocaliu: neactualizat de peste 6 luni.",
+     "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Cu winget și Homebrew actualizarea se face fără fereastră separată, cu o bară de progres pe fiecare rând. «Oprește» anulează imediat descărcarea; o instalare începută se termină, iar celelalte sunt sărite. La final lista este citită din nou.",
      "<strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.",
      "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>."
     ]
@@ -947,13 +968,22 @@
     "Starea discurilor",
     [
      "<strong>Verificare rapidă</strong> întreabă discurile dacă sunt în regulă. <strong>Verificare completă</strong> adaugă temperatura, uzura, orele și erorile, iar pentru asta sistemul cere permisiunea administratorului. Dacă un disc este în pericol, copiază imediat în altă parte fișierele importante.",
+     "Temperatura, orele și erorile se citesc și fără drepturi de administrator, când discul le oferă.",
      "Pe Linux și macOS este nevoie de smartmontools, pe care secțiunea îl instalează. Unele discuri USB nu spun nimic despre ele. Din linia de comandă: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Monitor hardware",
+    [
+     "Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop. Apasă „Pornește monitorul” pentru date în timp real.",
+     "Widget pe desktop: trage-l unde vrei; se închide din × -ul lui.",
+     "Temperatura procesorului nu se poate citi aici fără un driver de sistem."
     ]
    ],
    [
     "Temporare și cache",
     [
-     "<strong>Vezi cât ocupă</strong> măsoară fișierele temporare, cache-urile browserelor și cele ale sistemului și pentru fiecare spune ce se întâmplă dacă o ștergi. <strong>Curăță cele bifate</strong> le șterge definitiv, fără să treacă prin Coșul de reciclare. Fișierele recente și cele în uz rămân; documentele, parolele, istoricul și favoritele nu se ating."
+     "<strong>Pornește căutarea</strong> măsoară fișierele temporare, cache-urile browserelor și cele ale sistemului și pentru fiecare spune ce se întâmplă dacă o ștergi. <strong>Curăță cele bifate</strong> le șterge definitiv, fără să treacă prin Coșul de reciclare. Fișierele recente și cele în uz rămân; documentele, parolele, istoricul și favoritele nu se ating."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Mutare PC",
     [
+     "<strong>Pornește căutarea</strong> arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.",
      "Pe computerul vechi apasă <strong>Salvează lista programelor...</strong> și copiază fișierul pe un stick USB. Pe cel nou apasă <strong>Deschide o listă...</strong>: programele care lipsesc sunt bifate, <strong>Instalează cele bifate</strong> le instalează pe toate cu winget, Homebrew sau managerul de pachete Linux.",
      "Programele instalate manual, necunoscute managerului de pachete, sunt listate separat. Lista este valabilă între computere cu același manager de pachete; conține doar nume și versiuni, nu datele programelor."
+    ]
+   ],
+   [
+    "Mută programe",
+    [
+     "Mută un program pe alt disc fără reinstalare, doar dacă se poate fără riscuri, și îl pune la loc.",
+     "Apasă <strong>Pornește căutarea</strong>, bifează programele, alege discul în <strong>Mută pe</strong> și apasă <strong>Mută cele bifate</strong>. <strong>Pune la loc</strong> le aduce înapoi. Închide mai întâi programul și încearcă-l înainte de a goli Coșul.",
+     "Doar programe instalate pentru utilizatorul tău, fără servicii sau drivere. Sunt excluse antivirusul, VPN, anti-cheat, sincronizarea în cloud și componentele Windows. După o actualizare un program poate reveni pe discul anterior. Rămân în afară și browserele, managerii de parole și programele cu actualizator propriu."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>La pornire</strong>: <strong>ține minte ultimele valori ale fiecărei secțiuni</strong> (activată implicit) pune câmpurile înapoi cum erau la închidere; <strong>Uită valorile reținute</strong> le șterge, păstrând presetările și profilurile;",
       "<strong>Notificări</strong>: <strong>notifică la terminarea unei lucrări lungi (cu fereastra în fundal)</strong>, oprită implicit;",
       "<strong>Cloud</strong>: <strong>nu citi fișierele doar în cloud (OneDrive, iCloud...): citirea le descarcă</strong>, activată implicit (vezi mai jos);",
-      "<strong>Versiune</strong>: <strong>avertizează când iese o versiune nouă</strong> și <strong>Verifică acum</strong>;",
+      "<strong>Versiune</strong>: <strong>avertizează când iese o versiune nouă</strong> și <strong>Caută actualizare</strong>;",
       "<strong>Explorator de fișiere</strong>, doar pe Windows: intrarea „Deschide cu Master Organizer” în meniul dosarelor (clic dreapta);",
       "<strong>Profiluri</strong>: <strong>Salvează toate secțiunile ca profil...</strong> ține minte câmpurile tuturor secțiunilor împreună sub un nume; <strong>Încarcă</strong> le pune înapoi, <strong>Șterge</strong> șterge profilul ales."
      ],

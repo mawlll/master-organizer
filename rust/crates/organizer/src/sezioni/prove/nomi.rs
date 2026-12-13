@@ -18,7 +18,7 @@ fn trova_rinomina_e_cestina_i_vuoti() {
     p.file("buono.txt", "ok");
     let mut h = banco::apri("Nomi");
     banco::sezione::<Nomi>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Cerca"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Nomi>(&mut h);
     assert_eq!(s.tab.len(), 2);

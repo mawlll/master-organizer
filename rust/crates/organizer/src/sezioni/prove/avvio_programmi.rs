@@ -26,6 +26,10 @@ fn spegne_solo_gli_spuntati_accesi() {
     );
     let mut h = banco::apri("AvvioProgrammi");
     aspetta(&mut h);
+    // aprire la sezione non legge niente
+    assert_eq!(banco::sezione::<AvvioProgrammi>(&mut h).tab.len(), 0);
+    premi(&mut h, &t("Avvia ricerca"));
+    aspetta(&mut h);
     let s = banco::sezione::<AvvioProgrammi>(&mut h);
     assert_eq!(s.tab.len(), 3);
     assert!(s.tab.righe.iter().all(|r| !r.attivo && r.bloccato == (r.ogg.nome == "Tre")));

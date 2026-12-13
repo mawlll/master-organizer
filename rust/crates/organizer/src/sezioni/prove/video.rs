@@ -56,7 +56,7 @@ fn senza_ffmpeg_cerca_i_video_e_chiede_di_installarlo() {
     assert_eq!(sezione(&mut h).ff, Some(Stato::Mancante));
     assert!(sezione(&mut h).riga_stato().contains(&t("FFmpeg non è installato: serve per convertire i video.")));
     sezione(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Cerca video"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = sezione(&mut h);
     assert_eq!(s.tab.righe.iter().map(|r| r.ogg.clone()).collect::<Vec<_>>(), [a, b]);
@@ -202,7 +202,7 @@ fn converte_e_tiene_o_cestina_gli_originali() {
     assert!(matches!(sezione(&mut h).ff, Some(Stato::Sistema { .. })));
     sezione(&mut h).campi.metti_testo("cartella", &video.display().to_string());
     sezione(&mut h).campi.metti_spunta("sotto", false);
-    premi(&mut h, &t("Cerca video"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     premi(&mut h, &t("Converti gli spuntati"));
     let m = banco::messaggio(&mut h);
@@ -245,7 +245,7 @@ fn converte_e_tiene_o_cestina_gli_originali() {
     let mp3 = FORMATI.iter().position(|(f, _)| *f == Formato::Mp3).unwrap();
     sezione(&mut h).campi.metti_indice("formato", mp3);
     sezione(&mut h).campi.metti_testo("arrivo", "");
-    premi(&mut h, &t("Cerca video"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     premi(&mut h, &t("Converti gli spuntati"));
     let m = banco::messaggio(&mut h);
@@ -284,13 +284,13 @@ fn audio_separato_dal_video_e_i_video_non_vanno_al_cestino() {
     assert!(!sezione(&mut h).audio);
     let a = audio(&mut h);
     a.campi.metti_testo("cartella", &p.d.join("musica").display().to_string());
-    premi(&mut h, &t("Cerca audio"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     assert_eq!(audio(&mut h).tab.righe.iter().map(|r| r.ogg.clone()).collect::<Vec<_>>(), std::slice::from_ref(&brano));
     assert_eq!(banco::stato(&mut h).trim_end(), tf("{0} file trovati.", &[&1]));
     // «anche l'audio dei video»: il film entra nell'elenco
     audio(&mut h).campi.metti_spunta("dai_video", true);
-    premi(&mut h, &t("Cerca audio"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     assert_eq!(audio(&mut h).tab.righe.len(), 2);
     // FLAC -> MP3 con gli originali al Cestino: il brano si, il film mai
@@ -365,7 +365,7 @@ fn scheda_volume_anteprima_e_apri() {
     assert!(n[0].contains(&t("Nessuna scheda video adatta: convertiti col processore.")));
     // anteprima e apri: prima serve una riga scelta
     sezione(&mut h).campi.metti_testo("cartella", &p.d.join("v").display().to_string());
-    premi(&mut h, &t("Cerca video"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     premi(&mut h, &t("Anteprima"));
     let m = banco::messaggio(&mut h);
@@ -434,7 +434,7 @@ fn dischi_info_cd_e_masterizza() {
     // dal DVD: un titolo solo per i quattro VOB
     sezione(&mut h).campi.metti_indice("formato", 0);
     sezione(&mut h).campi.metti_testo("cartella", &p.d.join("d").display().to_string());
-    premi(&mut h, &t("Cerca video"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let righe: Vec<String> = sezione(&mut h).tab.righe.iter().map(|r| r.ogg.file_name().unwrap().to_string_lossy().into_owned()).collect();
     assert_eq!(righe, ["VTS_01_1.VOB"]);

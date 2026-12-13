@@ -68,6 +68,7 @@ impl Temporanei {
                 },
             );
         });
+        f.segna_irreversibile();
     }
 }
 
@@ -89,7 +90,7 @@ impl Scheda for Temporanei {
             .wrap(),
         );
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Guarda quanto occupano", "Pulisci gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Pulisci gli spuntati"], true) {
             Some(0) => self.misura(f),
             Some(1) => self.pulisci(f),
             _ => {}

@@ -83,17 +83,11 @@ impl Scheda for AvvioProgrammi {
         "AvvioProgrammi"
     }
 
-    fn mostrata(&mut self, f: &mut Finestra) {
-        if !self.letto && !f.occupato() {
-            self.leggi(f);
-        }
-    }
-
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         ui.label(RichText::new(t("Spegnere non disinstalla niente: la voce resta e si riaccende quando vuoi.")).color(p.muto));
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Rileggi", "Accendi gli spuntati", "Spegni gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Accendi gli spuntati", "Spegni gli spuntati"], true) {
             Some(0) => self.leggi(f),
             Some(1) => self.cambia(true, f),
             Some(2) => self.cambia(false, f),

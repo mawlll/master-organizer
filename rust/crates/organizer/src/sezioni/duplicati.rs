@@ -322,6 +322,9 @@ impl Duplicati {
                 },
             );
         });
+        if per_sempre {
+            f.segna_irreversibile();
+        }
     }
 
     fn disegna_affiancate(&mut self, ui: &mut Ui, f: &Finestra) {
@@ -408,7 +411,7 @@ impl Scheda for Duplicati {
         });
         ui.add_space(6.0);
         let voci = [
-            "Cerca",
+            "Avvia ricerca",
             "Tieni il selezionato",
             "Vedi le foto del gruppo",
             "Cestina gli spuntati",

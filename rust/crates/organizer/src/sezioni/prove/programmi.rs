@@ -73,11 +73,26 @@ fn elenco_iniziale_accanto_all_exe() {
     let iniziale = p.d.join("exe/programs.json");
     assert!(iniziale.is_file());
     assert_eq!(std::fs::read(&iniziale).unwrap(), PROGRAMMI_JSON);
-    assert!(s.tab.is_empty()); // l'elenco di partenza e' vuoto: lo riempie l'utente
-    assert_eq!(
-        banco::stato(&mut h).trim_end(),
-        t("Elenco vuoto: 'Apri elenco' e aggiungi i programmi (id da 'winget search').")
-    );
+    // l'elenco di partenza: programmi comuni, nessuno spuntato
+    assert!(s.tab.len() >= 15);
+    assert!(s.tab.righe.iter().all(|r| !r.attivo));
+}
+
+#[test]
+fn il_vecchio_elenco_vuoto_riceve_quello_di_partenza_e_uno_toccato_resta() {
+    let p = Prova::nuova();
+    p.file("exe/programs.json", "{\r\n  \"programmi\": [\r\n  ]\r\n}\r\n");
+    let mut h = winget(&p);
+    assert!(banco::sezione::<Programmi>(&mut h).tab.len() >= 15);
+    let mut mio: Value = serde_json::from_str(r#"{"programmi": [], "nota": "mia"}"#).unwrap();
+    assert!(!mai_toccato(&p.file("mio.json", &mio.to_string())));
+    let voce = |id: &str| trasloco::Programma { nome: id.into(), id: id.into(), versione: "1".into() };
+    let programmi = [voce("Git.Git"), voce("9NBLGGH4NNS1")];
+    assert_eq!(unisci(&mut mio, "winget", &programmi), Some(2));
+    assert_eq!(unisci(&mut mio, "winget", &programmi), Some(0));
+    assert_eq!(mio["programmi"][1]["fonte"], "msstore");
+    assert_eq!(unisci(&mut serde_json::json!({"programma": []}), "winget", &programmi), None);
+    assert_eq!(mio["nota"], "mia");
 }
 
 #[test]
@@ -90,7 +105,7 @@ fn winget_prova_e_installa_nella_finestra_nera() {
         r#"{"programmi": [{"id": "Git.Git", "nome": "Git"}, {"nome": "senza id"}, {"id": "VideoLAN.VLC"}]}"#,
     );
     banco::sezione::<Programmi>(&mut h).campi.metti_testo("elenco", &lista.display().to_string());
-    premi(&mut h, &t("Ricarica"));
+    premi(&mut h, &t("Avvia ricerca"));
     let s = banco::sezione::<Programmi>(&mut h);
     assert_eq!(s.tab.len(), 2);
     assert_eq!(s.tab.righe[0].valori, ["Git", "Git.Git", "winget"]);
@@ -146,14 +161,24 @@ fn winget_cerca_e_aggiorna_gli_spuntati() {
     assert_eq!(s.tab.righe[0].valori[2], "2.40 \u{2192} 2.41");
     assert_eq!(s.tab.spuntati(), 0); // niente spuntato: decide l'utente
     s.tab.inverti(0);
+    let corsi: Arc<Mutex<Vec<String>>> = Arc::default();
+    let c = corsi.clone();
+    let finto: organizer_core::aggiorna::coda::Finto = Arc::new(move |cmd, _| {
+        c.lock().unwrap().push(cmd.join(" "));
+        Ok(1)
+    });
+    p.innesta("aggiorna.coda", finto);
     premi(&mut h, &t("Aggiorna gli spuntati"));
     banco::si(&mut h);
-    let nere = nere.lock().unwrap();
-    assert_eq!(nere.len(), 1);
-    assert_eq!(nere[0][..2], ["cmd.exe", "/k"]);
-    assert!(nere[0][2].contains("winget upgrade --id Git.Git --exact"));
+    aspetta(&mut h); // la coda
+    aspetta(&mut h); // gli aggiornamenti riletti
+    assert_eq!(corsi.lock().unwrap().len(), 1);
+    assert!(corsi.lock().unwrap()[0].starts_with("winget upgrade --id Git.Git --exact"));
+    // non riuscito: resta in elenco, e lo dice sulla sua riga
+    let s = banco::sezione::<Programmi>(&mut h);
+    assert_eq!(s.tab.righe[0].passo, Some(organizer_core::aggiorna::coda::Passo::Fallito(1)));
+    assert!(nere.lock().unwrap().is_empty());
     // «Installa» da una vista di aggiornamenti torna all'elenco
-    drop(nere);
     premi(&mut h, &t("Installa gli spuntati"));
     assert_eq!(banco::sezione::<Programmi>(&mut h).vista, Vista::Elenco);
 }
@@ -181,7 +206,7 @@ fn apt_controlla_installa_e_dice_cosa_manca() {
     .unwrap();
     let mut h = winget(&p);
     apt(&mut h);
-    premi(&mut h, &t("Ricarica"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Programmi>(&mut h);
     assert_eq!(s.tab.len(), 3);
@@ -219,7 +244,7 @@ fn apt_senza_pkexec_e_sistema_non_supportato() {
     .unwrap();
     let mut h = winget(&p);
     apt(&mut h);
-    premi(&mut h, &t("Ricarica"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     premi(&mut h, &t("Installa gli spuntati"));
     assert!(
@@ -229,7 +254,7 @@ fn apt_senza_pkexec_e_sistema_non_supportato() {
     );
     banco::ok(&mut h);
     *banco::sezione::<Programmi>(&mut h) = Programmi::pacchetti(None, "Gentoo".into());
-    premi(&mut h, &t("Ricarica"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert_eq!(banco::stato(&mut h).trim_end(), t("Sistema non supportato: servono apt, dnf, zypper o pacman."));
     premi(&mut h, &t("Cerca aggiornamenti"));
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("Sistema non supportato.")));

@@ -6,8 +6,11 @@ USER root
 RUN apk upgrade --no-cache && rm -rf /etc/nginx/conf.d /docker-entrypoint.d /docker-entrypoint.sh /usr/share/nginx/html
 COPY nginx/nginx.conf nginx/intestazioni.conf /etc/nginx/
 COPY pubblico/ /srv/sito/
+COPY --chmod=0755 conta.sh /conta.sh
+# il registro dei download sta in un volume: sopravvive a ogni versione nuova del sito
+RUN mkdir -p /var/conto && chown 101:101 /var/conto && sed -i 's/\r$//' /conta.sh
 RUN chown -R root:root /etc/nginx /srv/sito && chmod -R a+rX,go-w /etc/nginx /srv/sito
 USER 101
 EXPOSE 8080
 ENTRYPOINT []
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/conta.sh"]

@@ -125,6 +125,10 @@
     "Kiekvieno disko temperatūra, nusidėvėjimas, valandos ir klaidos, su vertinimu paprastais žodžiais, kol jis nesugedo."
    ],
    [
+    "Aparatinės įrangos stebėjimas",
+    "Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje."
+   ],
+   [
     "Laikinieji failai ir podėlis",
     "Kiek vietos užima laikinieji failai ir naršyklių podėliai, ir jūsų pasirinktų išvalymas."
    ],
@@ -139,6 +143,10 @@
    [
     "Kompiuterio perkėlimas",
     "Išsaugo įdiegtų programų sąrašą ir visas jas vienu metu grąžina naujame kompiuteryje."
+   ],
+   [
+    "Perkelti programas",
+    "Perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga, ir grąžina atgal."
    ],
    [
     "Kompiuterio kortelė",
@@ -241,6 +249,7 @@
   "m_avv_t": "Pirmą kartą paleidus macOS gali pranešti, kad negali patikrinti kūrėjo.",
   "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“.",
   "d_github": "Arba atsisiųskite iš GitHub",
+  "d_conto": "atsisiuntimų iš viso, visos versijos (skaičiuojame tik skaičių, nieko apie atsisiunčiantįjį)",
   "cap": [
    "Pervadinimas: aštuonios nuotraukos netvarkingais pavadinimais ir šalia kiekvienos naujas pavadinimas. Niekas nepasikeis, kol nepatvirtinsite.",
    "Diskas: vietos žemėlapis su bloku kiekvienam failui pagal jo dydį, o žemiau aplankų medis.",
@@ -295,6 +304,8 @@
    "Įdiegtos programos: Rodo kompiuteryje esančias programas: atnaujinkite tas, kurios turi naują versiją, arba pašalinkite tas, kurių nenaudojate.",
    "Užrakinti failai: Pasako, kuri programa laiko atvertą failą, kurio negalima perkelti ar ištrinti, ir paprašo jos užsidaryti.",
    "Kompiuterio perkėlimas: Išsaugo jūsų programų sąrašą ir visas jas vienu metu įdiegia naujame kompiuteryje.",
+   "Perkelti programas: Perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga, ir grąžina atgal.",
+   "Aparatinės įrangos stebėjimas: Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje.",
    "Žurnalas: Sąrašas to, ką Organizer padarė su tavo failais, su galimybe atšaukti.",
    "Nustatymai: Kalba, išvaizda, profiliai ir pranešimai. Čia pasirenki ir grafiką: skystas stiklas, spalvos ir šviesi ar tamsi tema."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
+  "0.17.0": [
+   "Aparatinės įrangos stebėjimas: Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje.",
+   "Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; <strong>Pridėti šio kompiuterio programas</strong> prideda kompiuteryje įdiegtas.",
+   "Kompiuterio perkėlimas: <strong>Pradėti paiešką</strong> parodo šio kompiuterio programas: į failą patenka tik pažymėtos.",
+   "Diskų būklė: Temperatūra, darbo valandos ir klaidos nuskaitomos ir be administratoriaus teisių, kai diskas jas pateikia.",
+   "Naujas skyrius Perkelti programas (Windows): perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga.",
+   "winget ir Homebrew atnaujinimai be juodo lango: juosta prie kiekvienos programos ir mygtukas Stabdyti.",
+   "Programų pavadinimai tampa raudoni arba oranžiniai, kai atnaujinimas svarbus arba jo trūksta kelis mėnesius.",
+   "Nuostatose yra mygtukas „Tikrinti, ar yra naujinys“; paieškos prasideda tik paspaudus „Pradėti paiešką“, niekada savaime."
+  ],
   "0.16.0": [
    "Trylika naujų skyrių. Tinklas: kiek dabar atsisiunčiate ir išsiunčiate, tinklo plokščių duomenys, prisijungusios programos ir greičio bandymas.",
    "Kompiuterio perkėlimas: išsaugo programų sąrašą ir įdiegia jas iš naujo naujame kompiuteryje. Paleidžiamos programos: kas pasileidžia pats, galima išjungti ir vėl įjungti.",
@@ -564,7 +585,7 @@
       "nuvilkti aplanką ant lango (failas reiškia jo aplanką). Skyriuje aplankas patenka į tą skyrių; iš Pradžios jis patenka į visus skyrius ir atsidaro pirmasis, Pervadinti;",
       "Windows sistemoje dešiniuoju pelės mygtuku spustelėti aplanką Failų naršyklėje ir pasirinkti „Atidaryti su Master Organizer“, jei tai įjungėte Nustatymuose: langas atsidaro jau su tuo aplanku."
      ],
-     "Darbas visada vyksta pagal tą pačią tvarką: pirmiausia peržiūra, tada vykdymas. Peržiūros mygtukas (<strong>Peržiūra</strong>, <strong>Ieškoti</strong>, <strong>Tikrinti</strong>, priklausomai nuo skyriaus) lentelėje parodo, kas nutiktų kiekvienam failui, nieko nekeičiant. Vykdoma tik tai, kas lieka pažymėta. Eilutės su problema (pavadinimas jau užimtas, neperskaitomas failas) lieka užrakintos, o pastabų stulpelyje parašyta kodėl. Prieš veikdama programa prašo patvirtinimo.",
+     "Darbas visada vyksta pagal tą pačią tvarką: pirmiausia peržiūra, tada vykdymas. Peržiūros mygtukas (<strong>Peržiūra</strong>, <strong>Pradėti paiešką</strong>, priklausomai nuo skyriaus) lentelėje parodo, kas nutiktų kiekvienam failui, nieko nekeičiant. Vykdoma tik tai, kas lieka pažymėta. Eilutės su problema (pavadinimas jau užimtas, neperskaitomas failas) lieka užrakintos, o pastabų stulpelyje parašyta kodėl. Prieš veikdama programa prašo patvirtinimo.",
      "Darbai vyksta fone: langu galima naudotis toliau, o juosta apačioje rodo eigą. <strong>Stabdyti</strong> nutraukia esamą darbą. Kas jau padaryta, lieka padaryta ir patenka į Žurnalą; likusi dalis nekeičiama.",
      "Jei darbas trunka bent 20 sekundžių, o langas tuo metu nėra priekiniame plane, programa baigusi gali parodyti sistemos pranešimą. Pranešimas įjungiamas Nustatymuose (numatytai jis išjungtas).",
      "Kiekvieno skyriaus su laukais viršuje dešinėje yra <strong>Išankstinės nuostatos</strong>: <strong>Įrašyti...</strong> įsimena skyriaus reikšmes tam tikru pavadinimu, pasirinkus pavadinimą meniu jos grąžinamos, <strong>Pašalinti</strong> ištrina pasirinktą."
@@ -595,7 +616,7 @@
    [
     "Dublikatai",
     [
-     "Randa pasikartojančius failus ir palieka jums vieną kopiją. Pasirinkite <strong>Režimas</strong> ir paspauskite <strong>Ieškoti</strong>: kiekvienoje grupėje žaliai pažymėtas failas lieka, kiti pažymėti.",
+     "Randa pasikartojančius failus ir palieka jums vieną kopiją. Pasirinkite <strong>Režimas</strong> ir paspauskite <strong>Pradėti paiešką</strong>: kiekvienoje grupėje žaliai pažymėtas failas lieka, kiti pažymėti.",
      [
       "<strong>identiškas turinys (saugu)</strong>: failai, sutampantys baitas į baitą, net ir skirtingais pavadinimais. Tušti failai (0 baitų) neįtraukiami.",
       "<strong>panašus pavadinimas: x (1), x_compressed</strong>: kopijos, pavyzdžiui, „x (1).pdf“ arba „x_compressed.pdf“ šalia „x.pdf“. Kopijos su skirtingu turiniu nurodomos ir nekeičiamos.",
@@ -633,7 +654,7 @@
       "<strong>failai, pakeisti tarp dviejų datų</strong>: failai, pakeisti tarp <strong>nuo</strong> ir <strong>iki</strong> (diena/mėnuo/metai, abu galai įskaitomi);",
       "<strong>tušti aplankai</strong>: tušti aplankai, įskaitant tuos, kuriuose yra tik kiti tušti aplankai."
      ],
-     "Paspauskite <strong>Peržiūra</strong>: visos eilutės ateina pažymėtos; nuimkite žymes nuo to, ką norite palikti. Tada <strong>Pažymėtus į Šiukšlinę</strong> (galima atkurti per Žurnalą) arba <strong>Ištrinti pažymėtus visam laikui</strong> (atkurti negalima). Aplankas, kuris per tą laiką nebėra tuščias, praleidžiamas."
+     "Paspauskite <strong>Pradėti paiešką</strong>: visos eilutės ateina pažymėtos; nuimkite žymes nuo to, ką norite palikti. Tada <strong>Pažymėtus į Šiukšlinę</strong> (galima atkurti per Žurnalą) arba <strong>Ištrinti pažymėtus visam laikui</strong> (atkurti negalima). Aplankas, kuris per tą laiką nebėra tuščias, praleidžiamas."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Patikrina, ar failai nesugadinti ir nenukirsti: PDF, EPUB, CBZ ir ZIP, MOBI, AZW ir AZW3, JPG, PNG, GIF ir BMP paveikslėliai. <strong>tik plėtiniai</strong> apriboja patikrą tais tipais.",
      "Įprasta patikra žiūri failo pradžią ir pabaigą bei archyvų rodyklę. <strong>išsamiai (skaito viską, lėtai)</strong> perskaito viską: patikrina archyvų turinį ir iškoduoja paveikslėlius.",
-     "Paspauskite <strong>Tikrinti</strong>: failai su problema rodomi raudonai, su priežastimi. Nė vienas nepažymėtas: jūs nusprendžiate, ką pašalinti su <strong>Pažymėtus į Šiukšlinę</strong> arba <strong>Ištrinti pažymėtus visam laikui</strong>. Failas, kurio programa negali patikrinti (nežinomas formatas, užšifruotas PDF, kitos programos užrakintas failas), niekada nežymimas kaip sugadintas."
+     "Paspauskite <strong>Pradėti paiešką</strong>: failai su problema rodomi raudonai, su priežastimi. Nė vienas nepažymėtas: jūs nusprendžiate, ką pašalinti su <strong>Pažymėtus į Šiukšlinę</strong> arba <strong>Ištrinti pažymėtus visam laikui</strong>. Failas, kurio programa negali patikrinti (nežinomas formatas, užšifruotas PDF, kitos programos užrakintas failas), niekada nežymimas kaip sugadintas."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Probleminiai pavadinimai",
     [
      "Randa pavadinimus, kurie kelia bėdų, ypač Windows sistemoje ir su kitomis programomis: per ilgas kelias (260 simbolių ar daugiau), pavadinimas, besibaigiantis tašku ar tarpu, Windows neleidžiamas simbolis, rezervuotas Windows pavadinimas, tuščias failas (0 baitų, su <strong>taip pat tušti failai (0 baitų)</strong>), nuoroda, rodanti į nieką.",
-     "Paspauskite <strong>Ieškoti</strong>, tada <strong>Sutvarkyti pažymėtus</strong>:",
+     "Paspauskite <strong>Pradėti paiešką</strong>, tada <strong>Sutvarkyti pažymėtus</strong>:",
      [
       "draudžiami simboliai tampa „_“, taškai ir tarpai pabaigoje pašalinami, rezervuotas pavadinimas tampa „_PAVADINIMAS“;",
       "tušti failai keliauja į Šiukšlinę: jų eilutės iš pradžių nepažymėtos, jas pažymite patys;",
@@ -711,14 +732,14 @@
    [
     "Vieta",
     [
-     "Parodo, kur dingsta vieta. <strong>Matuoti</strong> apskaičiuoja kiekvieno poaplankio dydį (pavieniai failai pačiame aplanke yra įrašas „(failai čia)“) ir nubraižo blokų žemėlapį, kuriame sunkesni aplankai turi didesnius blokus. Dukart spustelėjus bloką pereinama į tą poaplankį, <strong>Aukštesnis aplankas</strong> grąžina aukštyn.",
+     "Parodo, kur dingsta vieta. <strong>Pradėti paiešką</strong> apskaičiuoja kiekvieno poaplankio dydį (pavieniai failai pačiame aplanke yra įrašas „(failai čia)“) ir nubraižo blokų žemėlapį, kuriame sunkesni aplankai turi didesnius blokus. Dukart spustelėjus bloką pereinama į tą poaplankį, <strong>Aukštesnis aplankas</strong> grąžina aukštyn.",
      "Po aplankų lentele yra 100 didžiausių failų. Pažymėti galima tik juos (iš pradžių nė vienas nepažymėtas), kad nusiųstumėte juos į Šiukšlinę su <strong>Pažymėtus failus į Šiukšlinę</strong> (juos galima atkurti per Žurnalą) arba pašalintumėte su <strong>Ištrinti pažymėtus visam laikui</strong>. Windows sistemoje labai ilgas kelias (259 simboliai ar daugiau) negali keliauti į Šiukšlinę."
     ]
    ],
    [
     "Diskas",
     [
-     "Analizuoja visą diską arba aplanką, failą po failo. Viršuje yra plytelė kiekvienam kompiuterio diskui su laisva vieta ir užimtos vietos juosta: spustelėjus plytelę analizuojamas visas tas diskas. Vienam aplankui įrašykite jį į lauką <strong>Aplankas</strong> ir paspauskite <strong>Analizuoti</strong>. Skaitymas naudoja kelis procesorius vienu metu: diske su milijonais failų tai užtrunka kelias dešimtis sekundžių. <strong>Stabdyti</strong> jį nutraukia, ir tada dydžiai apima tik tai, kas jau perskaityta.",
+     "Analizuoja visą diską arba aplanką, failą po failo. Viršuje yra plytelė kiekvienam kompiuterio diskui su laisva vieta ir užimtos vietos juosta: spustelėjus plytelę analizuojamas visas tas diskas. Vienam aplankui įrašykite jį į lauką <strong>Aplankas</strong> ir paspauskite <strong>Pradėti paiešką</strong>. Skaitymas naudoja kelis procesorius vienu metu: diske su milijonais failų tai užtrunka kelias dešimtis sekundžių. <strong>Stabdyti</strong> jį nutraukia, ir tada dydžiai apima tik tai, kas jau perskaityta.",
      "Plytelių žemėlapis rodo kiekvieną failą kaip stačiakampį, tokio dydžio kaip failas, nuspalvintą pagal plėtinį; aplankai atsidaro viduje, kol yra vietos juos nupiešti. Užvedus žymeklį ant bloko matyti kelias ir dydis. Spustelėjimas pasirenka elementą, dvigubas spustelėjimas įeina į aplanką; kelias virš žemėlapio ir <strong>Aukštesnis aplankas</strong> grąžina atgal.",
      "Po žemėlapiu yra trys sąrašai:",
      [
@@ -734,7 +755,7 @@
    [
     "Analizė",
     [
-     "Parodo, kas užima vietą aplanke: kiekvienam plėtiniui, kiek yra failų ir kiek jie sveria, nuo sunkiausių, o tada 50 didžiausių failų. Paspauskite <strong>Analizuoti</strong>. Tik skaitoma: jokie failai nekeičiami.",
+     "Parodo, kas užima vietą aplanke: kiekvienam plėtiniui, kiek yra failų ir kiek jie sveria, nuo sunkiausių, o tada 50 didžiausių failų. Paspauskite <strong>Pradėti paiešką</strong>. Tik skaitoma: jokie failai nekeičiami.",
      "<strong>Eksportuoti CSV</strong> įrašo rezultatą į CSV failą (siūlomas pavadinimas analysis_YYYYMMDD.csv), kurį galima atidaryti skaičiuokle."
     ]
    ],
@@ -756,7 +777,7 @@
     "Galiojimas",
     [
      "Taisyklė sako: šiame aplanke už tam tikrą dienų skaičių senesni failai keliauja į Šiukšlinę. Ją galima apriboti tam tikrais plėtiniais. Skaičiuojama vėlesnė iš sukūrimo ir pakeitimo datų, todėl ką tik atsisiųstas failas niekada nepasensta iš karto.",
-     "<strong>Žiūrėti, kas pasenę</strong> parodo sąrašą, ir sprendžiate jūs. Su <strong>kasdien pati</strong> taisyklė vykdoma kartą per dieną, kol Master Organizer atidarytas, taip pat pranešimų srityje; jei randa daugiau nei 500 failų, sustoja ir laukia jūsų. Galima atšaukti per Žurnalą. Iš komandų eilutės: <code>organizer scadenze</code>."
+     "<strong>Pradėti paiešką</strong> parodo sąrašą, ir sprendžiate jūs. Su <strong>kasdien pati</strong> taisyklė vykdoma kartą per dieną, kol Master Organizer atidarytas, taip pat pranešimų srityje; jei randa daugiau nei 500 failų, sustoja ir laukia jūsų. Galima atšaukti per Žurnalą. Iš komandų eilutės: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Muzikos biblioteka",
     [
-     "<strong>Patikrinti kūrinius</strong> išvardija tuos, kuriems trūksta atlikėjo, albumo, pavadinimo, takelio, metų ar viršelio, ir pasako, kuo juos užpildytų: kitais aplanko kūriniais, failų pavadinimais ir, jei paliekate varnelę, MusicBrainz ir Cover Art Archive (jie gauna atlikėją, albumą ir jūsų IP adresą). <strong>Užbaigti pažymėtus</strong> užpildo tik tuščius laukus.",
+     "<strong>Pradėti paiešką</strong> išvardija tuos, kuriems trūksta atlikėjo, albumo, pavadinimo, takelio, metų ar viršelio, ir pasako, kuo juos užpildytų: kitais aplanko kūriniais, failų pavadinimais ir, jei paliekate varnelę, MusicBrainz ir Cover Art Archive (jie gauna atlikėją, albumą ir jūsų IP adresą). <strong>Užbaigti pažymėtus</strong> užpildo tik tuščius laukus.",
      "<strong>Sutvarkyti pagal atlikėją ir albumą...</strong> parodo, kur keliautų kūriniai, ir, jei sakote taip, perkelia juos į aplankus Atlikėjas/Albumas. Viską galima atšaukti per Žurnalą."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Konvertuoti vaizdo įrašus",
     [
-     "Konvertuoja vaizdo įrašus su FFmpeg. Skyriaus viršuje rodoma FFmpeg būsena: jei jos nėra, <strong>Įdiegti FFmpeg</strong> ją atsisiunčia ir įdiegia Master Organizer reikmėms (žr. Išorinės programos). Pasirinkite aplanką, paspauskite <strong>Ieškoti vaizdo įrašų</strong>, pažymėkite failus, tada <strong>Konvertuoti pažymėtus</strong>. <strong>Peržiūra</strong> parodo kadrą, <strong>Atidaryti</strong> atidaro vaizdo įrašą sistemos grotuve, <strong>Informacija</strong> parodo takelius, kodekus, bitų spartą ir kalbas, paruoštus kopijuoti.",
+     "Konvertuoja vaizdo įrašus su FFmpeg. Skyriaus viršuje rodoma FFmpeg būsena: jei jos nėra, <strong>Įdiegti FFmpeg</strong> ją atsisiunčia ir įdiegia Master Organizer reikmėms (žr. Išorinės programos). Pasirinkite aplanką, paspauskite <strong>Pradėti paiešką</strong>, pažymėkite failus, tada <strong>Konvertuoti pažymėtus</strong>. <strong>Peržiūra</strong> parodo kadrą, <strong>Atidaryti</strong> atidaro vaizdo įrašą sistemos grotuve, <strong>Informacija</strong> parodo takelius, kodekus, bitų spartą ir kalbas, paruoštus kopijuoti.",
      "<strong>Formatas</strong>:",
      [
       "MP4 (H.264): atsidaro visur;",
@@ -918,7 +939,7 @@
    [
     "Programos",
     [
-     "Vienu kartu įdiegia jūsų naudojamas programas, pavyzdžiui, ką tik paruoštame kompiuteryje. Sąrašą parašote vieną kartą: <strong>Atidaryti sąrašą</strong> atidaro sąrašo failą (ir jį sukuria, jei jo nėra), <strong>Perkrauti</strong> perskaito jį iš naujo. Iš pradžių sąrašas tuščias.",
+     "Vienu kartu įdiegia jūsų naudojamas programas, pavyzdžiui, ką tik paruoštame kompiuteryje. Sąrašą parašote vieną kartą: <strong>Atidaryti sąrašą</strong> atidaro sąrašo failą (ir jį sukuria, jei jo nėra), <strong>Pradėti paiešką</strong> perskaito jį iš naujo. Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; <strong>Pridėti šio kompiuterio programas</strong> prideda kompiuteryje įdiegtas.",
      [
       "Windows: naudojama winget. Sąrašas yra šalia programos, o kiekvienam įrašui reikia winget id, kurį rasite komanda winget search ir pavadinimu. Windows administratoriaus teisių paprašo tik vieną kartą. Jei winget nėra, programa bando ją įdiegti iš Microsoft. Jau įdiegtos programos praleidžiamos;",
       "Linux: apt (Ubuntu, Debian ir išvestiniai), dnf (Fedora), zypper (openSUSE) arba pacman (Arch ir išvestiniai). Slaptažodžio prašoma per pkexec, kuris turi būti įdiegtas;",
@@ -930,8 +951,8 @@
    [
     "Įdiegtos programos",
     [
-     "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt, dnf, zypper arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Patikra prasideda savaime pirmą kartą atidarius skyrių; <strong>Tikrinti naujinimus</strong> paleidžia ją dar kartą.",
-     "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Windows sistemoje atnaujinimas atsidaro atskirame lange. Pabaigoje sąrašas perskaitomas iš naujo.",
+     "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt, dnf, zypper arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Sąrašui nuskaityti paspauskite <strong>Pradėti paiešką</strong>. Raudona: svarbus naujinys (saugumas arba nauja pagrindinė versija). Oranžinė: neatnaujinta daugiau nei 6 mėnesius.",
+     "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Su winget ir Homebrew atnaujinama be atskiro lango, kiekvienoje eilutėje rodoma eigos juosta. «Stabdyti» iškart nutraukia atsisiuntimą; pradėtas diegimas užbaigiamas, o kiti praleidžiami. Pabaigoje sąrašas perskaitomas iš naujo.",
      "<strong>Pašalinti pažymėtus</strong> pašalina iš kompiuterio pažymėtas programas, taip pat ir tas, kurios neturi naujinimų, po klausimo su jų sąrašu. Windows sistemoje šalinimas atsidaro atskirame lange, o kai kurios programos užduoda savo klausimus. Linux su apt pirmiausia atliekamas bandomasis paleidimas, ir klausime nurodoma, kokie kiti paketai būtų pašalinti, nes jiems reikia pažymėtųjų; pacman ir Homebrew patys atsisako, jei jų reikia kitai programai.",
      "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>."
     ]
@@ -947,13 +968,22 @@
     "Diskų būklė",
     [
      "<strong>Greita patikra</strong> pasiteirauja diskų, ar jie sveiki. <strong>Pilna patikra</strong> prideda temperatūrą, nusidėvėjimą, valandas ir klaidas, todėl sistema paprašo administratoriaus leidimo. Jei diskui gresia pavojus, skubiai nukopijuokite svarbius failus kitur.",
+     "Temperatūra, darbo valandos ir klaidos nuskaitomos ir be administratoriaus teisių, kai diskas jas pateikia.",
      "Linux ir macOS reikia smartmontools, kurį skyrius įdiegia. Kai kurie USB diskai apie save nieko nesako. Iš komandų eilutės: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Aparatinės įrangos stebėjimas",
+    [
+     "Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje. Paspauskite „Paleisti stebėjimą“, kad matytumėte tiesioginius duomenis.",
+     "Valdiklis darbalaukyje: nutempkite kur norite; uždaromas jo ×.",
+     "Procesoriaus temperatūros čia neįmanoma nuskaityti be sistemos tvarkyklės."
     ]
    ],
    [
     "Laikinieji failai ir podėlis",
     [
-     "<strong>Žiūrėti, kiek užima</strong> pasveria laikinuosius failus, naršyklių ir sistemos podėlius ir kiekvienam pasako, kas nutinka jį pašalinus. <strong>Išvalyti pažymėtus</strong> ištrina juos visam laikui, neperkeldamas į Šiukšlinę. Nauji ir naudojami failai lieka; dokumentai, slaptažodžiai, istorija ir adresyno žymės neliečiami."
+     "<strong>Pradėti paiešką</strong> pasveria laikinuosius failus, naršyklių ir sistemos podėlius ir kiekvienam pasako, kas nutinka jį pašalinus. <strong>Išvalyti pažymėtus</strong> ištrina juos visam laikui, neperkeldamas į Šiukšlinę. Nauji ir naudojami failai lieka; dokumentai, slaptažodžiai, istorija ir adresyno žymės neliečiami."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Kompiuterio perkėlimas",
     [
+     "<strong>Pradėti paiešką</strong> parodo šio kompiuterio programas: į failą patenka tik pažymėtos.",
      "Senajame kompiuteryje spustelėkite <strong>Išsaugoti programų sąrašą...</strong> ir nukopijuokite failą į atmintuką. Naujajame spustelėkite <strong>Atidaryti sąrašą...</strong>: trūkstamos programos pažymėtos, <strong>Įdiegti pažymėtas</strong> įdiegia jas visas su winget, Homebrew arba Linux paketų tvarkytuve.",
      "Rankiniu būdu įdiegtos programos, kurių paketų tvarkytuvė nepažįsta, išvardijamos atskirai. Sąrašas tinka kompiuteriams su ta pačia paketų tvarkytuve; jame yra tik pavadinimai ir versijos, ne programų duomenys."
+    ]
+   ],
+   [
+    "Perkelti programas",
+    [
+     "Perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga, ir grąžina atgal.",
+     "Paspauskite <strong>Pradėti paiešką</strong>, pažymėkite programas, pasirinkite diską lauke <strong>Perkelti į</strong> ir paspauskite <strong>Perkelti pažymėtus</strong>. <strong>Grąžinti atgal</strong> grąžina jas atgal. Pirmiausia uždarykite programą ir išbandykite ją prieš ištuštindami Šiukšlinę.",
+     "Tik jūsų naudotojui įdiegtos programos be paslaugų ir tvarkyklių. Neįtraukiamos antivirusinės, VPN, apsaugos nuo sukčiavimo programos, debesų sinchronizavimas ir „Windows“ komponentai. Po atnaujinimo programa gali grįžti į ankstesnį diską. Taip pat neįtraukiamos naršyklės, slaptažodžių tvarkyklės ir programos su savo atnaujinimo priemone."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Paleidžiant</strong>: <strong>prisiminti paskutines kiekvieno skyriaus reikšmes</strong> (numatytai įjungta) grąžina laukus tokius, kokie buvo uždarant; <strong>Pamiršti įsimintas reikšmes</strong> jas ištrina, palikdama išankstines nuostatas ir profilius;",
       "<strong>Pranešimai</strong>: <strong>pranešti, kai baigiasi ilgas darbas (kai langas fone)</strong>, numatytai išjungta;",
       "<strong>Debesis</strong>: <strong>neskaityti tik debesyje esančių failų (OneDrive, iCloud...): skaitymas juos atsisiunčia</strong>, numatytai įjungta (žr. toliau);",
-      "<strong>Versija</strong>: <strong>praneša, kai išeina nauja versija</strong> ir <strong>Tikrinti dabar</strong>;",
+      "<strong>Versija</strong>: <strong>praneša, kai išeina nauja versija</strong> ir <strong>Tikrinti, ar yra naujinys</strong>;",
       "<strong>Failų naršyklė</strong>, tik Windows: įrašas „Atidaryti su Master Organizer“ aplanko meniu (dešinysis pelės mygtukas);",
       "<strong>Profiliai</strong>: <strong>Įrašyti visus skyrius kaip profilį...</strong> įsimena visų skyrių laukus kartu tam tikru pavadinimu; <strong>Įkelti</strong> juos grąžina, <strong>Ištrinti</strong> ištrina pasirinktą profilį."
      ],

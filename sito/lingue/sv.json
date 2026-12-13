@@ -125,6 +125,10 @@
     "Temperatur, slitage, timmar och fel för varje disk, med ett omdöme i vanliga ord innan den går sönder."
    ],
    [
+    "Hårdvaruövervakning",
+    "Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet."
+   ],
+   [
     "Tillfälligt och cache",
     "Hur mycket plats tillfälliga filer och webbläsarcache tar, och rensning av det du väljer."
    ],
@@ -139,6 +143,10 @@
    [
     "Flytt av dator",
     "Sparar listan över installerade program och sätter tillbaka dem alla på en gång på den nya datorn."
+   ],
+   [
+    "Flytta program",
+    "Flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk, och lägger tillbaka det."
    ],
    [
     "Datorspecifikationer",
@@ -241,6 +249,7 @@
   "m_avv_t": "Vid första starten kan macOS säga att utvecklaren inte kan verifieras.",
   "m_avv": "Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 {f}</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”.",
   "d_github": "Eller: ladda ner från GitHub",
+  "d_conto": "nedladdningar totalt, alla versioner (vi räknar bara antalet, inget om vem som hämtar)",
   "cap": [
    "Byt namn: åtta foton med röriga namn och bredvid varje foto det nya namnet. Inget ändras förrän du bekräftar.",
    "Disk: kartan över utrymmet, med ett block per fil efter dess storlek, och mappträdet under.",
@@ -295,6 +304,8 @@
    "Installerade program: Visar programmen på datorn: uppdatera de som har en ny version eller avinstallera de du inte använder.",
    "Låsta filer: Säger vilket program som håller en fil öppen som inte går att flytta eller ta bort, och ber det stänga sig.",
    "Flytt av dator: Sparar listan över dina program och installerar dem alla på en gång på den nya datorn.",
+   "Flytta program: Flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk, och lägger tillbaka det.",
+   "Hårdvaruövervakning: Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet.",
    "Logg: Listan över allt Organizer har gjort med dina filer, med möjlighet att ångra.",
    "Inställningar: Språk, utseende, profiler och aviseringar. Här väljer du också grafiken: flytande glas, färger och ljust eller mörkt."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopierad"
  },
  "novita": {
+  "0.17.0": [
+   "Hårdvaruövervakning: Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet.",
+   "Program: Från början finns ett tjugotal vanliga program i den, inget förkryssat; <strong>Lägg till datorns program</strong> lägger till de som är installerade på datorn.",
+   "Flytt av dator: <strong>Starta sökning</strong> visar datorns program: bara de förkryssade hamnar i filen.",
+   "Diskarnas hälsa: Temperatur, drifttimmar och fel läses även utan administratörsrättigheter, när disken lämnar dem.",
+   "Ny del Flytta program (Windows): flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk.",
+   "Uppdateringar med winget och Homebrew utan svart fönster: en indikator på varje program och knappen Stoppa.",
+   "Programnamnen blir röda eller orange när en uppdatering är viktig eller har saknats i månader.",
+   "I Inställningar finns knappen ”Sök efter uppdatering”; sökningar startar bara med ”Starta sökning”, aldrig av sig själva."
+  ],
   "0.16.0": [
    "Tretton nya avsnitt. Nätverk: hur mycket du laddar ner och upp just nu, nätverkskortens data, anslutna program och hastighetstestet.",
    "Flytt av dator: sparar programlistan och installerar om dem på den nya datorn. Program vid start: vad som startar av sig själv, att stänga av och slå på.",
@@ -564,7 +585,7 @@
       "dra en mapp till fönstret (en fil räknas som sin mapp). Inne i en sektion går mappen till den sektionen; från Start går den till alla sektioner och den första, Byt namn, öppnas;",
       "på Windows högerklickar du på en mapp i Utforskaren och väljer ”Öppna med Master Organizer”, om du har slagit på det i Inställningar: fönstret öppnas direkt på den mappen."
      ],
-     "Arbetet följer alltid samma mönster: först förhandsgranskning, sedan körning. Förhandsgranskningsknappen (<strong>Förhandsgranskning</strong>, <strong>Sök</strong>, <strong>Kontrollera</strong> beroende på sektion) visar i en tabell vad som skulle hända med varje fil, utan att röra något. Bara det som förblir markerat körs. Rader med ett problem (namnet är redan upptaget, filen går inte att läsa) förblir låsta och kolumnen för anteckningar säger varför. Innan något görs ber programmet om bekräftelse.",
+     "Arbetet följer alltid samma mönster: först förhandsgranskning, sedan körning. Förhandsgranskningsknappen (<strong>Förhandsgranskning</strong>, <strong>Starta sökning</strong> beroende på sektion) visar i en tabell vad som skulle hända med varje fil, utan att röra något. Bara det som förblir markerat körs. Rader med ett problem (namnet är redan upptaget, filen går inte att läsa) förblir låsta och kolumnen för anteckningar säger varför. Innan något görs ber programmet om bekräftelse.",
      "Jobben körs i bakgrunden: fönstret går fortfarande att använda och fältet längst ner visar förloppet. <strong>Stoppa</strong> avbryter det pågående jobbet. Det som redan är gjort förblir gjort och hamnar i Loggen; resten rörs inte.",
      "Om ett jobb tar minst 20 sekunder och fönstret under tiden inte ligger i förgrunden, kan programmet skicka en systemavisering när det är klart. Aviseringen slås på i Inställningar (den är avstängd som standard).",
      "Längst upp till höger i varje sektion med fält finns <strong>Förinställningar</strong>: <strong>Spara...</strong> sparar sektionens värden under ett namn, ett namn som väljs i menyn sätter tillbaka dem, <strong>Ta bort</strong> raderar den valda."
@@ -595,7 +616,7 @@
    [
     "Dubbletter",
     [
-     "Hittar dubblettfiler och lämnar en enda kopia. Välj <strong>Läge</strong> och tryck på <strong>Sök</strong>: i varje grupp är den gröna filen den som blir kvar, de andra är markerade.",
+     "Hittar dubblettfiler och lämnar en enda kopia. Välj <strong>Läge</strong> och tryck på <strong>Starta sökning</strong>: i varje grupp är den gröna filen den som blir kvar, de andra är markerade.",
      [
       "<strong>identiskt innehåll (säkert)</strong>: filer som är lika byte för byte, även med olika namn. Tomma filer (0 byte) räknas inte.",
       "<strong>liknande namn: x (1), x_compressed</strong>: kopior som ”x (1).pdf” eller ”x_compressed.pdf” bredvid ”x.pdf”. Kopior med annat innehåll rapporteras och rörs inte.",
@@ -633,7 +654,7 @@
       "<strong>filer ändrade mellan två datum</strong>: filer ändrade mellan <strong>från</strong> och <strong>till</strong> (dag/månad/år, båda ändarna medräknade);",
       "<strong>tomma mappar</strong>: tomma mappar, även de som bara innehåller andra tomma mappar."
      ],
-     "Tryck på <strong>Förhandsgranskning</strong>: alla rader kommer markerade; avmarkera det du vill behålla. Sedan <strong>Papperskorgen för de markerade</strong> (kan återställas från Loggen) eller <strong>Ta bort de markerade permanent</strong> (kan inte återställas). En mapp som under tiden inte längre är tom hoppas över."
+     "Tryck på <strong>Starta sökning</strong>: alla rader kommer markerade; avmarkera det du vill behålla. Sedan <strong>Papperskorgen för de markerade</strong> (kan återställas från Loggen) eller <strong>Ta bort de markerade permanent</strong> (kan inte återställas). En mapp som under tiden inte längre är tom hoppas över."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Kontrollerar att filer inte är skadade eller avkortade: PDF, EPUB, CBZ och ZIP, MOBI, AZW och AZW3, bilder i JPG, PNG, GIF och BMP. <strong>bara filändelser</strong> begränsar kontrollen till de typerna.",
      "Den vanliga kontrollen tittar på början och slutet av filen och på arkivens index. <strong>grundligt (läser allt, långsamt)</strong> läser allt: det verifierar innehållet i arkiven och avkodar bilderna.",
-     "Tryck på <strong>Kontrollera</strong>: filer med problem visas i rött, med orsaken. Ingen är markerad: du bestämmer vad som ska bort med <strong>Papperskorgen för de markerade</strong> eller <strong>Ta bort de markerade permanent</strong>. En fil som programmet inte kan kontrollera (okänt format, krypterad PDF, fil låst av ett annat program) markeras aldrig som trasig."
+     "Tryck på <strong>Starta sökning</strong>: filer med problem visas i rött, med orsaken. Ingen är markerad: du bestämmer vad som ska bort med <strong>Papperskorgen för de markerade</strong> eller <strong>Ta bort de markerade permanent</strong>. En fil som programmet inte kan kontrollera (okänt format, krypterad PDF, fil låst av ett annat program) markeras aldrig som trasig."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematiska namn",
     [
      "Hittar namn som ställer till problem, särskilt på Windows och med andra program: för lång sökväg (260 tecken eller fler), namn som slutar med punkt eller mellanslag, tecken som inte är tillåtet på Windows, reserverat Windows-namn, tom fil (0 byte, med <strong>även tomma filer (0 byte)</strong>), länk som inte pekar någonstans.",
-     "Tryck på <strong>Sök</strong>, sedan <strong>Åtgärda de markerade</strong>:",
+     "Tryck på <strong>Starta sökning</strong>, sedan <strong>Åtgärda de markerade</strong>:",
      [
       "förbjudna tecken blir ”_”, punkter och mellanslag i slutet tas bort, ett reserverat namn blir ”_NAMN”;",
       "tomma filer går till Papperskorgen: deras rader är inte markerade från början, du markerar dem själv;",
@@ -711,14 +732,14 @@
    [
     "Utrymme",
     [
-     "Visar vart utrymmet tar vägen. <strong>Mät</strong> beräknar storleken på varje undermapp (lösa filer i själva mappen är posten ”(filer här)”) och ritar en blockkarta, med större block för tyngre mappar. Dubbelklicka på ett block för att gå in i den undermappen, <strong>Överordnad mapp</strong> går tillbaka upp.",
+     "Visar vart utrymmet tar vägen. <strong>Starta sökning</strong> beräknar storleken på varje undermapp (lösa filer i själva mappen är posten ”(filer här)”) och ritar en blockkarta, med större block för tyngre mappar. Dubbelklicka på ett block för att gå in i den undermappen, <strong>Överordnad mapp</strong> går tillbaka upp.",
      "Under tabellen med mappar finns de 100 största filerna. Bara de kan markeras (ingen är markerad från början), för att skicka dem till Papperskorgen med <strong>Flytta markerade filer till Papperskorgen</strong> (de kan återställas från Loggen) eller ta bort dem med <strong>Ta bort de markerade permanent</strong>. På Windows kan en mycket lång sökväg (259 tecken eller fler) inte gå till Papperskorgen."
     ]
    ],
    [
     "Disk",
     [
-     "Analyserar en hel disk, eller en mapp, fil för fil. Överst finns en ruta för varje disk i datorn, med det lediga utrymmet och en stapel för det använda: ett klick på rutan analyserar hela den disken. För en enda mapp skriver du den i fältet <strong>Mapp</strong> och trycker på <strong>Analysera</strong>. Läsningen använder flera processorer samtidigt: på en disk med miljontals filer tar det några tiotal sekunder. <strong>Stoppa</strong> avbryter den, och storlekarna räknar då bara det som redan har lästs.",
+     "Analyserar en hel disk, eller en mapp, fil för fil. Överst finns en ruta för varje disk i datorn, med det lediga utrymmet och en stapel för det använda: ett klick på rutan analyserar hela den disken. För en enda mapp skriver du den i fältet <strong>Mapp</strong> och trycker på <strong>Starta sökning</strong>. Läsningen använder flera processorer samtidigt: på en disk med miljontals filer tar det några tiotal sekunder. <strong>Stoppa</strong> avbryter den, och storlekarna räknar då bara det som redan har lästs.",
      "Rutkartan visar varje fil som en rektangel lika stor som dess storlek, färgad efter filändelsen; mappar öppnas inuti, så länge det finns plats att rita dem. När du för musen över ett block ser du sökväg och storlek. Ett klick väljer posten, ett dubbelklick går in i mappen; sökvägen ovanför kartan och <strong>Överordnad mapp</strong> tar dig tillbaka.",
      "Under kartan finns tre listor:",
      [
@@ -734,7 +755,7 @@
    [
     "Analys",
     [
-     "Visar vad som tar plats i en mapp: för varje filändelse hur många filer det finns och hur mycket de väger, från den tyngsta, och sedan de 50 största filerna. Tryck på <strong>Analysera</strong>. Den läser bara: den rör inga filer.",
+     "Visar vad som tar plats i en mapp: för varje filändelse hur många filer det finns och hur mycket de väger, från den tyngsta, och sedan de 50 största filerna. Tryck på <strong>Starta sökning</strong>. Den läser bara: den rör inga filer.",
      "<strong>Exportera CSV</strong> sparar resultatet i en CSV-fil (föreslaget namn analysis_YYYYMMDD.csv), att öppna i ett kalkylprogram."
     ]
    ],
@@ -756,7 +777,7 @@
     "Utgångsdatum",
     [
      "En regel säger: i den här mappen går filer som är äldre än så många dagar till Papperskorgen. Du kan begränsa den till vissa filändelser. Det senaste av skapande- och ändringsdatumet räknas, så en nyss nedladdad fil går aldrig ut direkt.",
-     "<strong>Se vad som har gått ut</strong> visar listan och du bestämmer. Med <strong>varje dag av sig själv</strong> körs regeln en gång om dagen medan Master Organizer är öppen, även i meddelandefältet; hittar den fler än 500 filer stannar den och väntar på dig. Kan ångras från Loggen. Från kommandoraden: <code>organizer scadenze</code>."
+     "<strong>Starta sökning</strong> visar listan och du bestämmer. Med <strong>varje dag av sig själv</strong> körs regeln en gång om dagen medan Master Organizer är öppen, även i meddelandefältet; hittar den fler än 500 filer stannar den och väntar på dig. Kan ångras från Loggen. Från kommandoraden: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Musikbibliotek",
     [
-     "<strong>Kontrollera låtarna</strong> listar de som saknar artist, album, titel, spår, år eller omslag, och säger vad de skulle fyllas i med: de andra låtarna i mappen, filnamnen och, om du lämnar bocken, MusicBrainz och Cover Art Archive (de får artist, album och din IP-adress). <strong>Fyll i de markerade</strong> fyller bara i tomma fält.",
+     "<strong>Starta sökning</strong> listar de som saknar artist, album, titel, spår, år eller omslag, och säger vad de skulle fyllas i med: de andra låtarna i mappen, filnamnen och, om du lämnar bocken, MusicBrainz och Cover Art Archive (de får artist, album och din IP-adress). <strong>Fyll i de markerade</strong> fyller bara i tomma fält.",
      "<strong>Sortera efter artist och album...</strong> visar vart låtarna skulle hamna och flyttar dem, om du säger ja, till mappar efter Artist/Album. Allt kan ångras från Loggen."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Konvertera video",
     [
-     "Konverterar videor med FFmpeg. Överst i sektionen visas FFmpeg-status: om det saknas hämtar <strong>Installera FFmpeg</strong> det och installerar det för Master Organizer (se Externa program). Välj mappen, tryck på <strong>Sök efter video</strong>, markera filerna, sedan <strong>Konvertera de markerade</strong>. <strong>Förhandsgranskning</strong> visar en bildruta, <strong>Öppna</strong> öppnar videon i systemets spelare, <strong>Info</strong> visar spår, kodekar, bithastighet och språk, redo att kopiera.",
+     "Konverterar videor med FFmpeg. Överst i sektionen visas FFmpeg-status: om det saknas hämtar <strong>Installera FFmpeg</strong> det och installerar det för Master Organizer (se Externa program). Välj mappen, tryck på <strong>Starta sökning</strong>, markera filerna, sedan <strong>Konvertera de markerade</strong>. <strong>Förhandsgranskning</strong> visar en bildruta, <strong>Öppna</strong> öppnar videon i systemets spelare, <strong>Info</strong> visar spår, kodekar, bithastighet och språk, redo att kopiera.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): öppnas överallt;",
@@ -918,7 +939,7 @@
    [
     "Program",
     [
-     "Installerar programmen du använder i ett svep, till exempel på en nyinstallerad dator. Du skriver listan en gång: <strong>Öppna listan</strong> öppnar listfilen (och skapar den om den saknas), <strong>Läs om</strong> läser den igen. Från början är listan tom.",
+     "Installerar programmen du använder i ett svep, till exempel på en nyinstallerad dator. Du skriver listan en gång: <strong>Öppna listan</strong> öppnar listfilen (och skapar den om den saknas), <strong>Starta sökning</strong> läser den igen. Från början finns ett tjugotal vanliga program i den, inget förkryssat; <strong>Lägg till datorns program</strong> lägger till de som är installerade på datorn.",
      [
       "Windows: winget används. Listan ligger bredvid programmet och varje post behöver winget-id:t, som du hittar med kommandot winget search följt av namnet. Windows ber om administratörsbehörighet bara en gång. Om winget saknas försöker programmet installera det från Microsoft. Program som redan är installerade hoppas över;",
       "Linux: apt (Ubuntu, Debian och derivat), dnf (Fedora), zypper (openSUSE) eller pacman (Arch och derivat). Lösenordet efterfrågas med pkexec, som måste vara installerat;",
@@ -930,8 +951,8 @@
    [
     "Installerade program",
     [
-     "Visar programmen som är installerade på datorn med den nuvarande versionen och den tillgängliga: med winget på Windows, apt, dnf, zypper eller pacman på Linux (med apt bara manuellt installerade paket), Homebrew på Mac. Kontrollen startar av sig själv första gången du öppnar sektionen; <strong>Sök efter uppdateringar</strong> kör den igen.",
-     "<strong>Sök</strong> filtrerar efter namn eller id, <strong>Bara med uppdateringar</strong> döljer de andra. <strong>Uppdatera de markerade</strong> uppdaterar de valda; <strong>Uppdatera alla</strong> uppdaterar allt som har en ny version. På Windows öppnas uppdateringen i ett separat fönster. Till sist läses listan igen.",
+     "Visar programmen som är installerade på datorn med den nuvarande versionen och den tillgängliga: med winget på Windows, apt, dnf, zypper eller pacman på Linux (med apt bara manuellt installerade paket), Homebrew på Mac. Tryck på <strong>Starta sökning</strong> för att läsa listan. Röd: viktig uppdatering (säkerhet eller ny huvudversion). Orange: inte uppdaterad på över 6 månader.",
+     "<strong>Sök</strong> filtrerar efter namn eller id, <strong>Bara med uppdateringar</strong> döljer de andra. <strong>Uppdatera de markerade</strong> uppdaterar de valda; <strong>Uppdatera alla</strong> uppdaterar allt som har en ny version. Med winget och Homebrew körs uppdateringen utan separat fönster, med en förloppsindikator på varje rad. «Stoppa» avbryter en hämtning direkt; en påbörjad installation slutförs och de övriga hoppas över. Till sist läses listan igen.",
      "<strong>Avinstallera de markerade</strong> tar bort de markerade programmen från datorn, även de utan uppdateringar, efter en fråga med listan. På Windows öppnas avinstallationen i det separata fönstret och vissa program ställer sina egna frågor. På Linux med apt görs först en testkörning, och frågan säger också vilka andra paket som skulle försvinna eftersom de behöver de markerade; pacman och Homebrew vägrar av sig själva om ett annat program behöver det.",
      "En rad med en ny version men ett osäkert id (winget förkortar det ibland) kan inte markeras: den uppdateras bara med <strong>Uppdatera alla</strong>."
     ]
@@ -947,13 +968,22 @@
     "Diskarnas hälsa",
     [
      "<strong>Snabbkontroll</strong> frågar diskarna om de mår bra. <strong>Fullständig kontroll</strong> lägger till temperatur, slitage, timmar och fel, och för det ber systemet om administratörens tillstånd. Är en disk i fara, kopiera de viktiga filerna någon annanstans direkt.",
+     "Temperatur, drifttimmar och fel läses även utan administratörsrättigheter, när disken lämnar dem.",
      "På Linux och macOS behövs smartmontools, som avsnittet installerar. Vissa USB-diskar säger ingenting om sig själva. Från kommandoraden: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Hårdvaruövervakning",
+    [
+     "Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet. Tryck på ”Starta övervakning” för att se data i realtid.",
+     "Widget på skrivbordet: dra den dit du vill; stäng med dess ×.",
+     "Processortemperaturen kan inte läsas här utan en systemdrivrutin."
     ]
    ],
    [
     "Tillfälligt och cache",
     [
-     "<strong>Se hur mycket de tar</strong> väger de tillfälliga filerna, webbläsarnas cache och systemets, och säger för var och en vad som händer om du tar bort den. <strong>Rensa de markerade</strong> tar bort dem för gott, utan att gå via Papperskorgen. Nya filer och filer i bruk blir kvar; dokument, lösenord, historik och favoriter rörs inte."
+     "<strong>Starta sökning</strong> väger de tillfälliga filerna, webbläsarnas cache och systemets, och säger för var och en vad som händer om du tar bort den. <strong>Rensa de markerade</strong> tar bort dem för gott, utan att gå via Papperskorgen. Nya filer och filer i bruk blir kvar; dokument, lösenord, historik och favoriter rörs inte."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Flytt av dator",
     [
+     "<strong>Starta sökning</strong> visar datorns program: bara de förkryssade hamnar i filen.",
      "Tryck på den gamla datorn på <strong>Spara programlistan...</strong> och kopiera filen till ett USB-minne. Tryck på den nya på <strong>Öppna en lista...</strong>: de program som saknas är markerade, <strong>Installera de markerade</strong> installerar dem alla med winget, Homebrew eller Linux pakethanterare.",
      "Program som är installerade manuellt, och som pakethanteraren inte känner till, visas för sig. Listan gäller mellan datorer med samma pakethanterare; den innehåller bara namn och versioner, inte programmens data."
+    ]
+   ],
+   [
+    "Flytta program",
+    [
+     "Flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk, och lägger tillbaka det.",
+     "Tryck på <strong>Starta sökning</strong>, kryssa för programmen, välj disk under <strong>Flytta till</strong> och tryck på <strong>Flytta de markerade</strong>. <strong>Lägg tillbaka</strong> flyttar tillbaka dem. Stäng programmet först och prova det innan du tömmer Papperskorgen.",
+     "Bara program installerade för din användare, utan tjänster eller drivrutiner. Antivirus, VPN, anti-fusk, molnsynk och Windows-komponenter undantas. Efter en uppdatering kan ett program hamna på den tidigare disken igen. Även webbläsare, lösenordshanterare och program med egen uppdaterare utelämnas."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Vid start</strong>: <strong>kommer ihåg de senaste värdena i varje sektion</strong> (på som standard) sätter tillbaka fälten som de var när du stängde; <strong>Glöm de sparade värdena</strong> tar bort dem, men behåller förinställningar och profiler;",
       "<strong>Aviseringar</strong>: <strong>avisera när ett långt jobb är klart (med fönstret i bakgrunden)</strong>, av som standard;",
       "<strong>Moln</strong>: <strong>läs inte filer som bara finns i molnet (OneDrive, iCloud...): att läsa dem laddar ner dem</strong>, på som standard (se nedan);",
-      "<strong>Version</strong>: <strong>avisera när en ny version kommer</strong> och <strong>Kontrollera nu</strong>;",
+      "<strong>Version</strong>: <strong>avisera när en ny version kommer</strong> och <strong>Sök efter uppdatering</strong>;",
       "<strong>Utforskaren</strong>, bara Windows: posten ”Öppna med Master Organizer” i mappens meny (högerklick);",
       "<strong>Profiler</strong>: <strong>Spara alla sektioner som profil...</strong> sparar fälten i alla sektioner tillsammans under ett namn; <strong>Läs in</strong> sätter tillbaka dem, <strong>Ta bort</strong> raderar den valda profilen."
      ],

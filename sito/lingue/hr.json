@@ -125,6 +125,10 @@
     "Temperatura, istrošenost, sati rada i pogreške svakog diska, s ocjenom jednostavnim riječima prije nego se pokvari."
    ],
    [
+    "Nadzor hardvera",
+    "Procesor, memorija, grafička kartica, diskovi i mreža uživo, i u widgetu na radnoj površini."
+   ],
+   [
     "Privremene datoteke i predmemorija",
     "Koliko prostora zauzimaju privremene datoteke i predmemorija preglednika te čišćenje onih koje odabereš."
    ],
@@ -139,6 +143,10 @@
    [
     "Selidba računala",
     "Sprema popis instaliranih programa i instalira ih sve zajedno na novom računalu."
+   ],
+   [
+    "Premjesti programe",
+    "Premješta program na drugi disk bez ponovne instalacije, samo kad se to može bez rizika, i vraća ga."
    ],
    [
     "Kartica računala",
@@ -241,6 +249,7 @@
   "m_avv_t": "Pri prvom pokretanju macOS može javiti da ne može provjeriti razvojnog programera.",
   "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.",
   "d_github": "Ili: preuzmite s GitHuba",
+  "d_conto": "preuzimanja ukupno, sve verzije (brojimo samo broj, ništa o tome tko preuzima)",
   "cap": [
    "Preimenovanje: osam fotografija neurednih naziva i uz svaku novi naziv. Ništa se ne mijenja dok ne potvrdite.",
    "Disk: karta prostora s blokom za svaku datoteku prema njezinoj veličini, a ispod stablo mapa.",
@@ -295,6 +304,8 @@
    "Instalirani programi: Prikazuje programe na računalu: ažurirajte one s novom verzijom ili deinstalirajte one koje ne koristite.",
    "Zaključane datoteke: Kaže koji program drži otvorenu datoteku koja se ne da premjestiti ni izbrisati i traži od njega da se zatvori.",
    "Selidba računala: Sprema popis tvojih programa i instalira ih sve zajedno na novom računalu.",
+   "Premjesti programe: Premješta program na drugi disk bez ponovne instalacije, samo kad se to može bez rizika, i vraća ga.",
+   "Nadzor hardvera: Procesor, memorija, grafička kartica, diskovi i mreža uživo, i u widgetu na radnoj površini.",
    "Dnevnik: Popis svega što je Organizer napravio s tvojim datotekama, s mogućnošću poništavanja.",
    "Postavke: Jezik, izgled, profili i obavijesti. Ovdje biraš i grafiku: tekuće staklo, boje te svijetlo ili tamno."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.17.0": [
+   "Nadzor hardvera: Procesor, memorija, grafička kartica, diskovi i mreža uživo, i u widgetu na radnoj površini.",
+   "Programi: Na početku sadrži dvadesetak uobičajenih programa, nijedan označen; <strong>Dodaj one s ovog računala</strong> dodaje one instalirane na računalu.",
+   "Selidba računala: <strong>Pokreni pretragu</strong> prikazuje programe s ovog računala: u datoteku idu samo oni koje ostavite označene.",
+   "Zdravlje diskova: Temperatura, sati rada i pogreške čitaju se i bez administratorskih ovlasti, kad ih disk daje.",
+   "Novi odjeljak Premjesti programe (Windows): premješta program na drugi disk bez ponovne instalacije, samo kad se to može bez rizika.",
+   "Ažuriranja s wingetom i Homebrewom bez crnog prozora: traka uz svaki program i gumb Zaustavi.",
+   "Nazivi programa postaju crveni ili narančasti kad je ažuriranje važno ili izostaje mjesecima.",
+   "U Postavkama je gumb „Provjeri ažuriranje”; pretrage kreću samo s „Pokreni pretragu”, nikad same."
+  ],
   "0.16.0": [
    "Trinaest novih odjeljaka. Mreža: koliko trenutno preuzimaš i šalješ, podaci mrežnih kartica, povezani programi i test brzine.",
    "Selidba računala: sprema popis programa i ponovno ih instalira na novom računalu. Programi pri pokretanju: što se pokreće samo, za isključivanje i uključivanje.",
@@ -564,7 +585,7 @@
       "povucite mapu na prozor (datoteka vrijedi kao njezina mapa). Unutar odjeljka mapa ide tom odjeljku; s Početne ide svim odjeljcima i otvara se prvi, Preimenuj;",
       "na Windowsu desnom tipkom kliknite mapu u Upravitelju datoteka i odaberite „Otvori s Master Organizerom”, ako ste to uključili u Postavkama: prozor se otvara već na toj mapi."
      ],
-     "Rad uvijek slijedi isti obrazac: najprije pregled, zatim izvršavanje. Gumb za pregled (<strong>Pregled</strong>, <strong>Traži</strong>, <strong>Provjeri</strong>, ovisno o odjeljku) u tablici pokazuje što bi se dogodilo sa svakom datotekom, bez ikakvih promjena. Izvršava se samo ono što ostane označeno. Retci s problemom (naziv već zauzet, nečitljiva datoteka) ostaju zaključani, a stupac napomena kaže zašto. Prije bilo koje radnje program traži potvrdu.",
+     "Rad uvijek slijedi isti obrazac: najprije pregled, zatim izvršavanje. Gumb za pregled (<strong>Pregled</strong>, <strong>Pokreni pretragu</strong>, ovisno o odjeljku) u tablici pokazuje što bi se dogodilo sa svakom datotekom, bez ikakvih promjena. Izvršava se samo ono što ostane označeno. Retci s problemom (naziv već zauzet, nečitljiva datoteka) ostaju zaključani, a stupac napomena kaže zašto. Prije bilo koje radnje program traži potvrdu.",
      "Poslovi se izvode u pozadini: prozor ostaje upotrebljiv, a traka na dnu pokazuje napredak. <strong>Zaustavi</strong> prekida trenutačni posao. Ono što je već učinjeno ostaje učinjeno i upisuje se u Dnevnik; ostalo se ne dira.",
      "Ako posao traje najmanje 20 sekundi, a prozor za to vrijeme nije u prvom planu, program po završetku može poslati obavijest sustava. Obavijest se uključuje u Postavkama (prema zadanim postavkama isključena je).",
      "Gore desno u svakom odjeljku s poljima nalazi se <strong>Predlošci postavki</strong>: <strong>Spremi...</strong> pamti vrijednosti odjeljka pod nekim nazivom, odabir naziva iz izbornika vraća ih, <strong>Ukloni</strong> briše odabrani."
@@ -595,7 +616,7 @@
    [
     "Duplikati",
     [
-     "Pronalazi duplikate datoteka i ostavlja vam jednu kopiju. Odaberite <strong>Način</strong> i pritisnite <strong>Traži</strong>: u svakoj skupini zelena datoteka je ona koja ostaje, ostale su označene.",
+     "Pronalazi duplikate datoteka i ostavlja vam jednu kopiju. Odaberite <strong>Način</strong> i pritisnite <strong>Pokreni pretragu</strong>: u svakoj skupini zelena datoteka je ona koja ostaje, ostale su označene.",
      [
       "<strong>identičan sadržaj (sigurno)</strong>: datoteke koje su iste bajt po bajt, čak i s različitim nazivima. Prazne datoteke (0 bajtova) ne uzimaju se u obzir.",
       "<strong>sličan naziv: x (1), x_compressed</strong>: kopije poput „x (1).pdf” ili „x_compressed.pdf” pokraj „x.pdf”. Kopije s različitim sadržajem se prijavljuju i ne diraju.",
@@ -633,7 +654,7 @@
       "<strong>datoteke izmijenjene između dva datuma</strong>: datoteke izmijenjene između <strong>od</strong> i <strong>do</strong> (dan/mjesec/godina, oba kraja uključena);",
       "<strong>prazne mape</strong>: prazne mape, uključujući one koje sadrže samo druge prazne mape."
      ],
-     "Pritisnite <strong>Pregled</strong>: svi retci stižu označeni; uklonite oznaku s onoga što želite zadržati. Zatim <strong>U Koš označene</strong> (može se vratiti iz Dnevnika) ili <strong>Izbriši označene zauvijek</strong> (ne može se vratiti). Mapa koja u međuvremenu više nije prazna se preskače."
+     "Pritisnite <strong>Pokreni pretragu</strong>: svi retci stižu označeni; uklonite oznaku s onoga što želite zadržati. Zatim <strong>U Koš označene</strong> (može se vratiti iz Dnevnika) ili <strong>Izbriši označene zauvijek</strong> (ne može se vratiti). Mapa koja u međuvremenu više nije prazna se preskače."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Provjerava da datoteke nisu oštećene ili skraćene: PDF, EPUB, CBZ i ZIP, MOBI, AZW i AZW3, slike JPG, PNG, GIF i BMP. <strong>samo ekstenzije</strong> ograničava provjeru na te vrste.",
      "Obična provjera gleda početak i kraj datoteke i sadržaj arhiva. <strong>temeljito (čita sve, sporo)</strong> čita sve: provjerava sadržaj arhiva i dekodira slike.",
-     "Pritisnite <strong>Provjeri</strong>: datoteke s problemom pojavljuju se crveno, s razlogom. Nijedna nije označena: sami odlučujete što ukloniti gumbom <strong>U Koš označene</strong> ili <strong>Izbriši označene zauvijek</strong>. Datoteka koju program ne može provjeriti (nepoznat format, šifrirani PDF, datoteka koju je zaključao drugi program) nikad se ne označava kao oštećena."
+     "Pritisnite <strong>Pokreni pretragu</strong>: datoteke s problemom pojavljuju se crveno, s razlogom. Nijedna nije označena: sami odlučujete što ukloniti gumbom <strong>U Koš označene</strong> ili <strong>Izbriši označene zauvijek</strong>. Datoteka koju program ne može provjeriti (nepoznat format, šifrirani PDF, datoteka koju je zaključao drugi program) nikad se ne označava kao oštećena."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematični nazivi",
     [
      "Pronalazi nazive koji stvaraju probleme, posebno na Windowsu i s drugim programima: predugačka putanja (260 znakova ili više), naziv koji završava točkom ili razmakom, znak koji nije dopušten na Windowsu, rezervirani naziv sustava Windows, prazna datoteka (0 bajtova, uz <strong>i prazne datoteke (0 bajtova)</strong>), poveznica koja ne pokazuje ni na što.",
-     "Pritisnite <strong>Traži</strong>, zatim <strong>Popravi označene</strong>:",
+     "Pritisnite <strong>Pokreni pretragu</strong>, zatim <strong>Popravi označene</strong>:",
      [
       "nedopušteni znakovi postaju „_”, točke i razmaci na kraju se uklanjaju, rezervirani naziv postaje „_NAZIV”;",
       "prazne datoteke idu u koš za smeće: njihovi retci isprva nisu označeni, označite ih sami;",
@@ -711,14 +732,14 @@
    [
     "Prostor",
     [
-     "Pokazuje kamo odlazi prostor. <strong>Izmjeri</strong> računa veličinu svake podmape (pojedinačne datoteke u samoj mapi su stavka „(datoteke ovdje)”) i crta kartu blokova, s većim blokovima za teže mape. Dvostruki klik na blok ulazi u tu podmapu, <strong>Nadređena mapa</strong> vraća razinu više.",
+     "Pokazuje kamo odlazi prostor. <strong>Pokreni pretragu</strong> računa veličinu svake podmape (pojedinačne datoteke u samoj mapi su stavka „(datoteke ovdje)”) i crta kartu blokova, s većim blokovima za teže mape. Dvostruki klik na blok ulazi u tu podmapu, <strong>Nadređena mapa</strong> vraća razinu više.",
      "Ispod tablice mapa nalazi se 100 najvećih datoteka. Samo se one mogu označiti (isprva nijedna nije označena), da ih pošaljete u koš za smeće gumbom <strong>U Koš označene datoteke</strong> (mogu se vratiti iz Dnevnika) ili uklonite gumbom <strong>Izbriši označene zauvijek</strong>. Na Windowsu vrlo duga putanja (259 znakova ili više) ne može ići u koš za smeće."
     ]
    ],
    [
     "Disk",
     [
-     "Analizira cijeli disk, ili mapu, datoteku po datoteku. Gore je po jedna pločica za svaki disk računala, sa slobodnim prostorom i trakom zauzetog: klik na pločicu analizira cijeli taj disk. Za jednu mapu upišite je u polje <strong>Mapa</strong> i pritisnite <strong>Analiziraj</strong>. Čitanje koristi više procesora istodobno: na disku s milijunima datoteka potrebno je nekoliko desetaka sekundi. <strong>Zaustavi</strong> ga prekida, i tada veličine obuhvaćaju samo ono što je već pročitano.",
+     "Analizira cijeli disk, ili mapu, datoteku po datoteku. Gore je po jedna pločica za svaki disk računala, sa slobodnim prostorom i trakom zauzetog: klik na pločicu analizira cijeli taj disk. Za jednu mapu upišite je u polje <strong>Mapa</strong> i pritisnite <strong>Pokreni pretragu</strong>. Čitanje koristi više procesora istodobno: na disku s milijunima datoteka potrebno je nekoliko desetaka sekundi. <strong>Zaustavi</strong> ga prekida, i tada veličine obuhvaćaju samo ono što je već pročitano.",
      "Karta blokova prikazuje svaku datoteku kao pravokutnik velik koliko i njezina veličina, obojen prema ekstenziji; mape se otvaraju unutra, dok god ima mjesta da se nacrtaju. Kad prijeđete preko bloka, vidite putanju i veličinu. Klik odabire stavku, dvostruki klik ulazi u mapu; putanja iznad karte i <strong>Nadređena mapa</strong> vraćaju natrag.",
      "Ispod karte su tri popisa:",
      [
@@ -734,7 +755,7 @@
    [
     "Analiza",
     [
-     "Pokazuje što zauzima prostor u mapi: za svaku ekstenziju koliko ima datoteka i koliko teže, od najteže, a zatim 50 najvećih datoteka. Pritisnite <strong>Analiziraj</strong>. Služi samo za čitanje: ne dira nijednu datoteku.",
+     "Pokazuje što zauzima prostor u mapi: za svaku ekstenziju koliko ima datoteka i koliko teže, od najteže, a zatim 50 najvećih datoteka. Pritisnite <strong>Pokreni pretragu</strong>. Služi samo za čitanje: ne dira nijednu datoteku.",
      "<strong>Izvezi CSV</strong> sprema rezultat u CSV datoteku (predloženi naziv analysis_YYYYMMDD.csv), koja se otvara u programu za proračunske tablice."
     ]
    ],
@@ -756,7 +777,7 @@
     "Istek",
     [
      "Pravilo kaže: u ovoj mapi datoteke starije od toliko dana idu u koš za smeće. Možeš ga ograničiti na neke ekstenzije. Računa se novije od datuma stvaranja i izmjene, pa tek preuzeta datoteka nikad ne istječe odmah.",
-     "<strong>Pogledaj što je isteklo</strong> prikazuje popis, a ti odlučuješ. S opcijom <strong>svaki dan sama</strong> pravilo se izvršava jednom dnevno dok je Master Organizer otvoren, i u području obavijesti; ako nađe više od 500 datoteka, staje i čeka tebe. Može se poništiti iz Dnevnika. Iz naredbenog retka: <code>organizer scadenze</code>."
+     "<strong>Pokreni pretragu</strong> prikazuje popis, a ti odlučuješ. S opcijom <strong>svaki dan sama</strong> pravilo se izvršava jednom dnevno dok je Master Organizer otvoren, i u području obavijesti; ako nađe više od 500 datoteka, staje i čeka tebe. Može se poništiti iz Dnevnika. Iz naredbenog retka: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Glazbena biblioteka",
     [
-     "<strong>Provjeri pjesme</strong> ispisuje one kojima nedostaje izvođač, album, naslov, broj pjesme, godina ili naslovnica i kaže čime bi ih dopunio: drugim pjesmama u mapi, nazivima datoteka i, ako ostaviš kvačicu, MusicBrainzom i Cover Art Archiveom (primaju izvođača, album i tvoju IP adresu). <strong>Dopuni označene</strong> popunjava samo prazna polja.",
+     "<strong>Pokreni pretragu</strong> ispisuje one kojima nedostaje izvođač, album, naslov, broj pjesme, godina ili naslovnica i kaže čime bi ih dopunio: drugim pjesmama u mapi, nazivima datoteka i, ako ostaviš kvačicu, MusicBrainzom i Cover Art Archiveom (primaju izvođača, album i tvoju IP adresu). <strong>Dopuni označene</strong> popunjava samo prazna polja.",
      "<strong>Složi po izvođaču i albumu...</strong> pokazuje kamo bi pjesme išle i, ako kažeš da, premješta ih u mape Izvođač/Album. Sve se može poništiti iz Dnevnika."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Pretvori videozapise",
     [
-     "Pretvara videozapise pomoću FFmpeg-a. Na vrhu odjeljka je stanje FFmpeg-a: ako nedostaje, <strong>Instaliraj FFmpeg</strong> ga preuzima i instalira za Master Organizer (vidi Vanjski programi). Odaberite mapu, pritisnite <strong>Traži videozapise</strong>, označite datoteke, zatim <strong>Pretvori označene</strong>. <strong>Pregled</strong> prikazuje jedan kadar, <strong>Otvori</strong> otvara videozapis u playeru sustava, <strong>Info</strong> prikazuje zapise, kodeke, brzinu prijenosa i jezike, spremno za kopiranje.",
+     "Pretvara videozapise pomoću FFmpeg-a. Na vrhu odjeljka je stanje FFmpeg-a: ako nedostaje, <strong>Instaliraj FFmpeg</strong> ga preuzima i instalira za Master Organizer (vidi Vanjski programi). Odaberite mapu, pritisnite <strong>Pokreni pretragu</strong>, označite datoteke, zatim <strong>Pretvori označene</strong>. <strong>Pregled</strong> prikazuje jedan kadar, <strong>Otvori</strong> otvara videozapis u playeru sustava, <strong>Info</strong> prikazuje zapise, kodeke, brzinu prijenosa i jezike, spremno za kopiranje.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): otvara se svugdje;",
@@ -918,7 +939,7 @@
    [
     "Programi",
     [
-     "Instalira programe koje koristite u jednom potezu, na primjer na tek postavljenom računalu. Popis napišete jednom: <strong>Otvori popis</strong> otvara datoteku popisa (i stvara je ako nedostaje), <strong>Učitaj ponovo</strong> ponovno je čita. Isprva je popis prazan.",
+     "Instalira programe koje koristite u jednom potezu, na primjer na tek postavljenom računalu. Popis napišete jednom: <strong>Otvori popis</strong> otvara datoteku popisa (i stvara je ako nedostaje), <strong>Pokreni pretragu</strong> ponovno je čita. Na početku sadrži dvadesetak uobičajenih programa, nijedan označen; <strong>Dodaj one s ovog računala</strong> dodaje one instalirane na računalu.",
      [
       "Windows: koristi se winget. Popis se nalazi pokraj programa i svaka stavka treba winget id, koji pronalazite naredbom winget search i zatim naziv. Windows samo jednom traži administratorska prava. Ako winget nedostaje, program ga pokušava instalirati od Microsofta. Već instalirani programi se preskaču;",
       "Linux: apt (Ubuntu, Debian i izvedenice), dnf (Fedora), zypper (openSUSE) ili pacman (Arch i izvedenice). Lozinka se traži pomoću pkexec, koji mora biti instaliran;",
@@ -930,8 +951,8 @@
    [
     "Instalirani programi",
     [
-     "Prikazuje programe instalirane na računalu s trenutačnom i dostupnom verzijom: s wingetom na Windowsu, aptom ili pacmanom na Linuxu (s aptom samo ručno instalirani paketi), Homebrewom na Macu. Provjera se pokreće sama kad prvi put otvorite odjeljak; <strong>Traži ažuriranja</strong> je ponovno pokreće.",
-     "<strong>Traži</strong> filtrira po nazivu ili id-u, <strong>Samo s ažuriranjima</strong> skriva ostale. <strong>Ažuriraj označene</strong> ažurira odabrane; <strong>Ažuriraj sve</strong> ažurira sve što ima novu verziju. Na Windowsu se ažuriranje otvara u zasebnom prozoru. Na kraju se popis ponovno čita.",
+     "Prikazuje programe instalirane na računalu s trenutačnom i dostupnom verzijom: s wingetom na Windowsu, aptom ili pacmanom na Linuxu (s aptom samo ručno instalirani paketi), Homebrewom na Macu. Pritisnite <strong>Pokreni pretragu</strong> za čitanje popisa. Crveno: važno ažuriranje (sigurnost ili nova glavna verzija). Narančasto: nije ažurirano više od 6 mjeseci.",
+     "<strong>Traži</strong> filtrira po nazivu ili id-u, <strong>Samo s ažuriranjima</strong> skriva ostale. <strong>Ažuriraj označene</strong> ažurira odabrane; <strong>Ažuriraj sve</strong> ažurira sve što ima novu verziju. S wingetom i Homebrewom ažuriranje teče bez zasebnog prozora, s trakom napretka u svakom retku. «Zaustavi» odmah prekida preuzimanje; započeta instalacija se dovršava, a ostale se preskaču. Na kraju se popis ponovno čita.",
      "<strong>Deinstaliraj označene</strong> uklanja s računala označene programe, i one bez ažuriranja, nakon pitanja s popisom. Na Windowsu se deinstalacija otvara u zasebnom prozoru i neki programi postavljaju svoja pitanja. Na Linuxu s apt-om najprije se radi proba na prazno, a pitanje kaže i koji bi još paketi otišli jer trebaju označene; pacman i Homebrew sami odbijaju ako je program potreban nekom drugom.",
      "Redak s novom verzijom, ali nesigurnim id-om (winget ga ponekad skraćuje) ne može se označiti: ažurira se samo gumbom <strong>Ažuriraj sve</strong>."
     ]
@@ -947,13 +968,22 @@
     "Zdravlje diskova",
     [
      "<strong>Brza provjera</strong> pita diskove jesu li u redu. <strong>Potpuna provjera</strong> dodaje temperaturu, istrošenost, sate rada i pogreške, pa sustav traži dopuštenje administratora. Ako je disk u opasnosti, odmah kopiraj važne datoteke drugamo.",
+     "Temperatura, sati rada i pogreške čitaju se i bez administratorskih ovlasti, kad ih disk daje.",
      "Na Linuxu i macOS-u treba smartmontools, koji odjeljak instalira. Neki USB diskovi ne kažu ništa o sebi. Iz naredbenog retka: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Nadzor hardvera",
+    [
+     "Procesor, memorija, grafička kartica, diskovi i mreža uživo, i u widgetu na radnoj površini. Pritisnite „Pokreni nadzor” za podatke uživo.",
+     "Widget na radnoj površini: povucite ga kamo želite; zatvara se svojim ×.",
+     "Temperatura procesora ovdje se ne može očitati bez sistemskog upravljačkog programa."
     ]
    ],
    [
     "Privremene datoteke i predmemorija",
     [
-     "<strong>Pogledaj koliko zauzimaju</strong> važe privremene datoteke, predmemoriju preglednika i sustava i za svaku kaže što se događa ako se ukloni. <strong>Očisti označene</strong> ih briše zauvijek, mimo koša za smeće. Svježe datoteke i one u upotrebi ostaju; dokumenti, lozinke, povijest i favoriti se ne diraju."
+     "<strong>Pokreni pretragu</strong> važe privremene datoteke, predmemoriju preglednika i sustava i za svaku kaže što se događa ako se ukloni. <strong>Očisti označene</strong> ih briše zauvijek, mimo koša za smeće. Svježe datoteke i one u upotrebi ostaju; dokumenti, lozinke, povijest i favoriti se ne diraju."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Selidba računala",
     [
+     "<strong>Pokreni pretragu</strong> prikazuje programe s ovog računala: u datoteku idu samo oni koje ostavite označene.",
      "Na starom računalu pritisni <strong>Spremi popis programa...</strong> i kopiraj datoteku na USB stick. Na novom pritisni <strong>Otvori popis...</strong>: programi koji nedostaju su označeni, <strong>Instaliraj označene</strong> ih sve instalira putem winget, Homebrew ili upravitelja paketa na Linuxu.",
      "Programi instalirani ručno, koje upravitelj ne poznaje, ispisuju se zasebno. Popis vrijedi među računalima s istim upraviteljem; sadrži samo nazive i verzije, ne podatke programa."
+    ]
+   ],
+   [
+    "Premjesti programe",
+    [
+     "Premješta program na drugi disk bez ponovne instalacije, samo kad se to može bez rizika, i vraća ga.",
+     "Pritisnite <strong>Pokreni pretragu</strong>, označite programe, odaberite disk u <strong>Premjesti na</strong> i pritisnite <strong>Premjesti označene</strong>. <strong>Vrati na mjesto</strong> ih vraća. Prvo zatvorite program i isprobajte ga prije pražnjenja koša.",
+     "Samo programi instalirani za vašeg korisnika, bez usluga i upravljačkih programa. Isključeni su antivirus, VPN, anti-cheat, sinkronizacija u oblaku i dijelovi sustava Windows. Nakon ažuriranja program se može vratiti na prijašnji disk. Izostavljeni su i preglednici, upravitelji lozinki i programi s vlastitim ažuriranjem."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Pri pokretanju</strong>: <strong>pamti posljednje vrijednosti svakog odjeljka</strong> (prema zadanim postavkama uključeno) vraća polja kakva su bila kad ste zatvorili program; <strong>Zaboravi zapamćene vrijednosti</strong> ih briše, a predlošci postavki i profili ostaju;",
       "<strong>Obavijesti</strong>: <strong>obavijesti kad završi dugi posao (kad je prozor u pozadini)</strong>, prema zadanim postavkama isključeno;",
       "<strong>Oblak</strong>: <strong>ne čitaj datoteke koje su samo u oblaku (OneDrive, iCloud...): čitanje ih preuzima</strong>, prema zadanim postavkama uključeno (vidi niže);",
-      "<strong>Verzija</strong>: <strong>obavijesti kad izađe nova verzija</strong> i <strong>Provjeri sada</strong>;",
+      "<strong>Verzija</strong>: <strong>obavijesti kad izađe nova verzija</strong> i <strong>Provjeri ažuriranje</strong>;",
       "<strong>Upravitelj datoteka</strong>, samo Windows: stavka „Otvori s Master Organizerom” u izborniku mape (desni klik);",
       "<strong>Profili</strong>: <strong>Spremi sve odjeljke kao profil...</strong> pamti polja svih odjeljaka zajedno pod jednim nazivom; <strong>Učitaj</strong> ih vraća, <strong>Izbriši</strong> briše odabrani profil."
      ],

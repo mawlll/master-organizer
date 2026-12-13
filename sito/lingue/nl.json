@@ -125,6 +125,10 @@
     "Temperatuur, slijtage, uren en fouten van elke schijf, met een oordeel in gewone woorden voordat hij kapotgaat."
    ],
    [
+    "Hardwaremonitor",
+    "Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad."
+   ],
+   [
     "Tijdelijk en cache",
     "Hoeveel ruimte tijdelijke bestanden en browsercaches innemen, en het opruimen van wat je kiest."
    ],
@@ -139,6 +143,10 @@
    [
     "Verhuizing pc",
     "Bewaart de lijst van geïnstalleerde programma's en zet ze allemaal tegelijk terug op de nieuwe computer."
+   ],
+   [
+    "Programma's verplaatsen",
+    "Verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan, en zet het terug."
    ],
    [
     "Pc-specificaties",
@@ -241,6 +249,7 @@
   "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
   "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”.",
   "d_github": "Of: downloaden via GitHub",
+  "d_conto": "downloads in totaal, alle versies (we tellen alleen het aantal, niets over wie downloadt)",
   "cap": [
    "Hernoemen: acht foto's met rommelige namen en daarnaast de nieuwe naam van elk. Er verandert niets tot je bevestigt.",
    "Schijf: de ruimtekaart, met per bestand een blok zo groot als zijn omvang, en daaronder de mappenboom.",
@@ -295,6 +304,8 @@
    "Geïnstalleerde programma's: Toont de programma's op je computer: werk bij wat een nieuwe versie heeft of de-installeer wat je niet gebruikt.",
    "Vergrendelde bestanden: Zegt welk programma een bestand open houdt dat niet te verplaatsen of te verwijderen is, en vraagt het om af te sluiten.",
    "Verhuizing pc: Bewaart de lijst van je programma's en installeert ze allemaal tegelijk op de nieuwe computer.",
+   "Programma's verplaatsen: Verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan, en zet het terug.",
+   "Hardwaremonitor: Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad.",
    "Logboek: De lijst van alles wat Organizer met je bestanden heeft gedaan, met de mogelijkheid om ongedaan te maken.",
    "Instellingen: Taal, uiterlijk, profielen en meldingen. Hier kies je ook de vormgeving: vloeibaar glas, kleuren en licht of donker."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Gekopieerd"
  },
  "novita": {
+  "0.17.0": [
+   "Hardwaremonitor: Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad.",
+   "Programma's: In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; <strong>Die van deze pc toevoegen</strong> voegt de op de computer geïnstalleerde toe.",
+   "Verhuizing pc: <strong>Zoeken starten</strong> toont de programma's van deze computer: alleen de aangevinkte komen in het bestand.",
+   "Gezondheid van de schijven: Temperatuur, draaiuren en fouten worden ook zonder beheerdersrechten gelezen, als de schijf ze geeft.",
+   "Nieuw onderdeel Programma's verplaatsen (Windows): verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan.",
+   "Updates met winget en Homebrew zonder zwart venster: een balk bij elk programma en de knop Stoppen.",
+   "Programmanamen worden rood of oranje als een update belangrijk is of al maanden ontbreekt.",
+   "In Instellingen de knop „Zoeken naar update”; zoekacties starten alleen met „Zoeken starten”, nooit vanzelf."
+  ],
   "0.16.0": [
    "Dertien nieuwe secties. Netwerk: hoeveel je nu downloadt en uploadt, de gegevens van de netwerkadapters, verbonden programma's en de snelheidstest.",
    "Verhuizing pc: bewaart de programmalijst en installeert ze opnieuw op de nieuwe computer. Opstartprogramma's: wat vanzelf start, uit en weer aan te zetten.",
@@ -564,7 +585,7 @@
       "sleep een map naar het venster (een bestand telt als zijn map). Binnen een sectie gaat de map naar die sectie; vanaf Start gaat hij naar alle secties en opent de eerste, Hernoemen;",
       "klik op Windows in Verkenner met de rechtermuisknop op een map en kies “Openen met Master Organizer”, als je dat in Instellingen hebt aangezet: het venster opent dan al op die map."
      ],
-     "Het werk volgt altijd hetzelfde patroon: eerst de voorvertoning, dan uitvoeren. De knop voor de voorvertoning (<strong>Voorvertoning</strong>, <strong>Zoeken</strong>, <strong>Controleren</strong>, afhankelijk van de sectie) toont in een tabel wat er met elk bestand zou gebeuren, zonder iets aan te raken. Alleen wat aangevinkt blijft, wordt uitgevoerd. Rijen met een probleem (naam al in gebruik, onleesbaar bestand) blijven vergrendeld en de kolom met opmerkingen zegt waarom. Voordat het programma iets doet, vraagt het om bevestiging.",
+     "Het werk volgt altijd hetzelfde patroon: eerst de voorvertoning, dan uitvoeren. De knop voor de voorvertoning (<strong>Voorvertoning</strong>, <strong>Zoeken starten</strong>, afhankelijk van de sectie) toont in een tabel wat er met elk bestand zou gebeuren, zonder iets aan te raken. Alleen wat aangevinkt blijft, wordt uitgevoerd. Rijen met een probleem (naam al in gebruik, onleesbaar bestand) blijven vergrendeld en de kolom met opmerkingen zegt waarom. Voordat het programma iets doet, vraagt het om bevestiging.",
      "Taken lopen op de achtergrond: het venster blijft bruikbaar en de balk onderaan toont de voortgang. <strong>Stoppen</strong> onderbreekt de lopende taak. Wat al gedaan is, blijft gedaan en komt in het Logboek; de rest wordt niet aangeraakt.",
      "Als een taak minstens 20 seconden duurt en het venster intussen niet op de voorgrond staat, kan het programma een systeemmelding sturen als hij klaar is. De melding zet je aan in Instellingen (standaard staat hij uit).",
      "Rechtsboven in elke sectie met velden staat <strong>Voorinstellingen</strong>: <strong>Opslaan...</strong> onthoudt de waarden van de sectie onder een naam, een naam kiezen in het menu zet ze terug, <strong>Verwijderen</strong> wist de gekozen voorinstelling."
@@ -595,7 +616,7 @@
    [
     "Duplicaten",
     [
-     "Vindt dubbele bestanden en laat je één exemplaar over. Kies de <strong>Modus</strong> en druk op <strong>Zoeken</strong>: in elke groep is het groene bestand het bestand dat blijft, de andere zijn aangevinkt.",
+     "Vindt dubbele bestanden en laat je één exemplaar over. Kies de <strong>Modus</strong> en druk op <strong>Zoeken starten</strong>: in elke groep is het groene bestand het bestand dat blijft, de andere zijn aangevinkt.",
      [
       "<strong>identieke inhoud (zeker)</strong>: bestanden die byte voor byte gelijk zijn, ook met verschillende namen. Lege bestanden (0 bytes) worden niet meegenomen.",
       "<strong>vergelijkbare naam: x (1), x_compressed</strong>: kopieën zoals “x (1).pdf” of “x_compressed.pdf” naast “x.pdf”. Kopieën met een andere inhoud worden gemeld en niet aangeraakt.",
@@ -633,7 +654,7 @@
       "<strong>bestanden gewijzigd tussen twee data</strong>: bestanden gewijzigd tussen <strong>van</strong> en <strong>tot</strong> (dag/maand/jaar, beide grenzen inbegrepen);",
       "<strong>lege mappen</strong>: lege mappen, ook die alleen andere lege mappen bevatten."
      ],
-     "Druk op <strong>Voorvertoning</strong>: de rijen komen allemaal aangevinkt binnen; vink uit wat je wilt houden. Daarna <strong>Aangevinkte naar de Prullenbak</strong> (terug te halen via het Logboek) of <strong>Aangevinkte definitief verwijderen</strong> (niet terug te halen). Een map die intussen niet meer leeg is, wordt overgeslagen."
+     "Druk op <strong>Zoeken starten</strong>: de rijen komen allemaal aangevinkt binnen; vink uit wat je wilt houden. Daarna <strong>Aangevinkte naar de Prullenbak</strong> (terug te halen via het Logboek) of <strong>Aangevinkte definitief verwijderen</strong> (niet terug te halen). Een map die intussen niet meer leeg is, wordt overgeslagen."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Controleert of bestanden niet beschadigd of afgekapt zijn: PDF, EPUB, CBZ en ZIP, MOBI, AZW en AZW3, afbeeldingen JPG, PNG, GIF en BMP. <strong>alleen extensies</strong> beperkt de controle tot die typen.",
      "De normale controle kijkt naar het begin en het eind van het bestand en naar de inhoudsopgave van archieven. <strong>grondig (leest alles, traag)</strong> leest alles: het controleert de inhoud van archieven en decodeert afbeeldingen.",
-     "Druk op <strong>Controleren</strong>: bestanden met een probleem verschijnen in rood, met de reden. Geen enkel bestand is aangevinkt: jij beslist wat je verwijdert met <strong>Aangevinkte naar de Prullenbak</strong> of <strong>Aangevinkte definitief verwijderen</strong>. Een bestand dat het programma niet kan controleren (onbekend formaat, versleutelde pdf, bestand vergrendeld door een ander programma) wordt nooit als kapot gemarkeerd."
+     "Druk op <strong>Zoeken starten</strong>: bestanden met een probleem verschijnen in rood, met de reden. Geen enkel bestand is aangevinkt: jij beslist wat je verwijdert met <strong>Aangevinkte naar de Prullenbak</strong> of <strong>Aangevinkte definitief verwijderen</strong>. Een bestand dat het programma niet kan controleren (onbekend formaat, versleutelde pdf, bestand vergrendeld door een ander programma) wordt nooit als kapot gemarkeerd."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematische namen",
     [
      "Vindt namen die problemen geven, vooral op Windows en met andere programma's: pad te lang (260 tekens of meer), naam die eindigt op een punt of een spatie, teken dat op Windows niet is toegestaan, gereserveerde Windows-naam, leeg bestand (0 bytes, met <strong>ook lege bestanden (0 bytes)</strong>), koppeling die naar niets wijst.",
-     "Druk op <strong>Zoeken</strong>, daarna op <strong>Aangevinkte oplossen</strong>:",
+     "Druk op <strong>Zoeken starten</strong>, daarna op <strong>Aangevinkte oplossen</strong>:",
      [
       "verboden tekens worden “_”, punten en spaties aan het eind worden weggehaald, een gereserveerde naam wordt “_NAAM”;",
       "lege bestanden gaan naar de Prullenbak: hun rijen zijn eerst niet aangevinkt, die vink je zelf aan;",
@@ -711,14 +732,14 @@
    [
     "Ruimte",
     [
-     "Toont waar de ruimte naartoe gaat. <strong>Meten</strong> berekent de grootte van elke submap (losse bestanden in de map zelf vormen de regel “(bestand hier)”) en tekent een kaart van blokken, met grotere blokken voor zwaardere mappen. Dubbelklikken op een blok gaat die submap in, <strong>Bovenliggende map</strong> gaat weer omhoog.",
+     "Toont waar de ruimte naartoe gaat. <strong>Zoeken starten</strong> berekent de grootte van elke submap (losse bestanden in de map zelf vormen de regel “(bestand hier)”) en tekent een kaart van blokken, met grotere blokken voor zwaardere mappen. Dubbelklikken op een blok gaat die submap in, <strong>Bovenliggende map</strong> gaat weer omhoog.",
      "Onder de tabel met mappen staan de 100 grootste bestanden. Alleen die kunnen worden aangevinkt (eerst is er geen aangevinkt), om ze naar de Prullenbak te sturen met <strong>Aangevinkte bestanden naar de Prullenbak</strong> (terug te halen via het Logboek) of ze te verwijderen met <strong>Aangevinkte definitief verwijderen</strong>. Op Windows kan een heel lang pad (259 tekens of meer) niet naar de Prullenbak."
     ]
    ],
    [
     "Schijf",
     [
-     "Analyseert een hele schijf, of een map, bestand voor bestand. Bovenaan staat een tegel voor elke schijf van de computer, met de vrije ruimte en een balk van de gebruikte: een klik op de tegel analyseert die hele schijf. Voor één map typ je die in het veld <strong>Map</strong> en druk je op <strong>Analyseren</strong>. Het lezen gebruikt meerdere processors tegelijk: op een schijf met miljoenen bestanden duurt het enkele tientallen seconden. <strong>Stoppen</strong> onderbreekt het, en de groottes tellen dan alleen wat al gelezen is.",
+     "Analyseert een hele schijf, of een map, bestand voor bestand. Bovenaan staat een tegel voor elke schijf van de computer, met de vrije ruimte en een balk van de gebruikte: een klik op de tegel analyseert die hele schijf. Voor één map typ je die in het veld <strong>Map</strong> en druk je op <strong>Zoeken starten</strong>. Het lezen gebruikt meerdere processors tegelijk: op een schijf met miljoenen bestanden duurt het enkele tientallen seconden. <strong>Stoppen</strong> onderbreekt het, en de groottes tellen dan alleen wat al gelezen is.",
      "De tegelkaart toont elk bestand als een rechthoek zo groot als zijn grootte, gekleurd naar de extensie; mappen openen zich erin, zolang er ruimte is om ze te tekenen. Als je over een blok gaat, zie je pad en grootte. Een klik kiest het item, een dubbelklik gaat de map in; het pad boven de kaart en <strong>Bovenliggende map</strong> brengen je terug.",
      "Onder de kaart staan drie lijsten:",
      [
@@ -734,7 +755,7 @@
    [
     "Analyse",
     [
-     "Toont wat ruimte inneemt in een map: per extensie hoeveel bestanden er zijn en hoeveel ze wegen, van zwaar naar licht, en daarna de 50 grootste bestanden. Druk op <strong>Analyseren</strong>. Het leest alleen: het raakt geen enkel bestand aan.",
+     "Toont wat ruimte inneemt in een map: per extensie hoeveel bestanden er zijn en hoeveel ze wegen, van zwaar naar licht, en daarna de 50 grootste bestanden. Druk op <strong>Zoeken starten</strong>. Het leest alleen: het raakt geen enkel bestand aan.",
      "<strong>CSV exporteren</strong> slaat het resultaat op in een CSV-bestand (voorgestelde naam analysis_YYYYMMDD.csv), te openen met een spreadsheet."
     ]
    ],
@@ -756,7 +777,7 @@
     "Verlooptijden",
     [
      "Een regel zegt: in deze map gaan bestanden die ouder zijn dan zoveel dagen naar de Prullenbak. Je kunt hem beperken tot bepaalde extensies. De meest recente van de aanmaak- en wijzigingsdatum telt, dus een net gedownload bestand verloopt nooit meteen.",
-     "<strong>Bekijken wat verlopen is</strong> toont de lijst en jij beslist. Met <strong>elke dag vanzelf</strong> draait de regel één keer per dag zolang Master Organizer open is, ook in het systeemvak; als hij meer dan 500 bestanden vindt, stopt hij en wacht op jou. Ongedaan te maken via het Logboek. Vanaf de opdrachtregel: <code>organizer scadenze</code>."
+     "<strong>Zoeken starten</strong> toont de lijst en jij beslist. Met <strong>elke dag vanzelf</strong> draait de regel één keer per dag zolang Master Organizer open is, ook in het systeemvak; als hij meer dan 500 bestanden vindt, stopt hij en wacht op jou. Ongedaan te maken via het Logboek. Vanaf de opdrachtregel: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Muziekbibliotheek",
     [
-     "<strong>Nummers controleren</strong> toont de nummers waarvan artiest, album, titel, nummer, jaar of cover ontbreekt, en zegt waarmee ze aangevuld zouden worden: de andere nummers in de map, de bestandsnamen en, als je het vinkje laat staan, MusicBrainz en Cover Art Archive (die ontvangen artiest, album en je IP-adres). <strong>Aangevinkte aanvullen</strong> vult alleen lege velden in.",
+     "<strong>Zoeken starten</strong> toont de nummers waarvan artiest, album, titel, nummer, jaar of cover ontbreekt, en zegt waarmee ze aangevuld zouden worden: de andere nummers in de map, de bestandsnamen en, als je het vinkje laat staan, MusicBrainz en Cover Art Archive (die ontvangen artiest, album en je IP-adres). <strong>Aangevinkte aanvullen</strong> vult alleen lege velden in.",
      "<strong>Ordenen op artiest en album...</strong> toont waar de nummers heen zouden gaan en verplaatst ze, als je ja zegt, naar mappen Artiest/Album. Alles is ongedaan te maken via het Logboek."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Video's converteren",
     [
-     "Converteert video's met FFmpeg. Bovenaan de sectie staat de status van FFmpeg: als het ontbreekt, downloadt <strong>FFmpeg installeren</strong> het en installeert het voor Master Organizer (zie Externe programma's). Kies de map, druk op <strong>Video's zoeken</strong>, vink de bestanden aan, daarna <strong>Aangevinkte converteren</strong>. <strong>Voorvertoning</strong> toont een frame, <strong>Openen</strong> opent de video in de speler van het systeem, <strong>Info</strong> toont tracks, codecs, bitrate en talen, klaar om te kopiëren.",
+     "Converteert video's met FFmpeg. Bovenaan de sectie staat de status van FFmpeg: als het ontbreekt, downloadt <strong>FFmpeg installeren</strong> het en installeert het voor Master Organizer (zie Externe programma's). Kies de map, druk op <strong>Zoeken starten</strong>, vink de bestanden aan, daarna <strong>Aangevinkte converteren</strong>. <strong>Voorvertoning</strong> toont een frame, <strong>Openen</strong> opent de video in de speler van het systeem, <strong>Info</strong> toont tracks, codecs, bitrate en talen, klaar om te kopiëren.",
      "<strong>Formaat</strong>:",
      [
       "MP4 (H.264): gaat overal open;",
@@ -918,7 +939,7 @@
    [
     "Programma's",
     [
-     "Installeert de programma's die je gebruikt in één keer, bijvoorbeeld op een pas ingerichte computer. Je schrijft de lijst één keer: <strong>Lijst openen</strong> opent het lijstbestand (en maakt het aan als het ontbreekt), <strong>Herladen</strong> leest het opnieuw. In het begin is de lijst leeg.",
+     "Installeert de programma's die je gebruikt in één keer, bijvoorbeeld op een pas ingerichte computer. Je schrijft de lijst één keer: <strong>Lijst openen</strong> opent het lijstbestand (en maakt het aan als het ontbreekt), <strong>Zoeken starten</strong> leest het opnieuw. In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; <strong>Die van deze pc toevoegen</strong> voegt de op de computer geïnstalleerde toe.",
      [
       "Windows: winget wordt gebruikt. De lijst staat naast het programma en elke regel heeft de winget-id nodig, die je vindt met de opdracht winget search gevolgd door de naam. Windows vraagt maar één keer om beheerdersrechten. Als winget ontbreekt, probeert het programma het bij Microsoft te installeren. Programma's die al zijn geïnstalleerd, worden overgeslagen;",
       "Linux: apt (Ubuntu, Debian en afgeleiden), dnf (Fedora), zypper (openSUSE) of pacman (Arch en afgeleiden). Het wachtwoord wordt gevraagd met pkexec, dat geïnstalleerd moet zijn;",
@@ -930,8 +951,8 @@
    [
     "Geïnstalleerde programma's",
     [
-     "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt, dnf, zypper of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. De controle start vanzelf de eerste keer dat je de sectie opent; <strong>Controleren op updates</strong> voert hem opnieuw uit.",
-     "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Op Windows opent het bijwerken in een apart venster. Aan het eind wordt de lijst opnieuw gelezen.",
+     "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt, dnf, zypper of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. Druk op <strong>Zoeken starten</strong> om de lijst te lezen. Rood: belangrijke update (beveiliging of nieuwe hoofdversie). Oranje: al meer dan 6 maanden niet bijgewerkt.",
+     "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Met winget en Homebrew gaat het bijwerken zonder apart venster, met een voortgangsbalk op elke regel. «Stoppen» breekt een download meteen af; een begonnen installatie wordt afgemaakt en de andere worden overgeslagen. Aan het eind wordt de lijst opnieuw gelezen.",
      "<strong>Aangevinkte de-installeren</strong> haalt de aangevinkte programma's van de computer, ook die zonder updates, na een vraag met de lijst. Op Windows opent de de-installatie in het aparte venster en sommige programma's stellen hun eigen vragen. Op Linux met apt wordt eerst een proefrun gedaan, en de vraag zegt ook welke andere pakketten mee zouden gaan omdat ze de aangevinkte nodig hebben; pacman en Homebrew weigeren uit zichzelf als een ander programma het nodig heeft.",
      "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>."
     ]
@@ -947,13 +968,22 @@
     "Gezondheid van de schijven",
     [
      "<strong>Snelle controle</strong> vraagt de schijven of het goed met ze gaat. <strong>Volledige controle</strong> voegt temperatuur, slijtage, uren en fouten toe, en daarvoor vraagt het systeem om toestemming van de beheerder. Als een schijf in gevaar is, kopieer dan meteen de belangrijke bestanden ergens anders heen.",
+     "Temperatuur, draaiuren en fouten worden ook zonder beheerdersrechten gelezen, als de schijf ze geeft.",
      "Op Linux en macOS is smartmontools nodig, dat de sectie installeert. Sommige USB-schijven geven niets over zichzelf prijs. Vanaf de opdrachtregel: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Hardwaremonitor",
+    [
+     "Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad. Druk op “Monitor starten” om livegegevens te zien.",
+     "Widget op het bureaublad: sleep het waar u wilt; sluiten met het ×.",
+     "De processortemperatuur kan hier niet worden gelezen zonder systeemstuurprogramma."
     ]
    ],
    [
     "Tijdelijk en cache",
     [
-     "<strong>Bekijken hoeveel ruimte ze innemen</strong> weegt de tijdelijke bestanden, de browsercaches en die van het systeem, en zegt bij elk wat er gebeurt als je het verwijdert. <strong>Aangevinkte opruimen</strong> verwijdert ze voorgoed, zonder via de Prullenbak te gaan. Recente bestanden en bestanden in gebruik blijven; documenten, wachtwoorden, geschiedenis en favorieten blijven onaangeroerd."
+     "<strong>Zoeken starten</strong> weegt de tijdelijke bestanden, de browsercaches en die van het systeem, en zegt bij elk wat er gebeurt als je het verwijdert. <strong>Aangevinkte opruimen</strong> verwijdert ze voorgoed, zonder via de Prullenbak te gaan. Recente bestanden en bestanden in gebruik blijven; documenten, wachtwoorden, geschiedenis en favorieten blijven onaangeroerd."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Verhuizing pc",
     [
+     "<strong>Zoeken starten</strong> toont de programma's van deze computer: alleen de aangevinkte komen in het bestand.",
      "Druk op de oude computer op <strong>Programmalijst opslaan...</strong> en kopieer het bestand naar een USB-stick. Druk op de nieuwe op <strong>Een lijst openen...</strong>: de ontbrekende programma's zijn aangevinkt, <strong>Aangevinkte installeren</strong> installeert ze allemaal met winget, Homebrew of het pakketbeheer van Linux.",
      "Programma's die met de hand zijn geïnstalleerd en die het pakketbeheer niet kent, worden apart getoond. De lijst werkt tussen computers met hetzelfde pakketbeheer; hij bevat alleen namen en versies, niet de gegevens van de programma's."
+    ]
+   ],
+   [
+    "Programma's verplaatsen",
+    [
+     "Verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan, en zet het terug.",
+     "Druk op <strong>Zoeken starten</strong>, vink de programma's aan, kies de schijf bij <strong>Verplaatsen naar</strong> en druk op <strong>Aangevinkte verplaatsen</strong>. <strong>Terugzetten</strong> zet ze terug. Sluit eerst het programma en test het voordat je de Prullenbak leegt.",
+     "Alleen programma's die voor jouw gebruiker zijn geïnstalleerd, zonder services of stuurprogramma's. Antivirus, VPN, anti-cheat, cloudsynchronisatie en Windows-onderdelen zijn uitgesloten. Na een update kan een programma terugkeren naar de vorige schijf. Browsers, wachtwoordbeheerders en programma's met een eigen updater vallen ook af."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Bij het opstarten</strong>: <strong>onthoudt de laatste waarden van elke sectie</strong> (standaard aan) zet de velden terug zoals ze waren toen je afsloot; <strong>Onthouden waarden vergeten</strong> wist ze, maar bewaart voorinstellingen en profielen;",
       "<strong>Meldingen</strong>: <strong>waarschuwen als een lange taak klaar is (met het venster op de achtergrond)</strong>, standaard uit;",
       "<strong>Cloud</strong>: <strong>bestanden die alleen in de cloud staan (OneDrive, iCloud...) niet lezen: lezen downloadt ze</strong>, standaard aan (zie hieronder);",
-      "<strong>Versie</strong>: <strong>waarschuwt als er een nieuwe versie uitkomt</strong> en <strong>Nu controleren</strong>;",
+      "<strong>Versie</strong>: <strong>waarschuwt als er een nieuwe versie uitkomt</strong> en <strong>Zoeken naar update</strong>;",
       "<strong>Verkenner</strong>, alleen Windows: de regel “Openen met Master Organizer” in het menu van mappen (rechtermuisknop);",
       "<strong>Profielen</strong>: <strong>Alle secties als profiel opslaan...</strong> onthoudt de velden van alle secties samen onder een naam; <strong>Laden</strong> zet ze terug, <strong>Verwijderen</strong> wist het gekozen profiel."
      ],

@@ -167,7 +167,7 @@ impl Scheda for Musica {
         self.campi.casella(ui, "rete", &t("cerca anno e copertina in rete (MusicBrainz e Cover Art Archive)"));
         ui.label(RichText::new(t("La ricerca manda solo artista e album. Si riempiono solo i campi vuoti, mai quelli già scritti.")).color(p.muto));
         ui.add_space(6.0);
-        let voci = ["Riordina per artista e album...", "Controlla i brani", "Completa gli spuntati"];
+        let voci = ["Riordina per artista e album...", "Avvia ricerca", "Completa gli spuntati"];
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.ordina(f),
             Some(1) => self.controlla(f),

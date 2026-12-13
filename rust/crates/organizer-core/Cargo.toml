@@ -28,8 +28,8 @@ tutto = [
     "documenti", "copertina", "analisi", "spazio", "pulizia", "nomi", "impronte", "integrita", "archivi",
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
-    "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "trasloco", "ocr", "protetta",
-    "filigrana", "scadenze", "musica", "rapporto",
+    "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
+    "filigrana", "scadenze", "musica", "rapporto", "sensori",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -86,6 +86,7 @@ avvio_programmi = ["sicuro", "dep:libc"]
 temporanei = ["sicuro", "spazio", "pulizia"]
 smart = ["esterni"]
 bloccati = ["sicuro", "dep:sysinfo"]
+sposta_programmi = ["sicuro", "dep:sysinfo", "dep:sha2"]
 trasloco = ["aggiorna", "impostazioni"]
 ocr = ["pdf_cbz", "esterni", "immagini", "rete", "dep:sha1"]
 protetta = ["sicuro", "archivi", "spazio", "x_zip", "zip/aes-crypto"]
@@ -93,6 +94,7 @@ filigrana = ["immagini", "pdf_cbz", "dep:ab_glyph", "dep:flate2"]
 scadenze = ["pulizia", "impostazioni", "spazio"]
 musica = ["tag", "raccolte", "online"]
 rapporto = ["spazio", "temporanei"]
+sensori = ["rete_pc", "smart", "dep:sysinfo", "sysinfo/disk"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -138,7 +140,8 @@ windows-sys = { version = "0.101", features = [
     "Win32_System_Time", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
     "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
-    "Win32_System_RestartManager",
+    "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
+    "Win32_System_Performance", "Wdk_Graphics_Direct3D",
 ] }
 
 [target.'cfg(unix)'.dependencies]

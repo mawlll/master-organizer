@@ -125,6 +125,10 @@
     "Température, usure, heures et erreurs de chaque disque, avec un verdict en termes simples avant qu'il ne lâche."
    ],
    [
+    "Moniteur matériel",
+    "Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau."
+   ],
+   [
     "Temporaires et caches",
     "Quelle place occupent les fichiers temporaires et les caches des navigateurs, et le nettoyage de ceux que vous choisissez."
    ],
@@ -139,6 +143,10 @@
    [
     "Déménagement du PC",
     "Enregistre la liste des programmes installés et les remet tous ensemble sur le nouvel ordinateur."
+   ],
+   [
+    "Déplacer des programmes",
+    "Déplace un programme vers un autre disque sans le réinstaller, seulement si c'est sans risque, et le remet en place."
    ],
    [
     "Fiche du PC",
@@ -241,6 +249,7 @@
   "m_avv_t": "Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur.",
   "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même ».",
   "d_github": "Sinon : télécharger depuis GitHub",
+  "d_conto": "téléchargements au total, toutes versions (nous ne comptons que le nombre, rien sur la personne)",
   "cap": [
    "Renommer : huit photos aux noms en désordre et, à côté, le nouveau nom de chacune. Rien ne change avant votre confirmation.",
    "Disque : la carte de l’espace, un bloc par fichier proportionnel à son poids, avec l’arborescence des dossiers en dessous.",
@@ -295,6 +304,8 @@
    "Programmes installés : Affiche les programmes de votre ordinateur : mettez à jour ceux qui ont une nouvelle version ou désinstallez ceux que vous n'utilisez pas.",
    "Fichiers verrouillés : Indique quel programme garde ouvert un fichier qui ne se laisse pas déplacer ou supprimer, et lui demande de se fermer.",
    "Déménagement du PC : Enregistre la liste de vos programmes et les réinstalle tous ensemble sur le nouvel ordinateur.",
+   "Déplacer des programmes: Déplace un programme vers un autre disque sans le réinstaller, seulement si c'est sans risque, et le remet en place.",
+   "Moniteur matériel: Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau.",
    "Journal : La liste de tout ce qu'Organizer a fait sur tes fichiers, avec possibilité d'annuler.",
    "Paramètres : Langue, apparence, profils et alertes. Ici tu choisis aussi le style graphique : verre liquide, couleurs et clair ou sombre."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Copiée"
  },
  "novita": {
+  "0.17.0": [
+   "Moniteur matériel: Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau.",
+   "Programmes: Au départ elle contient une vingtaine de programmes courants, aucun coché ; <strong>Ajouter ceux de ce PC</strong> y ajoute ceux installés sur l'ordinateur.",
+   "Déménagement du PC: <strong>Lancer la recherche</strong> affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.",
+   "Santé des disques: La température, les heures et les erreurs se lisent même sans droits d'administrateur, quand le disque les fournit.",
+   "Nouvelle section Déplacer des programmes (Windows) : déplace un programme vers un autre disque sans le réinstaller, seulement quand c'est sans risque.",
+   "Mises à jour avec winget et Homebrew sans fenêtre noire : une barre sur chaque programme et le bouton Arrêter.",
+   "Les noms des programmes passent en rouge ou en orange quand la mise à jour est importante ou manque depuis des mois.",
+   "Dans les réglages, le bouton « Rechercher une mise à jour » ; les recherches ne démarrent qu'avec « Lancer la recherche », jamais toutes seules."
+  ],
   "0.16.0": [
    "Treize nouvelles sections. Réseau : ce que vous téléchargez et envoyez en ce moment, les données des cartes réseau, les programmes connectés et le test de débit.",
    "Déménagement du PC : enregistre la liste des programmes et les réinstalle sur le nouvel ordinateur. Programmes au démarrage : ce qui démarre tout seul, à désactiver et réactiver.",
@@ -564,7 +585,7 @@
       "faites glisser un dossier sur la fenêtre (un fichier compte comme son dossier). Dans une section, le dossier va à cette section ; depuis l'Accueil, il va à toutes les sections et la première, Renommer, s'ouvre ;",
       "sous Windows, faites un clic droit sur un dossier dans l'Explorateur de fichiers et choisissez « Ouvrir avec Master Organizer », si vous l'avez activé dans les Paramètres : la fenêtre s'ouvre directement sur ce dossier."
      ],
-     "Le travail suit toujours le même schéma : d'abord l'aperçu, ensuite l'exécution. Le bouton d'aperçu (<strong>Aperçu</strong>, <strong>Rechercher</strong>, <strong>Vérifier</strong> selon la section) montre dans un tableau ce qui arriverait à chaque fichier, sans rien toucher. Seul ce qui reste coché est exécuté. Les lignes avec un problème (nom déjà pris, fichier illisible) restent bloquées et la colonne des notes en donne la raison. Avant d'agir, le programme demande une confirmation.",
+     "Le travail suit toujours le même schéma : d'abord l'aperçu, ensuite l'exécution. Le bouton d'aperçu (<strong>Aperçu</strong>, <strong>Lancer la recherche</strong> selon la section) montre dans un tableau ce qui arriverait à chaque fichier, sans rien toucher. Seul ce qui reste coché est exécuté. Les lignes avec un problème (nom déjà pris, fichier illisible) restent bloquées et la colonne des notes en donne la raison. Avant d'agir, le programme demande une confirmation.",
      "Les tâches tournent en arrière-plan : la fenêtre reste utilisable et la barre du bas montre la progression. <strong>Arrêter</strong> interrompt la tâche en cours. Ce qui est déjà fait reste fait et va dans le Journal ; le reste n'est pas touché.",
      "Si une tâche dure au moins 20 secondes et que la fenêtre n'est pas au premier plan pendant ce temps, le programme peut envoyer une notification du système à la fin. La notification s'active dans les Paramètres (elle est désactivée au départ).",
      "En haut à droite de chaque section avec des champs se trouve <strong>Préréglages</strong> : <strong>Enregistrer...</strong> mémorise les valeurs de la section sous un nom, choisir un nom dans le menu les remet, <strong>Retirer</strong> supprime celui choisi."
@@ -595,7 +616,7 @@
    [
     "Doublons",
     [
-     "Trouve les fichiers en double et vous en laisse une seule copie. Choisissez le <strong>Mode</strong> et appuyez sur <strong>Rechercher</strong> : dans chaque groupe, le fichier en vert est celui qui reste, les autres sont cochés.",
+     "Trouve les fichiers en double et vous en laisse une seule copie. Choisissez le <strong>Mode</strong> et appuyez sur <strong>Lancer la recherche</strong> : dans chaque groupe, le fichier en vert est celui qui reste, les autres sont cochés.",
      [
       "<strong>contenu identique (sûr)</strong> : fichiers identiques octet par octet, même avec des noms différents. Les fichiers vides (0 octet) ne sont pas pris en compte.",
       "<strong>nom similaire : x (1), x_compressed</strong> : copies comme « x (1).pdf » ou « x_compressed.pdf » à côté de « x.pdf ». Les copies au contenu différent sont signalées et ne sont pas touchées.",
@@ -633,7 +654,7 @@
       "<strong>fichiers modifiés entre deux dates</strong> : les fichiers modifiés entre <strong>du</strong> et <strong>au</strong> (jour/mois/année, bornes comprises) ;",
       "<strong>dossiers vides</strong> : les dossiers vides, y compris ceux qui ne contiennent que d'autres dossiers vides."
      ],
-     "Appuyez sur <strong>Aperçu</strong> : les lignes arrivent toutes cochées ; décochez ce que vous voulez garder. Puis <strong>Mettre les cochés à la Corbeille</strong> (se récupère depuis le Journal) ou <strong>Supprimer définitivement les cochés</strong> (ne se récupère pas). Un dossier qui n'est plus vide entre-temps est sauté."
+     "Appuyez sur <strong>Lancer la recherche</strong> : les lignes arrivent toutes cochées ; décochez ce que vous voulez garder. Puis <strong>Mettre les cochés à la Corbeille</strong> (se récupère depuis le Journal) ou <strong>Supprimer définitivement les cochés</strong> (ne se récupère pas). Un dossier qui n'est plus vide entre-temps est sauté."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Vérifie que les fichiers ne sont pas abîmés ni tronqués : PDF, EPUB, CBZ et ZIP, MOBI, AZW et AZW3, images JPG, PNG, GIF et BMP. <strong>extensions seulement</strong> limite le contrôle à ces types.",
      "Le contrôle normal regarde le début et la fin du fichier et l'index des archives. <strong>en profondeur (lit tout, lent)</strong> lit tout : il vérifie le contenu des archives et décode les images.",
-     "Appuyez sur <strong>Vérifier</strong> : les fichiers avec un problème apparaissent en rouge, avec la raison. Aucun n'est coché : c'est vous qui décidez quoi retirer avec <strong>Mettre les cochés à la Corbeille</strong> ou <strong>Supprimer définitivement les cochés</strong>. Un fichier que le programme ne peut pas contrôler (format inconnu, PDF chiffré, fichier bloqué par un autre programme) n'est jamais marqué comme abîmé."
+     "Appuyez sur <strong>Lancer la recherche</strong> : les fichiers avec un problème apparaissent en rouge, avec la raison. Aucun n'est coché : c'est vous qui décidez quoi retirer avec <strong>Mettre les cochés à la Corbeille</strong> ou <strong>Supprimer définitivement les cochés</strong>. Un fichier que le programme ne peut pas contrôler (format inconnu, PDF chiffré, fichier bloqué par un autre programme) n'est jamais marqué comme abîmé."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Noms problématiques",
     [
      "Trouve les noms qui posent problème, surtout sous Windows et avec d'autres programmes : chemin trop long (260 caractères ou plus), nom qui se termine par un point ou un espace, caractère interdit sous Windows, nom réservé de Windows, fichier vide (0 octet, avec <strong>aussi les fichiers vides (0 octet)</strong>), lien qui ne pointe vers rien.",
-     "Appuyez sur <strong>Rechercher</strong>, puis <strong>Corriger les cochés</strong> :",
+     "Appuyez sur <strong>Lancer la recherche</strong>, puis <strong>Corriger les cochés</strong> :",
      [
       "les caractères interdits deviennent « _ », les points et espaces à la fin sont retirés, un nom réservé devient « _NOME » ;",
       "les fichiers vides vont dans la Corbeille : leurs lignes ne sont pas cochées au départ, c'est vous qui les cochez ;",
@@ -711,14 +732,14 @@
    [
     "Espace",
     [
-     "Montre où passe l'espace. <strong>Mesurer</strong> calcule la taille de chaque sous-dossier (les fichiers isolés du dossier lui-même sont l'entrée « (fichiers ici) ») et dessine une carte en blocs, avec des blocs plus grands pour les dossiers plus lourds. Un double clic sur un bloc entre dans ce sous-dossier, <strong>Dossier parent</strong> remonte.",
+     "Montre où passe l'espace. <strong>Lancer la recherche</strong> calcule la taille de chaque sous-dossier (les fichiers isolés du dossier lui-même sont l'entrée « (fichiers ici) ») et dessine une carte en blocs, avec des blocs plus grands pour les dossiers plus lourds. Un double clic sur un bloc entre dans ce sous-dossier, <strong>Dossier parent</strong> remonte.",
      "Sous le tableau des dossiers se trouvent les 100 plus gros fichiers. Seuls ceux-ci peuvent être cochés (aucun ne l'est au départ), pour les envoyer dans la Corbeille avec <strong>Mettre les fichiers cochés à la Corbeille</strong> (ils se récupèrent depuis le Journal) ou les retirer avec <strong>Supprimer définitivement les cochés</strong>. Sous Windows, un chemin très long (259 caractères ou plus) ne peut pas aller dans la Corbeille."
     ]
    ],
    [
     "Disque",
     [
-     "Analyse un disque entier, ou un dossier, fichier par fichier. En haut, il y a une vignette pour chaque disque de l'ordinateur, avec l'espace libre et une barre de l'espace occupé : un clic sur la vignette analyse tout ce disque. Pour un seul dossier, écrivez-le dans le champ <strong>Dossier</strong> et appuyez sur <strong>Analyser</strong>. La lecture utilise plusieurs processeurs à la fois : sur un disque avec des millions de fichiers, il faut quelques dizaines de secondes. <strong>Arrêter</strong> l'interrompt, et les tailles ne comptent alors que ce qui a déjà été lu.",
+     "Analyse un disque entier, ou un dossier, fichier par fichier. En haut, il y a une vignette pour chaque disque de l'ordinateur, avec l'espace libre et une barre de l'espace occupé : un clic sur la vignette analyse tout ce disque. Pour un seul dossier, écrivez-le dans le champ <strong>Dossier</strong> et appuyez sur <strong>Lancer la recherche</strong>. La lecture utilise plusieurs processeurs à la fois : sur un disque avec des millions de fichiers, il faut quelques dizaines de secondes. <strong>Arrêter</strong> l'interrompt, et les tailles ne comptent alors que ce qui a déjà été lu.",
      "La carte en mosaïque montre chaque fichier comme un rectangle aussi grand que sa taille, coloré selon l'extension ; les dossiers s'ouvrent à l'intérieur, tant qu'il y a de la place pour les dessiner. En passant sur un bloc, on voit le chemin et la taille. Un clic choisit l'élément, un double clic entre dans le dossier ; le chemin au-dessus de la carte et <strong>Dossier parent</strong> ramènent en arrière.",
      "Sous la carte, il y a trois listes :",
      [
@@ -734,7 +755,7 @@
    [
     "Analyse",
     [
-     "Montre ce qui prend de la place dans un dossier : pour chaque extension, combien de fichiers il y a et combien ils pèsent, du plus lourd au plus léger, puis les 50 plus gros fichiers. Appuyez sur <strong>Analyser</strong>. C'est en lecture seule : aucun fichier n'est touché.",
+     "Montre ce qui prend de la place dans un dossier : pour chaque extension, combien de fichiers il y a et combien ils pèsent, du plus lourd au plus léger, puis les 50 plus gros fichiers. Appuyez sur <strong>Lancer la recherche</strong>. C'est en lecture seule : aucun fichier n'est touché.",
      "<strong>Exporter en CSV</strong> enregistre le résultat dans un fichier CSV (nom proposé analysis_YYYYMMDD.csv), à ouvrir avec un tableur."
     ]
    ],
@@ -756,7 +777,7 @@
     "Échéances",
     [
      "Une règle dit : dans ce dossier, les fichiers plus vieux que tant de jours vont à la Corbeille. Vous pouvez la limiter à certaines extensions. C'est la date la plus récente entre création et modification qui compte : un fichier tout juste téléchargé n'expire donc jamais tout de suite.",
-     "<strong>Voir ce qui a expiré</strong> montre la liste et vous décidez. Avec <strong>chaque jour automatiquement</strong>, la règle s'exécute une fois par jour tant que Master Organizer est ouvert, y compris dans la zone de notification ; si elle trouve plus de 500 fichiers, elle s'arrête et vous attend. Annulable depuis le Journal. En ligne de commande : <code>organizer scadenze</code>."
+     "<strong>Lancer la recherche</strong> montre la liste et vous décidez. Avec <strong>chaque jour automatiquement</strong>, la règle s'exécute une fois par jour tant que Master Organizer est ouvert, y compris dans la zone de notification ; si elle trouve plus de 500 fichiers, elle s'arrête et vous attend. Annulable depuis le Journal. En ligne de commande : <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Bibliothèque musicale",
     [
-     "<strong>Vérifier les morceaux</strong> liste ceux auxquels il manque artiste, album, titre, piste, année ou pochette, et dit avec quoi ils seraient complétés : les autres morceaux du dossier, le nom des fichiers et, si vous laissez la case cochée, MusicBrainz et Cover Art Archive (ils reçoivent l'artiste, l'album et votre adresse IP). <strong>Compléter les cochés</strong> ne remplit que les champs vides.",
+     "<strong>Lancer la recherche</strong> liste ceux auxquels il manque artiste, album, titre, piste, année ou pochette, et dit avec quoi ils seraient complétés : les autres morceaux du dossier, le nom des fichiers et, si vous laissez la case cochée, MusicBrainz et Cover Art Archive (ils reçoivent l'artiste, l'album et votre adresse IP). <strong>Compléter les cochés</strong> ne remplit que les champs vides.",
      "<strong>Ranger par artiste et album...</strong> montre où iraient les morceaux et, si vous dites oui, les déplace dans des dossiers Artiste/Album. Tout s'annule depuis le Journal."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Convertir des vidéos",
     [
-     "Convertit les vidéos avec FFmpeg. En haut de la section figure l'état de FFmpeg : s'il manque, <strong>Installer FFmpeg</strong> le télécharge et l'installe pour Master Organizer (voir Programmes externes). Choisissez le dossier, appuyez sur <strong>Chercher des vidéos</strong>, cochez les fichiers, puis <strong>Convertir les cochés</strong>. <strong>Aperçu</strong> montre une image, <strong>Ouvrir</strong> ouvre la vidéo dans le lecteur du système, <strong>Infos</strong> montre pistes, codecs, débit et langues, prêts à copier.",
+     "Convertit les vidéos avec FFmpeg. En haut de la section figure l'état de FFmpeg : s'il manque, <strong>Installer FFmpeg</strong> le télécharge et l'installe pour Master Organizer (voir Programmes externes). Choisissez le dossier, appuyez sur <strong>Lancer la recherche</strong>, cochez les fichiers, puis <strong>Convertir les cochés</strong>. <strong>Aperçu</strong> montre une image, <strong>Ouvrir</strong> ouvre la vidéo dans le lecteur du système, <strong>Infos</strong> montre pistes, codecs, débit et langues, prêts à copier.",
      "<strong>Format</strong> :",
      [
       "MP4 (H.264) : s'ouvre partout ;",
@@ -918,7 +939,7 @@
    [
     "Programmes",
     [
-     "Installe d'un coup les programmes que vous utilisez, par exemple sur un ordinateur fraîchement préparé. Vous écrivez la liste une seule fois : <strong>Ouvrir la liste</strong> ouvre le fichier de la liste (et le crée s'il manque), <strong>Recharger</strong> le relit. Au départ, la liste est vide.",
+     "Installe d'un coup les programmes que vous utilisez, par exemple sur un ordinateur fraîchement préparé. Vous écrivez la liste une seule fois : <strong>Ouvrir la liste</strong> ouvre le fichier de la liste (et le crée s'il manque), <strong>Lancer la recherche</strong> le relit. Au départ elle contient une vingtaine de programmes courants, aucun coché ; <strong>Ajouter ceux de ce PC</strong> y ajoute ceux installés sur l'ordinateur.",
      [
       "Windows : on utilise winget. La liste se trouve à côté du programme et chaque entrée demande l'id winget, que vous trouvez avec la commande winget search suivie du nom. Windows ne demande les droits d'administrateur qu'une fois. Si winget manque, le programme essaie de l'installer depuis Microsoft. Les programmes déjà installés sont sautés ;",
       "Linux : apt (Ubuntu, Debian et dérivées), dnf (Fedora), zypper (openSUSE) ou pacman (Arch et dérivées). Le mot de passe est demandé avec pkexec, qui doit être installé ;",
@@ -930,8 +951,8 @@
    [
     "Programmes installés",
     [
-     "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt, dnf, zypper ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Le contrôle démarre tout seul la première fois que vous ouvrez la section ; <strong>Vérifier les mises à jour</strong> le relance.",
-     "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Sous Windows, la mise à jour s'ouvre dans une fenêtre séparée. À la fin, la liste est relue.",
+     "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt, dnf, zypper ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Appuyez sur <strong>Lancer la recherche</strong> pour lire la liste. Rouge : mise à jour importante (sécurité ou nouvelle version majeure). Orange : pas mis à jour depuis plus de 6 mois.",
+     "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Avec winget et Homebrew la mise à jour se fait sans fenêtre à part, avec une barre de progression sur chaque ligne. « Arrêter » annule tout de suite le téléchargement ; une installation commencée se termine et les autres sont ignorées. À la fin, la liste est relue.",
      "<strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.",
      "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>."
     ]
@@ -947,13 +968,22 @@
     "Santé des disques",
     [
      "<strong>Contrôle rapide</strong> demande aux disques s'ils vont bien. <strong>Contrôle complet</strong> ajoute température, usure, heures et erreurs, et pour cela le système demande l'autorisation de l'administrateur. Si un disque est en danger, copiez tout de suite ailleurs les fichiers importants.",
+     "La température, les heures et les erreurs se lisent même sans droits d'administrateur, quand le disque les fournit.",
      "Sous Linux et macOS, il faut smartmontools, que la section installe. Certains disques USB ne disent rien d'eux-mêmes. En ligne de commande : <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Moniteur matériel",
+    [
+     "Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau. Appuyez sur « Démarrer le moniteur » pour voir les données en direct.",
+     "Widget sur le bureau : déplacez-le où vous voulez ; il se ferme avec sa croix ×.",
+     "La température du processeur ne peut pas être lue ici sans pilote système."
     ]
    ],
    [
     "Temporaires et caches",
     [
-     "<strong>Voir la place occupée</strong> pèse les fichiers temporaires, les caches des navigateurs et ceux du système, et dit pour chacun ce qui se passe si on le retire. <strong>Nettoyer les cochés</strong> les supprime définitivement, sans passer par la Corbeille. Les fichiers récents et ceux en cours d'utilisation restent ; documents, mots de passe, historique et favoris ne sont pas touchés."
+     "<strong>Lancer la recherche</strong> pèse les fichiers temporaires, les caches des navigateurs et ceux du système, et dit pour chacun ce qui se passe si on le retire. <strong>Nettoyer les cochés</strong> les supprime définitivement, sans passer par la Corbeille. Les fichiers récents et ceux en cours d'utilisation restent ; documents, mots de passe, historique et favoris ne sont pas touchés."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Déménagement du PC",
     [
+     "<strong>Lancer la recherche</strong> affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.",
      "Sur l'ancien ordinateur, cliquez sur <strong>Enregistrer la liste des programmes...</strong> et copiez le fichier sur une clé USB. Sur le nouveau, cliquez sur <strong>Ouvrir une liste...</strong> : les programmes manquants sont cochés, <strong>Installer les cochés</strong> les installe tous avec winget, Homebrew ou le gestionnaire de paquets de Linux.",
      "Les programmes installés à la main, que le gestionnaire ne connaît pas, sont listés à part. La liste vaut entre ordinateurs ayant le même gestionnaire ; elle ne contient que des noms et des versions, pas les données des programmes."
+    ]
+   ],
+   [
+    "Déplacer des programmes",
+    [
+     "Déplace un programme vers un autre disque sans le réinstaller, seulement si c'est sans risque, et le remet en place.",
+     "Appuyez sur <strong>Lancer la recherche</strong>, cochez les programmes, choisissez le disque dans <strong>Déplacer vers</strong> puis <strong>Déplacer les cochés</strong>. <strong>Remettre en place</strong> les ramène. Fermez d'abord le programme et essayez-le avant de vider la Corbeille.",
+     "Uniquement les programmes installés pour votre utilisateur, sans services ni pilotes. Antivirus, VPN, anti-triche, synchronisation cloud et composants de Windows sont exclus. Après une mise à jour, un programme peut revenir sur le disque précédent. Les navigateurs, les gestionnaires de mots de passe et les programmes avec leur propre outil de mise à jour sont aussi exclus."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Au démarrage</strong> : <strong>mémorise les dernières valeurs de chaque section</strong> (activé au départ) remet les champs comme ils étaient à la fermeture ; <strong>Oublier les valeurs mémorisées</strong> les efface, en gardant préréglages et profils ;",
       "<strong>Notifications</strong> : <strong>prévenir quand une longue tâche se termine (fenêtre en arrière-plan)</strong>, désactivé au départ ;",
       "<strong>Cloud</strong> : <strong>ne pas lire les fichiers uniquement dans le cloud (OneDrive, iCloud...) : les lire les télécharge</strong>, activé au départ (voir plus bas) ;",
-      "<strong>Version</strong> : <strong>avertit quand une nouvelle version sort</strong> et <strong>Vérifier maintenant</strong> ;",
+      "<strong>Version</strong> : <strong>avertit quand une nouvelle version sort</strong> et <strong>Rechercher une mise à jour</strong> ;",
       "<strong>Explorateur de fichiers</strong>, sous Windows seulement : l'entrée « Ouvrir avec Master Organizer » dans le menu des dossiers (clic droit) ;",
       "<strong>Profils</strong> : <strong>Enregistrer toutes les sections comme profil...</strong> mémorise les champs de toutes les sections ensemble sous un nom ; <strong>Charger</strong> les remet, <strong>Supprimer</strong> supprime le profil choisi."
      ],

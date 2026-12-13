@@ -13,6 +13,8 @@ use std::path::PathBuf;
 
 use egui::{Color32, RichText, Ui};
 use egui_extras::{Column, TableBuilder};
+use organizer_core::aggiorna::{coda::Passo, urgenza::Urgenza};
+use organizer_core::lingua::segna;
 use organizer_core::{t, tf};
 
 use crate::pulsanti::{Pulsante, stile_in_barra};
@@ -34,6 +36,38 @@ pub enum Tag {
     Spento,
 }
 
+/// Le spiegazioni dei due colori del nome (anche nella riga di legenda delle sezioni).
+pub const ROSSO: &str = segna("Rosso: aggiornamento importante (sicurezza o versione principale nuova).");
+pub const ARANCIONE: &str = segna("Arancione: non aggiornato da più di 6 mesi.");
+
+/// La barra di una riga in aggiornamento (o com'e' finita).
+fn barra_passo(ui: &mut Ui, p: &Palette, passo: Passo) {
+    let barra = |frazione: f32| egui::ProgressBar::new(frazione).desired_width(ui.available_width()).desired_height(16.0);
+    match passo {
+        Passo::InCoda => {
+            ui.add(egui::Label::new(RichText::new(t("In coda")).color(p.tenue)).truncate());
+        }
+        Passo::Aggiorno(Some(n)) => {
+            let b = barra(f32::from(n) / 100.0).fill(p.accento).text(RichText::new(format!("{n}%")).color(p.testo));
+            ui.add(b);
+        }
+        Passo::Aggiorno(None) => {
+            // il gestore non dice a che punto e': una barra piena che si muove
+            let b = barra(1.0).animate(true).fill(p.selezione).text(RichText::new(t("Aggiorno...")).color(p.testo));
+            ui.add(b);
+        }
+        Passo::Fatto => {
+            ui.add(egui::Label::new(RichText::new(t("Fatto")).color(p.ok)).truncate());
+        }
+        Passo::Fallito(codice) => {
+            ui.add(egui::Label::new(RichText::new(tf("Non riuscito ({0})", &[&codice])).color(p.errore)).truncate());
+        }
+        Passo::Fermato => {
+            ui.add(egui::Label::new(RichText::new(t("Fermato")).color(p.muto)).truncate());
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct Riga<T> {
     pub ogg: T,
@@ -42,6 +76,10 @@ pub struct Riga<T> {
     pub bloccato: bool,
     pub tag: Tag,
     pub fascia: bool,
+    /// il nome (prima colonna) in rosso o arancione: aggiornamento da non rimandare
+    pub urgenza: Option<Urgenza>,
+    /// l'aggiornamento di questa riga, al posto del testo della colonna [`Tabella::colonna_passo`]
+    pub passo: Option<Passo>,
 }
 
 /// Le opzioni di una riga nuova (gli argomenti con nome di `aggiungi` in Python).
@@ -95,6 +133,8 @@ pub struct Tabella<T> {
     /// righe scelte col mouse (non le spunte)
     scelte: BTreeSet<usize>,
     ancora: Option<usize>,
+    /// la colonna dove compare la barra di avanzamento di una riga
+    pub colonna_passo: usize,
 }
 
 impl<T> Tabella<T> {
@@ -106,6 +146,14 @@ impl<T> Tabella<T> {
             firma: None,
             scelte: BTreeSet::new(),
             ancora: None,
+            colonna_passo: 0,
+        }
+    }
+
+    /// Mette su ogni riga il colore del nome e lo stato dell'aggiornamento.
+    pub fn segna(&mut self, mut di: impl FnMut(&T) -> (Option<Urgenza>, Option<Passo>)) {
+        for r in &mut self.righe {
+            (r.urgenza, r.passo) = di(&r.ogg);
         }
     }
 
@@ -167,6 +215,8 @@ impl<T> Tabella<T> {
             bloccato: come.bloccato,
             tag: come.tag,
             fascia: come.fascia,
+            urgenza: None,
+            passo: None,
         });
         self.righe.len() - 1
     }
@@ -301,14 +351,25 @@ impl<T> Tabella<T> {
                         }
                     });
                     let mut risposte = vec![risposta];
+                    let barra_in = self.colonna_passo;
                     for (k, c) in colonne.iter().enumerate() {
                         let v = r.valori.get(k).map(String::as_str).unwrap_or("");
                         let (_, risposta) = riga.col(|ui| {
                             if r.fascia {
                                 ui.painter().rect_filled(ui.max_rect(), 0.0, p.fascia);
                             }
+                            if let Some(passo) = r.passo.filter(|_| k == barra_in) {
+                                barra_passo(ui, p, passo);
+                                return;
+                            }
                             let testo = RichText::new(v).color(colore);
-                            if NUMERICHE.contains(c) {
+                            if let Some(u) = r.urgenza.filter(|_| k == 0) {
+                                let (tinta, perche) = match u {
+                                    Urgenza::Importante => (p.errore, ROSSO),
+                                    Urgenza::Vecchio => (p.avviso(), ARANCIONE),
+                                };
+                                ui.add(egui::Label::new(testo.color(tinta).strong()).truncate()).on_hover_text(t(perche));
+                            } else if NUMERICHE.contains(c) {
                                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                                     ui.add(egui::Label::new(testo).truncate());
                                 });

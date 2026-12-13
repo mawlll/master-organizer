@@ -125,6 +125,10 @@
     "Temperatur, Verschleiß, Betriebsstunden und Fehler jedes Datenträgers, mit einer Bewertung in einfachen Worten, bevor er ausfällt."
    ],
    [
+    "Hardwaremonitor",
+    "Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop."
+   ],
+   [
     "Temporäres und Caches",
     "Wie viel Platz temporäre Dateien und Browser-Caches belegen, und das Bereinigen der von dir gewählten."
    ],
@@ -139,6 +143,10 @@
    [
     "Umzug auf neuen PC",
     "Speichert die Liste der installierten Programme und setzt sie alle zusammen auf dem neuen Computer wieder ein."
+   ],
+   [
+    "Programme verschieben",
+    "Verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht, und setzt es zurück."
    ],
    [
     "PC-Steckbrief",
@@ -241,6 +249,7 @@
   "m_avv_t": "Beim ersten Start meldet macOS eventuell, dass der Entwickler nicht überprüft werden kann.",
   "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“.",
   "d_github": "Alternativ: von GitHub herunterladen",
+  "d_conto": "Downloads insgesamt, alle Versionen (wir zählen nur die Zahl, nichts über die Person)",
   "cap": [
    "Umbenennen: acht Fotos mit unordentlichen Namen und daneben jeweils der neue Name. Nichts ändert sich ohne Ihre Bestätigung.",
    "Datenträger: die Speicherkarte mit einem Block pro Datei, so groß wie ihr Umfang, darunter der Ordnerbaum.",
@@ -295,6 +304,8 @@
    "Installierte Programme: Zeigt die Programme auf dem Computer: Programme mit neuer Version aktualisieren oder nicht genutzte deinstallieren.",
    "Gesperrte Dateien: Sagt, welches Programm eine Datei offen hält, die sich nicht verschieben oder löschen lässt, und bittet es, sich zu schließen.",
    "Umzug auf neuen PC: Speichert die Liste deiner Programme und installiert sie alle zusammen auf dem neuen Computer neu.",
+   "Programme verschieben: Verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht, und setzt es zurück.",
+   "Hardwaremonitor: Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop.",
    "Protokoll: Die Liste von allem, was Organizer mit deinen Dateien gemacht hat, mit der Möglichkeit zum Rückgängigmachen.",
    "Einstellungen: Sprache, Aussehen, Profile und Hinweise. Hier wählst du auch die Optik: Liquid Glass, Farben und Hell oder Dunkel."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.17.0": [
+   "Hardwaremonitor: Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop.",
+   "Programme: Anfangs enthält sie etwa zwanzig gängige Programme, keines angehakt; <strong>Programme dieses PCs hinzufügen</strong> nimmt die auf dem Computer installierten hinzu.",
+   "Umzug auf neuen PC: <strong>Suche starten</strong> zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.",
+   "Datenträgerzustand: Temperatur, Betriebsstunden und Fehler werden auch ohne Administratorrechte gelesen, wenn das Laufwerk sie liefert.",
+   "Neuer Bereich Programme verschieben (Windows): verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht.",
+   "Updates mit winget und Homebrew ohne schwarzes Fenster: ein Balken je Programm und die Schaltfläche Anhalten.",
+   "Programmnamen werden rot oder orange, wenn ein Update wichtig ist oder seit Monaten fehlt.",
+   "In den Einstellungen gibt es „Nach Update suchen“; Suchläufe starten nur mit „Suche starten“, nie von selbst."
+  ],
   "0.16.0": [
    "Dreizehn neue Bereiche. Netzwerk: wie viel du gerade herunter- und hochlädst, die Daten der Netzwerkadapter, die verbundenen Programme und der Geschwindigkeitstest.",
    "Umzug auf neuen PC: speichert die Programmliste und installiert die Programme auf dem neuen Computer neu. Autostart-Programme: was von selbst startet, zum Aus- und Wiedereinschalten.",
@@ -564,7 +585,7 @@
       "einen Ordner auf das Fenster ziehen (eine Datei zählt als ihr Ordner). In einem Bereich geht der Ordner an diesen Bereich; von Start aus geht er an alle Bereiche, und der erste, Umbenennen, öffnet sich;",
       "unter Windows mit der rechten Maustaste auf einen Ordner im Explorer klicken und „Mit Master Organizer öffnen“ wählen, wenn du es in den Einstellungen eingeschaltet hast: Das Fenster öffnet sich gleich mit diesem Ordner."
      ],
-     "Die Arbeit folgt immer demselben Muster: zuerst die Vorschau, dann die Ausführung. Die Vorschau-Schaltfläche (<strong>Vorschau</strong>, <strong>Suchen</strong>, <strong>Prüfen</strong>, je nach Bereich) zeigt in einer Tabelle, was mit jeder Datei passieren würde, ohne etwas anzufassen. Ausgeführt wird nur, was markiert bleibt. Zeilen mit einem Problem (Name schon vergeben, unlesbare Datei) bleiben gesperrt, und die Spalte mit den Hinweisen sagt, warum. Bevor es handelt, bittet das Programm um Bestätigung.",
+     "Die Arbeit folgt immer demselben Muster: zuerst die Vorschau, dann die Ausführung. Die Vorschau-Schaltfläche (<strong>Vorschau</strong>, <strong>Suche starten</strong>, je nach Bereich) zeigt in einer Tabelle, was mit jeder Datei passieren würde, ohne etwas anzufassen. Ausgeführt wird nur, was markiert bleibt. Zeilen mit einem Problem (Name schon vergeben, unlesbare Datei) bleiben gesperrt, und die Spalte mit den Hinweisen sagt, warum. Bevor es handelt, bittet das Programm um Bestätigung.",
      "Aufgaben laufen im Hintergrund: Das Fenster bleibt benutzbar, und die Leiste unten zeigt den Fortschritt. <strong>Anhalten</strong> unterbricht die laufende Aufgabe. Was schon erledigt ist, bleibt erledigt und kommt ins Protokoll; der Rest wird nicht angefasst.",
      "Wenn eine Aufgabe mindestens 20 Sekunden dauert und das Fenster in der Zwischenzeit nicht im Vordergrund ist, kann das Programm am Ende eine Systembenachrichtigung senden. Die Benachrichtigung wird in den Einstellungen eingeschaltet (standardmäßig ist sie aus).",
      "Oben rechts in jedem Bereich mit Feldern gibt es <strong>Voreinstellungen</strong>: <strong>Speichern...</strong> merkt sich die Werte des Bereichs unter einem Namen, die Wahl eines Namens im Menü stellt sie wieder her, <strong>Entfernen</strong> löscht die gewählte."
@@ -595,7 +616,7 @@
    [
     "Duplikate",
     [
-     "Findet doppelte Dateien und lässt dir eine einzige Kopie. Wähle den <strong>Modus</strong> und drücke <strong>Suchen</strong>: In jeder Gruppe ist die grüne Datei die, die bleibt, die anderen sind markiert.",
+     "Findet doppelte Dateien und lässt dir eine einzige Kopie. Wähle den <strong>Modus</strong> und drücke <strong>Suche starten</strong>: In jeder Gruppe ist die grüne Datei die, die bleibt, die anderen sind markiert.",
      [
       "<strong>identischer Inhalt (sicher)</strong>: Dateien, die Byte für Byte gleich sind, auch mit verschiedenen Namen. Leere Dateien (0 Byte) werden nicht berücksichtigt.",
       "<strong>ähnlicher Name: x (1), x_compressed</strong>: Kopien wie „x (1).pdf“ oder „x_compressed.pdf“ neben „x.pdf“. Kopien mit anderem Inhalt werden gemeldet und nicht angefasst.",
@@ -633,7 +654,7 @@
       "<strong>zwischen zwei Daten geänderte Dateien</strong>: Dateien, die zwischen <strong>ab</strong> und <strong>bis</strong> geändert wurden (Tag/Monat/Jahr, beide Enden eingeschlossen);",
       "<strong>leere Ordner</strong>: leere Ordner, auch solche, die nur andere leere Ordner enthalten."
      ],
-     "Drücke <strong>Vorschau</strong>: Die Zeilen kommen alle markiert an; entferne die Markierung bei dem, was du behalten willst. Dann <strong>Markierte in den Papierkorb</strong> (im Protokoll wiederherstellbar) oder <strong>Markierte endgültig löschen</strong> (nicht wiederherstellbar). Ein Ordner, der inzwischen nicht mehr leer ist, wird übersprungen."
+     "Drücke <strong>Suche starten</strong>: Die Zeilen kommen alle markiert an; entferne die Markierung bei dem, was du behalten willst. Dann <strong>Markierte in den Papierkorb</strong> (im Protokoll wiederherstellbar) oder <strong>Markierte endgültig löschen</strong> (nicht wiederherstellbar). Ein Ordner, der inzwischen nicht mehr leer ist, wird übersprungen."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Prüft, dass Dateien nicht beschädigt oder abgeschnitten sind: PDF, EPUB, CBZ und ZIP, MOBI, AZW und AZW3, Bilder JPG, PNG, GIF und BMP. <strong>nur Endungen</strong> beschränkt die Prüfung auf diese Typen.",
      "Die normale Prüfung betrachtet Anfang und Ende der Datei und das Inhaltsverzeichnis von Archiven. <strong>gründlich (liest alles, langsam)</strong> liest alles: Es überprüft den Inhalt von Archiven und dekodiert Bilder.",
-     "Drücke <strong>Prüfen</strong>: Dateien mit einem Problem erscheinen rot, mit dem Grund. Keine ist markiert: Du entscheidest, was du mit <strong>Markierte in den Papierkorb</strong> oder <strong>Markierte endgültig löschen</strong> entfernst. Eine Datei, die das Programm nicht prüfen kann (unbekanntes Format, verschlüsseltes PDF, von einem anderen Programm gesperrte Datei), wird nie als defekt markiert."
+     "Drücke <strong>Suche starten</strong>: Dateien mit einem Problem erscheinen rot, mit dem Grund. Keine ist markiert: Du entscheidest, was du mit <strong>Markierte in den Papierkorb</strong> oder <strong>Markierte endgültig löschen</strong> entfernst. Eine Datei, die das Programm nicht prüfen kann (unbekanntes Format, verschlüsseltes PDF, von einem anderen Programm gesperrte Datei), wird nie als defekt markiert."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematische Namen",
     [
      "Findet Namen, die Ärger machen, besonders unter Windows und mit anderen Programmen: zu langer Pfad (260 Zeichen oder mehr), Name, der mit einem Punkt oder Leerzeichen endet, unter Windows nicht erlaubtes Zeichen, reservierter Windows-Name, leere Datei (0 Byte, mit <strong>auch leere Dateien (0 Byte)</strong>), Verknüpfung, die ins Leere zeigt.",
-     "Drücke <strong>Suchen</strong>, dann <strong>Markierte beheben</strong>:",
+     "Drücke <strong>Suche starten</strong>, dann <strong>Markierte beheben</strong>:",
      [
       "verbotene Zeichen werden zu „_“, Punkte und Leerzeichen am Ende werden entfernt, ein reservierter Name wird zu „_NAME“;",
       "leere Dateien kommen in den Papierkorb: Ihre Zeilen sind anfangs nicht markiert, du markierst sie selbst;",
@@ -711,14 +732,14 @@
    [
     "Speicherplatz",
     [
-     "Zeigt, wo der Platz hingeht. <strong>Messen</strong> berechnet die Größe jedes Unterordners (lose Dateien im Ordner selbst sind der Eintrag „(Dateien hier)“) und zeichnet eine Blockkarte, mit größeren Blöcken für schwerere Ordner. Ein Doppelklick auf einen Block geht in diesen Unterordner, <strong>Übergeordneter Ordner</strong> geht wieder nach oben.",
+     "Zeigt, wo der Platz hingeht. <strong>Suche starten</strong> berechnet die Größe jedes Unterordners (lose Dateien im Ordner selbst sind der Eintrag „(Dateien hier)“) und zeichnet eine Blockkarte, mit größeren Blöcken für schwerere Ordner. Ein Doppelklick auf einen Block geht in diesen Unterordner, <strong>Übergeordneter Ordner</strong> geht wieder nach oben.",
      "Unter der Ordnertabelle stehen die 100 größten Dateien. Nur diese lassen sich markieren (anfangs ist keine markiert), um sie mit <strong>Markierte Dateien in den Papierkorb</strong> in den Papierkorb zu legen (im Protokoll wiederherstellbar) oder mit <strong>Markierte endgültig löschen</strong> zu entfernen. Unter Windows kann ein sehr langer Pfad (259 Zeichen oder mehr) nicht in den Papierkorb."
     ]
    ],
    [
     "Datenträger",
     [
-     "Analysiert einen ganzen Datenträger oder einen Ordner, Datei für Datei. Oben gibt es für jeden Datenträger des Computers eine Kachel mit dem freien Speicherplatz und einem Balken für den belegten: Ein Klick auf die Kachel analysiert den ganzen Datenträger. Für einen einzelnen Ordner trägst du ihn in das Feld <strong>Ordner</strong> ein und drückst <strong>Analysieren</strong>. Das Lesen nutzt mehrere Prozessoren gleichzeitig: Auf einem Datenträger mit Millionen von Dateien dauert es einige Dutzend Sekunden. <strong>Anhalten</strong> unterbricht es, und die Größen zählen dann nur das, was schon gelesen wurde.",
+     "Analysiert einen ganzen Datenträger oder einen Ordner, Datei für Datei. Oben gibt es für jeden Datenträger des Computers eine Kachel mit dem freien Speicherplatz und einem Balken für den belegten: Ein Klick auf die Kachel analysiert den ganzen Datenträger. Für einen einzelnen Ordner trägst du ihn in das Feld <strong>Ordner</strong> ein und drückst <strong>Suche starten</strong>. Das Lesen nutzt mehrere Prozessoren gleichzeitig: Auf einem Datenträger mit Millionen von Dateien dauert es einige Dutzend Sekunden. <strong>Anhalten</strong> unterbricht es, und die Größen zählen dann nur das, was schon gelesen wurde.",
      "Die Kachelkarte zeigt jede Datei als Rechteck, so groß wie ihre Größe, gefärbt nach der Erweiterung; Ordner öffnen sich darin, solange Platz ist, sie zu zeichnen. Wenn du über eine Kachel fährst, siehst du Pfad und Größe. Ein Klick wählt den Eintrag, ein Doppelklick geht in den Ordner; der Pfad über der Karte und <strong>Übergeordneter Ordner</strong> führen zurück.",
      "Unter der Karte gibt es drei Listen:",
      [
@@ -734,7 +755,7 @@
    [
     "Analyse",
     [
-     "Zeigt, was in einem Ordner Platz belegt: für jede Endung, wie viele Dateien es gibt und wie viel sie wiegen, von der schwersten an, und dann die 50 größten Dateien. Drücke <strong>Analysieren</strong>. Es liest nur: Es fasst keine Datei an.",
+     "Zeigt, was in einem Ordner Platz belegt: für jede Endung, wie viele Dateien es gibt und wie viel sie wiegen, von der schwersten an, und dann die 50 größten Dateien. Drücke <strong>Suche starten</strong>. Es liest nur: Es fasst keine Datei an.",
      "<strong>CSV exportieren</strong> speichert das Ergebnis in einer CSV-Datei (vorgeschlagener Name analysis_YYYYMMDD.csv), zum Öffnen mit einer Tabellenkalkulation."
     ]
    ],
@@ -756,7 +777,7 @@
     "Ablaufregeln",
     [
      "Eine Regel sagt: In diesem Ordner kommen Dateien, die älter als so viele Tage sind, in den Papierkorb. Du kannst sie auf bestimmte Endungen beschränken. Es zählt das jüngere der beiden Daten, Erstellung oder Änderung, deshalb läuft eine frisch heruntergeladene Datei nie sofort ab.",
-     "<strong>Abgelaufene anzeigen</strong> zeigt die Liste, und du entscheidest. Mit <strong>jeden Tag automatisch</strong> läuft die Regel einmal am Tag, solange Master Organizer geöffnet ist, auch im Infobereich; findet sie mehr als 500 Dateien, hält sie an und wartet auf dich. Im Protokoll rückgängig zu machen. Über die Befehlszeile: <code>organizer scadenze</code>."
+     "<strong>Suche starten</strong> zeigt die Liste, und du entscheidest. Mit <strong>jeden Tag automatisch</strong> läuft die Regel einmal am Tag, solange Master Organizer geöffnet ist, auch im Infobereich; findet sie mehr als 500 Dateien, hält sie an und wartet auf dich. Im Protokoll rückgängig zu machen. Über die Befehlszeile: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Musikbibliothek",
     [
-     "<strong>Songs prüfen</strong> listet die auf, denen Interpret, Album, Titel, Titelnummer, Jahr oder Cover fehlt, und sagt, womit sie ergänzt würden: den anderen Songs im Ordner, den Dateinamen und, wenn du das Häkchen lässt, MusicBrainz und Cover Art Archive (sie erhalten Interpret, Album und deine IP-Adresse). <strong>Markierte vervollständigen</strong> füllt nur leere Felder.",
+     "<strong>Suche starten</strong> listet die auf, denen Interpret, Album, Titel, Titelnummer, Jahr oder Cover fehlt, und sagt, womit sie ergänzt würden: den anderen Songs im Ordner, den Dateinamen und, wenn du das Häkchen lässt, MusicBrainz und Cover Art Archive (sie erhalten Interpret, Album und deine IP-Adresse). <strong>Markierte vervollständigen</strong> füllt nur leere Felder.",
      "<strong>Nach Interpret und Album sortieren...</strong> zeigt, wohin die Songs kämen, und verschiebt sie, wenn du Ja sagst, in Interpret/Album-Ordner. Alles lässt sich im Protokoll rückgängig machen."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Videos konvertieren",
     [
-     "Konvertiert Videos mit FFmpeg. Oben im Bereich steht der Status von FFmpeg: Wenn es fehlt, lädt <strong>FFmpeg installieren</strong> es herunter und installiert es für Master Organizer (siehe Externe Programme). Wähle den Ordner, drücke <strong>Videos suchen</strong>, markiere die Dateien, dann <strong>Markierte konvertieren</strong>. <strong>Vorschau</strong> zeigt ein Einzelbild, <strong>Öffnen</strong> öffnet das Video im Player des Systems, <strong>Info</strong> zeigt Spuren, Codecs, Bitrate und Sprachen, zum Kopieren bereit.",
+     "Konvertiert Videos mit FFmpeg. Oben im Bereich steht der Status von FFmpeg: Wenn es fehlt, lädt <strong>FFmpeg installieren</strong> es herunter und installiert es für Master Organizer (siehe Externe Programme). Wähle den Ordner, drücke <strong>Suche starten</strong>, markiere die Dateien, dann <strong>Markierte konvertieren</strong>. <strong>Vorschau</strong> zeigt ein Einzelbild, <strong>Öffnen</strong> öffnet das Video im Player des Systems, <strong>Info</strong> zeigt Spuren, Codecs, Bitrate und Sprachen, zum Kopieren bereit.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): öffnet sich überall;",
@@ -918,7 +939,7 @@
    [
     "Programme",
     [
-     "Installiert die Programme, die du benutzt, in einem Durchgang, zum Beispiel auf einem frisch eingerichteten Computer. Du schreibst die Liste einmal: <strong>Liste öffnen</strong> öffnet die Listendatei (und erstellt sie, falls sie fehlt), <strong>Neu laden</strong> liest sie erneut. Anfangs ist die Liste leer.",
+     "Installiert die Programme, die du benutzt, in einem Durchgang, zum Beispiel auf einem frisch eingerichteten Computer. Du schreibst die Liste einmal: <strong>Liste öffnen</strong> öffnet die Listendatei (und erstellt sie, falls sie fehlt), <strong>Suche starten</strong> liest sie erneut. Anfangs enthält sie etwa zwanzig gängige Programme, keines angehakt; <strong>Programme dieses PCs hinzufügen</strong> nimmt die auf dem Computer installierten hinzu.",
      [
       "Windows: Es wird winget verwendet. Die Liste liegt neben dem Programm, und jeder Eintrag braucht die winget-ID, die du mit dem Befehl winget search gefolgt vom Namen findest. Windows fragt nur einmal nach Administratorrechten. Wenn winget fehlt, versucht das Programm, es von Microsoft zu installieren. Schon installierte Programme werden übersprungen;",
       "Linux: apt (Ubuntu, Debian und Abkömmlinge), dnf (Fedora), zypper (openSUSE) oder pacman (Arch und Abkömmlinge). Das Passwort wird mit pkexec abgefragt, das installiert sein muss;",
@@ -930,8 +951,8 @@
    [
     "Installierte Programme",
     [
-     "Zeigt die auf dem Computer installierten Programme mit der aktuellen und der verfügbaren Version: mit winget unter Windows, apt, dnf, zypper oder pacman unter Linux (bei apt nur von Hand installierte Pakete), Homebrew auf dem Mac. Die Prüfung startet von selbst, wenn du den Bereich zum ersten Mal öffnest; <strong>Nach Updates suchen</strong> führt sie erneut aus.",
-     "<strong>Suchen</strong> filtert nach Name oder ID, <strong>Nur mit Updates</strong> blendet die anderen aus. <strong>Markierte aktualisieren</strong> aktualisiert die gewählten; <strong>Alle aktualisieren</strong> aktualisiert alles, was eine neue Version hat. Unter Windows öffnet sich die Aktualisierung in einem eigenen Fenster. Am Ende wird die Liste neu gelesen.",
+     "Zeigt die auf dem Computer installierten Programme mit der aktuellen und der verfügbaren Version: mit winget unter Windows, apt, dnf, zypper oder pacman unter Linux (bei apt nur von Hand installierte Pakete), Homebrew auf dem Mac. Drücke <strong>Suche starten</strong>, um die Liste zu lesen. Rot: wichtiges Update (Sicherheit oder neue Hauptversion). Orange: seit mehr als 6 Monaten nicht aktualisiert.",
+     "<strong>Suchen</strong> filtert nach Name oder ID, <strong>Nur mit Updates</strong> blendet die anderen aus. <strong>Markierte aktualisieren</strong> aktualisiert die gewählten; <strong>Alle aktualisieren</strong> aktualisiert alles, was eine neue Version hat. Mit winget und Homebrew läuft das Update ohne eigenes Fenster, mit einem Fortschrittsbalken in jeder Zeile. «Stopp» bricht einen Download sofort ab; eine begonnene Installation wird zu Ende geführt, die übrigen werden übersprungen. Am Ende wird die Liste neu gelesen.",
      "<strong>Markierte deinstallieren</strong> entfernt die markierten Programme vom Computer, auch die ohne Updates, nach einer Frage mit der Liste. Unter Windows öffnet sich die Deinstallation im separaten Fenster, und manche Programme stellen eigene Fragen. Unter Linux mit apt gibt es zuerst einen Probelauf, und die Frage nennt auch, welche anderen Pakete mitgehen würden, weil sie die markierten brauchen; pacman und Homebrew verweigern es von selbst, wenn ein anderes Programm es braucht.",
      "Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert."
     ]
@@ -947,13 +968,22 @@
     "Datenträgerzustand",
     [
      "<strong>Schnellprüfung</strong> fragt die Datenträger, ob es ihnen gut geht. <strong>Vollständige Prüfung</strong> ergänzt Temperatur, Verschleiß, Betriebsstunden und Fehler, und dafür fragt das System nach der Erlaubnis des Administrators. Ist ein Datenträger in Gefahr, kopiere die wichtigen Dateien sofort woandershin.",
+     "Temperatur, Betriebsstunden und Fehler werden auch ohne Administratorrechte gelesen, wenn das Laufwerk sie liefert.",
      "Unter Linux und macOS wird smartmontools benötigt, das der Bereich installiert. Manche USB-Datenträger sagen nichts über sich. Über die Befehlszeile: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Hardwaremonitor",
+    [
+     "Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop. Auf „Monitor starten“ drücken, um Live-Daten zu sehen.",
+     "Widget auf dem Desktop: beliebig verschieben; schließen über sein ×.",
+     "Die Prozessortemperatur lässt sich hier nicht ohne Systemtreiber lesen."
     ]
    ],
    [
     "Temporäres und Caches",
     [
-     "<strong>Belegung anzeigen</strong> wiegt die temporären Dateien, die Browser-Caches und die des Systems und sagt für jede, was beim Entfernen passiert. <strong>Markierte bereinigen</strong> löscht sie endgültig, ohne den Papierkorb. Neue Dateien und die in Benutzung bleiben; Dokumente, Passwörter, Verlauf und Favoriten bleiben unberührt."
+     "<strong>Suche starten</strong> wiegt die temporären Dateien, die Browser-Caches und die des Systems und sagt für jede, was beim Entfernen passiert. <strong>Markierte bereinigen</strong> löscht sie endgültig, ohne den Papierkorb. Neue Dateien und die in Benutzung bleiben; Dokumente, Passwörter, Verlauf und Favoriten bleiben unberührt."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Umzug auf neuen PC",
     [
+     "<strong>Suche starten</strong> zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.",
      "Klicke auf dem alten Computer auf <strong>Programmliste speichern...</strong> und kopiere die Datei auf einen USB-Stick. Klicke auf dem neuen auf <strong>Liste öffnen...</strong>: Die fehlenden Programme sind markiert, <strong>Markierte installieren</strong> installiert sie alle mit winget, Homebrew oder der Paketverwaltung von Linux.",
      "Von Hand installierte Programme, die die Paketverwaltung nicht kennt, werden gesondert aufgelistet. Die Liste gilt zwischen Computern mit derselben Paketverwaltung; sie enthält nur Namen und Versionen, nicht die Daten der Programme."
+    ]
+   ],
+   [
+    "Programme verschieben",
+    [
+     "Verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht, und setzt es zurück.",
+     "Drücke <strong>Suche starten</strong>, wähle die Programme und das Laufwerk unter <strong>Verschieben nach</strong> und drücke <strong>Markierte verschieben</strong>. <strong>Zurücksetzen</strong> holt sie zurück. Schließe das Programm vorher und teste es, bevor du den Papierkorb leerst.",
+     "Nur für deinen Benutzer installierte Programme, ohne Dienste oder Treiber. Antivirus, VPN, Anti-Cheat, Cloud-Synchronisierung und Windows-Komponenten sind ausgeschlossen. Nach einem Update kann ein Programm auf das frühere Laufwerk zurückkehren. Browser, Passwortmanager und Programme mit eigenem Updater bleiben ebenfalls außen vor."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Beim Start</strong>: <strong>merkt sich die letzten Werte jedes Bereichs</strong> (standardmäßig an) stellt die Felder so wieder her, wie sie beim Schließen waren; <strong>Gemerkte Werte vergessen</strong> löscht sie und behält Voreinstellungen und Profile;",
       "<strong>Benachrichtigungen</strong>: <strong>benachrichtigen, wenn eine lange Aufgabe fertig ist (bei Fenster im Hintergrund)</strong>, standardmäßig aus;",
       "<strong>Cloud</strong>: <strong>reine Cloud-Dateien (OneDrive, iCloud...) nicht lesen: Lesen lädt sie herunter</strong>, standardmäßig an (siehe unten);",
-      "<strong>Version</strong>: <strong>benachrichtigt, wenn eine neue Version erscheint</strong> und <strong>Jetzt prüfen</strong>;",
+      "<strong>Version</strong>: <strong>benachrichtigt, wenn eine neue Version erscheint</strong> und <strong>Nach Update suchen</strong>;",
       "<strong>Explorer</strong>, nur Windows: der Eintrag „Mit Master Organizer öffnen“ im Ordnermenü (Rechtsklick);",
       "<strong>Profile</strong>: <strong>Alle Bereiche als Profil speichern...</strong> merkt sich die Felder aller Bereiche zusammen unter einem Namen; <strong>Laden</strong> stellt sie wieder her, <strong>Löschen</strong> löscht das gewählte Profil."
      ],

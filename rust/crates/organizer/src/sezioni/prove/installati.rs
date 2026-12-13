@@ -72,13 +72,12 @@ fn winget_finto(c: &[String]) -> (i32, String) {
 /// La finestra sulla sezione, con la famiglia scelta, e l'elenco gia' letto.
 fn apri(fam: Option<&'static str>) -> banco::Finestra {
     let mut h = banco::apri("Installati");
-    aspetta(&mut h); // la lettura partita da sola all'apertura
-    if banco::messaggio(&mut h).is_some() {
-        banco::ok(&mut h); // il suo errore (programma che manca)
-    }
+    aspetta(&mut h);
+    // aprire la sezione non cerca niente
+    assert!(banco::sezione::<Installati>(&mut h).voci.is_empty());
     *banco::sezione::<Installati>(&mut h) = Installati::con(fam);
     if fam.is_some() {
-        premi(&mut h, &t("Controlla aggiornamenti"));
+        premi(&mut h, &t("Avvia ricerca"));
         aspetta(&mut h);
     }
     h
@@ -119,18 +118,40 @@ fn winget_elenco_filtro_e_aggiornamenti_in_un_clic() {
     let s = banco::sezione::<Installati>(&mut h);
     assert_eq!(s.tab.len(), 2);
     assert_eq!(s.tab.spuntati(), 1);
+    // Git e 7-Zip sono programmi esposti: nome in rosso
+    let s = banco::sezione::<Installati>(&mut h);
+    assert!(s.tab.righe.iter().all(|r| r.urgenza == Some(Urgenza::Importante)));
+    // aggiornamento senza finestre, un programma alla volta
+    let corsi: Arc<Mutex<Vec<String>>> = Arc::default();
+    let c = corsi.clone();
+    let finto: organizer_core::aggiorna::coda::Finto = Arc::new(move |cmd, pezzo| {
+        c.lock().unwrap().push(cmd.join(" "));
+        pezzo("\u{2588}\u{2592} 1 MB / 2 MB");
+        Ok(0)
+    });
+    p.innesta("aggiorna.coda", finto);
     premi(&mut h, &t("Aggiorna gli spuntati"));
     assert_eq!(banco::messaggio(&mut h).unwrap(), tf("Aggiornare {0} programmi?", &[&1]));
     banco::si(&mut h);
+    aspetta(&mut h); // la coda
+    aspetta(&mut h); // l'elenco riletto
+    assert!(banco::stato(&mut h).starts_with(&tf("Aggiornati {0} su {1}.", &[&1, &1])));
+    assert_eq!(banco::sezione::<Installati>(&mut h).tab.righe[1].passo, Some(Passo::Fatto));
+    {
+        let corsi = corsi.lock().unwrap();
+        assert_eq!(corsi.len(), 1);
+        assert!(corsi[0].starts_with("winget upgrade --id Git.Git --exact"));
+    }
     premi(&mut h, &t("Aggiorna tutto"));
     assert_eq!(banco::messaggio(&mut h).unwrap(), tf("Aggiornare {0} programmi?", &[&2]));
     banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    let corsi = corsi.lock().unwrap();
+    assert_eq!(corsi.len(), 3);
+    assert!(corsi[1].contains("--id 7zip.7zip") && corsi[2].contains("--id Git.Git"));
     let nere = nere.lock().unwrap();
-    assert_eq!(nere.len(), 2);
-    assert!(nere[0][2].starts_with("winget upgrade --id Git.Git --exact"));
-    assert!(!nere[0][2].contains("7zip"));
-    assert!(nere[1][2].starts_with("winget upgrade --all --silent"));
-    assert_eq!(banco::stato(&mut h).trim_end(), t("Aggiornamento avviato nella finestra nera."));
+    assert!(nere.is_empty(), "nessuna finestra nera: {nere:?}");
 }
 
 fn apt_finto(c: &[String]) -> (i32, String) {
@@ -254,7 +275,7 @@ fn niente_da_aggiornare_e_sistema_non_supportato() {
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("Nessun aggiornamento disponibile.")));
     banco::ok(&mut h);
     *banco::sezione::<Installati>(&mut h) = Installati::con(None);
-    premi(&mut h, &t("Controlla aggiornamenti"));
+    premi(&mut h, &t("Avvia ricerca"));
     let atteso =
         if ambiente::mac() { t("Serve Homebrew (brew.sh).") } else { t("Sistema non supportato: servono apt, dnf, zypper o pacman.") };
     assert_eq!(banco::stato(&mut h).trim_end(), atteso);

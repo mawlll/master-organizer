@@ -125,6 +125,10 @@
     "Katra diska temperatūra, nolietojums, stundas un kļūdas, ar vērtējumu vienkāršiem vārdiem, pirms tas sabojājas."
    ],
    [
+    "Aparatūras monitors",
+    "Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas."
+   ],
+   [
     "Pagaidu faili un kešatmiņa",
     "Cik vietas aizņem pagaidu faili un pārlūku kešatmiņas, un jūsu izvēlēto notīrīšana."
    ],
@@ -139,6 +143,10 @@
    [
     "Datora pārcelšana",
     "Saglabā instalēto programmu sarakstu un visas kopā ievieto atpakaļ jaunajā datorā."
+   ],
+   [
+    "Pārvietot programmas",
+    "Pārvieto programmu uz citu disku bez pārinstalēšanas, tikai ja to var bez riska, un atliek atpakaļ."
    ],
    [
     "Datora kartīte",
@@ -241,6 +249,7 @@
   "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
   "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”.",
   "d_github": "Vai arī lejupielādēt no GitHub",
+  "d_conto": "lejupielādes kopā, visas versijas (skaitām tikai skaitu, neko par lejupielādētāju)",
   "cap": [
    "Pārdēvēšana: astoņi fotoattēli ar nekārtīgiem nosaukumiem un blakus katra jaunais nosaukums. Nekas nemainās, kamēr neapstiprināt.",
    "Disks: vietas karte ar bloku katram failam atbilstoši tā lielumam, zemāk mapju koks.",
@@ -295,6 +304,8 @@
    "Instalētās programmas: Parāda datorā esošās programmas: atjauniniet tās, kurām ir jauna versija, vai atinstalējiet tās, kuras neizmantojat.",
    "Bloķētie faili: Pasaka, kura programma tur atvērtu failu, ko nevar pārvietot vai dzēst, un lūdz to aizvērties.",
    "Datora pārcelšana: Saglabā jūsu programmu sarakstu un visas kopā instalē jaunajā datorā.",
+   "Pārvietot programmas: Pārvieto programmu uz citu disku bez pārinstalēšanas, tikai ja to var bez riska, un atliek atpakaļ.",
+   "Aparatūras monitors: Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas.",
    "Žurnāls: Saraksts ar visu, ko Organizer ir darījis ar taviem failiem, ar atsaukšanas iespēju.",
    "Iestatījumi: Valoda, izskats, profili un paziņojumi. Šeit izvēlies arī grafiku: šķidrais stikls, krāsas un gaišs vai tumšs."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
+  "0.17.0": [
+   "Aparatūras monitors: Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas.",
+   "Programmas: Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; <strong>Pievienot šī datora programmas</strong> pievieno datorā instalētās.",
+   "Datora pārcelšana: <strong>Sākt meklēšanu</strong> parāda šī datora programmas: failā nonāk tikai atzīmētās.",
+   "Disku stāvoklis: Temperatūru, darba stundas un kļūdas var nolasīt arī bez administratora tiesībām, ja disks tās sniedz.",
+   "Jauna sadaļa Pārvietot programmas (Windows): pārvieto programmu uz citu disku bez pārinstalēšanas, tikai ja to var bez riska.",
+   "winget un Homebrew atjauninājumi bez melna loga: josla pie katras programmas un poga Apturēt.",
+   "Programmu nosaukumi kļūst sarkani vai oranži, kad atjauninājums ir svarīgs vai tā trūkst mēnešiem.",
+   "Iestatījumos ir poga „Meklēt atjauninājumu”; meklēšana sākas tikai ar „Sākt meklēšanu”, nekad pati."
+  ],
   "0.16.0": [
    "Trīspadsmit jaunas sadaļas. Tīkls: cik pašlaik lejupielādējat un augšupielādējat, tīkla karšu dati, pieslēgtās programmas un ātruma tests.",
    "Datora pārcelšana: saglabā programmu sarakstu un instalē tās no jauna jaunajā datorā. Startēšanas programmas: kas startē pats, izslēdzams un ieslēdzams.",
@@ -564,7 +585,7 @@
       "ievelciet mapi logā (fails nozīmē tā mapi). Sadaļas iekšienē mape nonāk šajā sadaļā; no sākuma ekrāna tā nonāk visās sadaļās un atveras pirmā – Pārdēvēt;",
       "Windows sistēmā ar peles labo pogu noklikšķiniet uz mapes failu pārlūkā un izvēlieties „Atvērt ar Master Organizer”, ja to esat ieslēguši sadaļā Iestatījumi: logs atveras jau ar šo mapi."
      ],
-     "Darbs vienmēr notiek pēc viena parauga: vispirms priekšskatījums, tad izpilde. Priekšskatījuma poga (<strong>Priekšskatījums</strong>, <strong>Meklēt</strong>, <strong>Pārbaudīt</strong> atkarībā no sadaļas) tabulā parāda, kas notiktu ar katru failu, neko neaiztiekot. Tiek izpildīts tikai tas, kas paliek atzīmēts. Rindas ar problēmu (nosaukums jau aizņemts, fails nav nolasāms) paliek bloķētas, un piezīmju kolonna paskaidro, kāpēc. Pirms darbības programma lūdz apstiprinājumu.",
+     "Darbs vienmēr notiek pēc viena parauga: vispirms priekšskatījums, tad izpilde. Priekšskatījuma poga (<strong>Priekšskatījums</strong>, <strong>Sākt meklēšanu</strong> atkarībā no sadaļas) tabulā parāda, kas notiktu ar katru failu, neko neaiztiekot. Tiek izpildīts tikai tas, kas paliek atzīmēts. Rindas ar problēmu (nosaukums jau aizņemts, fails nav nolasāms) paliek bloķētas, un piezīmju kolonna paskaidro, kāpēc. Pirms darbības programma lūdz apstiprinājumu.",
      "Darbi notiek fonā: logu var turpināt lietot, un josla apakšā rāda progresu. <strong>Apturēt</strong> pārtrauc pašreizējo darbu. Tas, kas jau izdarīts, paliek izdarīts un tiek ierakstīts Žurnālā; pārējais netiek aiztikts.",
      "Ja darbs ilgst vismaz 20 sekundes un tikmēr logs nav priekšplānā, programma, darbu pabeidzot, var nosūtīt sistēmas paziņojumu. Paziņojumu ieslēdz sadaļā Iestatījumi (pēc noklusējuma tas ir izslēgts).",
      "Katras sadaļas ar laukiem augšējā labajā stūrī ir <strong>Sagataves</strong>: <strong>Saglabāt...</strong> atceras sadaļas vērtības ar nosaukumu, nosaukuma izvēle izvēlnē tās atjauno, <strong>Noņemt</strong> izdzēš izvēlēto."
@@ -595,7 +616,7 @@
    [
     "Dublikāti",
     [
-     "Atrod failu dublikātus un atstāj tikai vienu kopiju. Izvēlieties <strong>Režīms</strong> un nospiediet <strong>Meklēt</strong>: katrā grupā zaļais fails ir tas, kas paliek, pārējie ir atzīmēti.",
+     "Atrod failu dublikātus un atstāj tikai vienu kopiju. Izvēlieties <strong>Režīms</strong> un nospiediet <strong>Sākt meklēšanu</strong>: katrā grupā zaļais fails ir tas, kas paliek, pārējie ir atzīmēti.",
      [
       "<strong>identisks saturs (droši)</strong>: faili, kas ir vienādi baitu pa baitam, pat ar dažādiem nosaukumiem. Tukši faili (0 baitu) netiek ņemti vērā.",
       "<strong>līdzīgs nosaukums: x (1), x_compressed</strong>: kopijas, piemēram, „x (1).pdf” vai „x_compressed.pdf” blakus „x.pdf”. Kopijas ar atšķirīgu saturu tiek parādītas, bet netiek aiztiktas.",
@@ -633,7 +654,7 @@
       "<strong>faili, kas mainīti starp diviem datumiem</strong>: faili, kas mainīti laikā starp <strong>no</strong> un <strong>līdz</strong> (diena/mēnesis/gads, abi gali ieskaitot);",
       "<strong>tukšas mapes</strong>: tukšas mapes, arī tās, kurās ir tikai citas tukšas mapes."
      ],
-     "Nospiediet <strong>Priekšskatījums</strong>: visas rindas ir atzīmētas; noņemiet atzīmi no tā, ko vēlaties paturēt. Tad <strong>Atzīmētos uz Atkritni</strong> (var atjaunot no Žurnāla) vai <strong>Dzēst atzīmētos uz visiem laikiem</strong> (nevar atjaunot). Mape, kas pa to laiku vairs nav tukša, tiek izlaista."
+     "Nospiediet <strong>Sākt meklēšanu</strong>: visas rindas ir atzīmētas; noņemiet atzīmi no tā, ko vēlaties paturēt. Tad <strong>Atzīmētos uz Atkritni</strong> (var atjaunot no Žurnāla) vai <strong>Dzēst atzīmētos uz visiem laikiem</strong> (nevar atjaunot). Mape, kas pa to laiku vairs nav tukša, tiek izlaista."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Pārbauda, vai faili nav bojāti vai nepilnīgi: PDF, EPUB, CBZ un ZIP, MOBI, AZW un AZW3, JPG, PNG, GIF un BMP attēli. <strong>tikai paplašinājumi</strong> ierobežo pārbaudi ar šiem tipiem.",
      "Parastā pārbaude aplūko faila sākumu un beigas un arhīvu rādītāju. <strong>rūpīgi (nolasa visu, lēni)</strong> nolasa visu: pārbauda arhīvu saturu un atkodē attēlus.",
-     "Nospiediet <strong>Pārbaudīt</strong>: faili ar problēmu tiek parādīti sarkanā krāsā kopā ar iemeslu. Neviens nav atzīmēts: jūs paši izlemjat, ko noņemt ar <strong>Atzīmētos uz Atkritni</strong> vai <strong>Dzēst atzīmētos uz visiem laikiem</strong>. Fails, ko programma nevar pārbaudīt (nezināms formāts, šifrēts PDF, fails, ko bloķē cita programma), nekad netiek atzīmēts kā bojāts."
+     "Nospiediet <strong>Sākt meklēšanu</strong>: faili ar problēmu tiek parādīti sarkanā krāsā kopā ar iemeslu. Neviens nav atzīmēts: jūs paši izlemjat, ko noņemt ar <strong>Atzīmētos uz Atkritni</strong> vai <strong>Dzēst atzīmētos uz visiem laikiem</strong>. Fails, ko programma nevar pārbaudīt (nezināms formāts, šifrēts PDF, fails, ko bloķē cita programma), nekad netiek atzīmēts kā bojāts."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problemātiski nosaukumi",
     [
      "Atrod nosaukumus, kas rada problēmas, it īpaši Windows sistēmā un ar citām programmām: pārāk garš ceļš (260 rakstzīmes vai vairāk), nosaukums, kas beidzas ar punktu vai atstarpi, Windows sistēmā neatļauta rakstzīme, rezervēts Windows nosaukums, tukšs fails (0 baitu, ar <strong>arī tukšie faili (0 baitu)</strong>), saite, kas nenorāda uz neko.",
-     "Nospiediet <strong>Meklēt</strong>, tad <strong>Sakārtot atzīmētos</strong>:",
+     "Nospiediet <strong>Sākt meklēšanu</strong>, tad <strong>Sakārtot atzīmētos</strong>:",
      [
       "aizliegtās rakstzīmes kļūst par „_”, punkti un atstarpes beigās tiek noņemti, rezervēts nosaukums kļūst par „_NOSAUKUMS”;",
       "tukšie faili nonāk Atkritnē: to rindas sākumā nav atzīmētas, jūs tās atzīmējat paši;",
@@ -711,14 +732,14 @@
    [
     "Vieta",
     [
-     "Parāda, kur paliek vieta. <strong>Mērīt</strong> aprēķina katras apakšmapes izmēru (atsevišķie faili pašā mapē ir ieraksts „(faili šeit)”) un uzzīmē bloku karti, kurā smagākām mapēm ir lielāki bloki. Dubultklikšķis uz bloka atver šo apakšmapi, <strong>Augšējā mape</strong> atgriež līmeni augstāk.",
+     "Parāda, kur paliek vieta. <strong>Sākt meklēšanu</strong> aprēķina katras apakšmapes izmēru (atsevišķie faili pašā mapē ir ieraksts „(faili šeit)”) un uzzīmē bloku karti, kurā smagākām mapēm ir lielāki bloki. Dubultklikšķis uz bloka atver šo apakšmapi, <strong>Augšējā mape</strong> atgriež līmeni augstāk.",
      "Zem mapju tabulas ir 100 lielākie faili. Tikai tos var atzīmēt (sākumā neviens nav atzīmēts), lai nosūtītu uz Atkritni ar <strong>Atzīmētos failus uz Atkritni</strong> (tos var atjaunot no Žurnāla) vai noņemtu ar <strong>Dzēst atzīmētos uz visiem laikiem</strong>. Windows sistēmā ļoti garš ceļš (259 rakstzīmes vai vairāk) nevar nonākt Atkritnē."
     ]
    ],
    [
     "Disks",
     [
-     "Analizē visu disku vai mapi, failu pa failam. Augšā ir flīze katram datora diskam ar brīvo vietu un aizņemtās vietas joslu: klikšķis uz flīzes analizē visu šo disku. Vienai mapei ierakstiet to laukā <strong>Mape</strong> un nospiediet <strong>Analizēt</strong>. Lasīšana izmanto vairākus procesorus vienlaikus: diskā ar miljoniem failu tā aizņem dažus desmitus sekunžu. <strong>Apturēt</strong> to pārtrauc, un izmēri tad ietver tikai jau nolasīto.",
+     "Analizē visu disku vai mapi, failu pa failam. Augšā ir flīze katram datora diskam ar brīvo vietu un aizņemtās vietas joslu: klikšķis uz flīzes analizē visu šo disku. Vienai mapei ierakstiet to laukā <strong>Mape</strong> un nospiediet <strong>Sākt meklēšanu</strong>. Lasīšana izmanto vairākus procesorus vienlaikus: diskā ar miljoniem failu tā aizņem dažus desmitus sekunžu. <strong>Apturēt</strong> to pārtrauc, un izmēri tad ietver tikai jau nolasīto.",
      "Flīžu karte rāda katru failu kā taisnstūri, kas ir tik liels kā fails, iekrāsotu pēc paplašinājuma; mapes atveras iekšā, kamēr ir vieta tās uzzīmēt. Novietojot kursoru virs bloka, redzams ceļš un izmērs. Klikšķis izvēlas vienumu, dubultklikšķis ieiet mapē; ceļš virs kartes un <strong>Augšējā mape</strong> ved atpakaļ.",
      "Zem kartes ir trīs saraksti:",
      [
@@ -734,7 +755,7 @@
    [
     "Analīze",
     [
-     "Parāda, kas aizņem vietu mapē: katram paplašinājumam – cik failu ir un cik tie sver, sākot ar smagākajiem, un pēc tam 50 lielākos failus. Nospiediet <strong>Analizēt</strong>. Tā tikai lasa: neviens fails netiek aiztikts.",
+     "Parāda, kas aizņem vietu mapē: katram paplašinājumam – cik failu ir un cik tie sver, sākot ar smagākajiem, un pēc tam 50 lielākos failus. Nospiediet <strong>Sākt meklēšanu</strong>. Tā tikai lasa: neviens fails netiek aiztikts.",
      "<strong>Eksportēt CSV</strong> saglabā rezultātu CSV failā (ieteiktais nosaukums analysis_YYYYMMDD.csv), ko var atvērt ar izklājlapu programmu."
     ]
    ],
@@ -756,7 +777,7 @@
     "Derīgums",
     [
      "Noteikums saka: šajā mapē faili, kas vecāki par noteiktu dienu skaitu, iet uz Atkritni. To var ierobežot ar noteiktiem paplašinājumiem. Skaita jaunāko datumu no izveides un izmaiņu datuma, tāpēc tikko lejupielādēts fails nekad nenovecojas uzreiz.",
-     "<strong>Skatīt, kas novecojis</strong> parāda sarakstu, un lemjat jūs. Ar <strong>katru dienu pati</strong> noteikums darbojas reizi dienā, kamēr Master Organizer ir atvērts, arī paziņojumu apgabalā; ja atrod vairāk nekā 500 failu, apstājas un gaida jūs. Var atsaukt no Žurnāla. No komandrindas: <code>organizer scadenze</code>."
+     "<strong>Sākt meklēšanu</strong> parāda sarakstu, un lemjat jūs. Ar <strong>katru dienu pati</strong> noteikums darbojas reizi dienā, kamēr Master Organizer ir atvērts, arī paziņojumu apgabalā; ja atrod vairāk nekā 500 failu, apstājas un gaida jūs. Var atsaukt no Žurnāla. No komandrindas: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Mūzikas bibliotēka",
     [
-     "<strong>Pārbaudīt dziesmas</strong> uzskaita tās, kurām trūkst izpildītāja, albuma, nosaukuma, ieraksta numura, gada vai vāciņa, un pasaka, ar ko tās papildinātu: citām mapes dziesmām, failu nosaukumiem un, ja atstājat ķeksi, MusicBrainz un Cover Art Archive (tie saņem izpildītāju, albumu un jūsu IP adresi). <strong>Papildināt atzīmētos</strong> aizpilda tikai tukšos laukus.",
+     "<strong>Sākt meklēšanu</strong> uzskaita tās, kurām trūkst izpildītāja, albuma, nosaukuma, ieraksta numura, gada vai vāciņa, un pasaka, ar ko tās papildinātu: citām mapes dziesmām, failu nosaukumiem un, ja atstājat ķeksi, MusicBrainz un Cover Art Archive (tie saņem izpildītāju, albumu un jūsu IP adresi). <strong>Papildināt atzīmētos</strong> aizpilda tikai tukšos laukus.",
      "<strong>Sakārtot pēc izpildītāja un albuma...</strong> parāda, kur dziesmas nonāktu, un, ja sakāt jā, pārvieto tās mapēs Izpildītājs/Albums. Visu var atsaukt no Žurnāla."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Konvertēt video",
     [
-     "Konvertē video ar FFmpeg. Sadaļas augšā ir redzams FFmpeg stāvoklis: ja tā nav, <strong>Instalēt FFmpeg</strong> to lejupielādē un instalē programmai Master Organizer (skatiet Ārējās programmas). Izvēlieties mapi, nospiediet <strong>Meklēt video</strong>, atzīmējiet failus, tad <strong>Konvertēt atzīmētos</strong>. <strong>Priekšskatījums</strong> parāda kadru, <strong>Atvērt</strong> atver video sistēmas atskaņotājā, <strong>Info</strong> parāda celiņus, kodekus, bitu pārraides ātrumu un valodas, gatavus kopēšanai.",
+     "Konvertē video ar FFmpeg. Sadaļas augšā ir redzams FFmpeg stāvoklis: ja tā nav, <strong>Instalēt FFmpeg</strong> to lejupielādē un instalē programmai Master Organizer (skatiet Ārējās programmas). Izvēlieties mapi, nospiediet <strong>Sākt meklēšanu</strong>, atzīmējiet failus, tad <strong>Konvertēt atzīmētos</strong>. <strong>Priekšskatījums</strong> parāda kadru, <strong>Atvērt</strong> atver video sistēmas atskaņotājā, <strong>Info</strong> parāda celiņus, kodekus, bitu pārraides ātrumu un valodas, gatavus kopēšanai.",
      "<strong>Formāts</strong>:",
      [
       "MP4 (H.264): atveras visur;",
@@ -918,7 +939,7 @@
    [
     "Programmas",
     [
-     "Instalē jūsu lietotās programmas vienā piegājienā, piemēram, tikko iestatītā datorā. Sarakstu uzrakstāt vienreiz: <strong>Atvērt sarakstu</strong> atver saraksta failu (un izveido to, ja tā nav), <strong>Pārlādēt</strong> to nolasa vēlreiz. Sākumā saraksts ir tukšs.",
+     "Instalē jūsu lietotās programmas vienā piegājienā, piemēram, tikko iestatītā datorā. Sarakstu uzrakstāt vienreiz: <strong>Atvērt sarakstu</strong> atver saraksta failu (un izveido to, ja tā nav), <strong>Sākt meklēšanu</strong> to nolasa vēlreiz. Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; <strong>Pievienot šī datora programmas</strong> pievieno datorā instalētās.",
      [
       "Windows: tiek izmantots winget. Saraksts atrodas blakus programmai, un katram ierakstam vajadzīgs winget identifikators, ko var atrast ar komandu winget search, aiz kuras ieraksta nosaukumu. Windows administratora tiesības prasa tikai vienreiz. Ja winget nav, programma mēģina to instalēt no Microsoft. Jau instalētās programmas tiek izlaistas;",
       "Linux: apt (Ubuntu, Debian un atvasinājumi), dnf (Fedora), zypper (openSUSE) vai pacman (Arch un atvasinājumi). Parole tiek prasīta ar pkexec, kam jābūt instalētam;",
@@ -930,8 +951,8 @@
    [
     "Instalētās programmas",
     [
-     "Parāda datorā instalētās programmas ar pašreizējo un pieejamo versiju: ar winget sistēmā Windows, apt, dnf, zypper vai pacman sistēmā Linux (ar apt tikai manuāli instalētās pakotnes), Homebrew Mac datorā. Pārbaude sākas pati, kad sadaļu atverat pirmo reizi; <strong>Pārbaudīt atjauninājumus</strong> to palaiž vēlreiz.",
-     "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Windows sistēmā atjaunināšana atveras atsevišķā logā. Beigās saraksts tiek nolasīts vēlreiz.",
+     "Parāda datorā instalētās programmas ar pašreizējo un pieejamo versiju: ar winget sistēmā Windows, apt, dnf, zypper vai pacman sistēmā Linux (ar apt tikai manuāli instalētās pakotnes), Homebrew Mac datorā. Lai nolasītu sarakstu, nospiediet <strong>Sākt meklēšanu</strong>. Sarkans: svarīgs atjauninājums (drošība vai jauna galvenā versija). Oranžs: nav atjaunināts vairāk nekā 6 mēnešus.",
+     "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Ar winget un Homebrew atjaunināšana notiek bez atsevišķa loga, katrā rindā ir norises josla. «Apturēt» uzreiz atceļ lejupielādi; sākta instalēšana tiek pabeigta, pārējās izlaiž. Beigās saraksts tiek nolasīts vēlreiz.",
      "<strong>Atinstalēt atzīmētās</strong> noņem no datora atzīmētās programmas, arī tās, kurām nav atjauninājumu, pēc jautājuma ar to sarakstu. Windows sistēmā atinstalēšana atveras atsevišķā logā, un dažas programmas uzdod savus jautājumus. Linux sistēmā ar apt vispirms tiek veikts izmēģinājums, un jautājums pasaka arī, kuras citas pakotnes tiktu noņemtas, jo tām vajag atzīmētās; pacman un Homebrew paši atsakās, ja kādai citai programmai tās vajag.",
      "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>."
     ]
@@ -947,13 +968,22 @@
     "Disku stāvoklis",
     [
      "<strong>Ātra pārbaude</strong> pajautā diskiem, vai tie ir veseli. <strong>Pilna pārbaude</strong> pievieno temperatūru, nolietojumu, stundas un kļūdas, un tāpēc sistēma prasa administratora atļauju. Ja diskam draud briesmas, nekavējoties nokopējiet svarīgos failus citur.",
+     "Temperatūru, darba stundas un kļūdas var nolasīt arī bez administratora tiesībām, ja disks tās sniedz.",
      "Linux un macOS vajag smartmontools, ko sadaļa instalē. Daži USB diski par sevi neko nepasaka. No komandrindas: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Aparatūras monitors",
+    [
+     "Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas. Nospiediet “Sākt monitoru”, lai redzētu datus reāllaikā.",
+     "Logrīks uz darbvirsmas: velciet, kur vēlaties; aizver ar tā ×.",
+     "Procesora temperatūru šeit nevar nolasīt bez sistēmas draivera."
     ]
    ],
    [
     "Pagaidu faili un kešatmiņa",
     [
-     "<strong>Skatīt, cik aizņem</strong> nosver pagaidu failus, pārlūku un sistēmas kešatmiņas un katrai pasaka, kas notiek, to noņemot. <strong>Notīrīt atzīmētos</strong> dzēš tos uz visiem laikiem, neejot caur Atkritni. Jaunie un lietošanā esošie faili paliek; dokumenti, paroles, vēsture un grāmatzīmes netiek aiztikti."
+     "<strong>Sākt meklēšanu</strong> nosver pagaidu failus, pārlūku un sistēmas kešatmiņas un katrai pasaka, kas notiek, to noņemot. <strong>Notīrīt atzīmētos</strong> dzēš tos uz visiem laikiem, neejot caur Atkritni. Jaunie un lietošanā esošie faili paliek; dokumenti, paroles, vēsture un grāmatzīmes netiek aiztikti."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Datora pārcelšana",
     [
+     "<strong>Sākt meklēšanu</strong> parāda šī datora programmas: failā nonāk tikai atzīmētās.",
      "Vecajā datorā nospiediet <strong>Saglabāt programmu sarakstu...</strong> un nokopējiet failu uz atmiņas karti. Jaunajā nospiediet <strong>Atvērt sarakstu...</strong>: trūkstošās programmas ir atzīmētas, <strong>Instalēt atzīmētos</strong> instalē tās visas ar winget, Homebrew vai Linux pakotņu pārvaldnieku.",
      "Ar roku instalētās programmas, ko pakotņu pārvaldnieks nepazīst, tiek uzskaitītas atsevišķi. Saraksts der datoriem ar to pašu pakotņu pārvaldnieku; tajā ir tikai nosaukumi un versijas, nevis programmu dati."
+    ]
+   ],
+   [
+    "Pārvietot programmas",
+    [
+     "Pārvieto programmu uz citu disku bez pārinstalēšanas, tikai ja to var bez riska, un atliek atpakaļ.",
+     "Nospiediet <strong>Sākt meklēšanu</strong>, atzīmējiet programmas, izvēlieties disku laukā <strong>Pārvietot uz</strong> un nospiediet <strong>Pārvietot atzīmētos</strong>. <strong>Atlikt atpakaļ</strong> tās atgriež. Vispirms aizveriet programmu un izmēģiniet to, pirms iztukšojat atkritni.",
+     "Tikai jūsu lietotājam instalētas programmas bez pakalpojumiem un draiveriem. Izslēgti antivīrusi, VPN, pretkrāpšanas rīki, mākoņa sinhronizācija un Windows komponenti. Pēc atjaunināšanas programma var atgriezties iepriekšējā diskā. Netiek iekļauti arī pārlūki, paroļu pārvaldnieki un programmas ar savu atjauninātāju."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Startējot</strong>: <strong>atcerēties katras sadaļas pēdējās vērtības</strong> (pēc noklusējuma ieslēgts) atjauno laukus tādus, kādi tie bija aizverot; <strong>Aizmirst atcerētās vērtības</strong> tās izdzēš, paturot sagataves un profilus;",
       "<strong>Paziņojumi</strong>: <strong>paziņot, kad beidzas ilgs darbs (ja logs ir fonā)</strong>, pēc noklusējuma izslēgts;",
       "<strong>Mākonis</strong>: <strong>nelasīt tikai mākonī esošos failus (OneDrive, iCloud...): lasīšana tos lejupielādē</strong>, pēc noklusējuma ieslēgts (skatiet zemāk);",
-      "<strong>Versija</strong>: <strong>paziņo, kad iznāk jauna versija</strong> un <strong>Pārbaudīt tagad</strong>;",
+      "<strong>Versija</strong>: <strong>paziņo, kad iznāk jauna versija</strong> un <strong>Meklēt atjauninājumu</strong>;",
       "<strong>Failu pārlūks</strong>, tikai Windows: ieraksts „Atvērt ar Master Organizer” mapes izvēlnē (peles labā poga);",
       "<strong>Profili</strong>: <strong>Saglabāt visas sadaļas kā profilu...</strong> atceras visu sadaļu laukus kopā ar vienu nosaukumu; <strong>Ielādēt</strong> tos atjauno, <strong>Dzēst</strong> izdzēš izvēlēto profilu."
      ],

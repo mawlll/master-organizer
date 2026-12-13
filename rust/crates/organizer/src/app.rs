@@ -52,11 +52,13 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
         &[
             ("Scheda del PC", "pcs"),
             ("Rete", "net"),
+            ("Monitor hardware", "pcs"),
             ("Salute dei dischi", "hrt"),
             ("Temporanei e cache", "brm"),
             ("Programmi all'avvio", "pwr"),
             ("File bloccati", "lck"),
             ("Trasloco PC", "box"),
+            ("Sposta programmi", "mov"),
         ],
     ),
     ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set")]),
@@ -108,6 +110,9 @@ pub fn titolo_finestra() -> String {
 }
 
 /// La finestra.
+/// Un controllo di versione: nuova, nessuna, oppure sito non letto.
+pub type Esito = Result<Option<Risposta>, ()>;
+
 pub struct App {
     pub schede: Vec<Box<dyn Scheda>>,
     pub finestra: Finestra,
@@ -123,7 +128,7 @@ pub struct App {
     pub dimenticati: bool,
     /// La versione nuova trovata sul sito (pulsante nella barra di stato).
     pub nuova: Option<Risposta>,
-    versione_arriva: Option<mpsc::Receiver<(Option<Risposta>, bool)>>,
+    versione_arriva: Option<mpsc::Receiver<(Esito, bool)>>,
     /// L'aggiornamento in corso: avanzamento e fine, dal filo che scarica e installa.
     aggiorna_arriva: Option<mpsc::Receiver<Avanzo>>,
     versione_al_via: bool,
@@ -480,15 +485,20 @@ impl App {
 
     // --- avviso di versione nuova ---------------------------------------------------------------
 
-    /// Una lettura dal sito in un filo a parte (`forza` = «Controlla adesso»).
+    /// Una lettura dal sito in un filo a parte (`forza` = «Cerca aggiornamento»).
     pub fn controlla_versione(&mut self, forza: bool) {
-        if self.versione_arriva.is_some() {
+        // quello chiesto a mano prende il posto di quello in corso, che altrimenti non darebbe risposta
+        if self.versione_arriva.is_some() && !forza {
             return;
         }
         let (manda, ricevi) = mpsc::channel();
         let ctx = self.finestra.ctx().clone();
         let filo = std::thread::Builder::new().name("organizer: versione".into()).spawn(move || {
-            let r = catch_unwind(|| versione::controlla(VERSIONE, forza)).ok().flatten();
+            let r: Esito = if forza {
+                catch_unwind(|| versione::controlla_esito(VERSIONE)).unwrap_or(Err(()))
+            } else {
+                Ok(catch_unwind(|| versione::controlla(VERSIONE, false)).ok().flatten())
+            };
             let _ = manda.send((r, forza));
             ctx.request_repaint();
         });
@@ -522,14 +532,21 @@ impl App {
     }
 
     /// Il risultato del controllo (`_versione_trovata`).
-    pub fn versione_trovata(&mut self, r: Option<Risposta>, forza: bool) {
+    pub fn versione_trovata(&mut self, r: Esito, forza: bool) {
+        if forza {
+            self.finestra.esito_versione = Some(match &r {
+                Ok(Some(r)) => tf("Versione {0} disponibile", &[&r.versione]),
+                Ok(None) => tf("Hai l'ultima versione ({0}).", &[&VERSIONE]),
+                Err(()) => t("Non ho potuto controllare: sito non raggiungibile."),
+            });
+        }
         match r {
-            None if forza => self.finestra.avviso(
-                "Master Organizer",
-                tf("Nessuna versione più nuova della {0} (o sito non raggiungibile).", &[&VERSIONE]),
-            ),
-            None => {}
-            Some(r) => {
+            Ok(None) | Err(()) => {
+                if forza && let Some(testo) = self.finestra.esito_versione.clone() {
+                    self.finestra.avviso("Master Organizer", testo);
+                }
+            }
+            Ok(Some(r)) => {
                 self.nuova = Some(r);
                 if forza {
                     self.mostra_versione();
@@ -590,6 +607,12 @@ impl App {
                 })?;
                 let _ = manda.send(Avanzo::Installo);
                 ctx.request_repaint();
+                // il widget gira dallo stesso exe: se resta aperto, il secondo aggiornamento
+                // non riesce a togliere la copia vecchia
+                if crate::widget::aperto() {
+                    crate::widget::chiudi();
+                    std::thread::sleep(std::time::Duration::from_millis(1500));
+                }
                 aggiorna::installa(tipo, &file, &sha)
             }))
             .unwrap_or_else(|_| Err(Problema::File("panic".into())));
@@ -993,7 +1016,7 @@ impl App {
 
     fn dialogo(&mut self, ctx: &egui::Context) {
         let Some(d) = self.finestra.dialogo() else { return };
-        let (tipo, titolo, testo) = (d.tipo, d.titolo.clone(), d.testo.clone());
+        let (tipo, titolo, testo, irreversibile) = (d.tipo, d.titolo.clone(), d.testo.clone(), d.irreversibile);
         let p = self.finestra.palette();
         let mut risposta = None;
         let modale = egui::Modal::new(Id::unique("organizer.dialogo")).show(ctx, |ui| {
@@ -1029,9 +1052,11 @@ impl App {
                     }
                 } else if tipo == TipoDialogo::Domanda {
                     let no = ui.add(Pulsante::new(t("No"), p));
-                    let si = ui.add(Pulsante::new(t("Sì"), p).stile(Stile::Accento));
+                    let stile = if irreversibile { Stile::Pericolo } else { Stile::Accento };
+                    let si = ui.add(Pulsante::new(t("Sì"), p).stile(stile));
                     if !ui.memory(|m| m.focused().is_some()) {
-                        si.request_focus(); // come askyesno: «Sì» pronto per Invio
+                        // «Sì» pronto per Invio, ma non per quello che non si annulla
+                        if irreversibile { no.request_focus() } else { si.request_focus() }
                     }
                     if si.clicked() {
                         risposta = Some(true);

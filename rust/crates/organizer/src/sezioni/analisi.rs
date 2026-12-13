@@ -88,7 +88,7 @@ impl Scheda for Analisi {
         let p = f.palette();
         self.campi.cartella(ui, p, "cartella", &t("Cartella"));
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Analizza", "Esporta CSV"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Esporta CSV"], true) {
             Some(0) => self.analizza(f),
             Some(1) => self.esporta(f),
             _ => {}

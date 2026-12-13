@@ -306,10 +306,17 @@ impl Impostazioni {
             if ui.checkbox(&mut self.avviso, t("avvisa quando esce una versione nuova")).changed() {
                 Self::generale(f, "avviso_versione", self.avviso);
             }
-            if ui.add(Pulsante::new(t("Controlla adesso"), p)).clicked() {
+            if ui.add(Pulsante::new(t("Cerca aggiornamento"), p)).clicked() {
+                f.esito_versione = Some(t("Controllo in corso..."));
                 f.all_app(Richiesta::ControllaVersione);
             }
         });
+        if let Some(esito) = &f.esito_versione {
+            ui.horizontal_wrapped(|ui| {
+                ui.add_space(largo + ui.spacing().item_spacing.x);
+                ui.label(esito);
+            });
+        }
         ui.horizontal_wrapped(|ui| {
             ui.add_space(largo + ui.spacing().item_spacing.x);
             nota(ui, t("Una lettura al giorno dal sito, senza mandare niente. Non scarica e non installa."));

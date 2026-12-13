@@ -125,6 +125,10 @@
     "Temperatura, zużycie, godziny pracy i błędy każdego dysku, z oceną prostymi słowami, zanim się zepsuje."
    ],
    [
+    "Monitor sprzętu",
+    "Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie."
+   ],
+   [
     "Tymczasowe i pamięć podręczna",
     "Ile miejsca zajmują pliki tymczasowe i pamięć podręczna przeglądarek oraz czyszczenie wybranych."
    ],
@@ -139,6 +143,10 @@
    [
     "Przeprowadzka PC",
     "Zapisuje listę zainstalowanych programów i instaluje je wszystkie razem na nowym komputerze."
+   ],
+   [
+    "Przenieś programy",
+    "Przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka, i przywraca go."
    ],
    [
     "Specyfikacja PC",
@@ -241,6 +249,7 @@
   "m_avv_t": "Przy pierwszym uruchomieniu macOS może napisać, że nie może zweryfikować dewelopera.",
   "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.",
   "d_github": "Lub: pobierz z GitHuba",
+  "d_conto": "pobrań łącznie, wszystkie wersje (liczymy tylko liczbę, nic o tym, kto pobiera)",
   "cap": [
    "Zmiana nazw: osiem zdjęć o chaotycznych nazwach, a obok nowa nazwa każdego. Nic się nie zmieni bez potwierdzenia.",
    "Dysk: mapa miejsca z blokiem dla każdego pliku odpowiadającym jego rozmiarowi, a pod nią drzewo folderów.",
@@ -295,6 +304,8 @@
    "Zainstalowane programy: Pokazuje programy na komputerze: zaktualizuj te, które mają nową wersję, albo odinstaluj te, których nie używasz.",
    "Zablokowane pliki: Mówi, który program trzyma otwarty plik, którego nie da się przenieść ani usunąć, i prosi go o zamknięcie.",
    "Przeprowadzka PC: Zapisuje listę Twoich programów i instaluje je wszystkie razem na nowym komputerze.",
+   "Przenieś programy: Przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka, i przywraca go.",
+   "Monitor sprzętu: Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie.",
    "Dziennik: Lista wszystkiego, co Organizer zrobił z twoimi plikami, z możliwością cofnięcia.",
    "Ustawienia: Język, wygląd, profile i powiadomienia. Tu wybierasz też oprawę graficzną: płynne szkło, kolory oraz jasny lub ciemny motyw."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Skopiowano"
  },
  "novita": {
+  "0.17.0": [
+   "Monitor sprzętu: Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie.",
+   "Programy: Na początku zawiera około dwudziestu popularnych programów, żaden nie jest zaznaczony; <strong>Dodaj te z tego komputera</strong> dodaje te zainstalowane na komputerze.",
+   "Przeprowadzka PC: <strong>Rozpocznij wyszukiwanie</strong> pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.",
+   "Stan dysków: Temperaturę, godziny pracy i błędy można odczytać także bez uprawnień administratora, jeśli dysk je podaje.",
+   "Nowa sekcja Przenieś programy (Windows): przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka.",
+   "Aktualizacje przez winget i Homebrew bez czarnego okna: pasek przy każdym programie i przycisk Stop.",
+   "Nazwy programów stają się czerwone lub pomarańczowe, gdy aktualizacja jest ważna albo brakuje jej od miesięcy.",
+   "W Ustawieniach przycisk „Sprawdź aktualizację”; wyszukiwanie rusza tylko przyciskiem „Rozpocznij wyszukiwanie”, nigdy samo."
+  ],
   "0.16.0": [
    "Trzynaście nowych sekcji. Sieć: ile teraz pobierasz i wysyłasz, dane kart sieciowych, połączone programy i test szybkości.",
    "Przeprowadzka PC: zapisuje listę programów i instaluje je ponownie na nowym komputerze. Programy przy uruchomieniu: co uruchamia się samo, do wyłączania i włączania.",
@@ -564,7 +585,7 @@
       "przeciągnij folder na okno (plik liczy się jako jego folder). Wewnątrz sekcji folder trafia do tej sekcji; z ekranu Start trafia do wszystkich sekcji i otwiera się pierwsza z nich, Zmień nazwy;",
       "w Windows kliknij folder prawym przyciskiem w Eksploratorze plików i wybierz „Otwórz w Master Organizer”, jeśli włączysz to w Ustawieniach: okno otworzy się od razu na tym folderze."
      ],
-     "Praca zawsze przebiega tak samo: najpierw podgląd, potem wykonanie. Przycisk podglądu (<strong>Podgląd</strong>, <strong>Szukaj</strong>, <strong>Sprawdź</strong> zależnie od sekcji) pokazuje w tabeli, co stałoby się z każdym plikiem, niczego nie zmieniając. Wykonywane jest tylko to, co pozostaje zaznaczone. Wiersze z problemem (nazwa już zajęta, nieczytelny plik) pozostają zablokowane, a kolumna uwag wyjaśnia dlaczego. Przed działaniem program prosi o potwierdzenie.",
+     "Praca zawsze przebiega tak samo: najpierw podgląd, potem wykonanie. Przycisk podglądu (<strong>Podgląd</strong>, <strong>Rozpocznij wyszukiwanie</strong> zależnie od sekcji) pokazuje w tabeli, co stałoby się z każdym plikiem, niczego nie zmieniając. Wykonywane jest tylko to, co pozostaje zaznaczone. Wiersze z problemem (nazwa już zajęta, nieczytelny plik) pozostają zablokowane, a kolumna uwag wyjaśnia dlaczego. Przed działaniem program prosi o potwierdzenie.",
      "Zadania działają w tle: z okna można dalej korzystać, a pasek na dole pokazuje postęp. <strong>Stop</strong> przerywa bieżące zadanie. To, co już zostało zrobione, pozostaje zrobione i trafia do Dziennika; reszta nie jest ruszana.",
      "Jeśli zadanie trwa co najmniej 20 sekund, a w tym czasie okno nie jest na pierwszym planie, program może po jego zakończeniu wysłać powiadomienie systemowe. Powiadomienie włącza się w Ustawieniach (domyślnie jest wyłączone).",
      "W prawym górnym rogu każdej sekcji z polami są <strong>Ustawienia wstępne</strong>: <strong>Zapisz...</strong> zapamiętuje wartości sekcji pod nazwą, wybranie nazwy z menu je przywraca, <strong>Usuń z listy</strong> kasuje wybrane."
@@ -595,7 +616,7 @@
    [
     "Duplikaty",
     [
-     "Znajduje zduplikowane pliki i zostawia ci jedną kopię. Wybierz <strong>Tryb</strong> i naciśnij <strong>Szukaj</strong>: w każdej grupie plik na zielono to ten, który zostaje, pozostałe są zaznaczone.",
+     "Znajduje zduplikowane pliki i zostawia ci jedną kopię. Wybierz <strong>Tryb</strong> i naciśnij <strong>Rozpocznij wyszukiwanie</strong>: w każdej grupie plik na zielono to ten, który zostaje, pozostałe są zaznaczone.",
      [
       "<strong>identyczna zawartość (pewne)</strong>: pliki identyczne bajt po bajcie, nawet o różnych nazwach. Puste pliki (0 bajtów) nie są brane pod uwagę.",
       "<strong>podobna nazwa: x (1), x_compressed</strong>: kopie typu „x (1).pdf” lub „x_compressed.pdf” obok „x.pdf”. Kopie o innej zawartości są zgłaszane i nie są ruszane.",
@@ -633,7 +654,7 @@
       "<strong>pliki zmienione między dwiema datami</strong>: pliki zmienione między <strong>od</strong> a <strong>do</strong> (dzień/miesiąc/rok, oba końce włącznie);",
       "<strong>puste foldery</strong>: puste foldery, także te, które zawierają tylko inne puste foldery."
      ],
-     "Naciśnij <strong>Podgląd</strong>: wszystkie wiersze są zaznaczone; odznacz to, co chcesz zachować. Potem <strong>Do Kosza zaznaczone</strong> (można odzyskać z Dziennika) albo <strong>Usuń zaznaczone na zawsze</strong> (nie można odzyskać). Folder, który w międzyczasie przestał być pusty, jest pomijany."
+     "Naciśnij <strong>Rozpocznij wyszukiwanie</strong>: wszystkie wiersze są zaznaczone; odznacz to, co chcesz zachować. Potem <strong>Do Kosza zaznaczone</strong> (można odzyskać z Dziennika) albo <strong>Usuń zaznaczone na zawsze</strong> (nie można odzyskać). Folder, który w międzyczasie przestał być pusty, jest pomijany."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Sprawdza, czy pliki nie są uszkodzone ani ucięte: PDF, EPUB, CBZ i ZIP, MOBI, AZW i AZW3 oraz obrazy JPG, PNG, GIF i BMP. <strong>tylko rozszerzenia</strong> ogranicza kontrolę do tych typów.",
      "Zwykła kontrola sprawdza początek i koniec pliku oraz spis zawartości archiwów. <strong>dokładnie (czyta wszystko, wolno)</strong> czyta wszystko: weryfikuje zawartość archiwów i dekoduje obrazy.",
-     "Naciśnij <strong>Sprawdź</strong>: pliki z problemem pojawiają się na czerwono, z podaną przyczyną. Żaden nie jest zaznaczony: sam decydujesz, co usunąć przyciskiem <strong>Do Kosza zaznaczone</strong> lub <strong>Usuń zaznaczone na zawsze</strong>. Plik, którego program nie może sprawdzić (nieznany format, zaszyfrowany PDF, plik zablokowany przez inny program), nigdy nie jest oznaczany jako uszkodzony."
+     "Naciśnij <strong>Rozpocznij wyszukiwanie</strong>: pliki z problemem pojawiają się na czerwono, z podaną przyczyną. Żaden nie jest zaznaczony: sam decydujesz, co usunąć przyciskiem <strong>Do Kosza zaznaczone</strong> lub <strong>Usuń zaznaczone na zawsze</strong>. Plik, którego program nie może sprawdzić (nieznany format, zaszyfrowany PDF, plik zablokowany przez inny program), nigdy nie jest oznaczany jako uszkodzony."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problematyczne nazwy",
     [
      "Znajduje nazwy, które sprawiają kłopoty, zwłaszcza w Windows i w innych programach: zbyt długa ścieżka (260 znaków lub więcej), nazwa zakończona kropką lub spacją, znak niedozwolony w Windows, zarezerwowana nazwa Windows, pusty plik (0 bajtów, z opcją <strong>także puste pliki (0 bajtów)</strong>), dowiązanie wskazujące donikąd.",
-     "Naciśnij <strong>Szukaj</strong>, a potem <strong>Napraw zaznaczone</strong>:",
+     "Naciśnij <strong>Rozpocznij wyszukiwanie</strong>, a potem <strong>Napraw zaznaczone</strong>:",
      [
       "niedozwolone znaki zmieniają się w „_”, końcowe kropki i spacje są usuwane, zarezerwowana nazwa staje się „_NAZWA”;",
       "puste pliki trafiają do Kosza: ich wiersze początkowo nie są zaznaczone, zaznaczasz je sam;",
@@ -711,14 +732,14 @@
    [
     "Miejsce",
     [
-     "Pokazuje, gdzie podziewa się miejsce. <strong>Zmierz</strong> oblicza rozmiar każdego podfolderu (luźne pliki w samym folderze to pozycja „(pliki tutaj)”) i rysuje mapę bloków, z większymi blokami dla cięższych folderów. Dwukrotne kliknięcie bloku wchodzi do tego podfolderu, <strong>Folder nadrzędny</strong> wraca wyżej.",
+     "Pokazuje, gdzie podziewa się miejsce. <strong>Rozpocznij wyszukiwanie</strong> oblicza rozmiar każdego podfolderu (luźne pliki w samym folderze to pozycja „(pliki tutaj)”) i rysuje mapę bloków, z większymi blokami dla cięższych folderów. Dwukrotne kliknięcie bloku wchodzi do tego podfolderu, <strong>Folder nadrzędny</strong> wraca wyżej.",
      "Pod tabelą folderów jest 100 największych plików. Tylko je można zaznaczyć (początkowo żaden nie jest zaznaczony), aby wysłać je do Kosza przyciskiem <strong>Do Kosza zaznaczone pliki</strong> (można je odzyskać z Dziennika) albo usunąć przyciskiem <strong>Usuń zaznaczone na zawsze</strong>. W Windows bardzo długa ścieżka (259 znaków lub więcej) nie może trafić do Kosza."
     ]
    ],
    [
     "Dysk",
     [
-     "Analizuje cały dysk lub folder, plik po pliku. Na górze jest kafelek dla każdego dysku komputera, z wolnym miejscem i paskiem zajętego miejsca: kliknięcie kafelka analizuje cały ten dysk. Aby przeanalizować jeden folder, wpisz go w polu <strong>Folder</strong> i naciśnij <strong>Analizuj</strong>. Odczyt używa kilku procesorów naraz: na dysku z milionami plików trwa to kilkadziesiąt sekund. <strong>Stop</strong> go przerywa, a rozmiary obejmują wtedy tylko to, co już odczytano.",
+     "Analizuje cały dysk lub folder, plik po pliku. Na górze jest kafelek dla każdego dysku komputera, z wolnym miejscem i paskiem zajętego miejsca: kliknięcie kafelka analizuje cały ten dysk. Aby przeanalizować jeden folder, wpisz go w polu <strong>Folder</strong> i naciśnij <strong>Rozpocznij wyszukiwanie</strong>. Odczyt używa kilku procesorów naraz: na dysku z milionami plików trwa to kilkadziesiąt sekund. <strong>Stop</strong> go przerywa, a rozmiary obejmują wtedy tylko to, co już odczytano.",
      "Mapa kafelkowa pokazuje każdy plik jako prostokąt tak duży jak jego rozmiar, pokolorowany według rozszerzenia; foldery otwierają się w środku, dopóki jest miejsce, by je narysować. Po najechaniu na blok widać ścieżkę i rozmiar. Kliknięcie wybiera pozycję, dwukrotne kliknięcie wchodzi do folderu; ścieżka nad mapą i <strong>Folder nadrzędny</strong> prowadzą z powrotem.",
      "Pod mapą są trzy listy:",
      [
@@ -734,7 +755,7 @@
    [
     "Analiza",
     [
-     "Pokazuje, co zajmuje miejsce w folderze: dla każdego rozszerzenia, ile jest plików i ile ważą, od najcięższych, a potem 50 największych plików. Naciśnij <strong>Analizuj</strong>. Działa tylko do odczytu: nie rusza żadnego pliku.",
+     "Pokazuje, co zajmuje miejsce w folderze: dla każdego rozszerzenia, ile jest plików i ile ważą, od najcięższych, a potem 50 największych plików. Naciśnij <strong>Rozpocznij wyszukiwanie</strong>. Działa tylko do odczytu: nie rusza żadnego pliku.",
      "<strong>Eksportuj CSV</strong> zapisuje wynik do pliku CSV (proponowana nazwa analysis_YYYYMMDD.csv), do otwarcia w arkuszu kalkulacyjnym."
     ]
    ],
@@ -756,7 +777,7 @@
     "Wygasanie",
     [
      "Reguła mówi: w tym folderze pliki starsze niż tyle dni trafiają do Kosza. Możesz ją ograniczyć do wybranych rozszerzeń. Liczy się nowsza z dat utworzenia i modyfikacji, więc świeżo pobrany plik nigdy nie wygasa od razu.",
-     "<strong>Zobacz, co wygasło</strong> pokazuje listę, a decydujesz Ty. Z opcją <strong>codziennie samo</strong> reguła działa raz dziennie, gdy Master Organizer jest otwarty, także w obszarze powiadomień; jeśli znajdzie ponad 500 plików, zatrzymuje się i czeka na Ciebie. Można cofnąć z Dziennika. Z wiersza poleceń: <code>organizer scadenze</code>."
+     "<strong>Rozpocznij wyszukiwanie</strong> pokazuje listę, a decydujesz Ty. Z opcją <strong>codziennie samo</strong> reguła działa raz dziennie, gdy Master Organizer jest otwarty, także w obszarze powiadomień; jeśli znajdzie ponad 500 plików, zatrzymuje się i czeka na Ciebie. Można cofnąć z Dziennika. Z wiersza poleceń: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Biblioteka muzyczna",
     [
-     "<strong>Sprawdź utwory</strong> wypisuje te, którym brakuje wykonawcy, albumu, tytułu, numeru utworu, roku lub okładki, i mówi, czym by je uzupełnił: innymi utworami z folderu, nazwami plików i, jeśli zostawisz zaznaczenie, MusicBrainz oraz Cover Art Archive (otrzymują wykonawcę, album i Twój adres IP). <strong>Uzupełnij zaznaczone</strong> wypełnia tylko puste pola.",
+     "<strong>Rozpocznij wyszukiwanie</strong> wypisuje te, którym brakuje wykonawcy, albumu, tytułu, numeru utworu, roku lub okładki, i mówi, czym by je uzupełnił: innymi utworami z folderu, nazwami plików i, jeśli zostawisz zaznaczenie, MusicBrainz oraz Cover Art Archive (otrzymują wykonawcę, album i Twój adres IP). <strong>Uzupełnij zaznaczone</strong> wypełnia tylko puste pola.",
      "<strong>Uporządkuj według wykonawcy i albumu...</strong> pokazuje, gdzie trafiłyby utwory, a po Twoim „tak” przenosi je do folderów Wykonawca/Album. Wszystko można cofnąć z Dziennika."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Konwertuj wideo",
     [
-     "Konwertuje wideo za pomocą FFmpeg. Na górze sekcji jest stan FFmpeg: jeśli go brakuje, <strong>Zainstaluj FFmpeg</strong> pobiera go i instaluje dla Master Organizer (zobacz Programy zewnętrzne). Wybierz folder, naciśnij <strong>Szukaj wideo</strong>, zaznacz pliki, a potem <strong>Konwertuj zaznaczone</strong>. <strong>Podgląd</strong> pokazuje klatkę, <strong>Otwórz</strong> otwiera wideo w systemowym odtwarzaczu, <strong>Info</strong> pokazuje ścieżki, kodeki, bitrate i języki, gotowe do skopiowania.",
+     "Konwertuje wideo za pomocą FFmpeg. Na górze sekcji jest stan FFmpeg: jeśli go brakuje, <strong>Zainstaluj FFmpeg</strong> pobiera go i instaluje dla Master Organizer (zobacz Programy zewnętrzne). Wybierz folder, naciśnij <strong>Rozpocznij wyszukiwanie</strong>, zaznacz pliki, a potem <strong>Konwertuj zaznaczone</strong>. <strong>Podgląd</strong> pokazuje klatkę, <strong>Otwórz</strong> otwiera wideo w systemowym odtwarzaczu, <strong>Info</strong> pokazuje ścieżki, kodeki, bitrate i języki, gotowe do skopiowania.",
      "<strong>Format</strong>:",
      [
       "MP4 (H.264): otwiera się wszędzie;",
@@ -918,7 +939,7 @@
    [
     "Programy",
     [
-     "Instaluje używane przez ciebie programy za jednym razem, na przykład na świeżo przygotowanym komputerze. Listę piszesz raz: <strong>Otwórz listę</strong> otwiera plik z listą (i tworzy go, jeśli go brakuje), <strong>Przeładuj</strong> wczytuje go ponownie. Na początku lista jest pusta.",
+     "Instaluje używane przez ciebie programy za jednym razem, na przykład na świeżo przygotowanym komputerze. Listę piszesz raz: <strong>Otwórz listę</strong> otwiera plik z listą (i tworzy go, jeśli go brakuje), <strong>Rozpocznij wyszukiwanie</strong> wczytuje go ponownie. Na początku zawiera około dwudziestu popularnych programów, żaden nie jest zaznaczony; <strong>Dodaj te z tego komputera</strong> dodaje te zainstalowane na komputerze.",
      [
       "Windows: używany jest winget. Lista leży obok programu, a każda pozycja wymaga identyfikatora winget, który znajdziesz poleceniem winget search, a po nim nazwa. Windows prosi o uprawnienia administratora tylko raz. Jeśli brakuje winget, program próbuje zainstalować go od Microsoftu. Już zainstalowane programy są pomijane;",
       "Linux: apt (Ubuntu, Debian i pochodne), dnf (Fedora), zypper (openSUSE) lub pacman (Arch i pochodne). Hasło jest pobierane przez pkexec, który musi być zainstalowany;",
@@ -930,8 +951,8 @@
    [
     "Zainstalowane programy",
     [
-     "Pokazuje programy zainstalowane na komputerze z obecną i dostępną wersją: za pomocą winget w Windows, apt, dnf, zypper lub pacman w Linuksie (z apt tylko pakiety zainstalowane ręcznie), Homebrew na Macu. Kontrola rusza sama przy pierwszym otwarciu sekcji; <strong>Szukaj aktualizacji</strong> uruchamia ją ponownie.",
-     "<strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. W Windows aktualizacja otwiera się w osobnym oknie. Na końcu lista jest wczytywana ponownie.",
+     "Pokazuje programy zainstalowane na komputerze z obecną i dostępną wersją: za pomocą winget w Windows, apt, dnf, zypper lub pacman w Linuksie (z apt tylko pakiety zainstalowane ręcznie), Homebrew na Macu. Naciśnij <strong>Rozpocznij wyszukiwanie</strong>, aby wczytać listę. Czerwony: ważna aktualizacja (bezpieczeństwo lub nowa wersja główna). Pomarańczowy: brak aktualizacji od ponad 6 miesięcy.",
+     "<strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. Z winget i Homebrew aktualizacja przebiega bez osobnego okna, z paskiem postępu w każdym wierszu. «Zatrzymaj» od razu przerywa pobieranie; rozpoczęta instalacja zostanie dokończona, a pozostałe pominięte. Na końcu lista jest wczytywana ponownie.",
      "<strong>Odinstaluj zaznaczone</strong> usuwa z komputera zaznaczone programy, także te bez aktualizacji, po pytaniu z ich listą. W Windows odinstalowanie otwiera się w osobnym oknie, a niektóre programy zadają własne pytania. W Linuksie z apt najpierw wykonywana jest próba na sucho, a pytanie podaje też, które inne pakiety zostałyby usunięte, bo potrzebują zaznaczonych; pacman i Homebrew same odmawiają, jeśli inny program ich potrzebuje.",
      "Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>."
     ]
@@ -947,13 +968,22 @@
     "Stan dysków",
     [
      "<strong>Szybka kontrola</strong> pyta dyski, czy są w dobrym stanie. <strong>Pełna kontrola</strong> dodaje temperaturę, zużycie, godziny pracy i błędy, i dlatego system prosi o zgodę administratora. Jeśli dysk jest zagrożony, skopiuj od razu ważne pliki w inne miejsce.",
+     "Temperaturę, godziny pracy i błędy można odczytać także bez uprawnień administratora, jeśli dysk je podaje.",
      "Na Linuksie i macOS potrzebny jest smartmontools, który sekcja instaluje. Niektóre dyski USB nic o sobie nie mówią. Z wiersza poleceń: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Monitor sprzętu",
+    [
+     "Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie. Naciśnij „Uruchom monitor”, aby zobaczyć dane na żywo.",
+     "Widżet na pulpicie: przeciągnij go, gdzie chcesz; zamkniesz go jego ×.",
+     "Temperatury procesora nie da się tu odczytać bez sterownika systemowego."
     ]
    ],
    [
     "Tymczasowe i pamięć podręczna",
     [
-     "<strong>Zobacz, ile zajmują</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza."
+     "<strong>Rozpocznij wyszukiwanie</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "Przeprowadzka PC",
     [
+     "<strong>Rozpocznij wyszukiwanie</strong> pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.",
      "Na starym komputerze naciśnij <strong>Zapisz listę programów...</strong> i skopiuj plik na pendrive'a. Na nowym naciśnij <strong>Otwórz listę...</strong>: brakujące programy są zaznaczone, <strong>Zainstaluj zaznaczone</strong> instaluje je wszystkie przez winget, Homebrew lub menedżer pakietów Linuksa.",
      "Programy zainstalowane ręcznie, których menedżer nie zna, są wypisane osobno. Lista działa między komputerami z tym samym menedżerem pakietów; zawiera tylko nazwy i wersje, nie dane programów."
+    ]
+   ],
+   [
+    "Przenieś programy",
+    [
+     "Przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka, i przywraca go.",
+     "Naciśnij <strong>Rozpocznij wyszukiwanie</strong>, zaznacz programy, wybierz dysk w <strong>Przenieś na</strong> i naciśnij <strong>Przenieś zaznaczone</strong>. <strong>Przywróć na miejsce</strong> przywraca je. Najpierw zamknij program i sprawdź go przed opróżnieniem Kosza.",
+     "Tylko programy zainstalowane dla twojego użytkownika, bez usług i sterowników. Wykluczone są antywirusy, VPN, anty-cheat, synchronizacja w chmurze i składniki Windows. Po aktualizacji program może wrócić na poprzedni dysk. Pomijane są też przeglądarki, menedżery haseł i programy z własnym aktualizatorem."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Przy uruchomieniu</strong>: <strong>pamięta ostatnie wartości każdej sekcji</strong> (domyślnie włączone) przywraca pola do stanu z chwili zamknięcia; <strong>Zapomnij zapamiętane wartości</strong> je kasuje, zachowując ustawienia wstępne i profile;",
       "<strong>Powiadomienia</strong>: <strong>powiadom, gdy skończy się długie zadanie (gdy okno jest w tle)</strong>, domyślnie wyłączone;",
       "<strong>Chmura</strong>: <strong>nie czytaj plików tylko w chmurze (OneDrive, iCloud...): odczyt je pobiera</strong>, domyślnie włączone (zobacz niżej);",
-      "<strong>Wersja</strong>: <strong>powiadom, gdy wyjdzie nowa wersja</strong> i <strong>Sprawdź teraz</strong>;",
+      "<strong>Wersja</strong>: <strong>powiadom, gdy wyjdzie nowa wersja</strong> i <strong>Sprawdź aktualizację</strong>;",
       "<strong>Eksplorator plików</strong>, tylko Windows: pozycja „Otwórz w Master Organizer” w menu folderów (prawy przycisk);",
       "<strong>Profile</strong>: <strong>Zapisz wszystkie sekcje jako profil...</strong> zapamiętuje pola wszystkich sekcji razem pod jedną nazwą; <strong>Wczytaj</strong> je przywraca, <strong>Usuń</strong> kasuje wybrany profil."
      ],

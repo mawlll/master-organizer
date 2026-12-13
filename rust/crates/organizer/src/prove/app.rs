@@ -119,11 +119,13 @@ fn test_finestra_e_schede() {
             "Rapporto mensile",
             "Scheda del PC",
             "Rete",
+            "Monitor hardware",
             "Salute dei dischi",
             "Programmi all'avvio",
             "Temporanei e cache",
             "File bloccati",
             "Trasloco PC",
+            "Sposta programmi",
             "Registro",
             "Impostazioni"
         ]
@@ -141,7 +143,7 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 39);
+    assert_eq!(app.menu.chiavi().len(), 41);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");

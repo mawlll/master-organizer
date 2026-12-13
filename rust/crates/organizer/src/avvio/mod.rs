@@ -25,6 +25,8 @@ pub enum Avvio {
     /// Partito da solo all'accensione del computer (`--sistema`): finestra nascosta, se ci sono
     /// automazioni accese; altrimenti se ne va subito.
     Sistema,
+    /// La finestrella sul desktop con le misure del computer (`--widget`).
+    Widget,
 }
 
 /// Decide cosa fare dagli argomenti (senza il nome del programma). `mac` = gira sul Mac.
@@ -37,6 +39,7 @@ pub fn analizza(argomenti: Vec<OsString>, mac: bool) -> Avvio {
     };
     match argomenti.split_first() {
         None => Avvio::Finestra { cartella: None },
+        Some((primo, _)) if primo == OsStr::new(crate::widget::ARGOMENTO) => Avvio::Widget,
         // dal menu delle cartelle: finestra gia' su quella cartella
         Some((primo, _)) if primo == OsStr::new(organizer_core::avvio_sistema::ARGOMENTO) => Avvio::Sistema,
         Some((primo, resto)) if primo == OsStr::new("apri") => {
@@ -95,8 +98,16 @@ pub fn principale() -> ExitCode {
             let codice = riga_di_comando(argomenti);
             ExitCode::from(u8::try_from(codice.clamp(0, 255)).unwrap_or(1))
         }
-        Avvio::Finestra { cartella } => grafica::apri(cartella, false),
+        Avvio::Finestra { cartella } => {
+            // uno spostamento di programma interrotto (corrente andata via) si sistema subito:
+            // non e' una ricerca, si legge solo il registro di Organizer
+            std::thread::spawn(|| {
+                let _ = organizer_core::sposta_programmi::ripara();
+            });
+            grafica::apri(cartella, false)
+        }
         Avvio::Sistema => grafica::apri(None, true),
+        Avvio::Widget => grafica::apri_widget(),
     }
 }
 

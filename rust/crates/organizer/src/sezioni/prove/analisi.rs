@@ -16,11 +16,11 @@ fn analizza_ed_esporta() {
     p.file("sotto/b.pdf", "12");
     let mut h = banco::apri("Analisi");
     // cartella vuota: avviso, nessun lavoro
-    premi(&mut h, &t("Analizza"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert!(banco::messaggio(&mut h).unwrap().contains(&t("cartella")));
     banco::ok(&mut h);
     banco::sezione::<Analisi>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Analizza"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Analisi>(&mut h);
     let prime: Vec<&str> = s.tab.righe.iter().map(|r| r.valori[0].as_str()).collect();

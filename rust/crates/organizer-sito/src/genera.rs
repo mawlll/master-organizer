@@ -141,6 +141,8 @@ pub struct Pagina {
     pub os_p: Vec<String>,
     pub l_vecchia: String,
     pub d_github: String,
+    /// dopo il numero dei download
+    pub d_conto: String,
     /// una riga per pagina, nell'ordine di [`PAGINE`] piu' la documentazione
     pub carte: Vec<String>,
     /// didascalie: Rinomina, Disco, Inizio (con `{a}` = aspetto)
@@ -217,10 +219,10 @@ pub const PAGINE: [&str; 8] = [
 ];
 
 /// I nomi nei file delle schermate delle sezioni, nell'ordine del menu (Rinomina e Disco a parte).
-const FOTO_SEZIONI: [&str; 30] = [
+const FOTO_SEZIONI: [&str; 32] = [
     "duplicati", "sposta", "pulizia", "integrita", "impronte", "archivi", "nomi", "protetta", "confronto", "spazio",
     "analisi", "rapporto", "osserva", "scadenze", "pianifica", "media", "tag", "immagini", "video", "audio",
-    "musica", "pdf", "ocr", "filigrana", "programmi", "installati", "bloccati", "trasloco", "registro", "impostazioni",
+    "musica", "pdf", "ocr", "filigrana", "programmi", "installati", "bloccati", "trasloco", "spostaprogrammi", "monitor", "registro", "impostazioni",
 ];
 
 /// I nomi nei file delle schermate della pagina principale del programma, uno per aspetto.
@@ -1162,6 +1164,7 @@ impl Sito {
         let (scheda_mac, note_mac) = self.blocco_mac(l, v)?;
         let d_h2 = &t.d_h2;
         let d_github = &t.d_github;
+        let d_conto = &t.d_conto;
         let req = &t.req;
         let avv_t = &t.avv_t;
         let avv = formatta(&t.avv, &[("f", &fn_)]);
@@ -1170,6 +1173,7 @@ impl Sito {
     <div class="giro">
       {LOGHI_OS}
       <h2>{d_h2}</h2>
+      <p class="sotto conto" data-conto hidden><strong></strong> {d_conto}</p>
       <div class="griglia-os">
 {scheda_win}{scheda_linux}{scheda_mac}      </div>
       <p class="altro"><a href="{REPO_GITHUB}/releases/latest" rel="noopener">{d_github}</a></p>

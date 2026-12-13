@@ -1,4 +1,24 @@
 {
   "programmi": [
+    {"nome": "Firefox", "id": "Mozilla.Firefox", "spuntato": false},
+    {"nome": "Google Chrome", "id": "Google.Chrome", "spuntato": false},
+    {"nome": "Thunderbird", "id": "Mozilla.Thunderbird", "spuntato": false},
+    {"nome": "7-Zip", "id": "7zip.7zip", "spuntato": false},
+    {"nome": "VLC", "id": "VideoLAN.VLC", "spuntato": false},
+    {"nome": "LibreOffice", "id": "TheDocumentFoundation.LibreOffice", "spuntato": false},
+    {"nome": "Sumatra PDF", "id": "SumatraPDF.SumatraPDF", "spuntato": false},
+    {"nome": "Notepad++", "id": "Notepad++.Notepad++", "spuntato": false},
+    {"nome": "IrfanView", "id": "IrfanSkiljan.IrfanView", "spuntato": false},
+    {"nome": "GIMP", "id": "GIMP.GIMP.3", "spuntato": false},
+    {"nome": "Audacity", "id": "Audacity.Audacity", "spuntato": false},
+    {"nome": "OBS Studio", "id": "OBSProject.OBSStudio", "spuntato": false},
+    {"nome": "HandBrake", "id": "HandBrake.HandBrake", "spuntato": false},
+    {"nome": "KeePassXC", "id": "KeePassXCTeam.KeePassXC", "spuntato": false},
+    {"nome": "Telegram", "id": "Telegram.TelegramDesktop", "spuntato": false},
+    {"nome": "Discord", "id": "Discord.Discord", "spuntato": false},
+    {"nome": "Zoom", "id": "Zoom.Zoom", "spuntato": false},
+    {"nome": "qBittorrent", "id": "qBittorrent.qBittorrent", "spuntato": false},
+    {"nome": "PowerToys", "id": "Microsoft.PowerToys", "spuntato": false},
+    {"nome": "Everything", "id": "voidtools.Everything", "spuntato": false}
   ]
 }

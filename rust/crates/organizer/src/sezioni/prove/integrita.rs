@@ -14,7 +14,7 @@ fn trova_i_rotti_senza_spuntarli_e_li_cestina() {
     p.file("nota.txt", "non si controlla");
     let mut h = banco::apri("Integrita");
     banco::sezione::<Integrita>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Controlla"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Integrita>(&mut h);
     assert_eq!(s.tab.len(), 1);

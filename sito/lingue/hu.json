@@ -125,6 +125,10 @@
     "Minden lemez hőmérséklete, kopása, üzemórái és hibái, egyszerű szavakkal megfogalmazott értékeléssel, mielőtt tönkremenne."
    ],
    [
+    "Hardverfigyelő",
+    "Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is."
+   ],
+   [
     "Ideiglenes fájlok és gyorsítótár",
     "Mennyit foglalnak az ideiglenes fájlok és a böngészők gyorsítótárai, és a kiválasztottak takarítása."
    ],
@@ -139,6 +143,10 @@
    [
     "PC-költöztetés",
     "Elmenti a telepített programok listáját, és az új számítógépen mindet egyszerre visszateszi."
+   ],
+   [
+    "Programok áthelyezése",
+    "Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető, és vissza is teszi."
    ],
    [
     "PC adatlap",
@@ -241,6 +249,7 @@
   "m_avv_t": "Az első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt.",
   "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.",
   "d_github": "Vagy: letöltés a GitHubról",
+  "d_conto": "letöltés összesen, minden verzió (csak a számot számoljuk, a letöltőről semmit)",
   "cap": [
    "Átnevezés: nyolc rendetlen nevű fénykép, mellettük mindegyik új neve. Semmi sem változik, amíg meg nem erősíted.",
    "Lemez: a helytérkép, fájlonként a méretével arányos téglalappal, alatta a mappafa.",
@@ -295,6 +304,8 @@
    "Telepített programok: Megmutatja a számítógépen lévő programokat: frissítsd azokat, amelyeknek új verziója van, vagy távolítsd el azokat, amelyeket nem használsz.",
    "Zárolt fájlok: Megmondja, melyik program tart nyitva egy fájlt, amely nem mozgatható vagy törölhető, és megkéri, hogy záródjon be.",
    "PC-költöztetés: Elmenti a programjaid listáját, és az új számítógépen mindet egyszerre újratelepíti.",
+   "Programok áthelyezése: Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető, és vissza is teszi.",
+   "Hardverfigyelő: Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is.",
    "Napló: Minden, amit az Organizer a fájljaiddal tett, visszavonási lehetőséggel.",
    "Beállítások: Nyelv, megjelenés, profilok és értesítések. Itt a grafikát is kiválaszthatod: folyékony üveg, színek, világos vagy sötét mód."
   ],
@@ -305,6 +316,16 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
+  "0.17.0": [
+   "Hardverfigyelő: Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is.",
+   "Programok: Kezdetben mintegy húsz gyakori programot tartalmaz, egyik sincs bejelölve; az <strong>A gép programjainak hozzáadása</strong> hozzáadja a számítógépre telepítetteket.",
+   "PC-költöztetés: Az <strong>Keresés indítása</strong> megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.",
+   "Lemezek állapota: A hőmérséklet, az üzemórák és a hibák rendszergazdai jog nélkül is olvashatók, ha a lemez megadja őket.",
+   "Új rész: Programok áthelyezése (Windows). Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető.",
+   "winget- és Homebrew-frissítés fekete ablak nélkül: folyamatjelző minden programnál és Leállítás gomb.",
+   "A programnevek pirosra vagy narancssárgára váltanak, ha a frissítés fontos vagy hónapok óta hiányzik.",
+   "A Beállításokban új gomb: „Frissítés keresése”; a keresések csak erre indulnak: „Keresés indítása”, maguktól soha."
+  ],
   "0.16.0": [
    "Tizenhárom új rész. Hálózat: mennyit töltesz le és fel most, a hálózati kártyák adatai, a csatlakozó programok és a sebességteszt.",
    "PC-költöztetés: elmenti a programok listáját, és újratelepíti őket az új számítógépen. Indítási programok: mi indul el magától, ki- és visszakapcsolható.",
@@ -564,7 +585,7 @@
       "húzz egy mappát az ablakra (egy fájl a saját mappájaként számít). Egy szakaszon belül a mappa abba a szakaszba kerül; a Kezdőlapról minden szakaszba, és megnyílik az első, az Átnevezés;",
       "Windowson kattints jobb gombbal egy mappára a Fájlkezelőben, és válaszd a „Megnyitás az Master Organizerrel” lehetőséget, ha bekapcsoltad a Beállításokban: az ablak már azon a mappán nyílik meg."
      ],
-     "A munka mindig ugyanígy megy: előbb előnézet, aztán végrehajtás. Az előnézet gombja (szakasztól függően <strong>Előnézet</strong>, <strong>Keresés</strong>, <strong>Ellenőrzés</strong>) táblázatban mutatja, mi történne az egyes fájlokkal, anélkül hogy bármihez hozzányúlna. Csak az hajtódik végre, ami bejelölve marad. A problémás sorok (már foglalt név, olvashatatlan fájl) zárolva maradnak, és a megjegyzések oszlopa megmondja, miért. Mielőtt cselekszik, a program megerősítést kér.",
+     "A munka mindig ugyanígy megy: előbb előnézet, aztán végrehajtás. Az előnézet gombja (szakasztól függően <strong>Előnézet</strong>, <strong>Keresés indítása</strong>) táblázatban mutatja, mi történne az egyes fájlokkal, anélkül hogy bármihez hozzányúlna. Csak az hajtódik végre, ami bejelölve marad. A problémás sorok (már foglalt név, olvashatatlan fájl) zárolva maradnak, és a megjegyzések oszlopa megmondja, miért. Mielőtt cselekszik, a program megerősítést kér.",
      "A feladatok a háttérben futnak: az ablak használható marad, alul a sáv mutatja a haladást. A <strong>Leállítás</strong> megszakítja a folyamatban lévő feladatot. Ami már elkészült, az kész marad, és bekerül a Naplóba; a többihez nem nyúl.",
      "Ha egy feladat legalább 20 másodpercig tart, és közben az ablak nincs előtérben, a program a végén rendszerértesítést küldhet. Az értesítés a Beállításokban kapcsolható be (alapból ki van kapcsolva).",
      "Minden mezőkkel rendelkező szakasz jobb felső sarkában ott vannak az <strong>Előbeállítások</strong>: a <strong>Mentés...</strong> egy név alatt megjegyzi a szakasz értékeit, ha a menüből kiválasztasz egy nevet, visszaállnak, az <strong>Eltávolítás</strong> törli a kiválasztottat."
@@ -595,7 +616,7 @@
    [
     "Duplikátumok",
     [
-     "Megkeresi az ismétlődő fájlokat, és egyetlen példányt hagy meg. Válaszd ki a <strong>Mód</strong> értékét, és nyomd meg a <strong>Keresés</strong> gombot: minden csoportban a zöld fájl marad meg, a többi be van jelölve.",
+     "Megkeresi az ismétlődő fájlokat, és egyetlen példányt hagy meg. Válaszd ki a <strong>Mód</strong> értékét, és nyomd meg a <strong>Keresés indítása</strong> gombot: minden csoportban a zöld fájl marad meg, a többi be van jelölve.",
      [
       "<strong>azonos tartalom (biztos)</strong>: bájtra pontosan egyező fájlok, akár eltérő névvel is. Az üres fájlokat (0 bájt) nem veszi figyelembe.",
       "<strong>hasonló név: x (1), x_compressed</strong>: olyan másolatok, mint az „x (1).pdf” vagy az „x_compressed.pdf” az „x.pdf” mellett. Az eltérő tartalmú másolatokat jelzi, de nem nyúl hozzájuk.",
@@ -633,7 +654,7 @@
       "<strong>két dátum között módosított fájlok</strong>: az <strong>ettől</strong> és <strong>eddig</strong> között módosított fájlok (nap/hónap/év, mindkét végpont beleértve);",
       "<strong>üres mappák</strong>: üres mappák, azok is, amelyek csak más üres mappákat tartalmaznak."
      ],
-     "Nyomd meg az <strong>Előnézet</strong> gombot: a sorok mind bejelölve érkeznek; vedd ki a jelölést abból, amit meg akarsz tartani. Ezután <strong>Bejelöltek a Lomtárba</strong> (a Naplóból visszaállítható) vagy <strong>Bejelöltek végleges törlése</strong> (nem állítható vissza). Az a mappa, amely közben már nem üres, kimarad."
+     "Nyomd meg az <strong>Keresés indítása</strong> gombot: a sorok mind bejelölve érkeznek; vedd ki a jelölést abból, amit meg akarsz tartani. Ezután <strong>Bejelöltek a Lomtárba</strong> (a Naplóból visszaállítható) vagy <strong>Bejelöltek végleges törlése</strong> (nem állítható vissza). Az a mappa, amely közben már nem üres, kimarad."
     ]
    ],
    [
@@ -641,7 +662,7 @@
     [
      "Ellenőrzi, hogy a fájlok nem sérültek vagy csonkák-e: PDF, EPUB, CBZ és ZIP, MOBI, AZW és AZW3, JPG, PNG, GIF és BMP képek. A <strong>csak kiterjesztések</strong> ezekre a típusokra szűkíti az ellenőrzést.",
      "A normál ellenőrzés a fájl elejét és végét, valamint az archívumok tartalomjegyzékét nézi. Az <strong>alaposan (mindent olvas, lassú)</strong> mindent beolvas: ellenőrzi az archívumok tartalmát, és dekódolja a képeket.",
-     "Nyomd meg az <strong>Ellenőrzés</strong> gombot: a problémás fájlok pirosan jelennek meg, az okkal együtt. Egyik sincs bejelölve: te döntöd el, mit távolítasz el a <strong>Bejelöltek a Lomtárba</strong> vagy a <strong>Bejelöltek végleges törlése</strong> gombbal. Azt a fájlt, amelyet a program nem tud ellenőrizni (ismeretlen formátum, titkosított PDF, másik program által zárolt fájl), soha nem jelöli sérültnek."
+     "Nyomd meg az <strong>Keresés indítása</strong> gombot: a problémás fájlok pirosan jelennek meg, az okkal együtt. Egyik sincs bejelölve: te döntöd el, mit távolítasz el a <strong>Bejelöltek a Lomtárba</strong> vagy a <strong>Bejelöltek végleges törlése</strong> gombbal. Azt a fájlt, amelyet a program nem tud ellenőrizni (ismeretlen formátum, titkosított PDF, másik program által zárolt fájl), soha nem jelöli sérültnek."
     ]
    ],
    [
@@ -686,7 +707,7 @@
     "Problémás nevek",
     [
      "Megtalálja azokat a neveket, amelyek gondot okoznak, főleg Windowson és más programokkal: túl hosszú útvonal (260 karakter vagy több), pontra vagy szóközre végződő név, Windowson nem megengedett karakter, fenntartott Windows-név, üres fájl (0 bájt, az <strong>az üres fájlok is (0 bájt)</strong> beállítással), semmire sem mutató hivatkozás.",
-     "Nyomd meg a <strong>Keresés</strong>, majd a <strong>Bejelöltek javítása</strong> gombot:",
+     "Nyomd meg a <strong>Keresés indítása</strong>, majd a <strong>Bejelöltek javítása</strong> gombot:",
      [
       "a tiltott karakterekből „_” lesz, a záró pontokat és szóközöket eltávolítja, a fenntartott névből „_NÉV” lesz;",
       "az üres fájlok a Lomtárba kerülnek: soraik kezdetben nincsenek bejelölve, magad jelölöd be őket;",
@@ -711,14 +732,14 @@
    [
     "Hely",
     [
-     "Megmutatja, mire megy el a hely. A <strong>Mérés</strong> kiszámítja minden almappa méretét (a mappában közvetlenül lévő fájlok a „(fájlok itt)” bejegyzésben vannak), és blokktérképet rajzol, a nehezebb mappáknak nagyobb blokkokkal. Egy blokkra duplán kattintva belépsz abba az almappába, a <strong>Felsőbb mappa</strong> visszalép.",
+     "Megmutatja, mire megy el a hely. A <strong>Keresés indítása</strong> kiszámítja minden almappa méretét (a mappában közvetlenül lévő fájlok a „(fájlok itt)” bejegyzésben vannak), és blokktérképet rajzol, a nehezebb mappáknak nagyobb blokkokkal. Egy blokkra duplán kattintva belépsz abba az almappába, a <strong>Felsőbb mappa</strong> visszalép.",
      "A mappatáblázat alatt a 100 legnagyobb fájl látható. Csak ezek jelölhetők be (kezdetben egyik sincs bejelölve), hogy a <strong>Bejelölt fájlok a Lomtárba</strong> gombbal a Lomtárba küldd őket (a Naplóból visszaállíthatók), vagy a <strong>Bejelöltek végleges törlése</strong> gombbal eltávolítsd. Windowson egy nagyon hosszú útvonal (259 karakter vagy több) nem kerülhet a Lomtárba."
     ]
    ],
    [
     "Lemez",
     [
-     "Egy teljes lemezt vagy egy mappát elemez, fájlról fájlra. Fent a számítógép minden lemezéhez van egy csempe a szabad hellyel és a foglalt hely sávjával: a csempére kattintva az egész lemez elemzése indul. Egyetlen mappához írd be a <strong>Mappa</strong> mezőbe, és nyomd meg az <strong>Elemzés</strong> gombot. Az olvasás egyszerre több processzort használ: több millió fájlt tartalmazó lemezen néhány tíz másodpercig tart. A <strong>Leállítás</strong> megszakítja, és ilyenkor a méretek csak a már beolvasottat számolják.",
+     "Egy teljes lemezt vagy egy mappát elemez, fájlról fájlra. Fent a számítógép minden lemezéhez van egy csempe a szabad hellyel és a foglalt hely sávjával: a csempére kattintva az egész lemez elemzése indul. Egyetlen mappához írd be a <strong>Mappa</strong> mezőbe, és nyomd meg az <strong>Keresés indítása</strong> gombot. Az olvasás egyszerre több processzort használ: több millió fájlt tartalmazó lemezen néhány tíz másodpercig tart. A <strong>Leállítás</strong> megszakítja, és ilyenkor a méretek csak a már beolvasottat számolják.",
      "A csempés térkép minden fájlt akkora téglalapként mutat, amekkora a mérete, a kiterjesztés szerint színezve; a mappák belül nyílnak ki, amíg van hely megrajzolni őket. Egy blokk fölé víve az egeret látszik az útvonal és a méret. Kattintás kiválasztja az elemet, dupla kattintás belép a mappába; a térkép fölötti útvonal és a <strong>Felsőbb mappa</strong> visz vissza.",
      "A térkép alatt három lista van:",
      [
@@ -734,7 +755,7 @@
    [
     "Elemzés",
     [
-     "Megmutatja, mi foglalja a helyet egy mappában: kiterjesztésenként hány fájl van és mennyit nyomnak, a legnehezebbtől kezdve, majd az 50 legnagyobb fájlt. Nyomd meg az <strong>Elemzés</strong> gombot. Csak olvas: egyetlen fájlhoz sem nyúl.",
+     "Megmutatja, mi foglalja a helyet egy mappában: kiterjesztésenként hány fájl van és mennyit nyomnak, a legnehezebbtől kezdve, majd az 50 legnagyobb fájlt. Nyomd meg az <strong>Keresés indítása</strong> gombot. Csak olvas: egyetlen fájlhoz sem nyúl.",
      "A <strong>CSV exportálása</strong> CSV fájlba menti az eredményt (javasolt név: analisi_ÉÉÉÉHHNN.csv), amely táblázatkezelővel nyitható meg."
     ]
    ],
@@ -756,7 +777,7 @@
     "Lejáratok",
     [
      "Egy szabály azt mondja: ebben a mappában az adott napnál régebbi fájlok a Lomtárba kerülnek. Korlátozhatod bizonyos kiterjesztésekre. A létrehozás és a módosítás közül a későbbi dátum számít, így egy frissen letöltött fájl soha nem jár le azonnal.",
-     "A <strong>Lejártak megtekintése</strong> megmutatja a listát, és te döntesz. A <strong>naponta magától</strong> opcióval a szabály naponta egyszer lefut, amíg a Master Organizer nyitva van, az értesítési területen is; ha 500-nál több fájlt talál, megáll, és rád vár. A Naplóból visszavonható. Parancssorból: <code>organizer scadenze</code>."
+     "A <strong>Keresés indítása</strong> megmutatja a listát, és te döntesz. A <strong>naponta magától</strong> opcióval a szabály naponta egyszer lefut, amíg a Master Organizer nyitva van, az értesítési területen is; ha 500-nál több fájlt talál, megáll, és rád vár. A Naplóból visszavonható. Parancssorból: <code>organizer scadenze</code>."
     ]
    ],
    [
@@ -821,7 +842,7 @@
    [
     "Zenei gyűjtemény",
     [
-     "A <strong>Számok ellenőrzése</strong> felsorolja azokat, amelyekből hiányzik az előadó, album, cím, sorszám, év vagy borító, és megmondja, mivel egészítené ki őket: a mappa többi száma, a fájlnevek és, ha bejelölve hagyod, a MusicBrainz és a Cover Art Archive (megkapják az előadót, az albumot és az IP-címedet). A <strong>Bejelöltek kiegészítése</strong> csak az üres mezőket tölti ki.",
+     "A <strong>Keresés indítása</strong> felsorolja azokat, amelyekből hiányzik az előadó, album, cím, sorszám, év vagy borító, és megmondja, mivel egészítené ki őket: a mappa többi száma, a fájlnevek és, ha bejelölve hagyod, a MusicBrainz és a Cover Art Archive (megkapják az előadót, az albumot és az IP-címedet). A <strong>Bejelöltek kiegészítése</strong> csak az üres mezőket tölti ki.",
      "A <strong>Rendezés előadó és album szerint...</strong> megmutatja, hová kerülnének a számok, és ha igent mondasz, Előadó/Album mappákba helyezi őket. Minden visszavonható a Naplóból."
     ]
    ],
@@ -849,7 +870,7 @@
    [
     "Videók átalakítása",
     [
-     "Videókat alakít át az FFmpeg-gel. A szakasz tetején az FFmpeg állapota látható: ha hiányzik, az <strong>FFmpeg telepítése</strong> letölti és telepíti a Master Organizer számára (lásd Külső programok). Válaszd ki a mappát, nyomd meg a <strong>Videók keresése</strong> gombot, jelöld be a fájlokat, majd jöhet a <strong>Bejelöltek átalakítása</strong>. Az <strong>Előnézet</strong> egy képkockát mutat, a <strong>Megnyitás</strong> a rendszer lejátszójában nyitja meg a videót, az <strong>Infó</strong> a sávokat, kodekeket, bitsebességet és nyelveket mutatja, másolásra készen.",
+     "Videókat alakít át az FFmpeg-gel. A szakasz tetején az FFmpeg állapota látható: ha hiányzik, az <strong>FFmpeg telepítése</strong> letölti és telepíti a Master Organizer számára (lásd Külső programok). Válaszd ki a mappát, nyomd meg a <strong>Keresés indítása</strong> gombot, jelöld be a fájlokat, majd jöhet a <strong>Bejelöltek átalakítása</strong>. Az <strong>Előnézet</strong> egy képkockát mutat, a <strong>Megnyitás</strong> a rendszer lejátszójában nyitja meg a videót, az <strong>Infó</strong> a sávokat, kodekeket, bitsebességet és nyelveket mutatja, másolásra készen.",
      "<strong>Formátum</strong>:",
      [
       "MP4 (H.264): mindenhol megnyílik;",
@@ -918,7 +939,7 @@
    [
     "Programok",
     [
-     "Egy menetben telepíti a használt programokat, például egy frissen beállított számítógépen. A listát egyszer írod meg: a <strong>Lista megnyitása</strong> megnyitja a listafájlt (és létrehozza, ha hiányzik), az <strong>Újratöltés</strong> újra beolvassa. Kezdetben a lista üres.",
+     "Egy menetben telepíti a használt programokat, például egy frissen beállított számítógépen. A listát egyszer írod meg: a <strong>Lista megnyitása</strong> megnyitja a listafájlt (és létrehozza, ha hiányzik), az <strong>Keresés indítása</strong> újra beolvassa. Kezdetben mintegy húsz gyakori programot tartalmaz, egyik sincs bejelölve; az <strong>A gép programjainak hozzáadása</strong> hozzáadja a számítógépre telepítetteket.",
      [
       "Windows: a winget dolgozik. A lista a program mellett van, és minden bejegyzéshez a winget-azonosító kell, amelyet a winget search paranccsal és utána a névvel találsz meg. A Windows csak egyszer kér rendszergazdai jogot. Ha a winget hiányzik, a program megpróbálja telepíteni a Microsofttól. A már telepített programokat kihagyja;",
       "Linux: apt (Ubuntu, Debian és származékaik), dnf (Fedora), zypper (openSUSE) vagy pacman (Arch és származékai). A jelszót a pkexec kéri, amelynek telepítve kell lennie;",
@@ -930,8 +951,8 @@
    [
     "Telepített programok",
     [
-     "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt, dnf, zypper vagy pacman segítségével (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. Az ellenőrzés magától elindul, amikor először megnyitod a szakaszt; a <strong>Frissítések keresése</strong> újra lefuttatja.",
-     "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. Windowson a frissítés külön ablakban nyílik meg. A végén a lista újra beolvasódik.",
+     "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt, dnf, zypper vagy pacman segítségével (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. A lista beolvasásához nyomja meg ezt: <strong>Keresés indítása</strong>. Piros: fontos frissítés (biztonság vagy új főverzió). Narancs: több mint 6 hónapja nem frissült.",
+     "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. A winget és a Homebrew frissítése külön ablak nélkül fut, minden sorban folyamatjelzővel. A «Leállítás» a letöltést azonnal megszakítja; a már elindult telepítés befejeződik, a többi kimarad. A végén a lista újra beolvasódik.",
      "A <strong>Bejelöltek eltávolítása</strong> eltávolítja a számítógépről a bejelölt programokat, azokat is, amelyekhez nincs frissítés, egy kérdés után, amely felsorolja őket. Windowson az eltávolítás külön ablakban nyílik meg, és egyes programok saját kérdéseket tesznek fel. Linuxon apt esetén először próbafuttatás történik, és a kérdés azt is megmondja, mely más csomagok tűnnének el, mert szükségük van a bejelöltekre; a pacman és a Homebrew maguktól megtagadják, ha egy másik programnak szüksége van rájuk.",
      "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
     ]
@@ -947,13 +968,22 @@
     "Lemezek állapota",
     [
      "A <strong>Gyors ellenőrzés</strong> megkérdezi a lemezeket, jól vannak-e. A <strong>Teljes ellenőrzés</strong> hozzáadja a hőmérsékletet, kopást, üzemórákat és hibákat, ehhez a rendszer rendszergazdai engedélyt kér. Ha egy lemez veszélyben van, másold át azonnal máshová a fontos fájlokat.",
+     "A hőmérséklet, az üzemórák és a hibák rendszergazdai jog nélkül is olvashatók, ha a lemez megadja őket.",
      "Linuxon és macOS-en a smartmontools szükséges, amelyet a rész telepít. Néhány USB-lemez semmit sem árul el magáról. Parancssorból: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Hardverfigyelő",
+    [
+     "Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is. Nyomja meg a „Figyelő indítása” gombot az élő adatokhoz.",
+     "Widget az asztalon: húzza, ahova szeretné; a saját × gombjával zárható be.",
+     "A processzor hőmérséklete itt rendszer-illesztőprogram nélkül nem olvasható ki."
     ]
    ],
    [
     "Ideiglenes fájlok és gyorsítótár",
     [
-     "A <strong>Foglaltság megtekintése</strong> megméri az ideiglenes fájlokat, a böngészők és a rendszer gyorsítótárait, és mindegyiknél megmondja, mi történik az eltávolításakor. A <strong>Bejelöltek takarítása</strong> véglegesen törli őket, a Lomtár érintése nélkül. A friss és a használatban lévő fájlok megmaradnak; a dokumentumokhoz, jelszavakhoz, előzményekhez és könyvjelzőkhöz nem nyúl."
+     "A <strong>Keresés indítása</strong> megméri az ideiglenes fájlokat, a böngészők és a rendszer gyorsítótárait, és mindegyiknél megmondja, mi történik az eltávolításakor. A <strong>Bejelöltek takarítása</strong> véglegesen törli őket, a Lomtár érintése nélkül. A friss és a használatban lévő fájlok megmaradnak; a dokumentumokhoz, jelszavakhoz, előzményekhez és könyvjelzőkhöz nem nyúl."
     ]
    ],
    [
@@ -971,8 +1001,17 @@
    [
     "PC-költöztetés",
     [
+     "Az <strong>Keresés indítása</strong> megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.",
      "A régi számítógépen nyomd meg a <strong>Programlista mentése...</strong> gombot, és másold a fájlt pendrive-ra. Az újon nyomd meg a <strong>Lista megnyitása...</strong> gombot: a hiányzó programok be vannak jelölve, a <strong>Bejelöltek telepítése</strong> mindet telepíti winget, Homebrew vagy a Linux csomagkezelője segítségével.",
      "A kézzel telepített programok, amelyeket a csomagkezelő nem ismer, külön vannak felsorolva. A lista azonos csomagkezelőjű számítógépek között érvényes; csak neveket és verziókat tartalmaz, a programok adatait nem."
+    ]
+   ],
+   [
+    "Programok áthelyezése",
+    [
+     "Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető, és vissza is teszi.",
+     "Nyomja meg ezt: <strong>Keresés indítása</strong>, jelölje be a programokat, válasszon lemezt itt: <strong>Áthelyezés ide:</strong>, majd nyomja meg ezt: <strong>Bejelöltek áthelyezése</strong>. A <strong>Visszahelyezés</strong> visszahozza őket. Előbb zárja be a programot, és a Lomtár ürítése előtt próbálja ki.",
+     "Csak az Ön felhasználójához telepített programok, szolgáltatások és illesztőprogramok nélkül. Kizárva: vírusirtó, VPN, csalásgátló, felhőszinkronizálás és Windows-összetevők. Frissítés után a program visszakerülhet az előző lemezre. Kimaradnak a böngészők, a jelszókezelők és a saját frissítővel rendelkező programok is."
     ]
    ],
    [
@@ -1002,7 +1041,7 @@
       "<strong>Indításkor</strong>: a <strong>megjegyzi minden szakasz utolsó értékeit</strong> (alapból bekapcsolva) úgy állítja vissza a mezőket, ahogy bezáráskor voltak; a <strong>Megjegyzett értékek elfelejtése</strong> törli őket, az előbeállításokat és a profilokat megtartva;",
       "<strong>Értesítések</strong>: <strong>értesítés, ha egy hosszú feladat befejeződik (háttérben lévő ablaknál)</strong>, alapból kikapcsolva;",
       "<strong>Felhő</strong>: <strong>ne olvassa a csak felhőben lévő fájlokat (OneDrive, iCloud...): az olvasás letölti őket</strong>, alapból bekapcsolva (lásd lent);",
-      "<strong>Verzió</strong>: <strong>értesít, ha új verzió jelenik meg</strong> és <strong>Ellenőrzés most</strong>;",
+      "<strong>Verzió</strong>: <strong>értesít, ha új verzió jelenik meg</strong> és <strong>Frissítés keresése</strong>;",
       "<strong>Fájlkezelő</strong>, csak Windowson: a „Megnyitás az Master Organizerrel” bejegyzés a mappák menüjében (jobb gomb);",
       "<strong>Profilok</strong>: a <strong>Minden szakasz mentése profilként...</strong> egy név alatt együtt megjegyzi minden szakasz mezőit; a <strong>Betöltés</strong> visszaállítja őket, a <strong>Törlés</strong> törli a kiválasztott profilt."
      ],

@@ -36,13 +36,13 @@ fn guarda_poi_cestina() {
     let f = vecchio(&p, "giu/vecchio.zip");
     let nuovo = p.file("giu/nuovo.zip", "x");
     let mut h = banco::apri("Scadenze");
-    premi(&mut h, &t("Guarda cosa è scaduto"));
+    premi(&mut h, &t("Avvia ricerca"));
     assert_eq!(banco::messaggio(&mut h).unwrap(), t("Prima aggiungi una regola."));
     banco::ok(&mut h);
     regola(&mut h, &p, false);
     assert_eq!(scadenze::carica().len(), 1);
     assert!(!banco::sezione::<Scadenze>(&mut h).automazione_attiva());
-    premi(&mut h, &t("Guarda cosa è scaduto"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     // dove il sistema non lascia cambiare la data di nascita il file non risulta scaduto
     let quanti = banco::sezione::<Scadenze>(&mut h).tab.len();

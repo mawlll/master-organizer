@@ -182,6 +182,47 @@ pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
     ExitCode::FAILURE
 }
 
+/// La finestrella del widget: senza bordi, fuori dalla barra delle applicazioni. Se uno e' gia'
+/// aperto si esce senza dire niente.
+pub fn apri_widget() -> ExitCode {
+    let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
+    let scelte = crate::widget::Scelte::leggi();
+    for motore in ordine(forzata.as_deref()) {
+        let mut o = opzioni(motore, false);
+        let mut finestra = o
+            .viewport
+            .with_title("Master Organizer - widget")
+            .with_inner_size([crate::widget::LARGHEZZA, 320.0])
+            .with_min_inner_size([crate::widget::LARGHEZZA, 60.0])
+            .with_decorations(false)
+            .with_resizable(false)
+            .with_taskbar(false);
+        if scelte.sopra {
+            finestra = finestra.with_always_on_top();
+        }
+        if let Some(p) = crate::widget::posizione() {
+            finestra = finestra.with_position(p);
+        }
+        o.viewport = finestra;
+        let esito = catch_unwind(AssertUnwindSafe(|| {
+            eframe::run_native(
+                "Master Organizer widget",
+                o,
+                Box::new(|cc| match crate::widget::Widget::nuovo(&cc.egui_ctx) {
+                    Some(w) => Ok(Box::new(w) as Box<dyn eframe::App>),
+                    None => Err("widget gia' aperto".into()),
+                }),
+            )
+        }));
+        match esito {
+            Ok(Ok(())) | Ok(Err(eframe::Error::AppCreation(_))) => return ExitCode::SUCCESS,
+            Ok(Err(e)) => eprintln!("Master Organizer widget: grafica {} - {e}", motore.nome()),
+            Err(p) => eprintln!("Master Organizer widget: {}", testo_panico(p.as_ref())),
+        }
+    }
+    ExitCode::FAILURE
+}
+
 /// Quale grafica e' partita, con quale adattatore (prove vere).
 fn descrivi(motore: Motore, cc: &eframe::CreationContext<'_>) -> String {
     match (&cc.wgpu_render_state, &cc.gl) {

@@ -142,7 +142,7 @@ impl Scheda for Nomi {
             );
         });
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Cerca", "Sistema gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Sistema gli spuntati"], true) {
             Some(0) => self.cerca(f),
             Some(1) => self.esegui(f),
             _ => {}

@@ -1,16 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Programmi (`SchedaProgrammi` e `SchedaProgrammiLinux`): installa i programmi spuntati di un
-//! elenco e aggiorna quelli già installati. Su Windows con winget (in una finestra nera, con
+//! elenco e aggiorna quelli già installati (con winget senza finestre, con la barra sul
+//! programma). Su Windows l'installazione usa winget (in una finestra nera, con
 //! lo script `organizer.ps1`), su Linux con apt o pacman (permessi da pkexec), su macOS con
 //! Homebrew. Una sezione sola: il modo dipende dal sistema.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
-use organizer_core::{aggiorna, ambiente, pacchetti_linux as pl, processo, sicuro, t, tf};
+use organizer_core::aggiorna::coda::{self, Passo, Stati};
+use organizer_core::aggiorna::urgenza::{self, Urgenza};
+use organizer_core::lingua::segna;
+use organizer_core::trasloco;
+use organizer_core::{Errore, aggiorna, ambiente, pacchetti_linux as pl, processo, sicuro, t, tf};
 use serde_json::Value;
 
+use crate::tabella::{ARANCIONE, ROSSO};
+use crate::tema::Palette;
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella, Tag};
@@ -19,6 +27,45 @@ use crate::tabella::{Come, Tabella, Tag};
 const PROGRAMMI_JSON: &[u8] = include_bytes!("../../../../../programs.json");
 const PROGRAMMI_LINUX_JSON: &[u8] = include_bytes!("../../../../../programs_linux.json");
 const ORGANIZER_PS1: &[u8] = include_bytes!("../../../../../organizer.ps1");
+
+/// Le voci dell'elenco di partenza nascono senza spunta; quelle scritte dall'utente con.
+fn spuntato(voce: &serde_json::Map<String, Value>) -> bool {
+    voce.get("spuntato").and_then(Value::as_bool).unwrap_or(true)
+}
+
+/// L'elenco vuoto che le versioni prima creavano, mai toccato.
+fn mai_toccato(f: &std::path::Path) -> bool {
+    std::fs::read_to_string(f).is_ok_and(|testo| {
+        let senza: String = testo.chars().filter(|c| !c.is_whitespace() && *c != '\u{feff}').collect();
+        senza == r#"{"programmi":[]}"#
+    })
+}
+
+/// Aggiunge a `dati` i programmi che mancano; dice quanti (`None`: l'elenco non ha `programmi`).
+fn unisci(dati: &mut Value, fam: &str, programmi: &[trasloco::Programma]) -> Option<usize> {
+    let chiave = if fam == "winget" { "id" } else { fam };
+    let voci = dati.get_mut("programmi").and_then(Value::as_array_mut)?;
+    let ci_sono: std::collections::HashSet<String> =
+        voci.iter().filter_map(|v| v.get(chiave)?.as_str()).map(str::to_lowercase).collect();
+    let prima = voci.len();
+    for p in programmi.iter().filter(|p| !ci_sono.contains(&p.id.to_lowercase())) {
+        let mut voce = serde_json::Map::new();
+        voce.insert("nome".into(), Value::from(p.nome.clone()));
+        voce.insert(chiave.into(), Value::from(p.id.clone()));
+        // gli id dello Store non hanno il punto e stanno in un'altra fonte
+        if fam == "winget" && !p.id.contains('.') {
+            voce.insert("fonte".into(), Value::from("msstore"));
+        }
+        voci.push(Value::Object(voce));
+    }
+    Some(voci.len() - prima)
+}
+
+fn salva_elenco(f: &std::path::Path, dati: &Value) -> std::io::Result<()> {
+    let nuovo = f.with_extension("json.nuovo");
+    std::fs::write(&nuovo, serde_json::to_string_pretty(dati)? + "\n")?;
+    std::fs::rename(nuovo, f)
+}
 
 /// Cosa mostra l'elenco adesso.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -42,6 +89,33 @@ pub struct Programmi {
     pub elenco: String,
     pub vista: Vista,
     caricato: bool,
+    /// gli aggiornamenti da colorare (id -> perche')
+    pub urgenze: HashMap<String, Urgenza>,
+    /// a che punto e' l'aggiornamento di ogni programma
+    pub stati: Stati,
+    /// com'e' andato l'ultimo aggiornamento: detto insieme alla ricerca che segue
+    riepilogo: Option<String>,
+}
+
+/// La riga sotto la nota: che cosa vogliono dire i colori e, mentre si aggiorna, «Ferma».
+pub(super) fn legenda(ui: &mut Ui, p: &Palette, urgenze: &HashMap<String, Urgenza>, stati: &Stati, fermabile: bool) {
+    let ha = |u: Urgenza| urgenze.values().any(|v| *v == u);
+    ui.horizontal_wrapped(|ui| {
+        if ha(Urgenza::Importante) {
+            ui.label(RichText::new(t(ROSSO)).color(p.errore));
+        }
+        if ha(Urgenza::Vecchio) {
+            ui.label(RichText::new(t(ARANCIONE)).color(p.avviso()));
+        }
+    });
+    if fermabile && !stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner).is_empty() {
+        ui.label(
+            RichText::new(t(
+                "«Ferma» annulla subito lo scaricamento; a installazione iniziata finisce quel programma e salta gli altri.",
+            ))
+            .color(p.tenue),
+        );
+    }
 }
 
 /// La cartella dell'exe (`_cartella_exe` di Python).
@@ -100,7 +174,17 @@ impl Programmi {
             Modo::Winget => Campi::nuovi().con_testo("elenco", &elenco.display().to_string()),
             Modo::Pacchetti { .. } => Campi::nuovi(),
         };
-        Programmi { campi, tab, modo, elenco: elenco.display().to_string(), vista: Vista::Elenco, caricato: false }
+        Programmi {
+            campi,
+            tab,
+            modo,
+            elenco: elenco.display().to_string(),
+            vista: Vista::Elenco,
+            caricato: false,
+            urgenze: HashMap::new(),
+            riepilogo: None,
+            stati: Stati::default(),
+        }
     }
 
     /// La famiglia degli aggiornamenti: winget, apt, dnf, zypper, pacman o brew.
@@ -122,7 +206,7 @@ impl Programmi {
                 let _ = std::fs::rename(&vecchio, &f);
             }
         }
-        if !f.exists() {
+        if !f.exists() || mai_toccato(&f) {
             if let Some(su) = f.parent().filter(|p| !p.as_os_str().is_empty()) {
                 std::fs::create_dir_all(su)?;
             }
@@ -130,6 +214,46 @@ impl Programmi {
             std::fs::write(&f, iniziale)?;
         }
         Ok(f)
+    }
+
+    /// «Aggiungi quelli di questo PC»: li legge dal gestore e aggiunge all'elenco quelli che il
+    /// gestore sa reinstallare e che non ci sono gia'.
+    pub fn aggiungi_di_qui(&mut self, f: &mut Finestra) {
+        let Some(fam) = self.fam() else {
+            f.avviso(&t("Programmi"), t("Sistema non supportato."));
+            return;
+        };
+        let file = match self.assicura() {
+            Ok(x) => x,
+            Err(e) => return f.errore(&t("Programmi"), e.to_string()),
+        };
+        f.in_fondo::<Programmi, (PathBuf, Value, usize)>(
+            &t("Lettura dei programmi"),
+            false,
+            move |_, _| {
+                let voci = aggiorna::installati::installati(fam)?;
+                let (elenco, _) = trasloco::prepara(fam, &voci);
+                let testo = std::fs::read_to_string(&file)?;
+                let mut dati: Value = serde_json::from_str(testo.trim_start_matches('\u{feff}'))
+                    .map_err(|e| Errore::valore(tf("Elenco non leggibile: {0}", &[&e])))?;
+                let nuovi = unisci(&mut dati, fam, &elenco.programmi)
+                    .ok_or_else(|| Errore::valore(tf("Elenco non leggibile: {0}", &[&"\"programmi\""])))?;
+                Ok((file, dati, nuovi))
+            },
+            |_, (file, dati, nuovi), f| {
+                if nuovi == 0 {
+                    f.avviso(&t("Programmi"), t("I programmi di questo computer sono già tutti nell'elenco."));
+                    return;
+                }
+                let domanda = tf("Aggiungo all'elenco {0} programmi di questo computer?", &[&nuovi]);
+                f.chiedi::<Programmi>(&t("Programmi"), domanda, move |s, f| {
+                    if let Err(e) = salva_elenco(&file, &dati) {
+                        return f.errore(&t("Programmi"), e.to_string());
+                    }
+                    s.carica(f);
+                });
+            },
+        );
     }
 
     /// «Apri elenco»: col programma del sistema.
@@ -153,6 +277,8 @@ impl Programmi {
     /// «Ricarica».
     pub fn carica(&mut self, f: &mut Finestra) {
         self.caricato = true;
+        self.urgenze.clear();
+        self.pulisci_stati();
         self.tab.svuota(f, self.campi.firma());
         self.vista = Vista::Elenco;
         let fam = match &self.modo {
@@ -182,7 +308,7 @@ impl Programmi {
                 self.tab.aggiungi(
                     id.to_string(),
                     vec![nome.to_string(), id.to_string(), fonte.to_string()],
-                    Come::default(),
+                    Come::default().attivo(spuntato(&p)),
                 );
             }
             f.stato(if self.tab.is_empty() {
@@ -192,22 +318,23 @@ impl Programmi {
             });
             return;
         };
-        type Righe = Vec<(String, String, Option<bool>)>;
+        type Righe = Vec<(String, String, Option<bool>, bool)>;
         f.in_fondo::<Programmi, Righe>(
             &t("Controllo programmi"),
             true,
             move |ferma, av| {
                 let mut out = Vec::new();
                 for (i, v) in voci.iter().enumerate() {
+                    let si = spuntato(v);
                     if ferma.richiesto() {
                         break;
                     }
                     let nome = v.get("nome").and_then(Value::as_str).filter(|s| !s.is_empty());
                     let voce = Value::Object(v.clone());
                     match pl::pacchetto(&voce, fam) {
-                        Some(n) => out.push((nome.unwrap_or(&n).to_string(), n.clone(), Some(pl::installato(&n, fam)))),
+                        Some(n) => out.push((nome.unwrap_or(&n).to_string(), n.clone(), Some(pl::installato(&n, fam)), si)),
                         None => {
-                            out.push((nome.unwrap_or("?").to_string(), tf("nessun nome valido per {0}", &[&fam]), None))
+                            out.push((nome.unwrap_or("?").to_string(), tf("nessun nome valido per {0}", &[&fam]), None, si))
                         }
                     }
                     av.av(i + 1, voci.len());
@@ -215,7 +342,7 @@ impl Programmi {
                 Ok(out)
             },
             |s, righe, f| {
-                for (nome, pacc, gia) in &righe {
+                for (nome, pacc, gia, si) in &righe {
                     let stato = match gia {
                         Some(true) => t("già presente"),
                         Some(false) => t("da installare"),
@@ -227,7 +354,7 @@ impl Programmi {
                         Some(false) => Tag::Nessuno,
                     };
                     let da_fare = *gia == Some(false);
-                    let come = Come::default().attivo(da_fare).tag(tag).bloccato(!da_fare);
+                    let come = Come::default().attivo(da_fare && *si).tag(tag).bloccato(!da_fare);
                     s.tab.aggiungi(pacc.clone(), vec![nome.clone(), pacc.clone(), stato], come);
                 }
                 f.stato(if righe.is_empty() {
@@ -347,21 +474,39 @@ impl Programmi {
             f.avviso(&t("Programmi"), t("Sistema non supportato."));
             return;
         };
-        f.in_fondo::<Programmi, Vec<aggiorna::Aggiornamento>>(
+        f.in_fondo::<Programmi, (Vec<aggiorna::Aggiornamento>, HashMap<String, Urgenza>)>(
             &t("Ricerca aggiornamenti"),
             false,
-            move |_, _| aggiorna::disponibili(fam),
-            |s, righe, f| {
+            move |_, _| {
+                let righe = aggiorna::disponibili(fam)?;
+                let da_valutare: Vec<urgenza::Voce> = righe
+                    .iter()
+                    .map(|(nome, id, versione, nuova)| urgenza::Voce {
+                        nome: nome.clone(),
+                        id: id.clone(),
+                        versione: versione.clone(),
+                        nuova: nuova.clone(),
+                    })
+                    .collect();
+                let urgenze = urgenza::valuta(fam, &da_valutare);
+                Ok((righe, urgenze))
+            },
+            |s, (righe, urgenze), f| {
+                s.urgenze = urgenze;
                 s.tab.svuota(f, s.campi.firma());
                 s.vista = Vista::Aggiornamenti;
                 for (nome, ident, attuale, nuova) in &righe {
                     let valori = vec![nome.clone(), ident.clone(), format!("{attuale} \u{2192} {nuova}")];
                     s.tab.aggiungi(ident.clone(), valori, Come::default().attivo(false));
                 }
-                f.stato(if righe.is_empty() {
+                let trovati = if righe.is_empty() {
                     t("Nessun aggiornamento disponibile.")
                 } else {
                     tf("{0} aggiornamenti disponibili: spunta quelli da fare.", &[&righe.len()])
+                };
+                f.stato(match s.riepilogo.take() {
+                    Some(r) => format!("{r} {trovati}"),
+                    None => trovati,
                 });
             },
         );
@@ -381,7 +526,36 @@ impl Programmi {
         }
         let Some(fam) = self.fam() else { return };
         let domanda = aggiorna::domanda_sistema_intero(fam).unwrap_or_else(|| tf("Aggiornare {0} programmi?", &[&ids.len()]));
-        f.chiedi::<Programmi>(&t("Programmi"), domanda, move |_, f| {
+        f.chiedi::<Programmi>(&t("Programmi"), domanda, move |s, f| {
+            s.pulisci_stati();
+            if matches!(fam, "winget" | "brew") {
+                let elementi = super::installati::elementi(fam, &ids);
+                let stati = s.stati.clone();
+                let ctx = f.ctx().clone();
+                f.in_fondo::<Programmi, Option<(i32, String)>>(
+                    &t("Aggiornamento"),
+                    true,
+                    move |ferma, av| {
+                        Ok(coda::esegui(&elementi, &stati, &|| ferma.richiesto(), &|i, n| av.av(i, n), &|| ctx.request_repaint()))
+                    },
+                    |s, errori, f| {
+                        // si sta chiudendo: niente nuova ricerca
+                        if f.chiusura_confermata() {
+                            return;
+                        }
+                        if let Some((codice, coda)) = errori {
+                            f.attenzione(
+                                &t("Programmi"),
+                                tf("Aggiornamento non riuscito (codice {0}).\n\n{1}", &[&codice, &coda]),
+                            );
+                        }
+                        let (fatti, tutti) = coda::conta(&s.stati);
+                        s.riepilogo = Some(tf("Aggiornati {0} su {1}.", &[&fatti, &tutti]));
+                        s.cerca_aggiornamenti(f);
+                    },
+                );
+                return;
+            }
             let cmd = match aggiorna::comando(fam, &ids, None) {
                 Ok(c) => c,
                 Err(e) => {
@@ -389,18 +563,20 @@ impl Programmi {
                     return;
                 }
             };
-            if fam == "winget" {
-                match processo::avvia_in_console(&cmd) {
-                    Ok(()) => f.stato(t("Aggiornamento avviato nella finestra nera.")),
-                    Err(e) => f.mostra_errore(&t("Programmi"), organizer_core::Errore::Io(e)),
-                }
-                return;
-            }
+            s.metti_stati(&ids, Passo::Aggiorno(None));
             f.in_fondo::<Programmi, (i32, String)>(
                 &t("Aggiornamento"),
                 false,
                 move |_, _| Ok(esegui(&cmd)),
-                |s, (codice, coda), f| {
+                move |s, (codice, coda), f| {
+                    s.metti_stati(
+                        &ids,
+                        match codice {
+                            0 => Passo::Fatto,
+                            126 | 127 => Passo::Fermato,
+                            c => Passo::Fallito(c),
+                        },
+                    );
                     if codice == 126 || codice == 127 {
                         f.avviso(&t("Programmi"), t("Password non data: niente aggiornato."));
                     } else if codice != 0 {
@@ -415,6 +591,17 @@ impl Programmi {
                 },
             );
         });
+    }
+
+    fn pulisci_stati(&self) {
+        self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clear();
+    }
+
+    fn metti_stati(&self, ids: &[String], passo: Passo) {
+        let mut s = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        for id in ids {
+            s.insert(id.clone(), passo);
+        }
     }
 
     /// La nota sotto l'elenco e se e' un errore (sistema non supportato).
@@ -462,7 +649,7 @@ impl Scheda for Programmi {
     crate::usa_campi!();
 
     fn mostrata(&mut self, f: &mut Finestra) {
-        if !self.caricato && !f.occupato() {
+        if !self.caricato && self.modo == Modo::Winget && !f.occupato() {
             self.carica(f);
         }
     }
@@ -485,21 +672,32 @@ impl Scheda for Programmi {
         }
         let (nota, errore) = self.nota();
         ui.label(RichText::new(nota).color(if errore { p.errore } else { p.tenue }));
+        legenda(ui, p, &self.urgenze, &self.stati, f.si_puo_fermare());
         ui.add_space(6.0);
         let voci = [
-            "Ricarica",
+            "Avvia ricerca",
             "Prova (non installa)",
             "Installa gli spuntati",
             "Cerca aggiornamenti",
             "Aggiorna gli spuntati",
+            segna("Aggiungi quelli di questo PC"),
         ];
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.carica(f),
             Some(1) => self.lancia(f, true),
             Some(2) => self.lancia(f, false),
-            Some(3) => self.cerca_aggiornamenti(f),
+            Some(3) => {
+                self.pulisci_stati();
+                self.cerca_aggiornamenti(f);
+            }
             Some(4) => self.aggiorna_spuntati(f),
+            Some(5) => self.aggiungi_di_qui(f),
             _ => {}
+        }
+        {
+            let stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            self.tab.colonna_passo = 2; // «stato»
+            self.tab.segna(|id| (self.urgenze.get(id).copied(), stati.get(id).copied()));
         }
         self.tab.disegna(ui, p, f);
     }

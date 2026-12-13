@@ -15,7 +15,7 @@ fn misura_entra_sale_e_cestina() {
     p.file("b/3.bin", &"x".repeat(100));
     let mut h = banco::apri("Spazio");
     banco::sezione::<Spazio>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
-    premi(&mut h, &t("Misura"));
+    premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Spazio>(&mut h);
     assert_eq!(s.risultato.as_ref().unwrap().voci[0].0, "a");

@@ -256,7 +256,7 @@ impl Scheda for Confronto {
             );
         });
         ui.add_space(6.0);
-        let voci = ["Confronta", "Copia gli spuntati nell'altra cartella", "Specchio: rendi B uguale ad A (spuntati)"];
+        let voci = ["Avvia ricerca", "Copia gli spuntati nell'altra cartella", "Specchio: rendi B uguale ad A (spuntati)"];
         match Tabella::<Riga>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.confronta(f),
             Some(1) => self.copia(f),

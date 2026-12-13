@@ -124,6 +124,7 @@ Non vanno nel Cestino e non si possono recuperare, nemmeno dal Registro.",
             },
         );
     });
+    f.segna_irreversibile();
 }
 
 /// «Eliminati per sempre: {0}.» e gli errori.
@@ -172,7 +173,7 @@ impl Scheda for Integrita {
             );
         });
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Controlla", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Cestina gli spuntati", "Elimina per sempre gli spuntati"], true) {
             Some(0) => self.controlla(f),
             Some(1) => self.esegui(f),
             Some(2) => self.elimina(f),

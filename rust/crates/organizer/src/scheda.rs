@@ -134,7 +134,7 @@ pub enum Richiesta {
     SalvaProfilo(String),
     /// Gli ultimi valori sono stati cancellati: la chiusura non li riscrive.
     Dimenticati,
-    /// «Controlla adesso» la versione.
+    /// «Cerca aggiornamento» del programma.
     ControllaVersione,
     /// Scarica e installa la versione nuova (dopo il «si'» di chi usa il programma).
     Aggiorna,
@@ -157,6 +157,8 @@ pub struct Dialogo {
     pub testo: String,
     /// Il testo scritto (dialoghi `Testo`).
     pub risposta: String,
+    /// Domanda su qualcosa che non si annulla: la finestra parte da «No».
+    pub irreversibile: bool,
     scheda: Option<usize>,
     si: Option<Richiamo>,
     si_testo: Option<RichiamoTesto>,
@@ -230,6 +232,8 @@ pub struct Finestra {
     chiedi_firme: Option<u64>,
     generazione: u64,
     richieste: Vec<Richiesta>,
+    /// com'e' andato l'ultimo «Cerca aggiornamento» del programma (lo mostrano le Impostazioni)
+    pub esito_versione: Option<String>,
 }
 
 impl Finestra {
@@ -238,6 +242,7 @@ impl Finestra {
             ctx,
             tema,
             testo: t("Pronto"),
+            esito_versione: None,
             attiva: 0,
             lavoro: None,
             ferma: Ferma::nuovo(),
@@ -506,11 +511,20 @@ impl Finestra {
             titolo: titolo.to_string(),
             testo,
             risposta: String::new(),
+            irreversibile: false,
             scheda: Some(scheda),
             si,
             si_testo: None,
         });
         self.ctx.request_repaint();
+    }
+
+    /// L'ultima domanda fatta riguarda qualcosa che non si puo' annullare: parte da «No», cosi'
+    /// un Invio di troppo non cancella niente.
+    pub fn segna_irreversibile(&mut self) {
+        if let Some(d) = self.dialoghi.back_mut() {
+            d.irreversibile = true;
+        }
     }
 
     /// `askyesno` per una sezione qualsiasi (la finestra stessa, per le preimpostazioni).
@@ -538,6 +552,7 @@ impl Finestra {
             titolo: titolo.to_string(),
             testo: testo.into(),
             risposta: iniziale.to_string(),
+            irreversibile: false,
             scheda: Some(scheda),
             si: None,
             si_testo: Some(Box::new(ok)),

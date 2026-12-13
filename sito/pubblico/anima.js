@@ -67,6 +67,17 @@
     var b = document.querySelector(".tema");
     if (b) { b.hidden = false; b.addEventListener("click", cambiaTema); aggiornaBottone(); }
     pulsanteGiusto();
+    // quanti download in tutto: la riga compare solo se il numero arriva
+    var conto = document.querySelector("[data-conto]");
+    if (conto && window.fetch) {
+      fetch("/conto.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        var n = parseInt(t, 10);
+        if (n > 0) {
+          conto.querySelector("strong").textContent = n.toLocaleString(radice.lang || undefined);
+          conto.hidden = false;
+        }
+      }).catch(function () {});
+    }
     // donazioni: «Copia» accanto a ogni indirizzo (senza appunti del browser resta nascosto)
     if (navigator.clipboard) {
       document.querySelectorAll("button[data-copia]").forEach(function (c) {

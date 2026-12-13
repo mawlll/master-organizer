@@ -32,6 +32,7 @@ pub mod protetta;
 pub mod pulizia;
 pub mod rapporto;
 pub mod registro;
+pub mod monitor;
 pub mod rete;
 pub mod rinomina;
 pub mod salute;
@@ -40,6 +41,7 @@ pub mod scheda_pc;
 pub mod segnaposto;
 pub mod spazio;
 pub mod sposta;
+pub mod sposta_programmi;
 pub mod tag;
 pub mod temporanei;
 pub mod trasloco;
@@ -100,11 +102,13 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
         ("Rete", "Rete"),
+        ("Monitor hardware", "Monitor"),
         ("Salute dei dischi", "Salute"),
         ("Programmi all'avvio", "AvvioProgrammi"),
         ("Temporanei e cache", "Temporanei"),
         ("File bloccati", "Bloccati"),
         ("Trasloco PC", "Trasloco"),
+        ("Sposta programmi", "SpostaProgrammi"),
         ("Registro", "Registro"),
         ("Impostazioni", "Impostazioni"),
     ]
@@ -147,11 +151,13 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
         "Rete" => Box::new(rete::Rete::default()),
+        "Monitor" => Box::new(monitor::Monitor::default()),
         "Salute" => Box::new(salute::Salute::default()),
         "AvvioProgrammi" => Box::new(avvio_programmi::AvvioProgrammi::default()),
         "Temporanei" => Box::new(temporanei::Temporanei::default()),
         "Bloccati" => Box::new(bloccati::Bloccati::default()),
         "Trasloco" => Box::new(trasloco::Trasloco::default()),
+        "SpostaProgrammi" => Box::new(sposta_programmi::SpostaProgrammi::default()),
         _ => return None,
     })
 }

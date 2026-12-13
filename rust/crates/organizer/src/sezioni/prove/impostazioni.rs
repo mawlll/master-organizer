@@ -162,7 +162,7 @@ fn controlla_adesso_col_sito_finto() {
         Arc::new(|_: &str| Some(Risposta { versione: "99.0.0".into(), ..Default::default() })) as ScaricaFinto,
     );
     let mut h = banco::apri("Impostazioni");
-    premi(&mut h, &t("Controlla adesso"));
+    premi(&mut h, &t("Cerca aggiornamento"));
     let fine = Instant::now() + Duration::from_secs(20);
     while h.state_mut().app().nuova.is_none() && Instant::now() < fine {
         std::thread::sleep(Duration::from_millis(20));

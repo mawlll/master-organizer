@@ -143,9 +143,13 @@ pub mod rete_pc;
 pub mod scadenze;
 #[cfg(feature = "scheda_pc")]
 pub mod scheda_pc;
+#[cfg(feature = "sensori")]
+pub mod sensori;
 #[cfg(feature = "smart")]
 pub mod smart;
 #[cfg(feature = "temporanei")]
 pub mod temporanei;
 #[cfg(feature = "trasloco")]
 pub mod trasloco;
+#[cfg(feature = "sposta_programmi")]
+pub mod sposta_programmi;

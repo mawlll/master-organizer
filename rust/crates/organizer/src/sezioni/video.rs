@@ -987,6 +987,7 @@ impl Video {
                 },
             );
         });
+        f.segna_irreversibile();
     }
 }
 
@@ -1008,8 +1009,7 @@ impl Scheda for Video {
     fn mostrata(&mut self, f: &mut Finestra) {
         // ogni volta: FFmpeg installato o tolto dall'altra sezione si vede subito
         if !f.occupato() {
-            let prima_volta = !self.letto;
-            self.leggi_stato(f, prima_volta);
+            self.leggi_stato(f, false);
         }
     }
 
@@ -1090,7 +1090,7 @@ impl Scheda for Video {
             ui.label(RichText::new(nota).color(p.muto));
         });
         ui.add_space(6.0);
-        let cerca = if self.audio { segna("Cerca audio") } else { segna("Cerca video") };
+        let cerca = segna("Avvia ricerca");
         let voci = [cerca, segna("Converti gli spuntati"), segna("Anteprima"), segna("Apri"), segna("Info")];
         match Tabella::<()>::pulsanti(ui, p, &voci, !f.occupato()) {
             Some(0) => self.cerca(f),

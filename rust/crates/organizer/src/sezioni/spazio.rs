@@ -191,7 +191,7 @@ impl Scheda for Spazio {
         match Tabella::<()>::pulsanti(
             ui,
             p,
-            &["Misura", "Cartella superiore", "Cestina i file spuntati", "Elimina per sempre gli spuntati"],
+            &["Avvia ricerca", "Cartella superiore", "Cestina i file spuntati", "Elimina per sempre gli spuntati"],
             true,
         ) {
             Some(0) => self.misura(f),

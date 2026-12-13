@@ -295,7 +295,7 @@ impl Scheda for Scadenze {
             ui.add(egui::Label::new(RichText::new(&self.ultimo_giro).color(p.testo)).wrap());
         }
         ui.add_space(6.0);
-        match Tabella::<()>::pulsanti(ui, p, &["Guarda cosa è scaduto", "Cestina gli spuntati"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Avvia ricerca", "Cestina gli spuntati"], true) {
             Some(0) => self.guarda(f),
             Some(1) => self.esegui(f),
             _ => {}

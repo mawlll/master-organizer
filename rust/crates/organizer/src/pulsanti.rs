@@ -22,11 +22,11 @@ pub const PERICOLO: [&str; 3] =
     ["Cestina gli spuntati", "Cestina i file spuntati", "Elimina per sempre gli spuntati"];
 
 /// Lo stile di un pulsante in una barra (`Scheda.tabella` di Python): l'ultimo di piu' pulsanti
-/// e' l'accento, quelli che cestinano sono «pericolo». `testo` e' la scritta italiana.
+/// e' l'accento (e «Avvia ricerca» ovunque stia), quelli che cestinano sono «pericolo». `testo` e' la scritta italiana.
 pub fn stile_in_barra(testo: &str, posizione: usize, quanti: usize) -> Stile {
     if PERICOLO.contains(&testo) {
         Stile::Pericolo
-    } else if quanti > 1 && posizione + 1 == quanti {
+    } else if testo == "Avvia ricerca" || (quanti > 1 && posizione + 1 == quanti) {
         Stile::Accento
     } else {
         Stile::Normale
