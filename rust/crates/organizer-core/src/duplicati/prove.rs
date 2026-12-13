@@ -453,3 +453,20 @@ fn compressa_di_un_altra_cartella_non_si_tocca() {
     let (tolti, _) = togli_tutti(&g);
     assert_eq!(tolti, 0);
 }
+
+// due originali diversi e due compresse: non si sa quale compressa viene da quale originale.
+// Tenere una compressa sola cestinerebbe un documento intero: si tiene un originale.
+#[test]
+fn compresse_di_originali_diversi_non_fanno_perdere_un_documento() {
+    let p = Prova::nuova();
+    p.file_byte("x.pdf", &[b'a'; 50_000]);
+    p.file_byte("x (1).pdf", &[b'b'; 40_000]);
+    p.file_byte("x_compressed.pdf", &[b'c'; 2000]);
+    p.file_byte("x (1)_compressed.pdf", &[b'd'; 1000]);
+    let g = per_nome(&p.d, false, NESSUNA, Criterio::PiuPiccolo, None, None, Compressa::Compressa);
+    assert_eq!(g.len(), 1);
+    assert!(!compresso(&g[0].tieni), "{:?}", g[0].tieni);
+    let _ = togli_tutti(&g);
+    let rimasti = p.nomi(None);
+    assert!(rimasti.contains(&"x.pdf".to_string()) && rimasti.contains(&"x (1).pdf".to_string()), "{rimasti:?}");
+}

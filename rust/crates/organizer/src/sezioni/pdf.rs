@@ -79,7 +79,7 @@ impl Pdf {
         let sotto = self.campi.spunta("sotto");
         f.in_fondo::<Pdf, (Vec<PathBuf>, usize)>(
             &t("Anteprima"),
-            true,
+            false,
             move |_, _| {
                 let lista = if pdf { pdf_cbz::piano_pdf(&c, sotto) } else { pdf_cbz::piano_cbz(&c) };
                 Ok((lista, nuvola::saltati()))

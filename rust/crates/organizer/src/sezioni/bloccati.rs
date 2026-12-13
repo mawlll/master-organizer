@@ -98,6 +98,10 @@ impl Bloccati {
                 },
             );
         });
+        if !cfg!(windows) {
+            // qui si chiudono subito, senza chiedere di salvare: la domanda parte da «No»
+            f.segna_irreversibile();
+        }
     }
 }
 

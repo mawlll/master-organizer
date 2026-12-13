@@ -90,3 +90,9 @@ fn windows_usa_reg() {
     imposta(false).unwrap(); // spento: solo la domanda, nessun «delete»
     assert!(visti.lock().unwrap()[n..].iter().all(|c| c[1] == "query"));
 }
+
+// nei .desktop «%» apre un codice di campo: in un percorso va raddoppiato
+#[test]
+fn percento_raddoppiato_nel_desktop() {
+    assert_eq!(tra_virgolette("/home/u/100%/organizer"), "\"/home/u/100%%/organizer\"");
+}

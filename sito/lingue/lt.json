@@ -316,6 +316,10 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
+  "0.18.1": [
+   "Kiekvieną kartą paleidus tikrina, ar yra nauja versija, ir iškart klausia, ar ją įdiegti.",
+   "Pataisymai: Dublikatai su keliomis suglaudintomis versijomis, jau anksčiau tušti aplankai paliekami savo vietoje, sveiki failai su netinkamu plėtiniu nebežymimi kaip sugadinti, mygtukas Stabdyti rodomas tik ten, kur iš tikrųjų sustabdo."
+  ],
   "0.18.0": [
    "Identiški failai: jei toks pat failas jau yra paskirties vietoje, Master Organizer paklausia, ar jį pakeisti, ar palikti abu; pakeista kopija keliauja į Šiukšlinę.",
    "Stebėjimas: keli aplankai vienu metu; laukiantys failai lieka sąraše net sustabdžius ir paleidus iš naujo; tušti failai (dar nepradėti atsisiuntimai) neskaičiuojami.",
@@ -493,7 +497,7 @@
     [
      "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
      [
-      "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
+      "pranešimas apie naują versiją: kiekvieno paleidimo metu programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
-     "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, ne dažniau kaip kartą per dieną, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
+     "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, kiekvieno paleidimo metu, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
      "Visada ir tik jums paprašius internete veikia ir greičio bandymas (speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą.",
      "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."

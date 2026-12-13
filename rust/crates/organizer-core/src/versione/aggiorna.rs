@@ -475,7 +475,11 @@ fn installa_mac(dmg: &Path, app: &Path) -> Result<(), Problema> {
     let montato = cartella().join("montato");
     fs::create_dir_all(&montato).map_err(|e| errore_file(&montato, &e))?;
     let monta = [s("hdiutil"), s("attach"), s("-nobrowse"), s("-readonly"), s("-noautoopen"), s("-mountpoint"), testo(&montato), testo(dmg)];
-    esegui(&monta, Duration::from_secs(120))?;
+    if let Err(p) = esegui(&monta, Duration::from_secs(120)) {
+        // montato a meta' (tempo scaduto): si smonta lo stesso, altrimenti resta li'
+        let _ = esegui(&[s("hdiutil"), s("detach"), s("-force"), testo(&montato)], Duration::from_secs(60));
+        return Err(p);
+    }
     let copia = accanto(app, ".nuovo");
     let esito = (|| {
         let dentro = fs::read_dir(&montato)

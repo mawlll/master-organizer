@@ -55,7 +55,7 @@ impl Sposta {
             (self.campi.indice("modo"), lista_est(&self.campi.testo("est")), self.campi.spunta("sotto"));
         f.in_fondo::<Sposta, (Vec<Mossa>, usize)>(
             &t("Anteprima"),
-            true,
+            false,
             move |_, _| {
                 let piano = match modo {
                     0 => sposta::piano_raccogli(&s, &d, &est, sotto),

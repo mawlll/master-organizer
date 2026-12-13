@@ -241,7 +241,7 @@ impl TagSezione {
         let files_lavoro = files.clone();
         f.in_fondo::<TagSezione, Piano>(
             &t("Anteprima tag"),
-            true,
+            false,
             move |_, _| match op {
                 0 => tag::piano_campi(&files_lavoro, &valori, &immagine),
                 1 => tag::piano_da_nome(&files_lavoro, &modello),

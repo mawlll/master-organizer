@@ -316,6 +316,10 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.18.1": [
+   "Ved hver oppstart sjekker programmet om det finnes en ny versjon, og spør med en gang om den skal installeres.",
+   "Rettelser: Duplikater med flere komprimerte versjoner, mapper som allerede var tomme blir stående, friske filer med feil filendelse merkes ikke lenger som ødelagte, knappen Stopp vises bare der den virkelig stopper."
+  ],
   "0.18.0": [
    "Identiske filer: finnes samme fil allerede i målet, spør Master Organizer om den skal erstattes eller begge beholdes; den erstattede kopien flyttes til Papirkurven.",
    "Overvåking: flere mapper samtidig; ventende filer blir stående i listen også etter stopp og omstart; tomme filer (nedlastinger som ikke har startet) teller ikke.",
@@ -493,7 +497,7 @@
     [
      "Programmet fungerer på datamaskinen din: ingen konto, ingen telemetri, ingenting sendes til den behandlingsansvarlige. Logger for angre og innstillinger (inkludert TMDB-nøkkelen din) blir i brukermappen din. Det kobler seg til internett bare i disse tilfellene:",
      [
-      "varsel om ny versjon: høyst én gang om dagen leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
+      "varsel om ny versjon: ved hver oppstart leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
       "delen Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
       "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din;",
       "delen Søkbare PDF-er, første gang du bruker et språk: språkfilen lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din. Dokumentene leses på datamaskinen din og sendes ingen steder;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME)."
      ],
-     "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, høyst én gang om dagen, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
+     "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, ved hver oppstart, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
      "Alltid og bare på din forespørsel går også hastighetstesten (speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din.",
      "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.",
      "Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere."

@@ -34,6 +34,18 @@
  },
  "versioni": [
   {
+   "versione": "0.18.1",
+   "data": "2026-12-13",
+   "it": [
+    "A ogni avvio controlla se c'è una versione nuova e chiede subito se installarla.",
+    "Correzioni: Duplicati con più versioni compresse, cartelle già vuote lasciate al loro posto, file sani con l'estensione sbagliata non più segnati come rotti, pulsante Ferma solo dove ferma davvero."
+   ],
+   "en": [
+    "At every start it checks for a new version and asks right away whether to install it.",
+    "Fixes: Duplicates with several compressed versions, folders that were already empty are left in place, healthy files with the wrong extension are no longer marked as broken, the Stop button appears only where it really stops."
+   ]
+  },
+  {
    "versione": "0.18.0",
    "data": "2026-12-13",
    "it": [
@@ -744,7 +756,7 @@
       [
        "Il programma lavora sul tuo computer: non ha account né telemetria e non invia niente al titolare. Registri di annullamento e impostazioni (compresa la tua chiave TMDB) restano nella tua cartella utente. Si collega a internet solo in questi casi:",
        [
-        "avviso di versione nuova: al massimo una volta al giorno il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
+        "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
         "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
         "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
         "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
@@ -1319,7 +1331,7 @@
         "macOS: ~/Library/Application Support/organizer;",
         "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
        ],
-       "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, dnf, zypper, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, al massimo una volta al giorno, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
+       "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, dnf, zypper, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, a ogni avvio, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
        "Sempre e solo su tua richiesta vanno in rete anche la prova della velocità (speed.cloudflare.com), i file delle lingue di PDF ricercabili (GitHub) e la ricerca di anno e copertina di Libreria musicale (MusicBrainz e Cover Art Archive): ricevono il tuo indirizzo IP.",
        "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Se questa installazione sa aggiornarsi da sola (installatore o file unico di Windows, AppImage, file unico di Linux, pacchetto .deb, Arch o .rpm, app del Mac), il programma chiede «Scaricarla e installarla adesso?»: con «Sì» scarica il file da questo sito, controlla l'impronta SHA-256 e la firma digitale (Ed25519, con la chiave pubblica scritta nel programma) e, se non tornano, lo cancella e non lo apre. Poi installa: l'installatore di Windows si chiude e si riapre da solo, il file unico e l'AppImage si sostituiscono, i pacchetti Linux chiedono la password al sistema (pkexec), l'app del Mac si sostituisce in Applicazioni. Dentro Docker non c'è l'aggiornamento: si scarica l'immagine nuova. Dove non è previsto, mostra l'impronta SHA-256 e apre la pagina per scaricarla.",
        "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
@@ -1754,7 +1766,7 @@
       [
        "The program works on your computer: no account, no telemetry, nothing is sent to the controller. Undo logs and settings (including your TMDB key) stay in your user folder. It connects to the internet only in these cases:",
        [
-        "new-version notice: at most once a day the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
+        "new-version notice: every time it starts the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
         "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
         "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
         "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
@@ -2329,7 +2341,7 @@
         "macOS: ~/Library/Application Support/organizer;",
         "Linux: ~/.local/share/organizer (or the folder set by XDG_DATA_HOME)."
        ],
-       "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, dnf, zypper, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, at most once a day, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
+       "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, dnf, zypper, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, every time it starts, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
        "Always and only at your request, these also go online: the speed test (speed.cloudflare.com), the language files for Searchable PDFs (GitHub) and the year and cover search in Music library (MusicBrainz and Cover Art Archive): they receive your IP address.",
        "When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.",
        "Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage."

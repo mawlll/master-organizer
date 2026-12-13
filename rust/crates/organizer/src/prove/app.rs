@@ -646,6 +646,22 @@ mod aggiornamento {
     }
 
     #[test]
+    fn trovata_all_avvio_si_chiede_subito_e_una_volta_sola() {
+        let p = Prova::nuova();
+        let (r, _lanci, _exe) = prepara(&p, PROGRAMMA);
+        let mut h = finestra(None);
+        h.state_mut().app().versione_trovata(Ok(Some(r)), false);
+        h.run_ok();
+        let d = testo_dialogo(&mut h);
+        assert!(d.contains("9.0.0") && d.contains("Scaricarla e installarla adesso?"), "{d}");
+        premi(&mut h, &t("No"));
+        h.run_ok();
+        // detto di no: non si richiede, resta il pulsante in basso
+        assert!(h.state_mut().app().finestra.dialogo().is_none());
+        assert!(h.state_mut().app().nuova.is_some());
+    }
+
+    #[test]
     fn si_scarica_si_controlla_e_si_installa() {
         let p = Prova::nuova();
         let (r, lanci, exe) = prepara(&p, PROGRAMMA);

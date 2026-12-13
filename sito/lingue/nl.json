@@ -316,6 +316,10 @@
   "don_copiato": "Gekopieerd"
  },
  "novita": {
+  "0.18.1": [
+   "Bij elke start controleert het programma of er een nieuwe versie is en vraagt het meteen of die geïnstalleerd moet worden.",
+   "Correcties: Duplicaten met meerdere gecomprimeerde versies, mappen die al leeg waren blijven staan, gezonde bestanden met de verkeerde extensie worden niet meer als beschadigd gemarkeerd, de knop Stoppen verschijnt alleen waar hij echt stopt."
+  ],
   "0.18.0": [
    "Identieke bestanden: staat hetzelfde bestand al in de doelmap, dan vraagt Master Organizer of je het wilt vervangen of beide bewaren; de vervangen kopie gaat naar de Prullenbak.",
    "Bewaken: meerdere mappen tegelijk; wachtende bestanden blijven in de lijst, ook na stoppen en opnieuw starten; lege bestanden (nog niet begonnen downloads) tellen niet.",
@@ -493,7 +497,7 @@
     [
      "Het programma werkt op je computer: geen account, geen telemetrie, niets wordt naar de verwerkingsverantwoordelijke gestuurd. Logboeken voor ongedaan maken en instellingen (ook je TMDB-sleutel) blijven in je gebruikersmap. Het maakt alleen in deze gevallen verbinding met internet:",
      [
-      "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
+      "melding van een nieuwe versie: bij elke start leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
       "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
       "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt;",
       "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
-     "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het hooguit één keer per dag het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
+     "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het bij elke start het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
      "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres.",
      "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."

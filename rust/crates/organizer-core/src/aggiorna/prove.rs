@@ -224,6 +224,12 @@ fn test_dnf_e_zypper() {
         assert!(controlla_elenco(&cmd, &esce(cattivo)).is_err(), "{cmd:?}");
     }
     assert!(controlla_elenco(&["cat", "/var/lib/zypp/AutoInstalled"], &esce(1)).is_ok());
+    // apt, brew e pacman: un guasto non deve sembrare «tutto aggiornato»
+    assert!(controlla_elenco(&["apt", "list", "--upgradable"], &esce(0)).is_ok());
+    assert!(controlla_elenco(&["apt", "list", "--upgradable"], &esce(100)).is_err());
+    assert!(controlla_elenco(&["/opt/homebrew/bin/brew", "outdated", "--verbose"], &esce(1)).is_err());
+    assert!(controlla_elenco(&["pacman", "-Qu"], &esce(1)).is_ok());
+    assert!(controlla_elenco(&["pacman", "-Qu"], &esce(2)).is_err());
     assert_eq!(comando("dnf", &["vlc"], Some(true)).unwrap(), ["dnf", "upgrade", "-y", "--", "vlc"]);
     assert_eq!(
         comando("zypper", &["vlc"], Some(false)).unwrap(),

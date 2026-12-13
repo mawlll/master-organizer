@@ -105,7 +105,7 @@ impl Registro {
         f.chiedi::<Registro>(&t("Annulla"), t("Riportare questi file com'erano?"), move |_, f| {
             f.in_fondo::<Registro, (usize, Vec<String>)>(
                 &t("Annullamento"),
-                true,
+                false,
                 move |_, _| sicuro::annulla_registro(&file),
                 |s, (n, prob), f| {
                     f.stato(tf("Rimessi a posto {0} file.", &[&n]));

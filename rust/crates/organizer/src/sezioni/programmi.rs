@@ -682,7 +682,12 @@ impl Scheda for Programmi {
             "Aggiorna gli spuntati",
             segna("Aggiungi quelli di questo PC"),
         ];
-        match Tabella::<()>::pulsanti(ui, p, &voci, true) {
+        let premuto = Tabella::<()>::pulsanti(ui, p, &voci, true);
+        if premuto.is_some() && f.occupato() {
+            // mai svuotare l'elenco o le barre di un lavoro che gira ancora
+            f.avviso("Master Organizer", t("Aspetta che finisca il lavoro in corso."));
+        }
+        match premuto.filter(|_| !f.occupato()) {
             Some(0) => self.carica(f),
             Some(1) => self.lancia(f, true),
             Some(2) => self.lancia(f, false),

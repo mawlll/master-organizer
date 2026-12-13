@@ -46,9 +46,9 @@ fn test_risposta_del_sito_presa_solo_se_in_forma() {
 
 // tests/test_nuove_010.py::TestVersione
 #[test]
-fn test_una_volta_al_giorno_e_spegnibile() {
+fn test_a_ogni_avvio_e_spegnibile() {
     let p = Prova::nuova();
-    assert!(da_controllare(Some(1000.0)));
+    assert!(da_controllare());
     let nuova = Risposta { versione: "9.0.0".into(), ..Default::default() };
     let chiamate = Arc::new(AtomicUsize::new(0));
     let c = chiamate.clone();
@@ -59,14 +59,16 @@ fn test_una_volta_al_giorno_e_spegnibile() {
     });
     p.innesta("versione.scarica", finto);
     assert_eq!(controlla("0.10.0", false), Some(nuova.clone()));
-    assert_eq!(controlla("0.10.0", false), None); // gia' controllato oggi
-    assert_eq!(chiamate.load(Ordering::SeqCst), 1);
+    // un'apertura dopo, lo stesso giorno: la versione nuova si dice ancora
+    assert_eq!(controlla("0.10.0", false), Some(nuova.clone()));
+    assert_eq!(chiamate.load(Ordering::SeqCst), 2);
     assert_eq!(controlla("0.10.0", true), Some(nuova));
     assert_eq!(controlla("9.0.0", true), None); // non piu' nuova
-    p.togli_innesto("versione.scarica");
-    impostazioni::metti("ultimo_controllo", json!(0)).unwrap();
     impostazioni::metti_generale("avviso_versione", json!(false)).unwrap();
-    assert!(!da_controllare(None));
+    assert!(!da_controllare());
+    assert_eq!(controlla("0.10.0", false), None); // spento: il sito non si legge
+    assert_eq!(chiamate.load(Ordering::SeqCst), 4);
+    p.togli_innesto("versione.scarica");
 }
 
 // tests/test_nuove_010.py::TestVersione
@@ -137,18 +139,11 @@ fn richiesta_al_sito_e_risposte_cattive() {
 }
 
 #[test]
-fn ora_del_controllo_e_orologio_spostato() {
+fn un_vecchio_ultimo_controllo_non_ferma_piu_niente() {
     let _p = Prova::nuova();
-    impostazioni::metti("ultimo_controllo", json!(1_000_000)).unwrap();
-    assert!(!da_controllare(Some(1_000_000.0 + 3600.0)));
-    assert!(da_controllare(Some(1_000_000.0 + 86400.0)));
-    assert!(da_controllare(Some(999_000.0))); // ultimo controllo nel futuro
-    impostazioni::metti("ultimo_controllo", json!("ieri")).unwrap();
-    assert!(da_controllare(Some(5.0)));
-    impostazioni::metti("ultimo_controllo", json!(true)).unwrap(); // Python: True vale 1
-    assert!(!da_controllare(Some(2.0)));
-    impostazioni::metti("ultimo_controllo", json!(1.5)).unwrap();
-    assert!(!da_controllare(Some(2.0)));
+    // lasciato nelle impostazioni dalle versioni fino alla 0.18.0
+    impostazioni::metti("ultimo_controllo", json!(4_000_000_000_i64)).unwrap();
+    assert!(da_controllare());
 }
 
 #[test]

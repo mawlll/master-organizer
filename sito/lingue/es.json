@@ -316,6 +316,10 @@
   "don_copiato": "Copiada"
  },
  "novita": {
+  "0.18.1": [
+   "En cada inicio comprueba si hay una versión nueva y pregunta enseguida si instalarla.",
+   "Correcciones: Duplicados con varias versiones comprimidas, las carpetas que ya estaban vacías se dejan en su sitio, los archivos sanos con la extensión equivocada ya no se marcan como dañados, el botón Detener aparece solo donde detiene de verdad."
+  ],
   "0.18.0": [
    "Archivos idénticos: si el mismo archivo ya está en el destino, Master Organizer pregunta si sustituirlo o conservar ambos; la copia sustituida va a la Papelera.",
    "Vigilar: varias carpetas a la vez; los archivos en espera siguen en la lista aunque se pare y se vuelva a iniciar; los archivos vacíos (descargas sin empezar) no cuentan.",
@@ -493,7 +497,7 @@
     [
      "El programa funciona en tu ordenador: sin cuenta, sin telemetría, nada se envía al responsable. Los registros para deshacer y los ajustes (incluida tu clave de TMDB) se quedan en tu carpeta de usuario. Solo se conecta a internet en estos casos:",
      [
-      "aviso de versión nueva: como máximo una vez al día el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; descarga e instala la versión nueva solo si respondes «Sí», desde el mismo sitio, y solo si la firma digital cuadra;",
+      "aviso de versión nueva: en cada inicio el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; descarga e instala la versión nueva solo si respondes «Sí», desde el mismo sitio, y solo si la firma digital cuadra;",
       "sección Programas: winget (Microsoft) o apt/dnf/zypper/pacman descargan las aplicaciones que has elegido y buscan actualizaciones, cuando lo pides;",
       "sección Red, prueba de velocidad, cuando la inicias: intercambia datos de prueba con speed.cloudflare.com (Cloudflare, Inc.), que recibe tu dirección IP;",
       "sección PDF con búsqueda, la primera vez que usas un idioma: el archivo del idioma se descarga de GitHub (GitHub, Inc.), que recibe tu dirección IP. Los documentos se leen en tu ordenador y no se envían a ninguna parte;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (o la carpeta indicada por XDG_DATA_HOME)."
      ],
-     "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, dnf, zypper, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, como máximo una vez al día, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
+     "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, dnf, zypper, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, en cada inicio, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
      "Siempre y solo a petición tuya van también a la red la prueba de velocidad (speed.cloudflare.com), los archivos de idioma de los PDF con búsqueda (GitHub) y la búsqueda de año y portada de la Biblioteca musical (MusicBrainz y Cover Art Archive): reciben tu dirección IP.",
      "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Si esta instalación sabe actualizarse sola (instalador o archivo único de Windows, AppImage, archivo único de Linux, paquete .deb, Arch o .rpm, app de Mac), el programa pregunta «¿Descargarla e instalarla ahora?»: con «Sí» descarga el archivo de este sitio, comprueba la suma de verificación SHA-256 y la firma digital (Ed25519, con la clave pública escrita en el programa) y, si algo no cuadra, lo borra y no lo abre. Después instala: el instalador de Windows se cierra y se vuelve a abrir solo, el archivo único y el AppImage se sustituyen, los paquetes de Linux piden la contraseña al sistema (pkexec), la app de Mac se sustituye en Aplicaciones. Dentro de Docker no hay actualización: se descarga la imagen nueva. Donde no está prevista, muestra la suma de verificación SHA-256 y abre la página de descarga.",
      "Master Organizer es software libre (GPL-3.0-or-later), se ofrece tal cual y sin garantía. Ten una copia de seguridad de los archivos importantes, revisa la vista previa y úsalo solo con archivos que tengas derecho a gestionar."

@@ -316,6 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.18.1": [
+   "Pri svakom pokretanju provjerava postoji li nova verzija i odmah pita treba li je instalirati.",
+   "Ispravci: Duplikati s više komprimiranih verzija, mape koje su već bile prazne ostaju na svom mjestu, ispravne datoteke s pogrešnim nastavkom više se ne označavaju kao oštećene, gumb Zaustavi prikazuje se samo ondje gdje doista zaustavlja."
+  ],
   "0.18.0": [
    "Identične datoteke: ako je ista datoteka već na odredištu, Master Organizer pita treba li je zamijeniti ili zadržati obje; zamijenjena kopija ide u Koš za smeće.",
    "Praćenje: više mapa odjednom; datoteke na čekanju ostaju na popisu i nakon zaustavljanja i ponovnog pokretanja; prazne datoteke (još nezapočeta preuzimanja) ne računaju se.",
@@ -493,7 +497,7 @@
     [
      "Program radi na vašem računalu: nema računa, nema telemetrije, ništa se ne šalje voditelju obrade. Zapisnici poništavanja i postavke (uključujući vaš TMDB ključ) ostaju u vašoj korisničkoj mapi. Na internet se povezuje samo u ovim slučajevima:",
      [
-      "obavijest o novoj verziji: najviše jednom dnevno program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
+      "obavijest o novoj verziji: pri svakom pokretanju program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
       "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
       "odjeljak Mreža, test brzine, kad ga pokreneš: razmjenjuje probne podatke sa speed.cloudflare.com (Cloudflare, Inc.), koji prima tvoju IP adresu;",
       "odjeljak Pretraživi PDF-ovi, prvi put kad koristiš neki jezik: datoteka jezika preuzima se s GitHuba (GitHub, Inc.), koji prima tvoju IP adresu. Dokumenti se čitaju na tvom računalu i nikamo se ne šalju;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ili mapa postavljena u XDG_DATA_HOME)."
      ],
-     "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, dnf, zypper, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
+     "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, dnf, zypper, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, pri svakom pokretanju, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
      "Uvijek i samo na tvoj zahtjev na mrežu idu i test brzine (speed.cloudflare.com), datoteke jezika za pretražive PDF-ove (GitHub) i traženje godine i naslovnice u Glazbenoj biblioteci (MusicBrainz i Cover Art Archive): primaju tvoju IP adresu.",
      "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Ako se ova instalacija zna sama ažurirati (instalacijski program ili jedna datoteka za Windows, AppImage, jedna datoteka za Linux, paket .deb, Arch ili .rpm, aplikacija za Mac), program pita „Preuzeti je i instalirati sada?”: uz „Da” preuzima datoteku s ove stranice, provjerava SHA-256 otisak i digitalni potpis (Ed25519, s javnim ključem upisanim u program) i, ako se nešto ne podudara, briše je i nikad je ne pokreće. Zatim instalira: instalacijski program za Windows sam se zatvara i ponovno otvara, jedna datoteka i AppImage se zamjenjuju, Linux paketi traže lozinku od sustava (pkexec), aplikacija za Mac zamjenjuje se u Aplikacijama. U Dockeru nema ažuriranja: preuzima se nova slika. Gdje nije predviđeno, prikazuje SHA-256 otisak i otvara stranicu za preuzimanje.",
      "Master Organizer je slobodan softver (GPL-3.0-or-later), pruža se kakav jest i bez jamstva. Čuvajte sigurnosnu kopiju važnih datoteka, provjerite pregled i koristite ga samo na datotekama kojima imate pravo upravljati."

@@ -316,6 +316,10 @@
   "don_copiato": "Skopírované"
  },
  "novita": {
+  "0.18.1": [
+   "Pri každom spustení skontroluje, či existuje nová verzia, a hneď sa opýta, či ju nainštalovať.",
+   "Opravy: Duplikáty s viacerými komprimovanými verziami, priečinky, ktoré boli prázdne už predtým, zostávajú na mieste, zdravé súbory s nesprávnou príponou už nie sú označené ako poškodené, tlačidlo Zastaviť sa zobrazuje len tam, kde naozaj zastaví."
+  ],
   "0.18.0": [
    "Identické súbory: ak je v cieli už rovnaký súbor, Master Organizer sa opýta, či ho nahradiť, alebo ponechať oba; nahradená kópia ide do Koša.",
    "Sledovanie: viac priečinkov naraz; čakajúce súbory zostávajú v zozname aj po zastavení a novom spustení; prázdne súbory (ešte nezačaté sťahovania) sa nepočítajú.",
@@ -493,7 +497,7 @@
     [
      "Program pracuje na vašom počítači: žiadny účet, žiadna telemetria, prevádzkovateľovi sa nič neodosiela. Protokoly na vrátenie zmien a nastavenia (vrátane vášho kľúča TMDB) zostávajú vo vašom používateľskom priečinku. K internetu sa pripája len v týchto prípadoch:",
      [
-      "oznámenie novej verzie: najviac raz denne program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
+      "oznámenie novej verzie: pri každom spustení program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
       "sekcia Aplikácie: winget (Microsoft) alebo apt/dnf/zypper/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
       "sekcia Sieť, test rýchlosti, keď ho spustíš: vymieňa testovacie dáta so speed.cloudflare.com (Cloudflare, Inc.), ktorý dostane tvoju IP adresu;",
       "sekcia Prehľadávateľné PDF, keď prvýkrát použiješ jazyk: súbor jazyka sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane tvoju IP adresu. Dokumenty sa čítajú v tvojom počítači a nikam sa neposielajú;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (alebo priečinok nastavený v XDG_DATA_HOME)."
      ],
-     "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, dnf, zypper, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, najviac raz denne, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
+     "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, dnf, zypper, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, pri každom spustení, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
      "Vždy a len na tvoju žiadosť idú na internet aj test rýchlosti (speed.cloudflare.com), súbory jazykov pre prehľadávateľné PDF (GitHub) a hľadanie roku a obalu v Hudobnej knižnici (MusicBrainz a Cover Art Archive): dostanú tvoju IP adresu.",
      "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ak sa táto inštalácia vie aktualizovať sama (inštalátor alebo jediný súbor pre Windows, AppImage, jediný súbor pre Linux, balík .deb, Arch alebo .rpm, aplikácia pre Mac), program sa opýta „Stiahnuť a nainštalovať teraz?“: po odpovedi „Áno“ stiahne súbor z tohto webu, skontroluje kontrolný súčet SHA-256 aj digitálny podpis (Ed25519, s verejným kľúčom zapísaným v programe) a ak niečo nesedí, súbor zmaže a neotvorí ho. Potom nainštaluje: inštalátor pre Windows sa zatvorí a sám znova otvorí, jediný súbor a AppImage sa nahradia, balíky pre Linux si od systému vypýtajú heslo (pkexec), aplikácia pre Mac sa nahradí v Aplikáciách. V Dockeri aktualizácia nie je: stiahne sa nový obraz. Tam, kde nie je predvídaná, zobrazí kontrolný súčet SHA-256 a otvorí stránku na stiahnutie.",
      "Master Organizer je slobodný softvér (GPL-3.0-or-later), poskytovaný tak, ako je, a bez záruky. Majte zálohu dôležitých súborov, kontrolujte náhľad a používajte ho len na súbory, s ktorými máte právo narábať."

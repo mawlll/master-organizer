@@ -49,6 +49,10 @@ fn tra_virgolette(testo: &str) -> String {
         if matches!(c, '"' | '\\' | '`' | '$') {
             s.push('\\');
         }
+        // nei .desktop «%» apre un codice di campo: quello vero si raddoppia
+        if c == '%' {
+            s.push('%');
+        }
         s.push(c);
     }
     s.push('"');

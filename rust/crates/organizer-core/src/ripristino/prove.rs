@@ -269,3 +269,20 @@ fn cestino_di_prova_solo_dentro_la_sua_cartella() {
     fs::write(&dentro, "x").unwrap();
     assert_eq!(trova(&p.d.join("a.txt"), 1, &testo(&dentro), None).unwrap(), Some((dentro, None)));
 }
+
+// il posto annotato nel Cestino non c'e' piu': un file con lo stesso nome in ~/.Trash e' un
+// altro file, cestinato dopo. Non si rimette quello.
+#[test]
+fn mac_non_rimette_un_omonimo_cestinato_dopo() {
+    let p = Prova::nuova();
+    p.ambiente("ORGANIZER_CESTINO_PROVA", None);
+    p.sistema(Sistema::Mac);
+    let casa = p.t.join("casa");
+    fs::create_dir_all(casa.join(".Trash")).unwrap();
+    p.casa(&casa);
+    fs::write(casa.join(".Trash").join("a.txt"), "un altro").unwrap();
+    let annotato = casa.join(".Trash").join("a 10.11.12.txt");
+    assert!(mac(&p.d.join("a.txt"), &testo(&annotato)).is_none());
+    // registro vecchio, senza posto annotato: vale ancora il nome
+    assert!(mac(&p.d.join("a.txt"), "").is_some());
+}

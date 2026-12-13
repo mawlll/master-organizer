@@ -300,12 +300,24 @@ fn raccogli<R: Read + Send + 'static>(flusso: Option<R>) -> mpsc::Receiver<Vec<u
     std::thread::spawn(move || {
         let mut dati = Vec::new();
         if let Some(mut f) = flusso {
-            let _ = f.read_to_end(&mut dati);
+            // si legge fino in fondo (il programma non deve bloccarsi sul tubo pieno) ma si tiene
+            // solo l'inizio: un programma che scrive senza fine non riempie la memoria
+            let mut pezzo = vec![0u8; 1 << 16];
+            while let Ok(n) = f.read(&mut pezzo) {
+                if n == 0 {
+                    break;
+                }
+                let posto = TETTO_USCITA.saturating_sub(dati.len());
+                dati.extend_from_slice(&pezzo[..n.min(posto)]);
+            }
         }
         let _ = manda.send(dati);
     });
     ricevi
 }
+
+/// Quanto si tiene, al massimo, di quello che scrive un programma esterno.
+const TETTO_USCITA: usize = 64 << 20;
 
 /// Unix: il comando lungo in un gruppo di processi suo, cosi' fermandolo si chiudono anche i
 /// figli (ab-av1 lancia ffmpeg).

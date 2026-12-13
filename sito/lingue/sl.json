@@ -316,6 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.18.1": [
+   "Ob vsakem zagonu preveri, ali obstaja nova različica, in takoj vpraša, ali naj jo namesti.",
+   "Popravki: Dvojniki z več stisnjenimi različicami, mape, ki so bile že prej prazne, ostanejo na svojem mestu, zdrave datoteke z napačno končnico niso več označene kot poškodovane, gumb Ustavi se prikaže samo tam, kjer res ustavi."
+  ],
   "0.18.0": [
    "Enake datoteke: če je ista datoteka že na cilju, Master Organizer vpraša, ali naj jo zamenja ali obdrži obe; zamenjana kopija gre v Koš.",
    "Spremljanje: več map hkrati; čakajoče datoteke ostanejo na seznamu tudi po ustavitvi in ponovnem zagonu; prazne datoteke (še nezačeti prenosi) ne štejejo.",
@@ -493,7 +497,7 @@
     [
      "Program deluje na vašem računalniku: brez računa, brez telemetrije, upravljavcu se ne pošlje nič. Dnevniki razveljavitev in nastavitve (vključno z vašim ključem TMDB) ostanejo v vaši uporabniški mapi. S spletom se poveže samo v teh primerih:",
      [
-      "obvestilo o novi različici: največ enkrat na dan program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
+      "obvestilo o novi različici: ob vsakem zagonu program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
       "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
       "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP;",
       "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ali mapa, nastavljena z XDG_DATA_HOME)."
      ],
-     "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, največ enkrat na dan, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
+     "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, ob vsakem zagonu, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
      "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP.",
      "Ko izide nova različica, se v spodnji vrstici pojavi gumb „Na voljo je različica …“. Če se ta namestitev zna posodobiti sama (namestitveni program ali enotna datoteka za Windows, AppImage, enotna datoteka za Linux, paket .deb, Arch ali .rpm, aplikacija za Mac), program vpraša „Ali jo prenesem in namestim zdaj?“: z odgovorom „Da“ prenese datoteko s te strani, preveri kontrolno vsoto SHA-256 in digitalni podpis (Ed25519, z javnim ključem, zapisanim v programu) in, če se kaj ne ujema, datoteko izbriše in je ne odpre. Nato namesti: namestitveni program za Windows se zapre in sam ponovno odpre, enotna datoteka in AppImage se zamenjata, paketi za Linux od sistema zahtevajo geslo (pkexec), aplikacija za Mac se zamenja v Applications. V Dockerju posodobitve ni: prenese se nova slika. Kjer ni predvidena, prikaže kontrolno vsoto SHA-256 in odpre stran za prenos.",
      "Master Organizer je prosto programje (GPL-3.0-or-later), na voljo tak, kot je, in brez jamstva. Hranite varnostno kopijo pomembnih datotek, preverite predogled in ga uporabljajte samo na datotekah, s katerimi imate pravico upravljati."

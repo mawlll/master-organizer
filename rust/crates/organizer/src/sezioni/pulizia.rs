@@ -57,7 +57,7 @@ impl Pulizia {
         };
         f.in_fondo::<Pulizia, Vec<PathBuf>>(
             &t("Anteprima pulizia"),
-            true,
+            false,
             move |_, _| match (modo, date) {
                 (0, _) => pulizia::piano_tieni_solo(&c, &est, sotto),
                 (_, Some((da, a))) => pulizia::piano_per_data(&c, da, a, &est, sotto),

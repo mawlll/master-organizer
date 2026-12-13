@@ -283,3 +283,14 @@ fn solo_i_lavori_lunghi_a_finestra_nascosta_si_annunciano() {
     assert!(!crate::scheda::da_annunciare(Duration::from_secs(60), true));
     assert!(crate::scheda::da_annunciare(Duration::from_secs(60), false));
 }
+
+// «Ferma» su un lavoro che risponde «annullato»: la barra dice fermato, non errore
+#[test]
+fn annullato_non_e_un_errore_nella_barra() {
+    let _p = Prova::nuova();
+    let mut f = finestra();
+    let mut schede: Vec<Box<dyn Scheda>> = vec![Box::new(Finta::default())];
+    f.in_fondo::<Finta, ()>("Ricerca", true, |_, _| Err(Errore::Annullato), |_, (), _| {});
+    aspetta(&mut f, &mut schede);
+    assert_eq!(f.testo_stato(), t("Fermato."));
+}

@@ -316,6 +316,10 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
+  "0.18.1": [
+   "Igal käivitamisel kontrollib, kas on uus versioon, ja küsib kohe, kas see paigaldada.",
+   "Parandused: Duplikaadid mitme tihendatud versiooniga, juba varem tühjad kaustad jäävad oma kohale, terveid vale laiendiga faile ei märgita enam katkisteks, nupp Peata ilmub ainult seal, kus see tõesti peatab."
+  ],
   "0.18.0": [
    "Identsed failid: kui sama fail on sihtkohas juba olemas, küsib Master Organizer, kas see asendada või mõlemad säilitada; asendatud koopia läheb Prügikasti.",
    "Jälgimine: mitu kausta korraga; ootel failid jäävad loendisse ka pärast peatamist ja uut käivitamist; tühje faile (veel alustamata allalaadimisi) ei arvestata.",
@@ -493,7 +497,7 @@
     [
      "Programm töötab sinu arvutis: kontot pole, telemeetriat pole, vastutavale töötlejale ei saadeta midagi. Tagasivõtmise logid ja seaded (sealhulgas sinu TMDB võti) jäävad sinu kasutajakausta. Internetiga ühendub see ainult neil juhtudel:",
      [
-      "teade uuest versioonist: kõige rohkem kord päevas loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
+      "teade uuest versioonist: igal käivitamisel loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
       "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust)."
      ],
-     "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, kõige rohkem kord päevas, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
+     "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, igal käivitamisel, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
      "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.",
      "Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.",
      "Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata."

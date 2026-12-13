@@ -489,7 +489,12 @@ impl Finestra {
                             }
                         }
                         Err(p) => {
-                            self.stato(tf("{0}: errore", &[&lavoro.nome]));
+                            // fermato da chi lo usa: non e' un errore
+                            if matches!(p, Problema::Errore(Errore::Annullato)) {
+                                self.stato(t("Fermato."));
+                            } else {
+                                self.stato(tf("{0}: errore", &[&lavoro.nome]));
+                            }
                             self.mostra_errore(&lavoro.nome, p);
                         }
                     }

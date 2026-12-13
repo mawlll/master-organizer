@@ -70,6 +70,15 @@ impl Installati {
         }
     }
 
+    /// Dopo un'azione confermata le spunte si tolgono: mai ritrovarle nella domanda dopo
+    /// (aggiornati A e B, poi «Disinstalla» per C avrebbe compreso anche A e B).
+    fn togli_spunte(&mut self) {
+        self.spuntati.clear();
+        for r in &mut self.tab.righe {
+            r.attivo = false;
+        }
+    }
+
     fn filtro_ora(&self) -> (String, bool) {
         (self.campi.testo("cerca").trim().to_lowercase(), self.campi.spunta("solo_nuovi"))
     }
@@ -199,6 +208,7 @@ impl Installati {
     fn in_coda(&mut self, f: &mut Finestra, domanda: String, elementi: Vec<Elemento>) {
         f.chiedi::<Installati>(&t("Programmi installati"), domanda, move |s, f| {
             s.pulisci_stati();
+            s.togli_spunte();
             let stati = s.stati.clone();
             let ctx = f.ctx().clone();
             // un comando che non nomina i suoi id e' un «aggiorna tutto»
@@ -368,7 +378,9 @@ impl Installati {
             f.attenzione(&titolo, t("Manca pkexec (pacchetto polkit / pkexec): serve per i permessi."));
             return;
         }
+        let irreversibile = via;
         f.chiedi::<Installati>(&titolo, domanda, move |s, f| {
+            s.togli_spunte();
             if fam == "winget" {
                 match processo::avvia_in_console(&cmd) {
                     Ok(()) => f.stato(t("Disinstallazione avviata nella finestra nera.")),
@@ -410,6 +422,10 @@ impl Installati {
                 },
             );
         });
+        if irreversibile {
+            // una disinstallazione non si annulla: la domanda parte da «No»
+            f.segna_irreversibile();
+        }
     }
 
     /// La nota sotto il filtro e se e' un errore (sistema non supportato).

@@ -370,7 +370,7 @@ impl Video {
         let nome = if audio { t("Ricerca dell'audio") } else { t("Ricerca dei video") };
         f.in_fondo::<Video, Vec<(PathBuf, u64)>>(
             &nome,
-            true,
+            false,
             move |_, _| {
                 let mut file = if audio { video::elenca_audio(&c, sotto) } else { video::elenca(&c, sotto) };
                 if dai_video {
@@ -1014,6 +1014,10 @@ impl Scheda for Video {
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
+        // aperta mentre girava un altro lavoro: lo stato di FFmpeg si legge appena si puo'
+        if !self.letto && !f.occupato() {
+            self.leggi_stato(f, false);
+        }
         let p = f.palette();
         self.scheda_ffmpeg(ui, f);
         self.strumenti(ui, f);

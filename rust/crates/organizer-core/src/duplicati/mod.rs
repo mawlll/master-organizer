@@ -608,7 +608,10 @@ pub fn per_nome<S: AsRef<str>>(
         // da tenere solo fra le copie vere: mai tenere un file diverso e cestinare l'originale
         let uguali: Vec<PathBuf> = el.iter().filter(|p| !g.diversi.contains(*p)).cloned().collect();
         let compresse: Vec<PathBuf> = uguali.iter().filter(|p| compresso(p)).cloned().collect();
-        let scelte = if compressa == Compressa::Compressa && !compresse.is_empty() {
+        // originali diversi fra loro: non si sa da quale viene una compressa. Tenere solo
+        // quella cestinerebbe forse un documento intero: si tiene un originale.
+        let incerte = g.diversi.iter().any(|p| !compresso(p));
+        let scelte = if compressa == Compressa::Compressa && !compresse.is_empty() && !incerte {
             compresse
         } else {
             uguali.into_iter().filter(|p| !compresso(p)).collect()

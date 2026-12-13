@@ -252,6 +252,11 @@ pub fn mac(orig: &Path, dove: &str) -> Option<Trovato> {
         if occupato(&d) && in_cestino {
             return Some((d, None));
         }
+        if in_cestino {
+            // il posto era annotato e non c'e' piu': un file con lo stesso nome in ~/.Trash
+            // sarebbe un altro file, cestinato dopo
+            return None;
+        }
     }
     let d = ambiente::casa().join(".Trash").join(orig.file_name().unwrap_or_default());
     if occupato(&d) { Some((d, None)) } else { None }

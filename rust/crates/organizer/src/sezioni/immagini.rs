@@ -84,7 +84,7 @@ impl Immagini {
         let c2 = c.clone();
         f.in_fondo::<Immagini, (Vec<Voce>, usize)>(
             &t("Immagini"),
-            true,
+            false,
             move |_, _| {
                 let voci = immagini::piano(&c2, sotto, formato, lato, dati, sostituisci)?;
                 Ok((voci, nuvola::saltati()))

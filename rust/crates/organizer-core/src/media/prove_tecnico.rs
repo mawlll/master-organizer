@@ -179,3 +179,17 @@ fn solo_cloud_non_si_legge() {
     assert!(info_tecniche(&f).is_err());
     assert_eq!(crate::nuvola::saltati(), 1);
 }
+
+// file rovinato: una scatola che dichiara una lunghezza enorme non blocca e non fa cadere
+#[test]
+fn scatola_con_lunghezza_enorme_non_gira_a_vuoto() {
+    let p = Prova::nuova();
+    let mut dati = vec![0, 0, 0, 1];
+    dati.extend_from_slice(b"free");
+    dati.extend_from_slice(&u64::MAX.to_be_bytes());
+    dati.extend_from_slice(&[0u8; 32]);
+    assert!(scatole(&dati).is_empty());
+    let f = p.d.join("rotto.mp4");
+    std::fs::write(&f, &dati).unwrap();
+    assert!(mp4(&mut File::open(&f).unwrap()).is_err());
+}

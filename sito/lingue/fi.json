@@ -316,6 +316,10 @@
   "don_copiato": "Kopioitu"
  },
  "novita": {
+  "0.18.1": [
+   "Jokaisella käynnistyksellä ohjelma tarkistaa, onko uusi versio saatavilla, ja kysyy heti, asennetaanko se.",
+   "Korjaukset: Kaksoiskappaleet, joilla on useita pakattuja versioita, jo ennestään tyhjät kansiot jätetään paikoilleen, ehjiä tiedostoja, joilla on väärä tiedostopääte, ei enää merkitä rikkinäisiksi, Pysäytä-painike näkyy vain siellä, missä se todella pysäyttää."
+  ],
   "0.18.0": [
    "Identtiset tiedostot: jos sama tiedosto on jo kohteessa, Master Organizer kysyy, korvataanko se vai säilytetäänkö molemmat; korvattu kopio siirretään Roskakoriin.",
    "Seuranta: useita kansioita kerralla; odottavat tiedostot pysyvät luettelossa myös pysäytyksen ja uudelleenkäynnistyksen jälkeen; tyhjiä tiedostoja (vielä alkamattomia latauksia) ei lasketa.",
@@ -493,7 +497,7 @@
     [
      "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
      [
-      "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
+      "ilmoitus uudesta versiosta: jokaisella käynnistyskerralla ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
-     "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
+     "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, jokaisella käynnistyskerralla, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
      "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi.",
      "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."

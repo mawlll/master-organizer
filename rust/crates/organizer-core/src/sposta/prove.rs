@@ -144,3 +144,30 @@ fn file_identici_sostituisci_affianca_o_lascia() {
     let nomi = p.nomi(Some(&p.dati.join("history")));
     assert!(nomi.iter().any(|n| n.contains("cestino")), "{nomi:?}");
 }
+
+// «.aux», «.con»: Windows non lascia creare la cartella AUX o CON
+#[test]
+fn estensione_dal_nome_riservato() {
+    assert_eq!(cartella_estensione(Path::new("tesi.aux")), "_AUX");
+    assert_eq!(cartella_estensione(Path::new("a.con")), "_CON");
+    assert_eq!(cartella_estensione(Path::new("a.pdf")), "PDF");
+}
+
+// «togli le cartelle rimaste vuote»: solo quelle svuotate dalle mosse, mai una gia' vuota prima
+#[test]
+fn togli_vuote_lascia_quelle_gia_vuote() {
+    let p = Prova::nuova();
+    let a = p.file("origine/sotto/dentro/a.txt", "a");
+    // due sorelle svuotate tutte e due: va via anche la madre
+    let s1 = p.file("origine/artista/album1/s1.txt", "1");
+    let s2 = p.file("origine/artista/album2/s2.txt", "2");
+    fs::create_dir_all(p.d.join("origine/tenuta apposta")).unwrap();
+    p.file("origine/piena/b.txt", "b");
+    let piano = vec![(a, p.d.join("dest/a.txt")), (s1, p.d.join("dest/s1.txt")), (s2, p.d.join("dest/s2.txt"))];
+    let esiti = esegui(&piano, false, Some(&p.d.join("origine")), None, None);
+    assert_eq!((esiti.fatti, esiti.errori.len()), (3, 0));
+    assert!(!p.d.join("origine/artista").exists(), "madre di due sorelle svuotate");
+    assert!(!p.d.join("origine/sotto").exists(), "svuotata dalla mossa: tolta con la madre");
+    assert!(p.d.join("origine/tenuta apposta").is_dir(), "gia' vuota prima: resta");
+    assert!(p.d.join("origine/piena/b.txt").is_file() && p.d.join("origine").is_dir());
+}

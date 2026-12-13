@@ -214,6 +214,11 @@ fn winget_disinstalla_solo_gli_spuntati_nella_finestra_nera() {
     assert!(nere[0][2].starts_with("winget uninstall --id VideoLAN.VLC --exact"), "{:?}", nere[0]);
     assert!(!nere[0][2].contains("Git") && !nere[0][2].contains("--silent"));
     assert_eq!(banco::stato(&mut h).trim_end(), t("Disinstallazione avviata nella finestra nera."));
+    // azione confermata: le spunte si tolgono, la prossima domanda non le ritrova
+    assert_eq!(banco::sezione::<Installati>(&mut h).tab.spuntati(), 0);
+    drop(nere);
+    premi(&mut h, &t("Disinstalla gli spuntati"));
+    assert!(banco::messaggio(&mut h).unwrap().contains(&t("Niente di spuntato.")));
 }
 
 #[test]

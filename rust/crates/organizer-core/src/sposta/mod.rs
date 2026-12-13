@@ -151,7 +151,14 @@ pub fn piano_smista_az<S: AsRef<str>>(
 /// La cartella di un'estensione: «PDF», «SENZA_ESTENSIONE».
 pub fn cartella_estensione(p: &Path) -> String {
     let e = suffisso(p).trim_start_matches('.').to_uppercase();
-    if e.is_empty() { "SENZA_ESTENSIONE".to_string() } else { e }
+    if e.is_empty() {
+        "SENZA_ESTENSIONE".to_string()
+    } else if crate::sicuro::NOMI_RISERVATI.contains(&e.as_str()) {
+        // «.aux», «.prn», «.con»: Windows non lascia creare una cartella con quel nome
+        format!("_{e}")
+    } else {
+        e
+    }
 }
 
 /// In cartelle PDF, EPUB...
@@ -360,11 +367,31 @@ pub fn esegui_sostituendo(
             }
         }
         if let Some(radice) = togli_vuote_da {
-            togli_cartelle_vuote(radice);
+            togli_vuote_lasciate(radice, &fatte);
         }
     }
     esiti.fatti = fatte.len();
     esiti
+}
+
+/// Toglie le cartelle rimaste vuote DOPO le mosse: quelle da cui e' partito un file, e le loro
+/// madri fino a `radice` (esclusa). Una cartella che era gia' vuota prima non si tocca: forse
+/// qualcuno la tiene apposta, e l'annullamento non saprebbe ricrearla.
+fn togli_vuote_lasciate(radice: &Path, fatte: &[Mossa]) {
+    for (da, _) in fatte {
+        let mut cartella = da.parent();
+        while let Some(c) = cartella {
+            if c == radice || !c.starts_with(radice) {
+                break;
+            }
+            // `remove_dir` rifiuta quelle non vuote (e quelle gia' tolte): si riprova a ogni
+            // mossa, perche' una madre si svuota solo quando parte l'ultima figlia
+            if fs::remove_dir(c).is_err() {
+                break;
+            }
+            cartella = c.parent();
+        }
+    }
 }
 
 /// Toglie le sottocartelle rimaste vuote (`remove_dir` rifiuta quelle non vuote).

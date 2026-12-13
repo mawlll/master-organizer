@@ -94,7 +94,7 @@ pub const INFORMAZIONI: &str = concat!(
     "Usalo solo su file che hai diritto di gestire. L'uso è a tuo rischio: chi ha scritto il programma non risponde di danni, perdite di dati o dell'uso che ne fai.\n\n",
     "PRIVACY: niente account né telemetria. Va in rete quando lo chiedi: winget/apt/dnf/zypper/pacman per installare, ",
     "e per dati e copertine TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList (ricevono il titolo ",
-    "cercato e il tuo indirizzo IP). Da solo, una volta al giorno, legge dal sito di Master Organizer il numero ",
+    "cercato e il tuo indirizzo IP). Da solo, a ogni avvio, legge dal sito di Master Organizer il numero ",
     "dell'ultima versione (il sito riceve il tuo indirizzo IP e la versione che usi); si spegne nelle ",
     "Impostazioni. Scarica e installa una versione nuova solo se rispondi Sì, dallo stesso sito, e solo se la firma digitale del file torna.\n\n",
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
@@ -131,7 +131,11 @@ pub struct App {
     versione_arriva: Option<mpsc::Receiver<(Esito, bool)>>,
     /// L'aggiornamento in corso: avanzamento e fine, dal filo che scarica e installa.
     aggiorna_arriva: Option<mpsc::Receiver<Avanzo>>,
+    /// C'e' un lavoro in corso (scritto a ogni giro): l'aggiornamento aspetta a installare.
+    occupata: std::sync::Arc<std::sync::atomic::AtomicBool>,
     versione_al_via: bool,
+    /// Versione nuova trovata all'avvio: la domanda si fa appena la finestra e' in vista e libera.
+    da_chiedere: bool,
     /// Le preimpostazioni della sezione mostrata e quella scelta.
     pub pre_voci: Vec<String>,
     pub pre_nome: String,
@@ -190,7 +194,9 @@ impl App {
             nuova: None,
             versione_arriva: None,
             aggiorna_arriva: None,
+            occupata: std::sync::Arc::default(),
             versione_al_via: cfg!(test), // nei collaudi mai il sito vero
+            da_chiedere: false,
             pre_voci: Vec::new(),
             pre_nome: String::new(),
             ricerca: None,
@@ -520,6 +526,10 @@ impl App {
         } else if !self.versione_al_via {
             ctx.request_repaint_after(std::time::Duration::from_millis(500));
         }
+        if self.da_chiedere && self.aggiorna_arriva.is_none() && !self.nascosta && !self.finestra.occupato() && self.finestra.dialogo().is_none() {
+            self.da_chiedere = false;
+            self.mostra_versione();
+        }
         let Some(ricevi) = &self.versione_arriva else { return };
         match ricevi.try_recv() {
             Ok((r, forza)) => {
@@ -549,7 +559,12 @@ impl App {
             Ok(Some(r)) => {
                 self.nuova = Some(r);
                 if forza {
+                    self.da_chiedere = false;
                     self.mostra_versione();
+                } else {
+                    // trovata da solo all'avvio: si chiede una volta, il pulsante in basso resta
+                    self.da_chiedere = true;
+                    self.finestra.ctx().request_repaint();
                 }
             }
         }
@@ -557,6 +572,7 @@ impl App {
 
     /// Il pulsante «Versione ... disponibile»: impronta e pagina da aprire, niente scaricato.
     pub fn mostra_versione(&mut self) {
+        self.da_chiedere = false; // chiesta adesso (anche dal pulsante): mai una seconda volta
         let Some(r) = &self.nuova else { return };
         let mut testo = tf("È uscita la versione {0} (hai la {1}).\n\n", &[&r.versione, &VERSIONE]);
         if let Some(tipo) = aggiorna::previsto(r) {
@@ -593,6 +609,7 @@ impl App {
         let Some(tipo) = aggiorna::previsto(&r) else { return };
         let (manda, ricevi) = mpsc::channel();
         let ctx = self.finestra.ctx().clone();
+        let occupata = self.occupata.clone();
         let filo = std::thread::Builder::new().name("organizer: aggiornamento".into()).spawn(move || {
             let mut ultimo = u64::MAX;
             let esito = catch_unwind(AssertUnwindSafe(|| {
@@ -605,6 +622,12 @@ impl App {
                     }
                     true
                 })?;
+                // un lavoro partito durante lo scarico: si installa quando ha finito, altrimenti
+                // la chiusura lo lascerebbe a meta' (o il programma vecchio resterebbe aperto)
+                while occupata.load(std::sync::atomic::Ordering::Relaxed) {
+                    std::thread::sleep(std::time::Duration::from_millis(500));
+                    ctx.request_repaint();
+                }
                 let _ = manda.send(Avanzo::Installo);
                 ctx.request_repaint();
                 // il widget gira dallo stesso exe: se resta aperto, il secondo aggiornamento
@@ -628,6 +651,7 @@ impl App {
     /// Segue l'aggiornamento: percentuale nella barra di stato; a fine lavoro chiude il programma
     /// (quello nuovo e' gia' partito, o parte l'installatore) oppure dice cosa non e' andato.
     fn aggiornamento(&mut self, ctx: &egui::Context) {
+        self.occupata.store(self.finestra.occupato(), std::sync::atomic::Ordering::Relaxed);
         let Some(ricevi) = &self.aggiorna_arriva else { return };
         let mut fine = None;
         while let Ok(a) = ricevi.try_recv() {

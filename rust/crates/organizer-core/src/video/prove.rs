@@ -823,3 +823,11 @@ fn dal_vero_cartella() {
     }
     println!("problemi: {problemi}");
 }
+
+// un titolo non latino subito prima delle cifre: mai un taglio a meta' carattere
+#[test]
+fn percento_con_caratteri_di_piu_byte() {
+    assert_eq!(cd::percento("traccia \u{65e5}45.5%"), Some(0.455));
+    assert_eq!(cd::percento("\u{e8}100%"), Some(1.0));
+    assert_eq!(cd::percento("niente"), None);
+}

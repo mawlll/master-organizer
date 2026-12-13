@@ -159,6 +159,8 @@ fn zip(p: &Path, a_fondo: bool) -> io::Result<Option<String>> {
     let e = est(p);
     let errore = |err: ZipError| -> io::Result<Option<String>> {
         match err {
+            // un rar o un 7z col nome da zip e' sano: solo l'estensione e' sbagliata
+            ZipError::InvalidArchive(_) | ZipError::FileNotFound if altro_formato(p)? => Ok(None),
             ZipError::InvalidArchive(_) | ZipError::FileNotFound => Ok(Some(t("archivio rovinato o troncato"))),
             // cifrato, o compressione che non conosciamo: non si sa
             ZipError::UnsupportedArchive(_)
@@ -274,6 +276,26 @@ fn palm(p: &Path) -> io::Result<Option<String>> {
     Ok(None)
 }
 
+/// L'inizio del file e' quello di un formato che qui non si controlla (HEIC/AVIF, JPEG XL,
+/// JPEG 2000, rar, 7z, gzip, PDF): un file cosi' con l'estensione sbagliata non e' «rotto».
+fn altro_formato(p: &Path) -> io::Result<bool> {
+    let mut b = [0u8; 12];
+    let n = apri(p)?.take(12).read(&mut b)?;
+    let b = &b[..n];
+    let inizi: [&[u8]; 9] = [
+        b"\xff\x0a",                         // JPEG XL nudo
+        b"\x00\x00\x00\x0cJXL ",             // JPEG XL in contenitore
+        b"\x00\x00\x00\x0cjP  ",             // JPEG 2000
+        b"\xff\x4f\xff\x51",                 // flusso JPEG 2000
+        b"Rar!",
+        b"7z\xbc\xaf\x27\x1c",
+        b"\x1f\x8b",
+        b"%PDF",
+        b"\xfd7zXZ",
+    ];
+    Ok(inizi.iter().any(|i| b.starts_with(i)) || b.get(4..8) == Some(b"ftyp"))
+}
+
 fn immagine(p: &Path, a_fondo: bool) -> io::Result<Option<String>> {
     use image::ImageError;
     let e = est(p);
@@ -298,6 +320,10 @@ fn immagine(p: &Path, a_fondo: bool) -> io::Result<Option<String>> {
     let lettore = apri_lettore()?;
     let e_jpeg = lettore.format() == Some(image::ImageFormat::Jpeg);
     if lettore.format().is_none() {
+        if altro_formato(p)? {
+            // HEIC, JPEG XL, JPEG 2000 col nome da .jpg: sano, solo l'estensione e' sbagliata
+            return Ok(None);
+        }
         if sospetto {
             return Ok(Some(t("troncata (manca la fine)")));
         }

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
-//! Avviso di versione nuova: al massimo una volta al giorno legge un piccolo file dal sito
+//! Avviso di versione nuova: a ogni avvio del programma legge un piccolo file dal sito
 //! (`versione.json`) e dice se c'e' una versione piu' recente. Non manda niente: nessun dato,
 //! nessun identificativo; il sito vede solo quello che vede di ogni visita. Si spegne dalle
 //! Impostazioni. Scarica e installa solo se chi lo usa dice si' (vedi [`aggiorna`]: file firmato).
 
 use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use regex::Regex;
 use serde_json::Value;
@@ -18,8 +18,6 @@ use crate::{ambiente, impostazioni};
 pub const INDIRIZZO: &str = "https://master-organizer.multiutility.space/versione.json";
 pub const PAGINA: &str = "https://master-organizer.multiutility.space/";
 pub const TETTO: usize = 16384;
-/// Secondi fra un controllo e l'altro.
-pub const OGNI: u64 = 24 * 3600;
 pub const SISTEMI: [&str; 4] = ["windows", "linux", "mac-arm64", "mac-x86_64"];
 
 // `\d` di Python e' anche le cifre di altre scritture: qui solo 0-9 (vedi il rapporto)
@@ -171,32 +169,15 @@ pub fn indirizzo_locale(u: &str) -> bool {
     !porta.is_empty() && porta.len() <= 5 && (dopo.is_empty() || dopo.starts_with('/')) && !u.contains('@') && u.len() <= 200
 }
 
-fn adesso() -> f64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0)
+/// True se l'avviso di versione nuova e' acceso nelle Impostazioni. Il controllo si fa a ogni
+/// avvio: con «una volta al giorno» una versione vista in un'apertura veniva taciuta in quelle dopo.
+pub fn da_controllare() -> bool {
+    impostazioni::generale_si_no("avviso_versione")
 }
 
-/// True se l'avviso e' acceso e l'ultimo controllo e' piu' vecchio di un giorno
-/// (o nel futuro: orologio spostato). `ora` = secondi dal 1970; `None` = adesso.
-pub fn da_controllare(ora: Option<f64>) -> bool {
-    if !impostazioni::generale_si_no("avviso_versione") {
-        return false;
-    }
-    // `isinstance(ultimo, (int, float))`: in Python anche true/false sono numeri (1 e 0)
-    let ultimo = match impostazioni::leggi().get("ultimo_controllo") {
-        Some(Value::Number(n)) => n.as_f64(),
-        Some(Value::Bool(b)) => Some(if *b { 1.0 } else { 0.0 }),
-        _ => None,
-    };
-    let ora = ora.unwrap_or_else(adesso);
-    match ultimo {
-        None => true,
-        Some(ultimo) => ora - ultimo >= OGNI as f64 || ultimo > ora,
-    }
-}
-
-/// La versione nuova o None. Segna l'ora del controllo. `attuale` di solito e' [`crate::VERSIONE`].
+/// La versione nuova o None. `attuale` di solito e' [`crate::VERSIONE`].
 pub fn controlla(attuale: &str, forza: bool) -> Option<Risposta> {
-    if !forza && !da_controllare(None) {
+    if !forza && !da_controllare() {
         return None;
     }
     controlla_esito(attuale).ok().flatten()
@@ -207,8 +188,6 @@ pub fn controlla(attuale: &str, forza: bool) -> Option<Risposta> {
 #[allow(clippy::result_unit_err)]
 pub fn controlla_esito(attuale: &str) -> Result<Option<Risposta>, ()> {
     let r = scarica(attuale);
-    // se non si riesce a scrivere l'ora, al prossimo avvio si riprova: niente di grave
-    let _ = impostazioni::metti("ultimo_controllo", Value::from(adesso() as i64));
     r.map(|r| Some(r).filter(|r| piu_nuova(&r.versione, attuale))).ok_or(())
 }
 

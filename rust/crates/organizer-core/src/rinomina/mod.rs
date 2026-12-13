@@ -287,7 +287,7 @@ fn riempi(modello: &str, p: &Path, n_testo: &str, meta: &HashMap<String, Valore>
                     Some(Valore::Testo(v)) => {
                         let cifre = |s: &str| !s.is_empty() && s.chars().all(|c| c.is_ascii_digit());
                         match fmt {
-                            Some(f) if k == "traccia" && cifre(f) && cifre(v) => zfill(v, f.parse().unwrap_or(0)),
+                            Some(f) if k == "traccia" && cifre(f) && cifre(v) => zfill(v, f.parse::<usize>().unwrap_or(0).min(20)),
                             _ => v.replace(['/', '\\'], "-").replace(':', " -"),
                         }
                     }

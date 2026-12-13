@@ -184,6 +184,12 @@ pub(crate) fn controlla_elenco<S: AsRef<str>>(cmd: &[S], u: &processo::Uscita) -
         // 100-103 e 106: avvisi di zypper (aggiornamenti presenti, deposito saltato)
         ["zypper", .., "list-updates"] => matches!(u.codice, Some(0 | 100..=103 | 106)),
         ["rpm", "-qa", ..] => u.codice == Some(0),
+        // apt, brew e pacman: guasto solo se oltre al codice c'e' un messaggio d'errore (un
+        // elenco letto con un codice strano resta buono). pacman -Qu: 1 = niente da aggiornare
+        ["apt", "list", "--upgradable"] | [_, "outdated", "--verbose"] => {
+            u.codice == Some(0) || u.err.trim().is_empty()
+        }
+        ["pacman", "-Qu"] => matches!(u.codice, Some(0 | 1)) || u.err.trim().is_empty(),
         _ => true,
     };
     if bene {

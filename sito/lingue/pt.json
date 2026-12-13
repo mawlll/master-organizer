@@ -316,6 +316,10 @@
   "don_copiato": "Copiado"
  },
  "novita": {
+  "0.18.1": [
+   "A cada arranque verifica se há uma versão nova e pergunta logo se a deve instalar.",
+   "Correções: Duplicados com várias versões comprimidas, as pastas que já estavam vazias ficam no seu lugar, os ficheiros sãos com a extensão errada já não são marcados como danificados, o botão Parar aparece apenas onde para de facto."
+  ],
   "0.18.0": [
    "Ficheiros idênticos: se o mesmo ficheiro já estiver no destino, o Master Organizer pergunta se deve substituir ou manter ambos; a cópia substituída vai para a Reciclagem.",
    "Vigiar: várias pastas ao mesmo tempo; os ficheiros em espera continuam na lista mesmo depois de parar e reiniciar; os ficheiros vazios (transferências ainda não iniciadas) não contam.",
@@ -493,7 +497,7 @@
     [
      "O programa funciona no seu computador: sem conta, sem telemetria, nada é enviado ao responsável. Os registos para anular e as definições (incluindo a sua chave do TMDB) ficam na sua pasta de utilizador. Só se liga à internet nestes casos:",
      [
-      "aviso de versão nova: no máximo uma vez por dia o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
+      "aviso de versão nova: a cada arranque o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
       "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP;",
       "secção PDF pesquisáveis, à primeira vez que usa um idioma: o ficheiro do idioma transfere-se do GitHub (GitHub, Inc.), que recebe o seu endereço IP. Os documentos leem-se no seu computador e não são enviados para lado nenhum;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (ou a pasta definida por XDG_DATA_HOME)."
      ],
-     "Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, dnf, zypper, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, no máximo uma vez por dia, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.",
+     "Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, dnf, zypper, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, a cada arranque, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.",
      "Sempre e só a seu pedido vão também para a rede o teste de velocidade (speed.cloudflare.com), os ficheiros de idioma dos PDF pesquisáveis (GitHub) e a pesquisa de ano e capa da Biblioteca de música (MusicBrainz e Cover Art Archive): recebem o seu endereço IP.",
      "Quando sai uma versão nova, aparece um botão “Versão … disponível” na barra inferior. Se esta instalação sabe atualizar-se sozinha (instalador ou ficheiro único do Windows, AppImage, ficheiro único do Linux, pacote .deb, Arch ou .rpm, app do Mac), o programa pergunta “Transferir e instalar agora?”: com “Sim” transfere o ficheiro deste site, verifica a impressão digital SHA-256 e a assinatura digital (Ed25519, com a chave pública incluída no programa) e, se alguma não coincidir, apaga-o e não o abre. Depois instala: o instalador do Windows fecha-se e volta a abrir-se sozinho, o ficheiro único e o AppImage são substituídos, os pacotes Linux pedem a palavra-passe ao sistema (pkexec), a app do Mac é substituída em Aplicações. Dentro do Docker não há atualização: transfere-se a imagem nova. Onde não está prevista, mostra a impressão digital SHA-256 e abre a página de transferência.",
      "O Master Organizer é software livre (GPL-3.0-or-later), fornecido tal como está e sem garantia. Mantenha uma cópia de segurança dos ficheiros importantes, verifique a pré-visualização e use-o só em ficheiros que tem o direito de gerir."

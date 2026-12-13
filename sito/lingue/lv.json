@@ -316,6 +316,10 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
+  "0.18.1": [
+   "Katrā palaišanas reizē pārbauda, vai ir jauna versija, un uzreiz jautā, vai to instalēt.",
+   "Labojumi: Dublikāti ar vairākām saspiestām versijām, mapes, kas jau iepriekš bija tukšas, paliek savā vietā, veseli faili ar nepareizu paplašinājumu vairs netiek atzīmēti kā bojāti, poga Apturēt redzama tikai tur, kur tā patiešām aptur."
+  ],
   "0.18.0": [
    "Identiski faili: ja tāds pats fails jau ir mērķī, Master Organizer jautā, vai to aizstāt vai paturēt abus; aizstātā kopija nonāk Atkritnē.",
    "Uzraudzība: vairākas mapes vienlaikus; gaidošie faili paliek sarakstā arī pēc apturēšanas un atkārtotas palaišanas; tukši faili (vēl nesāktas lejupielādes) netiek skaitīti.",
@@ -493,7 +497,7 @@
     [
      "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
      [
-      "paziņojums par jaunu versiju: ne biežāk kā reizi dienā programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
+      "paziņojums par jaunu versiju: katrā palaišanas reizē programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
       "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
      ],
-     "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, dnf, zypper, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, ne biežāk kā reizi dienā, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
+     "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, dnf, zypper, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, katrā palaišanas reizē, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
      "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi.",
      "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Ja šī instalācija prot atjaunināties pati (Windows instalētājs vai viens fails, AppImage, Linux viens fails, pakotne .deb, Arch vai .rpm, Mac lietotne), programma jautā „Lejupielādēt un instalēt tagad?”: ar „Jā” tā lejupielādē failu no šīs vietnes, pārbauda SHA-256 kontrolsummu un digitālo parakstu (Ed25519, ar programmā ierakstīto publisko atslēgu) un, ja kaut kas nesakrīt, izdzēš failu un nekad to neatver. Pēc tam instalē: Windows instalētājs pats aizveras un atkal atveras, viens fails un AppImage tiek aizstāti, Linux pakotnes prasa sistēmai paroli (pkexec), Mac lietotne tiek aizstāta mapē Applications. Docker iekšienē atjauninājuma nav: tiek lejupielādēts jaunais attēls. Kur tas nav paredzēts, tā parāda SHA-256 kontrolsummu un atver lejupielādes lapu.",
      "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."

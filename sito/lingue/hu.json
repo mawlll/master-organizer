@@ -316,6 +316,10 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
+  "0.18.1": [
+   "Minden indításkor ellenőrzi, van-e új verzió, és azonnal megkérdezi, telepítse-e.",
+   "Javítások: Duplikátumok több tömörített változattal, a már korábban üres mappák a helyükön maradnak, a hibás kiterjesztésű ép fájlokat többé nem jelöli sérültnek, a Leállítás gomb csak ott jelenik meg, ahol valóban leállít."
+  ],
   "0.18.0": [
    "Azonos fájlok: ha ugyanaz a fájl már a célhelyen van, a Master Organizer megkérdezi, lecserélje-e vagy mindkettőt megtartsa; a lecserélt példány a Lomtárba kerül.",
    "Figyelés: egyszerre több mappa; a várakozó fájlok leállítás és újraindítás után is a listában maradnak; az üres fájlok (még el nem indult letöltések) nem számítanak.",
@@ -493,7 +497,7 @@
     [
      "A program a te számítógépeden dolgozik: nincs fiók, nincs telemetria, semmit nem küld az adatkezelőnek. A visszavonási naplók és a beállítások (a TMDB-kulcsodat is beleértve) a felhasználói mappádban maradnak. Csak ezekben az esetekben csatlakozik az internetre:",
      [
-      "új verzió értesítése: naponta legfeljebb egyszer a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
+      "új verzió értesítése: minden indításkor a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
       "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet;",
       "Kereshető PDF-ek rész, amikor először használsz egy nyelvet: a nyelvi fájl a GitHubról (GitHub, Inc.) töltődik le, amely megkapja az IP-címedet. A dokumentumokat a számítógéped olvassa be, és nem küldi el sehová;",
@@ -1068,7 +1072,7 @@
       "macOS: ~/Library/Application Support/organizer;",
       "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
      ],
-     "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
+     "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától minden indításkor beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
      "Mindig és csak a kérésedre kerül az internetre a sebességteszt (speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.",
      "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.",
      "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."

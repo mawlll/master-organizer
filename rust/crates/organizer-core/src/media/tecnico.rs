@@ -192,7 +192,8 @@ fn scatole(b: &[u8]) -> Vec<([u8; 4], &[u8])> {
         } else if lung == 0 {
             lung = b.len() - i;
         }
-        if lung < testa || i + lung > b.len() {
+        // una lunghezza enorme (file rovinato) non deve far fare il giro al conto
+        if lung < testa || lung > b.len() - i {
             break;
         }
         out.push((tipo, &b[i + testa..i + lung]));
@@ -224,7 +225,8 @@ fn mp4(f: &mut File) -> io::Result<(u64, Vec<Traccia>)> {
         } else if lung == 0 {
             lung = fine - pos;
         }
-        if lung < testa {
+        // una lunghezza oltre la fine del file (rovinato): senza questo il conto fa il giro
+        if lung < testa || lung > fine - pos {
             break;
         }
         if h.get(4..8) == Some(b"moov") {

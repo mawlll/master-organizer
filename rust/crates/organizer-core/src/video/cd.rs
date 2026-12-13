@@ -76,7 +76,9 @@ pub fn comando_importa(cyanrip: &Path, unita: &str, f: Formato, in_rete: bool) -
 /// La percentuale in una riga di cyanrip («... 45.12%»), se c'e'.
 pub fn percento(riga: &str) -> Option<f64> {
     let fine = riga.rfind('%')?;
-    let inizio = riga[..fine].rfind(|c: char| !(c.is_ascii_digit() || c == '.')).map_or(0, |i| i + 1);
+    // il carattere prima delle cifre puo' essere di piu' byte (un titolo non latino)
+    let prima = riga[..fine].char_indices().rev().find(|(_, c)| !(c.is_ascii_digit() || *c == '.'));
+    let inizio = prima.map_or(0, |(i, c)| i + c.len_utf8());
     riga[inizio..fine].parse::<f64>().ok().filter(|p| (0.0..=100.0).contains(p)).map(|p| p / 100.0)
 }
 

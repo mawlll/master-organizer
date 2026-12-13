@@ -317,3 +317,24 @@ fn solo_cloud_non_si_controlla_e_si_conta() {
     p.innesta("nuvola.saltare", false);
     assert_eq!(controlla_tutti(&p.d, true, &[] as &[&str], false, None, None).len(), 2);
 }
+
+// estensione sbagliata su un file sano di un formato che qui non si controlla: mai «rotto»
+#[test]
+fn altro_formato_con_estensione_sbagliata_non_e_rotto() {
+    let p = Prova::nuova();
+    let mut heic = vec![0, 0, 0, 24];
+    heic.extend_from_slice(b"ftypheic");
+    heic.extend_from_slice(&[7u8; 200]);
+    let mut rar = b"Rar!\x1a\x07\x01\x00".to_vec();
+    rar.extend_from_slice(&[9u8; 200]);
+    for (rel, dati) in [("foto.jpg", heic), ("archivio.zip", rar)] {
+        let f = p.file_byte(rel, &dati);
+        assert_eq!(controlla(&f, false), None, "{rel}");
+        assert_eq!(controlla(&f, true), None, "{rel} a fondo");
+    }
+    // spazzatura vera resta «rotta»
+    let f = p.file_byte("rumore.jpg", &[0x55u8; 300]);
+    assert!(controlla(&f, false).is_some());
+    let f = p.file_byte("rumore.zip", &[0x55u8; 300]);
+    assert!(controlla(&f, false).is_some());
+}
