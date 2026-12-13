@@ -438,6 +438,31 @@ fn dischi_info_cd_e_masterizza() {
     aspetta(&mut h);
     let righe: Vec<String> = sezione(&mut h).tab.righe.iter().map(|r| r.ogg.file_name().unwrap().to_string_lossy().into_owned()).collect();
     assert_eq!(righe, ["VTS_01_1.VOB"]);
+    // dal Blu-ray: i titoli (le playlist), il film per primo e il solo spuntato
+    let mpls = |flusso: &str, secondi: u32| {
+        let mut b = b"MPLS0200".to_vec();
+        b.extend_from_slice(&40u32.to_be_bytes());
+        b.extend_from_slice(&[0u8; 34]);
+        b.extend_from_slice(&[0, 1, 0, 0, 0, 20]);
+        b.extend_from_slice(flusso.as_bytes());
+        b.extend_from_slice(b"M2TS\x00\x01\x00\x00\x00\x00\x00");
+        b.extend_from_slice(&(secondi * 45000).to_be_bytes());
+        b
+    };
+    for n in ["00001", "00002", "00003"] {
+        p.file(&format!("bd/Film/BDMV/STREAM/{n}.m2ts"), "x");
+    }
+    p.file_byte("bd/Film/BDMV/PLAYLIST/00010.mpls", &mpls("00002", 120));
+    p.file_byte("bd/Film/BDMV/PLAYLIST/00800.mpls", &mpls("00001", 6000));
+    sezione(&mut h).campi.metti_testo("cartella", &p.d.join("bd").display().to_string());
+    premi(&mut h, &t("Avvia ricerca"));
+    aspetta(&mut h);
+    let righe: Vec<(String, bool)> =
+        sezione(&mut h).tab.righe.iter().map(|r| (r.ogg.file_name().unwrap().to_string_lossy().into_owned(), r.attivo)).collect();
+    assert_eq!(righe, [("00800.mpls".to_string(), true), ("00010.mpls".to_string(), false)]);
+    sezione(&mut h).campi.metti_testo("cartella", &p.d.join("d").display().to_string());
+    premi(&mut h, &t("Avvia ricerca"));
+    aspetta(&mut h);
     // Info del titolo
     sezione(&mut h).tab.seleziona(0);
     premi(&mut h, &t("Info"));

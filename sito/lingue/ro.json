@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray într-un singur fișier: filmul este recunoscut după lista de redare a discului și convertit în întregime, cu capitole, toate pistele audio și limbile; în MKV și subtitrările. Materialele suplimentare se aleg manual.",
    "La fiecare pornire verifică dacă există o versiune nouă și întreabă imediat dacă să o instaleze.",
    "Corecturi: Duplicate cu mai multe versiuni comprimate, dosarele care erau deja goale rămân la locul lor, fișierele sănătoase cu extensia greșită nu mai sunt marcate ca deteriorate, butonul Oprește apare doar acolo unde oprește cu adevărat."
   ],

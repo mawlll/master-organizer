@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray do jedného súboru: film sa rozpozná podľa playlistu disku a prevedie sa celý, s kapitolami, všetkými zvukovými stopami a jazykmi; v MKV aj s titulkami. Bonusy sa vyberajú ručne.",
    "Pri každom spustení skontroluje, či existuje nová verzia, a hneď sa opýta, či ju nainštalovať.",
    "Opravy: Duplikáty s viacerými komprimovanými verziami, priečinky, ktoré boli prázdne už predtým, zostávajú na mieste, zdravé súbory s nesprávnou príponou už nie sú označené ako poškodené, tlačidlo Zastaviť sa zobrazuje len tam, kde naozaj zastaví."
   ],

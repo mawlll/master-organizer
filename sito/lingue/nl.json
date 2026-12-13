@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray naar één bestand: de film wordt herkend aan de afspeellijst van de schijf en in zijn geheel omgezet, met hoofdstukken, alle audiosporen en talen; in MKV ook de ondertitels. Extra's kies je met de hand.",
    "Bij elke start controleert het programma of er een nieuwe versie is en vraagt het meteen of die geïnstalleerd moet worden.",
    "Correcties: Duplicaten met meerdere gecomprimeerde versies, mappen die al leeg waren blijven staan, gezonde bestanden met de verkeerde extensie worden niet meer als beschadigd gemarkeerd, de knop Stoppen verschijnt alleen waar hij echt stopt."
   ],

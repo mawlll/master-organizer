@@ -368,29 +368,25 @@ impl Video {
         let sotto = self.campi.spunta("sotto");
         let (audio, dai_video) = (self.audio, self.audio && self.campi.spunta("dai_video"));
         let nome = if audio { t("Ricerca dell'audio") } else { t("Ricerca dei video") };
-        f.in_fondo::<Video, Vec<(PathBuf, u64)>>(
+        f.in_fondo::<Video, Vec<disco::Voce>>(
             &nome,
-            false,
-            move |_, _| {
+            true,
+            move |ferma, _| {
                 let mut file = if audio { video::elenca_audio(&c, sotto) } else { video::elenca(&c, sotto) };
                 if dai_video {
                     file.extend(video::elenca(&c, sotto));
                     file.sort();
                 }
-                // dei dischi un titolo per DVD e solo i flussi veri del Blu-ray
-                let file = disco::raggruppa(file);
-                Ok(file
-                    .into_iter()
-                    .map(|v| {
-                        let n = std::fs::metadata(&v).map(|m| m.len()).unwrap_or(0);
-                        (v, n)
-                    })
-                    .collect())
+                // dei dischi i titoli, non i pezzi
+                Ok(disco::raggruppa(file, ferma))
             },
             |s, trovati, f| {
                 s.tab.svuota(f, s.campi.firma());
-                for (v, n) in &trovati {
-                    s.tab.aggiungi(v.clone(), vec![v.display().to_string(), misura(*n as f64), String::new()], Come::default());
+                for v in &trovati {
+                    // del Blu-ray parte spuntato solo il film: gli extra si scelgono a mano
+                    let come = Come::default().attivo(!v.extra);
+                    let valori = vec![v.file.display().to_string(), misura(v.byte as f64), String::new()];
+                    s.tab.aggiungi(v.file.clone(), valori, come);
                 }
                 let n = trovati.len();
                 f.stato(if s.audio { tf("{0} file trovati.", &[&n]) } else { tf("{0} video trovati.", &[&n]) });
@@ -680,6 +676,8 @@ impl Video {
             &t("Anteprima"),
             false,
             move |_, _| {
+                // un titolo di disco si guarda dai suoi flussi, non dalla playlist
+                let file = PathBuf::from(disco::ingresso(&file));
                 Ok(anteprima::png(&ffmpeg, ffprobe.as_deref(), &file).and_then(|png| {
                     let img = image::load_from_memory_with_format(&png, image::ImageFormat::Png).ok()?;
                     // una texture enorme farebbe cadere il disegno: si riduce prima
@@ -697,6 +695,8 @@ impl Video {
     /// «Apri»: il file scelto nel lettore predefinito del sistema.
     pub fn apri_scelto(&mut self, f: &mut Finestra) {
         let Some(file) = self.file_scelto(f) else { return };
+        // di un titolo di disco si apre il primo flusso: la playlist i lettori non la aprono tutti
+        let file = disco::parti(&file).into_iter().next().unwrap_or(file);
         if let Err(e) = processo::apri(&file) {
             f.attenzione(&t(self.nome()), tf("Non riesco ad aprire {0}: {1}", &[&file.display(), &e]));
         }
@@ -855,7 +855,12 @@ impl Video {
         f.in_fondo::<Video, Result<String, String>>(
             &t("Info"),
             false,
-            move |_, _| Ok(info::leggi_file(&ffprobe, &disco::ingresso(&file)).map(|i| info::rapporto(&i))),
+            move |_, _| {
+                Ok(info::leggi_file(&ffprobe, &disco::ingresso(&file)).map(|mut i| {
+                    i.durata = disco::durata_unita(&file).or(i.durata);
+                    info::rapporto(&i)
+                }))
+            },
             move |s, esito, f| match esito {
                 Ok(testo) => s.info = Some((nome, testo)),
                 Err(e) => f.attenzione(&t("Info"), e),

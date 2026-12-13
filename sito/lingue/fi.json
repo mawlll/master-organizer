@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray yhdeksi tiedostoksi: elokuva tunnistetaan levyn soittolistasta ja muunnetaan kokonaan, mukana kappaleet, kaikki ääniraidat ja kielet; MKV:ssä myös tekstitykset. Lisämateriaalit valitaan käsin.",
    "Jokaisella käynnistyksellä ohjelma tarkistaa, onko uusi versio saatavilla, ja kysyy heti, asennetaanko se.",
    "Korjaukset: Kaksoiskappaleet, joilla on useita pakattuja versioita, jo ennestään tyhjät kansiot jätetään paikoilleen, ehjiä tiedostoja, joilla on väärä tiedostopääte, ei enää merkitä rikkinäisiksi, Pysäytä-painike näkyy vain siellä, missä se todella pysäyttää."
   ],

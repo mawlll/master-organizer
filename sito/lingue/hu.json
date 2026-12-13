@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray egyetlen fájlba: a filmet a lemez lejátszási listája alapján ismeri fel, és egészben alakítja át, fejezetekkel, minden hangsávval és nyelvvel; MKV-ban a feliratokkal is. Az extrákat kézzel kell kiválasztani.",
    "Minden indításkor ellenőrzi, van-e új verzió, és azonnal megkérdezi, telepítse-e.",
    "Javítások: Duplikátumok több tömörített változattal, a már korábban üres mappák a helyükön maradnak, a hibás kiterjesztésű ép fájlokat többé nem jelöli sérültnek, a Leállítás gomb csak ott jelenik meg, ahol valóban leállít."
   ],

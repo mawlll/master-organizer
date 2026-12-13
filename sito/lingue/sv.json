@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray till en enda fil: filmen känns igen via skivans spellista och konverteras i sin helhet, med kapitel, alla ljudspår och språk; i MKV även undertexterna. Extramaterial väljs för hand.",
    "Vid varje start kontrollerar programmet om det finns en ny version och frågar direkt om den ska installeras.",
    "Rättningar: Dubbletter med flera komprimerade versioner, mappar som redan var tomma lämnas kvar, friska filer med fel filändelse markeras inte längre som trasiga, knappen Stoppa visas bara där den verkligen stoppar."
   ],

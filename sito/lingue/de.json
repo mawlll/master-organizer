@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray in eine einzige Datei: Der Film wird über die Wiedergabeliste der Disc erkannt und vollständig umgewandelt, mit Kapiteln, allen Tonspuren und Sprachen; in MKV auch mit den Untertiteln. Extras wählt man von Hand.",
    "Bei jedem Start wird geprüft, ob es eine neue Version gibt, und sofort gefragt, ob sie installiert werden soll.",
    "Korrekturen: Duplikate mit mehreren komprimierten Fassungen, bereits vorher leere Ordner bleiben an ihrem Platz, intakte Dateien mit falscher Endung werden nicht mehr als defekt markiert, die Schaltfläche Stopp erscheint nur dort, wo sie wirklich stoppt."
   ],

@@ -14,6 +14,11 @@ fn dopo<'a>(a: &'a [String], chiave: &str) -> Option<&'a str> {
     a.iter().position(|x| x == chiave).and_then(|i| a.get(i + 1)).map(String::as_str)
 }
 
+/// I soli file di [`disco::raggruppa`].
+fn file_di(lista: Vec<PathBuf>) -> Vec<PathBuf> {
+    disco::raggruppa(lista, &Ferma::nuovo()).into_iter().map(|v| v.file).collect()
+}
+
 fn grande(p: &Path) {
     std::fs::create_dir_all(p.parent().unwrap()).unwrap();
     std::fs::File::create(p).unwrap().set_len(disco::M2TS_MINIMO + 1).unwrap();
@@ -28,7 +33,7 @@ fn dvd_e_blu_ray_come_sorgente() {
     }
     let mut lista = elenca(&p.d, true);
     lista.sort();
-    let titoli = disco::raggruppa(lista);
+    let titoli = file_di(lista);
     let nomi: Vec<String> = titoli.iter().map(|t| t.file_name().unwrap().to_string_lossy().into_owned()).collect();
     assert_eq!(nomi, ["VTS_01_1.VOB", "VTS_02_1.VOB"]);
     let primo = ts.join("VTS_01_1.VOB");
@@ -46,7 +51,7 @@ fn dvd_e_blu_ray_come_sorgente() {
     let st = p.d.join("Serie").join("BDMV").join("STREAM");
     grande(&st.join("00001.m2ts"));
     p.file("Serie/BDMV/STREAM/00002.m2ts", "menu");
-    let flussi = disco::raggruppa(vec![st.join("00001.m2ts"), st.join("00002.m2ts"), p.d.join("altro.mp4")]);
+    let flussi = file_di(vec![st.join("00001.m2ts"), st.join("00002.m2ts"), p.d.join("altro.mp4")]);
     assert_eq!(flussi, [st.join("00001.m2ts"), p.d.join("altro.mp4")]);
     assert_eq!(disco::nome_uscita(&st.join("00001.m2ts")), "Serie - 00001");
     assert!(!disco::protetto(&st.join("00001.m2ts")));
@@ -498,7 +503,7 @@ fn videocamera_hdr_e_senza_ffprobe() {
     let p = Prova::nuova();
     // le clip corte della videocamera restano (non sono menu)
     let clip = p.file("Cam/PRIVATE/AVCHD/BDMV/STREAM/00000.MTS", "corta");
-    assert_eq!(disco::raggruppa(vec![clip.clone()]), [clip]);
+    assert_eq!(file_di(vec![clip.clone()]), [clip]);
     // HDR rifiutato prima di codificare; senza ffprobe niente disco
     let hdr = PROBE.replace("\"pix_fmt\":\"yuv420p\"", "\"pix_fmt\":\"yuv420p10le\",\"color_transfer\":\"smpte2084\"");
     let probe: EseguiFinto = Arc::new(move |_, _| Ok(Uscita { codice: Some(0), out: hdr.clone(), err: String::new() }));
@@ -513,4 +518,235 @@ fn videocamera_hdr_e_senza_ffprobe() {
     let e = converti(&Programmi { ffprobe: None, ..pr }, &film, None, &o, &Ferma::nuovo(), &|_| {}).unwrap_err();
     assert!(e.contains("ffprobe"), "{e}");
     assert_eq!(p.nomi(None), ["f.mkv"]);
+}
+
+/// Dal vero: i titoli di un Blu-ray sul disco. `ORGANIZER_PROVA_BDMV` = la cartella `BDMV`.
+#[test]
+#[ignore = "serve un Blu-ray vero: ORGANIZER_PROVA_BDMV=<cartella BDMV>"]
+fn dal_vero_titoli_blu_ray() {
+    let Some(bdmv) = crate::ambiente::variabile("ORGANIZER_PROVA_BDMV") else { return };
+    let titoli = disco::titoli(Path::new(&bdmv));
+    assert!(!titoli.is_empty());
+    let film = disco::principale(&titoli).unwrap();
+    for t in &titoli {
+        let nomi: Vec<String> = t.flussi.iter().map(|f| crate::base::nome(f)).collect();
+        println!(
+            "{} {:>8.1} s {:>7.2} GB {}{}",
+            crate::base::nome(&t.playlist),
+            t.secondi,
+            disco::peso(&t.playlist) as f64 / 1e9,
+            nomi.join("+"),
+            if t == film { "  <- film" } else { "" }
+        );
+    }
+    println!("ingresso: {}", disco::ingresso(&film.playlist));
+    println!("capitoli {}: {:?}", film.capitoli.len(), film.capitoli.iter().map(|c| c.round() as u64).collect::<Vec<_>>());
+    println!("lingue: {:?}", film.lingue.iter().map(|(p, l)| format!("{p:#x}={l}")).collect::<Vec<_>>());
+}
+
+/// Una playlist finta: per ogni pezzo (numero del flusso, secondi).
+fn mpls(pezzi: &[(&str, u32)]) -> Vec<u8> {
+    mpls_con(pezzi, &[])
+}
+
+/// Come [`mpls`], coi segni dei capitoli: (pezzo, secondi dall'inizio del pezzo).
+fn mpls_con(pezzi: &[(&str, u32)], segni: &[(u16, u32)]) -> Vec<u8> {
+    let mut b = b"MPLS0200".to_vec();
+    b.extend_from_slice(&40u32.to_be_bytes()); // dove comincia l'elenco
+    b.extend_from_slice(&[0u8; 28]);
+    b.extend_from_slice(&[0u8; 6]); // lunghezza e riservati dell'elenco
+    b.extend_from_slice(&(pezzi.len() as u16).to_be_bytes());
+    b.extend_from_slice(&0u16.to_be_bytes());
+    for (id, secondi) in pezzi {
+        b.extend_from_slice(&20u16.to_be_bytes());
+        b.extend_from_slice(id.as_bytes());
+        b.extend_from_slice(b"M2TS");
+        b.extend_from_slice(&[0, 1, 0]);
+        b.extend_from_slice(&1000u32.to_be_bytes());
+        b.extend_from_slice(&(1000 + secondi * 45000).to_be_bytes());
+    }
+    let dove = (b.len() as u32).to_be_bytes();
+    b[12..16].copy_from_slice(&dove);
+    b.extend_from_slice(&[0u8; 4]);
+    b.extend_from_slice(&(segni.len() as u16).to_be_bytes());
+    for (pezzo, secondi) in segni {
+        b.extend_from_slice(&[0, 1]);
+        b.extend_from_slice(&pezzo.to_be_bytes());
+        b.extend_from_slice(&(1000 + secondi * 45000).to_be_bytes());
+        b.extend_from_slice(&[0xff, 0xff, 0, 0, 0, 0]);
+    }
+    b
+}
+
+/// Un Blu-ray finto: film in due flussi, un extra, un menu corto, un menu che gira in tondo,
+/// un doppione del film, una playlist con un flusso che manca, una rovinata.
+fn blu_ray(p: &Prova) -> PathBuf {
+    let bdmv = p.d.join("Film").join("BDMV");
+    for n in ["00001", "00002", "00003", "00004"] {
+        p.file(&format!("Film/BDMV/STREAM/{n}.m2ts"), &"x".repeat(n.parse::<usize>().unwrap() * 10));
+    }
+    for (nome, dati) in [
+        ("00000.mpls", mpls(&[("00004", 5)])),
+        ("00001.mpls", mpls(&[("00003", 300)])),
+        ("00002.mpls", mpls(&[("00004", 30), ("00004", 30), ("00004", 30)])),
+        ("00100.mpls", mpls_con(&[("00001", 3000), ("00002", 2500)], &[(0, 0), (0, 1500), (1, 0), (1, 1000), (1, 2499)])),
+        ("00101.mpls", mpls(&[("00001", 3000), ("00002", 2500)])),
+        ("00200.mpls", mpls(&[("00009", 4000)])),
+        ("00300.mpls", b"MPLS0200\xff\xff\xff\xff".to_vec()),
+        ("00301.mpls", mpls(&[("00001", 3000)])[..50].to_vec()),
+    ] {
+        p.file_byte(&format!("Film/BDMV/PLAYLIST/{nome}"), &dati);
+    }
+    bdmv
+}
+
+#[test]
+fn blu_ray_per_titoli_come_handbrake() {
+    let p = Prova::nuova();
+    let bdmv = blu_ray(&p);
+    let (pl, st) = (bdmv.join("PLAYLIST"), bdmv.join("STREAM"));
+    let titoli = disco::titoli(&bdmv);
+    let nomi: Vec<String> = titoli.iter().map(|t| crate::base::nome(&t.playlist)).collect();
+    assert_eq!(nomi, ["00001.mpls", "00100.mpls"]);
+    let film = disco::principale(&titoli).unwrap();
+    assert_eq!(film.playlist, pl.join("00100.mpls"));
+    assert_eq!(film.flussi, [st.join("00001.m2ts"), st.join("00002.m2ts")]);
+    assert!((film.secondi - 5500.0).abs() < 0.01);
+    // i capitoli contano dall'inizio del titolo (il secondo flusso comincia a 3000 s); quello
+    // attaccato alla fine non conta
+    assert_eq!(film.capitoli, [0.0, 1500.0, 3000.0, 4000.0]);
+    let meta = disco::metadati_capitoli(film);
+    assert!(meta.starts_with(";FFMETADATA1\n[CHAPTER]\nTIMEBASE=1/1000\nSTART=0\nEND=1500000\ntitle=01\n"), "{meta}");
+    assert!(meta.ends_with("START=4000000\nEND=5500000\ntitle=04\n"), "{meta}");
+    // nella lista: i titoli al posto dei flussi, il film per primo; gli altri file restano
+    let mut lista = elenca(&p.d, true);
+    lista.push(p.d.join("altro.mp4"));
+    assert_eq!(file_di(lista.clone()), [pl.join("00100.mpls"), pl.join("00001.mpls"), p.d.join("altro.mp4")]);
+    let voci = disco::raggruppa(lista.clone(), &Ferma::nuovo());
+    assert_eq!(voci.iter().map(|v| (v.byte, v.extra)).collect::<Vec<_>>(), [(30, false), (30, true), (0, false)]);
+    // un flusso grosso che nessun titolo usa non sparisce: piu' grosso del film, parte spuntato
+    grande(&st.join("00007.m2ts"));
+    lista.push(st.join("00007.m2ts"));
+    let voci = disco::raggruppa(lista, &Ferma::nuovo());
+    assert!(voci.iter().any(|v| v.file == st.join("00007.m2ts") && !v.extra));
+    // stessi flussi: resta la playlist piu' lunga (non il primo tratto per nome)
+    p.file_byte("Film/BDMV/PLAYLIST/00002.mpls", &mpls(&[("00003", 900)]));
+    let titoli = disco::titoli(&bdmv);
+    assert_eq!(titoli.iter().find(|t| t.flussi == [st.join("00003.m2ts")]).unwrap().secondi, 900.0);
+    // la durata di piu' flussi uniti viene dalla playlist
+    assert_eq!(disco::durata_unita(&pl.join("00100.mpls")), Some(5500.0));
+    assert_eq!(disco::durata_unita(&pl.join("00001.mpls")), None);
+    // il film: due flussi letti di fila; l'extra: il suo flusso
+    assert_eq!(
+        disco::ingresso(&pl.join("00100.mpls")),
+        format!("concat:{}|{}", st.join("00001.m2ts").display(), st.join("00002.m2ts").display())
+    );
+    assert_eq!(disco::ingresso(&pl.join("00001.mpls")), st.join("00003.m2ts").display().to_string());
+    assert_eq!(disco::peso(&pl.join("00100.mpls")), 30);
+    assert_eq!(disco::nome_uscita(&pl.join("00100.mpls")), "Film - 00100");
+    assert_eq!(disco::cartella_arrivo(&pl.join("00100.mpls")), p.d);
+    assert!(disco::da_disco(&pl.join("00100.mpls")));
+    std::fs::create_dir_all(p.d.join("Film").join("AACS")).unwrap();
+    assert!(disco::protetto(&pl.join("00100.mpls")));
+}
+
+#[test]
+fn titolo_blu_ray_convertito_in_un_file_solo() {
+    let p = Prova::nuova();
+    let bdmv = blu_ray(&p);
+    let visti = Arc::new(Mutex::new(Vec::<Vec<String>>::new()));
+    let v = visti.clone();
+    let righe: RigheFinto = Arc::new(move |c| {
+        v.lock().unwrap().push(c.to_vec());
+        std::fs::write(c.last().unwrap(), b"MP4").unwrap();
+        Ok((vec![], Uscita { codice: Some(0), ..Default::default() }))
+    });
+    p.innesta("processo.righe", righe);
+    // ffprobe finto: la durata, e l'elenco delle tracce quando si chiedono i numeri (PID)
+    let probe: EseguiFinto = Arc::new(|c, _| {
+        let out = if c.iter().any(|x| x == "stream=index,codec_name,codec_type,id") {
+            "0,h264,video,0x1011\n1,truehd,audio,0x1100\n2,ac3,audio,0x1100\n3,pcm_bluray,audio,0x1101\n4,hdmv_pgs_subtitle,subtitle,0x1200\n\n0,h264,video,0x1011\n1,truehd,audio,0x1100\n"
+        } else {
+            "60.0\n"
+        };
+        Ok(Uscita { codice: Some(0), out: out.into(), err: String::new() })
+    });
+    p.innesta("processo.esegui", probe);
+    let film = bdmv.join("PLAYLIST").join("00100.mpls");
+    // le lingue: per numero di traccia, nell'ordine in cui ffmpeg vede le tracce
+    let lingue = [(0x1100, "eng".to_string()), (0x1101, "ita".to_string()), (0x1200, "fra".to_string())];
+    assert_eq!(
+        tracce_del_titolo(Path::new("ffprobe"), Path::new("x.m2ts"), &lingue, false),
+        ["-metadata:s:a:0", "language=eng", "-metadata:s:a:1", "language=eng", "-metadata:s:a:2", "language=ita", "-metadata:s:s:0", "language=fra"]
+    );
+    // senza ricodificare: l'LPCM del disco diventa FLAC, il resto resta com'e'
+    let copia = tracce_del_titolo(Path::new("ffprobe"), Path::new("x.m2ts"), &lingue, true);
+    assert_eq!(dopo(&copia, "-c:a:2"), Some("flac"));
+    assert!(!copia.iter().any(|x| x == "-c:a:0" || x == "-c:a:1"));
+    let r = converti_tutti(&prog(), std::slice::from_ref(&film), None, &Opzioni::default(), true, &Ferma::nuovo(), &|_, _| {});
+    assert!(r.errori.is_empty(), "{:?}", r.errori);
+    assert_eq!(r.fatti[0].1, p.d.join("Film - 00100.mp4"));
+    let ingresso = dopo(&visti.lock().unwrap()[0], "-i").unwrap().to_string();
+    assert!(ingresso.starts_with("concat:") && ingresso.contains("00001.m2ts|") && ingresso.ends_with("00002.m2ts"), "{ingresso}");
+    // i capitoli della playlist entrano come secondo ingresso; il file provvisorio poi sparisce
+    let comando = visti.lock().unwrap()[0].clone();
+    assert_eq!(dopo(&comando, "-map_chapters"), Some("1"));
+    assert_eq!(dopo(&comando, "-f"), Some("ffmetadata"));
+    assert!(!p.nomi(None).iter().any(|n| n.contains(".orgtmp_")), "{:?}", p.nomi(None));
+    // il disco e' un insieme: niente al Cestino
+    assert_eq!(r.cestinati, 0);
+    assert!(film.exists() && bdmv.join("STREAM").join("00001.m2ts").exists());
+}
+
+/// Dal vero, scrivendo: converte in `ORGANIZER_PROVA_ARRIVO` (programmi veri, `ORG_FFMPEG`)
+/// un extra del disco `ORGANIZER_PROVA_BDMV`; un disco finto fatto coi due extra piu' corti
+/// uniti in un titolo solo con tre capitoli; il primo minuto del film con capitoli, tutte le
+/// tracce e le lingue. Tutto senza ricodificare (MKV copia).
+#[test]
+#[ignore = "serve un Blu-ray vero: ORGANIZER_PROVA_BDMV, ORGANIZER_PROVA_ARRIVO, ORG_FFMPEG"]
+fn dal_vero_blu_ray_convertito() {
+    let v = crate::ambiente::variabile;
+    let (Some(bdmv), Some(arrivo), Some(ff)) = (v("ORGANIZER_PROVA_BDMV"), v("ORGANIZER_PROVA_ARRIVO"), v("ORG_FFMPEG")) else { return };
+    let (arrivo, ff) = (PathBuf::from(arrivo), PathBuf::from(ff));
+    let probe = ff.with_file_name(if cfg!(windows) { "ffprobe.exe" } else { "ffprobe" });
+    let pr = Programmi { ffmpeg: ff.clone(), ffprobe: Some(probe.clone()), ..Default::default() };
+    let o = Opzioni { formato: Formato::MkvCopia, ..Opzioni::default() };
+    std::fs::create_dir_all(&arrivo).unwrap();
+    let titoli = disco::titoli(Path::new(&bdmv));
+    let film = disco::principale(&titoli).unwrap().clone();
+    let mut extra: Vec<&disco::Titolo> = titoli.iter().filter(|t| t.secondi >= 100.0 && **t != film).collect();
+    extra.sort_by(|a, b| a.secondi.total_cmp(&b.secondi));
+    let (primo, secondo) = (extra[0], extra[1]);
+
+    // 1) un extra vero
+    let r = converti_tutti(&pr, std::slice::from_ref(&primo.playlist), Some(&arrivo), &o, false, &Ferma::nuovo(), &|_, _| {});
+    println!("1) extra: {:?} errori {:?} durata {:?} (playlist {:.1})", r.fatti, r.errori, r.fatti.first().and_then(|f| durata(&probe, &f.1)), primo.secondi);
+
+    // 2) disco finto: due flussi veri in un titolo solo
+    let finto = arrivo.join("Disco finto").join("BDMV");
+    std::fs::create_dir_all(finto.join("STREAM")).unwrap();
+    std::fs::create_dir_all(finto.join("PLAYLIST")).unwrap();
+    for (t, nome) in [(primo, "00001.m2ts"), (secondo, "00002.m2ts")] {
+        std::fs::copy(&t.flussi[0], finto.join("STREAM").join(nome)).unwrap();
+    }
+    let (s1, s2) = (primo.secondi.floor() as u32, secondo.secondi.floor() as u32);
+    let lista = mpls_con(&[("00001", s1), ("00002", s2)], &[(0, 0), (1, 0), (1, s2 / 2)]);
+    std::fs::write(finto.join("PLAYLIST").join("00001.mpls"), lista).unwrap();
+    let titolo = finto.join("PLAYLIST").join("00001.mpls");
+    let r = converti_tutti(&pr, std::slice::from_ref(&titolo), Some(&arrivo), &o, false, &Ferma::nuovo(), &|_, _| {});
+    println!("2) unito: {:?} errori {:?} durata {:?} (attesa {})", r.fatti, r.errori, r.fatti.first().and_then(|f| durata(&probe, &f.1)), s1 + s2);
+    std::fs::remove_dir_all(arrivo.join("Disco finto")).unwrap();
+
+    // 3) il primo minuto del film, con gli argomenti di Organizer
+    let entrata = disco::ingresso(&film.playlist);
+    let meta = arrivo.join("capitoli.txt");
+    std::fs::write(&meta, disco::metadati_capitoli(&film)).unwrap();
+    let x = Extra { capitoli: Some(meta.clone()), lingue: tracce_del_titolo(&probe, Path::new(&entrata), &film.lingue, true), ..Extra::default() };
+    let uscita = arrivo.join("film - primo minuto.mkv");
+    let mut a = argomenti_con(Path::new(&entrata), &uscita, &o, &x);
+    let fine = a.len() - 1;
+    a.splice(fine..fine, ["-t".to_string(), "60".to_string()]);
+    let esito = std::process::Command::new(&ff).args(&a).output().unwrap();
+    println!("3) film: {} {}", esito.status, String::from_utf8_lossy(&esito.stderr).lines().take(5).collect::<Vec<_>>().join(" | "));
+    std::fs::remove_file(&meta).unwrap();
 }

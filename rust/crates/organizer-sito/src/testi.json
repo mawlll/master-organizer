@@ -37,10 +37,12 @@
    "versione": "0.18.1",
    "data": "2026-12-13",
    "it": [
+    "Blu-ray in un file solo: il film si riconosce dalla playlist del disco e si converte intero, con capitoli, tutte le tracce audio e le lingue; in MKV anche i sottotitoli. Gli extra si scelgono a mano.",
     "A ogni avvio controlla se c'è una versione nuova e chiede subito se installarla.",
     "Correzioni: Duplicati con più versioni compresse, cartelle già vuote lasciate al loro posto, file sani con l'estensione sbagliata non più segnati come rotti, pulsante Ferma solo dove ferma davvero."
    ],
    "en": [
+    "Blu-ray to a single file: the film is found from the disc playlist and converted whole, with chapters, all audio tracks and languages; in MKV also the subtitles. Extras are chosen by hand.",
     "At every start it checks for a new version and asks right away whether to install it.",
     "Fixes: Duplicates with several compressed versions, folders that were already empty are left in place, healthy files with the wrong extension are no longer marked as broken, the Stop button appears only where it really stops."
    ]

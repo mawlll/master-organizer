@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray u jednu datoteku: film se prepoznaje po popisu za reprodukciju s diska i pretvara cijeli, s poglavljima, svim zvučnim zapisima i jezicima; u MKV-u i s titlovima. Dodaci se biraju ručno.",
    "Pri svakom pokretanju provjerava postoji li nova verzija i odmah pita treba li je instalirati.",
    "Ispravci: Duplikati s više komprimiranih verzija, mape koje su već bile prazne ostaju na svom mjestu, ispravne datoteke s pogrešnim nastavkom više se ne označavaju kao oštećene, gumb Zaustavi prikazuje se samo ondje gdje doista zaustavlja."
   ],

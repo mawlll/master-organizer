@@ -278,6 +278,10 @@ pub struct Extra {
     pub audio: Option<u32>,
     /// H.264 in due passaggi: (1 o 2, file del registro del primo passaggio)
     pub passo: Option<(u8, PathBuf)>,
+    /// titolo di un Blu-ray: il file coi capitoli della playlist (metadati di ffmpeg)
+    pub capitoli: Option<PathBuf>,
+    /// titolo di un Blu-ray: gli argomenti per la lingua di audio e sottotitoli (e l'audio LPCM)
+    pub lingue: Vec<String>,
 }
 
 fn s(v: &[&str]) -> Vec<String> {
@@ -386,6 +390,11 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
     }
     a.push("-i".to_string());
     a.push(entrata.display().to_string());
+    if let Some(c) = &x.capitoli {
+        // secondo ingresso: solo i capitoli (i flussi del disco non li hanno, stanno nella playlist)
+        a.extend(s(&["-f", "ffmetadata", "-i"]));
+        a.push(c.display().to_string());
+    }
     let tre = |v: [&'static str; 3]| v.get(q).copied().unwrap_or(v[1]);
     // il bitrate audio della qualita', o quello calcolato dalla dimensione massima
     let ba = |v: [&'static str; 3]| x.audio.map_or_else(|| tre(v).to_string(), |k| format!("{k}k"));
@@ -478,8 +487,79 @@ pub fn argomenti_con(entrata: &Path, uscita: &Path, o: &Opzioni, x: &Extra) -> V
         a.extend(s(&["-an", "-f", "null", if crate::ambiente::windows() { "NUL" } else { "/dev/null" }]));
         return a;
     }
+    if x.capitoli.is_some() {
+        a.extend(s(&["-map_chapters", "1"]));
+    }
+    let con_sottotitoli = matches!(o.formato, Formato::MkvH264 | Formato::MkvCopia);
+    if !o.formato.solo_audio() {
+        // le lingue dei sottotitoli solo dove i sottotitoli passano (MKV)
+        a.extend(x.lingue.chunks(2).filter(|c| con_sottotitoli || !c[0].starts_with("-metadata:s:s:")).flatten().cloned());
+    }
     a.push(uscita.display().to_string());
     a
+}
+
+/// Per un titolo di Blu-ray gli argomenti che scrivono la lingua di ogni traccia audio e di
+/// ogni sottotitolo (`-metadata:s:a:N language=xxx`): i flussi del disco non la portano, sta
+/// nella playlist per numero di traccia (PID). ffprobe dice in che ordine ffmpeg vede le tracce.
+/// `copia`: l'audio LPCM del disco non entra nel Matroska com'e', diventa FLAC (senza perdita).
+fn tracce_del_titolo(ffprobe: &Path, entrata: &Path, lingue: &[(u16, String)], copia: bool) -> Vec<String> {
+    let comando = [
+        ffprobe.display().to_string(),
+        "-v".to_string(),
+        "error".to_string(),
+        "-show_entries".to_string(),
+        "stream=index,codec_name,codec_type,id".to_string(),
+        "-of".to_string(),
+        "csv=p=0".to_string(),
+        entrata.display().to_string(),
+    ];
+    let Ok(u) = processo::esegui_con(&comando, &processo::Opzioni { attesa: Some(Duration::from_secs(120)), ..Default::default() })
+    else {
+        return Vec::new();
+    };
+    let (mut audio, mut sotto) = (0usize, 0usize);
+    let mut a = Vec::new();
+    let mut visti = std::collections::HashSet::new();
+    for riga in u.out.lines() {
+        let campi: Vec<&str> = riga.trim().split(',').collect();
+        // dei flussi MPEG ffprobe elenca le tracce due volte (nel programma e fuori)
+        if !campi.first().is_some_and(|n| visti.insert(*n)) {
+            continue;
+        }
+        let (Some(tipo), Some(pid)) = (
+            campi.iter().find(|c| matches!(**c, "audio" | "subtitle" | "video" | "data")),
+            campi.iter().find_map(|c| u16::from_str_radix(c.strip_prefix("0x")?, 16).ok()),
+        ) else {
+            continue;
+        };
+        let (lettera, n) = match *tipo {
+            "audio" => ('a', &mut audio),
+            "subtitle" => ('s', &mut sotto),
+            _ => continue,
+        };
+        if let Some((_, lingua)) = lingue.iter().find(|(p, _)| *p == pid) {
+            a.push(format!("-metadata:s:{lettera}:{n}"));
+            a.push(format!("language={lingua}"));
+        }
+        if copia && lettera == 'a' && campi.contains(&"pcm_bluray") {
+            a.push(format!("-c:a:{n}"));
+            a.push("flac".to_string());
+        }
+        *n += 1;
+    }
+    a
+}
+
+/// Toglie il file dei capitoli quando la conversione finisce, comunque finisca.
+struct Provvisorio(Option<PathBuf>);
+
+impl Drop for Provvisorio {
+    fn drop(&mut self) {
+        if let Some(p) = &self.0 {
+            let _ = fs::remove_file(p);
+        }
+    }
 }
 
 /// Il bitrate (kbit/s) per stare in `percento` dell'originale di `byte` lungo `secondi`, con un
@@ -606,7 +686,10 @@ pub fn tracce_audio(ffprobe: &Path, file: &Path) -> Option<usize> {
     ];
     let u = processo::esegui_con(&comando, &processo::Opzioni { attesa: Some(Duration::from_secs(60)), ..Default::default() })
         .ok()?;
-    u.riuscito().then(|| u.out.lines().filter(|r| !r.trim().is_empty()).count())
+    // dei flussi MPEG (m2ts, ts) ffprobe elenca le tracce due volte: contano i numeri diversi
+    let numeri: std::collections::HashSet<&str> =
+        u.out.lines().map(|r| r.trim().trim_end_matches(',')).filter(|r| !r.is_empty()).collect();
+    u.riuscito().then_some(numeri.len())
 }
 
 /// Converte un video. `parte(0..=1)` durante il lavoro (se la durata si sa). Ok = il file
@@ -698,7 +781,7 @@ pub fn converti_con(
     }
     // un titolo DVD in piu' parti e' un ingresso `concat:` di ffmpeg
     let ingresso = disco::ingresso(originale);
-    let unito = ingresso != originale.display().to_string();
+    let unito = ingresso.starts_with("concat:");
     let entrata = Path::new(&ingresso);
     let cartella = match cartella_arrivo {
         Some(c) => c.to_path_buf(),
@@ -717,19 +800,31 @@ pub fn converti_con(
     if o.formato.solo_audio() && p.ffprobe.as_deref().and_then(|f| tracce_audio(f, entrata)) == Some(0) {
         return Err(t("il file non ha audio"));
     }
-    let durata = p.ffprobe.as_deref().and_then(|f| durata(f, entrata));
+    let durata = disco::durata_unita(originale).or_else(|| p.ffprobe.as_deref().and_then(|f| durata(f, entrata)));
     let mut esito = Esito::default();
     // la dimensione massima diventa un percento di QUESTO originale
     // un titolo DVD in piu' parti pesa quanto tutte le parti, non solo la prima
-    let peso = |p: &Path| fs::metadata(p).map(|m| m.len()).unwrap_or(0);
-    let byte_originale = match disco::parti_dvd(originale).filter(|_| unito) {
-        Some(parti) => parti.iter().map(|p| peso(p)).sum(),
-        None => peso(originale),
-    };
+    let byte_originale = disco::peso(originale);
     let limite = o.limite.filter(|_| o.formato.limite_possibile()).map(|l| l.percento(byte_originale));
     // con la dimensione massima conta la precisione: sempre il processore
     let mut x =
         Extra { scheda: scheda.filter(|_| o.formato.codec().is_some() && limite.is_none()), ..Extra::default() };
+    // titolo di un Blu-ray: capitoli e lingue stanno nella playlist, non nei flussi
+    let titolo = disco::titolo_di(originale).filter(|_| !o.formato.solo_audio() && o.formato != Formato::Gif);
+    let mut _capitoli = Provvisorio(None);
+    if let Some(tit) = &titolo {
+        if !tit.capitoli.is_empty() {
+            let file = nome_provvisorio(&cartella, ".txt");
+            // prima di scrivere: anche un file rimasto a meta' (disco pieno) va tolto
+            _capitoli = Provvisorio(Some(file.clone()));
+            if fs::write(&file, disco::metadati_capitoli(tit)).is_ok() {
+                x.capitoli = Some(file);
+            }
+        }
+        if let Some(probe) = p.ffprobe.as_deref() {
+            x.lingue = tracce_del_titolo(probe, entrata, &tit.lingue, o.formato == Formato::MkvCopia);
+        }
+    }
     // le fasi prima della conversione prendono un pezzo della barra
     let mut inizio = 0.0;
     if o.volume && o.formato.volume_possibile() {
@@ -809,8 +904,10 @@ pub fn converti_con(
         comando.extend(argomenti_con(entrata, &provvisorio, o, x));
         esegui_ffmpeg(&comando, &provvisorio, durata, ferma, &resto)
     };
+    // un titolo di Blu-ray passa da ffmpeg: capitoli e lingue vengono dalla playlist
     if o.formato == Formato::MkvCopia
         && !unito
+        && titolo.is_none()
         && let Some(mkv) = p.mkvmerge.as_deref()
     {
         match mkvmerge::copia(mkv, entrata, &provvisorio, ferma, &resto) {

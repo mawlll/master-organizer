@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray til én fil: filmen findes ud fra diskens afspilningsliste og konverteres i sin helhed med kapitler, alle lydspor og sprog; i MKV også underteksterne. Ekstramateriale vælges manuelt.",
    "Ved hver start tjekker programmet, om der er en ny version, og spørger med det samme, om den skal installeres.",
    "Rettelser: Dubletter med flere komprimerede versioner, mapper, der allerede var tomme, bliver stående, sunde filer med forkert filendelse markeres ikke længere som ødelagte, knappen Stop vises kun, hvor den virkelig stopper."
   ],

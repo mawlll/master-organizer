@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray v eno datoteko: film se prepozna po seznamu predvajanja na plošči in pretvori v celoti, s poglavji, vsemi zvočnimi sledmi in jeziki; v MKV tudi s podnapisi. Dodatki se izberejo ročno.",
    "Ob vsakem zagonu preveri, ali obstaja nova različica, in takoj vpraša, ali naj jo namesti.",
    "Popravki: Dvojniki z več stisnjenimi različicami, mape, ki so bile že prej prazne, ostanejo na svojem mestu, zdrave datoteke z napačno končnico niso več označene kot poškodovane, gumb Ustavi se prikaže samo tam, kjer res ustavi."
   ],

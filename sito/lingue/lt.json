@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray į vieną failą: filmas atpažįstamas pagal disko grojaraštį ir konvertuojamas visas, su skyriais, visais garso takeliais ir kalbomis; MKV formatu ir su subtitrais. Priedai pasirenkami rankiniu būdu.",
    "Kiekvieną kartą paleidus tikrina, ar yra nauja versija, ir iškart klausia, ar ją įdiegti.",
    "Pataisymai: Dublikatai su keliomis suglaudintomis versijomis, jau anksčiau tušti aplankai paliekami savo vietoje, sveiki failai su netinkamu plėtiniu nebežymimi kaip sugadinti, mygtukas Stabdyti rodomas tik ten, kur iš tikrųjų sustabdo."
   ],

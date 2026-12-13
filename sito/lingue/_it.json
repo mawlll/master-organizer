@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray in un file solo: il film si riconosce dalla playlist del disco e si converte intero, con capitoli, tutte le tracce audio e le lingue; in MKV anche i sottotitoli. Gli extra si scelgono a mano.",
    "A ogni avvio controlla se c'è una versione nuova e chiede subito se installarla.",
    "Correzioni: Duplicati con più versioni compresse, cartelle già vuote lasciate al loro posto, file sani con l'estensione sbagliata non più segnati come rotti, pulsante Ferma solo dove ferma davvero."
   ],

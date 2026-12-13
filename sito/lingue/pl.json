@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray do jednego pliku: film jest rozpoznawany po liście odtwarzania z płyty i konwertowany w całości, z rozdziałami, wszystkimi ścieżkami dźwiękowymi i językami; w MKV także z napisami. Dodatki wybiera się ręcznie.",
    "Przy każdym uruchomieniu sprawdza, czy jest nowa wersja, i od razu pyta, czy ją zainstalować.",
    "Poprawki: Duplikaty z kilkoma skompresowanymi wersjami, foldery, które już wcześniej były puste, zostają na miejscu, sprawne pliki z błędnym rozszerzeniem nie są już oznaczane jako uszkodzone, przycisk Zatrzymaj pojawia się tylko tam, gdzie naprawdę zatrzymuje."
   ],

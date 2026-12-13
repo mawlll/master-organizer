@@ -296,7 +296,8 @@ pub fn crea(
     if !video.hdr.is_empty() {
         return Err(t("Video HDR: il Blu-ray e il DVD vogliono un video normale (SDR), e Master Organizer non converte l'HDR."));
     }
-    let durata = scheda.durata;
+    // di piu' flussi uniti la durata la sa la playlist, non ffprobe
+    let durata = super::disco::durata_unita(originale).or(scheda.durata);
     let canali = scheda.audio().next().and_then(|a| a.canali);
     let audio = scheda.audio().next().is_some();
     let kbit = if dvd {

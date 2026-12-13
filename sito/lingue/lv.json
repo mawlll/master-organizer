@@ -317,6 +317,7 @@
  },
  "novita": {
   "0.18.1": [
+   "Blu-ray vienā failā: filma tiek atpazīta pēc diska atskaņošanas saraksta un pārveidota vesela, ar nodaļām, visiem audio celiņiem un valodām; MKV formātā arī ar subtitriem. Papildu materiālus izvēlas ar roku.",
    "Katrā palaišanas reizē pārbauda, vai ir jauna versija, un uzreiz jautā, vai to instalēt.",
    "Labojumi: Dublikāti ar vairākām saspiestām versijām, mapes, kas jau iepriekš bija tukšas, paliek savā vietā, veseli faili ar nepareizu paplašinājumu vairs netiek atzīmēti kā bojāti, poga Apturēt redzama tikai tur, kur tā patiešām aptur."
   ],
