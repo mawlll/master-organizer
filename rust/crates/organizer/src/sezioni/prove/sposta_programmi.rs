@@ -20,13 +20,14 @@ fn cerca_solo_a_richiesta_e_senza_conferma_non_sposta() {
     fs::write(cartella.join("acme.exe"), b"programma").unwrap();
     let disco = p.d.join("disco2");
     fs::create_dir_all(&disco).unwrap();
-    p.sistema(Sistema::Windows);
     p.ambiente("LOCALAPPDATA", locale.to_str());
     p.ambiente("APPDATA", None);
     let finti: RegistratiFinti = vec![Registrato { nome: "Acme".into(), editore: String::new(), cartella: cartella.clone() }];
     p.innesta("sposta_programmi.registrati", finti);
     p.innesta("sposta_programmi.dischi", vec![disco.display().to_string()]);
     let mut h = banco::apri("SpostaProgrammi");
+    // dopo l'apertura: i caratteri restano quelli del sistema vero (sul Mac manca «☐» altrimenti)
+    p.sistema(Sistema::Windows);
     aspetta(&mut h);
     assert!(banco::sezione::<SpostaProgrammi>(&mut h).tab.is_empty(), "niente ricerca all'apertura della scheda");
     premi(&mut h, &t("Avvia ricerca"));
