@@ -56,6 +56,19 @@ One section for each job. Every section shows what it will do first; only what y
 | Analysis, Compare, Space | What takes up space, the largest files, two folders compared, a tile map of the disk. |
 | Watch and Schedule | Sorts the new files of a folder by itself, or just tells you. Daily checks, always preview only. |
 | History | Every rename, move and tag change is recorded. One click and the files are back as they were. |
+| Protected folder | Locks a folder into one password-protected file (AES-256), file names hidden too, and opens it again. 7-Zip can open it as well. |
+| Searchable PDFs | Reads the text in scans and photos of documents, in 27 languages: in the new PDF you can search and copy. All on your computer. |
+| Watermark | A text or a logo on many photos and PDFs at once: position, transparency, diagonal or repeated. The originals stay as they were. |
+| Music library | Finds songs with no artist, album, year or cover, fills them in and files them in Artist/Album folders. |
+| Expiry rules | Rules such as “in Downloads, after 90 days, to the Recycle Bin”. Check them first, or let them run every day. |
+| Monthly report | How much space is used, what has grown since last time and what can be freed, on one page. |
+| Network | How much you are downloading and uploading right now, with a chart. Network adapters, router, DNS, connected programs and a speed test. |
+| Disk health | Temperature, wear, hours and errors of every disk, with a verdict in plain words before it fails. |
+| Temporary files and caches | How much space temporary files and browser caches take, and a cleanup of the ones you choose. |
+| Startup programs | What starts by itself with the computer: turn it off and on again without uninstalling anything. |
+| Locked files | Tells you which program is holding a file that won't move, and asks it to close. |
+| Move to a new PC | Saves the list of installed programs and puts them all back on the new computer in one go. |
+| PC specs | Processor, memory, graphics card, disks and system on one page, ready to copy when you ask for help. |
 | Settings | 27 languages, named presets for each section, profiles, last values remembered. Drag a folder onto the window or open it from the right-click menu. |
 
 ## Built so you lose nothing
@@ -126,7 +139,7 @@ Privacy: Master Organizer does not send any information to other networked syste
 ## Third-party software
 
 - Rust crates: listed in `rust/Cargo.lock`, licenses checked with `cargo deny` (`rust/deny.toml`).
-- Not bundled, used if installed: Ghostscript (PDF compression), MediaInfo or ffprobe (media details), winget, apt, dnf, zypper, pacman, Homebrew (Programs sections).
+- Not bundled, used if installed: Ghostscript (PDF compression), Tesseract (searchable PDFs), smartmontools (disk health on Linux and macOS), MediaInfo or ffprobe (media details), winget, apt, dnf, zypper, pacman, Homebrew (Programs sections).
 
 ## Data sources
 

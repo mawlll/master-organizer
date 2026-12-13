@@ -383,3 +383,25 @@ fn test_come_float_come_python() {
     assert_eq!(come_float(50.0), "50.0");
     assert_eq!(come_float(33.3), "33.3");
 }
+
+#[test]
+fn rapporto_scadenze_e_dischi() {
+    let p = Prova::nuova();
+    p.casa(&p.t.join("casa"));
+    p.innesta("temporanei.posti", Vec::<crate::temporanei::Posto>::new());
+    p.file("film/a.mkv", "12345");
+    let (codice, out, _) = esegui(&["--json", "rapporto", &s(&p.d)]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(out.contains("in_breve") && out.contains("film"), "{out}");
+    let (codice, out, _) = esegui(&["scadenze"]);
+    assert_eq!(codice, 0, "{out}");
+    // pianificabili, ma mai con --applica
+    let comando = |v: &[&str]| v.iter().map(ToString::to_string).collect::<Vec<_>>();
+    crate::pianifica::controlla_comando(&comando(&["scadenze"])).unwrap();
+    assert!(crate::pianifica::controlla_comando(&comando(&["scadenze", "--applica"])).is_err());
+    let disco = crate::smart::Disco { nome: "Finto".into(), sano: Some(false), ..Default::default() };
+    p.innesta("smart.leggi", vec![disco]);
+    let (codice, out, _) = esegui(&["dischi"]);
+    assert_eq!(codice, 1);
+    assert!(out.contains("Finto"), "{out}");
+}

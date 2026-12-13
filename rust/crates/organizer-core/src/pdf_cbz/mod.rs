@@ -23,6 +23,8 @@ use crate::lingua::{t, tf};
 use crate::processo::{self, Opzioni};
 use crate::sicuro::{cammina, cestino, collegamento, metti_senza_sovrascrivere, nome_libero, tutti};
 
+pub mod sopra;
+
 #[cfg(test)]
 mod prove;
 

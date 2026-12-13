@@ -93,6 +93,58 @@
     "Wie viel Platz jeder Dateityp in einem Ordner belegt und welche Dateien am größten sind, exportierbar als CSV."
    ],
    [
+    "Geschützter Ordner",
+    "Packt einen Ordner in eine Datei mit Passwort (AES-256), auch mit verborgenen Namen, und öffnet sie wieder. Lässt sich auch mit 7-Zip öffnen."
+   ],
+   [
+    "Durchsuchbare PDFs",
+    "Liest den Text von Scans und Fotos von Dokumenten, in 27 Sprachen: Im neuen PDF kannst du suchen und kopieren. Alles auf deinem Computer."
+   ],
+   [
+    "Wasserzeichen",
+    "Ein Text oder ein Logo auf vielen Fotos und PDFs gleichzeitig: Position, Transparenz, diagonal oder wiederholt. Die Originale bleiben, wie sie waren."
+   ],
+   [
+    "Musikbibliothek",
+    "Findet Songs ohne Interpret, Album, Jahr oder Cover, vervollständigt sie und legt sie in Interpret/Album-Ordnern ab."
+   ],
+   [
+    "Ablaufregeln",
+    "Regeln wie „in Downloads, nach 90 Tagen, in den Papierkorb“. Du siehst sie dir vorher an, oder sie laufen täglich von selbst."
+   ],
+   [
+    "Monatsbericht",
+    "Wie viel Platz belegt ist, was seit dem letzten Mal gewachsen ist und was sich freigeben lässt, auf einer Seite."
+   ],
+   [
+    "Netzwerk",
+    "Wie viel du gerade herunter- und hochlädst, mit Diagramm. Netzwerkadapter, Router, DNS, verbundene Programme und Geschwindigkeitstest."
+   ],
+   [
+    "Datenträgerzustand",
+    "Temperatur, Verschleiß, Betriebsstunden und Fehler jedes Datenträgers, mit einer Bewertung in einfachen Worten, bevor er ausfällt."
+   ],
+   [
+    "Temporäres und Caches",
+    "Wie viel Platz temporäre Dateien und Browser-Caches belegen, und das Bereinigen der von dir gewählten."
+   ],
+   [
+    "Autostart-Programme",
+    "Was mit dem Computer von selbst startet: Ausschalten und wieder einschalten, ohne etwas zu deinstallieren."
+   ],
+   [
+    "Gesperrte Dateien",
+    "Sagt, welches Programm eine Datei offen hält, die sich nicht verschieben lässt, und bittet es, sich zu schließen."
+   ],
+   [
+    "Umzug auf neuen PC",
+    "Speichert die Liste der installierten Programme und setzt sie alle zusammen auf dem neuen Computer wieder ein."
+   ],
+   [
+    "PC-Steckbrief",
+    "Prozessor, Speicher, Grafikkarte, Datenträger und System auf einer Seite, zum Kopieren, wenn du um Hilfe bittest."
+   ],
+   [
     "Verlauf",
     "Jedes Umbenennen, Verschieben und jede Tag-Änderung wird aufgezeichnet. Ein Klick, und die Dateien sind wieder wie vorher."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.16.0": [
+   "Dreizehn neue Bereiche. Netzwerk: wie viel du gerade herunter- und hochlädst, die Daten der Netzwerkadapter, die verbundenen Programme und der Geschwindigkeitstest.",
+   "Umzug auf neuen PC: speichert die Programmliste und installiert die Programme auf dem neuen Computer neu. Autostart-Programme: was von selbst startet, zum Aus- und Wiedereinschalten.",
+   "Temporäres und Caches, Datenträgerzustand, Gesperrte Dateien und PC-Steckbrief: der Computer unter Kontrolle.",
+   "Durchsuchbare PDFs: liest den Text von Scans und Fotos in 27 Sprachen, auf deinem Computer. Wasserzeichen: ein Text oder ein Logo auf vielen Fotos und PDFs gleichzeitig.",
+   "Geschützter Ordner: ein Ordner in einer Datei mit Passwort, mit AES-256 verschlüsselt.",
+   "Musikbibliothek: ergänzt Interpret, Album, Jahr und Cover und sortiert die Songs. Ablaufregeln: alte Dateien in den Papierkorb, nach deinen Regeln.",
+   "Monatsbericht: wie viel Platz belegt ist, was gewachsen ist und was sich freigeben lässt."
+  ],
   "0.15.2": [
    "Fedora, RHEL und openSUSE: die Reiter Programme und Installierte Programme funktionieren mit dnf und zypper.",
    "Linux: Master Organizer kann in den Infobereich wandern (KDE, XFCE, Cinnamon; GNOME braucht die Erweiterung AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "Hinweis auf eine neue Version: höchstens einmal am Tag liest das Programm eine kleine Datei dieser Website (<code>versione.json</code>), um zu erfahren, ob eine neuere Version erschienen ist. Es sendet keine Daten und keine Kennungen: Die Website erhält nur die IP-Adresse und die Versionsnummer des Programms, wie bei jedem Besuch, zu den oben beschriebenen Bedingungen. Der Hinweis lässt sich in den Einstellungen des Programms abschalten; die neue Version wird nur heruntergeladen und installiert, wenn Sie „Ja“ antworten, von derselben Website und nur, wenn die digitale Signatur stimmt;",
       "Bereich Programme: winget (Microsoft) oder apt/dnf/zypper/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
+      "Bereich Netzwerk, Geschwindigkeitstest, wenn du ihn startest: Er tauscht Testdaten mit speed.cloudflare.com (Cloudflare, Inc.) aus, das deine IP-Adresse erhält;",
+      "Bereich Durchsuchbare PDFs, beim ersten Mal, wenn du eine Sprache nutzt: Die Sprachdatei wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse erhält. Die Dokumente werden auf deinem Computer gelesen und nirgendwohin gesendet;",
+      "Bereich Musikbibliothek, wenn du das Häkchen bei „Jahr und Cover im Netz suchen“ lässt: Interpret und Album gelangen zusammen mit deiner IP-Adresse an MusicBrainz und Cover Art Archive (Internet Archive);",
       "Bereich Medien, Details und Cover, wenn du es verlangst: Der gesuchte Titel und Autor erreichen mit deiner IP-Adresse TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) oder AniList, jeweils nach deren eigenen Datenschutzhinweisen; einige liegen außerhalb der Europäischen Union."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Geschützter Ordner",
+    [
+     "Wähle den <strong>Ordner</strong>, gib das Passwort zweimal ein (mindestens 8 Zeichen) und klicke auf <strong>Schützen</strong>. Daneben entsteht eine .zip-Datei, mit AES-256 verschlüsselt und zurückgelesen, bevor dir gesagt wird, dass alles in Ordnung ist. Mit <strong>auch Dateinamen verbergen</strong> sieht, wer die Datei findet, nicht einmal, was sie enthält.",
+     "Das Passwort wird nirgendwo gespeichert: Wenn du es vergisst, lassen sich die Dateien nicht wiederherstellen. Der Ausgangsordner bleibt, wo er ist, es sei denn, du entscheidest dich, ihn in den Papierkorb zu legen: Solange der Papierkorb nicht geleert ist, lässt er sich von dort noch lesen.",
+     "Um ihn wieder zu öffnen, wähle die <strong>Geschützte Datei</strong>, gib das Passwort ein und klicke auf <strong>Wieder öffnen</strong>: Die Dateien kommen in einen neuen Ordner daneben zurück."
+    ]
+   ],
+   [
     "Problematische Namen",
     [
      "Findet Namen, die Ärger machen, besonders unter Windows und mit anderen Programmen: zu langer Pfad (260 Zeichen oder mehr), Name, der mit einem Punkt oder Leerzeichen endet, unter Windows nicht erlaubtes Zeichen, reservierter Windows-Name, leere Datei (0 Byte, mit <strong>auch leere Dateien (0 Byte)</strong>), Verknüpfung, die ins Leere zeigt.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Ablaufregeln",
+    [
+     "Eine Regel sagt: In diesem Ordner kommen Dateien, die älter als so viele Tage sind, in den Papierkorb. Du kannst sie auf bestimmte Endungen beschränken. Es zählt das jüngere der beiden Daten, Erstellung oder Änderung, deshalb läuft eine frisch heruntergeladene Datei nie sofort ab.",
+     "<strong>Abgelaufene anzeigen</strong> zeigt die Liste, und du entscheidest. Mit <strong>jeden Tag automatisch</strong> läuft die Regel einmal am Tag, solange Master Organizer geöffnet ist, auch im Infobereich; findet sie mehr als 500 Dateien, hält sie an und wartet auf dich. Im Protokoll rückgängig zu machen. Über die Befehlszeile: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Planen",
     [
      "Führt jeden Tag zu einer festen Uhrzeit eine Prüfung aus, auch bei geschlossenem Programm. Wähle die <strong>Prüfung</strong> (Duplikate nach Inhalt, ähnliche Fotos, defekte Dateien (schnelle Prüfung), Größe der Ordner, Analyse nach Endung), den <strong>Ordner</strong> und die Uhrzeit in <strong>jeden Tag um</strong> (24-Stunden-Format HH:MM, standardmäßig 03:00), dann <strong>Hinzufügen</strong>.",
@@ -683,6 +762,13 @@
       "Linux: ein systemd-Timer des Benutzers (wenn der Computer zur geplanten Zeit aus war, startet die Prüfung so bald wie möglich). Ohne systemd sagt das Programm es und schlägt cron vor;",
       "macOS: ein launchd-Agent des Benutzers."
      ]
+    ]
+   ],
+   [
+    "Monatsbericht",
+    [
+     "<strong>Bericht erstellen</strong> wiegt den gewählten Ordner und sagt, was seit etwa einem Monat gewachsen ist, wie viel Platz auf den Datenträgern bleibt, wie viel sich freigeben lässt und welche Dateien die größten sind. Es liest nur; <strong>In Datei speichern...</strong> behält ihn als Text.",
+     "Der erste Bericht dient als Vergleich für die nächsten. Damit es von selbst geschieht, nutze Planen oder <code>organizer rapporto</code>, gefolgt vom Ordner."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Musikbibliothek",
+    [
+     "<strong>Songs prüfen</strong> listet die auf, denen Interpret, Album, Titel, Titelnummer, Jahr oder Cover fehlt, und sagt, womit sie ergänzt würden: den anderen Songs im Ordner, den Dateinamen und, wenn du das Häkchen lässt, MusicBrainz und Cover Art Archive (sie erhalten Interpret, Album und deine IP-Adresse). <strong>Markierte vervollständigen</strong> füllt nur leere Felder.",
+     "<strong>Nach Interpret und Album sortieren...</strong> zeigt, wohin die Songs kämen, und verschiebt sie, wenn du Ja sagst, in Interpret/Album-Ordner. Alles lässt sich im Protokoll rückgängig machen."
+    ]
+   ],
+   [
     "Bilder",
     [
      "Ändert Format und Größe von Bildern und entfernt versteckte Daten. Liest JPG, PNG, WebP, BMP, TIFF und GIF; schreibt JPG, PNG und WebP. HEIC-Dateien können vorerst nicht gelesen werden.",
@@ -736,6 +829,13 @@
       "<strong>Ergebnis</strong>: <strong>neue Datei neben dem Original</strong> oder <strong>ersetzen (Original im Papierkorb)</strong>."
      ],
      "Drücke <strong>Vorschau</strong>, dann <strong>Auf Markierte ausführen</strong>. Die neue Datei bekommt nie den Namen einer vorhandenen Datei (sie wird zu „Name (2)“). Mit „ersetzen“ kommt das Original erst in den Papierkorb, nachdem die neue Datei geschrieben und geprüft wurde. Animierte Bilder, 16-Bit-Bilder, Dateien mit mehreren Bildern darin und Bilder, die schon wie gewünscht sind, werden übersprungen, mit dem Grund."
+    ]
+   ],
+   [
+    "Wasserzeichen",
+    [
+     "Setzt einen Text oder ein Logo auf Fotos und PDFs. Klicke auf <strong>Dateien auflisten</strong>, wähle das Zeichen, wo es hinkommt, wie transparent und wie breit es ist, dann <strong>Am ersten testen</strong>, um das Ergebnis zu sehen, und <strong>Auf Markierte ausführen</strong>, um alle zu bearbeiten.",
+     "Die neuen Dateien kommen in den Unterordner „mit Wasserzeichen“. Im Text kannst du <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> und <code>{pagine}</code> verwenden. In die neuen Fotos gelangen weder der Standort noch andere versteckte Daten; in PDFs bleibt der Text Text."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Durchsuchbare PDFs",
+    [
+     "Verwandelt Scans in PDFs, in denen sich der Text suchen und kopieren lässt. <strong>Vorschau</strong> sagt, wie viele Seiten keinen Text haben; <strong>Markierte durchsuchbar machen</strong> erstellt daneben eine neue Datei, die auf „_ocr“ endet. Das Aussehen der Seiten ändert sich nicht und die Originale bleiben. Mit <strong>auch Fotos (JPG, PNG, TIFF)</strong> wird jedes Foto eines Dokuments zu einem PDF.",
+     "Den Text liest Tesseract auf deinem Computer: Die Dokumente gehen nicht ins Netz. Benötigt werden Tesseract und, für PDFs, Ghostscript: Fehlen sie, installiert der Bereich sie. Wähle die <strong>Dokumentsprache</strong>; beim ersten Mal wird ihre Datei von GitHub heruntergeladen."
+    ]
+   ],
+   [
     "Programme",
     [
      "Installiert die Programme, die du benutzt, in einem Durchgang, zum Beispiel auf einem frisch eingerichteten Computer. Du schreibst die Liste einmal: <strong>Liste öffnen</strong> öffnet die Listendatei (und erstellt sie, falls sie fehlt), <strong>Neu laden</strong> liest sie erneut. Anfangs ist die Liste leer.",
@@ -819,6 +926,51 @@
      "<strong>Suchen</strong> filtert nach Name oder ID, <strong>Nur mit Updates</strong> blendet die anderen aus. <strong>Markierte aktualisieren</strong> aktualisiert die gewählten; <strong>Alle aktualisieren</strong> aktualisiert alles, was eine neue Version hat. Unter Windows öffnet sich die Aktualisierung in einem eigenen Fenster. Am Ende wird die Liste neu gelesen.",
      "<strong>Markierte deinstallieren</strong> entfernt die markierten Programme vom Computer, auch die ohne Updates, nach einer Frage mit der Liste. Unter Windows öffnet sich die Deinstallation im separaten Fenster, und manche Programme stellen eigene Fragen. Unter Linux mit apt gibt es zuerst einen Probelauf, und die Frage nennt auch, welche anderen Pakete mitgehen würden, weil sie die markierten brauchen; pacman und Homebrew verweigern es von selbst, wenn ein anderes Programm es braucht.",
      "Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert."
+    ]
+   ],
+   [
+    "Netzwerk",
+    [
+     "Oben, wie viel du gerade herunter- und hochlädst, mit dem Diagramm der letzten zwei Minuten. Darunter, für jeden Netzwerkadapter: Adressen, Router, DNS und Datenverkehr seit dem Einschalten des Computers. <strong>Verbundene Programme</strong> listet auf, welche Programme offene Verbindungen ins Internet haben, und mit wem.",
+     "<strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit speed.cloudflare.com. Startet nur, wenn du Ja sagst, und kann bis zu 500 MB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen."
+    ]
+   ],
+   [
+    "Datenträgerzustand",
+    [
+     "<strong>Schnellprüfung</strong> fragt die Datenträger, ob es ihnen gut geht. <strong>Vollständige Prüfung</strong> ergänzt Temperatur, Verschleiß, Betriebsstunden und Fehler, und dafür fragt das System nach der Erlaubnis des Administrators. Ist ein Datenträger in Gefahr, kopiere die wichtigen Dateien sofort woandershin.",
+     "Unter Linux und macOS wird smartmontools benötigt, das der Bereich installiert. Manche USB-Datenträger sagen nichts über sich. Über die Befehlszeile: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Temporäres und Caches",
+    [
+     "<strong>Belegung anzeigen</strong> wiegt die temporären Dateien, die Browser-Caches und die des Systems und sagt für jede, was beim Entfernen passiert. <strong>Markierte bereinigen</strong> löscht sie endgültig, ohne den Papierkorb. Neue Dateien und die in Benutzung bleiben; Dokumente, Passwörter, Verlauf und Favoriten bleiben unberührt."
+    ]
+   ],
+   [
+    "Autostart-Programme",
+    [
+     "Listet auf, was von selbst startet, wenn du den Computer einschaltest, und woher es startet. <strong>Markierte ausschalten</strong> hält es an, <strong>Markierte einschalten</strong> bringt es zurück: Der Eintrag bleibt, nichts wird deinstalliert. Die Einträge für alle Benutzer kann nur der Administrator ändern, in den Systemeinstellungen."
+    ]
+   ],
+   [
+    "Gesperrte Dateien",
+    [
+     "Wenn das System sagt, dass eine Datei in Benutzung ist, wähle die Datei oder den Ordner und klicke auf <strong>Wer nutzt das?</strong>: Du siehst die Programme, die sie offen halten. <strong>Zum Schließen auffordern</strong> schließt sie, ohne etwas zu erzwingen. Unter Windows fragen sie dich selbst, wenn sie ungespeicherte Arbeit haben; unter Linux und macOS schließen sie sich sofort: Speichere vorher. Systemprogramme bleiben unberührt."
+    ]
+   ],
+   [
+    "Umzug auf neuen PC",
+    [
+     "Klicke auf dem alten Computer auf <strong>Programmliste speichern...</strong> und kopiere die Datei auf einen USB-Stick. Klicke auf dem neuen auf <strong>Liste öffnen...</strong>: Die fehlenden Programme sind markiert, <strong>Markierte installieren</strong> installiert sie alle mit winget, Homebrew oder der Paketverwaltung von Linux.",
+     "Von Hand installierte Programme, die die Paketverwaltung nicht kennt, werden gesondert aufgelistet. Die Liste gilt zwischen Computern mit derselben Paketverwaltung; sie enthält nur Namen und Versionen, nicht die Daten der Programme."
+    ]
+   ],
+   [
+    "PC-Steckbrief",
+    [
+     "Zeigt System, Prozessor, Speicher, Hauptplatine, Grafikkarte und Datenträger. <strong>Alles kopieren</strong> legt es in die Zwischenablage, bereit zum Einfügen, wenn du um Hilfe bittest. Der Computername, die Seriennummern und die Adressen bleiben außen vor."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (oder der durch XDG_DATA_HOME festgelegte Ordner)."
      ],
      "Datenschutz: kein Konto und keine Telemetrie. Das Programm geht nur online, wenn du es verlangst: winget, apt, dnf, zypper, pacman oder Homebrew zum Installieren, die Downloads von FFmpeg und ab-av1 von GitHub und die Dienste von Medien (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die den gesuchten Titel und deine IP-Adresse erhalten. Von selbst liest es höchstens einmal am Tag die Nummer der neuesten Version von der Website von Master Organizer: Die Website erhält deine IP-Adresse und die Version, die du verwendest. Das lässt sich in den Einstellungen ausschalten.",
+     "Immer und nur auf deinen Wunsch gehen auch der Geschwindigkeitstest (speed.cloudflare.com), die Sprachdateien der Durchsuchbaren PDFs (GitHub) und die Suche nach Jahr und Cover der Musikbibliothek (MusicBrainz und Cover Art Archive) ins Netz: Sie erhalten deine IP-Adresse.",
      "Wenn eine neue Version erscheint, erscheint in der unteren Leiste eine Schaltfläche „Version … verfügbar“. Wenn sich diese Installation selbst aktualisieren kann (Windows-Installer oder Einzeldatei, AppImage, Linux-Einzeldatei, Paket .deb, Arch oder .rpm, Mac-App), fragt das Programm „Jetzt herunterladen und installieren?“: Bei „Ja“ lädt es die Datei von dieser Website herunter, prüft die SHA-256-Prüfsumme und die digitale Signatur (Ed25519, mit dem im Programm hinterlegten öffentlichen Schlüssel) und löscht die Datei, ohne sie zu öffnen, wenn etwas nicht stimmt. Danach installiert es: Der Windows-Installer schließt sich und öffnet sich von selbst wieder, die Einzeldatei und das AppImage werden ersetzt, die Linux-Pakete fragen das System nach dem Passwort (pkexec), die Mac-App wird im Ordner „Programme“ ersetzt. In Docker gibt es keine Aktualisierung: Man lädt das neue Image. Wo sie nicht vorgesehen ist, zeigt es die SHA-256-Prüfsumme und öffnet die Download-Seite.",
      "Master Organizer ist freie Software (GPL-3.0-or-later), bereitgestellt wie besehen und ohne Gewährleistung. Bewahre eine Sicherung wichtiger Dateien auf, prüfe die Vorschau und verwende es nur für Dateien, die du verwalten darfst."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Mit Argumenten gestartet, arbeitet Master Organizer ohne Fenster, mit denselben Funktionen. Ohne --applica zeigt es nur die Vorschau und fasst nichts an; was entfernt wird, kommt immer in den Papierkorb; <kbd>Ctrl</kbd>+<kbd>C</kbd> hält die Aufgabe an und behält das Teilergebnis. --help listet die Befehle auf, --version zeigt die Version, --json gibt die Ausgabe in JSON aus. Rückgabewerte: 0 alles in Ordnung, 1 Fehler während der Aufgabe, 2 falscher Befehl.",
      "Befehle: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Jeder Befehl hat sein eigenes --help. Der Befehl apri gefolgt von einem Ordner öffnet stattdessen das Fenster, gleich mit diesem Ordner.",
+     "Weitere Befehle: <code>rapporto</code>, gefolgt von einem Ordner (wie viel er wiegt und was gewachsen ist), <code>scadenze</code> (die nach deinen Regeln abgelaufenen Dateien; mit --applica kommen sie in den Papierkorb), <code>dischi</code> (Datenträgerzustand).",
      "Unter Windows schreibt das Programm in das Terminal, aus dem du es gestartet hast."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): komprimiert PDFs. winget, Homebrew, apt, dnf, zypper oder pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): für Discs und Audio-CDs verwendet."
      ],
+     "Durchsuchbare PDFs nutzt Tesseract (Apache-2.0-Lizenz); Datenträgerzustand nutzt unter Linux und macOS smartmontools (GPL). Sie werden aus ihren Bereichen installiert, nur wenn du es willst.",
      "Unter macOS ist Homebrew nötig: Wenn es fehlt, sagt das Programm es (es wird von brew.sh installiert). Unter Linux fragt die Installation mit pkexec nach dem Passwort. Die Liste mit den Lizenzen steht auch in <strong>Info und Lizenz</strong>, unter <strong>Programme von Drittanbietern und Lizenzen</strong>."
     ]
    ],

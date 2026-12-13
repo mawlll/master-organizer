@@ -8,9 +8,12 @@
 
 pub mod analisi;
 pub mod archivi;
+pub mod avvio_programmi;
+pub mod bloccati;
 pub mod confronto;
 pub mod disco;
 pub mod duplicati;
+pub mod filigrana;
 pub mod home;
 pub mod immagini;
 pub mod impostazioni;
@@ -18,18 +21,28 @@ pub mod impronte;
 pub mod installati;
 pub mod integrita;
 pub mod media;
+pub mod musica;
 pub mod nomi;
+pub mod ocr;
 pub mod osserva;
 pub mod pdf;
 pub mod pianifica;
 pub mod programmi;
+pub mod protetta;
 pub mod pulizia;
+pub mod rapporto;
 pub mod registro;
+pub mod rete;
 pub mod rinomina;
+pub mod salute;
+pub mod scadenze;
+pub mod scheda_pc;
 pub mod segnaposto;
 pub mod spazio;
 pub mod sposta;
 pub mod tag;
+pub mod temporanei;
+pub mod trasloco;
 pub mod video;
 
 #[cfg(any(test, feature = "diagnostica"))]
@@ -79,6 +92,19 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Disco", "Disco"),
         ("Osserva", "Osserva"),
         ("Pianifica", "Pianifica"),
+        ("Cartella protetta", "Protetta"),
+        ("PDF ricercabili", "Ocr"),
+        ("Filigrana", "Filigrana"),
+        ("Libreria musicale", "Musica"),
+        ("Scadenze", "Scadenze"),
+        ("Rapporto mensile", "Rapporto"),
+        ("Scheda del PC", "SchedaPc"),
+        ("Rete", "Rete"),
+        ("Salute dei dischi", "Salute"),
+        ("Programmi all'avvio", "AvvioProgrammi"),
+        ("Temporanei e cache", "Temporanei"),
+        ("File bloccati", "Bloccati"),
+        ("Trasloco PC", "Trasloco"),
         ("Registro", "Registro"),
         ("Impostazioni", "Impostazioni"),
     ]
@@ -113,6 +139,19 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Tag" => Box::new(tag::TagSezione::default()),
         "Video" => Box::new(video::Video::default()),
         "Audio" => Box::new(video::Video::audio()),
+        "Protetta" => Box::new(protetta::Protetta::default()),
+        "Ocr" => Box::new(ocr::Ocr::default()),
+        "Filigrana" => Box::new(filigrana::Filigrana::default()),
+        "Musica" => Box::new(musica::Musica::default()),
+        "Scadenze" => Box::new(scadenze::Scadenze::default()),
+        "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
+        "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
+        "Rete" => Box::new(rete::Rete::default()),
+        "Salute" => Box::new(salute::Salute::default()),
+        "AvvioProgrammi" => Box::new(avvio_programmi::AvvioProgrammi::default()),
+        "Temporanei" => Box::new(temporanei::Temporanei::default()),
+        "Bloccati" => Box::new(bloccati::Bloccati::default()),
+        "Trasloco" => Box::new(trasloco::Trasloco::default()),
         _ => return None,
     })
 }

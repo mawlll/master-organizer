@@ -311,6 +311,12 @@ fn parser() -> Command {
                 .default_value("20"),
         );
 
+    let rapporto = con_aiuto(comando("rapporto"), "spazio occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare")
+        .arg(posizionale_cartella("cartella"));
+    let scadenze = con_aiuto(comando("scadenze"), "i file scaduti secondo le regole della sezione Scadenze")
+        .arg(bandiera("applica").help(t("manda i file scaduti nel Cestino")));
+    let dischi = con_aiuto(comando("dischi"), "salute dei dischi (SMART)");
+
     let osserva = con_aiuto(comando("osserva"), "guarda una cartella e smista i file nuovi (avviso o automatico)")
         .arg(posizionale_cartella("cartella"))
         .arg(posizionale_percorso("destinazione"))
@@ -354,7 +360,7 @@ fn parser() -> Command {
         .subcommand_required(true)
         .arg(bandiera("json").help(t("uscita in JSON")))
         .subcommands([
-            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio,
+            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi,
             osserva,
         ]);
     let p = pianificazioni(p);
@@ -1011,6 +1017,76 @@ fn cmd_spazio(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> i32 {
     OK
 }
 
+fn cmd_rapporto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::rapporto;
+    let r = rapporto::fai(&percorso_di(m, "cartella"), &c.ferma, c.av())?;
+    c.fine_avanzamento();
+    u.metti("in_breve", json!(rapporto::in_breve(&r)));
+    u.metti("totale", json!(r.adesso.totale));
+    u.metti("confronto_con", json!(r.prima.as_ref().map(|p| p.giorno.clone())));
+    let cambi = r.cambi.iter().map(|(n, b, d)| json!({"nome": n, "byte": b, "differenza": d})).collect();
+    u.metti("cartelle", Value::Array(cambi));
+    u.metti("da_liberare", json!(r.liberabile));
+    for riga in rapporto::in_testo(&r).lines() {
+        u.riga(riga);
+    }
+    Ok(OK)
+}
+
+fn cmd_scadenze(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::scadenze;
+    let (mut scaduti, mut problemi): (Vec<scadenze::Scaduto>, Vec<String>) = Default::default();
+    for r in scadenze::carica() {
+        match scadenze::scaduti(&r, &c.ferma) {
+            Ok(v) => scaduti.extend(v.into_iter().filter(|x| !scaduti.iter().any(|s| s.file == x.file)).collect::<Vec<_>>()),
+            Err(Errore::Annullato) => return Err(Errore::Annullato),
+            Err(e) => problemi.push(format!("{}: {e}", r.cartella.display())),
+        }
+    }
+    let byte: u64 = scaduti.iter().map(|s| s.byte).sum();
+    let breve = tf("{0} file scaduti, {1}.", &[&scaduti.len(), &analisi::misura(byte as f64)]);
+    u.metti("in_breve", json!(breve));
+    u.metti("scaduti", Value::Array(scaduti.iter().map(|s| json!({"percorso": testo(&s.file), "giorni": s.giorni, "byte": s.byte})).collect()));
+    for s in &scaduti {
+        u.riga(&format!("{:>6}  {:>10}  {}", s.giorni, analisi::misura(s.byte as f64), s.file.display()));
+    }
+    u.riga(&breve);
+    if m.get_flag("applica") {
+        let (fatti, errori) = scadenze::esegui(&scaduti, Some(&c.ferma), c.av());
+        c.fine_avanzamento();
+        u.metti("cestinati", json!(fatti));
+        u.riga(&tf("{0} file nel Cestino.", &[&fatti]));
+        problemi.extend(errori);
+    }
+    for p in &problemi {
+        u.riga(&tf("problema: {0}", &[p]));
+    }
+    u.metti("problemi", json!(problemi));
+    Ok(if problemi.is_empty() { OK } else { ERRORI })
+}
+
+fn cmd_dischi(u: &mut Uscita) -> Esito<i32> {
+    use crate::smart::{self, Giudizio};
+    let dischi = smart::leggi(false)?;
+    let mut malati = 0;
+    let mut voci = Vec::new();
+    for d in &dischi {
+        let (g, motivi) = d.giudizio();
+        let parola = match g {
+            Giudizio::Buono => t("sta bene"),
+            Giudizio::NonSiSa => t("non si sa"),
+            Giudizio::Attenzione => t("da tenere d'occhio"),
+            Giudizio::Pericolo => t("IN PERICOLO"),
+        };
+        malati += i32::from(g == Giudizio::Pericolo);
+        voci.push(json!({"nome": d.nome, "byte": d.byte, "giudizio": parola, "motivi": motivi}));
+        u.riga(format!("{}  {}  {parola}  {}", d.nome, analisi::misura(d.byte as f64), motivi.join("; ")).trim_end());
+    }
+    u.metti("in_breve", json!(tf("{0} dischi controllati.", &[&dischi.len()])));
+    u.metti("dischi", Value::Array(voci));
+    Ok(if malati == 0 { OK } else { ERRORI })
+}
+
 /// Il file dove `osserva` ricorda i file visti: `watch_<sha1 del percorso vero>.json`, lo stesso
 /// nome di Python (`Path.resolve()`), cosi' lo stato di prima non si perde.
 fn file_stato(cartella: &Path) -> PathBuf {
@@ -1195,6 +1271,9 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "analisi" => cmd_analisi(u, c, s),
         "confronta" => cmd_confronta(u, c, s),
         "spazio" => Ok(cmd_spazio(u, c, s)),
+        "rapporto" => cmd_rapporto(u, c, s),
+        "scadenze" => cmd_scadenze(u, c, s),
+        "dischi" => cmd_dischi(u),
         "osserva" => Ok(cmd_osserva(u, c, s, err)),
         #[cfg(feature = "pianifica")]
         "giro" | "pianifica" => pianificazione(u, comando, s),

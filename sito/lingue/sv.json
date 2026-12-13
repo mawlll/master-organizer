@@ -93,6 +93,58 @@
     "Hur mycket utrymme varje filtyp tar i en mapp och vilka filer som är störst, kan exporteras till CSV."
    ],
    [
+    "Skyddad mapp",
+    "Låser in en mapp i en enda fil med lösenord (AES-256), även med dolda namn, och öppnar den igen. Kan också öppnas med 7-Zip."
+   ],
+   [
+    "Sökbara PDF:er",
+    "Läser texten i skanningar och foton av dokument, på 27 språk: i den nya PDF:en kan du söka och kopiera. Allt sker på din dator."
+   ],
+   [
+    "Vattenstämpel",
+    "En text eller en logotyp på många foton och PDF:er på en gång: placering, genomskinlighet, diagonalt eller upprepat. Originalen förblir som de var."
+   ],
+   [
+    "Musikbibliotek",
+    "Hittar låtar utan artist, album, år eller omslag, fyller i dem och lägger dem i mappar efter Artist/Album."
+   ],
+   [
+    "Utgångsdatum",
+    "Regler som ”i Downloads, efter 90 dagar, till Papperskorgen”. Du ser dem först, eller så körs de av sig själva varje dag."
+   ],
+   [
+    "Månadsrapport",
+    "Hur mycket plats som används, vad som har vuxit sedan senast och vad som kan frigöras, på en sida."
+   ],
+   [
+    "Nätverk",
+    "Hur mycket du laddar ner och upp just nu, med diagram. Nätverkskort, router, DNS, anslutna program och hastighetstest."
+   ],
+   [
+    "Diskarnas hälsa",
+    "Temperatur, slitage, timmar och fel för varje disk, med ett omdöme i vanliga ord innan den går sönder."
+   ],
+   [
+    "Tillfälligt och cache",
+    "Hur mycket plats tillfälliga filer och webbläsarcache tar, och rensning av det du väljer."
+   ],
+   [
+    "Program vid start",
+    "Vad som startar av sig själv med datorn: stäng av det och slå på det igen utan att avinstallera något."
+   ],
+   [
+    "Låsta filer",
+    "Säger vilket program som håller en fil öppen som inte går att flytta, och ber det stänga sig."
+   ],
+   [
+    "Flytt av dator",
+    "Sparar listan över installerade program och sätter tillbaka dem alla på en gång på den nya datorn."
+   ],
+   [
+    "Datorspecifikationer",
+    "Processor, minne, grafikkort, diskar och system på en sida, redo att kopieras när du ber om hjälp."
+   ],
+   [
     "Logg",
     "Varje namnbyte, flytt och taggändring sparas. Ett klick och filerna är tillbaka som de var."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopierad"
  },
  "novita": {
+  "0.16.0": [
+   "Tretton nya avsnitt. Nätverk: hur mycket du laddar ner och upp just nu, nätverkskortens data, anslutna program och hastighetstestet.",
+   "Flytt av dator: sparar programlistan och installerar om dem på den nya datorn. Program vid start: vad som startar av sig själv, att stänga av och slå på.",
+   "Tillfälligt och cache, Diskarnas hälsa, Låsta filer och Datorspecifikationer: datorn under kontroll.",
+   "Sökbara PDF:er: läser texten i skanningar och foton på 27 språk, på din dator. Vattenstämpel: en text eller en logotyp på många foton och PDF:er på en gång.",
+   "Skyddad mapp: en mapp i en enda fil med lösenord, krypterad med AES-256.",
+   "Musikbibliotek: fyller i artist, album, år och omslag och sorterar låtarna. Utgångsdatum: gamla filer till Papperskorgen, enligt dina regler.",
+   "Månadsrapport: hur mycket plats som används, vad som har vuxit och vad som kan frigöras."
+  ],
   "0.15.2": [
    "Fedora, RHEL och openSUSE: flikarna Program och Installerade program fungerar med dnf och zypper.",
    "Linux: Master Organizer kan läggas i meddelandefältet (KDE, XFCE, Cinnamon; GNOME behöver tillägget AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "avisering om ny version: högst en gång om dagen läser programmet en liten fil från den här webbplatsen (<code>versione.json</code>) för att få veta om en nyare version finns. Det skickar inga uppgifter och inga identifierare: webbplatsen får bara IP-adressen och programmets versionsnummer, som vid vilket besök som helst, enligt villkoren ovan. Det kan stängas av i programmets Inställningar; det laddar ner och installerar den nya versionen bara om du svarar ”Ja”, från samma webbplats, och bara om den digitala signaturen stämmer;",
       "delen Program: winget (Microsoft) eller apt/dnf/zypper/pacman laddar ner de appar du valt och söker efter uppdateringar, när du ber om det;",
+      "avsnittet Nätverk, hastighetstest, när du startar det: utbyter testdata med speed.cloudflare.com (Cloudflare, Inc.), som får din IP-adress;",
+      "avsnittet Sökbara PDF:er, första gången du använder ett språk: språkfilen hämtas från GitHub (GitHub, Inc.), som får din IP-adress. Dokumenten läses på din dator och skickas ingenstans;",
+      "avsnittet Musikbibliotek, om du lämnar ”sök år och omslag på nätet” markerat: artist och album kommer, tillsammans med din IP-adress, till MusicBrainz och Cover Art Archive (Internet Archive);",
       "delen Media, information och omslag, när du ber om det: den sökta titeln och författaren, tillsammans med din IP-adress, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, var och en enligt sin egen integritetspolicy; några finns utanför Europeiska unionen."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Skyddad mapp",
+    [
+     "Välj <strong>Mapp</strong>, skriv lösenordet två gånger (minst 8 tecken) och tryck på <strong>Skydda</strong>. Bredvid skapas en .zip-fil, krypterad med AES-256 och läst igenom igen innan du får veta att den är bra. Med <strong>dölj även filnamnen</strong> kan den som hittar filen inte ens se vad den innehåller.",
+     "Lösenordet sparas ingenstans: glömmer du det går filerna inte att återfå. Den ursprungliga mappen blir kvar, om du inte väljer att skicka den till Papperskorgen: så länge Papperskorgen inte är tömd går den fortfarande att läsa därifrån.",
+     "För att öppna den igen väljer du den <strong>Skyddad fil</strong>, skriver lösenordet och trycker på <strong>Öppna igen</strong>: filerna kommer tillbaka i en ny mapp bredvid."
+    ]
+   ],
+   [
     "Problematiska namn",
     [
      "Hittar namn som ställer till problem, särskilt på Windows och med andra program: för lång sökväg (260 tecken eller fler), namn som slutar med punkt eller mellanslag, tecken som inte är tillåtet på Windows, reserverat Windows-namn, tom fil (0 byte, med <strong>även tomma filer (0 byte)</strong>), länk som inte pekar någonstans.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Utgångsdatum",
+    [
+     "En regel säger: i den här mappen går filer som är äldre än så många dagar till Papperskorgen. Du kan begränsa den till vissa filändelser. Det senaste av skapande- och ändringsdatumet räknas, så en nyss nedladdad fil går aldrig ut direkt.",
+     "<strong>Se vad som har gått ut</strong> visar listan och du bestämmer. Med <strong>varje dag av sig själv</strong> körs regeln en gång om dagen medan Master Organizer är öppen, även i meddelandefältet; hittar den fler än 500 filer stannar den och väntar på dig. Kan ångras från Loggen. Från kommandoraden: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Schemalägg",
     [
      "Kör en kontroll varje dag på en bestämd tid, även med programmet stängt. Välj <strong>Kontroll</strong> (dubbletter efter innehåll, liknande foton, trasiga filer (snabb kontroll), mapparnas storlek, analys efter filändelse), <strong>Mapp</strong> och tiden i <strong>varje dag kl.</strong> (24-timmarsformat HH:MM, 03:00 som standard), sedan <strong>Lägg till</strong>.",
@@ -683,6 +762,13 @@
       "Linux: en systemd-timer för användaren (om datorn var avstängd vid den schemalagda tiden startar kontrollen så snart som möjligt). Utan systemd säger programmet det och föreslår att använda cron;",
       "macOS: en launchd-agent för användaren."
      ]
+    ]
+   ],
+   [
+    "Månadsrapport",
+    [
+     "<strong>Gör rapporten</strong> väger den valda mappen och säger vad som har vuxit jämfört med för ungefär en månad sedan, hur mycket plats som finns kvar på diskarna, hur mycket som kan frigöras och vilka filer som är störst. Den läser bara; <strong>Spara i en fil...</strong> sparar den som text.",
+     "Den första rapporten används som jämförelse för de nästa. För att få det gjort automatiskt använd Schemalägg, eller <code>organizer rapporto</code> följt av mappen."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Musikbibliotek",
+    [
+     "<strong>Kontrollera låtarna</strong> listar de som saknar artist, album, titel, spår, år eller omslag, och säger vad de skulle fyllas i med: de andra låtarna i mappen, filnamnen och, om du lämnar bocken, MusicBrainz och Cover Art Archive (de får artist, album och din IP-adress). <strong>Fyll i de markerade</strong> fyller bara i tomma fält.",
+     "<strong>Sortera efter artist och album...</strong> visar vart låtarna skulle hamna och flyttar dem, om du säger ja, till mappar efter Artist/Album. Allt kan ångras från Loggen."
+    ]
+   ],
+   [
     "Bilder",
     [
      "Ändrar bilders format och storlek och tar bort dolda data. Läser JPG, PNG, WebP, BMP, TIFF och GIF; skriver JPG, PNG och WebP. HEIC-filer kan inte läsas för närvarande.",
@@ -736,6 +829,13 @@
       "<strong>resultat</strong>: <strong>ny fil bredvid originalet</strong> eller <strong>ersätt (originalet i Papperskorgen)</strong>."
      ],
      "Tryck på <strong>Förhandsgranskning</strong>, sedan <strong>Kör på de markerade</strong>. Den nya filen tar aldrig namnet från en befintlig fil (den blir ”namn (2)”). Med ”ersätt” går originalet till Papperskorgen först när den nya filen har skrivits och kontrollerats. Animerade bilder, 16-bitarsbilder, filer med flera bilder i och bilder som redan är som önskat hoppas över, med orsaken."
+    ]
+   ],
+   [
+    "Vattenstämpel",
+    [
+     "Sätter en text eller en logotyp på foton och PDF:er. Tryck på <strong>Visa filerna</strong>, välj märket, var det ska sitta, hur genomskinligt och hur brett det är, sedan <strong>Prova på den första</strong> för att se resultatet och <strong>Kör på de markerade</strong> för att göra alla.",
+     "De nya filerna hamnar i undermappen ”med vattenstämpel”. I texten kan du använda <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> och <code>{pagine}</code>. I de nya fotona följer inte position och andra dolda data med; i PDF:er förblir texten text."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Sökbara PDF:er",
+    [
+     "Gör skanningar till PDF:er där texten går att söka i och kopiera. <strong>Förhandsgranskning</strong> säger hur många sidor som saknar text; <strong>Gör de markerade sökbara</strong> skapar bredvid varje en ny fil som slutar på ”_ocr”. Sidornas utseende ändras inte och originalen finns kvar. Med <strong>även foton (JPG, PNG, TIFF)</strong> blir varje foto av ett dokument en PDF.",
+     "Texten läses av Tesseract på din dator: dokumenten går inte ut på nätet. Tesseract och, för PDF:er, Ghostscript behövs: saknas de installerar avsnittet dem. Välj <strong>Dokumentens språk</strong>; första gången hämtas dess fil från GitHub."
+    ]
+   ],
+   [
     "Program",
     [
      "Installerar programmen du använder i ett svep, till exempel på en nyinstallerad dator. Du skriver listan en gång: <strong>Öppna listan</strong> öppnar listfilen (och skapar den om den saknas), <strong>Läs om</strong> läser den igen. Från början är listan tom.",
@@ -819,6 +926,51 @@
      "<strong>Sök</strong> filtrerar efter namn eller id, <strong>Bara med uppdateringar</strong> döljer de andra. <strong>Uppdatera de markerade</strong> uppdaterar de valda; <strong>Uppdatera alla</strong> uppdaterar allt som har en ny version. På Windows öppnas uppdateringen i ett separat fönster. Till sist läses listan igen.",
      "<strong>Avinstallera de markerade</strong> tar bort de markerade programmen från datorn, även de utan uppdateringar, efter en fråga med listan. På Windows öppnas avinstallationen i det separata fönstret och vissa program ställer sina egna frågor. På Linux med apt görs först en testkörning, och frågan säger också vilka andra paket som skulle försvinna eftersom de behöver de markerade; pacman och Homebrew vägrar av sig själva om ett annat program behöver det.",
      "En rad med en ny version men ett osäkert id (winget förkortar det ibland) kan inte markeras: den uppdateras bara med <strong>Uppdatera alla</strong>."
+    ]
+   ],
+   [
+    "Nätverk",
+    [
+     "Överst hur mycket du laddar ner och upp just nu, med diagrammet över de senaste två minuterna. Under, för varje nätverkskort: adresser, router, DNS och trafik sedan datorn slogs på. <strong>Anslutna program</strong> visar vilka program som har öppna anslutningar mot internet, och med vem.",
+     "<strong>Testa hastigheten</strong> mäter fördröjning, nedladdning och uppladdning med speed.cloudflare.com. Den startar bara om du säger ja och kan förbruka upp till 500 MB: var försiktig med mobildata. Allt annat läses från datorn, utan att gå ut på nätet."
+    ]
+   ],
+   [
+    "Diskarnas hälsa",
+    [
+     "<strong>Snabbkontroll</strong> frågar diskarna om de mår bra. <strong>Fullständig kontroll</strong> lägger till temperatur, slitage, timmar och fel, och för det ber systemet om administratörens tillstånd. Är en disk i fara, kopiera de viktiga filerna någon annanstans direkt.",
+     "På Linux och macOS behövs smartmontools, som avsnittet installerar. Vissa USB-diskar säger ingenting om sig själva. Från kommandoraden: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Tillfälligt och cache",
+    [
+     "<strong>Se hur mycket de tar</strong> väger de tillfälliga filerna, webbläsarnas cache och systemets, och säger för var och en vad som händer om du tar bort den. <strong>Rensa de markerade</strong> tar bort dem för gott, utan att gå via Papperskorgen. Nya filer och filer i bruk blir kvar; dokument, lösenord, historik och favoriter rörs inte."
+    ]
+   ],
+   [
+    "Program vid start",
+    [
+     "Listar vad som startar av sig själv när du slår på datorn och varifrån det startar. <strong>Stäng av de markerade</strong> stoppar det, <strong>Slå på de markerade</strong> sätter tillbaka det: posten finns kvar, ingenting avinstalleras. Posterna för alla användare kan bara ändras av administratören, från systeminställningarna."
+    ]
+   ],
+   [
+    "Låsta filer",
+    [
+     "När systemet säger att en fil används väljer du filen eller mappen och trycker på <strong>Vem använder den?</strong>: du ser programmen som håller den öppen. <strong>Be dem stänga</strong> stänger dem utan att tvinga. På Windows frågar de dig själva om de har osparat arbete; på Linux och macOS stängs de direkt: spara först. Systemets program lämnas ifred."
+    ]
+   ],
+   [
+    "Flytt av dator",
+    [
+     "Tryck på den gamla datorn på <strong>Spara programlistan...</strong> och kopiera filen till ett USB-minne. Tryck på den nya på <strong>Öppna en lista...</strong>: de program som saknas är markerade, <strong>Installera de markerade</strong> installerar dem alla med winget, Homebrew eller Linux pakethanterare.",
+     "Program som är installerade manuellt, och som pakethanteraren inte känner till, visas för sig. Listan gäller mellan datorer med samma pakethanterare; den innehåller bara namn och versioner, inte programmens data."
+    ]
+   ],
+   [
+    "Datorspecifikationer",
+    [
+     "Visar system, processor, minne, moderkort, grafikkort och diskar. <strong>Kopiera allt</strong> lägger det i urklipp, redo att klistras in när du ber om hjälp. Datorns namn, serienummer och adresser utelämnas."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (eller mappen som anges av XDG_DATA_HOME)."
      ],
      "Integritet: inget konto och ingen telemetri. Programmet går ut på nätet bara när du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew för att installera, nedladdningarna av FFmpeg och ab-av1 från GitHub, och tjänsterna i Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som får den sökta titeln och din IP-adress. På egen hand, högst en gång om dagen, läser det det senaste versionsnumret från Master Organizers webbplats: webbplatsen får din IP-adress och den version du använder. Det kan stängas av i Inställningar.",
+     "Alltid och bara på din begäran går också hastighetstestet (speed.cloudflare.com), språkfilerna för Sökbara PDF:er (GitHub) och sökningen efter år och omslag i Musikbibliotek (MusicBrainz och Cover Art Archive) ut på nätet: de får din IP-adress.",
      "När en ny version kommer visas en knapp ”Version … tillgänglig” i fältet längst ner. Om den här installationen kan uppdatera sig själv (installationsprogram eller enskild fil för Windows, AppImage, enskild fil för Linux, paketet .deb, Arch eller .rpm, Mac-appen) frågar programmet ”Ladda ner och installera nu?”: med ”Ja” laddar det ner filen från den här webbplatsen, kontrollerar SHA-256-kontrollsumman och den digitala signaturen (Ed25519, med den publika nyckeln som finns i programmet) och, om något inte stämmer, raderar det filen och öppnar den aldrig. Sedan installerar det: Windows-installationsprogrammet stänger och öppnar sig självt igen, den enskilda filen och AppImage ersätts, Linux-paketen ber systemet om lösenord (pkexec), Mac-appen ersätts i Program. Inuti Docker finns ingen uppdatering: man hämtar den nya avbilden. Där det inte är möjligt visar det SHA-256-kontrollsumman och öppnar nedladdningssidan.",
      "Master Organizer är fri programvara (GPL-3.0-or-later), som tillhandahålls i befintligt skick och utan garanti. Ha en säkerhetskopia av viktiga filer, kontrollera förhandsgranskningen och använd programmet bara på filer som du har rätt att hantera."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Startat med argument arbetar Master Organizer utan fönster, med samma funktioner. Utan --applica visar det bara förhandsgranskningen och rör ingenting; det som tas bort går alltid till Papperskorgen; <kbd>Ctrl</kbd>+<kbd>C</kbd> stoppar jobbet och behåller delresultatet. --help listar kommandona, --version visar versionen, --json ger utdata i JSON. Slutkoder: 0 allt gick bra, 1 fel under jobbet, 2 felaktigt kommando.",
      "Kommandon: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Varje kommando har sin egen --help. Kommandot apri följt av en mapp öppnar i stället fönstret, direkt på den mappen.",
+     "Andra kommandon: <code>rapporto</code> följt av en mapp (hur mycket den väger och vad som har vuxit), <code>scadenze</code> (de utgångna filerna enligt dina regler; med --applica går de till Papperskorgen), <code>dischi</code> (diskarnas hälsa).",
      "På Windows skriver programmet till terminalen som du startade det från."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): komprimerar PDF-filer. winget, Homebrew, apt, dnf, zypper eller pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): används för skivor och ljud-cd."
      ],
+     "Sökbara PDF:er använder Tesseract (Apache 2.0-licens); Diskarnas hälsa använder på Linux och macOS smartmontools (GPL). De installeras från sina avsnitt, bara om du ber om det.",
      "På macOS krävs Homebrew: om det saknas säger programmet det (det installeras från brew.sh). På Linux ber installationen om lösenordet med pkexec. Listan med licenserna finns också i <strong>Information och licens</strong>, under <strong>Tredjepartsprogram och licenser</strong>."
     ]
    ],

@@ -62,7 +62,7 @@ fn stessa_tabella_di_interfaccia_py() {
     }
     // dopo quelle di Python vengono solo le icone delle sezioni nuove di Rust
     let solo_rust: Vec<&str> = ICONE.iter().skip(voci.len()).map(|(n, _)| *n).collect();
-    assert_eq!(solo_rust, ["upd", "vid", "aud", "hom", "dsk"], "numero di icone diverso");
+    assert_eq!(solo_rust, ["upd", "vid", "aud", "hom", "dsk", "key", "rep", "hrg", "ocr", "wat", "mus", "pcs", "net", "hrt", "brm", "pwr", "lck", "box"], "numero di icone diverso");
     for ((nome_py, corpo), (nome, forme)) in voci.iter().zip(ICONE) {
         assert_eq!(nome_py, nome);
         let tipi_py: String = corpo.match_indices("(\"").map(|(i, _)| corpo[i + 2..i + 3].to_string()).collect();

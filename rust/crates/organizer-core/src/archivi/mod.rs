@@ -76,7 +76,7 @@ pub struct Esiti {
     pub cestinati: usize,
 }
 
-fn rifiutato(messaggio: String) -> Errore {
+pub(crate) fn rifiutato(messaggio: String) -> Errore {
     Errore::Valore(messaggio)
 }
 
@@ -284,7 +284,7 @@ fn libero_vero(p: &Path) -> io::Result<u64> {
 }
 
 /// Byte che l'estrazione può scrivere: quanto dichiara l'archivio, se il disco li regge.
-fn tetto(dichiarato: u64, cartella: &Path) -> Esito<u64> {
+pub(crate) fn tetto(dichiarato: u64, cartella: &Path) -> Esito<u64> {
     let libero = spazio_libero(cartella)?;
     if dichiarato.saturating_add(MARGINE) > libero {
         let (s, l) = ((dichiarato / BLOCCO).to_string(), (libero / BLOCCO).to_string());
@@ -526,7 +526,7 @@ pub(crate) fn scrivi(sorgente: &mut dyn Read, dest: &Path, resto: &mut u64, ferm
     Ok(())
 }
 
-fn dentro(radice: &Path, parti: &[String]) -> Esito<PathBuf> {
+pub(crate) fn dentro(radice: &Path, parti: &[String]) -> Esito<PathBuf> {
     let mut dest = radice.to_path_buf();
     for x in parti {
         dest.push(x);
@@ -542,12 +542,12 @@ fn dentro(radice: &Path, parti: &[String]) -> Esito<PathBuf> {
 }
 
 /// Nome provvisorio, diverso a ogni chiamata.
-fn provvisorio(cartella: &Path, coda: &str) -> PathBuf {
+pub(crate) fn provvisorio(cartella: &Path, coda: &str) -> PathBuf {
     crate::base::nome_provvisorio(cartella, coda)
 }
 
 /// Toglie una cartella provvisoria creata da noi (mai file dell'utente).
-fn togli_albero(c: &Path) {
+pub(crate) fn togli_albero(c: &Path) {
     if fs::remove_dir_all(c).is_ok() || !c.exists() {
         return;
     }
@@ -574,7 +574,7 @@ fn togli_albero(c: &Path) {
 }
 
 /// Toglie i file provvisori quando esce (anche per errore).
-struct Pulisci<F: Fn(&Path)>(PathBuf, F);
+pub(crate) struct Pulisci<F: Fn(&Path)>(pub(crate) PathBuf, pub(crate) F);
 
 impl<F: Fn(&Path)> Drop for Pulisci<F> {
     fn drop(&mut self) {
@@ -585,7 +585,7 @@ impl<F: Fn(&Path)> Drop for Pulisci<F> {
 }
 
 /// Dà al provvisorio il nome libero vero; riprova se nel frattempo qualcuno lo prende.
-fn dai_nome(tmp: &Path, voluto: &Path) -> Esito<PathBuf> {
+pub(crate) fn dai_nome(tmp: &Path, voluto: &Path) -> Esito<PathBuf> {
     for _ in 0..1000 {
         let finale = sicuro::nome_libero(voluto, None);
         match sicuro::rinomina_esclusiva(tmp, &finale) {
@@ -619,10 +619,17 @@ pub fn estrai(p: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize)> {
             let mut z = zip::ZipArchive::new(BufReader::new(File::open(p)?)).map_err(errore_zip)?;
             for i in 0..z.len() {
                 let mut f = z.by_index(i).map_err(errore_zip)?;
-                if f.is_dir() || f.is_symlink() {
-                    continue; // cartella (creata quando serve) o collegamento
+                if f.is_symlink() {
+                    continue;
                 }
                 let nome = f.name().map_err(errore_zip)?.into_owned();
+                if f.is_dir() {
+                    // quelle con qualcosa dentro nascono da sole: serve per le cartelle vuote
+                    if let Ok(c) = parti(&nome).and_then(|x| dentro(&tmp, &x)) {
+                        let _ = fs::create_dir_all(c);
+                    }
+                    continue;
+                }
                 let dest = dentro(&tmp, &parti(&nome)?)?;
                 scrivi(&mut f, &dest, &mut resto, ferma)?;
                 n += 1;
@@ -734,6 +741,57 @@ fn testo_relativo(rel: &Path, nome: Option<&OsStr>) -> String {
     parti.join("/")
 }
 
+/// Mette nello zip tutto quello che c'è in `c`. Ritorna quanti file; in `saltati` quelli rimasti
+/// fuori (collegamenti, illeggibili, solo cloud): con anche uno solo l'archivio non è completo.
+pub(crate) fn riempi<W: Write + io::Seek>(
+    z: &mut zip::ZipWriter<W>,
+    c: &Path,
+    base: zip::write::FileOptions<'_, '_, ()>,
+    saltati: &mut Vec<String>,
+    ferma: Option<&Ferma>,
+) -> Esito<usize> {
+    let mut n = 0usize;
+    let mut errori_giro = Vec::new();
+    for passo in cammina(c, false, Some(&mut errori_giro)) {
+        saltati.extend(passo.collegamenti.iter().map(|x| x.to_string_lossy().into_owned()));
+        let rel = passo.cartella.strip_prefix(c).unwrap_or(Path::new("")).to_path_buf();
+        if passo.file.is_empty()
+            && passo.cartelle.is_empty()
+            && passo.collegamenti.is_empty()
+            && passo.cartella != c
+        {
+            // cartella vuota: resta nell'archivio
+            z.add_directory(format!("{}/", testo_relativo(&rel, None)), base).map_err(errore_zip)?;
+        }
+        for f in &passo.file {
+            if ferma.is_some_and(Ferma::richiesto) {
+                return Err(Errore::Annullato);
+            }
+            let q = passo.cartella.join(f);
+            // solo cloud: leggerlo lo scarica, e uno zip senza di lui sarebbe a meta': niente zip
+            if crate::nuvola::da_saltare(&q) {
+                saltati.push(f.to_string_lossy().into_owned());
+                continue;
+            }
+            let mut sorgente = File::open(&q)?;
+            let m = sorgente.metadata()?;
+            let opzioni = base
+                .last_modified_time(data_zip(m.modified().ok()))
+                .large_file(m.len() >= u64::from(u32::MAX) - BLOCCO);
+            #[cfg(unix)]
+            let opzioni = {
+                use std::os::unix::fs::PermissionsExt;
+                opzioni.unix_permissions(m.permissions().mode())
+            };
+            z.start_file(testo_relativo(&rel, Some(f)), opzioni).map_err(errore_zip)?;
+            io::copy(&mut sorgente, z)?;
+            n += 1;
+        }
+    }
+    saltati.extend(errori_giro);
+    Ok(n)
+}
+
 /// Chiude una cartella in «nome.zip» accanto (mai sopra uno zip che c'è già), poi lo rilegge per
 /// controllo. Ritorna (zip, file dentro). Collegamenti: non seguiti e non inclusi.
 pub fn comprimi(cartella: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize)> {
@@ -759,48 +817,11 @@ pub fn comprimi(cartella: &Path, ferma: Option<&Ferma>) -> Esito<(PathBuf, usize
     let _pulisci = Pulisci(tmp.clone(), |q: &Path| {
         let _ = sicuro::togli_nostro(q);
     });
-    let mut n = 0usize;
+    let n;
     {
         let mut z = zip::ZipWriter::new(BufWriter::new(file_tmp));
         let base = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
-        let mut errori_giro = Vec::new();
-        for passo in cammina(c, false, Some(&mut errori_giro)) {
-            saltati.extend(passo.collegamenti.iter().map(|x| x.to_string_lossy().into_owned()));
-            let rel = passo.cartella.strip_prefix(c).unwrap_or(Path::new("")).to_path_buf();
-            if passo.file.is_empty()
-                && passo.cartelle.is_empty()
-                && passo.collegamenti.is_empty()
-                && passo.cartella != c
-            {
-                // cartella vuota: resta nell'archivio
-                z.add_directory(format!("{}/", testo_relativo(&rel, None)), base).map_err(errore_zip)?;
-            }
-            for f in &passo.file {
-                if ferma.is_some_and(Ferma::richiesto) {
-                    return Err(Errore::Annullato);
-                }
-                let q = passo.cartella.join(f);
-                // solo cloud: leggerlo lo scarica, e uno zip senza di lui sarebbe a meta': niente zip
-                if crate::nuvola::da_saltare(&q) {
-                    saltati.push(f.to_string_lossy().into_owned());
-                    continue;
-                }
-                let mut sorgente = File::open(&q)?;
-                let m = sorgente.metadata()?;
-                let opzioni = base
-                    .last_modified_time(data_zip(m.modified().ok()))
-                    .large_file(m.len() >= u64::from(u32::MAX) - BLOCCO);
-                #[cfg(unix)]
-                let opzioni = {
-                    use std::os::unix::fs::PermissionsExt;
-                    opzioni.unix_permissions(m.permissions().mode())
-                };
-                z.start_file(testo_relativo(&rel, Some(f)), opzioni).map_err(errore_zip)?;
-                io::copy(&mut sorgente, &mut z)?;
-                n += 1;
-            }
-        }
-        saltati.extend(errori_giro);
+        n = riempi(&mut z, c, base, &mut saltati, ferma)?;
         let mut scrittore = z.finish().map_err(errore_zip)?;
         scrittore.flush()?;
         scrittore.get_ref().sync_all()?;

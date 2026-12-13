@@ -41,22 +41,36 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
             ("Impronte", "imp"),
             ("Archivi", "arc"),
             ("Nomi problematici", "nom"),
+            ("Cartella protetta", "key"),
         ],
     ),
-    ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana")]),
-    ("Automatico", &[("Osserva", "eye"), ("Pianifica", "clk")]),
-    ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf")]),
+    ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana"), ("Rapporto mensile", "rep")]),
+    ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Pianifica", "clk")]),
+    ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
+    (
+        "Computer",
+        &[
+            ("Scheda del PC", "pcs"),
+            ("Rete", "net"),
+            ("Salute dei dischi", "hrt"),
+            ("Temporanei e cache", "brm"),
+            ("Programmi all'avvio", "pwr"),
+            ("File bloccati", "lck"),
+            ("Trasloco PC", "box"),
+        ],
+    ),
     ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set")]),
 ];
 
 // i testi qui sopra si traducono a video: segnati per chi controlla i cataloghi
-const _GRUPPI: [&str; 7] = [
+const _GRUPPI: [&str; 8] = [
     organizer_core::lingua::segna("Panoramica"),
     organizer_core::lingua::segna("Inizio"),
     organizer_core::lingua::segna("Strumenti file"),
     organizer_core::lingua::segna("Controllo"),
     organizer_core::lingua::segna("Automatico"),
     organizer_core::lingua::segna("Media"),
+    organizer_core::lingua::segna("Computer"),
     organizer_core::lingua::segna("Sistema"),
 ];
 
@@ -84,6 +98,9 @@ pub const INFORMAZIONI: &str = concat!(
     "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
     "Informativa completa: https://master-organizer.multiutility.space/privacy.html"
 );
+
+/// La parte sulla rete delle sezioni arrivate con la 0.16 (a parte: il testo sopra e' gia' tradotto).
+pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova della velocità (sezione Rete) parla con speed.cloudflare.com, che riceve il tuo indirizzo IP. Le lingue per i PDF ricercabili si scaricano da GitHub. Tutte e due solo dopo il tuo Sì.");
 
 /// Il titolo della finestra.
 pub fn titolo_finestra() -> String {
@@ -1053,6 +1070,8 @@ impl App {
             ui.label(RichText::new(format!("Master Organizer {VERSIONE}")).font(egui::FontId::new(15.0, caratteri::forte())));
             ui.add_space(6.0);
             ui.label(RichText::new(tf(INFORMAZIONI, &[&VERSIONE])).color(p.testo));
+            ui.add_space(6.0);
+            ui.label(RichText::new(t(INFORMAZIONI_RETE)).color(p.testo));
             ui.add_space(6.0);
             egui::CollapsingHeader::new(t("Programmi di terzi e licenze")).id_salt("organizer.terzi").show(ui, |ui| {
                 ui.label(RichText::new(t("Non inclusi: Organizer li trova sul sistema o li installa quando lo chiedi. Ognuno ha la sua licenza.")).color(p.tenue));

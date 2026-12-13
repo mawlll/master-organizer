@@ -93,6 +93,58 @@
     "Mennyi helyet foglal az egyes fájltípus egy mappában, és melyek a legnagyobb fájlok; CSV-be exportálható."
    ],
    [
+    "Védett mappa",
+    "Egy mappát jelszóval védett fájlba zár (AES-256), a fájlnevek elrejtésével is, és újra megnyitja. 7-Zippel is megnyitható."
+   ],
+   [
+    "Kereshető PDF-ek",
+    "Beolvassa a szkennelt és fényképezett dokumentumok szövegét 27 nyelven: az új PDF-ben kereshetsz és másolhatsz. Minden a számítógépeden történik."
+   ],
+   [
+    "Vízjel",
+    "Szöveg vagy logó sok fényképen és PDF-en egyszerre: helyzet, átlátszóság, átlósan vagy ismételve. Az eredetik változatlanok maradnak."
+   ],
+   [
+    "Zenei gyűjtemény",
+    "Megkeresi az előadó, album, év vagy borító nélküli számokat, kiegészíti őket, és Előadó/Album mappákba rendezi."
+   ],
+   [
+    "Lejáratok",
+    "Szabályok, például «a Letöltésekben, 90 nap után, a Lomtárba». Előbb megnézed őket, vagy naponta maguktól lefutnak."
+   ],
+   [
+    "Havi jelentés",
+    "Mennyi hely foglalt, mi nőtt az utolsó alkalom óta, és mi szabadítható fel, egy oldalon."
+   ],
+   [
+    "Hálózat",
+    "Mennyit töltesz le és fel most, grafikonnal. Hálózati kártyák, router, DNS, csatlakozó programok és sebességteszt."
+   ],
+   [
+    "Lemezek állapota",
+    "Minden lemez hőmérséklete, kopása, üzemórái és hibái, egyszerű szavakkal megfogalmazott értékeléssel, mielőtt tönkremenne."
+   ],
+   [
+    "Ideiglenes fájlok és gyorsítótár",
+    "Mennyit foglalnak az ideiglenes fájlok és a böngészők gyorsítótárai, és a kiválasztottak takarítása."
+   ],
+   [
+    "Indítási programok",
+    "Mi indul el magától a számítógéppel: kikapcsolhatod és visszakapcsolhatod, semmit sem kell eltávolítani."
+   ],
+   [
+    "Zárolt fájlok",
+    "Megmondja, melyik program tart nyitva egy fájlt, amely nem mozgatható, és megkéri, hogy záródjon be."
+   ],
+   [
+    "PC-költöztetés",
+    "Elmenti a telepített programok listáját, és az új számítógépen mindet egyszerre visszateszi."
+   ],
+   [
+    "PC adatlap",
+    "Processzor, memória, videokártya, lemezek és rendszer egy oldalon, másolásra készen, ha segítséget kérsz."
+   ],
+   [
     "Napló",
     "Minden átnevezés, áthelyezés és címkemódosítás rögzül. Egy kattintás, és a fájlok visszaállnak az eredeti állapotba."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
+  "0.16.0": [
+   "Tizenhárom új rész. Hálózat: mennyit töltesz le és fel most, a hálózati kártyák adatai, a csatlakozó programok és a sebességteszt.",
+   "PC-költöztetés: elmenti a programok listáját, és újratelepíti őket az új számítógépen. Indítási programok: mi indul el magától, ki- és visszakapcsolható.",
+   "Ideiglenes fájlok és gyorsítótár, Lemezek állapota, Zárolt fájlok és PC adatlap: a számítógéped ellenőrzés alatt.",
+   "Kereshető PDF-ek: beolvassa a szkennelések és fényképek szövegét 27 nyelven, a számítógépeden. Vízjel: szöveg vagy logó sok fényképen és PDF-en egyszerre.",
+   "Védett mappa: egy mappa egyetlen jelszavas fájlban, AES-256 titkosítással.",
+   "Zenei gyűjtemény: kiegészíti az előadót, albumot, évet és borítót, és rendezi a számokat. Lejáratok: a régi fájlok a Lomtárba, a te szabályaid szerint.",
+   "Havi jelentés: mennyi hely foglalt, mi nőtt, és mi szabadítható fel."
+  ],
   "0.15.2": [
    "Fedora, RHEL és openSUSE: a Programok és a Telepített programok lap dnf-fel és zypperrel is működik.",
    "Linux: a Master Organizer az értesítési területre kicsinyíthető (KDE, XFCE, Cinnamon; GNOME alatt az AppIndicator bővítmény kell).",
@@ -402,6 +463,9 @@
      [
       "új verzió értesítése: naponta legfeljebb egyszer a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
+      "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet;",
+      "Kereshető PDF-ek rész, amikor először használsz egy nyelvet: a nyelvi fájl a GitHubról (GitHub, Inc.) töltődik le, amely megkapja az IP-címedet. A dokumentumokat a számítógéped olvassa be, és nem küldi el sehová;",
+      "Zenei gyűjtemény rész, ha bejelölve hagyod az «év és borító keresése a hálózaton» opciót: az előadó és az album az IP-címeddel együtt eljut a MusicBrainzhez és a Cover Art Archive-hoz (Internet Archive);",
       "Média szakasz, részletek és borítók, amikor kéred: a keresett cím és szerző az IP-címeddel együtt eljut a TMDB-hez, a MusicBrainzhez, a Cover Art Archive-hoz (Internet Archive), az Open Libraryhez (Internet Archive) vagy az AniListhez, mindegyikhez a saját adatvédelmi tájékoztatója szerint; néhány az Európai Unión kívül van."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Védett mappa",
+    [
+     "Válaszd ki a <strong>Mappa</strong> mezőt, írd be kétszer a jelszót (legalább 8 karakter), és nyomd meg a <strong>Védelem</strong> gombot. Mellette létrejön egy .zip fájl, AES-256 titkosítással, és mielőtt megmondaná, hogy rendben van, visszaolvassa. A <strong>a fájlnevek elrejtése is</strong> opcióval aki megtalálja a fájlt, azt sem látja, mi van benne.",
+     "A jelszó sehol sincs elmentve: ha elfelejted, a fájlok nem állíthatók vissza. Az eredeti mappa a helyén marad, hacsak nem a Lomtárba küldést választod: amíg a Lomtár nincs kiürítve, onnan még olvasható.",
+     "Az újranyitáshoz válaszd ki a <strong>Védett fájl</strong> mezőt, írd be a jelszót, és nyomd meg az <strong>Újranyitás</strong> gombot: a fájlok egy új mappában kerülnek vissza mellé."
+    ]
+   ],
+   [
     "Problémás nevek",
     [
      "Megtalálja azokat a neveket, amelyek gondot okoznak, főleg Windowson és más programokkal: túl hosszú útvonal (260 karakter vagy több), pontra vagy szóközre végződő név, Windowson nem megengedett karakter, fenntartott Windows-név, üres fájl (0 bájt, az <strong>az üres fájlok is (0 bájt)</strong> beállítással), semmire sem mutató hivatkozás.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Lejáratok",
+    [
+     "Egy szabály azt mondja: ebben a mappában az adott napnál régebbi fájlok a Lomtárba kerülnek. Korlátozhatod bizonyos kiterjesztésekre. A létrehozás és a módosítás közül a későbbi dátum számít, így egy frissen letöltött fájl soha nem jár le azonnal.",
+     "A <strong>Lejártak megtekintése</strong> megmutatja a listát, és te döntesz. A <strong>naponta magától</strong> opcióval a szabály naponta egyszer lefut, amíg a Master Organizer nyitva van, az értesítési területen is; ha 500-nál több fájlt talál, megáll, és rád vár. A Naplóból visszavonható. Parancssorból: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Ütemezés",
     [
      "Minden nap adott időpontban lefuttat egy ellenőrzést, akár bezárt programmal is. Válaszd ki az <strong>Ellenőrzés</strong> értékét (duplikátumok tartalom szerint, hasonló fotók, sérült fájlok (gyors ellenőrzés), a mappák mérete, elemzés kiterjesztés szerint), a <strong>Mappa</strong> értékét és az időpontot a <strong>minden nap ekkor:</strong> mezőben (24 órás ÓÓ:PP formátum, alapból 03:00), majd nyomd meg a <strong>Hozzáadás</strong> gombot.",
@@ -683,6 +762,13 @@
       "Linux: felhasználói systemd időzítő (ha a számítógép ki volt kapcsolva az ütemezett időpontban, az ellenőrzés a lehető leghamarabb elindul). systemd nélkül a program ezt jelzi, és a cron használatát javasolja;",
       "macOS: felhasználói launchd ügynök."
      ]
+    ]
+   ],
+   [
+    "Havi jelentés",
+    [
+     "A <strong>Jelentés készítése</strong> megméri a kiválasztott mappát, és megmondja, mi nőtt körülbelül egy hónappal korábbihoz képest, mennyi hely maradt a lemezeken, mennyi szabadítható fel, és melyek a legnagyobb fájlok. Csak olvas; a <strong>Mentés fájlba...</strong> szövegként megőrzi.",
+     "Az első jelentés összehasonlítási alap a következőkhöz. Hogy magától elkészüljön, használd az Ütemezést, vagy az <code>organizer rapporto</code> parancsot a mappa megadásával."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Zenei gyűjtemény",
+    [
+     "A <strong>Számok ellenőrzése</strong> felsorolja azokat, amelyekből hiányzik az előadó, album, cím, sorszám, év vagy borító, és megmondja, mivel egészítené ki őket: a mappa többi száma, a fájlnevek és, ha bejelölve hagyod, a MusicBrainz és a Cover Art Archive (megkapják az előadót, az albumot és az IP-címedet). A <strong>Bejelöltek kiegészítése</strong> csak az üres mezőket tölti ki.",
+     "A <strong>Rendezés előadó és album szerint...</strong> megmutatja, hová kerülnének a számok, és ha igent mondasz, Előadó/Album mappákba helyezi őket. Minden visszavonható a Naplóból."
+    ]
+   ],
+   [
     "Képek",
     [
      "Megváltoztatja a képek formátumát és méretét, és eltávolítja a rejtett adatokat. Beolvassa a JPG, PNG, WebP, BMP, TIFF és GIF formátumot; JPG, PNG és WebP formátumba ír. A HEIC fájlok egyelőre nem olvashatók.",
@@ -736,6 +829,13 @@
       "<strong>eredmény</strong>: <strong>új fájl az eredeti mellett</strong> vagy <strong>csere (az eredeti a Lomtárban)</strong>."
      ],
      "Nyomd meg az <strong>Előnézet</strong>, majd a <strong>Végrehajtás a bejelölteken</strong> gombot. Az új fájl soha nem kapja meg egy meglévő fájl nevét („név (2)” lesz). „Csere” esetén az eredeti csak azután kerül a Lomtárba, hogy az új fájl elkészült és ellenőrizve lett. Az animált képeket, a 16 bites képeket, a több képet tartalmazó fájlokat és a már kívánt állapotú képeket kihagyja, az okkal együtt."
+    ]
+   ],
+   [
+    "Vízjel",
+    [
+     "Szöveget vagy logót tesz fényképekre és PDF-ekre. Nyomd meg a <strong>Fájlok listázása</strong> gombot, válaszd ki a jelet, hová kerüljön, mennyire legyen átlátszó és milyen széles, majd a <strong>Próba az elsőn</strong> gombbal nézd meg az eredményt, a <strong>Végrehajtás a bejelölteken</strong> gombbal pedig csináld meg mindet.",
+     "Az új fájlok a «vízjellel» almappába kerülnek. A szövegben használhatod a következőket: <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> és <code>{pagine}</code>. Az új fényképekbe nem kerül át a hely és más rejtett adat; a PDF-ekben a szöveg szöveg marad."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Kereshető PDF-ek",
+    [
+     "A szkenneléseket olyan PDF-ekké alakítja, amelyekben a szöveg kereshető és másolható. Az <strong>Előnézet</strong> megmondja, hány oldalon nincs szöveg; a <strong>Bejelöltek kereshetővé tétele</strong> mellettük új fájlt hoz létre «_ocr» végződéssel. Az oldalak kinézete nem változik, az eredetik megmaradnak. A <strong>a fényképek is (JPG, PNG, TIFF)</strong> opcióval a dokumentumokról készült fényképekből is PDF lesz.",
+     "A szöveget a Tesseract olvassa be a számítógépeden: a dokumentumok nem kerülnek az internetre. Szükség van a Tesseractra és PDF-ekhez a Ghostscriptre: ha hiányoznak, a rész telepíti őket. Válaszd ki a <strong>Dokumentumok nyelve</strong> mezőt; első alkalommal a nyelvi fájl a GitHubról töltődik le."
+    ]
+   ],
+   [
     "Programok",
     [
      "Egy menetben telepíti a használt programokat, például egy frissen beállított számítógépen. A listát egyszer írod meg: a <strong>Lista megnyitása</strong> megnyitja a listafájlt (és létrehozza, ha hiányzik), az <strong>Újratöltés</strong> újra beolvassa. Kezdetben a lista üres.",
@@ -819,6 +926,51 @@
      "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. Windowson a frissítés külön ablakban nyílik meg. A végén a lista újra beolvasódik.",
      "A <strong>Bejelöltek eltávolítása</strong> eltávolítja a számítógépről a bejelölt programokat, azokat is, amelyekhez nincs frissítés, egy kérdés után, amely felsorolja őket. Windowson az eltávolítás külön ablakban nyílik meg, és egyes programok saját kérdéseket tesznek fel. Linuxon apt esetén először próbafuttatás történik, és a kérdés azt is megmondja, mely más csomagok tűnnének el, mert szükségük van a bejelöltekre; a pacman és a Homebrew maguktól megtagadják, ha egy másik programnak szüksége van rájuk.",
      "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
+    ]
+   ],
+   [
+    "Hálózat",
+    [
+     "Fent látszik, mennyit töltesz le és fel most, az utolsó két perc grafikonjával. Alatta hálózati kártyánként: címek, router, DNS és a forgalom a számítógép bekapcsolása óta. A <strong>Csatlakozó programok</strong> felsorolja, mely programoknak van nyitott kapcsolata az internet felé, és kivel.",
+     "A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a speed.cloudflare.com segítségével. Csak akkor indul, ha igent mondasz, és legfeljebb 500 MB-ot fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül."
+    ]
+   ],
+   [
+    "Lemezek állapota",
+    [
+     "A <strong>Gyors ellenőrzés</strong> megkérdezi a lemezeket, jól vannak-e. A <strong>Teljes ellenőrzés</strong> hozzáadja a hőmérsékletet, kopást, üzemórákat és hibákat, ehhez a rendszer rendszergazdai engedélyt kér. Ha egy lemez veszélyben van, másold át azonnal máshová a fontos fájlokat.",
+     "Linuxon és macOS-en a smartmontools szükséges, amelyet a rész telepít. Néhány USB-lemez semmit sem árul el magáról. Parancssorból: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Ideiglenes fájlok és gyorsítótár",
+    [
+     "A <strong>Foglaltság megtekintése</strong> megméri az ideiglenes fájlokat, a böngészők és a rendszer gyorsítótárait, és mindegyiknél megmondja, mi történik az eltávolításakor. A <strong>Bejelöltek takarítása</strong> véglegesen törli őket, a Lomtár érintése nélkül. A friss és a használatban lévő fájlok megmaradnak; a dokumentumokhoz, jelszavakhoz, előzményekhez és könyvjelzőkhöz nem nyúl."
+    ]
+   ],
+   [
+    "Indítási programok",
+    [
+     "Felsorolja, mi indul el magától a számítógép bekapcsolásakor, és honnan. A <strong>Bejelöltek kikapcsolása</strong> leállítja, a <strong>Bejelöltek bekapcsolása</strong> visszateszi: a bejegyzés megmarad, semmi sem települ le. Az összes felhasználó bejegyzéseit csak a rendszergazda módosíthatja, a rendszerbeállításokból."
+    ]
+   ],
+   [
+    "Zárolt fájlok",
+    [
+     "Ha a rendszer azt mondja, hogy egy fájl használatban van, válaszd ki a fájlt vagy mappát, és nyomd meg a <strong>Ki használja?</strong> gombot: látod a programokat, amelyek nyitva tartják. A <strong>Bezárás kérése</strong> erőszak nélkül bezárja őket. Windowson, ha van mentetlen munkájuk, ők maguk rákérdeznek; Linuxon és macOS-en azonnal bezáródnak: előbb mentsd el a munkádat. A rendszer programjaihoz nem nyúl."
+    ]
+   ],
+   [
+    "PC-költöztetés",
+    [
+     "A régi számítógépen nyomd meg a <strong>Programlista mentése...</strong> gombot, és másold a fájlt pendrive-ra. Az újon nyomd meg a <strong>Lista megnyitása...</strong> gombot: a hiányzó programok be vannak jelölve, a <strong>Bejelöltek telepítése</strong> mindet telepíti winget, Homebrew vagy a Linux csomagkezelője segítségével.",
+     "A kézzel telepített programok, amelyeket a csomagkezelő nem ismer, külön vannak felsorolva. A lista azonos csomagkezelőjű számítógépek között érvényes; csak neveket és verziókat tartalmaz, a programok adatait nem."
+    ]
+   ],
+   [
+    "PC adatlap",
+    [
+     "Megmutatja a rendszert, a processzort, a memóriát, az alaplapot, a videokártyát és a lemezeket. Az <strong>Összes másolása</strong> a vágólapra teszi, beillesztésre készen, ha segítséget kérsz. A számítógép neve, a sorozatszámok és a címek kimaradnak."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
      ],
      "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától legfeljebb naponta egyszer beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
+     "Mindig és csak a kérésedre kerül az internetre a sebességteszt (speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.",
      "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.",
      "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Argumentumokkal indítva a Master Organizer ablak nélkül dolgozik, ugyanazokkal a funkciókkal. --applica nélkül csak az előnézetet mutatja, és semmihez sem nyúl; amit eltávolít, az mindig a Lomtárba kerül; a <kbd>Ctrl</kbd>+<kbd>C</kbd> leállítja a feladatot, és megtartja a részeredményt. A --help felsorolja a parancsokat, a --version kiírja a verziót, a --json JSON-ban adja a kimenetet. Kilépési kódok: 0 minden rendben, 1 hibák a feladat során, 2 hibás parancs.",
      "Parancsok: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Minden parancsnak saját --help kapcsolója van. Az apri parancs és utána egy mappa ehelyett az ablakot nyitja meg, már azon a mappán.",
+     "További parancsok: <code>rapporto</code> a mappa megadásával (mekkora és mi nőtt), <code>scadenze</code> (a szabályaid szerint lejárt fájlok; --applica esetén a Lomtárba kerülnek), <code>dischi</code> (lemezek állapota).",
      "Windowson a program abba a terminálba ír, amelyből elindítottad."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): PDF-eket tömörít. winget, Homebrew, apt, dnf, zypper vagy pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): lemezekhez és audio CD-khez használatosak."
      ],
+     "A Kereshető PDF-ek a Tesseractot használja (Apache 2.0 licenc); a Lemezek állapota Linuxon és macOS-en a smartmontools programot (GPL). A saját részükből telepíthetők, csak ha kéred.",
      "macOS-en a Homebrew szükséges: ha hiányzik, a program ezt jelzi (a brew.sh oldalról telepíthető). Linuxon a telepítés a pkexec-kel kéri a jelszót. A licencek listája a <strong>Névjegy és licenc</strong> alatt is megtalálható, a <strong>Harmadik féltől származó programok és licencek</strong> részben."
     ]
    ],

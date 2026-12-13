@@ -93,6 +93,58 @@
     "Kui palju ruumi iga failitüüp kaustas võtab ja millised failid on suurimad, eksporditav CSV-sse."
    ],
    [
+    "Kaitstud kaust",
+    "Sulgeb kausta parooliga faili (AES-256), ka failinimed peidetud, ja avab selle uuesti. Avaneb ka 7-Zipiga."
+   ],
+   [
+    "Otsitavad PDF-id",
+    "Loeb teksti skaneeritud dokumentidest ja dokumendifotodelt 27 keeles: uues PDF-is saad otsida ja kopeerida. Kõik toimub sinu arvutis."
+   ],
+   [
+    "Vesimärk",
+    "Tekst või logo korraga paljudel fotodel ja PDF-idel: asukoht, läbipaistvus, diagonaalselt või korduvalt. Originaalid jäävad nagu olid."
+   ],
+   [
+    "Muusikaraamatukogu",
+    "Leiab lood, millel puudub esitaja, album, aasta või kaanepilt, täidab need ja paneb kaustadesse Esitaja/Album."
+   ],
+   [
+    "Aegumine",
+    "Reeglid nagu «kaustas Allalaadimised, 90 päeva pärast, Prügikasti». Vaatad need kõigepealt üle või töötavad need ise iga päev."
+   ],
+   [
+    "Kuuaruanne",
+    "Kui palju ruumi on kasutusel, mis on eelmisest korrast kasvanud ja mida saab vabastada, ühel lehel."
+   ],
+   [
+    "Võrk",
+    "Kui palju praegu alla ja üles laed, graafikuga. Võrgukaardid, ruuter, DNS, ühendatud programmid ja kiirustest."
+   ],
+   [
+    "Ketaste seisukord",
+    "Iga ketta temperatuur, kulumine, töötunnid ja vead, hinnang lihtsate sõnadega enne, kui see rikki läheb."
+   ],
+   [
+    "Ajutised failid ja vahemälu",
+    "Kui palju ruumi võtavad ajutised failid ja brauserite vahemälud ning valitute puhastamine."
+   ],
+   [
+    "Käivitusprogrammid",
+    "Mis käivitub arvutiga ise: võid selle välja ja uuesti sisse lülitada, midagi eemaldamata."
+   ],
+   [
+    "Lukustatud failid",
+    "Ütleb, milline programm hoiab avatuna faili, mida ei saa teisaldada, ja palub sellel sulguda."
+   ],
+   [
+    "Arvuti kolimine",
+    "Salvestab paigaldatud programmide loendi ja paneb need kõik korraga uude arvutisse tagasi."
+   ],
+   [
+    "Arvuti kaart",
+    "Protsessor, mälu, videokaart, kettad ja süsteem ühel lehel, valmis kopeerimiseks, kui abi küsid."
+   ],
+   [
     "Logi",
     "Iga ümbernimetamine, teisaldamine ja sildimuudatus salvestatakse. Ühe klõpsuga on failid tagasi nagu enne."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
+  "0.16.0": [
+   "Kolmteist uut jaotist. Võrk: kui palju praegu alla ja üles laed, võrgukaartide andmed, ühendatud programmid ja kiirustest.",
+   "Arvuti kolimine: salvestab programmide loendi ja paigaldab need uues arvutis uuesti. Käivitusprogrammid: mis käivitub ise, välja ja uuesti sisse lülitatav.",
+   "Ajutised failid ja vahemälu, Ketaste seisukord, Lukustatud failid ja Arvuti kaart: arvuti sinu kontrolli all.",
+   "Otsitavad PDF-id: loeb teksti skaneeringutest ja fotodelt 27 keeles, sinu arvutis. Vesimärk: tekst või logo korraga paljudel fotodel ja PDF-idel.",
+   "Kaitstud kaust: kaust ühes parooliga failis, krüptitud AES-256-ga.",
+   "Muusikaraamatukogu: täidab esitaja, albumi, aasta ja kaanepildi ning sorteerib lood. Aegumine: vanad failid Prügikasti sinu reeglite järgi.",
+   "Kuuaruanne: kui palju ruumi on kasutusel, mis on kasvanud ja mida saab vabastada."
+  ],
   "0.15.2": [
    "Fedora, RHEL ja openSUSE: vahekaardid Programmid ja Paigaldatud programmid töötavad dnf-i ja zypperiga.",
    "Linux: Master Organizer saab minna teavitusalale (KDE, XFCE, Cinnamon; GNOME vajab laiendust AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "teade uuest versioonist: kõige rohkem kord päevas loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
+      "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi;",
+      "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
+      "jaotis Muusikaraamatukogu, kui jätad linnukese «otsi aastat ja kaanepilti võrgust»: esitaja ja album koos sinu IP-aadressiga jõuavad MusicBrainzi ja Cover Art Archive'i (Internet Archive);",
       "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Kaitstud kaust",
+    [
+     "Vali <strong>Kaust</strong>, kirjuta parool kaks korda (vähemalt 8 märki) ja vajuta <strong>Kaitse</strong>. Kõrvale tekib .zip-fail, krüptitud AES-256-ga ja uuesti läbi loetud enne, kui sulle öeldakse, et kõik on korras. Valikuga <strong>peida ka failinimed</strong> ei näe faili leidja isegi seda, mis selles on.",
+     "Parooli ei salvestata kuhugi: kui unustad selle, ei saa faile taastada. Lähtekaust jääb oma kohale, kui sa just ei vali selle Prügikasti saatmist: kuni Prügikast pole tühjendatud, saab seda sealt veel lugeda.",
+     "Uuesti avamiseks vali <strong>Kaitstud fail</strong>, kirjuta parool ja vajuta <strong>Ava uuesti</strong>: failid tulevad tagasi uude kausta kõrvale."
+    ]
+   ],
+   [
     "Probleemsed nimed",
     [
      "Leiab nimed, mis tekitavad probleeme, eriti Windowsis ja teiste programmidega: liiga pikk asukoht (260 märki või rohkem), punkti või tühikuga lõppev nimi, Windowsis lubamatu märk, Windowsi reserveeritud nimi, tühi fail (0 baiti, valikuga <strong>ka tühjad failid (0 baiti)</strong>), link, mis ei osuta millelegi.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Aegumine",
+    [
+     "Reegel ütleb: selles kaustas lähevad teatud arvust päevadest vanemad failid Prügikasti. Võid selle piirata teatud laienditega. Loeb loomise ja muutmise hilisem kuupäev, nii et äsja alla laaditud fail ei aegu kunagi kohe.",
+     "<strong>Vaata, mis on aegunud</strong> näitab loendit ja otsustad sina. Valikuga <strong>iga päev ise</strong> töötab reegel kord päevas, kuni Master Organizer on avatud, ka teavitusalas; kui see leiab üle 500 faili, peatub ja ootab sind. Saab Logist tagasi võtta. Käsureal: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Ajasta",
     [
      "Käivitab kontrolli iga päev kindlal kellaajal, ka siis, kui programm on suletud. Vali <strong>Kontroll</strong> (duplikaadid sisu järgi, sarnased fotod, katkised failid (kiire kontroll), kaustade suurus, analüüs laiendi järgi), <strong>Kaust</strong> ja kellaaeg väljal <strong>iga päev kell</strong> (24 tunni vorming HH:MM, vaikimisi 03:00), seejärel <strong>Lisa</strong>.",
@@ -683,6 +762,13 @@
       "Linux: kasutaja systemd taimer (kui arvuti oli ajastatud ajal välja lülitatud, alustab kontroll esimesel võimalusel). Ilma systemd-ta ütleb programm seda ja soovitab kasutada cron-i;",
       "macOS: kasutaja launchd agent."
      ]
+    ]
+   ],
+   [
+    "Kuuaruanne",
+    [
+     "<strong>Tee aruanne</strong> kaalub valitud kausta ja ütleb, mis on kasvanud umbes kuu aja taguse seisuga võrreldes, kui palju ruumi ketastel on jäänud, kui palju saab vabastada ja millised on suurimad failid. Ainult loeb; <strong>Salvesta faili...</strong> hoiab seda tekstina.",
+     "Esimene aruanne on võrdlusalus järgmistele. Et see käiks ise, kasuta Ajasta või <code>organizer rapporto</code> ja kausta."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Muusikaraamatukogu",
+    [
+     "<strong>Kontrolli lugusid</strong> loetleb need, millel puudub esitaja, album, pealkiri, loo number, aasta või kaanepilt, ja ütleb, millega need täidetaks: kausta teised lood, failinimed ja, kui jätad linnukese, MusicBrainz ja Cover Art Archive (nad saavad esitaja, albumi ja sinu IP-aadressi). <strong>Täida märgitud</strong> täidab ainult tühjad väljad.",
+     "<strong>Korralda esitaja ja albumi järgi...</strong> näitab, kuhu lood läheksid, ja kui ütled jah, teisaldab need kaustadesse Esitaja/Album. Kõik saab Logist tagasi võtta."
+    ]
+   ],
+   [
     "Pildid",
     [
      "Muudab piltide vormingut ja suurust ning eemaldab peidetud andmeid. Loeb JPG, PNG, WebP, BMP, TIFF ja GIF; kirjutab JPG, PNG ja WebP. HEIC-faile praegu lugeda ei saa.",
@@ -736,6 +829,13 @@
       "<strong>tulemus</strong>: <strong>uus fail originaali kõrvale</strong> või <strong>asenda (originaal Prügikastis)</strong>."
      ],
      "Vajuta <strong>Eelvaade</strong>, seejärel <strong>Käivita märgitutel</strong>. Uus fail ei võta kunagi olemasoleva faili nime (sellest saab „nimi (2)”). Valikuga „asenda” läheb originaal Prügikasti alles siis, kui uus fail on kirjutatud ja kontrollitud. Animeeritud pildid, 16-bitised pildid, mitut pilti sisaldavad failid ja juba soovitud kujul pildid jäetakse vahele koos põhjusega."
+    ]
+   ],
+   [
+    "Vesimärk",
+    [
+     "Paneb teksti või logo fotodele ja PDF-idele. Vajuta <strong>Loetle failid</strong>, vali märk, kuhu see läheb, kui läbipaistev ja kui lai see on, siis <strong>Proovi esimesel</strong>, et näha tulemust, ja <strong>Käivita märgitutel</strong>, et teha kõik.",
+     "Uued failid lähevad alamkausta «vesimärgiga». Tekstis saad kasutada <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> ja <code>{pagine}</code>. Uutesse fotodesse ei kandu asukoht ja muud peidetud andmed; PDF-ides jääb tekst tekstiks."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Otsitavad PDF-id",
+    [
+     "Muudab skaneeringud PDF-ideks, milles saab teksti otsida ja kopeerida. <strong>Eelvaade</strong> ütleb, mitmel leheküljel pole teksti; <strong>Tee märgitud otsitavaks</strong> loob kõrvale uue faili, mis lõpeb «_ocr». Lehtede välimus ei muutu ja originaalid jäävad. Valikuga <strong>ka fotod (JPG, PNG, TIFF)</strong> saab iga dokumendifotost PDF.",
+     "Teksti loeb Tesseract sinu arvutis: dokumendid ei lähe internetti. Vaja on Tesseracti ja PDF-ide jaoks Ghostscripti: kui need puuduvad, paigaldab jaotis need. Vali <strong>Dokumentide keel</strong>; esimesel korral laaditakse selle fail alla GitHubist."
+    ]
+   ],
+   [
     "Programmid",
     [
      "Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Laadi uuesti</strong> loeb selle uuesti. Alguses on loend tühi.",
@@ -819,6 +926,51 @@
      "<strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. Windowsis avaneb uuendus eraldi aknas. Lõpus loetakse loend uuesti.",
      "<strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.",
      "Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>."
+    ]
+   ],
+   [
+    "Võrk",
+    [
+     "Üleval on näha, kui palju praegu alla ja üles laed, viimase kahe minuti graafikuga. Allpool iga võrgukaardi kohta: aadressid, ruuter, DNS ja liiklus arvuti sisselülitamisest saadik. <strong>Ühendatud programmid</strong> loetleb, millistel programmidel on internetti avatud ühendused ja kellega.",
+     "<strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist aadressiga speed.cloudflare.com. Käivitub ainult siis, kui ütled jah, ja võib kulutada kuni 500 MB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata."
+    ]
+   ],
+   [
+    "Ketaste seisukord",
+    [
+     "<strong>Kiire kontroll</strong> küsib ketaste käest, kas nad on terved. <strong>Täielik kontroll</strong> lisab temperatuuri, kulumise, töötunnid ja vead, ja selle jaoks küsib süsteem administraatori luba. Kui ketas on ohus, kopeeri olulised failid kohe mujale.",
+     "Linuxis ja macOS-is on vaja smartmontoolsi, mille jaotis paigaldab. Mõni USB-ketas ei ütle enda kohta midagi. Käsureal: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Ajutised failid ja vahemälu",
+    [
+     "<strong>Vaata, kui palju võtavad</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa."
+    ]
+   ],
+   [
+    "Käivitusprogrammid",
+    [
+     "Loetleb, mis käivitub arvuti sisselülitamisel ise ja kust. <strong>Lülita märgitud välja</strong> peatab selle, <strong>Lülita märgitud sisse</strong> toob tagasi: kirje jääb, midagi ei eemaldata. Kõigi kasutajate kirjeid saab muuta ainult administraator, süsteemiseadetest."
+    ]
+   ],
+   [
+    "Lukustatud failid",
+    [
+     "Kui süsteem ütleb, et fail on kasutuses, vali fail või kaust ja vajuta <strong>Kes seda kasutab?</strong>: näed programme, mis seda avatuna hoiavad. <strong>Palu sulguda</strong> sulgeb need jõudu kasutamata. Windowsis küsivad nad salvestamata töö korral ise; Linuxis ja macOS-is sulguvad need kohe: salvesta esmalt. Süsteemi programme ei puututa."
+    ]
+   ],
+   [
+    "Arvuti kolimine",
+    [
+     "Vanas arvutis vajuta <strong>Salvesta programmide loend...</strong> ja kopeeri fail mälupulgale. Uues vajuta <strong>Ava loend...</strong>: puuduvad programmid on märgitud, <strong>Paigalda märgitud</strong> paigaldab need kõik wingeti, Homebrew või Linuxi paketihalduriga.",
+     "Käsitsi paigaldatud programmid, mida paketihaldur ei tunne, loetletakse eraldi. Loend sobib samasuguse paketihalduriga arvutite vahel; see sisaldab ainult nimesid ja versioone, mitte programmide andmeid."
+    ]
+   ],
+   [
+    "Arvuti kaart",
+    [
+     "Näitab süsteemi, protsessorit, mälu, emaplaati, videokaarti ja kettaid. <strong>Kopeeri kõik</strong> paneb selle lõikelauale, valmis kleepimiseks, kui abi küsid. Arvuti nimi, seerianumbrid ja aadressid jäetakse välja."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust)."
      ],
      "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, kõige rohkem kord päevas, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
+     "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.",
      "Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.",
      "Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Argumentidega käivitatuna töötab Master Organizer ilma aknata, samade funktsioonidega. Ilma valikuta --applica näitab see ainult eelvaadet ja ei puuduta midagi; eemaldatu läheb alati Prügikasti; <kbd>Ctrl</kbd>+<kbd>C</kbd> peatab töö ja säilitab osalise tulemuse. --help loetleb käsud, --version näitab versiooni, --json annab väljundi JSON-is. Väljumiskoodid: 0 kõik korras, 1 vead töö ajal, 2 vale käsk.",
      "Käsud: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Igal käsul on oma --help. Käsk apri, millele järgneb kaust, avab hoopis akna, kohe selle kaustaga.",
+     "Muud käsud: <code>rapporto</code> ja kaust (kui palju kaalub ja mis on kasvanud), <code>scadenze</code> (sinu reeglite järgi aegunud failid; koos --applica lähevad need Prügikasti), <code>dischi</code> (ketaste seisukord).",
      "Windowsis kirjutab programm terminali, kust see käivitati."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt, dnf, zypper või pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): kasutatakse ketaste ja audio-CD-de jaoks."
      ],
+     "Otsitavad PDF-id kasutab Tesseracti (Apache 2.0 litsents); Ketaste seisukord Linuxis ja macOS-is kasutab smartmontoolsi (GPL). Need paigaldatakse oma jaotistest, ainult kui seda palud.",
      "macOS-is on Homebrew vajalik: kui see puudub, ütleb programm seda (see paigaldatakse saidilt brew.sh). Linuxis küsib paigaldamine parooli pkexec-iga. Litsentsidega loend on ka jaotises <strong>Teave ja litsents</strong>, osas <strong>Kolmanda osapoole programmid ja litsentsid</strong>."
     ]
    ],

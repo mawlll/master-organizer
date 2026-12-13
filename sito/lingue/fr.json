@@ -93,6 +93,58 @@
     "L'espace occupé par chaque type de fichier dans un dossier et les fichiers les plus volumineux, exportables en CSV."
    ],
    [
+    "Dossier protégé",
+    "Enferme un dossier dans un fichier avec mot de passe (AES-256), noms cachés compris, et le rouvre. S'ouvre aussi avec 7-Zip."
+   ],
+   [
+    "PDF recherchables",
+    "Lit le texte des numérisations et des photos de documents, en 27 langues : dans le nouveau PDF, vous pouvez chercher et copier. Tout sur votre ordinateur."
+   ],
+   [
+    "Filigrane",
+    "Un texte ou un logo sur de nombreuses photos et PDF à la fois : position, transparence, en diagonale ou répété. Les originaux restent comme ils étaient."
+   ],
+   [
+    "Bibliothèque musicale",
+    "Trouve les morceaux sans artiste, album, année ou pochette, les complète et les range dans des dossiers Artiste/Album."
+   ],
+   [
+    "Échéances",
+    "Des règles comme « dans Téléchargements, après 90 jours, à la Corbeille ». Vous les regardez d'abord, ou elles s'exécutent toutes seules chaque jour."
+   ],
+   [
+    "Rapport mensuel",
+    "Quelle place est occupée, ce qui a grossi depuis la dernière fois et ce qui peut être libéré, en une page."
+   ],
+   [
+    "Réseau",
+    "Ce que vous téléchargez et envoyez en ce moment, avec le graphique. Cartes réseau, routeur, DNS, programmes connectés et test de débit."
+   ],
+   [
+    "Santé des disques",
+    "Température, usure, heures et erreurs de chaque disque, avec un verdict en termes simples avant qu'il ne lâche."
+   ],
+   [
+    "Temporaires et caches",
+    "Quelle place occupent les fichiers temporaires et les caches des navigateurs, et le nettoyage de ceux que vous choisissez."
+   ],
+   [
+    "Programmes au démarrage",
+    "Ce qui démarre tout seul avec l'ordinateur : vous le désactivez et le réactivez sans rien désinstaller."
+   ],
+   [
+    "Fichiers verrouillés",
+    "Indique quel programme garde ouvert un fichier qui ne se laisse pas déplacer, et lui demande de se fermer."
+   ],
+   [
+    "Déménagement du PC",
+    "Enregistre la liste des programmes installés et les remet tous ensemble sur le nouvel ordinateur."
+   ],
+   [
+    "Fiche du PC",
+    "Processeur, mémoire, carte graphique, disques et système en une page à copier quand vous demandez de l'aide."
+   ],
+   [
     "Historique",
     "Chaque renommage, déplacement et modification de balise est enregistré. Un clic, et les fichiers retrouvent leur état d'origine."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Copiée"
  },
  "novita": {
+  "0.16.0": [
+   "Treize nouvelles sections. Réseau : ce que vous téléchargez et envoyez en ce moment, les données des cartes réseau, les programmes connectés et le test de débit.",
+   "Déménagement du PC : enregistre la liste des programmes et les réinstalle sur le nouvel ordinateur. Programmes au démarrage : ce qui démarre tout seul, à désactiver et réactiver.",
+   "Temporaires et caches, Santé des disques, Fichiers verrouillés et Fiche du PC : l'ordinateur sous contrôle.",
+   "PDF recherchables : lit le texte des numérisations et des photos en 27 langues, sur votre ordinateur. Filigrane : un texte ou un logo sur de nombreuses photos et PDF à la fois.",
+   "Dossier protégé : un dossier dans un fichier avec mot de passe, chiffré en AES-256.",
+   "Bibliothèque musicale : complète artiste, album, année et pochette et range les morceaux. Échéances : les vieux fichiers à la Corbeille, selon vos règles.",
+   "Rapport mensuel : quelle place est occupée, ce qui a grossi et ce qui peut être libéré."
+  ],
   "0.15.2": [
    "Fedora, RHEL et openSUSE : les onglets Programmes et Programmes installés fonctionnent avec dnf et zypper.",
    "Linux : Master Organizer peut se ranger dans la zone de notification (KDE, XFCE, Cinnamon ; GNOME a besoin de l'extension AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "avis de nouvelle version : au plus une fois par jour, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
       "section Applications : winget (Microsoft) ou apt/dnf/zypper/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
+      "section Réseau, test de débit, quand vous le lancez : il échange des données de test avec speed.cloudflare.com (Cloudflare, Inc.), qui reçoit votre adresse IP ;",
+      "section PDF recherchables, la première fois que vous utilisez une langue : le fichier de la langue est téléchargé depuis GitHub (GitHub, Inc.), qui reçoit votre adresse IP. Les documents sont lus sur votre ordinateur et ne sont envoyés nulle part ;",
+      "section Bibliothèque musicale, si vous laissez la case « chercher l'année et la pochette en ligne » cochée : l'artiste et l'album, avec votre adresse IP, parviennent à MusicBrainz et Cover Art Archive (Internet Archive) ;",
       "section Médias, détails et visuels, quand vous le demandez : le titre et l'auteur recherchés, avec votre adresse IP, parviennent à TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, chacun selon sa propre politique de confidentialité ; certains sont hors de l'Union européenne."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Dossier protégé",
+    [
+     "Choisissez le <strong>Dossier</strong>, saisissez le mot de passe deux fois (au moins 8 caractères) et cliquez sur <strong>Protéger</strong>. Un fichier .zip apparaît à côté, chiffré en AES-256 et relu avant de vous dire que tout va bien. Avec <strong>masquer aussi les noms des fichiers</strong>, celui qui trouve le fichier ne voit même pas ce qu'il contient.",
+     "Le mot de passe n'est enregistré nulle part : si vous l'oubliez, les fichiers sont irrécupérables. Le dossier d'origine reste où il est, sauf si vous choisissez de l'envoyer à la Corbeille : tant que la Corbeille n'est pas vidée, il reste lisible depuis là.",
+     "Pour le rouvrir, choisissez le <strong>Fichier protégé</strong>, saisissez le mot de passe et cliquez sur <strong>Rouvrir</strong> : les fichiers reviennent dans un nouveau dossier à côté."
+    ]
+   ],
+   [
     "Noms problématiques",
     [
      "Trouve les noms qui posent problème, surtout sous Windows et avec d'autres programmes : chemin trop long (260 caractères ou plus), nom qui se termine par un point ou un espace, caractère interdit sous Windows, nom réservé de Windows, fichier vide (0 octet, avec <strong>aussi les fichiers vides (0 octet)</strong>), lien qui ne pointe vers rien.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Échéances",
+    [
+     "Une règle dit : dans ce dossier, les fichiers plus vieux que tant de jours vont à la Corbeille. Vous pouvez la limiter à certaines extensions. C'est la date la plus récente entre création et modification qui compte : un fichier tout juste téléchargé n'expire donc jamais tout de suite.",
+     "<strong>Voir ce qui a expiré</strong> montre la liste et vous décidez. Avec <strong>chaque jour automatiquement</strong>, la règle s'exécute une fois par jour tant que Master Organizer est ouvert, y compris dans la zone de notification ; si elle trouve plus de 500 fichiers, elle s'arrête et vous attend. Annulable depuis le Journal. En ligne de commande : <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Planifier",
     [
      "Lance un contrôle chaque jour à heure fixe, même programme fermé. Choisissez le <strong>Contrôle</strong> (doublons par contenu, photos similaires, fichiers abîmés (contrôle rapide), taille des dossiers, analyse par extension), le <strong>Dossier</strong> et l'heure dans <strong>tous les jours à</strong> (format 24 heures HH:MM, 03:00 au départ), puis <strong>Ajouter</strong>.",
@@ -683,6 +762,13 @@
       "Linux : un minuteur systemd de l'utilisateur (si l'ordinateur était éteint à l'heure prévue, le contrôle part dès que possible). Sans systemd, le programme le dit et propose d'utiliser cron ;",
       "macOS : un agent launchd de l'utilisateur."
      ]
+    ]
+   ],
+   [
+    "Rapport mensuel",
+    [
+     "<strong>Faire le rapport</strong> pèse le dossier choisi et dit ce qui a grossi par rapport à environ un mois avant, combien de place reste sur les disques, combien peut être libéré et quels sont les plus gros fichiers. Il ne fait que lire ; <strong>Enregistrer dans un fichier...</strong> le garde sous forme de texte.",
+     "Le premier rapport sert de comparaison pour les suivants. Pour le faire tout seul, utilisez Planifier, ou <code>organizer rapporto</code> suivi du dossier."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Bibliothèque musicale",
+    [
+     "<strong>Vérifier les morceaux</strong> liste ceux auxquels il manque artiste, album, titre, piste, année ou pochette, et dit avec quoi ils seraient complétés : les autres morceaux du dossier, le nom des fichiers et, si vous laissez la case cochée, MusicBrainz et Cover Art Archive (ils reçoivent l'artiste, l'album et votre adresse IP). <strong>Compléter les cochés</strong> ne remplit que les champs vides.",
+     "<strong>Ranger par artiste et album...</strong> montre où iraient les morceaux et, si vous dites oui, les déplace dans des dossiers Artiste/Album. Tout s'annule depuis le Journal."
+    ]
+   ],
+   [
     "Images",
     [
      "Change le format et la taille des images et retire les données cachées. Lit JPG, PNG, WebP, BMP, TIFF et GIF ; écrit JPG, PNG et WebP. Les fichiers HEIC ne se lisent pas pour l'instant.",
@@ -736,6 +829,13 @@
       "<strong>résultat</strong> : <strong>nouveau fichier à côté de l'original</strong> ou <strong>remplacer (original dans la Corbeille)</strong>."
      ],
      "Appuyez sur <strong>Aperçu</strong>, puis <strong>Exécuter sur les cochés</strong>. Le nouveau fichier ne prend jamais le nom d'un fichier existant (il devient « nom (2) »). Avec « remplacer », l'original va dans la Corbeille seulement après que le nouveau fichier a été écrit et vérifié. Les images animées, les images 16 bits, les fichiers contenant plusieurs images et les images déjà comme demandé sont sautés, avec la raison."
+    ]
+   ],
+   [
+    "Filigrane",
+    [
+     "Place un texte ou un logo sur des photos et des PDF. Cliquez sur <strong>Lister les fichiers</strong>, choisissez la marque, où elle va, sa transparence et sa largeur, puis <strong>Essayer sur le premier</strong> pour voir le résultat et <strong>Exécuter sur les cochés</strong> pour tout traiter.",
+     "Les nouveaux fichiers vont dans le sous-dossier « avec filigrane ». Dans le texte, vous pouvez utiliser <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> et <code>{pagine}</code>. Dans les nouvelles photos, la position et les autres données cachées ne sont pas conservées ; dans les PDF, le texte reste du texte."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "PDF recherchables",
+    [
+     "Transforme les numérisations en PDF dont on peut chercher et copier le texte. <strong>Aperçu</strong> dit combien de pages n'ont pas de texte ; <strong>Rendre les cochés recherchables</strong> crée à côté un nouveau fichier qui se termine par « _ocr ». L'aspect des pages ne change pas et les originaux restent. Avec <strong>aussi les photos (JPG, PNG, TIFF)</strong>, chaque photo de document devient un PDF.",
+     "Le texte est lu par Tesseract sur votre ordinateur : les documents ne vont pas sur le réseau. Il faut Tesseract et, pour les PDF, Ghostscript : s'ils manquent, la section les installe. Choisissez la <strong>Langue des documents</strong> ; la première fois, son fichier est téléchargé depuis GitHub."
+    ]
+   ],
+   [
     "Programmes",
     [
      "Installe d'un coup les programmes que vous utilisez, par exemple sur un ordinateur fraîchement préparé. Vous écrivez la liste une seule fois : <strong>Ouvrir la liste</strong> ouvre le fichier de la liste (et le crée s'il manque), <strong>Recharger</strong> le relit. Au départ, la liste est vide.",
@@ -819,6 +926,51 @@
      "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Sous Windows, la mise à jour s'ouvre dans une fenêtre séparée. À la fin, la liste est relue.",
      "<strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.",
      "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>."
+    ]
+   ],
+   [
+    "Réseau",
+    [
+     "En haut, ce que vous téléchargez et envoyez en ce moment, avec le graphique des deux dernières minutes. En dessous, pour chaque carte réseau : adresses, routeur, DNS et trafic depuis l'allumage de l'ordinateur. <strong>Programmes connectés</strong> liste les programmes qui ont des connexions ouvertes vers internet, et avec qui.",
+     "<strong>Tester le débit</strong> mesure le délai, le téléchargement et l'envoi avec speed.cloudflare.com. Il ne démarre que si vous dites oui et peut consommer jusqu'à 500 Mo : attention aux données mobiles. Tout le reste est lu depuis l'ordinateur, sans aller sur le réseau."
+    ]
+   ],
+   [
+    "Santé des disques",
+    [
+     "<strong>Contrôle rapide</strong> demande aux disques s'ils vont bien. <strong>Contrôle complet</strong> ajoute température, usure, heures et erreurs, et pour cela le système demande l'autorisation de l'administrateur. Si un disque est en danger, copiez tout de suite ailleurs les fichiers importants.",
+     "Sous Linux et macOS, il faut smartmontools, que la section installe. Certains disques USB ne disent rien d'eux-mêmes. En ligne de commande : <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Temporaires et caches",
+    [
+     "<strong>Voir la place occupée</strong> pèse les fichiers temporaires, les caches des navigateurs et ceux du système, et dit pour chacun ce qui se passe si on le retire. <strong>Nettoyer les cochés</strong> les supprime définitivement, sans passer par la Corbeille. Les fichiers récents et ceux en cours d'utilisation restent ; documents, mots de passe, historique et favoris ne sont pas touchés."
+    ]
+   ],
+   [
+    "Programmes au démarrage",
+    [
+     "Liste ce qui démarre tout seul quand vous allumez l'ordinateur, et d'où cela démarre. <strong>Désactiver les cochés</strong> l'arrête, <strong>Activer les cochés</strong> le remet : l'entrée reste, rien n'est désinstallé. Les entrées de tous les utilisateurs ne peuvent être modifiées que par l'administrateur, depuis les paramètres du système."
+    ]
+   ],
+   [
+    "Fichiers verrouillés",
+    [
+     "Quand le système dit qu'un fichier est utilisé, choisissez le fichier ou le dossier et cliquez sur <strong>Qui l'utilise ?</strong> : vous voyez les programmes qui le gardent ouvert. <strong>Demander de se fermer</strong> les ferme sans forcer. Sous Windows, s'ils ont du travail non enregistré, ils vous le demandent eux-mêmes ; sous Linux et macOS ils se ferment tout de suite : enregistrez d'abord. Les programmes du système ne sont pas touchés."
+    ]
+   ],
+   [
+    "Déménagement du PC",
+    [
+     "Sur l'ancien ordinateur, cliquez sur <strong>Enregistrer la liste des programmes...</strong> et copiez le fichier sur une clé USB. Sur le nouveau, cliquez sur <strong>Ouvrir une liste...</strong> : les programmes manquants sont cochés, <strong>Installer les cochés</strong> les installe tous avec winget, Homebrew ou le gestionnaire de paquets de Linux.",
+     "Les programmes installés à la main, que le gestionnaire ne connaît pas, sont listés à part. La liste vaut entre ordinateurs ayant le même gestionnaire ; elle ne contient que des noms et des versions, pas les données des programmes."
+    ]
+   ],
+   [
+    "Fiche du PC",
+    [
+     "Affiche système, processeur, mémoire, carte mère, carte graphique et disques. <strong>Tout copier</strong> la place dans le presse-papiers, prête à coller quand vous demandez de l'aide. Le nom de l'ordinateur, les numéros de série et les adresses restent de côté."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux : ~/.local/share/organizer (ou le dossier indiqué par XDG_DATA_HOME)."
      ],
      "Vie privée : pas de compte et pas de télémétrie. Le programme ne va sur internet que quand vous le demandez : winget, apt, dnf, zypper, pacman ou Homebrew pour installer, les téléchargements de FFmpeg et ab-av1 depuis GitHub, et les services de Médias (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), qui reçoivent le titre cherché et votre adresse IP. De lui-même, au plus une fois par jour, il lit sur le site de Master Organizer le numéro de la dernière version : le site reçoit votre adresse IP et la version que vous utilisez. Cela se désactive dans les Paramètres.",
+     "Toujours et seulement à votre demande, vont aussi sur le réseau le test de débit (speed.cloudflare.com), les fichiers de langue des PDF recherchables (GitHub) et la recherche d'année et de pochette de la Bibliothèque musicale (MusicBrainz et Cover Art Archive) : ils reçoivent votre adresse IP.",
      "Quand une nouvelle version sort, un bouton « Version … disponible » apparaît dans la barre du bas. Si cette installation sait se mettre à jour toute seule (installateur ou fichier unique de Windows, AppImage, fichier unique de Linux, paquet .deb, Arch ou .rpm, application du Mac), le programme demande « La télécharger et l'installer maintenant ? » : avec « Oui », il télécharge le fichier depuis ce site, vérifie son empreinte SHA-256 et sa signature numérique (Ed25519, avec la clé publique intégrée au programme) et, si l'une ne correspond pas, il le supprime et ne l'ouvre jamais. Ensuite il installe : l'installateur de Windows se ferme et se rouvre tout seul, le fichier unique et l'AppImage sont remplacés, les paquets Linux demandent le mot de passe au système (pkexec), l'application du Mac est remplacée dans Applications. Dans Docker il n'y a pas de mise à jour : on télécharge la nouvelle image. Là où ce n'est pas prévu, il montre l'empreinte SHA-256 et ouvre la page de téléchargement.",
      "Master Organizer est un logiciel libre (GPL-3.0-or-later), fourni tel quel et sans garantie. Gardez une sauvegarde des fichiers importants, vérifiez l'aperçu et utilisez-le seulement sur des fichiers que vous avez le droit de gérer."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Lancé avec des arguments, Master Organizer travaille sans fenêtre, avec les mêmes fonctions. Sans --applica, il ne montre que l'aperçu et ne touche à rien ; ce qui est retiré va toujours dans la Corbeille ; <kbd>Ctrl</kbd>+<kbd>C</kbd> arrête la tâche et garde le résultat partiel. --help liste les commandes, --version affiche la version, --json donne la sortie en JSON. Codes de sortie : 0 tout va bien, 1 erreurs pendant la tâche, 2 commande erronée.",
      "Commandes : duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Chaque commande a son propre --help. La commande apri suivie d'un dossier ouvre au contraire la fenêtre, directement sur ce dossier.",
+     "Autres commandes : <code>rapporto</code> suivi d'un dossier (combien il pèse et ce qui a grossi), <code>scadenze</code> (les fichiers expirés selon vos règles ; avec --applica ils vont à la Corbeille), <code>dischi</code> (santé des disques).",
      "Sous Windows, le programme écrit dans le terminal depuis lequel vous l'avez lancé."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0) : compresse les PDF. winget, Homebrew, apt, dnf, zypper ou pacman ;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause) : utilisés pour les disques et les CD audio."
      ],
+     "PDF recherchables utilise Tesseract (licence Apache 2.0) ; Santé des disques, sous Linux et macOS, utilise smartmontools (GPL). Ils s'installent depuis leurs sections, seulement si vous le demandez.",
      "Sous macOS, Homebrew est nécessaire : s'il manque, le programme le dit (il s'installe depuis brew.sh). Sous Linux, l'installation demande le mot de passe avec pkexec. La liste avec les licences se trouve aussi dans <strong>Informations et licence</strong>, sous <strong>Programmes tiers et licences</strong>."
     ]
    ],

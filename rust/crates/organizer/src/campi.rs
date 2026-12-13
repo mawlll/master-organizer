@@ -82,6 +82,12 @@ impl Campi {
         self
     }
 
+    /// Valori che non finiscono mai su disco: ne' ultimi valori, ne' preimpostazioni, ne' profili.
+    pub fn segreti(mut self, nomi: &[&'static str]) -> Self {
+        self.non_salvare.extend_from_slice(nomi);
+        self
+    }
+
     pub fn non_ricordare(mut self, nomi: &[&'static str]) -> Self {
         self.non_ricordare.extend_from_slice(nomi);
         self

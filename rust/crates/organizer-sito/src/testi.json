@@ -34,6 +34,28 @@
  },
  "versioni": [
   {
+   "versione": "0.16.0",
+   "data": "2026-12-13",
+   "it": [
+    "Tredici sezioni nuove. Rete: quanto scarichi e carichi adesso, i dati delle schede di rete, i programmi collegati e la prova della velocità.",
+    "Trasloco PC: salva l'elenco dei programmi e li reinstalla sul computer nuovo. Programmi all'avvio: cosa parte da solo, da spegnere e riaccendere.",
+    "Temporanei e cache, Salute dei dischi, File bloccati e Scheda del PC: il computer sotto controllo.",
+    "PDF ricercabili: legge il testo di scansioni e foto in 27 lingue, sul tuo computer. Filigrana: un testo o un logo su tante foto e PDF insieme.",
+    "Cartella protetta: una cartella in un file con la password, cifrato con AES-256.",
+    "Libreria musicale: completa artista, album, anno e copertina e ordina i brani. Scadenze: i file vecchi nel Cestino, con le tue regole.",
+    "Rapporto mensile: quanto spazio è occupato, cosa è cresciuto e cosa si può liberare."
+   ],
+   "en": [
+    "Thirteen new sections. Network: how much you are downloading and uploading right now, network adapter details, connected programs and a speed test.",
+    "Move to a new PC: saves the list of programs and reinstalls them on the new computer. Startup programs: what starts by itself, to turn off and on.",
+    "Temporary files and caches, Disk health, Locked files and PC specs: your computer under control.",
+    "Searchable PDFs: reads the text in scans and photos in 27 languages, on your computer. Watermark: a text or a logo on many photos and PDFs at once.",
+    "Protected folder: a folder in one password-protected file, encrypted with AES-256.",
+    "Music library: fills in artist, album, year and cover and sorts the songs. Expiry rules: old files to the Recycle Bin, by your rules.",
+    "Monthly report: how much space is used, what has grown and what can be freed."
+   ]
+  },
+  {
    "versione": "0.15.2",
    "data": "2026-12-12",
    "it": [
@@ -427,6 +449,58 @@
       "Quanto pesa ogni tipo di file in una cartella e quali sono i file più grandi, esportabile in CSV."
      ],
      [
+      "Cartella protetta",
+      "Chiude una cartella in un file con la password (AES-256), anche con i nomi nascosti, e la riapre. Si apre anche con 7-Zip."
+     ],
+     [
+      "PDF ricercabili",
+      "Legge il testo di scansioni e foto di documenti, in 27 lingue: nel PDF nuovo puoi cercare e copiare. Tutto sul tuo computer."
+     ],
+     [
+      "Filigrana",
+      "Un testo o un logo su tante foto e PDF insieme: posizione, trasparenza, in diagonale o ripetuto. Gli originali restano com'erano."
+     ],
+     [
+      "Libreria musicale",
+      "Trova i brani senza artista, album, anno o copertina, li completa e li mette in cartelle Artista/Album."
+     ],
+     [
+      "Scadenze",
+      "Regole come «in Download, dopo 90 giorni, nel Cestino». Le guardi prima, o girano da sole ogni giorno."
+     ],
+     [
+      "Rapporto mensile",
+      "Quanto spazio è occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare, in una pagina."
+     ],
+     [
+      "Rete",
+      "Quanto scarichi e carichi adesso, col grafico. Schede di rete, router, DNS, programmi collegati e prova della velocità."
+     ],
+     [
+      "Salute dei dischi",
+      "Temperatura, usura, ore ed errori di ogni disco, con un giudizio in parole semplici prima che si rompa."
+     ],
+     [
+      "Temporanei e cache",
+      "Quanto occupano i file temporanei e le cache dei browser, e la pulizia di quelli che scegli."
+     ],
+     [
+      "Programmi all'avvio",
+      "Cosa parte da solo col computer: lo spegni e lo riaccendi senza disinstallare niente."
+     ],
+     [
+      "File bloccati",
+      "Dice quale programma tiene aperto un file che non si lascia spostare, e gli chiede di chiudersi."
+     ],
+     [
+      "Trasloco PC",
+      "Salva l'elenco dei programmi installati e li rimette tutti insieme sul computer nuovo."
+     ],
+     [
+      "Scheda del PC",
+      "Processore, memoria, scheda video, dischi e sistema in una pagina da copiare quando chiedi aiuto."
+     ],
+     [
       "Registro",
       "Ogni rinomina, spostamento e modifica di tag resta scritto. Un clic e i file tornano com'erano."
      ],
@@ -623,6 +697,9 @@
        [
         "avviso di versione nuova: al massimo una volta al giorno il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
         "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
+        "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
+        "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
+        "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",
         "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea."
        ]
       ]
@@ -824,6 +901,14 @@
       ]
      ],
      [
+      "Cartella protetta",
+      [
+       "Scegli la <strong>Cartella</strong>, scrivi la password due volte (almeno 8 caratteri) e premi <strong>Proteggi</strong>. Nasce un file .zip accanto, cifrato con AES-256 e riletto prima di dirti che va bene. Con <strong>nascondi anche i nomi dei file</strong> chi trova il file non vede nemmeno cosa contiene.",
+       "La password non si salva da nessuna parte: se la dimentichi, i file non si recuperano. La cartella di partenza resta dov'è, a meno che tu scelga di mandarla nel Cestino: finché il Cestino non si svuota, da lì si legge ancora.",
+       "Per riaprirla scegli il <strong>File protetto</strong>, scrivi la password e premi <strong>Riapri</strong>: i file tornano in una cartella nuova accanto."
+      ]
+     ],
+     [
       "Nomi problematici",
       [
        "Trova i nomi che danno problemi, soprattutto su Windows e con altri programmi: percorso troppo lungo (260 caratteri o più), nome che finisce con punto o spazio, carattere non ammesso su Windows, nome riservato di Windows, file vuoto (0 byte, con <strong>anche i file vuoti (0 byte)</strong>), collegamento che non porta a niente.",
@@ -894,6 +979,13 @@
       ]
      ],
      [
+      "Scadenze",
+      [
+       "Una regola dice: in questa cartella, i file più vecchi di tanti giorni vanno nel Cestino. Puoi limitarla ad alcune estensioni. Conta la data più recente fra creazione e modifica, quindi un file appena scaricato non scade mai subito.",
+       "<strong>Guarda cosa è scaduto</strong> mostra l'elenco e decidi tu. Con <strong>ogni giorno da sola</strong> la regola gira una volta al giorno mentre Master Organizer è aperto, anche nell'area di notifica; se trova più di 500 file si ferma e aspetta te. Si annulla dal Registro. Dalla riga di comando: <code>organizer scadenze</code>."
+      ]
+     ],
+     [
       "Pianifica",
       [
        "Fa un controllo ogni giorno a un'ora fissa, anche a programma chiuso. Scegli il <strong>Controllo</strong> (doppioni per contenuto, foto simili, file rotti (controllo veloce), peso delle cartelle, analisi per estensione), la <strong>Cartella</strong> e l'ora in <strong>ogni giorno alle</strong> (formato HH:MM a 24 ore, di partenza 03:00), poi <strong>Aggiungi</strong>.",
@@ -904,6 +996,13 @@
         "Linux: un timer systemd dell'utente (se il computer era spento all'ora prevista, il controllo parte appena possibile). Senza systemd il programma lo dice e suggerisce di usare cron;",
         "macOS: un agente di launchd dell'utente."
        ]
+      ]
+     ],
+     [
+      "Rapporto mensile",
+      [
+       "<strong>Fai il rapporto</strong> pesa la cartella scelta e dice cosa è cresciuto rispetto a circa un mese prima, quanto posto resta sui dischi, quanto si può liberare e quali sono i file più grandi. Legge e basta; <strong>Salva in un file...</strong> lo tiene come testo.",
+       "Il primo rapporto serve da confronto per i prossimi. Per farlo da solo usa Pianifica, oppure <code>organizer rapporto</code> seguito dalla cartella."
       ]
      ],
      [
@@ -946,6 +1045,13 @@
       ]
      ],
      [
+      "Libreria musicale",
+      [
+       "<strong>Controlla i brani</strong> elenca quelli a cui manca artista, album, titolo, traccia, anno o copertina, e dice con cosa li completerebbe: gli altri brani della cartella, il nome dei file e, se lasci la spunta, MusicBrainz e Cover Art Archive (ricevono artista, album e il tuo indirizzo IP). <strong>Completa gli spuntati</strong> riempie solo i campi vuoti.",
+       "<strong>Riordina per artista e album...</strong> mostra dove andrebbero i brani e, se dici di sì, li sposta in cartelle Artista/Album. Tutto si annulla dal Registro."
+      ]
+     ],
+     [
       "Immagini",
       [
        "Cambia formato e misura alle immagini e toglie i dati nascosti. Legge JPG, PNG, WebP, BMP, TIFF e GIF; scrive JPG, PNG e WebP. I file HEIC per ora non si leggono.",
@@ -957,6 +1063,13 @@
         "<strong>risultato</strong>: <strong>file nuovo accanto all'originale</strong> oppure <strong>sostituisci (originale nel Cestino)</strong>."
        ],
        "Premi <strong>Anteprima</strong>, poi <strong>Esegui sugli spuntati</strong>. Il file nuovo non prende mai il nome di un file esistente (diventa «nome (2)»). Con «sostituisci» l'originale va nel Cestino solo dopo che il file nuovo è stato scritto e controllato. Si saltano, col motivo, le immagini animate, quelle a 16 bit, i file con più immagini dentro e quelle già a posto."
+      ]
+     ],
+     [
+      "Filigrana",
+      [
+       "Mette un testo o un logo su foto e PDF. Premi <strong>Elenca i file</strong>, scegli il segno, dove va, quanto è trasparente e quanto è largo, poi <strong>Prova sul primo</strong> per vedere com'è venuto ed <strong>Esegui sugli spuntati</strong> per farli tutti.",
+       "I file nuovi vanno nella sottocartella «con filigrana». Nel testo puoi usare <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> e <code>{pagine}</code>. Nelle foto nuove non passano la posizione e gli altri dati nascosti; nei PDF il testo resta testo."
       ]
      ],
      [
@@ -1022,6 +1135,13 @@
       ]
      ],
      [
+      "PDF ricercabili",
+      [
+       "Trasforma le scansioni in PDF in cui si può cercare e copiare il testo. <strong>Anteprima</strong> dice quante pagine non hanno testo; <strong>Rendi ricercabili gli spuntati</strong> crea accanto un file nuovo che finisce con «_ocr». L'aspetto delle pagine non cambia e gli originali restano. Con <strong>anche le foto (JPG, PNG, TIFF)</strong> ogni foto di un documento diventa un PDF.",
+       "Il testo lo legge Tesseract sul tuo computer: i documenti non vanno in rete. Servono Tesseract e, per i PDF, Ghostscript: se mancano la sezione li installa. Scegli la <strong>Lingua dei documenti</strong>; la prima volta il suo file si scarica da GitHub."
+      ]
+     ],
+     [
       "Programmi",
       [
        "Installa in un colpo i programmi che usi, per esempio su un computer appena preparato. L'elenco lo scrivi tu una volta: <strong>Apri elenco</strong> apre il file dell'elenco (e lo crea se manca), <strong>Ricarica</strong> lo rilegge. All'inizio l'elenco è vuoto.",
@@ -1040,6 +1160,51 @@
        "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Su Windows l'aggiornamento si apre in una finestra a parte. Alla fine l'elenco si rilegge.",
        "<strong>Disinstalla gli spuntati</strong> toglie dal computer i programmi spuntati, anche quelli senza aggiornamenti, dopo una domanda con l'elenco. Su Windows la disinstallazione si apre nella finestra a parte e alcuni programmi fanno le loro domande. Su Linux con apt prima si prova a vuoto, e la domanda dice anche quali altri pacchetti se ne andrebbero perché hanno bisogno di quelli spuntati; pacman e Homebrew si rifiutano da soli se un altro programma ne ha bisogno.",
        "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
+      ]
+     ],
+     [
+      "Rete",
+      [
+       "In alto quanto stai scaricando e caricando in questo momento, con il grafico degli ultimi due minuti. Sotto, per ogni scheda di rete: indirizzi, router, DNS e traffico da quando il computer è acceso. <strong>Programmi collegati</strong> elenca quali programmi hanno collegamenti aperti verso internet, e con chi.",
+       "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con speed.cloudflare.com. Parte solo se dici di sì e può consumare fino a 500 MB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete."
+      ]
+     ],
+     [
+      "Salute dei dischi",
+      [
+       "<strong>Controllo veloce</strong> chiede ai dischi se stanno bene. <strong>Controllo completo</strong> aggiunge temperatura, usura, ore ed errori, e per questo il sistema chiede il permesso dell'amministratore. Se un disco è in pericolo copia subito altrove i file importanti.",
+       "Su Linux e macOS serve smartmontools, che la sezione installa. Alcuni dischi USB non dicono niente di sé. Dalla riga di comando: <code>organizer dischi</code>."
+      ]
+     ],
+     [
+      "Temporanei e cache",
+      [
+       "<strong>Guarda quanto occupano</strong> pesa i file temporanei, le cache dei browser e quelle del sistema, e per ognuna dice cosa succede a toglierla. <strong>Pulisci gli spuntati</strong> le cancella per sempre, senza passare dal Cestino. I file recenti e quelli in uso restano; documenti, password, cronologia e preferiti non si toccano."
+      ]
+     ],
+     [
+      "Programmi all'avvio",
+      [
+       "Elenca quello che parte da solo quando accendi il computer e da dove parte. <strong>Spegni gli spuntati</strong> lo ferma, <strong>Accendi gli spuntati</strong> lo rimette: la voce resta, niente si disinstalla. Le voci di tutti gli utenti le può cambiare solo l'amministratore, dalle impostazioni del sistema."
+      ]
+     ],
+     [
+      "File bloccati",
+      [
+       "Quando il sistema dice che un file è in uso, scegli il file o la cartella e premi <strong>Chi lo usa?</strong>: vedi i programmi che lo tengono aperto. <strong>Chiedi di chiudersi</strong> li chiude senza forzare. Su Windows, se hanno lavoro non salvato, te lo chiedono loro; su Linux e macOS si chiudono subito: salva prima. I programmi del sistema non si toccano."
+      ]
+     ],
+     [
+      "Trasloco PC",
+      [
+       "Sul computer vecchio premi <strong>Salva l'elenco dei programmi...</strong> e copia il file su una chiavetta. Su quello nuovo premi <strong>Apri un elenco...</strong>: i programmi che mancano sono spuntati, <strong>Installa gli spuntati</strong> li installa tutti con winget, Homebrew o il gestore di pacchetti di Linux.",
+       "I programmi messi a mano, che il gestore non conosce, vengono elencati a parte. L'elenco vale fra computer con lo stesso gestore; contiene solo nomi e versioni, non i dati dei programmi."
+      ]
+     ],
+     [
+      "Scheda del PC",
+      [
+       "Mostra sistema, processore, memoria, scheda madre, scheda video e dischi. <strong>Copia tutto</strong> la mette negli appunti, pronta da incollare quando chiedi aiuto. Il nome del computer, i numeri di serie e gli indirizzi restano fuori."
       ]
      ],
      [
@@ -1088,6 +1253,7 @@
         "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
        ],
        "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, dnf, zypper, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, al massimo una volta al giorno, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
+       "Sempre e solo su tua richiesta vanno in rete anche la prova della velocità (speed.cloudflare.com), i file delle lingue di PDF ricercabili (GitHub) e la ricerca di anno e copertina di Libreria musicale (MusicBrainz e Cover Art Archive): ricevono il tuo indirizzo IP.",
        "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Se questa installazione sa aggiornarsi da sola (installatore o file unico di Windows, AppImage, file unico di Linux, pacchetto .deb, Arch o .rpm, app del Mac), il programma chiede «Scaricarla e installarla adesso?»: con «Sì» scarica il file da questo sito, controlla l'impronta SHA-256 e la firma digitale (Ed25519, con la chiave pubblica scritta nel programma) e, se non tornano, lo cancella e non lo apre. Poi installa: l'installatore di Windows si chiude e si riapre da solo, il file unico e l'AppImage si sostituiscono, i pacchetti Linux chiedono la password al sistema (pkexec), l'app del Mac si sostituisce in Applicazioni. Dentro Docker non c'è l'aggiornamento: si scarica l'immagine nuova. Dove non è previsto, mostra l'impronta SHA-256 e apre la pagina per scaricarla.",
        "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
       ]
@@ -1102,6 +1268,7 @@
        ],
        "Lanciato con degli argomenti, Master Organizer lavora senza finestra, con le stesse funzioni. Senza --applica mostra solo l'anteprima e non tocca niente; quello che si toglie va sempre nel Cestino; <kbd>Ctrl</kbd>+<kbd>C</kbd> ferma il lavoro e lascia il risultato parziale. --help elenca i comandi, --version mostra la versione, --json dà l'uscita in JSON. Codici di uscita: 0 tutto bene, 1 errori durante il lavoro, 2 comando sbagliato.",
        "Comandi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Ogni comando ha il suo --help. Il comando apri seguito da una cartella apre invece la finestra già su quella cartella.",
+       "Altri comandi: <code>rapporto</code> seguito da una cartella (quanto pesa e cosa è cresciuto), <code>scadenze</code> (i file scaduti secondo le tue regole; con --applica vanno nel Cestino), <code>dischi</code> (salute dei dischi).",
        "Su Windows il programma scrive nel terminale da cui lo hai lanciato."
       ]
      ],
@@ -1118,6 +1285,7 @@
         "Ghostscript (AGPL-3.0): comprime i PDF. winget, Homebrew, apt, dnf, zypper o pacman;",
         "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): servono per dischi e CD audio."
        ],
+       "PDF ricercabili usa Tesseract (licenza Apache 2.0); Salute dei dischi, su Linux e macOS, usa smartmontools (GPL). Si installano dalle loro sezioni, solo se lo chiedi.",
        "Su macOS serve Homebrew: se manca, il programma lo dice (si installa da brew.sh). Su Linux l'installazione chiede la password con pkexec. L'elenco con le licenze è anche in <strong>Informazioni e licenza</strong>, alla voce <strong>Programmi di terzi e licenze</strong>."
       ]
      ],
@@ -1252,6 +1420,58 @@
      [
       "Analysis",
       "How much space each file type takes in a folder and which files are the largest, exportable to CSV."
+     ],
+     [
+      "Protected folder",
+      "Locks a folder into one password-protected file (AES-256), file names hidden too, and opens it again. 7-Zip can open it as well."
+     ],
+     [
+      "Searchable PDFs",
+      "Reads the text in scans and photos of documents, in 27 languages: in the new PDF you can search and copy. All on your computer."
+     ],
+     [
+      "Watermark",
+      "A text or a logo on many photos and PDFs at once: position, transparency, diagonal or repeated. The originals stay as they were."
+     ],
+     [
+      "Music library",
+      "Finds songs with no artist, album, year or cover, fills them in and files them in Artist/Album folders."
+     ],
+     [
+      "Expiry rules",
+      "Rules such as “in Downloads, after 90 days, to the Recycle Bin”. Check them first, or let them run every day."
+     ],
+     [
+      "Monthly report",
+      "How much space is used, what has grown since last time and what can be freed, on one page."
+     ],
+     [
+      "Network",
+      "How much you are downloading and uploading right now, with a chart. Network adapters, router, DNS, connected programs and a speed test."
+     ],
+     [
+      "Disk health",
+      "Temperature, wear, hours and errors of every disk, with a verdict in plain words before it fails."
+     ],
+     [
+      "Temporary files and caches",
+      "How much space temporary files and browser caches take, and a cleanup of the ones you choose."
+     ],
+     [
+      "Startup programs",
+      "What starts by itself with the computer: turn it off and on again without uninstalling anything."
+     ],
+     [
+      "Locked files",
+      "Tells you which program is holding a file that won't move, and asks it to close."
+     ],
+     [
+      "Move to a new PC",
+      "Saves the list of installed programs and puts them all back on the new computer in one go."
+     ],
+     [
+      "PC specs",
+      "Processor, memory, graphics card, disks and system on one page, ready to copy when you ask for help."
      ],
      [
       "History",
@@ -1450,6 +1670,9 @@
        [
         "new-version notice: at most once a day the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
         "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
+        "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
+        "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
+        "Music library section, if you leave “find year and cover online” ticked: artist and album, together with your IP address, reach MusicBrainz and Cover Art Archive (Internet Archive);",
         "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union."
        ]
       ]
@@ -1651,6 +1874,14 @@
       ]
      ],
      [
+      "Protected folder",
+      [
+       "Choose the <strong>Folder</strong>, type the password twice (at least 8 characters) and press <strong>Protect</strong>. A .zip file appears next to it, encrypted with AES-256 and read back before you are told it is fine. With <strong>hide the file names too</strong>, whoever finds the file cannot even see what it contains.",
+       "The password is not saved anywhere: if you forget it, the files cannot be recovered. The original folder stays where it is, unless you choose to send it to the Recycle Bin: until the bin is emptied it can still be read from there.",
+       "To open it again choose the <strong>Protected file</strong>, type the password and press <strong>Open again</strong>: the files come back in a new folder next to it."
+      ]
+     ],
+     [
       "Problem names",
       [
        "Finds names that cause trouble, especially on Windows and with other programs: path too long (260 characters or more), name ending with a dot or space, character not allowed on Windows, reserved Windows name, empty file (0 bytes, with <strong>also empty files (0 bytes)</strong>), link that points to nothing.",
@@ -1721,6 +1952,13 @@
       ]
      ],
      [
+      "Expiry rules",
+      [
+       "A rule says: in this folder, files older than so many days go to the Recycle Bin. You can limit it to certain extensions. The more recent of the creation and modification dates counts, so a file you have just downloaded never expires right away.",
+       "<strong>See what has expired</strong> shows the list and you decide. With <strong>every day by itself</strong> the rule runs once a day while Master Organizer is open, also in the notification area; if it finds more than 500 files it stops and waits for you. It can be undone from the Log. From the command line: <code>organizer scadenze</code>."
+      ]
+     ],
+     [
       "Schedule",
       [
        "Runs a check every day at a fixed time, even with the program closed. Choose the <strong>Check</strong> (duplicates by content, similar photos, broken files (quick check), size of the folders, analysis by extension), the <strong>Folder</strong> and the time in <strong>every day at</strong> (24-hour HH:MM format, 03:00 by default), then <strong>Add</strong>.",
@@ -1731,6 +1969,13 @@
         "Linux: a user systemd timer (if the computer was off at the scheduled time, the check starts as soon as possible). Without systemd the program says so and suggests using cron;",
         "macOS: a user launchd agent."
        ]
+      ]
+     ],
+     [
+      "Monthly report",
+      [
+       "<strong>Make the report</strong> weighs the chosen folder and says what has grown compared with about a month before, how much room is left on the disks, how much can be freed and which files are the biggest. It only reads; <strong>Save to a file...</strong> keeps it as text.",
+       "The first report is the baseline for the next ones. To have it done for you use Schedule, or <code>organizer rapporto</code> followed by the folder."
       ]
      ],
      [
@@ -1773,6 +2018,13 @@
       ]
      ],
      [
+      "Music library",
+      [
+       "<strong>Check the songs</strong> lists those missing artist, album, title, track, year or cover, and says what it would fill them with: the other songs in the folder, the file names and, if you leave the box ticked, MusicBrainz and Cover Art Archive (they receive the artist, the album and your IP address). <strong>Complete checked</strong> only fills empty fields.",
+       "<strong>Sort by artist and album...</strong> shows where the songs would go and, if you say yes, moves them into Artist/Album folders. Everything can be undone from the Log."
+      ]
+     ],
+     [
       "Images",
       [
        "Changes the format and size of images and removes hidden data. Reads JPG, PNG, WebP, BMP, TIFF and GIF; writes JPG, PNG and WebP. HEIC files cannot be read for now.",
@@ -1784,6 +2036,13 @@
         "<strong>result</strong>: <strong>new file next to the original</strong> or <strong>replace (original in the Recycle Bin)</strong>."
        ],
        "Press <strong>Preview</strong>, then <strong>Run on the checked ones</strong>. The new file never takes the name of an existing file (it becomes “name (2)”). With “replace” the original goes to the Recycle Bin only after the new file has been written and checked. Animated images, 16-bit images, files with several images inside and images already as requested are skipped, with the reason."
+      ]
+     ],
+     [
+      "Watermark",
+      [
+       "Puts a text or a logo on photos and PDFs. Press <strong>List the files</strong>, choose the mark, where it goes, how transparent and how wide it is, then <strong>Try on the first</strong> to see the result and <strong>Run on checked</strong> to do them all.",
+       "The new files go in the “with watermark” subfolder. In the text you can use <code>{data}</code> (date), <code>{nome}</code> (file name), <code>{pagina}</code> (page) and <code>{pagine}</code> (pages). Location and other hidden data are left out of the new photos; in PDFs the text stays text."
       ]
      ],
      [
@@ -1849,6 +2108,13 @@
       ]
      ],
      [
+      "Searchable PDFs",
+      [
+       "Turns scans into PDFs whose text can be searched and copied. <strong>Preview</strong> says how many pages have no text; <strong>Make checked searchable</strong> creates a new file next to each, ending in “_ocr”. The pages look the same and the originals stay. With <strong>photos too (JPG, PNG, TIFF)</strong>, each photo of a document becomes a PDF.",
+       "The text is read by Tesseract on your computer: the documents never go online. It needs Tesseract and, for PDFs, Ghostscript: if they are missing the section installs them. Choose the <strong>Document language</strong>; the first time, its file is downloaded from GitHub."
+      ]
+     ],
+     [
       "Programs",
       [
        "Installs the programs you use in one go, for example on a freshly set up computer. You write the list once: <strong>Open list</strong> opens the list file (and creates it if missing), <strong>Reload</strong> reads it again. At first the list is empty.",
@@ -1867,6 +2133,51 @@
        "<strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. On Windows the update opens in a separate window. At the end the list is read again.",
        "<strong>Uninstall checked</strong> removes the checked programs from the computer, also those without updates, after a question with the list. On Windows the uninstall opens in the separate window and some programs ask their own questions. On Linux with apt there is a dry run first, and the question also says which other packages would go because they need the checked ones; pacman and Homebrew refuse by themselves if another program needs it.",
        "A row with a new version but an uncertain id (winget sometimes shortens it) cannot be checked: it is only updated with <strong>Update all</strong>."
+      ]
+     ],
+     [
+      "Network",
+      [
+       "At the top, how much you are downloading and uploading right now, with a chart of the last two minutes. Below, for each network adapter: addresses, router, DNS and traffic since the computer was turned on. <strong>Connected programs</strong> lists which programs have open connections to the internet, and to whom.",
+       "<strong>Test the speed</strong> measures latency, download and upload with speed.cloudflare.com. It only starts if you say yes and can use up to 500 MB: careful with mobile data. Everything else is read from the computer, without going online."
+      ]
+     ],
+     [
+      "Disk health",
+      [
+       "<strong>Quick check</strong> asks the disks whether they are well. <strong>Full check</strong> adds temperature, wear, hours and errors, and for this the system asks for administrator permission. If a disk is in danger, copy your important files elsewhere at once.",
+       "Linux and macOS need smartmontools, which the section installs. Some USB disks say nothing about themselves. From the command line: <code>organizer dischi</code>."
+      ]
+     ],
+     [
+      "Temporary files and caches",
+      [
+       "<strong>See how much they take</strong> weighs the temporary files, the browser caches and the system ones, and for each says what happens if you remove it. <strong>Clean checked</strong> deletes them for good, without going through the Recycle Bin. Recent files and those in use stay; documents, passwords, history and bookmarks are not touched."
+      ]
+     ],
+     [
+      "Startup programs",
+      [
+       "Lists what starts by itself when you turn on the computer, and where it starts from. <strong>Turn off checked</strong> stops it, <strong>Turn on checked</strong> brings it back: the entry stays, nothing is uninstalled. Entries for all users can only be changed by the administrator, from the system settings."
+      ]
+     ],
+     [
+      "Locked files",
+      [
+       "When the system says a file is in use, choose the file or folder and press <strong>Who is using it?</strong>: you see the programs holding it open. <strong>Ask to close</strong> closes them without forcing. On Windows, if they have unsaved work, they ask you; on Linux and macOS they close right away: save first. System programs are left alone."
+      ]
+     ],
+     [
+      "Move to a new PC",
+      [
+       "On the old computer press <strong>Save the list of programs...</strong> and copy the file to a USB stick. On the new one press <strong>Open a list...</strong>: the missing programs are ticked, <strong>Install checked</strong> installs them all with winget, Homebrew or the Linux package manager.",
+       "Programs installed by hand, unknown to the package manager, are listed separately. The list works between computers with the same package manager; it contains only names and versions, not the programs' data."
+      ]
+     ],
+     [
+      "PC specs",
+      [
+       "Shows system, processor, memory, motherboard, graphics card and disks. <strong>Copy everything</strong> puts it on the clipboard, ready to paste when you ask for help. The computer's name, serial numbers and addresses are left out."
       ]
      ],
      [
@@ -1915,6 +2226,7 @@
         "Linux: ~/.local/share/organizer (or the folder set by XDG_DATA_HOME)."
        ],
        "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, dnf, zypper, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, at most once a day, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
+       "Always and only at your request, these also go online: the speed test (speed.cloudflare.com), the language files for Searchable PDFs (GitHub) and the year and cover search in Music library (MusicBrainz and Cover Art Archive): they receive your IP address.",
        "When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.",
        "Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage."
       ]
@@ -1929,6 +2241,7 @@
        ],
        "Started with arguments, Master Organizer works without a window, with the same features. Without --applica it only shows the preview and touches nothing; what is removed always goes to the Recycle Bin; <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the job and keeps the partial result. --help lists the commands, --version shows the version, --json gives the output in JSON. Exit codes: 0 all good, 1 errors during the job, 2 wrong command.",
        "Commands: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Each command has its own --help. The apri command followed by a folder opens the window instead, already on that folder.",
+       "More commands: <code>rapporto</code> followed by a folder (how much it weighs and what has grown), <code>scadenze</code> (the files expired by your rules; with --applica they go to the Recycle Bin), <code>dischi</code> (disk health).",
        "On Windows the program writes to the terminal you started it from."
       ]
      ],
@@ -1945,6 +2258,7 @@
         "Ghostscript (AGPL-3.0): compresses PDFs. winget, Homebrew, apt, dnf, zypper or pacman;",
         "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): used for discs and audio CDs."
        ],
+       "Searchable PDFs uses Tesseract (Apache 2.0 license); Disk health, on Linux and macOS, uses smartmontools (GPL). They are installed from their sections, only if you ask.",
        "On macOS Homebrew is required: if it is missing, the program says so (it is installed from brew.sh). On Linux installation asks for the password with pkexec. The list with the licenses is also in <strong>About and license</strong>, under <strong>Third-party programs and licenses</strong>."
       ]
      ],

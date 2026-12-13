@@ -28,6 +28,8 @@ tutto = [
     "documenti", "copertina", "analisi", "spazio", "pulizia", "nomi", "impronte", "integrita", "archivi",
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
+    "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "trasloco", "ocr", "protetta",
+    "filigrana", "scadenze", "musica", "rapporto",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -71,12 +73,26 @@ raccolte = ["media", "pdf_cbz", "rinomina", "x_immagini", "x_audio", "x_zip"]
 online = ["raccolte", "rete"]
 cli = [
     "analisi", "archivi", "confronto", "duplicati", "immagini", "impronte", "integrita", "nomi", "osserva",
-    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "dep:clap", "dep:ctrlc",
+    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "rapporto", "scadenze", "smart", "dep:clap", "dep:ctrlc",
 ]
 pianifica = ["cli"]
 avvio_sistema = ["pianifica"]
 ffmpeg = ["impostazioni", "rete", "pacchetti_linux", "x_hash", "x_zip", "dep:tar", "dep:lzma-rust2"]
 video = ["sicuro", "ffmpeg", "rinomina", "analisi", "dep:ruzstd"]
+# --- 0.16.0: il computer (scheda, rete, dischi, avvio) e i nuovi strumenti per i file ---
+scheda_pc = ["spazio", "dep:sysinfo"]
+rete_pc = ["rete", "dep:sysinfo"]
+avvio_programmi = ["sicuro", "dep:libc"]
+temporanei = ["sicuro", "spazio", "pulizia"]
+smart = ["esterni"]
+bloccati = ["sicuro", "dep:sysinfo"]
+trasloco = ["aggiorna", "impostazioni"]
+ocr = ["pdf_cbz", "esterni", "immagini", "rete", "dep:sha1"]
+protetta = ["sicuro", "archivi", "spazio", "x_zip", "zip/aes-crypto"]
+filigrana = ["immagini", "pdf_cbz", "dep:ab_glyph", "dep:flate2"]
+scadenze = ["pulizia", "impostazioni", "spazio"]
+musica = ["tag", "raccolte", "online"]
+rapporto = ["spazio", "temporanei"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -108,6 +124,8 @@ flate2 = { version = "1", optional = true, default-features = false, features = 
 bzip2 = { version = "0.6", optional = true }                    # archivi: .tar.bz2 (libbz2-rs-sys, Rust puro)
 lzma-rust2 = { version = "0.25", optional = true, default-features = false, features = ["std", "xz"] }  # archivi: .tar.xz (Rust puro)
 ruzstd = { version = "0.9", optional = true, default-features = false, features = ["std"] }   # video: il .tar.zst di ab-av1 per Linux (Rust puro)
+sysinfo = { version = "0.40", optional = true, default-features = false, features = ["system", "network"] }   # scheda_pc e rete_pc: processore, memoria, schede di rete (MIT)
+ab_glyph = { version = "0.2", optional = true }                 # filigrana: disegna il testo con un carattere del sistema (Apache-2.0, Rust puro)
 webp = { version = "0.3", optional = true, default-features = false }   # immagini: WebP con perdita (libwebp; image scrive solo senza perdita)
 
 [target.'cfg(windows)'.dependencies]
@@ -119,6 +137,8 @@ windows-sys = { version = "0.101", features = [
     "Win32_System_SystemInformation", "Win32_System_SystemServices", "Win32_System_Threading",
     "Win32_System_Time", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
+    "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
+    "Win32_System_RestartManager",
 ] }
 
 [target.'cfg(unix)'.dependencies]

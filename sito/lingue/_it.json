@@ -96,6 +96,58 @@
     "Quanto pesa ogni tipo di file in una cartella e quali sono i file più grandi, esportabile in CSV."
    ],
    [
+    "Cartella protetta",
+    "Chiude una cartella in un file con la password (AES-256), anche con i nomi nascosti, e la riapre. Si apre anche con 7-Zip."
+   ],
+   [
+    "PDF ricercabili",
+    "Legge il testo di scansioni e foto di documenti, in 27 lingue: nel PDF nuovo puoi cercare e copiare. Tutto sul tuo computer."
+   ],
+   [
+    "Filigrana",
+    "Un testo o un logo su tante foto e PDF insieme: posizione, trasparenza, in diagonale o ripetuto. Gli originali restano com'erano."
+   ],
+   [
+    "Libreria musicale",
+    "Trova i brani senza artista, album, anno o copertina, li completa e li mette in cartelle Artista/Album."
+   ],
+   [
+    "Scadenze",
+    "Regole come «in Download, dopo 90 giorni, nel Cestino». Le guardi prima, o girano da sole ogni giorno."
+   ],
+   [
+    "Rapporto mensile",
+    "Quanto spazio è occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare, in una pagina."
+   ],
+   [
+    "Rete",
+    "Quanto scarichi e carichi adesso, col grafico. Schede di rete, router, DNS, programmi collegati e prova della velocità."
+   ],
+   [
+    "Salute dei dischi",
+    "Temperatura, usura, ore ed errori di ogni disco, con un giudizio in parole semplici prima che si rompa."
+   ],
+   [
+    "Temporanei e cache",
+    "Quanto occupano i file temporanei e le cache dei browser, e la pulizia di quelli che scegli."
+   ],
+   [
+    "Programmi all'avvio",
+    "Cosa parte da solo col computer: lo spegni e lo riaccendi senza disinstallare niente."
+   ],
+   [
+    "File bloccati",
+    "Dice quale programma tiene aperto un file che non si lascia spostare, e gli chiede di chiudersi."
+   ],
+   [
+    "Trasloco PC",
+    "Salva l'elenco dei programmi installati e li rimette tutti insieme sul computer nuovo."
+   ],
+   [
+    "Scheda del PC",
+    "Processore, memoria, scheda video, dischi e sistema in una pagina da copiare quando chiedi aiuto."
+   ],
+   [
     "Registro",
     "Ogni rinomina, spostamento e modifica di tag resta scritto. Un clic e i file tornano com'erano."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Copiato"
  },
  "novita": {
+  "0.16.0": [
+   "Tredici sezioni nuove. Rete: quanto scarichi e carichi adesso, i dati delle schede di rete, i programmi collegati e la prova della velocità.",
+   "Trasloco PC: salva l'elenco dei programmi e li reinstalla sul computer nuovo. Programmi all'avvio: cosa parte da solo, da spegnere e riaccendere.",
+   "Temporanei e cache, Salute dei dischi, File bloccati e Scheda del PC: il computer sotto controllo.",
+   "PDF ricercabili: legge il testo di scansioni e foto in 27 lingue, sul tuo computer. Filigrana: un testo o un logo su tante foto e PDF insieme.",
+   "Cartella protetta: una cartella in un file con la password, cifrato con AES-256.",
+   "Libreria musicale: completa artista, album, anno e copertina e ordina i brani. Scadenze: i file vecchi nel Cestino, con le tue regole.",
+   "Rapporto mensile: quanto spazio è occupato, cosa è cresciuto e cosa si può liberare."
+  ],
   "0.15.2": [
    "Fedora, RHEL e openSUSE: le schede Programmi e Programmi installati funzionano con dnf e zypper.",
    "Linux: Master Organizer può ridursi nell'area di notifica (KDE, XFCE, Cinnamon; su GNOME serve l'estensione AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "avviso di versione nuova: al massimo una volta al giorno il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
       "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
+      "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
+      "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
+      "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",
       "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Cartella protetta",
+    [
+     "Scegli la <strong>Cartella</strong>, scrivi la password due volte (almeno 8 caratteri) e premi <strong>Proteggi</strong>. Nasce un file .zip accanto, cifrato con AES-256 e riletto prima di dirti che va bene. Con <strong>nascondi anche i nomi dei file</strong> chi trova il file non vede nemmeno cosa contiene.",
+     "La password non si salva da nessuna parte: se la dimentichi, i file non si recuperano. La cartella di partenza resta dov'è, a meno che tu scelga di mandarla nel Cestino: finché il Cestino non si svuota, da lì si legge ancora.",
+     "Per riaprirla scegli il <strong>File protetto</strong>, scrivi la password e premi <strong>Riapri</strong>: i file tornano in una cartella nuova accanto."
+    ]
+   ],
+   [
     "Nomi problematici",
     [
      "Trova i nomi che danno problemi, soprattutto su Windows e con altri programmi: percorso troppo lungo (260 caratteri o più), nome che finisce con punto o spazio, carattere non ammesso su Windows, nome riservato di Windows, file vuoto (0 byte, con <strong>anche i file vuoti (0 byte)</strong>), collegamento che non porta a niente.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Scadenze",
+    [
+     "Una regola dice: in questa cartella, i file più vecchi di tanti giorni vanno nel Cestino. Puoi limitarla ad alcune estensioni. Conta la data più recente fra creazione e modifica, quindi un file appena scaricato non scade mai subito.",
+     "<strong>Guarda cosa è scaduto</strong> mostra l'elenco e decidi tu. Con <strong>ogni giorno da sola</strong> la regola gira una volta al giorno mentre Master Organizer è aperto, anche nell'area di notifica; se trova più di 500 file si ferma e aspetta te. Si annulla dal Registro. Dalla riga di comando: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Pianifica",
     [
      "Fa un controllo ogni giorno a un'ora fissa, anche a programma chiuso. Scegli il <strong>Controllo</strong> (doppioni per contenuto, foto simili, file rotti (controllo veloce), peso delle cartelle, analisi per estensione), la <strong>Cartella</strong> e l'ora in <strong>ogni giorno alle</strong> (formato HH:MM a 24 ore, di partenza 03:00), poi <strong>Aggiungi</strong>.",
@@ -683,6 +762,13 @@
       "Linux: un timer systemd dell'utente (se il computer era spento all'ora prevista, il controllo parte appena possibile). Senza systemd il programma lo dice e suggerisce di usare cron;",
       "macOS: un agente di launchd dell'utente."
      ]
+    ]
+   ],
+   [
+    "Rapporto mensile",
+    [
+     "<strong>Fai il rapporto</strong> pesa la cartella scelta e dice cosa è cresciuto rispetto a circa un mese prima, quanto posto resta sui dischi, quanto si può liberare e quali sono i file più grandi. Legge e basta; <strong>Salva in un file...</strong> lo tiene come testo.",
+     "Il primo rapporto serve da confronto per i prossimi. Per farlo da solo usa Pianifica, oppure <code>organizer rapporto</code> seguito dalla cartella."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Libreria musicale",
+    [
+     "<strong>Controlla i brani</strong> elenca quelli a cui manca artista, album, titolo, traccia, anno o copertina, e dice con cosa li completerebbe: gli altri brani della cartella, il nome dei file e, se lasci la spunta, MusicBrainz e Cover Art Archive (ricevono artista, album e il tuo indirizzo IP). <strong>Completa gli spuntati</strong> riempie solo i campi vuoti.",
+     "<strong>Riordina per artista e album...</strong> mostra dove andrebbero i brani e, se dici di sì, li sposta in cartelle Artista/Album. Tutto si annulla dal Registro."
+    ]
+   ],
+   [
     "Immagini",
     [
      "Cambia formato e misura alle immagini e toglie i dati nascosti. Legge JPG, PNG, WebP, BMP, TIFF e GIF; scrive JPG, PNG e WebP. I file HEIC per ora non si leggono.",
@@ -736,6 +829,13 @@
       "<strong>risultato</strong>: <strong>file nuovo accanto all'originale</strong> oppure <strong>sostituisci (originale nel Cestino)</strong>."
      ],
      "Premi <strong>Anteprima</strong>, poi <strong>Esegui sugli spuntati</strong>. Il file nuovo non prende mai il nome di un file esistente (diventa «nome (2)»). Con «sostituisci» l'originale va nel Cestino solo dopo che il file nuovo è stato scritto e controllato. Si saltano, col motivo, le immagini animate, quelle a 16 bit, i file con più immagini dentro e quelle già a posto."
+    ]
+   ],
+   [
+    "Filigrana",
+    [
+     "Mette un testo o un logo su foto e PDF. Premi <strong>Elenca i file</strong>, scegli il segno, dove va, quanto è trasparente e quanto è largo, poi <strong>Prova sul primo</strong> per vedere com'è venuto ed <strong>Esegui sugli spuntati</strong> per farli tutti.",
+     "I file nuovi vanno nella sottocartella «con filigrana». Nel testo puoi usare <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> e <code>{pagine}</code>. Nelle foto nuove non passano la posizione e gli altri dati nascosti; nei PDF il testo resta testo."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "PDF ricercabili",
+    [
+     "Trasforma le scansioni in PDF in cui si può cercare e copiare il testo. <strong>Anteprima</strong> dice quante pagine non hanno testo; <strong>Rendi ricercabili gli spuntati</strong> crea accanto un file nuovo che finisce con «_ocr». L'aspetto delle pagine non cambia e gli originali restano. Con <strong>anche le foto (JPG, PNG, TIFF)</strong> ogni foto di un documento diventa un PDF.",
+     "Il testo lo legge Tesseract sul tuo computer: i documenti non vanno in rete. Servono Tesseract e, per i PDF, Ghostscript: se mancano la sezione li installa. Scegli la <strong>Lingua dei documenti</strong>; la prima volta il suo file si scarica da GitHub."
+    ]
+   ],
+   [
     "Programmi",
     [
      "Installa in un colpo i programmi che usi, per esempio su un computer appena preparato. L'elenco lo scrivi tu una volta: <strong>Apri elenco</strong> apre il file dell'elenco (e lo crea se manca), <strong>Ricarica</strong> lo rilegge. All'inizio l'elenco è vuoto.",
@@ -819,6 +926,51 @@
      "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Su Windows l'aggiornamento si apre in una finestra a parte. Alla fine l'elenco si rilegge.",
      "<strong>Disinstalla gli spuntati</strong> toglie dal computer i programmi spuntati, anche quelli senza aggiornamenti, dopo una domanda con l'elenco. Su Windows la disinstallazione si apre nella finestra a parte e alcuni programmi fanno le loro domande. Su Linux con apt prima si prova a vuoto, e la domanda dice anche quali altri pacchetti se ne andrebbero perché hanno bisogno di quelli spuntati; pacman e Homebrew si rifiutano da soli se un altro programma ne ha bisogno.",
      "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
+    ]
+   ],
+   [
+    "Rete",
+    [
+     "In alto quanto stai scaricando e caricando in questo momento, con il grafico degli ultimi due minuti. Sotto, per ogni scheda di rete: indirizzi, router, DNS e traffico da quando il computer è acceso. <strong>Programmi collegati</strong> elenca quali programmi hanno collegamenti aperti verso internet, e con chi.",
+     "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con speed.cloudflare.com. Parte solo se dici di sì e può consumare fino a 500 MB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete."
+    ]
+   ],
+   [
+    "Salute dei dischi",
+    [
+     "<strong>Controllo veloce</strong> chiede ai dischi se stanno bene. <strong>Controllo completo</strong> aggiunge temperatura, usura, ore ed errori, e per questo il sistema chiede il permesso dell'amministratore. Se un disco è in pericolo copia subito altrove i file importanti.",
+     "Su Linux e macOS serve smartmontools, che la sezione installa. Alcuni dischi USB non dicono niente di sé. Dalla riga di comando: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Temporanei e cache",
+    [
+     "<strong>Guarda quanto occupano</strong> pesa i file temporanei, le cache dei browser e quelle del sistema, e per ognuna dice cosa succede a toglierla. <strong>Pulisci gli spuntati</strong> le cancella per sempre, senza passare dal Cestino. I file recenti e quelli in uso restano; documenti, password, cronologia e preferiti non si toccano."
+    ]
+   ],
+   [
+    "Programmi all'avvio",
+    [
+     "Elenca quello che parte da solo quando accendi il computer e da dove parte. <strong>Spegni gli spuntati</strong> lo ferma, <strong>Accendi gli spuntati</strong> lo rimette: la voce resta, niente si disinstalla. Le voci di tutti gli utenti le può cambiare solo l'amministratore, dalle impostazioni del sistema."
+    ]
+   ],
+   [
+    "File bloccati",
+    [
+     "Quando il sistema dice che un file è in uso, scegli il file o la cartella e premi <strong>Chi lo usa?</strong>: vedi i programmi che lo tengono aperto. <strong>Chiedi di chiudersi</strong> li chiude senza forzare. Su Windows, se hanno lavoro non salvato, te lo chiedono loro; su Linux e macOS si chiudono subito: salva prima. I programmi del sistema non si toccano."
+    ]
+   ],
+   [
+    "Trasloco PC",
+    [
+     "Sul computer vecchio premi <strong>Salva l'elenco dei programmi...</strong> e copia il file su una chiavetta. Su quello nuovo premi <strong>Apri un elenco...</strong>: i programmi che mancano sono spuntati, <strong>Installa gli spuntati</strong> li installa tutti con winget, Homebrew o il gestore di pacchetti di Linux.",
+     "I programmi messi a mano, che il gestore non conosce, vengono elencati a parte. L'elenco vale fra computer con lo stesso gestore; contiene solo nomi e versioni, non i dati dei programmi."
+    ]
+   ],
+   [
+    "Scheda del PC",
+    [
+     "Mostra sistema, processore, memoria, scheda madre, scheda video e dischi. <strong>Copia tutto</strong> la mette negli appunti, pronta da incollare quando chiedi aiuto. Il nome del computer, i numeri di serie e gli indirizzi restano fuori."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
      ],
      "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, dnf, zypper, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, al massimo una volta al giorno, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
+     "Sempre e solo su tua richiesta vanno in rete anche la prova della velocità (speed.cloudflare.com), i file delle lingue di PDF ricercabili (GitHub) e la ricerca di anno e copertina di Libreria musicale (MusicBrainz e Cover Art Archive): ricevono il tuo indirizzo IP.",
      "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Se questa installazione sa aggiornarsi da sola (installatore o file unico di Windows, AppImage, file unico di Linux, pacchetto .deb, Arch o .rpm, app del Mac), il programma chiede «Scaricarla e installarla adesso?»: con «Sì» scarica il file da questo sito, controlla l'impronta SHA-256 e la firma digitale (Ed25519, con la chiave pubblica scritta nel programma) e, se non tornano, lo cancella e non lo apre. Poi installa: l'installatore di Windows si chiude e si riapre da solo, il file unico e l'AppImage si sostituiscono, i pacchetti Linux chiedono la password al sistema (pkexec), l'app del Mac si sostituisce in Applicazioni. Dentro Docker non c'è l'aggiornamento: si scarica l'immagine nuova. Dove non è previsto, mostra l'impronta SHA-256 e apre la pagina per scaricarla.",
      "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Lanciato con degli argomenti, Master Organizer lavora senza finestra, con le stesse funzioni. Senza --applica mostra solo l'anteprima e non tocca niente; quello che si toglie va sempre nel Cestino; <kbd>Ctrl</kbd>+<kbd>C</kbd> ferma il lavoro e lascia il risultato parziale. --help elenca i comandi, --version mostra la versione, --json dà l'uscita in JSON. Codici di uscita: 0 tutto bene, 1 errori durante il lavoro, 2 comando sbagliato.",
      "Comandi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Ogni comando ha il suo --help. Il comando apri seguito da una cartella apre invece la finestra già su quella cartella.",
+     "Altri comandi: <code>rapporto</code> seguito da una cartella (quanto pesa e cosa è cresciuto), <code>scadenze</code> (i file scaduti secondo le tue regole; con --applica vanno nel Cestino), <code>dischi</code> (salute dei dischi).",
      "Su Windows il programma scrive nel terminale da cui lo hai lanciato."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): comprime i PDF. winget, Homebrew, apt, dnf, zypper o pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): servono per dischi e CD audio."
      ],
+     "PDF ricercabili usa Tesseract (licenza Apache 2.0); Salute dei dischi, su Linux e macOS, usa smartmontools (GPL). Si installano dalle loro sezioni, solo se lo chiedi.",
      "Su macOS serve Homebrew: se manca, il programma lo dice (si installa da brew.sh). Su Linux l'installazione chiede la password con pkexec. L'elenco con le licenze è anche in <strong>Informazioni e licenza</strong>, alla voce <strong>Programmi di terzi e licenze</strong>."
     ]
    ],

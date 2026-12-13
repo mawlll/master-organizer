@@ -93,6 +93,58 @@
     "Koľko miesta zaberá každý typ súboru v priečinku a ktoré súbory sú najväčšie, s exportom do CSV."
    ],
    [
+    "Chránený priečinok",
+    "Zatvorí priečinok do jedného súboru s heslom (AES-256), aj so skrytými názvami, a znova ho otvorí. Otvorí ho aj 7-Zip."
+   ],
+   [
+    "Prehľadávateľné PDF",
+    "Prečíta text zo skenov a fotiek dokumentov, v 27 jazykoch: v novom PDF môžeš hľadať a kopírovať. Všetko v tvojom počítači."
+   ],
+   [
+    "Vodoznak",
+    "Text alebo logo na veľa fotkách a PDF naraz: poloha, priehľadnosť, po uhlopriečke alebo opakovane. Originály zostanú, aké boli."
+   ],
+   [
+    "Hudobná knižnica",
+    "Nájde skladby bez interpreta, albumu, roku alebo obalu, doplní ich a uloží do priečinkov Interpret/Album."
+   ],
+   [
+    "Expirácia",
+    "Pravidlá ako „v Prevzatých súboroch, po 90 dňoch, do Koša“. Najprv sa na ne pozrieš, alebo bežia samy každý deň."
+   ],
+   [
+    "Mesačná správa",
+    "Koľko miesta je obsadené, čo od minulého razu narástlo a čo sa dá uvoľniť, na jednej stránke."
+   ],
+   [
+    "Sieť",
+    "Koľko práve sťahuješ a odosielaš, s grafom. Sieťové karty, router, DNS, pripojené programy a test rýchlosti."
+   ],
+   [
+    "Zdravie diskov",
+    "Teplota, opotrebovanie, hodiny prevádzky a chyby každého disku, s hodnotením jednoduchými slovami skôr, než sa pokazí."
+   ],
+   [
+    "Dočasné súbory a vyrovnávacia pamäť",
+    "Koľko miesta zaberajú dočasné súbory a vyrovnávacia pamäť prehliadačov a vyčistenie tých, ktoré vyberieš."
+   ],
+   [
+    "Programy pri spustení",
+    "Čo sa spúšťa samo s počítačom: vypneš a znova zapneš, bez odinštalovania čohokoľvek."
+   ],
+   [
+    "Zamknuté súbory",
+    "Povie, ktorý program drží súbor, ktorý sa nedá presunúť, a požiada ho o zatvorenie."
+   ],
+   [
+    "Sťahovanie PC",
+    "Uloží zoznam nainštalovaných programov a nainštaluje ich všetky naraz na novom počítači."
+   ],
+   [
+    "Karta počítača",
+    "Procesor, pamäť, grafická karta, disky a systém na jednej stránke, pripravené na skopírovanie, keď žiadaš o pomoc."
+   ],
+   [
     "Denník",
     "Každé premenovanie, presun a zmena tagov sa zaznamená. Jedno kliknutie a súbory sú späť, ako boli."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Skopírované"
  },
  "novita": {
+  "0.16.0": [
+   "Trinásť nových sekcií. Sieť: koľko práve sťahuješ a odosielaš, údaje o sieťových kartách, pripojené programy a test rýchlosti.",
+   "Sťahovanie PC: uloží zoznam programov a nainštaluje ich znova na novom počítači. Programy pri spustení: čo sa spúšťa samo, na vypnutie a zapnutie.",
+   "Dočasné súbory a vyrovnávacia pamäť, Zdravie diskov, Zamknuté súbory a Karta počítača: počítač pod kontrolou.",
+   "Prehľadávateľné PDF: prečíta text zo skenov a fotiek v 27 jazykoch, v tvojom počítači. Vodoznak: text alebo logo na veľa fotkách a PDF naraz.",
+   "Chránený priečinok: priečinok v jednom súbore s heslom, zašifrovaný AES-256.",
+   "Hudobná knižnica: doplní interpreta, album, rok a obal a usporiada skladby. Expirácia: staré súbory do Koša podľa tvojich pravidiel.",
+   "Mesačná správa: koľko miesta je obsadené, čo narástlo a čo sa dá uvoľniť."
+  ],
   "0.15.2": [
    "Fedora, RHEL a openSUSE: karty Programy a Nainštalované programy fungujú s dnf a zypper.",
    "Linux: Master Organizer sa môže schovať do oznamovacej oblasti (KDE, XFCE, Cinnamon; GNOME potrebuje rozšírenie AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "oznámenie novej verzie: najviac raz denne program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
       "sekcia Aplikácie: winget (Microsoft) alebo apt/dnf/zypper/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
+      "sekcia Sieť, test rýchlosti, keď ho spustíš: vymieňa testovacie dáta so speed.cloudflare.com (Cloudflare, Inc.), ktorý dostane tvoju IP adresu;",
+      "sekcia Prehľadávateľné PDF, keď prvýkrát použiješ jazyk: súbor jazyka sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane tvoju IP adresu. Dokumenty sa čítajú v tvojom počítači a nikam sa neposielajú;",
+      "sekcia Hudobná knižnica, ak necháš zaškrtnuté „hľadať rok a obal na internete“: interpret a album spolu s tvojou IP adresou sa dostanú k MusicBrainz a Cover Art Archive (Internet Archive);",
       "sekcia Médiá, podrobnosti a obálky, keď o ne požiadate: hľadaný názov a autor sa spolu s vašou IP adresou dostanú k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) alebo AniList, každý podľa vlastných zásad ochrany súkromia; niektoré sídlia mimo Európskej únie."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Chránený priečinok",
+    [
+     "Vyber <strong>Priečinok</strong>, dvakrát napíš heslo (aspoň 8 znakov) a stlač <strong>Chrániť</strong>. Vedľa vznikne súbor .zip zašifrovaný AES-256 a znova prečítaný, kým ti povie, že je v poriadku. S voľbou <strong>skryť aj názvy súborov</strong> ten, kto súbor nájde, nevidí ani to, čo obsahuje.",
+     "Heslo sa nikam neukladá: ak ho zabudneš, súbory sa nedajú obnoviť. Pôvodný priečinok ostáva na mieste, pokiaľ sa nerozhodneš poslať ho do Koša: kým sa Kôš nevyprázdni, dá sa z neho stále čítať.",
+     "Ak ho chceš znova otvoriť, vyber <strong>Chránený súbor</strong>, napíš heslo a stlač <strong>Znova otvoriť</strong>: súbory sa vrátia do nového priečinka vedľa."
+    ]
+   ],
+   [
     "Problematické názvy",
     [
      "Nájde názvy, ktoré robia problémy, najmä vo Windows a v iných programoch: príliš dlhá cesta (260 znakov alebo viac), názov končiaci bodkou alebo medzerou, znak nepovolený vo Windows, vyhradený názov Windows, prázdny súbor (0 bajtov, s voľbou <strong>aj prázdne súbory (0 bajtov)</strong>), odkaz, ktorý nikam nevedie.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Expirácia",
+    [
+     "Pravidlo hovorí: v tomto priečinku súbory staršie ako toľko dní idú do Koša. Môžeš ho obmedziť na niektoré prípony. Počíta sa novší z dátumu vytvorenia a zmeny, takže práve stiahnutý súbor nikdy neexpiruje hneď.",
+     "<strong>Zobraziť, čo expirovalo</strong> ukáže zoznam a rozhodneš ty. S voľbou <strong>každý deň sama</strong> pravidlo beží raz denne, kým je Master Organizer otvorený, aj v oblasti oznámení; ak nájde viac ako 500 súborov, zastaví sa a počká na teba. Možno vrátiť späť z Denníka. Z príkazového riadka: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Naplánovať",
     [
      "Spustí kontrolu každý deň v pevnom čase, aj pri zatvorenom programe. Zvoľte <strong>Kontrola</strong> (duplikáty podľa obsahu, podobné fotky, poškodené súbory (rýchla kontrola), veľkosť priečinkov, analýza podľa prípony), <strong>Priečinok</strong> a čas v poli <strong>každý deň o</strong> (24-hodinový formát HH:MM, predvolene 03:00), potom <strong>Pridať</strong>.",
@@ -683,6 +762,13 @@
       "Linux: používateľský časovač systemd (ak bol počítač v naplánovanom čase vypnutý, kontrola sa spustí hneď, ako to bude možné). Bez systemd to program oznámi a navrhne použiť cron;",
       "macOS: používateľský agent launchd."
      ]
+    ]
+   ],
+   [
+    "Mesačná správa",
+    [
+     "<strong>Urobiť správu</strong> zváži vybraný priečinok a povie, čo narástlo oproti zhruba mesiacu predtým, koľko miesta zostáva na diskoch, koľko sa dá uvoľniť a ktoré súbory sú najväčšie. Len číta; <strong>Uložiť do súboru...</strong> ju uloží ako text.",
+     "Prvá správa slúži ako porovnanie pre ďalšie. Aby sa robila sama, použi Naplánovať, alebo <code>organizer rapporto</code> a za ním priečinok."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Hudobná knižnica",
+    [
+     "<strong>Skontrolovať skladby</strong> vypíše tie, ktorým chýba interpret, album, názov, číslo stopy, rok alebo obal, a povie, čím by ich doplnila: ostatnými skladbami v priečinku, názvami súborov a, ak necháš zaškrtnuté, MusicBrainz a Cover Art Archive (dostanú interpreta, album a tvoju IP adresu). <strong>Doplniť zaškrtnuté</strong> vyplní len prázdne polia.",
+     "<strong>Usporiadať podľa interpreta a albumu...</strong> ukáže, kam by skladby išli, a ak povieš áno, presunie ich do priečinkov Interpret/Album. Všetko možno vrátiť späť z Denníka."
+    ]
+   ],
+   [
     "Obrázky",
     [
      "Mení formát a veľkosť obrázkov a odstraňuje skryté údaje. Číta JPG, PNG, WebP, BMP, TIFF a GIF; zapisuje JPG, PNG a WebP. Súbory HEIC zatiaľ nevie prečítať.",
@@ -736,6 +829,13 @@
       "<strong>výsledok</strong>: <strong>nový súbor vedľa originálu</strong> alebo <strong>nahradiť (originál v Koši)</strong>."
      ],
      "Stlačte <strong>Náhľad</strong>, potom <strong>Vykonať pre zaškrtnuté</strong>. Nový súbor nikdy nedostane názov existujúceho súboru (zmení sa na „názov (2)“). Pri voľbe „nahradiť“ ide originál do Koša až po tom, čo sa nový súbor zapísal a skontroloval. Animované obrázky, 16-bitové obrázky, súbory s viacerými obrázkami vnútri a obrázky, ktoré už sú v požadovanej podobe, sa preskočia, s dôvodom."
+    ]
+   ],
+   [
+    "Vodoznak",
+    [
+     "Vloží text alebo logo na fotky a PDF. Stlač <strong>Vypísať súbory</strong>, vyber značku, kam pôjde, aká je priehľadná a aká široká, potom <strong>Vyskúšať na prvom</strong>, aby si videl výsledok, a <strong>Vykonať pre zaškrtnuté</strong>, aby si ich urobil všetky.",
+     "Nové súbory pôjdu do podpriečinka „s vodoznakom“. V texte môžeš použiť <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> a <code>{pagine}</code>. Do nových fotiek sa neprenáša poloha ani iné skryté údaje; v PDF zostáva text textom."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Prehľadávateľné PDF",
+    [
+     "Premení skeny na PDF, v ktorých sa dá hľadať a kopírovať text. <strong>Náhľad</strong> povie, koľko strán nemá text; <strong>Sprístupniť hľadanie v zaškrtnutých</strong> vytvorí vedľa každého nový súbor s koncovkou „_ocr“. Vzhľad strán sa nemení a originály zostanú. S voľbou <strong>aj fotky (JPG, PNG, TIFF)</strong> sa každá fotka dokumentu stane PDF.",
+     "Text číta Tesseract v tvojom počítači: dokumenty nejdú na internet. Je potrebný Tesseract a pre PDF Ghostscript: ak chýbajú, sekcia ich nainštaluje. Vyber <strong>Jazyk dokumentov</strong>; prvýkrát sa jeho súbor stiahne z GitHubu."
+    ]
+   ],
+   [
     "Programy",
     [
      "Nainštaluje programy, ktoré používate, naraz, napríklad na novo pripravenom počítači. Zoznam napíšete raz: <strong>Otvoriť zoznam</strong> otvorí súbor so zoznamom (a vytvorí ho, ak chýba), <strong>Znova načítať</strong> ho znova prečíta. Na začiatku je zoznam prázdny.",
@@ -819,6 +926,51 @@
      "<strong>Hľadať</strong> filtruje podľa názvu alebo id, <strong>Len s aktualizáciami</strong> skryje ostatné. <strong>Aktualizovať zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovať všetko</strong> aktualizuje všetko, čo má novú verziu. Vo Windows sa aktualizácia otvorí v samostatnom okne. Na konci sa zoznam znova načíta.",
      "<strong>Odinštalovať zaškrtnuté</strong> odstráni z počítača zaškrtnuté programy, aj tie bez aktualizácií, po otázke s ich zoznamom. Vo Windows sa odinštalovanie otvorí v samostatnom okne a niektoré programy kladú vlastné otázky. V Linuxe s apt sa najprv urobí skúška naprázdno a otázka povie aj to, ktoré ďalšie balíky by zmizli, pretože potrebujú zaškrtnuté; pacman a Homebrew samy odmietnu, ak ich potrebuje iný program.",
      "Riadok s novou verziou, ale neistým id (winget ho niekedy skracuje) sa nedá zaškrtnúť: aktualizuje sa len pomocou <strong>Aktualizovať všetko</strong>."
+    ]
+   ],
+   [
+    "Sieť",
+    [
+     "Hore je vidieť, koľko práve sťahuješ a odosielaš, s grafom posledných dvoch minút. Pod tým pre každú sieťovú kartu: adresy, router, DNS a prevádzka od zapnutia počítača. <strong>Pripojené programy</strong> vypíše, ktoré programy majú otvorené spojenia s internetom, a s kým.",
+     "<strong>Otestovať rýchlosť</strong> zmeria odozvu, sťahovanie a odosielanie cez speed.cloudflare.com. Spustí sa len ak povieš áno a môže spotrebovať až 500 MB: pozor na dáta v telefóne. Všetko ostatné sa číta z počítača, bez prístupu na internet."
+    ]
+   ],
+   [
+    "Zdravie diskov",
+    [
+     "<strong>Rýchla kontrola</strong> sa diskov spýta, či sú v poriadku. <strong>Úplná kontrola</strong> pridá teplotu, opotrebovanie, hodiny prevádzky a chyby, a preto systém žiada o povolenie správcu. Ak je disk v ohrození, hneď skopíruj dôležité súbory inam.",
+     "V Linuxe a macOS je potrebný smartmontools, ktorý sekcia nainštaluje. Niektoré disky USB o sebe nič nehovoria. Z príkazového riadka: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Dočasné súbory a vyrovnávacia pamäť",
+    [
+     "<strong>Zobraziť, koľko zaberajú</strong> zváži dočasné súbory, vyrovnávaciu pamäť prehliadačov a systému a pri každej povie, čo sa stane po jej odstránení. <strong>Vyčistiť zaškrtnuté</strong> ich vymaže navždy, bez prechodu Košom. Čerstvé súbory a tie, ktoré sa používajú, zostanú; dokumenty, heslá, história a obľúbené sa nemenia."
+    ]
+   ],
+   [
+    "Programy pri spustení",
+    [
+     "Vypíše to, čo sa spúšťa samo po zapnutí počítača, a odkiaľ sa to spúšťa. <strong>Vypnúť zaškrtnuté</strong> to zastaví, <strong>Zapnúť zaškrtnuté</strong> to vráti: položka zostane, nič sa neodinštaluje. Položky pre všetkých používateľov môže zmeniť len správca, v nastaveniach systému."
+    ]
+   ],
+   [
+    "Zamknuté súbory",
+    [
+     "Keď systém povie, že sa súbor používa, vyber súbor alebo priečinok a stlač <strong>Kto ho používa?</strong>: uvidíš programy, ktoré ho držia otvorený. <strong>Požiadať o zatvorenie</strong> ich zatvorí bez násilia. Vo Windowse sa pri neuloženej práci opýtajú samy; v Linuxe a macOS sa zatvoria hneď: najprv ulož. Systémových programov sa nedotýka."
+    ]
+   ],
+   [
+    "Sťahovanie PC",
+    [
+     "Na starom počítači stlač <strong>Uložiť zoznam programov...</strong> a skopíruj súbor na flashku. Na novom stlač <strong>Otvoriť zoznam...</strong>: chýbajúce programy sú zaškrtnuté, <strong>Nainštalovať zaškrtnuté</strong> ich nainštaluje všetky cez winget, Homebrew alebo správcu balíčkov Linuxu.",
+     "Programy nainštalované ručne, ktoré správca nepozná, sa vypíšu osobitne. Zoznam platí medzi počítačmi s rovnakým správcom; obsahuje len názvy a verzie, nie dáta programov."
+    ]
+   ],
+   [
+    "Karta počítača",
+    [
+     "Ukáže systém, procesor, pamäť, základnú dosku, grafickú kartu a disky. <strong>Kopírovať všetko</strong> to vloží do schránky, pripravené na vloženie, keď žiadaš o pomoc. Názov počítača, sériové čísla a adresy zostanú vonku."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (alebo priečinok nastavený v XDG_DATA_HOME)."
      ],
      "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, dnf, zypper, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, najviac raz denne, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
+     "Vždy a len na tvoju žiadosť idú na internet aj test rýchlosti (speed.cloudflare.com), súbory jazykov pre prehľadávateľné PDF (GitHub) a hľadanie roku a obalu v Hudobnej knižnici (MusicBrainz a Cover Art Archive): dostanú tvoju IP adresu.",
      "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ak sa táto inštalácia vie aktualizovať sama (inštalátor alebo jediný súbor pre Windows, AppImage, jediný súbor pre Linux, balík .deb, Arch alebo .rpm, aplikácia pre Mac), program sa opýta „Stiahnuť a nainštalovať teraz?“: po odpovedi „Áno“ stiahne súbor z tohto webu, skontroluje kontrolný súčet SHA-256 aj digitálny podpis (Ed25519, s verejným kľúčom zapísaným v programe) a ak niečo nesedí, súbor zmaže a neotvorí ho. Potom nainštaluje: inštalátor pre Windows sa zatvorí a sám znova otvorí, jediný súbor a AppImage sa nahradia, balíky pre Linux si od systému vypýtajú heslo (pkexec), aplikácia pre Mac sa nahradí v Aplikáciách. V Dockeri aktualizácia nie je: stiahne sa nový obraz. Tam, kde nie je predvídaná, zobrazí kontrolný súčet SHA-256 a otvorí stránku na stiahnutie.",
      "Master Organizer je slobodný softvér (GPL-3.0-or-later), poskytovaný tak, ako je, a bez záruky. Majte zálohu dôležitých súborov, kontrolujte náhľad a používajte ho len na súbory, s ktorými máte právo narábať."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Ak sa Master Organizer spustí s argumentmi, pracuje bez okna, s rovnakými funkciami. Bez --applica ukáže len náhľad a ničoho sa nedotkne; čo sa odstráni, ide vždy do Koša; <kbd>Ctrl</kbd>+<kbd>C</kbd> zastaví úlohu a ponechá čiastočný výsledok. --help vypíše príkazy, --version ukáže verziu, --json vráti výstup v JSON. Návratové kódy: 0 všetko v poriadku, 1 chyby počas úlohy, 2 nesprávny príkaz.",
      "Príkazy: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Každý príkaz má vlastný --help. Príkaz apri a za ním priečinok namiesto toho otvorí okno, rovno v tomto priečinku.",
+     "Ďalšie príkazy: <code>rapporto</code> a za ním priečinok (koľko zaberá a čo narástlo), <code>scadenze</code> (súbory, ktoré expirovali podľa tvojich pravidiel; s --applica idú do Koša), <code>dischi</code> (zdravie diskov).",
      "Vo Windows program píše do terminálu, z ktorého ste ho spustili."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt, dnf, zypper alebo pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): používajú sa pre disky a zvukové CD."
      ],
+     "Prehľadávateľné PDF používajú Tesseract (licencia Apache 2.0); Zdravie diskov v Linuxe a macOS používa smartmontools (GPL). Inštalujú sa zo svojich sekcií, len keď o to požiadaš.",
      "V macOS je Homebrew potrebný: ak chýba, program to oznámi (inštaluje sa z brew.sh). V Linuxe si inštalácia vypýta heslo cez pkexec. Zoznam s licenciami je aj v <strong>Informácie a licencia</strong>, v časti <strong>Programy tretích strán a licencie</strong>."
     ]
    ],

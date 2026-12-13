@@ -93,6 +93,58 @@
     "Cât spațiu ocupă fiecare tip de fișier într-un dosar și care sunt cele mai mari fișiere, exportabile în CSV."
    ],
    [
+    "Dosar protejat",
+    "Închide un dosar într-un fișier cu parolă (AES-256), inclusiv cu numele ascunse, și îl redeschide. Se deschide și cu 7-Zip."
+   ],
+   [
+    "PDF-uri căutabile",
+    "Citește textul din scanări și fotografii de documente, în 27 de limbi: în noul PDF poți căuta și copia. Totul pe computerul tău."
+   ],
+   [
+    "Filigran",
+    "Un text sau un logo pe multe fotografii și PDF-uri deodată: poziție, transparență, în diagonală sau repetat. Originalele rămân cum erau."
+   ],
+   [
+    "Bibliotecă muzicală",
+    "Găsește piesele fără artist, album, an sau copertă, le completează și le pune în dosare Artist/Album."
+   ],
+   [
+    "Expirări",
+    "Reguli precum «în Descărcări, după 90 de zile, în Coșul de reciclare». Le vezi mai întâi sau rulează singure în fiecare zi."
+   ],
+   [
+    "Raport lunar",
+    "Cât spațiu este ocupat, ce a crescut de data trecută și ce se poate elibera, pe o pagină."
+   ],
+   [
+    "Rețea",
+    "Cât descarci și încarci acum, cu grafic. Plăci de rețea, router, DNS, programe conectate și test de viteză."
+   ],
+   [
+    "Starea discurilor",
+    "Temperatura, uzura, orele și erorile fiecărui disc, cu un verdict în cuvinte simple înainte să se defecteze."
+   ],
+   [
+    "Temporare și cache",
+    "Cât ocupă fișierele temporare și cache-urile browserelor și curățarea celor pe care le alegi."
+   ],
+   [
+    "Programe la pornire",
+    "Ce pornește singur odată cu computerul: îl oprești și îl pornești la loc fără să dezinstalezi nimic."
+   ],
+   [
+    "Fișiere blocate",
+    "Spune ce program ține deschis un fișier care nu se lasă mutat și îi cere să se închidă."
+   ],
+   [
+    "Mutare PC",
+    "Salvează lista programelor instalate și le pune la loc pe toate odată pe computerul nou."
+   ],
+   [
+    "Fișa PC-ului",
+    "Procesor, memorie, placă video, discuri și sistem pe o pagină de copiat când ceri ajutor."
+   ],
+   [
     "Jurnal",
     "Fiecare redenumire, mutare și modificare de etichete este înregistrată. Un clic și fișierele revin cum erau."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Copiată"
  },
  "novita": {
+  "0.16.0": [
+   "Treisprezece secțiuni noi. Rețea: cât descarci și încarci acum, datele plăcilor de rețea, programele conectate și testul de viteză.",
+   "Mutare PC: salvează lista programelor și le reinstalează pe computerul nou. Programe la pornire: ce pornește singur, de oprit și repornit.",
+   "Temporare și cache, Starea discurilor, Fișiere blocate și Fișa PC-ului: computerul sub control.",
+   "PDF-uri căutabile: citește textul din scanări și fotografii în 27 de limbi, pe computerul tău. Filigran: un text sau un logo pe multe fotografii și PDF-uri deodată.",
+   "Dosar protejat: un dosar într-un fișier cu parolă, criptat cu AES-256.",
+   "Bibliotecă muzicală: completează artistul, albumul, anul și coperta și sortează piesele. Expirări: fișierele vechi în Coșul de reciclare, după regulile tale.",
+   "Raport lunar: cât spațiu este ocupat, ce a crescut și ce se poate elibera."
+  ],
   "0.15.2": [
    "Fedora, RHEL și openSUSE: filele Programe și Programe instalate funcționează cu dnf și zypper.",
    "Linux: Master Organizer se poate ascunde în zona de notificare (KDE, XFCE, Cinnamon; GNOME are nevoie de extensia AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "notificarea unei versiuni noi: cel mult o dată pe zi programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
+      "secțiunea Rețea, test de viteză, când îl pornești: schimbă date de test cu speed.cloudflare.com (Cloudflare, Inc.), care primește adresa ta IP;",
+      "secțiunea PDF-uri căutabile, prima dată când folosești o limbă: fișierul limbii se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP. Documentele se citesc pe computerul tău și nu sunt trimise nicăieri;",
+      "secțiunea Bibliotecă muzicală, dacă lași bifa «caută anul și coperta în rețea»: artistul și albumul, împreună cu adresa ta IP, ajung la MusicBrainz și Cover Art Archive (Internet Archive);",
       "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Dosar protejat",
+    [
+     "Alege <strong>Dosar</strong>, scrie parola de două ori (cel puțin 8 caractere) și apasă <strong>Protejează</strong>. Alături apare un fișier .zip, criptat cu AES-256 și recitit înainte să ți se spună că este în regulă. Cu <strong>ascunde și numele fișierelor</strong>, cine găsește fișierul nu vede nici măcar ce conține.",
+     "Parola nu se salvează nicăieri: dacă o uiți, fișierele nu se pot recupera. Dosarul de pornire rămâne unde este, dacă nu alegi să-l trimiți în Coșul de reciclare: cât timp Coșul nu este golit, se poate citi încă de acolo.",
+     "Ca să-l redeschizi alege <strong>Fișier protejat</strong>, scrie parola și apasă <strong>Redeschide</strong>: fișierele revin într-un dosar nou alături."
+    ]
+   ],
+   [
     "Nume problematice",
     [
      "Găsește numele care creează probleme, mai ales pe Windows și cu alte programe: cale prea lungă (260 de caractere sau mai mult), nume care se termină cu punct sau spațiu, caracter nepermis pe Windows, nume rezervat de Windows, fișier gol (0 octeți, cu <strong>și fișierele goale (0 octeți)</strong>), legătură care nu duce nicăieri.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Expirări",
+    [
+     "O regulă spune: în acest dosar, fișierele mai vechi de un anumit număr de zile merg în Coșul de reciclare. O poți limita la anumite extensii. Contează cea mai recentă dată dintre creare și modificare, deci un fișier abia descărcat nu expiră niciodată imediat.",
+     "<strong>Vezi ce a expirat</strong> arată lista și decizi tu. Cu <strong>în fiecare zi singur</strong> regula rulează o dată pe zi cât timp Master Organizer este deschis, chiar și în zona de notificare; dacă găsește mai mult de 500 de fișiere, se oprește și te așteaptă. Se anulează din Jurnal. Din linia de comandă: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Programează",
     [
      "Execută o verificare în fiecare zi la o oră fixă, chiar și cu programul închis. Alege <strong>Verificare</strong> (duplicate după conținut, fotografii similare, fișiere defecte (verificare rapidă), dimensiunea dosarelor, analiză după extensie), <strong>Dosar</strong> și ora în <strong>în fiecare zi la</strong> (format de 24 de ore HH:MM, implicit 03:00), apoi <strong>Adaugă</strong>.",
@@ -683,6 +762,13 @@
       "Linux: un timer systemd al utilizatorului (dacă calculatorul era oprit la ora programată, verificarea pornește cât mai curând). Fără systemd programul o spune și sugerează folosirea cron;",
       "macOS: un agent launchd al utilizatorului."
      ]
+    ]
+   ],
+   [
+    "Raport lunar",
+    [
+     "<strong>Fă raportul</strong> măsoară dosarul ales și spune ce a crescut față de acum aproximativ o lună, cât loc a mai rămas pe discuri, cât se poate elibera și care sunt cele mai mari fișiere. Doar citește; <strong>Salvează într-un fișier...</strong> îl păstrează ca text.",
+     "Primul raport servește drept comparație pentru următoarele. Ca să se facă singur folosește Programează sau <code>organizer rapporto</code> urmat de dosar."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Bibliotecă muzicală",
+    [
+     "<strong>Verifică piesele</strong> listează piesele cărora le lipsesc artistul, albumul, titlul, numărul piesei, anul sau coperta și spune cu ce le-ar completa: celelalte piese din dosar, numele fișierelor și, dacă lași bifa, MusicBrainz și Cover Art Archive (primesc artistul, albumul și adresa ta IP). <strong>Completează cele bifate</strong> umple doar câmpurile goale.",
+     "<strong>Reorganizează după artist și album...</strong> arată unde ar merge piesele și, dacă spui da, le mută în dosare Artist/Album. Totul se anulează din Jurnal."
+    ]
+   ],
+   [
     "Imagini",
     [
      "Schimbă formatul și dimensiunea imaginilor și scoate datele ascunse. Citește JPG, PNG, WebP, BMP, TIFF și GIF; scrie JPG, PNG și WebP. Fișierele HEIC nu pot fi citite deocamdată.",
@@ -736,6 +829,13 @@
       "<strong>rezultat</strong>: <strong>fișier nou lângă original</strong> sau <strong>înlocuiește (originalul în Coșul de reciclare)</strong>."
      ],
      "Apasă <strong>Previzualizare</strong>, apoi <strong>Execută pe cele bifate</strong>. Fișierul nou nu ia niciodată numele unui fișier existent (devine „nume (2)”). Cu „înlocuiește” originalul merge în Coșul de reciclare doar după ce fișierul nou a fost scris și verificat. Imaginile animate, imaginile pe 16 biți, fișierele cu mai multe imagini în interior și imaginile care sunt deja cum s-a cerut sunt sărite, cu motivul."
+    ]
+   ],
+   [
+    "Filigran",
+    [
+     "Pune un text sau un logo pe fotografii și PDF-uri. Apasă <strong>Listează fișierele</strong>, alege semnul, unde se pune, cât de transparent și cât de lat este, apoi <strong>Încearcă pe primul</strong> ca să vezi cum a ieșit și <strong>Execută pe cele bifate</strong> ca să le faci pe toate.",
+     "Fișierele noi merg în subdosarul «cu filigran». În text poți folosi <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> și <code>{pagine}</code>. În fotografiile noi nu se păstrează locația și alte date ascunse; în PDF-uri textul rămâne text."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "PDF-uri căutabile",
+    [
+     "Transformă scanările în PDF-uri în care textul poate fi căutat și copiat. <strong>Previzualizare</strong> spune câte pagini nu au text; <strong>Fă căutabile cele bifate</strong> creează alături un fișier nou care se termină cu «_ocr». Aspectul paginilor nu se schimbă, iar originalele rămân. Cu <strong>și fotografiile (JPG, PNG, TIFF)</strong>, fiecare fotografie a unui document devine un PDF.",
+     "Textul îl citește Tesseract pe computerul tău: documentele nu merg pe internet. Sunt necesare Tesseract și, pentru PDF-uri, Ghostscript: dacă lipsesc, secțiunea le instalează. Alege <strong>Limba documentelor</strong>; prima dată fișierul ei se descarcă de pe GitHub."
+    ]
+   ],
+   [
     "Programe",
     [
      "Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Reîncarcă</strong> îl citește din nou. La început lista este goală.",
@@ -819,6 +926,51 @@
      "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Pe Windows actualizarea se deschide într-o fereastră separată. La final lista este citită din nou.",
      "<strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.",
      "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>."
+    ]
+   ],
+   [
+    "Rețea",
+    [
+     "Sus, cât descarci și încarci în acest moment, cu graficul ultimelor două minute. Dedesubt, pentru fiecare placă de rețea: adrese, router, DNS și traficul de când este pornit computerul. <strong>Programe conectate</strong> listează ce programe au conexiuni deschise spre internet și cu cine.",
+     "<strong>Testează viteza</strong> măsoară latența, descărcarea și încărcarea cu speed.cloudflare.com. Pornește doar dacă spui da și poate consuma până la 500 MB: atenție la datele mobile. Tot restul se citește de pe computer, fără a merge pe internet."
+    ]
+   ],
+   [
+    "Starea discurilor",
+    [
+     "<strong>Verificare rapidă</strong> întreabă discurile dacă sunt în regulă. <strong>Verificare completă</strong> adaugă temperatura, uzura, orele și erorile, iar pentru asta sistemul cere permisiunea administratorului. Dacă un disc este în pericol, copiază imediat în altă parte fișierele importante.",
+     "Pe Linux și macOS este nevoie de smartmontools, pe care secțiunea îl instalează. Unele discuri USB nu spun nimic despre ele. Din linia de comandă: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Temporare și cache",
+    [
+     "<strong>Vezi cât ocupă</strong> măsoară fișierele temporare, cache-urile browserelor și cele ale sistemului și pentru fiecare spune ce se întâmplă dacă o ștergi. <strong>Curăță cele bifate</strong> le șterge definitiv, fără să treacă prin Coșul de reciclare. Fișierele recente și cele în uz rămân; documentele, parolele, istoricul și favoritele nu se ating."
+    ]
+   ],
+   [
+    "Programe la pornire",
+    [
+     "Listează ce pornește singur când pornești computerul și de unde pornește. <strong>Oprește cele bifate</strong> îl oprește, <strong>Pornește cele bifate</strong> îl pune la loc: intrarea rămâne, nu se dezinstalează nimic. Intrările pentru toți utilizatorii le poate schimba doar administratorul, din setările sistemului."
+    ]
+   ],
+   [
+    "Fișiere blocate",
+    [
+     "Când sistemul spune că un fișier este în uz, alege fișierul sau dosarul și apasă <strong>Cine îl folosește?</strong>: vezi programele care îl țin deschis. <strong>Cere să se închidă</strong> le închide fără a forța. Pe Windows, dacă au lucru nesalvat, te întreabă ele; pe Linux și macOS se închid imediat: salvează mai întâi. Programele sistemului nu se ating."
+    ]
+   ],
+   [
+    "Mutare PC",
+    [
+     "Pe computerul vechi apasă <strong>Salvează lista programelor...</strong> și copiază fișierul pe un stick USB. Pe cel nou apasă <strong>Deschide o listă...</strong>: programele care lipsesc sunt bifate, <strong>Instalează cele bifate</strong> le instalează pe toate cu winget, Homebrew sau managerul de pachete Linux.",
+     "Programele instalate manual, necunoscute managerului de pachete, sunt listate separat. Lista este valabilă între computere cu același manager de pachete; conține doar nume și versiuni, nu datele programelor."
+    ]
+   ],
+   [
+    "Fișa PC-ului",
+    [
+     "Arată sistemul, procesorul, memoria, placa de bază, placa video și discurile. <strong>Copiază tot</strong> o pune în clipboard, gata de lipit când ceri ajutor. Numele computerului, numerele de serie și adresele rămân pe dinafară."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (sau dosarul stabilit de XDG_DATA_HOME)."
      ],
      "Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, dnf, zypper, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, cel mult o dată pe zi, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.",
+     "Mereu și doar la cererea ta merg pe internet și testul de viteză (speed.cloudflare.com), fișierele de limbă pentru PDF-uri căutabile (GitHub) și căutarea anului și a coperții din Bibliotecă muzicală (MusicBrainz și Cover Art Archive): primesc adresa ta IP.",
      "Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Dacă această instalare se poate actualiza singură (instalator sau fișier unic de Windows, AppImage, fișier unic de Linux, pachet .deb, Arch sau .rpm, aplicația de Mac), programul întreabă „Descarc și instalez acum?”: cu „Da” descarcă fișierul de pe acest site, verifică suma de control SHA-256 și semnătura digitală (Ed25519, cu cheia publică scrisă în program) și, dacă una nu se potrivește, îl șterge și nu îl deschide. Apoi instalează: instalatorul de Windows se închide și se redeschide singur, fișierul unic și AppImage se înlocuiesc, pachetele Linux cer parola sistemului (pkexec), aplicația de Mac se înlocuiește în Applications. În Docker nu există actualizare: se descarcă imaginea nouă. Unde nu este prevăzută, arată suma de control SHA-256 și deschide pagina de descărcare.",
      "Master Organizer este software liber (GPL-3.0-or-later), oferit ca atare și fără garanție. Păstrează o copie de rezervă a fișierelor importante, verifică previzualizarea și folosește-l doar pe fișiere pe care ai dreptul să le gestionezi."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Pornit cu argumente, Master Organizer lucrează fără fereastră, cu aceleași funcții. Fără --applica arată doar previzualizarea și nu atinge nimic; ce se elimină merge mereu în Coșul de reciclare; <kbd>Ctrl</kbd>+<kbd>C</kbd> oprește lucrarea și păstrează rezultatul parțial. --help afișează comenzile, --version arată versiunea, --json dă rezultatul în JSON. Coduri de ieșire: 0 totul în regulă, 1 erori în timpul lucrării, 2 comandă greșită.",
      "Comenzi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Fiecare comandă are propriul --help. Comanda apri urmată de un dosar deschide în schimb fereastra, direct pe acel dosar.",
+     "Alte comenzi: <code>rapporto</code> urmat de un dosar (cât ocupă și ce a crescut), <code>scadenze</code> (fișierele expirate conform regulilor tale; cu --applica merg în Coșul de reciclare), <code>dischi</code> (starea discurilor).",
      "Pe Windows programul scrie în terminalul din care l-ai pornit."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): comprimă PDF-uri. winget, Homebrew, apt, dnf, zypper sau pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): folosite pentru discuri și CD-uri audio."
      ],
+     "PDF-uri căutabile folosește Tesseract (licență Apache 2.0); Starea discurilor, pe Linux și macOS, folosește smartmontools (GPL). Se instalează din secțiunile lor, doar dacă ceri.",
      "Pe macOS Homebrew este obligatoriu: dacă lipsește, programul o spune (se instalează de pe brew.sh). Pe Linux instalarea cere parola cu pkexec. Lista cu licențele este și în <strong>Informații și licență</strong>, la <strong>Programe terțe și licențe</strong>."
     ]
    ],

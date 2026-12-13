@@ -93,6 +93,58 @@
     "Ile miejsca zajmuje każdy typ plików w folderze i które pliki są największe, z eksportem do CSV."
    ],
    [
+    "Folder chroniony",
+    "Zamyka folder w jednym pliku z hasłem (AES-256), także z ukrytymi nazwami, i otwiera go ponownie. Otworzy go też 7-Zip."
+   ],
+   [
+    "Przeszukiwalne pliki PDF",
+    "Odczytuje tekst ze skanów i zdjęć dokumentów, w 27 językach: w nowym PDF można wyszukiwać i kopiować. Wszystko na Twoim komputerze."
+   ],
+   [
+    "Znak wodny",
+    "Tekst lub logo na wielu zdjęciach i PDF naraz: położenie, przezroczystość, po przekątnej lub powtórzone. Oryginały zostają bez zmian."
+   ],
+   [
+    "Biblioteka muzyczna",
+    "Znajduje utwory bez wykonawcy, albumu, roku lub okładki, uzupełnia je i układa w folderach Wykonawca/Album."
+   ],
+   [
+    "Wygasanie",
+    "Reguły typu „w Pobranych, po 90 dniach, do Kosza”. Najpierw je sprawdzasz albo działają same codziennie."
+   ],
+   [
+    "Raport miesięczny",
+    "Ile miejsca zajęto, co urosło od ostatniego razu i co można zwolnić, na jednej stronie."
+   ],
+   [
+    "Sieć",
+    "Ile teraz pobierasz i wysyłasz, z wykresem. Karty sieciowe, router, DNS, połączone programy i test szybkości."
+   ],
+   [
+    "Stan dysków",
+    "Temperatura, zużycie, godziny pracy i błędy każdego dysku, z oceną prostymi słowami, zanim się zepsuje."
+   ],
+   [
+    "Tymczasowe i pamięć podręczna",
+    "Ile miejsca zajmują pliki tymczasowe i pamięć podręczna przeglądarek oraz czyszczenie wybranych."
+   ],
+   [
+    "Programy przy uruchomieniu",
+    "Co uruchamia się samo z komputerem: wyłączasz i włączasz ponownie bez odinstalowywania czegokolwiek."
+   ],
+   [
+    "Zablokowane pliki",
+    "Mówi, który program trzyma plik, którego nie da się przenieść, i prosi go o zamknięcie."
+   ],
+   [
+    "Przeprowadzka PC",
+    "Zapisuje listę zainstalowanych programów i instaluje je wszystkie razem na nowym komputerze."
+   ],
+   [
+    "Specyfikacja PC",
+    "Procesor, pamięć, karta graficzna, dyski i system na jednej stronie, gotowe do skopiowania, gdy prosisz o pomoc."
+   ],
+   [
     "Dziennik",
     "Każda zmiana nazwy, przeniesienie i zmiana tagów zostaje zapisana. Jedno kliknięcie i pliki wracają do poprzedniego stanu."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Skopiowano"
  },
  "novita": {
+  "0.16.0": [
+   "Trzynaście nowych sekcji. Sieć: ile teraz pobierasz i wysyłasz, dane kart sieciowych, połączone programy i test szybkości.",
+   "Przeprowadzka PC: zapisuje listę programów i instaluje je ponownie na nowym komputerze. Programy przy uruchomieniu: co uruchamia się samo, do wyłączania i włączania.",
+   "Tymczasowe i pamięć podręczna, Stan dysków, Zablokowane pliki i Specyfikacja PC: komputer pod kontrolą.",
+   "Przeszukiwalne pliki PDF: odczytuje tekst ze skanów i zdjęć w 27 językach, na Twoim komputerze. Znak wodny: tekst lub logo na wielu zdjęciach i PDF naraz.",
+   "Folder chroniony: folder w jednym pliku z hasłem, zaszyfrowanym AES-256.",
+   "Biblioteka muzyczna: uzupełnia wykonawcę, album, rok i okładkę oraz porządkuje utwory. Wygasanie: stare pliki do Kosza, według Twoich reguł.",
+   "Raport miesięczny: ile miejsca zajęto, co urosło i co można zwolnić."
+  ],
   "0.15.2": [
    "Fedora, RHEL i openSUSE: karty Programy i Zainstalowane programy działają z dnf i zypper.",
    "Linux: Master Organizer może chować się w obszarze powiadomień (KDE, XFCE, Cinnamon; GNOME wymaga rozszerzenia AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "powiadomienie o nowej wersji: najwyżej raz dziennie program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; nową wersję pobiera i instaluje tylko wtedy, gdy odpowiesz „Tak”, z tej samej strony, i tylko jeśli podpis cyfrowy się zgadza;",
       "sekcja Programy: winget (Microsoft) lub apt/dnf/zypper/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
+      "sekcja Sieć, test szybkości, gdy go uruchamiasz: wymienia dane testowe z speed.cloudflare.com (Cloudflare, Inc.), który otrzymuje Twój adres IP;",
+      "sekcja Przeszukiwalne pliki PDF, za pierwszym razem, gdy używasz języka: plik języka jest pobierany z GitHub (GitHub, Inc.), który otrzymuje Twój adres IP. Dokumenty są odczytywane na Twoim komputerze i nigdzie nie są wysyłane;",
+      "sekcja Biblioteka muzyczna, jeśli zostawisz zaznaczone „szukaj roku i okładki w sieci”: wykonawca i album, razem z Twoim adresem IP, trafiają do MusicBrainz i Cover Art Archive (Internet Archive);",
       "sekcja Media, dane i okładki, gdy o to poprosisz: szukany tytuł i autor wraz z Twoim adresem IP trafiają do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) lub AniList, każdy na podstawie własnej polityki prywatności; część znajduje się poza Unią Europejską."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Folder chroniony",
+    [
+     "Wybierz <strong>Folder</strong>, wpisz hasło dwa razy (co najmniej 8 znaków) i naciśnij <strong>Chroń</strong>. Obok powstaje plik .zip, zaszyfrowany AES-256 i odczytany ponownie, zanim dowiesz się, że jest w porządku. Z opcją <strong>ukryj także nazwy plików</strong> ten, kto znajdzie plik, nie zobaczy nawet, co zawiera.",
+     "Hasło nie jest nigdzie zapisane: jeśli je zapomnisz, plików nie da się odzyskać. Folder źródłowy zostaje na miejscu, chyba że zdecydujesz się wysłać go do Kosza: dopóki Kosz nie zostanie opróżniony, można go stamtąd nadal odczytać.",
+     "Aby otworzyć go ponownie, wybierz <strong>Plik chroniony</strong>, wpisz hasło i naciśnij <strong>Otwórz ponownie</strong>: pliki wracają do nowego folderu obok."
+    ]
+   ],
+   [
     "Problematyczne nazwy",
     [
      "Znajduje nazwy, które sprawiają kłopoty, zwłaszcza w Windows i w innych programach: zbyt długa ścieżka (260 znaków lub więcej), nazwa zakończona kropką lub spacją, znak niedozwolony w Windows, zarezerwowana nazwa Windows, pusty plik (0 bajtów, z opcją <strong>także puste pliki (0 bajtów)</strong>), dowiązanie wskazujące donikąd.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Wygasanie",
+    [
+     "Reguła mówi: w tym folderze pliki starsze niż tyle dni trafiają do Kosza. Możesz ją ograniczyć do wybranych rozszerzeń. Liczy się nowsza z dat utworzenia i modyfikacji, więc świeżo pobrany plik nigdy nie wygasa od razu.",
+     "<strong>Zobacz, co wygasło</strong> pokazuje listę, a decydujesz Ty. Z opcją <strong>codziennie samo</strong> reguła działa raz dziennie, gdy Master Organizer jest otwarty, także w obszarze powiadomień; jeśli znajdzie ponad 500 plików, zatrzymuje się i czeka na Ciebie. Można cofnąć z Dziennika. Z wiersza poleceń: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Zaplanuj",
     [
      "Wykonuje kontrolę codziennie o stałej godzinie, nawet przy zamkniętym programie. Wybierz <strong>Kontrola</strong> (duplikaty według zawartości, podobne zdjęcia, uszkodzone pliki (szybka kontrola), rozmiar folderów, analiza według rozszerzeń), <strong>Folder</strong> i godzinę w polu <strong>codziennie o</strong> (format 24-godzinny HH:MM, domyślnie 03:00), a potem <strong>Dodaj</strong>.",
@@ -683,6 +762,13 @@
       "Linux: timer systemd użytkownika (jeśli komputer był wyłączony o zaplanowanej godzinie, kontrola rusza jak najszybciej). Bez systemd program o tym mówi i proponuje użycie cron;",
       "macOS: agent launchd użytkownika."
      ]
+    ]
+   ],
+   [
+    "Raport miesięczny",
+    [
+     "<strong>Zrób raport</strong> waży wybrany folder i mówi, co urosło w porównaniu z mniej więcej miesiąc wcześniej, ile miejsca zostało na dyskach, ile można zwolnić i które pliki są największe. Tylko czyta; <strong>Zapisz do pliku...</strong> zachowuje go jako tekst.",
+     "Pierwszy raport służy za punkt odniesienia dla kolejnych. Aby robić to samo, użyj Zaplanuj albo <code>organizer rapporto</code> z nazwą folderu."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Biblioteka muzyczna",
+    [
+     "<strong>Sprawdź utwory</strong> wypisuje te, którym brakuje wykonawcy, albumu, tytułu, numeru utworu, roku lub okładki, i mówi, czym by je uzupełnił: innymi utworami z folderu, nazwami plików i, jeśli zostawisz zaznaczenie, MusicBrainz oraz Cover Art Archive (otrzymują wykonawcę, album i Twój adres IP). <strong>Uzupełnij zaznaczone</strong> wypełnia tylko puste pola.",
+     "<strong>Uporządkuj według wykonawcy i albumu...</strong> pokazuje, gdzie trafiłyby utwory, a po Twoim „tak” przenosi je do folderów Wykonawca/Album. Wszystko można cofnąć z Dziennika."
+    ]
+   ],
+   [
     "Obrazy",
     [
      "Zmienia format i rozmiar obrazów oraz usuwa ukryte dane. Czyta JPG, PNG, WebP, BMP, TIFF i GIF; zapisuje JPG, PNG i WebP. Plików HEIC na razie nie można odczytać.",
@@ -736,6 +829,13 @@
       "<strong>wynik</strong>: <strong>nowy plik obok oryginału</strong> lub <strong>zastąp (oryginał w Koszu)</strong>."
      ],
      "Naciśnij <strong>Podgląd</strong>, a potem <strong>Wykonaj dla zaznaczonych</strong>. Nowy plik nigdy nie przyjmuje nazwy istniejącego pliku (staje się „nazwa (2)”). Przy „zastąp” oryginał trafia do Kosza dopiero po zapisaniu i sprawdzeniu nowego pliku. Obrazy animowane, obrazy 16-bitowe, pliki z kilkoma obrazami w środku i obrazy już w żądanej postaci są pomijane, z podaną przyczyną."
+    ]
+   ],
+   [
+    "Znak wodny",
+    [
+     "Nakłada tekst lub logo na zdjęcia i PDF. Naciśnij <strong>Wypisz pliki</strong>, wybierz znak, miejsce, przezroczystość i szerokość, potem <strong>Spróbuj na pierwszym</strong>, aby zobaczyć efekt, i <strong>Wykonaj dla zaznaczonych</strong>, aby zrobić wszystkie.",
+     "Nowe pliki trafiają do podfolderu „ze znakiem wodnym”. W tekście możesz używać <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> i <code>{pagine}</code>. Do nowych zdjęć nie przechodzi lokalizacja ani inne ukryte dane; w PDF tekst pozostaje tekstem."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Przeszukiwalne pliki PDF",
+    [
+     "Zamienia skany w PDF, w których można wyszukiwać i kopiować tekst. <strong>Podgląd</strong> pokazuje, ile stron nie ma tekstu; <strong>Zrób zaznaczone przeszukiwalnymi</strong> tworzy obok nowy plik z końcówką „_ocr”. Wygląd stron się nie zmienia, a oryginały zostają. Z opcją <strong>także zdjęcia (JPG, PNG, TIFF)</strong> każde zdjęcie dokumentu staje się plikiem PDF.",
+     "Tekst odczytuje Tesseract na Twoim komputerze: dokumenty nie trafiają do sieci. Potrzebne są Tesseract i, dla PDF, Ghostscript: jeśli ich brakuje, sekcja je zainstaluje. Wybierz <strong>Język dokumentów</strong>; za pierwszym razem jego plik jest pobierany z GitHub."
+    ]
+   ],
+   [
     "Programy",
     [
      "Instaluje używane przez ciebie programy za jednym razem, na przykład na świeżo przygotowanym komputerze. Listę piszesz raz: <strong>Otwórz listę</strong> otwiera plik z listą (i tworzy go, jeśli go brakuje), <strong>Przeładuj</strong> wczytuje go ponownie. Na początku lista jest pusta.",
@@ -819,6 +926,51 @@
      "<strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. W Windows aktualizacja otwiera się w osobnym oknie. Na końcu lista jest wczytywana ponownie.",
      "<strong>Odinstaluj zaznaczone</strong> usuwa z komputera zaznaczone programy, także te bez aktualizacji, po pytaniu z ich listą. W Windows odinstalowanie otwiera się w osobnym oknie, a niektóre programy zadają własne pytania. W Linuksie z apt najpierw wykonywana jest próba na sucho, a pytanie podaje też, które inne pakiety zostałyby usunięte, bo potrzebują zaznaczonych; pacman i Homebrew same odmawiają, jeśli inny program ich potrzebuje.",
      "Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>."
+    ]
+   ],
+   [
+    "Sieć",
+    [
+     "U góry widać, ile teraz pobierasz i wysyłasz, z wykresem ostatnich dwóch minut. Niżej, dla każdej karty sieciowej: adresy, router, DNS i ruch od włączenia komputera. <strong>Połączone programy</strong> wypisuje, które programy mają otwarte połączenia z internetem, i z kim.",
+     "<strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez speed.cloudflare.com. Rusza tylko po Twoim „tak” i może zużyć do 500 MB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci."
+    ]
+   ],
+   [
+    "Stan dysków",
+    [
+     "<strong>Szybka kontrola</strong> pyta dyski, czy są w dobrym stanie. <strong>Pełna kontrola</strong> dodaje temperaturę, zużycie, godziny pracy i błędy, i dlatego system prosi o zgodę administratora. Jeśli dysk jest zagrożony, skopiuj od razu ważne pliki w inne miejsce.",
+     "Na Linuksie i macOS potrzebny jest smartmontools, który sekcja instaluje. Niektóre dyski USB nic o sobie nie mówią. Z wiersza poleceń: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Tymczasowe i pamięć podręczna",
+    [
+     "<strong>Zobacz, ile zajmują</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza."
+    ]
+   ],
+   [
+    "Programy przy uruchomieniu",
+    [
+     "Wypisuje to, co uruchamia się samo po włączeniu komputera, i skąd się uruchamia. <strong>Wyłącz zaznaczone</strong> zatrzymuje to, <strong>Włącz zaznaczone</strong> przywraca: wpis zostaje, nic się nie odinstalowuje. Wpisy dla wszystkich użytkowników może zmienić tylko administrator, w ustawieniach systemu."
+    ]
+   ],
+   [
+    "Zablokowane pliki",
+    [
+     "Gdy system mówi, że plik jest w użyciu, wybierz plik lub folder i naciśnij <strong>Kto go używa?</strong>: zobaczysz programy, które go trzymają otwartego. <strong>Poproś o zamknięcie</strong> zamyka je bez wymuszania. W Windows, jeśli mają niezapisaną pracę, same o to zapytają; w Linuksie i macOS zamykają się od razu: najpierw zapisz. Programów systemowych się nie rusza."
+    ]
+   ],
+   [
+    "Przeprowadzka PC",
+    [
+     "Na starym komputerze naciśnij <strong>Zapisz listę programów...</strong> i skopiuj plik na pendrive'a. Na nowym naciśnij <strong>Otwórz listę...</strong>: brakujące programy są zaznaczone, <strong>Zainstaluj zaznaczone</strong> instaluje je wszystkie przez winget, Homebrew lub menedżer pakietów Linuksa.",
+     "Programy zainstalowane ręcznie, których menedżer nie zna, są wypisane osobno. Lista działa między komputerami z tym samym menedżerem pakietów; zawiera tylko nazwy i wersje, nie dane programów."
+    ]
+   ],
+   [
+    "Specyfikacja PC",
+    [
+     "Pokazuje system, procesor, pamięć, płytę główną, kartę graficzną i dyski. <strong>Kopiuj wszystko</strong> umieszcza to w schowku, gotowe do wklejenia, gdy prosisz o pomoc. Nazwa komputera, numery seryjne i adresy zostają poza nią."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (lub folder ustawiony przez XDG_DATA_HOME)."
      ],
      "Prywatność: bez konta i bez telemetrii. Program łączy się z siecią tylko wtedy, gdy go o to poprosisz: winget, apt, dnf, zypper, pacman lub Homebrew do instalacji, pobieranie FFmpeg i ab-av1 z GitHub oraz usługi sekcji Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), które otrzymują szukany tytuł i twój adres IP. Sam z siebie, najwyżej raz dziennie, odczytuje numer najnowszej wersji ze strony Master Organizer: strona otrzymuje twój adres IP i używaną przez ciebie wersję. Można to wyłączyć w Ustawieniach.",
+     "Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.",
      "Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Jeśli ta instalacja umie aktualizować się sama (instalator lub pojedynczy plik dla Windows, AppImage, pojedynczy plik dla Linuksa, pakiet .deb, Arch lub .rpm, aplikacja na Maca), program pyta „Pobrać i zainstalować teraz?”: po wybraniu „Tak” pobiera plik z tej strony, sprawdza sumę kontrolną SHA-256 i podpis cyfrowy (Ed25519, z kluczem publicznym wpisanym w program) i, jeśli któreś się nie zgadza, usuwa plik i nigdy go nie otwiera. Potem instaluje: instalator Windows sam się zamyka i otwiera ponownie, pojedynczy plik i AppImage są podmieniane, pakiety Linuksa proszą system o hasło (pkexec), aplikacja na Maca jest podmieniana w Programach. W Dockerze nie ma aktualizacji: pobiera się nowy obraz. Tam, gdzie nie jest to przewidziane, pokazuje sumę kontrolną SHA-256 i otwiera stronę pobierania.",
      "Master Organizer to wolne oprogramowanie (GPL-3.0-or-later), dostarczane w stanie, w jakim jest, i bez gwarancji. Miej kopię zapasową ważnych plików, sprawdzaj podgląd i używaj go tylko na plikach, którymi masz prawo zarządzać."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Uruchomiony z argumentami Master Organizer działa bez okna, z tymi samymi funkcjami. Bez --applica pokazuje tylko podgląd i niczego nie rusza; to, co jest usuwane, zawsze trafia do Kosza; <kbd>Ctrl</kbd>+<kbd>C</kbd> zatrzymuje zadanie i zachowuje częściowy wynik. --help wyświetla polecenia, --version pokazuje wersję, --json zwraca wynik w formacie JSON. Kody wyjścia: 0 wszystko w porządku, 1 błędy podczas zadania, 2 błędne polecenie.",
      "Polecenia: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Każde polecenie ma własne --help. Polecenie apri, a po nim folder, otwiera zamiast tego okno, od razu na tym folderze.",
+     "Inne polecenia: <code>rapporto</code> z nazwą folderu (ile zajmuje i co urosło), <code>scadenze</code> (pliki, które wygasły według Twoich reguł; z --applica trafiają do Kosza), <code>dischi</code> (stan dysków).",
      "W Windows program pisze do terminala, z którego został uruchomiony."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): kompresuje pliki PDF. winget, Homebrew, apt, dnf, zypper lub pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): używane do płyt i płyt CD audio."
      ],
+     "Przeszukiwalne pliki PDF używają Tesseract (licencja Apache 2.0); Stan dysków, na Linuksie i macOS, używa smartmontools (GPL). Instalują się z własnych sekcji, tylko na Twoje życzenie.",
      "W macOS wymagany jest Homebrew: jeśli go brakuje, program o tym mówi (instaluje się go ze strony brew.sh). W Linuksie instalacja prosi o hasło przez pkexec. Lista z licencjami jest też w <strong>Informacje i licencja</strong>, w części <strong>Programy innych firm i licencje</strong>."
     ]
    ],

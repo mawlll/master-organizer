@@ -93,6 +93,58 @@
     "Kuinka paljon tilaa kukin tiedostotyyppi vie kansiossa ja mitkä tiedostot ovat suurimmat, vietävissä CSV:hen."
    ],
    [
+    "Suojattu kansio",
+    "Sulkee kansion yhteen salasanalla suojattuun tiedostoon (AES-256), myös piilotetuin nimin, ja avaa sen uudelleen. Sen voi avata myös 7-Zipillä."
+   ],
+   [
+    "Haettavat PDF:t",
+    "Lukee tekstin skannauksista ja asiakirjojen valokuvista 27 kielellä: uudesta PDF:stä voit hakea ja kopioida. Kaikki tapahtuu tietokoneellasi."
+   ],
+   [
+    "Vesileima",
+    "Teksti tai logo moneen valokuvaan ja PDF:ään kerralla: sijainti, läpinäkyvyys, vinottain tai toistettuna. Alkuperäiset jäävät ennalleen."
+   ],
+   [
+    "Musiikkikirjasto",
+    "Löytää kappaleet, joilta puuttuu artisti, albumi, vuosi tai kansikuva, täydentää ne ja laittaa ne kansioihin Artisti/Albumi."
+   ],
+   [
+    "Vanhenemiset",
+    "Säännöt, kuten ”Downloadsissa, 90 päivän jälkeen, Roskakoriin”. Katsot ne ensin, tai ne toimivat itsestään joka päivä."
+   ],
+   [
+    "Kuukausiraportti",
+    "Kuinka paljon tilaa on käytössä, mikä on kasvanut viime kerrasta ja mitä voi vapauttaa, yhdellä sivulla."
+   ],
+   [
+    "Verkko",
+    "Kuinka paljon lataat ja lähetät juuri nyt, kaavion kanssa. Verkkokortit, reititin, DNS, yhdistetyt ohjelmat ja nopeustesti."
+   ],
+   [
+    "Levyjen kunto",
+    "Jokaisen levyn lämpötila, kuluminen, tunnit ja virheet, arvio tavallisin sanoin ennen kuin se hajoaa."
+   ],
+   [
+    "Tilapäiset ja välimuisti",
+    "Kuinka paljon tilaa tilapäiset tiedostot ja selainten välimuistit vievät, ja valitsemiesi siivous."
+   ],
+   [
+    "Käynnistyksessä alkavat ohjelmat",
+    "Mikä käynnistyy itsestään tietokoneen mukana: sammuta se ja kytke uudelleen poistamatta mitään."
+   ],
+   [
+    "Lukitut tiedostot",
+    "Kertoo, mikä ohjelma pitää auki tiedostoa, jota ei voi siirtää, ja pyytää sitä sulkeutumaan."
+   ],
+   [
+    "Tietokoneen vaihto",
+    "Tallentaa asennettujen ohjelmien luettelon ja asentaa ne kaikki kerralla uudelle tietokoneelle."
+   ],
+   [
+    "Tietokoneen tiedot",
+    "Suoritin, muisti, näytönohjain, levyt ja järjestelmä yhdellä sivulla, valmiina kopioitavaksi, kun pyydät apua."
+   ],
+   [
     "Loki",
     "Jokainen uudelleennimeäminen, siirto ja tunnisteen muutos tallentuu. Yksi napsautus, ja tiedostot ovat palanneet ennalleen."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopioitu"
  },
  "novita": {
+  "0.16.0": [
+   "Kolmetoista uutta osiota. Verkko: kuinka paljon lataat ja lähetät juuri nyt, verkkokorttien tiedot, yhdistetyt ohjelmat ja nopeustesti.",
+   "Tietokoneen vaihto: tallentaa ohjelmaluettelon ja asentaa ohjelmat uudelleen uudelle tietokoneelle. Käynnistyksessä alkavat ohjelmat: mikä käynnistyy itsestään, sammutettavissa ja kytkettävissä takaisin.",
+   "Tilapäiset ja välimuisti, Levyjen kunto, Lukitut tiedostot ja Tietokoneen tiedot: tietokone hallinnassa.",
+   "Haettavat PDF:t: lukee skannausten ja valokuvien tekstin 27 kielellä, tietokoneellasi. Vesileima: teksti tai logo moneen valokuvaan ja PDF:ään kerralla.",
+   "Suojattu kansio: kansio yhdessä salasanalla suojatussa tiedostossa, salattu AES-256:lla.",
+   "Musiikkikirjasto: täydentää artistin, albumin, vuoden ja kansikuvan ja järjestää kappaleet. Vanhenemiset: vanhat tiedostot Roskakoriin sääntöjesi mukaan.",
+   "Kuukausiraportti: kuinka paljon tilaa on käytössä, mikä on kasvanut ja mitä voi vapauttaa."
+  ],
   "0.15.2": [
    "Fedora, RHEL ja openSUSE: Ohjelmat- ja Asennetut ohjelmat -välilehdet toimivat dnf:llä ja zypperillä.",
    "Linux: Master Organizer voi siirtyä ilmoitusalueelle (KDE, XFCE, Cinnamon; GNOME tarvitsee AppIndicator-laajennuksen).",
@@ -402,6 +463,9 @@
      [
       "ilmoitus uudesta versiosta: korkeintaan kerran päivässä ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
+      "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi;",
+      "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
+      "Musiikkikirjasto-osio, jos jätät valinnan ”hae vuosi ja kansikuva verkosta” päälle: artisti ja albumi päätyvät IP-osoitteesi kanssa MusicBrainziin ja Cover Art Archiveen (Internet Archive);",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Suojattu kansio",
+    [
+     "Valitse <strong>Kansio</strong>, kirjoita salasana kaksi kertaa (vähintään 8 merkkiä) ja paina <strong>Suojaa</strong>. Viereen syntyy .zip-tiedosto, joka on salattu AES-256:lla ja luettu uudelleen ennen kuin kerrotaan, että se on kunnossa. Valinnalla <strong>piilota myös tiedostojen nimet</strong> tiedoston löytäjä ei näe edes, mitä siinä on.",
+     "Salasanaa ei tallenneta minnekään: jos unohdat sen, tiedostoja ei saa takaisin. Alkuperäinen kansio jää paikalleen, ellet valitse siirtää sitä Roskakoriin: niin kauan kuin Roskakoria ei ole tyhjennetty, sen voi vielä lukea sieltä.",
+     "Avataksesi sen uudelleen valitse <strong>Suojattu tiedosto</strong>, kirjoita salasana ja paina <strong>Avaa uudelleen</strong>: tiedostot palaavat uuteen kansioon viereen."
+    ]
+   ],
+   [
     "Ongelmalliset nimet",
     [
      "Etsii nimet, jotka aiheuttavat ongelmia etenkin Windowsissa ja muissa ohjelmissa: liian pitkä polku (260 merkkiä tai enemmän), nimi, joka päättyy pisteeseen tai välilyöntiin, Windowsissa kielletty merkki, Windowsin varattu nimi, tyhjä tiedosto (0 tavua, valinnalla <strong>myös tyhjät tiedostot (0 tavua)</strong>), linkki, joka ei osoita mihinkään.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Vanhenemiset",
+    [
+     "Sääntö sanoo: tässä kansiossa tiettyä päivämäärää vanhemmat tiedostot menevät Roskakoriin. Sen voi rajata joihinkin tiedostopäätteisiin. Luonti- ja muokkauspäivästä lasketaan uudempi, joten juuri ladattu tiedosto ei vanhene koskaan heti.",
+     "<strong>Katso, mikä on vanhentunut</strong> näyttää luettelon ja sinä päätät. Valinnalla <strong>joka päivä itsestään</strong> sääntö ajetaan kerran päivässä Master Organizerin ollessa auki, myös ilmoitusalueella; jos se löytää yli 500 tiedostoa, se pysähtyy ja odottaa sinua. Voi kumota Lokista. Komentoriviltä: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Ajasta",
     [
      "Suorittaa tarkistuksen joka päivä samaan aikaan, myös ohjelman ollessa suljettuna. Valitse <strong>Tarkistus</strong> (kaksoiskappaleet sisällön mukaan, samankaltaiset valokuvat, vioittuneet tiedostot (nopea tarkistus), kansioiden koko, analyysi tiedostopäätteen mukaan), <strong>Kansio</strong> ja kellonaika kentässä <strong>joka päivä klo</strong> (24 tunnin muoto HH:MM, oletuksena 03:00), sitten <strong>Lisää</strong>.",
@@ -683,6 +762,13 @@
       "Linux: käyttäjän systemd-ajastin (jos tietokone oli sammuksissa ajastettuna aikana, tarkistus käynnistyy heti kun mahdollista). Ilman systemd:tä ohjelma kertoo sen ja ehdottaa cronin käyttöä;",
       "macOS: käyttäjän launchd-agentti."
      ]
+    ]
+   ],
+   [
+    "Kuukausiraportti",
+    [
+     "<strong>Tee raportti</strong> punnitsee valitun kansion ja kertoo, mikä on kasvanut noin kuukautta aiempaan verrattuna, kuinka paljon tilaa levyillä on jäljellä, kuinka paljon voi vapauttaa ja mitkä tiedostot ovat suurimmat. Se vain lukee; <strong>Tallenna tiedostoon...</strong> säilyttää sen tekstinä.",
+     "Ensimmäinen raportti toimii vertailukohtana seuraaville. Jotta se tehdään itsestään, käytä Ajasta, tai <code>organizer rapporto</code> ja sen perään kansio."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Musiikkikirjasto",
+    [
+     "<strong>Tarkista kappaleet</strong> luettelee kappaleet, joilta puuttuu artisti, albumi, nimi, raita, vuosi tai kansikuva, ja kertoo, millä ne täydennettäisiin: kansion muut kappaleet, tiedostojen nimet ja, jos jätät valinnan päälle, MusicBrainz ja Cover Art Archive (ne saavat artistin, albumin ja IP-osoitteesi). <strong>Täydennä valitut</strong> täyttää vain tyhjät kentät.",
+     "<strong>Järjestä artistin ja albumin mukaan...</strong> näyttää, minne kappaleet menisivät, ja siirtää ne, jos sanot kyllä, kansioihin Artisti/Albumi. Kaiken voi kumota Lokista."
+    ]
+   ],
+   [
     "Kuvat",
     [
      "Muuttaa kuvien muotoa ja kokoa ja poistaa piilotetut tiedot. Lukee JPG-, PNG-, WebP-, BMP-, TIFF- ja GIF-tiedostoja; kirjoittaa JPG-, PNG- ja WebP-tiedostoja. HEIC-tiedostoja ei toistaiseksi voi lukea.",
@@ -736,6 +829,13 @@
       "<strong>tulos</strong>: <strong>uusi tiedosto alkuperäisen viereen</strong> tai <strong>korvaa (alkuperäinen Roskakorissa)</strong>."
      ],
      "Paina <strong>Esikatselu</strong>, sitten <strong>Suorita valituille</strong>. Uusi tiedosto ei koskaan saa olemassa olevan tiedoston nimeä (siitä tulee ”nimi (2)”). Korvaavassa tilassa alkuperäinen menee Roskakoriin vasta, kun uusi tiedosto on kirjoitettu ja tarkistettu. Animoidut kuvat, 16-bittiset kuvat, tiedostot, joissa on useita kuvia, ja kuvat, jotka ovat jo pyydetyssä muodossa, ohitetaan syyn kanssa."
+    ]
+   ],
+   [
+    "Vesileima",
+    [
+     "Lisää tekstin tai logon valokuviin ja PDF-tiedostoihin. Paina <strong>Näytä tiedostot</strong>, valitse merkki, mihin se tulee, kuinka läpinäkyvä ja leveä se on, sitten <strong>Kokeile ensimmäiseen</strong> nähdäksesi tuloksen ja <strong>Suorita valituille</strong> tehdäksesi ne kaikki.",
+     "Uudet tiedostot menevät alikansioon ”vesileimalla”. Tekstissä voit käyttää merkintöjä <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> ja <code>{pagine}</code>. Uusiin valokuviin ei tule mukaan sijaintia eikä muita piilotettuja tietoja; PDF-tiedostoissa teksti pysyy tekstinä."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Haettavat PDF:t",
+    [
+     "Muuttaa skannaukset PDF-tiedostoiksi, joista tekstiä voi hakea ja kopioida. <strong>Esikatselu</strong> kertoo, kuinka monella sivulla ei ole tekstiä; <strong>Tee valituista haettavia</strong> luo jokaisen viereen uuden tiedoston, jonka nimi päättyy ”_ocr”. Sivujen ulkoasu ei muutu ja alkuperäiset säilyvät. Valinnalla <strong>myös valokuvat (JPG, PNG, TIFF)</strong> jokaisesta asiakirjan valokuvasta tulee PDF.",
+     "Tekstin lukee Tesseract tietokoneellasi: asiakirjat eivät lähde verkkoon. Tarvitaan Tesseract ja PDF-tiedostoille Ghostscript: jos ne puuttuvat, osio asentaa ne. Valitse <strong>Asiakirjojen kieli</strong>; ensimmäisellä kerralla sen tiedosto ladataan GitHubista."
+    ]
+   ],
+   [
     "Ohjelmat",
     [
      "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Lataa uudelleen</strong> lukee sen uudelleen. Aluksi luettelo on tyhjä.",
@@ -819,6 +926,51 @@
      "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. Windowsissa päivitys avautuu erilliseen ikkunaan. Lopuksi luettelo luetaan uudelleen.",
      "<strong>Poista valittujen asennus</strong> poistaa valitut ohjelmat tietokoneelta, myös ne, joille ei ole päivityksiä, kysymyksen jälkeen, jossa on niiden luettelo. Windowsissa asennuksen poisto avautuu erilliseen ikkunaan, ja jotkin ohjelmat esittävät omia kysymyksiään. Linuxissa aptilla tehdään ensin kuivaharjoitus, ja kysymys kertoo myös, mitkä muut paketit poistuisivat, koska ne tarvitsevat valittuja; pacman ja Homebrew kieltäytyvät itse, jos jokin muu ohjelma tarvitsee niitä.",
      "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>."
+    ]
+   ],
+   [
+    "Verkko",
+    [
+     "Ylhäällä kuinka paljon lataat ja lähetät juuri nyt, viimeisen kahden minuutin kaaviolla. Alla, jokaiselle verkkokortille: osoitteet, reititin, DNS ja liikenne tietokoneen käynnistyksestä lähtien. <strong>Yhdistetyt ohjelmat</strong> luettelee, millä ohjelmilla on avoimia yhteyksiä internetiin, ja keiden kanssa.",
+     "<strong>Testaa nopeus</strong> mittaa viiveen, latauksen ja lähetyksen palvelulla speed.cloudflare.com. Se alkaa vain, jos sanot kyllä, ja voi kuluttaa jopa 500 Mt: varo mobiilidataa. Kaikki muu luetaan tietokoneelta menemättä verkkoon."
+    ]
+   ],
+   [
+    "Levyjen kunto",
+    [
+     "<strong>Pikatarkistus</strong> kysyy levyiltä, voivatko ne hyvin. <strong>Täysi tarkistus</strong> lisää lämpötilan, kulumisen, tunnit ja virheet, ja siihen järjestelmä pyytää järjestelmänvalvojan luvan. Jos levy on vaarassa, kopioi tärkeät tiedostot heti muualle.",
+     "Linuxissa ja macOS:ssä tarvitaan smartmontools, jonka osio asentaa. Jotkin USB-levyt eivät kerro itsestään mitään. Komentoriviltä: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Tilapäiset ja välimuisti",
+    [
+     "<strong>Katso, kuinka paljon ne vievät</strong> punnitsee tilapäiset tiedostot, selainten välimuistit ja järjestelmän omat, ja kertoo jokaisesta, mitä tapahtuu, jos sen poistaa. <strong>Siivoa valitut</strong> poistaa ne pysyvästi, Roskakorin kautta kulkematta. Tuoreet ja käytössä olevat tiedostot säilyvät; asiakirjoihin, salasanoihin, historiaan ja kirjanmerkkeihin ei kosketa."
+    ]
+   ],
+   [
+    "Käynnistyksessä alkavat ohjelmat",
+    [
+     "Luettelee, mikä käynnistyy itsestään, kun kytket tietokoneen päälle, ja mistä se käynnistyy. <strong>Kytke valitut pois</strong> pysäyttää sen, <strong>Kytke valitut päälle</strong> palauttaa sen: merkintä säilyy, mitään ei poisteta. Kaikkien käyttäjien merkintöjä voi muuttaa vain järjestelmänvalvoja, järjestelmäasetuksista."
+    ]
+   ],
+   [
+    "Lukitut tiedostot",
+    [
+     "Kun järjestelmä sanoo, että tiedosto on käytössä, valitse tiedosto tai kansio ja paina <strong>Kuka sitä käyttää?</strong>: näet ohjelmat, jotka pitävät sitä auki. <strong>Pyydä sulkeutumaan</strong> sulkee ne pakottamatta. Windowsissa ne kysyvät sinulta itse, jos niillä on tallentamatonta työtä; Linuxissa ja macOS:ssä ne sulkeutuvat heti: tallenna ensin. Järjestelmän ohjelmiin ei kosketa."
+    ]
+   ],
+   [
+    "Tietokoneen vaihto",
+    [
+     "Paina vanhalla tietokoneella <strong>Tallenna ohjelmaluettelo...</strong> ja kopioi tiedosto muistitikulle. Paina uudella <strong>Avaa luettelo...</strong>: puuttuvat ohjelmat on valittu, <strong>Asenna valitut</strong> asentaa ne kaikki wingetillä, Homebrew'lla tai Linuxin pakettienhallinnalla.",
+     "Käsin asennetut ohjelmat, joita pakettienhallinta ei tunne, luetellaan erikseen. Luettelo toimii tietokoneiden välillä, joilla on sama pakettienhallinta; se sisältää vain nimet ja versiot, ei ohjelmien tietoja."
+    ]
+   ],
+   [
+    "Tietokoneen tiedot",
+    [
+     "Näyttää järjestelmän, suorittimen, muistin, emolevyn, näytönohjaimen ja levyt. <strong>Kopioi kaikki</strong> panee sen leikepöydälle, valmiina liimattavaksi, kun pyydät apua. Tietokoneen nimi, sarjanumerot ja osoitteet jätetään pois."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
      "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, enintään kerran päivässä, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
+     "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi.",
      "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Kun Master Organizer käynnistetään argumenttien kanssa, se toimii ilman ikkunaa samoilla toiminnoilla. Ilman valitsinta --applica se näyttää vain esikatselun eikä koske mihinkään; poistettu menee aina Roskakoriin; <kbd>Ctrl</kbd>+<kbd>C</kbd> pysäyttää työn ja säilyttää osittaisen tuloksen. --help luettelee komennot, --version näyttää version, --json antaa tulosteen JSON-muodossa. Paluukoodit: 0 kaikki kunnossa, 1 virheitä työn aikana, 2 väärä komento.",
      "Komennot: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Jokaisella komennolla on oma --help. Komento apri ja perään kansio avaa sen sijaan ikkunan valmiiksi siihen kansioon.",
+     "Muut komennot: <code>rapporto</code> ja sen perään kansio (kuinka paljon se painaa ja mikä on kasvanut), <code>scadenze</code> (vanhentuneet tiedostot sääntöjesi mukaan; valinnalla --applica ne menevät Roskakoriin), <code>dischi</code> (levyjen kunto).",
      "Windowsissa ohjelma kirjoittaa siihen päätteeseen, josta se käynnistettiin."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): pakkaa PDF-tiedostoja. winget, Homebrew, apt, dnf, zypper tai pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): käytetään levyihin ja ääni-CD-levyihin."
      ],
+     "Haettavat PDF:t käyttää Tesseractia (Apache 2.0 -lisenssi); Levyjen kunto käyttää Linuxissa ja macOS:ssä smartmontoolsia (GPL). Ne asennetaan omista osioistaan, vain jos pyydät.",
      "macOS:ssä Homebrew on pakollinen: jos se puuttuu, ohjelma kertoo sen (se asennetaan osoitteesta brew.sh). Linuxissa asennus kysyy salasanaa pkexecillä. Lisenssiluettelo on myös kohdassa <strong>Tietoja ja lisenssi</strong>, otsikon <strong>Kolmansien osapuolten ohjelmat ja lisenssit</strong> alla."
     ]
    ],

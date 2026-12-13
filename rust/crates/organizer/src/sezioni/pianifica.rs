@@ -16,12 +16,13 @@ use crate::scheda::{Finestra, Scheda};
 use crate::tabella::{Come, Tabella};
 
 /// Le scelte del menu «Controllo» e il comando di ognuna (senza la cartella).
-pub const TIPI: [(&str, &[&str]); 5] = [
+pub const TIPI: [(&str, &[&str]); 6] = [
     ("doppioni per contenuto", &["duplicati", "contenuto"]),
     ("foto simili", &["duplicati", "foto"]),
     ("file rotti (controllo veloce)", &["integrita"]),
     ("peso delle cartelle", &["spazio"]),
     ("analisi per estensione", &["analisi"]),
+    ("rapporto dello spazio", &["rapporto"]),
 ];
 
 /// Il testo massimo mostrato dell'ultimo risultato (`[:200000]` di Python).

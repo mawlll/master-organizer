@@ -93,6 +93,58 @@
     "Koliko prostora zavzema posamezna vrsta datotek v mapi in katere datoteke so največje, z izvozom v CSV."
    ],
    [
+    "Zaščitena mapa",
+    "Zapre mapo v eno datoteko z geslom (AES-256), tudi s skritimi imeni, in jo znova odpre. Odpre jo tudi 7-Zip."
+   ],
+   [
+    "Iskalni PDF-ji",
+    "Prebere besedilo iz skenov in fotografij dokumentov, v 27 jezikih: v novem PDF-ju lahko iščeš in kopiraš. Vse v tvojem računalniku."
+   ],
+   [
+    "Vodni žig",
+    "Besedilo ali logotip na številnih fotografijah in PDF-jih hkrati: položaj, prosojnost, diagonalno ali ponovljeno. Izvirniki ostanejo, kakršni so bili."
+   ],
+   [
+    "Glasbena knjižnica",
+    "Najde skladbe brez izvajalca, albuma, leta ali naslovnice, jih dopolni in razvrsti v mape Izvajalec/Album."
+   ],
+   [
+    "Zapadlost",
+    "Pravila, kot so „v Prenosih, po 90 dneh, v Koš“. Najprej jih pogledaš ali pa se izvajajo same vsak dan."
+   ],
+   [
+    "Mesečno poročilo",
+    "Koliko prostora je zasedenega, kaj je zraslo od zadnjič in kaj je mogoče sprostiti, na eni strani."
+   ],
+   [
+    "Omrežje",
+    "Koliko trenutno prenašaš in nalagaš, z grafom. Omrežne kartice, usmerjevalnik, DNS, povezani programi in preizkus hitrosti."
+   ],
+   [
+    "Zdravje diskov",
+    "Temperatura, obraba, ure delovanja in napake vsakega diska, z oceno v preprostih besedah, preden se pokvari."
+   ],
+   [
+    "Začasne datoteke in predpomnilnik",
+    "Koliko prostora zasedajo začasne datoteke in predpomnilnik brskalnikov ter čiščenje izbranih."
+   ],
+   [
+    "Programi ob zagonu",
+    "Kaj se zažene samo z računalnikom: izklopiš in znova vklopiš, ne da bi karkoli odstranil."
+   ],
+   [
+    "Zaklenjene datoteke",
+    "Pove, kateri program drži datoteko, ki je ni mogoče premakniti, in ga prosi, naj se zapre."
+   ],
+   [
+    "Selitev računalnika",
+    "Shrani seznam nameščenih programov in jih vse skupaj znova namesti na novem računalniku."
+   ],
+   [
+    "Kartica računalnika",
+    "Procesor, pomnilnik, grafična kartica, diski in sistem na eni strani, pripravljeni za kopiranje, ko prosiš za pomoč."
+   ],
+   [
     "Zgodovina",
     "Vsako preimenovanje, premik in sprememba oznak se zabeleži. En klik in datoteke so spet takšne, kot so bile."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.16.0": [
+   "Trinajst novih razdelkov. Omrežje: koliko trenutno prenašaš in nalagaš, podatki omrežnih kartic, povezani programi in preizkus hitrosti.",
+   "Selitev računalnika: shrani seznam programov in jih znova namesti na novem računalniku. Programi ob zagonu: kaj se zažene samo, za izklop in vklop.",
+   "Začasne datoteke in predpomnilnik, Zdravje diskov, Zaklenjene datoteke in Kartica računalnika: računalnik pod nadzorom.",
+   "Iskalni PDF-ji: prebere besedilo iz skenov in fotografij v 27 jezikih, v tvojem računalniku. Vodni žig: besedilo ali logotip na številnih fotografijah in PDF-jih hkrati.",
+   "Zaščitena mapa: mapa v eni datoteki z geslom, šifrirana z AES-256.",
+   "Glasbena knjižnica: dopolni izvajalca, album, leto in naslovnico ter razvrsti skladbe. Zapadlost: stare datoteke v Koš, po tvojih pravilih.",
+   "Mesečno poročilo: koliko prostora je zasedenega, kaj je zraslo in kaj je mogoče sprostiti."
+  ],
   "0.15.2": [
    "Fedora, RHEL in openSUSE: zavihka Programi in Nameščeni programi delujeta z dnf in zypper.",
    "Linux: Master Organizer se lahko skrije v obvestilno območje (KDE, XFCE, Cinnamon; GNOME potrebuje razširitev AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "obvestilo o novi različici: največ enkrat na dan program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
       "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
+      "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP;",
+      "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
+      "razdelek Glasbena knjižnica, če pustiš kljukico pri „poišči leto in naslovnico v omrežju“: izvajalec in album skupaj z tvojim naslovom IP prideta do MusicBrainz in Cover Art Archive (Internet Archive);",
       "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Zaščitena mapa",
+    [
+     "Izberi <strong>Mapa</strong>, dvakrat vpiši geslo (vsaj 8 znakov) in pritisni <strong>Zaščiti</strong>. Poleg nastane datoteka .zip, šifrirana z AES-256 in ponovno prebrana, preden ti sporoči, da je v redu. Z možnostjo <strong>skrij tudi imena datotek</strong> tisti, ki najde datoteko, ne vidi niti tega, kaj vsebuje.",
+     "Geslo se ne shrani nikamor: če ga pozabiš, datotek ni mogoče obnoviti. Izvorna mapa ostane, kjer je, razen če se odločiš, da jo pošlješ v Koš: dokler se Koš ne izprazni, jo je od tam še mogoče brati.",
+     "Za ponovno odpiranje izberi <strong>Zaščitena datoteka</strong>, vpiši geslo in pritisni <strong>Znova odpri</strong>: datoteke se vrnejo v novo mapo poleg."
+    ]
+   ],
+   [
     "Težavna imena",
     [
      "Najde imena, ki povzročajo težave, zlasti v Windows in z drugimi programi: predolga pot (260 znakov ali več), ime, ki se konča s piko ali presledkom, znak, ki v Windows ni dovoljen, rezervirano ime v Windows, prazna datoteka (0 bajtov, s <strong>tudi prazne datoteke (0 bajtov)</strong>), povezava, ki ne kaže nikamor.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Zapadlost",
+    [
+     "Pravilo pravi: v tej mapi gredo datoteke, starejše od toliko dni, v Koš. Omejiš ga lahko na nekatere končnice. Šteje novejši od datuma ustvarjanja in spremembe, zato pravkar prenesena datoteka nikoli ne zapade takoj.",
+     "<strong>Poglej, kaj je zapadlo</strong> pokaže seznam, odločiš pa ti. Z možnostjo <strong>vsak dan samo</strong> se pravilo izvede enkrat na dan, dokler je Master Organizer odprt, tudi v obvestilnem območju; če najde več kot 500 datotek, se ustavi in počaka nate. Lahko se razveljavi iz Dnevnika. Iz ukazne vrstice: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Načrtuj",
     [
      "Vsak dan ob določeni uri izvede preverjanje, tudi ko je program zaprt. Izberite <strong>Preverjanje</strong> (dvojniki po vsebini, podobne fotografije, pokvarjene datoteke (hitro preverjanje), velikost map, analiza po končnici), <strong>Mapa</strong> in uro v <strong>vsak dan ob</strong> (24-urna oblika HH:MM, privzeto 03:00), nato <strong>Dodaj</strong>.",
@@ -683,6 +762,13 @@
       "Linux: uporabniški časovnik systemd (če je bil računalnik ob načrtovani uri izklopljen, se preverjanje začne čim prej). Brez systemd program to sporoči in predlaga uporabo cron;",
       "macOS: uporabniški agent launchd."
      ]
+    ]
+   ],
+   [
+    "Mesečno poročilo",
+    [
+     "<strong>Naredi poročilo</strong> stehta izbrano mapo in pove, kaj je zraslo v primerjavi s približno mesecem prej, koliko prostora je ostalo na diskih, koliko je mogoče sprostiti in katere datoteke so največje. Samo bere; <strong>Shrani v datoteko...</strong> ga obdrži kot besedilo.",
+     "Prvo poročilo služi kot primerjava za naslednja. Da se dela samo, uporabi Načrtuj ali <code>organizer rapporto</code> in za njim mapo."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Glasbena knjižnica",
+    [
+     "<strong>Preveri skladbe</strong> izpiše tiste, ki jim manjka izvajalec, album, naslov, številka skladbe, leto ali naslovnica, in pove, s čim bi jih dopolnil: z drugimi skladbami v mapi, z imeni datotek in, če pustiš kljukico, z MusicBrainz in Cover Art Archive (prejmeta izvajalca, album in tvoj naslov IP). <strong>Dopolni označene</strong> izpolni samo prazna polja.",
+     "<strong>Razvrsti po izvajalcu in albumu...</strong> pokaže, kam bi šle skladbe, in če rečeš da, jih premakne v mape Izvajalec/Album. Vse se lahko razveljavi iz Dnevnika."
+    ]
+   ],
+   [
     "Slike",
     [
      "Spremeni obliko in velikost slik ter odstrani skrite podatke. Bere JPG, PNG, WebP, BMP, TIFF in GIF; zapisuje JPG, PNG in WebP. Datotek HEIC zaenkrat ni mogoče brati.",
@@ -736,6 +829,13 @@
       "<strong>rezultat</strong>: <strong>nova datoteka ob originalu</strong> ali <strong>zamenjaj (original v Koš)</strong>."
      ],
      "Pritisnite <strong>Predogled</strong>, nato <strong>Izvedi na označenih</strong>. Nova datoteka nikoli ne prevzame imena obstoječe datoteke (postane „ime (2)“). Z „zamenjaj“ gre izvirnik v Koš šele, ko je nova datoteka zapisana in preverjena. Animirane slike, 16-bitne slike, datoteke z več slikami in slike, ki že ustrezajo zahtevi, se preskočijo, z razlogom."
+    ]
+   ],
+   [
+    "Vodni žig",
+    [
+     "Doda besedilo ali logotip na fotografije in PDF-je. Pritisni <strong>Izpiši datoteke</strong>, izberi znak, kam gre, kako je prosojen in kako širok, nato <strong>Poskusi na prvi</strong>, da vidiš rezultat, in <strong>Izvedi na označenih</strong>, da narediš vse.",
+     "Nove datoteke gredo v podmapo „z vodnim žigom“. V besedilu lahko uporabiš <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> in <code>{pagine}</code>. V nove fotografije ne preideta lokacija in drugi skriti podatki; v PDF-jih besedilo ostane besedilo."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Iskalni PDF-ji",
+    [
+     "Pretvori skene v PDF-je, v katerih je mogoče iskati in kopirati besedilo. <strong>Predogled</strong> pove, koliko strani nima besedila; <strong>Naredi označene iskalne</strong> ustvari poleg vsake novo datoteko s končnico „_ocr“. Videz strani se ne spremeni, izvirniki ostanejo. Z možnostjo <strong>tudi fotografije (JPG, PNG, TIFF)</strong> vsaka fotografija dokumenta postane PDF.",
+     "Besedilo bere Tesseract v tvojem računalniku: dokumenti ne gredo v omrežje. Potrebna sta Tesseract in, za PDF-je, Ghostscript: če manjkata, ju razdelek namesti. Izberi <strong>Jezik dokumentov</strong>; ob prvi uporabi se njegova datoteka prenese z GitHuba."
+    ]
+   ],
+   [
     "Programi",
     [
      "Namesti programe, ki jih uporabljate, v enem koraku, na primer na pravkar nastavljenem računalniku. Seznam napišete enkrat: <strong>Odpri seznam</strong> odpre datoteko s seznamom (in jo ustvari, če manjka), <strong>Znova naloži</strong> jo znova prebere. Na začetku je seznam prazen.",
@@ -819,6 +926,51 @@
      "<strong>Išči</strong> filtrira po imenu ali id, <strong>Samo s posodobitvami</strong> skrije druge. <strong>Posodobi označene</strong> posodobi izbrane; <strong>Posodobi vse</strong> posodobi vse, kar ima novo različico. V Windows se posodobitev odpre v ločenem oknu. Na koncu se seznam znova prebere.",
      "<strong>Odstrani označene</strong> odstrani z računalnika označene programe, tudi tiste brez posodobitev, po vprašanju s seznamom. V Windows se odstranitev odpre v ločenem oknu in nekateri programi postavljajo svoja vprašanja. V Linuxu z apt se najprej izvede poskus na prazno, vprašanje pa pove tudi, kateri drugi paketi bi odšli, ker potrebujejo označene; pacman in Homebrew sama zavrneta, če program potrebuje drug program.",
      "Vrstice z novo različico, a negotovim id (winget ga včasih skrajša), ni mogoče označiti: posodobi se samo s <strong>Posodobi vse</strong>."
+    ]
+   ],
+   [
+    "Omrežje",
+    [
+     "Zgoraj je videti, koliko trenutno prenašaš in nalagaš, z grafom zadnjih dveh minut. Spodaj za vsako omrežno kartico: naslovi, usmerjevalnik, DNS in promet od vklopa računalnika. <strong>Povezani programi</strong> izpiše, kateri programi imajo odprte povezave z internetom, in s kom.",
+     "<strong>Preizkusi hitrost</strong> izmeri zakasnitev, prenašanje in nalaganje prek speed.cloudflare.com. Začne se samo, če rečeš da, in lahko porabi do 500 MB: pozor na mobilne podatke. Vse drugo se bere iz računalnika, brez dostopa do omrežja."
+    ]
+   ],
+   [
+    "Zdravje diskov",
+    [
+     "<strong>Hiter pregled</strong> vpraša diske, ali so v redu. <strong>Popoln pregled</strong> doda temperaturo, obrabo, ure delovanja in napake, zato sistem zahteva dovoljenje skrbnika. Če je disk v nevarnosti, takoj kopiraj pomembne datoteke drugam.",
+     "V Linuxu in macOS je potreben smartmontools, ki ga razdelek namesti. Nekateri diski USB o sebi ne povedo nič. Iz ukazne vrstice: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Začasne datoteke in predpomnilnik",
+    [
+     "<strong>Poglej, koliko zasedajo</strong> stehta začasne datoteke, predpomnilnik brskalnikov in sistema ter pri vsakem pove, kaj se zgodi, če ga odstraniš. <strong>Počisti označene</strong> jih izbriše za vedno, mimo Koša. Sveže datoteke in tiste v uporabi ostanejo; dokumenti, gesla, zgodovina in zaznamki se ne dotaknejo."
+    ]
+   ],
+   [
+    "Programi ob zagonu",
+    [
+     "Izpiše, kaj se zažene samo, ko vklopiš računalnik, in od kod se zažene. <strong>Izklopi označene</strong> to ustavi, <strong>Vklopi označene</strong> to vrne: vnos ostane, nič se ne odstrani. Vnose za vse uporabnike lahko spremeni samo skrbnik, v nastavitvah sistema."
+    ]
+   ],
+   [
+    "Zaklenjene datoteke",
+    [
+     "Ko sistem pove, da je datoteka v uporabi, izberi datoteko ali mapo in pritisni <strong>Kdo ga uporablja?</strong>: videl boš programe, ki jo držijo odprto. <strong>Prosi za zaprtje</strong> jih zapre brez prisile. V Windowsih te vprašajo sami, če imajo neshranjeno delo; v Linuxu in macOS se zaprejo takoj: najprej shrani. Sistemskih programov se ne dotakne."
+    ]
+   ],
+   [
+    "Selitev računalnika",
+    [
+     "Na starem računalniku pritisni <strong>Shrani seznam programov...</strong> in kopiraj datoteko na ključek. Na novem pritisni <strong>Odpri seznam...</strong>: manjkajoči programi so označeni, <strong>Namesti označene</strong> jih vse namesti prek winget, Homebrew ali upravitelja paketov v Linuxu.",
+     "Programi, nameščeni ročno, ki jih upravitelj ne pozna, so izpisani posebej. Seznam velja med računalniki z istim upraviteljem; vsebuje samo imena in različice, ne podatkov programov."
+    ]
+   ],
+   [
+    "Kartica računalnika",
+    [
+     "Pokaže sistem, procesor, pomnilnik, matično ploščo, grafično kartico in diske. <strong>Kopiraj vse</strong> to vstavi v odložišče, pripravljeno za lepljenje, ko prosiš za pomoč. Ime računalnika, serijske številke in naslovi ostanejo zunaj."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (ali mapa, nastavljena z XDG_DATA_HOME)."
      ],
      "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, največ enkrat na dan, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
+     "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP.",
      "Ko izide nova različica, se v spodnji vrstici pojavi gumb „Na voljo je različica …“. Če se ta namestitev zna posodobiti sama (namestitveni program ali enotna datoteka za Windows, AppImage, enotna datoteka za Linux, paket .deb, Arch ali .rpm, aplikacija za Mac), program vpraša „Ali jo prenesem in namestim zdaj?“: z odgovorom „Da“ prenese datoteko s te strani, preveri kontrolno vsoto SHA-256 in digitalni podpis (Ed25519, z javnim ključem, zapisanim v programu) in, če se kaj ne ujema, datoteko izbriše in je ne odpre. Nato namesti: namestitveni program za Windows se zapre in sam ponovno odpre, enotna datoteka in AppImage se zamenjata, paketi za Linux od sistema zahtevajo geslo (pkexec), aplikacija za Mac se zamenja v Applications. V Dockerju posodobitve ni: prenese se nova slika. Kjer ni predvidena, prikaže kontrolno vsoto SHA-256 in odpre stran za prenos.",
      "Master Organizer je prosto programje (GPL-3.0-or-later), na voljo tak, kot je, in brez jamstva. Hranite varnostno kopijo pomembnih datotek, preverite predogled in ga uporabljajte samo na datotekah, s katerimi imate pravico upravljati."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Če ga zaženete z argumenti, Master Organizer deluje brez okna, z istimi funkcijami. Brez --applica samo pokaže predogled in se ničesar ne dotakne; kar se odstrani, vedno gre v Koš; <kbd>Ctrl</kbd>+<kbd>C</kbd> ustavi opravilo in obdrži delni rezultat. --help navede ukaze, --version pokaže različico, --json da izpis v JSON. Izhodne kode: 0 vse v redu, 1 napake med opravilom, 2 napačen ukaz.",
      "Ukazi: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Vsak ukaz ima svoj --help. Ukaz apri, ki mu sledi mapa, namesto tega odpre okno, že na tej mapi.",
+     "Drugi ukazi: <code>rapporto</code> in za njim mapa (koliko zaseda in kaj je zraslo), <code>scadenze</code> (datoteke, ki so zapadle po tvojih pravilih; z --applica gredo v Koš), <code>dischi</code> (zdravje diskov).",
      "V Windows program piše v terminal, iz katerega ste ga zagnali."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): stiska PDF-je. winget, Homebrew, apt, dnf, zypper ali pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): uporabljajo se za diske in zvočne CD-je."
      ],
+     "Iskalni PDF-ji uporabljajo Tesseract (licenca Apache 2.0); Zdravje diskov v Linuxu in macOS uporablja smartmontools (GPL). Namestijo se iz svojih razdelkov, samo če to zahtevaš.",
      "V macOS je Homebrew obvezen: če manjka, program to sporoči (namesti se z brew.sh). V Linuxu namestitev zahteva geslo s pkexec. Seznam z licencami je tudi v <strong>Podatki in licenca</strong>, pod <strong>Programi tretjih oseb in licence</strong>."
     ]
    ],

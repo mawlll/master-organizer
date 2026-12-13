@@ -25,7 +25,7 @@ use crate::processo;
 mod prove;
 
 /// comando -> sottocomandi ammessi (`None` = nessun sottocomando)
-pub const AMMESSI: [(&str, Option<&[&str]>); 9] = [
+pub const AMMESSI: [(&str, Option<&[&str]>); 12] = [
     ("duplicati", Some(&["cartelle", "confronto", "contenuto", "ebook", "foto", "nome"])),
     ("integrita", None),
     ("analisi", None),
@@ -35,6 +35,9 @@ pub const AMMESSI: [(&str, Option<&[&str]>); 9] = [
     ("archivi", None),
     ("immagini", None),
     ("nomi", None),
+    ("rapporto", None),
+    ("scadenze", None),
+    ("dischi", None),
 ];
 pub const VIETATE: [&str; 6] = ["--applica", "--automatico", "--copia-in-a", "--copia-in-b", "--solo", "--csv"];
 
@@ -481,6 +484,8 @@ pub fn riassunto(d: Option<&Map<String, Value>>) -> String {
             "{0} controllati, {1} rovinati, {2} mancanti",
             &[&num("controllati"), &lunghezza(r.get("rovinati")), &lunghezza(r.get("mancanti"))],
         )
+    } else if let Some(Value::String(s)) = r.get("in_breve") {
+        s.clone()
     } else if r.contains_key("rotti") {
         tf("{0} file rotti", &[&lunghezza(r.get("rotti"))])
     } else if r.contains_key("byte") {

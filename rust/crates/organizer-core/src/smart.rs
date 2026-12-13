@@ -1,0 +1,407 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Salute dei dischi: quello che ogni disco dice di se' (SMART), con un giudizio semplice. Solo
+//! lettura: nessuna prova sul disco, nessuna scrittura.
+//!
+//! - Windows: PowerShell (`Get-PhysicalDisk`), senza installare niente. Temperatura, usura e ore
+//!   le dice solo all'amministratore: il pulsante apposta le chiede con il permesso di Windows.
+//! - Linux e Mac: `smartctl` (smartmontools, installabile da qui). Su Linux vuole root: il
+//!   pulsante passa da `pkexec`.
+//!
+//! I numeri di serie non si leggono: non servono e finirebbero nelle schermate.
+
+use std::time::Duration;
+
+use serde_json::Value;
+
+use crate::base::{Errore, Esito};
+use crate::esterni::Esterno;
+use crate::lingua::{t, tf};
+use crate::{ambiente, processo};
+
+/// smartmontools: `smartctl`, serve su Linux e Mac.
+pub static SMARTMONTOOLS: Esterno = Esterno {
+    nome: "smartmontools",
+    id_winget: "smartmontools.smartmontools",
+    brew: "smartmontools",
+    apt: "smartmontools",
+    pacman: "smartmontools",
+    rpm: "smartmontools",
+};
+
+/// Quanto sta bene un disco.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
+pub enum Giudizio {
+    Buono,
+    #[default]
+    NonSiSa,
+    Attenzione,
+    Pericolo,
+}
+
+/// Un disco fisico.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Disco {
+    pub nome: String,
+    /// SSD, HDD o vuoto
+    pub tipo: String,
+    pub byte: u64,
+    /// il disco stesso dice se sta bene; `None` = non l'ha detto
+    pub sano: Option<bool>,
+    pub gradi: Option<i64>,
+    /// usura in percento (0 = nuovo, 100 = vita prevista finita)
+    pub usura: Option<i64>,
+    pub ore: Option<u64>,
+    /// settori riallocati, in attesa o non correggibili; errori di lettura non corretti
+    pub errori: Option<u64>,
+}
+
+impl Disco {
+    /// Il giudizio e i motivi, pronti da mostrare.
+    pub fn giudizio(&self) -> (Giudizio, Vec<String>) {
+        let mut g = if self.sano == Some(true) { Giudizio::Buono } else { Giudizio::NonSiSa };
+        let mut motivi = Vec::new();
+        let mut sale = |a: Giudizio, m: String| {
+            g = g.max(a);
+            motivi.push(m);
+        };
+        if self.sano == Some(false) {
+            sale(Giudizio::Pericolo, t("il disco stesso dice che sta per rompersi: copia subito i dati altrove"));
+        }
+        match self.errori {
+            Some(n) if n >= 50 => sale(Giudizio::Pericolo, tf("{0} settori rovinati o errori non corretti", &[&n])),
+            Some(n) if n > 0 => sale(Giudizio::Attenzione, tf("{0} settori rovinati o errori non corretti", &[&n])),
+            _ => {}
+        }
+        match self.usura {
+            Some(n) if n >= 100 => sale(Giudizio::Pericolo, tf("vita prevista finita (usura {0}%)", &[&n])),
+            Some(n) if n >= 80 => sale(Giudizio::Attenzione, tf("usura {0}%: pensa a un disco nuovo", &[&n])),
+            _ => {}
+        }
+        // gli SSD NVMe lavorano bene fino a 70 gradi, i dischi meccanici fino a 55
+        let limite = if self.tipo == "HDD" { 55 } else { 70 };
+        if let Some(n) = self.gradi.filter(|n| *n >= limite) {
+            sale(Giudizio::Attenzione, tf("troppo caldo: {0} °C", &[&n]));
+        }
+        (g, motivi)
+    }
+}
+
+/// Serve un programma da installare per leggere i dischi su questo sistema?
+pub fn manca_smartctl() -> bool {
+    !ambiente::windows() && smartctl().is_none()
+}
+
+pub fn smartctl() -> Option<std::path::PathBuf> {
+    processo::trova_o_sistema("smartctl")
+}
+
+/// I dischi. `amministratore` = chiedi il permesso al sistema (finestra di Windows o di polkit)
+/// per avere anche temperatura, usura e ore.
+pub fn leggi(amministratore: bool) -> Esito<Vec<Disco>> {
+    if let Some(finti) = crate::innesto!("smart.leggi", Vec<Disco>) {
+        return Ok(finti);
+    }
+    if ambiente::windows() { windows(amministratore) } else { unix(amministratore) }
+}
+
+// --- Windows -------------------------------------------------------------------------------------
+
+/// Un oggetto JSON per disco. Niente numeri di serie.
+const COMANDO: &str = "$ErrorActionPreference='SilentlyContinue'; \
+$d=@(Get-PhysicalDisk | ForEach-Object { $c=$_ | Get-StorageReliabilityCounter; \
+[pscustomobject]@{nome=$_.FriendlyName; tipo=[string]$_.MediaType; byte=[uint64]$_.Size; stato=[string]$_.HealthStatus; \
+gradi=$c.Temperature; usura=$c.Wear; ore=$c.PowerOnHours; errori=$c.ReadErrorsUncorrected} }); ConvertTo-Json -InputObject $d -Compress";
+
+fn windows(amministratore: bool) -> Esito<Vec<Disco>> {
+    let attesa = Some(Duration::from_secs(if amministratore { 120 } else { 45 }));
+    let prologo = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; ";
+    let u = if amministratore {
+        let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &con_permesso("RunAs")], attesa)?;
+        if u.out.trim().is_empty() {
+            return Err(Errore::valore(t("permesso di amministratore non dato")));
+        }
+        u.out
+    } else {
+        processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &format!("{prologo}{COMANDO}")], attesa)?.out
+    };
+    let v: Value = serde_json::from_str(u.trim_start_matches('\u{feff}').trim())
+        .map_err(|_| Errore::esecuzione(t("Windows non dice niente dei dischi")))?;
+    Ok(analizza_windows(&v))
+}
+
+/// Il comando che fa girare `COMANDO` con il permesso di amministratore e ne scrive la risposta.
+/// L'uscita di quel processo non si puo' leggere: la manda su un canale (named pipe) aperto da qui.
+/// Un file provvisorio no: un altro programma potrebbe metterci un collegamento e far scrivere
+/// l'amministratore dove vuole lui.
+fn con_permesso(verbo: &str) -> String {
+    let nome = format!("organizer-dischi-{}-{}", std::process::id(), caso());
+    let dentro = format!(
+        "$j=& {{ {COMANDO} }}; $c=New-Object IO.Pipes.NamedPipeClientStream('.','{nome}','Out'); $c.Connect(20000); \
+         $b=[Text.Encoding]::UTF8.GetBytes([string]$j); $c.Write($b,0,$b.Length); $c.WaitForPipeDrain(); $c.Dispose()"
+    );
+    format!(
+        "[Console]::OutputEncoding=[Text.Encoding]::UTF8; \
+         $p=New-Object IO.Pipes.NamedPipeServerStream('{nome}','In',1,'Byte','Asynchronous'); if(-not $p){{exit 5}}; \
+         $x=Start-Process powershell -Verb {verbo} -WindowStyle Hidden -PassThru \
+         -ArgumentList '-NoProfile','-NonInteractive','-EncodedCommand','{}'; if(-not $x){{exit 5}}; \
+         $a=$p.BeginWaitForConnection($null,$null); \
+         while(-not $a.AsyncWaitHandle.WaitOne(300)){{ if($x.HasExited -and -not $a.IsCompleted){{exit 5}} }}; \
+         $p.EndWaitForConnection($a); $r=New-Object IO.StreamReader($p,[Text.Encoding]::UTF8); \
+         [Console]::Out.Write($r.ReadToEnd())",
+        base64_utf16(&dentro)
+    )
+}
+
+/// Un numero che non si ripete, per il nome del canale.
+fn caso() -> u128 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos())
+}
+
+/// `-EncodedCommand` di PowerShell: base64 del testo in UTF-16. Cosi' niente virgolette da proteggere.
+fn base64_utf16(s: &str) -> String {
+    const CIFRE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let byte: Vec<u8> = s.encode_utf16().flat_map(u16::to_le_bytes).collect();
+    let mut out = String::new();
+    for tre in byte.chunks(3) {
+        let n = tre.iter().enumerate().fold(0u32, |n, (i, b)| n | u32::from(*b) << (16 - 8 * i));
+        for i in 0..4 {
+            let cifra = CIFRE.get((n >> (18 - 6 * i) & 63) as usize).copied().unwrap_or(b'A');
+            out.push(if i <= tre.len() { char::from(cifra) } else { '=' });
+        }
+    }
+    out
+}
+
+fn analizza_windows(v: &Value) -> Vec<Disco> {
+    let voci: Vec<&Value> = v.as_array().map_or_else(|| vec![v], |a| a.iter().collect());
+    voci.into_iter()
+        .filter(|d| d.get("nome").is_some_and(|n| n.is_string()))
+        .map(|d| {
+            let testo = |k: &str| d.get(k).and_then(Value::as_str).unwrap_or("").trim().to_string();
+            let numero = |k: &str| d.get(k).and_then(Value::as_i64);
+            let tipo = testo("tipo");
+            Disco {
+                nome: testo("nome"),
+                tipo: if tipo == "SSD" || tipo == "HDD" { tipo } else { String::new() },
+                byte: d.get("byte").and_then(Value::as_u64).unwrap_or(0),
+                sano: match testo("stato").as_str() {
+                    "Healthy" => Some(true),
+                    "Warning" | "Unhealthy" => Some(false),
+                    _ => None,
+                },
+                gradi: numero("gradi").filter(|n| *n > 0),
+                usura: numero("usura").filter(|n| *n >= 0),
+                ore: numero("ore").and_then(|n| u64::try_from(n).ok()).filter(|n| *n > 0),
+                errori: numero("errori").and_then(|n| u64::try_from(n).ok()),
+            }
+        })
+        .collect()
+}
+
+// --- Linux e Mac: smartctl -------------------------------------------------------------------------
+
+/// Lo `smartctl` da far girare come amministratore: solo quello del sistema, che l'utente (e un
+/// programma qualunque al suo posto) non puo' cambiare. Mai quello trovato nel PATH.
+fn smartctl_del_sistema() -> Option<String> {
+    if let Some(finto) = crate::innesto!("smart.del_sistema", String) {
+        return Some(finto);
+    }
+    ["/usr/sbin/smartctl", "/usr/bin/smartctl", "/sbin/smartctl"]
+        .into_iter()
+        .find(|p| solo_di_root(std::path::Path::new(p)))
+        .map(String::from)
+}
+
+#[cfg(unix)]
+fn solo_di_root(p: &std::path::Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    std::fs::metadata(p).is_ok_and(|m| m.is_file() && m.uid() == 0 && m.mode() & 0o022 == 0)
+}
+
+#[cfg(not(unix))]
+fn solo_di_root(_: &std::path::Path) -> bool {
+    false
+}
+
+fn unix(amministratore: bool) -> Esito<Vec<Disco>> {
+    let Some(smartctl) = smartctl() else {
+        return Err(Errore::valore(tf("manca {0}", &[&SMARTMONTOOLS.nome])));
+    };
+    let smartctl = smartctl.display().to_string();
+    let attesa = Some(Duration::from_secs(60));
+    let scansione = processo::esegui(&[&smartctl, "--scan", "--json=c"], attesa)?.out;
+    let nomi = dispositivi(&serde_json::from_str(&scansione).unwrap_or_default());
+    let mut out = Vec::new();
+    if amministratore && ambiente::linux() {
+        // una sola richiesta di password per tutti i dischi: uno script fisso, i nomi come argomenti
+        let script = "s=$1; shift; for d in \"$@\"; do \"$s\" --json=c -i -H -A \"$d\"; echo; done";
+        let Some(sicuro) = smartctl_del_sistema() else {
+            return Err(Errore::valore(tf("manca {0}", &[&"/usr/sbin/smartctl"])));
+        };
+        let mut comando: Vec<&str> = vec!["pkexec", "/bin/sh", "-c", script, "organizer", &sicuro];
+        comando.extend(nomi.iter().map(String::as_str));
+        let u = processo::esegui(&comando, Some(Duration::from_secs(180)))?;
+        if u.out.trim().is_empty() {
+            return Err(Errore::valore(t("permesso di amministratore non dato")));
+        }
+        out.extend(u.out.lines().filter_map(|r| serde_json::from_str(r).ok()).filter_map(|v| analizza_smartctl(&v)));
+    } else {
+        for n in &nomi {
+            let u = processo::esegui(&[&smartctl, "--json=c", "-i", "-H", "-A", n], attesa)?;
+            let v = serde_json::from_str(&u.out).unwrap_or_default();
+            out.push(analizza_smartctl(&v).unwrap_or_else(|| Disco { nome: n.clone(), ..Disco::default() }));
+        }
+    }
+    Ok(out)
+}
+
+/// I dischi di `smartctl --scan`: solo nomi fatti come si deve, finiscono in una riga di comando.
+fn dispositivi(v: &Value) -> Vec<String> {
+    v.get("devices")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|d| d.get("name").and_then(Value::as_str))
+        .filter(|n| n.starts_with("/dev/") || n.starts_with("IOService:/"))
+        .map(str::to_string)
+        .collect()
+}
+
+/// Un disco da `smartctl --json -i -H -A`; `None` se non c'e' nemmeno il modello.
+fn analizza_smartctl(v: &Value) -> Option<Disco> {
+    let nome = ["model_name", "scsi_model_name"].iter().find_map(|k| v.get(k).and_then(Value::as_str))?;
+    let intero = |p: &str| v.pointer(p).and_then(Value::as_i64);
+    let attributo = |id: i64| {
+        v.pointer("/ata_smart_attributes/table")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .find(|a| a.get("id").and_then(Value::as_i64) == Some(id))
+    };
+    // 5 riallocati, 197 in attesa, 198 non correggibili
+    let ata: Vec<u64> = [5, 197, 198]
+        .iter()
+        .filter_map(|id| attributo(*id)?.pointer("/raw/value")?.as_u64())
+        .map(|n| n & 0xFFFF_FFFF) // certi dischi mettono altro nei byte alti
+        .collect();
+    let nvme = v.pointer("/nvme_smart_health_information_log/media_errors").and_then(Value::as_u64);
+    // SSD SATA: il «valore» normalizzato scende da 100 a 0
+    let usura_ata = [231, 233, 177, 202]
+        .iter()
+        .find_map(|id| attributo(*id)?.get("value")?.as_i64())
+        .filter(|n| (0..=100).contains(n))
+        .map(|n| 100 - n);
+    let giri = intero("/rotation_rate");
+    Some(Disco {
+        nome: nome.trim().to_string(),
+        tipo: match giri {
+            Some(0) => "SSD".into(),
+            Some(_) => "HDD".into(),
+            None if v.pointer("/device/type").and_then(Value::as_str) == Some("nvme") => "SSD".into(),
+            None => String::new(),
+        },
+        byte: v.pointer("/user_capacity/bytes").and_then(Value::as_u64).unwrap_or(0),
+        sano: v.pointer("/smart_status/passed").and_then(Value::as_bool),
+        gradi: intero("/temperature/current").filter(|n| *n > 0),
+        usura: intero("/nvme_smart_health_information_log/percentage_used")
+            .or_else(|| if giri == Some(0) { usura_ata } else { None }),
+        ore: v.pointer("/power_on_time/hours").and_then(Value::as_u64),
+        errori: nvme.or_else(|| (!ata.is_empty()).then(|| ata.iter().sum())),
+    })
+}
+
+#[cfg(test)]
+mod prove {
+    use serde_json::json;
+
+    use super::*;
+    use crate::prova::Prova;
+
+    #[test]
+    fn il_giudizio_prende_il_peggio() {
+        let _p = Prova::nuova();
+        let d = Disco { sano: Some(true), ..Disco::default() };
+        assert_eq!(d.giudizio(), (Giudizio::Buono, vec![]));
+        assert_eq!(Disco::default().giudizio().0, Giudizio::NonSiSa);
+        assert_eq!(Disco { errori: Some(3), ..d.clone() }.giudizio().0, Giudizio::Attenzione);
+        assert_eq!(Disco { errori: Some(80), usura: Some(85), ..d.clone() }.giudizio().0, Giudizio::Pericolo);
+        assert_eq!(Disco { usura: Some(100), ..d.clone() }.giudizio().0, Giudizio::Pericolo);
+        assert_eq!(Disco { tipo: "HDD".into(), gradi: Some(60), ..d.clone() }.giudizio().0, Giudizio::Attenzione);
+        assert_eq!(Disco { tipo: "SSD".into(), gradi: Some(60), ..d.clone() }.giudizio().0, Giudizio::Buono);
+        let (g, motivi) = Disco { sano: Some(false), errori: Some(1), ..d }.giudizio();
+        assert_eq!((g, motivi.len()), (Giudizio::Pericolo, 2));
+    }
+
+    #[test]
+    fn legge_la_risposta_di_windows() {
+        let uno = json!({"nome":"SSD A ","tipo":"SSD","byte":1_000_204_886_016u64,"stato":"Healthy","gradi":null,"usura":null,"ore":null,"errori":null});
+        let v = analizza_windows(&json!([uno, {"nome":"HDD B","tipo":"HDD","byte":1,"stato":"Warning","gradi":41,"usura":0,"ore":9000,"errori":7}, {"altro":1}]));
+        assert_eq!(v.len(), 2);
+        assert_eq!((v[0].nome.as_str(), v[0].sano, v[0].gradi, v[0].errori), ("SSD A", Some(true), None, None));
+        assert_eq!((v[1].sano, v[1].gradi, v[1].ore, v[1].errori), (Some(false), Some(41), Some(9000), Some(7)));
+        assert_eq!(analizza_windows(&uno).len(), 1); // un disco solo puo' non essere in una lista
+        assert!(!COMANDO.to_lowercase().contains("serial"));
+        assert_eq!(base64_utf16("ab"), "YQBiAA==");
+        assert_eq!(base64_utf16("abc"), "YQBiAGMA");
+        assert_eq!(base64_utf16("a"), "YQA=");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn i_dischi_veri_di_windows() {
+        let _p = Prova::nuova();
+        let v = leggi(false).unwrap();
+        assert!(v.iter().all(|d| !d.nome.is_empty()));
+        // il canale, senza chiedere il permesso: stessa risposta
+        let comando = con_permesso("Open");
+        let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &comando], Some(Duration::from_secs(60)));
+        let letti: Value = serde_json::from_str(u.unwrap().out.trim()).unwrap();
+        assert_eq!(analizza_windows(&letti).len(), v.len());
+    }
+
+    #[test]
+    fn legge_smartctl_ata_e_nvme() {
+        let ata = json!({"device":{"type":"sat"},"model_name":"WDC X","user_capacity":{"bytes":4000787030016u64},"rotation_rate":5400,
+            "smart_status":{"passed":true},"temperature":{"current":33},"power_on_time":{"hours":12000},
+            "ata_smart_attributes":{"table":[{"id":5,"value":100,"raw":{"value":4}},{"id":197,"value":100,"raw":{"value":4_294_967_297u64}}]}});
+        let d = analizza_smartctl(&ata).unwrap();
+        assert_eq!((d.tipo.as_str(), d.errori, d.usura, d.gradi, d.ore), ("HDD", Some(5), None, Some(33), Some(12000)));
+        let nvme = json!({"device":{"type":"nvme"},"model_name":"NV","smart_status":{"passed":true},
+            "nvme_smart_health_information_log":{"percentage_used":12,"media_errors":0},"temperature":{"current":45}});
+        let d = analizza_smartctl(&nvme).unwrap();
+        assert_eq!((d.tipo.as_str(), d.usura, d.errori, d.giudizio().0), ("SSD", Some(12), Some(0), Giudizio::Buono));
+        let sata = json!({"model_name":"S","rotation_rate":0,"ata_smart_attributes":{"table":[{"id":231,"value":15,"raw":{"value":1}}]}});
+        assert_eq!(analizza_smartctl(&sata).unwrap().usura, Some(85));
+        assert!(analizza_smartctl(&json!({"smartctl":{"exit_status":2}})).is_none());
+    }
+
+    #[test]
+    fn linux_passa_i_nomi_come_argomenti_e_scarta_quelli_strani() {
+        use crate::ambiente::Sistema;
+        use std::sync::{Arc, Mutex};
+        let p = Prova::nuova();
+        p.sistema(Sistema::Linux);
+        p.innesta::<processo::TrovaFinto>("processo.trova", Arc::new(|n: &str| Some(format!("/usr/sbin/{n}").into())));
+        p.innesta("smart.del_sistema", "/usr/sbin/smartctl".to_string());
+        let visti: Arc<Mutex<Vec<Vec<String>>>> = Arc::default();
+        let v2 = visti.clone();
+        p.innesta::<processo::EseguiFinto>(
+            "processo.esegui",
+            Arc::new(move |c: &[String], _: &processo::Opzioni| {
+                v2.lock().unwrap().push(c.to_vec());
+                let out = if c.iter().any(|x| x == "--scan") {
+                    json!({"devices":[{"name":"/dev/sda"},{"name":"; rm -rf /"}]}).to_string()
+                } else {
+                    format!("{}\n\n", json!({"model_name":"X","smart_status":{"passed":true}}))
+                };
+                Ok(processo::Uscita { codice: Some(0), out, err: String::new() })
+            }),
+        );
+        assert_eq!(leggi(true).unwrap().len(), 1);
+        assert_eq!(leggi(false).unwrap()[0].sano, Some(true));
+        let v = visti.lock().unwrap();
+        assert_eq!((v[1][0].as_str(), v[1].last().unwrap().as_str()), ("pkexec", "/dev/sda"));
+        assert!(!v.iter().flatten().any(|a| a.contains("rm -rf")));
+    }
+}

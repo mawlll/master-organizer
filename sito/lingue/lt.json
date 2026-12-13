@@ -93,6 +93,58 @@
     "Kiek vietos aplanke užima kiekvieno tipo failai ir kurie failai didžiausi, su eksportu į CSV."
    ],
    [
+    "Apsaugotas aplankas",
+    "Uždaro aplanką į failą su slaptažodžiu (AES-256), taip pat paslėpdamas pavadinimus, ir vėl jį atidaro. Atidaromas ir su 7-Zip."
+   ],
+   [
+    "Ieškomi PDF",
+    "Nuskaito tekstą iš skenuotų dokumentų ir jų nuotraukų 27 kalbomis: naujame PDF galite ieškoti ir kopijuoti. Viskas jūsų kompiuteryje."
+   ],
+   [
+    "Vandenženklis",
+    "Tekstas ar logotipas ant daugybės nuotraukų ir PDF vienu metu: vieta, skaidrumas, įstrižai ar kartojama. Originalai lieka tokie, kokie buvo."
+   ],
+   [
+    "Muzikos biblioteka",
+    "Suranda kūrinius be atlikėjo, albumo, metų ar viršelio, juos užpildo ir sudeda į aplankus Atlikėjas/Albumas."
+   ],
+   [
+    "Galiojimas",
+    "Taisyklės, pavyzdžiui, „aplanke Atsisiuntimai po 90 dienų į Šiukšlinę“. Pirmiausia jas peržiūrite arba jos vykdomos pačios kasdien."
+   ],
+   [
+    "Mėnesio ataskaita",
+    "Kiek vietos užimta, kas išaugo nuo praėjusio karto ir ką galima atlaisvinti, viename puslapyje."
+   ],
+   [
+    "Tinklas",
+    "Kiek dabar atsisiunčiate ir išsiunčiate, su grafiku. Tinklo plokštės, maršrutizatorius, DNS, prisijungusios programos ir greičio bandymas."
+   ],
+   [
+    "Diskų būklė",
+    "Kiekvieno disko temperatūra, nusidėvėjimas, valandos ir klaidos, su vertinimu paprastais žodžiais, kol jis nesugedo."
+   ],
+   [
+    "Laikinieji failai ir podėlis",
+    "Kiek vietos užima laikinieji failai ir naršyklių podėliai, ir jūsų pasirinktų išvalymas."
+   ],
+   [
+    "Paleidžiamos programos",
+    "Kas pasileidžia pats su kompiuteriu: galite išjungti ir vėl įjungti, nieko nešalindami."
+   ],
+   [
+    "Užrakinti failai",
+    "Pasako, kuri programa laiko atvertą failą, kurio negalima perkelti, ir paprašo jos užsidaryti."
+   ],
+   [
+    "Kompiuterio perkėlimas",
+    "Išsaugo įdiegtų programų sąrašą ir visas jas vienu metu grąžina naujame kompiuteryje."
+   ],
+   [
+    "Kompiuterio kortelė",
+    "Procesorius, atmintis, vaizdo plokštė, diskai ir sistema viename puslapyje, paruošta nukopijuoti, kai prašote pagalbos."
+   ],
+   [
     "Istorija",
     "Kiekvienas pervadinimas, perkėlimas ir žymų pakeitimas užrašomas. Vienas spustelėjimas, ir failai vėl tokie, kokie buvo."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
+  "0.16.0": [
+   "Trylika naujų skyrių. Tinklas: kiek dabar atsisiunčiate ir išsiunčiate, tinklo plokščių duomenys, prisijungusios programos ir greičio bandymas.",
+   "Kompiuterio perkėlimas: išsaugo programų sąrašą ir įdiegia jas iš naujo naujame kompiuteryje. Paleidžiamos programos: kas pasileidžia pats, galima išjungti ir vėl įjungti.",
+   "Laikinieji failai ir podėlis, Diskų būklė, Užrakinti failai ir Kompiuterio kortelė: kompiuteris jūsų kontrolėje.",
+   "Ieškomi PDF: nuskaito tekstą iš skenuotų dokumentų ir nuotraukų 27 kalbomis, jūsų kompiuteryje. Vandenženklis: tekstas ar logotipas ant daugybės nuotraukų ir PDF vienu metu.",
+   "Apsaugotas aplankas: aplankas viename faile su slaptažodžiu, užšifruotas AES-256.",
+   "Muzikos biblioteka: užpildo atlikėją, albumą, metus ir viršelį bei išrūšiuoja kūrinius. Galiojimas: seni failai į Šiukšlinę pagal jūsų taisykles.",
+   "Mėnesio ataskaita: kiek vietos užimta, kas išaugo ir ką galima atlaisvinti."
+  ],
   "0.15.2": [
    "Fedora, RHEL ir openSUSE: kortelės Programos ir Įdiegtos programos veikia su dnf ir zypper.",
    "Linux: Master Organizer gali pasislėpti pranešimų srityje (KDE, XFCE, Cinnamon; GNOME reikia plėtinio AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "pranešimas apie naują versiją: ne dažniau kaip kartą per dieną programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
+      "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą;",
+      "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
+      "skyrius Muzikos biblioteka, jei paliekate varnelę „ieškoti metų ir viršelio tinkle“: atlikėjas ir albumas kartu su jūsų IP adresu pasiekia MusicBrainz ir Cover Art Archive (Internet Archive);",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Apsaugotas aplankas",
+    [
+     "Pasirinkite <strong>Aplankas</strong>, du kartus įrašykite slaptažodį (bent 8 simboliai) ir spustelėkite <strong>Apsaugoti</strong>. Šalia sukuriamas .zip failas, užšifruotas AES-256 ir perskaitytas iš naujo, prieš pranešant, kad viskas gerai. Su <strong>slėpti ir failų pavadinimus</strong> radęs failą net nemato, kas jame yra.",
+     "Slaptažodis niekur neišsaugomas: jei jį pamiršite, failų atkurti neįmanoma. Pradinis aplankas lieka, kur buvo, nebent pasirinktumėte jį perkelti į Šiukšlinę: kol Šiukšlinė neištuštinta, iš jos jį dar galima perskaityti.",
+     "Norėdami atidaryti iš naujo, pasirinkite <strong>Apsaugotas failas</strong>, įrašykite slaptažodį ir spustelėkite <strong>Atidaryti iš naujo</strong>: failai grįžta į naują aplanką šalia."
+    ]
+   ],
+   [
     "Probleminiai pavadinimai",
     [
      "Randa pavadinimus, kurie kelia bėdų, ypač Windows sistemoje ir su kitomis programomis: per ilgas kelias (260 simbolių ar daugiau), pavadinimas, besibaigiantis tašku ar tarpu, Windows neleidžiamas simbolis, rezervuotas Windows pavadinimas, tuščias failas (0 baitų, su <strong>taip pat tušti failai (0 baitų)</strong>), nuoroda, rodanti į nieką.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Galiojimas",
+    [
+     "Taisyklė sako: šiame aplanke už tam tikrą dienų skaičių senesni failai keliauja į Šiukšlinę. Ją galima apriboti tam tikrais plėtiniais. Skaičiuojama vėlesnė iš sukūrimo ir pakeitimo datų, todėl ką tik atsisiųstas failas niekada nepasensta iš karto.",
+     "<strong>Žiūrėti, kas pasenę</strong> parodo sąrašą, ir sprendžiate jūs. Su <strong>kasdien pati</strong> taisyklė vykdoma kartą per dieną, kol Master Organizer atidarytas, taip pat pranešimų srityje; jei randa daugiau nei 500 failų, sustoja ir laukia jūsų. Galima atšaukti per Žurnalą. Iš komandų eilutės: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Planuoti",
     [
      "Kiekvieną dieną nustatytu laiku atlieka patikrą, net kai programa uždaryta. Pasirinkite <strong>Tikrinimas</strong> (dublikatai pagal turinį, panašios nuotraukos, sugadinti failai (greita patikra), aplankų dydis, analizė pagal plėtinį), <strong>Aplankas</strong> ir laiką lauke <strong>kasdien</strong> (24 valandų formatas HH:MM, numatytai 03:00), tada <strong>Pridėti</strong>.",
@@ -683,6 +762,13 @@
       "Linux: naudotojo systemd laikmatis (jei suplanuotu laiku kompiuteris buvo išjungtas, patikra prasideda kuo greičiau). Be systemd programa tai praneša ir siūlo naudoti cron;",
       "macOS: naudotojo launchd agentas."
      ]
+    ]
+   ],
+   [
+    "Mėnesio ataskaita",
+    [
+     "<strong>Sudaryti ataskaitą</strong> pasveria pasirinktą aplanką ir pasako, kas išaugo, palyginti su maždaug prieš mėnesį buvusia būsena, kiek vietos liko diskuose, kiek galima atlaisvinti ir kurie failai didžiausi. Tik skaito; <strong>Išsaugoti į failą...</strong> išsaugo ją kaip tekstą.",
+     "Pirmoji ataskaita yra palyginimo pagrindas kitoms. Kad tai vyktų pati, naudokite Planuoti arba <code>organizer rapporto</code> ir aplanką."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Muzikos biblioteka",
+    [
+     "<strong>Patikrinti kūrinius</strong> išvardija tuos, kuriems trūksta atlikėjo, albumo, pavadinimo, takelio, metų ar viršelio, ir pasako, kuo juos užpildytų: kitais aplanko kūriniais, failų pavadinimais ir, jei paliekate varnelę, MusicBrainz ir Cover Art Archive (jie gauna atlikėją, albumą ir jūsų IP adresą). <strong>Užbaigti pažymėtus</strong> užpildo tik tuščius laukus.",
+     "<strong>Sutvarkyti pagal atlikėją ir albumą...</strong> parodo, kur keliautų kūriniai, ir, jei sakote taip, perkelia juos į aplankus Atlikėjas/Albumas. Viską galima atšaukti per Žurnalą."
+    ]
+   ],
+   [
     "Paveikslėliai",
     [
      "Keičia paveikslėlių formatą ir dydį bei pašalina paslėptus duomenis. Skaito JPG, PNG, WebP, BMP, TIFF ir GIF; rašo JPG, PNG ir WebP. HEIC failų kol kas perskaityti negalima.",
@@ -736,6 +829,13 @@
       "<strong>rezultatas</strong>: <strong>naujas failas šalia originalo</strong> arba <strong>pakeisti (originalas Šiukšlinėje)</strong>."
      ],
      "Paspauskite <strong>Peržiūra</strong>, tada <strong>Vykdyti su pažymėtais</strong>. Naujas failas niekada negauna esamo failo pavadinimo (jis tampa „pavadinimas (2)“). Su „pakeisti“ originalas keliauja į Šiukšlinę tik tada, kai naujas failas įrašytas ir patikrintas. Animuoti paveikslėliai, 16 bitų paveikslėliai, failai su keliais paveikslėliais viduje ir paveikslėliai, kurie jau atitinka prašomą, praleidžiami nurodant priežastį."
+    ]
+   ],
+   [
+    "Vandenženklis",
+    [
+     "Uždeda tekstą ar logotipą ant nuotraukų ir PDF. Spustelėkite <strong>Išvardyti failus</strong>, pasirinkite ženklą, kur jis dedamas, kiek skaidrus ir kiek platus, tada <strong>Išbandyti su pirmuoju</strong>, kad pamatytumėte rezultatą, ir <strong>Vykdyti su pažymėtais</strong>, kad būtų padaryta viskas.",
+     "Nauji failai keliauja į poaplankį „su vandenženkliu“. Tekste galite naudoti <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> ir <code>{pagine}</code>. Į naujas nuotraukas neperkeliama vieta ir kiti paslėpti duomenys; PDF tekstas lieka tekstu."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Ieškomi PDF",
+    [
+     "Paverčia skenavimus PDF, kuriuose tekstą galima ieškoti ir kopijuoti. <strong>Peržiūra</strong> pasako, kiek puslapių neturi teksto; <strong>Padaryti pažymėtus ieškomus</strong> šalia sukuria naują failą, kurio pavadinimas baigiasi „_ocr“. Puslapių išvaizda nesikeičia, originalai lieka. Su <strong>taip pat nuotraukos (JPG, PNG, TIFF)</strong> kiekviena dokumento nuotrauka tampa PDF.",
+     "Tekstą skaito Tesseract jūsų kompiuteryje: dokumentai nesiunčiami į internetą. Reikia Tesseract ir, PDF atveju, Ghostscript: jei jų trūksta, skyrius juos įdiegia. Pasirinkite <strong>Dokumentų kalba</strong>; pirmą kartą jos failas parsisiunčiamas iš GitHub."
+    ]
+   ],
+   [
     "Programos",
     [
      "Vienu kartu įdiegia jūsų naudojamas programas, pavyzdžiui, ką tik paruoštame kompiuteryje. Sąrašą parašote vieną kartą: <strong>Atidaryti sąrašą</strong> atidaro sąrašo failą (ir jį sukuria, jei jo nėra), <strong>Perkrauti</strong> perskaito jį iš naujo. Iš pradžių sąrašas tuščias.",
@@ -819,6 +926,51 @@
      "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Windows sistemoje atnaujinimas atsidaro atskirame lange. Pabaigoje sąrašas perskaitomas iš naujo.",
      "<strong>Pašalinti pažymėtus</strong> pašalina iš kompiuterio pažymėtas programas, taip pat ir tas, kurios neturi naujinimų, po klausimo su jų sąrašu. Windows sistemoje šalinimas atsidaro atskirame lange, o kai kurios programos užduoda savo klausimus. Linux su apt pirmiausia atliekamas bandomasis paleidimas, ir klausime nurodoma, kokie kiti paketai būtų pašalinti, nes jiems reikia pažymėtųjų; pacman ir Homebrew patys atsisako, jei jų reikia kitai programai.",
      "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>."
+    ]
+   ],
+   [
+    "Tinklas",
+    [
+     "Viršuje: kiek dabar atsisiunčiate ir išsiunčiate, su paskutinių dviejų minučių grafiku. Žemiau, kiekvienai tinklo plokštei: adresai, maršrutizatorius, DNS ir srautas nuo kompiuterio įjungimo. <strong>Prisijungusios programos</strong> išvardija, kurios programos turi atvirus ryšius su internetu ir su kuo.",
+     "<strong>Išbandyti greitį</strong> išmatuoja vėlinimą, atsisiuntimą ir išsiuntimą su speed.cloudflare.com. Paleidžiama tik jums pasakius taip ir gali sunaudoti iki 500 MB: atsargiai su mobiliaisiais duomenimis. Visa kita skaitoma iš kompiuterio, neprisijungiant prie interneto."
+    ]
+   ],
+   [
+    "Diskų būklė",
+    [
+     "<strong>Greita patikra</strong> pasiteirauja diskų, ar jie sveiki. <strong>Pilna patikra</strong> prideda temperatūrą, nusidėvėjimą, valandas ir klaidas, todėl sistema paprašo administratoriaus leidimo. Jei diskui gresia pavojus, skubiai nukopijuokite svarbius failus kitur.",
+     "Linux ir macOS reikia smartmontools, kurį skyrius įdiegia. Kai kurie USB diskai apie save nieko nesako. Iš komandų eilutės: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Laikinieji failai ir podėlis",
+    [
+     "<strong>Žiūrėti, kiek užima</strong> pasveria laikinuosius failus, naršyklių ir sistemos podėlius ir kiekvienam pasako, kas nutinka jį pašalinus. <strong>Išvalyti pažymėtus</strong> ištrina juos visam laikui, neperkeldamas į Šiukšlinę. Nauji ir naudojami failai lieka; dokumentai, slaptažodžiai, istorija ir adresyno žymės neliečiami."
+    ]
+   ],
+   [
+    "Paleidžiamos programos",
+    [
+     "Išvardija, kas pasileidžia pats įjungus kompiuterį ir iš kur. <strong>Išjungti pažymėtas</strong> sustabdo, <strong>Įjungti pažymėtas</strong> grąžina: įrašas lieka, nieko nešalinama. Visų naudotojų įrašus gali keisti tik administratorius, sistemos nustatymuose."
+    ]
+   ],
+   [
+    "Užrakinti failai",
+    [
+     "Kai sistema sako, kad failas naudojamas, pasirinkite failą ar aplanką ir spustelėkite <strong>Kas jį naudoja?</strong>: pamatysite programas, kurios jį laiko atvirą. <strong>Paprašyti užsidaryti</strong> uždaro jas nenaudodamas prievartos. Sistemoje Windows, jei jos turi neišsaugoto darbo, jos pačios paklaus; Linux ir macOS jos užsidaro iš karto: pirmiausia išsaugokite. Sistemos programos neliečiamos."
+    ]
+   ],
+   [
+    "Kompiuterio perkėlimas",
+    [
+     "Senajame kompiuteryje spustelėkite <strong>Išsaugoti programų sąrašą...</strong> ir nukopijuokite failą į atmintuką. Naujajame spustelėkite <strong>Atidaryti sąrašą...</strong>: trūkstamos programos pažymėtos, <strong>Įdiegti pažymėtas</strong> įdiegia jas visas su winget, Homebrew arba Linux paketų tvarkytuve.",
+     "Rankiniu būdu įdiegtos programos, kurių paketų tvarkytuvė nepažįsta, išvardijamos atskirai. Sąrašas tinka kompiuteriams su ta pačia paketų tvarkytuve; jame yra tik pavadinimai ir versijos, ne programų duomenys."
+    ]
+   ],
+   [
+    "Kompiuterio kortelė",
+    [
+     "Rodo sistemą, procesorių, atmintį, pagrindinę plokštę, vaizdo plokštę ir diskus. <strong>Kopijuoti viską</strong> įdeda į iškarpinę, paruoštą įklijuoti, kai prašote pagalbos. Kompiuterio pavadinimas, serijos numeriai ir adresai neįtraukiami."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
      "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, ne dažniau kaip kartą per dieną, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
+     "Visada ir tik jums paprašius internete veikia ir greičio bandymas (speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą.",
      "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Paleista su argumentais, Master Organizer veikia be lango, su tomis pačiomis funkcijomis. Be --applica ji tik parodo peržiūrą ir nieko nekeičia; kas pašalinama, visada keliauja į Šiukšlinę; <kbd>Ctrl</kbd>+<kbd>C</kbd> sustabdo darbą ir išlaiko dalinį rezultatą. --help išvardija komandas, --version parodo versiją, --json pateikia išvestį JSON formatu. Išėjimo kodai: 0 viskas gerai, 1 klaidos darbo metu, 2 neteisinga komanda.",
      "Komandos: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Kiekviena komanda turi savo --help. Komanda apri su aplanku vietoj to atidaro langą, jau su tuo aplanku.",
+     "Kitos komandos: <code>rapporto</code> ir aplankas (kiek sveria ir kas išaugo), <code>scadenze</code> (pasenę failai pagal jūsų taisykles; su --applica jie keliauja į Šiukšlinę), <code>dischi</code> (diskų būklė).",
      "Windows sistemoje programa rašo į terminalą, iš kurio ji buvo paleista."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): suspaudžia PDF. winget, Homebrew, apt, dnf, zypper arba pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): naudojamos diskams ir garso CD."
      ],
+     "Ieškomi PDF naudoja Tesseract (Apache 2.0 licencija); Diskų būklė Linux ir macOS naudoja smartmontools (GPL). Jie įdiegiami iš savo skyrių, tik jums paprašius.",
      "macOS sistemoje Homebrew būtinas: jei jo nėra, programa tai praneša (jis įdiegiamas iš brew.sh). Linux sistemoje diegimas prašo slaptažodžio per pkexec. Sąrašas su licencijomis yra ir lange <strong>Informacija ir licencija</strong>, skiltyje <strong>Trečiųjų šalių programos ir licencijos</strong>."
     ]
    ],

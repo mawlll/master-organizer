@@ -36,6 +36,15 @@ pub(crate) use registro::{adesso, riscrivi, scrivi_nuovo};
 #[cfg(unix)]
 pub(crate) use sistema::uid;
 
+/// Quando il file e' arrivato dov'e' o e' cambiato l'ultima volta, nome e cartella compresi: uno
+/// spostamento non tocca le date di modifica e creazione, questa si'.
+pub fn cambiato(p: &Path, m: &fs::Metadata) -> Option<std::time::SystemTime> {
+    if crate::innesto!("sicuro.senza_cambiato", bool) == Some(true) {
+        return None;
+    }
+    sistema::cambiato(p, m)
+}
+
 // --- pezzi finti dei collaudi (il `mock.patch` di Python) ----------------------------------------
 
 /// `rinomina_esclusiva` finta: `Some(errore)` la fa fallire, `None` lascia fare quella vera.

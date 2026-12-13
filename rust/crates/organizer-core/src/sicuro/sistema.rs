@@ -271,6 +271,39 @@ pub(crate) fn cestino_mac(percorso: &Path) -> Result<Option<String>, String> {
     }
 }
 
+/// L'ultimo cambio del file, nome e cartella compresi (ChangeTime di NTFS).
+#[cfg(windows)]
+pub(super) fn cambiato(p: &Path, _: &std::fs::Metadata) -> Option<std::time::SystemTime> {
+    use std::os::windows::fs::OpenOptionsExt;
+    use std::os::windows::io::AsRawHandle;
+    use windows_sys::Win32::Storage::FileSystem::{
+        FILE_BASIC_INFO, FILE_FLAG_BACKUP_SEMANTICS, FileBasicInfo, GetFileInformationByHandleEx,
+    };
+    // accesso 0: si leggono solo gli attributi, anche di un file aperto da altri
+    let f = std::fs::OpenOptions::new().access_mode(0).custom_flags(FILE_FLAG_BACKUP_SEMANTICS).open(p).ok()?;
+    // SAFETY: struttura di soli numeri, tutti zeri e' un valore valido
+    let mut i: FILE_BASIC_INFO = unsafe { std::mem::zeroed() };
+    // SAFETY: `f` e' aperto, `i` e' nostra ed e' grande quanto si dichiara
+    let ok = unsafe {
+        GetFileInformationByHandleEx(
+            f.as_raw_handle(),
+            FileBasicInfo,
+            (&raw mut i).cast(),
+            size_of::<FILE_BASIC_INFO>() as u32,
+        )
+    };
+    // da centinaia di nanosecondi dal 1601 a secondi dal 1970
+    let secondi = u64::try_from(i.ChangeTime).ok()?.checked_div(10_000_000)?.checked_sub(11_644_473_600)?;
+    (ok != 0).then(|| std::time::UNIX_EPOCH + std::time::Duration::from_secs(secondi))
+}
+
+/// L'ultimo cambio del file, nome e cartella compresi (ctime).
+#[cfg(unix)]
+pub(super) fn cambiato(_: &Path, m: &std::fs::Metadata) -> Option<std::time::SystemTime> {
+    use std::os::unix::fs::MetadataExt;
+    Some(std::time::UNIX_EPOCH + std::time::Duration::from_secs(u64::try_from(m.ctime()).ok()?))
+}
+
 /// Il numero dell'utente (`os.getuid()`).
 #[cfg(unix)]
 pub(crate) fn uid() -> u32 {

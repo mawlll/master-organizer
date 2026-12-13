@@ -28,6 +28,8 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 
 | Crate | Version | License |
 |---|---|---|
+| ab_glyph | 0.2.33 | Apache-2.0 |
+| ab_glyph_rasterizer | 0.1.10 | Apache-2.0 |
 | accesskit | 0.25.2 | MIT OR Apache-2.0 |
 | accesskit_atspi_common | 0.21.2 | MIT OR Apache-2.0 |
 | accesskit_consumer | 0.39.3 | MIT OR Apache-2.0 |
@@ -202,6 +204,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | hashbrown | 0.17.2 | MIT OR Apache-2.0 |
 | hermit-abi | 0.5.3 | MIT OR Apache-2.0 |
 | hex | 0.4.3 | MIT OR Apache-2.0 |
+| hmac | 0.13.0 | MIT OR Apache-2.0 |
 | http | 1.6.0 | MIT OR Apache-2.0 |
 | httparse | 1.10.1 | MIT OR Apache-2.0 |
 | hybrid-array | 0.4.16 | MIT OR Apache-2.0 |
@@ -262,6 +265,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | nix | 0.32.0 | MIT |
 | nohash-hasher | 0.2.0 | Apache-2.0 OR MIT |
 | nom | 8.0.0 | MIT |
+| ntapi | 0.4.3 | Apache-2.0 OR MIT |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
 | num_enum | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 |
 | num_enum_derive | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 |
@@ -280,6 +284,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | objc2-encode | 4.1.0 | MIT |
 | objc2-foundation | 0.2.2 | MIT |
 | objc2-foundation | 0.3.2 | MIT |
+| objc2-io-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-io-surface | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-link-presentation | 0.2.2 | MIT |
 | objc2-metal | 0.2.2 | MIT |
@@ -298,11 +303,13 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | ordered-float | 5.5.1 | MIT |
 | ordered-stream | 0.2.0 | MIT OR Apache-2.0 |
 | os_pipe | 1.2.4 | MIT |
+| owned_ttf_parser | 0.25.3 | Apache-2.0 |
 | parking | 2.2.1 | Apache-2.0 OR MIT |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
 | paste | 1.0.15 | MIT OR Apache-2.0 |
 | pastey | 0.2.3 | MIT OR Apache-2.0 |
+| pbkdf2 | 0.13.0 | MIT OR Apache-2.0 |
 | peniko | 0.6.1 | Apache-2.0 OR MIT |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | petgraph | 0.8.3 | MIT OR Apache-2.0 |
@@ -391,6 +398,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | syn | 2.0.119 | MIT OR Apache-2.0 |
 | syn | 3.0.10 | MIT OR Apache-2.0 |
 | synstructure | 0.14.0 | MIT |
+| sysinfo | 0.40.5 | MIT |
 | tar | 0.4.46 | MIT OR Apache-2.0 |
 | task-local | 0.1.1 | MIT OR Apache-2.0 |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
@@ -412,6 +420,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | trash | 5.4.0 | MIT |
 | tray-icon | 0.28.0 | MIT OR Apache-2.0 |
 | tree_magic_mini | 3.2.2 | MIT |
+| ttf-parser | 0.25.1 | MIT OR Apache-2.0 |
 | type-map | 0.5.1 | MIT/Apache-2.0 |
 | typed-path | 0.13.0 | MIT OR Apache-2.0 |
 | typenum | 1.20.1 | MIT OR Apache-2.0 |
@@ -463,7 +472,10 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | wgpu-hal | 30.0.2 | MIT OR Apache-2.0 |
 | wgpu-naga-bridge | 30.0.2 | MIT OR Apache-2.0 |
 | wgpu-types | 30.0.2 | MIT OR Apache-2.0 |
+| winapi | 0.3.9 | MIT/Apache-2.0 |
+| winapi-i686-pc-windows-gnu | 0.4.0 | MIT/Apache-2.0 |
 | winapi-util | 0.1.11 | Unlicense OR MIT |
+| winapi-x86_64-pc-windows-gnu | 0.4.0 | MIT/Apache-2.0 |
 | windows | 0.62.2 | MIT OR Apache-2.0 |
 | windows-collections | 0.3.2 | MIT OR Apache-2.0 |
 | windows-core | 0.62.2 | MIT OR Apache-2.0 |

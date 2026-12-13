@@ -111,6 +111,19 @@ fn test_finestra_e_schede() {
             "Disco",
             "Osserva",
             "Pianifica",
+            "Cartella protetta",
+            "PDF ricercabili",
+            "Filigrana",
+            "Libreria musicale",
+            "Scadenze",
+            "Rapporto mensile",
+            "Scheda del PC",
+            "Rete",
+            "Salute dei dischi",
+            "Programmi all'avvio",
+            "Temporanei e cache",
+            "File bloccati",
+            "Trasloco PC",
             "Registro",
             "Impostazioni"
         ]
@@ -126,9 +139,9 @@ fn test_finestra_e_schede() {
     );
     assert_eq!(
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
-        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Sistema", "Prova"]
+        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 26);
+    assert_eq!(app.menu.chiavi().len(), 39);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
@@ -171,7 +184,12 @@ fn parte_in(codice: &str) {
     h.get_by_label(&t("Informazioni e licenza"));
     if codice != "it" {
         let catalogo = lingua::leggi_catalogo(codice);
-        let fuori: Vec<&String> = chiesti.iter().filter(|x| !catalogo.contains_key(*x) && *x != "Prova").collect();
+        // i nomi delle lingue (scelta dei PDF ricercabili) si scrivono nella loro lingua: non si traducono
+        let nome_di_lingua = |x: &str| organizer_core::ocr::LINGUE.iter().any(|l| l.3 == x);
+        let fuori: Vec<&String> = chiesti
+            .iter()
+            .filter(|x| !catalogo.contains_key(*x) && *x != "Prova" && !nome_di_lingua(x))
+            .collect();
         assert!(fuori.is_empty(), "testi senza traduzione in {codice}: {fuori:?}");
         assert_ne!(t("Rinomina"), "Rinomina");
     }

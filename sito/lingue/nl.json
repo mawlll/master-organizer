@@ -93,6 +93,58 @@
     "Hoeveel ruimte elk bestandstype in een map inneemt en welke bestanden het grootst zijn, te exporteren naar CSV."
    ],
    [
+    "Beveiligde map",
+    "Sluit een map in een bestand met wachtwoord (AES-256), ook met verborgen namen, en opent hem weer. Te openen met 7-Zip."
+   ],
+   [
+    "Doorzoekbare PDF's",
+    "Leest de tekst van scans en foto's van documenten, in 27 talen: in de nieuwe PDF kun je zoeken en kopiëren. Alles op je computer."
+   ],
+   [
+    "Watermerk",
+    "Een tekst of logo op veel foto's en PDF's tegelijk: positie, transparantie, diagonaal of herhaald. De originelen blijven zoals ze waren."
+   ],
+   [
+    "Muziekbibliotheek",
+    "Vindt nummers zonder artiest, album, jaar of cover, vult ze aan en zet ze in mappen Artiest/Album."
+   ],
+   [
+    "Verlooptijden",
+    "Regels zoals „in Downloads, na 90 dagen, naar de Prullenbak”. Je bekijkt ze eerst, of ze draaien elke dag vanzelf."
+   ],
+   [
+    "Maandrapport",
+    "Hoeveel ruimte er in gebruik is, wat er sinds de vorige keer is gegroeid en wat er vrij te maken is, op één pagina."
+   ],
+   [
+    "Netwerk",
+    "Hoeveel je nu downloadt en uploadt, met grafiek. Netwerkadapters, router, DNS, verbonden programma's en snelheidstest."
+   ],
+   [
+    "Gezondheid van de schijven",
+    "Temperatuur, slijtage, uren en fouten van elke schijf, met een oordeel in gewone woorden voordat hij kapotgaat."
+   ],
+   [
+    "Tijdelijk en cache",
+    "Hoeveel ruimte tijdelijke bestanden en browsercaches innemen, en het opruimen van wat je kiest."
+   ],
+   [
+    "Opstartprogramma's",
+    "Wat vanzelf start met de computer: zet het uit en weer aan zonder iets te de-installeren."
+   ],
+   [
+    "Vergrendelde bestanden",
+    "Zegt welk programma een bestand open houdt dat niet te verplaatsen is, en vraagt het om af te sluiten."
+   ],
+   [
+    "Verhuizing pc",
+    "Bewaart de lijst van geïnstalleerde programma's en zet ze allemaal tegelijk terug op de nieuwe computer."
+   ],
+   [
+    "Pc-specificaties",
+    "Processor, geheugen, videokaart, schijven en systeem op één pagina, klaar om te kopiëren als je om hulp vraagt."
+   ],
+   [
     "Geschiedenis",
     "Elke hernoeming, verplaatsing en tagwijziging wordt vastgelegd. Eén klik en de bestanden zijn weer zoals ze waren."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Gekopieerd"
  },
  "novita": {
+  "0.16.0": [
+   "Dertien nieuwe secties. Netwerk: hoeveel je nu downloadt en uploadt, de gegevens van de netwerkadapters, verbonden programma's en de snelheidstest.",
+   "Verhuizing pc: bewaart de programmalijst en installeert ze opnieuw op de nieuwe computer. Opstartprogramma's: wat vanzelf start, uit en weer aan te zetten.",
+   "Tijdelijk en cache, Gezondheid van de schijven, Vergrendelde bestanden en Pc-specificaties: je computer onder controle.",
+   "Doorzoekbare PDF's: leest de tekst van scans en foto's in 27 talen, op je computer. Watermerk: een tekst of logo op veel foto's en PDF's tegelijk.",
+   "Beveiligde map: een map in één bestand met wachtwoord, versleuteld met AES-256.",
+   "Muziekbibliotheek: vult artiest, album, jaar en cover aan en ordent de nummers. Verlooptijden: oude bestanden naar de Prullenbak, volgens je regels.",
+   "Maandrapport: hoeveel ruimte er in gebruik is, wat er is gegroeid en wat er vrij te maken is."
+  ],
   "0.15.2": [
    "Fedora, RHEL en openSUSE: de tabbladen Programma's en Geïnstalleerde programma's werken met dnf en zypper.",
    "Linux: Master Organizer kan naar het systeemvak (KDE, XFCE, Cinnamon; GNOME heeft de extensie AppIndicator nodig).",
@@ -402,6 +463,9 @@
      [
       "melding van een nieuwe versie: hooguit één keer per dag leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
       "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
+      "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt;",
+      "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
+      "sectie Muziekbibliotheek, als je „zoek jaar en cover op internet” aangevinkt laat: artiest en album komen, samen met je IP-adres, bij MusicBrainz en Cover Art Archive (Internet Archive) terecht;",
       "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Beveiligde map",
+    [
+     "Kies de <strong>Map</strong>, typ het wachtwoord twee keer (minstens 8 tekens) en druk op <strong>Beveiligen</strong>. Ernaast ontstaat een .zip-bestand, versleuteld met AES-256 en teruggelezen voordat je te horen krijgt dat het goed is. Met <strong>verberg ook de bestandsnamen</strong> ziet wie het bestand vindt niet eens wat erin zit.",
+     "Het wachtwoord wordt nergens opgeslagen: als je het vergeet, zijn de bestanden niet terug te halen. De oorspronkelijke map blijft waar hij is, tenzij je kiest hem naar de Prullenbak te sturen: zolang de Prullenbak niet is geleegd, is hij daar nog te lezen.",
+     "Om hem weer te openen kies je het <strong>Beveiligd bestand</strong>, typ je het wachtwoord en druk je op <strong>Weer openen</strong>: de bestanden komen terug in een nieuwe map ernaast."
+    ]
+   ],
+   [
     "Problematische namen",
     [
      "Vindt namen die problemen geven, vooral op Windows en met andere programma's: pad te lang (260 tekens of meer), naam die eindigt op een punt of een spatie, teken dat op Windows niet is toegestaan, gereserveerde Windows-naam, leeg bestand (0 bytes, met <strong>ook lege bestanden (0 bytes)</strong>), koppeling die naar niets wijst.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Verlooptijden",
+    [
+     "Een regel zegt: in deze map gaan bestanden die ouder zijn dan zoveel dagen naar de Prullenbak. Je kunt hem beperken tot bepaalde extensies. De meest recente van de aanmaak- en wijzigingsdatum telt, dus een net gedownload bestand verloopt nooit meteen.",
+     "<strong>Bekijken wat verlopen is</strong> toont de lijst en jij beslist. Met <strong>elke dag vanzelf</strong> draait de regel één keer per dag zolang Master Organizer open is, ook in het systeemvak; als hij meer dan 500 bestanden vindt, stopt hij en wacht op jou. Ongedaan te maken via het Logboek. Vanaf de opdrachtregel: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Plannen",
     [
      "Voert elke dag op een vast tijdstip een controle uit, ook met het programma dicht. Kies de <strong>Controle</strong> (duplicaten op inhoud, vergelijkbare foto's, kapotte bestanden (snelle controle), grootte van de mappen, analyse per extensie), de <strong>Map</strong> en het tijdstip in <strong>elke dag om</strong> (24-uursnotatie UU:MM, standaard 03:00), daarna <strong>Toevoegen</strong>.",
@@ -683,6 +762,13 @@
       "Linux: een systemd-timer van de gebruiker (als de computer op het geplande tijdstip uit stond, start de controle zo snel mogelijk). Zonder systemd meldt het programma dat en stelt het voor cron te gebruiken;",
       "macOS: een launchd-agent van de gebruiker."
      ]
+    ]
+   ],
+   [
+    "Maandrapport",
+    [
+     "<strong>Rapport maken</strong> weegt de gekozen map en zegt wat er is gegroeid ten opzichte van ongeveer een maand eerder, hoeveel ruimte er op de schijven overblijft, hoeveel er vrij te maken is en welke bestanden het grootst zijn. Hij leest alleen; <strong>Opslaan in een bestand...</strong> bewaart het als tekst.",
+     "Het eerste rapport dient als vergelijking voor de volgende. Om het vanzelf te laten doen gebruik je Plannen, of <code>organizer rapporto</code> gevolgd door de map."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Muziekbibliotheek",
+    [
+     "<strong>Nummers controleren</strong> toont de nummers waarvan artiest, album, titel, nummer, jaar of cover ontbreekt, en zegt waarmee ze aangevuld zouden worden: de andere nummers in de map, de bestandsnamen en, als je het vinkje laat staan, MusicBrainz en Cover Art Archive (die ontvangen artiest, album en je IP-adres). <strong>Aangevinkte aanvullen</strong> vult alleen lege velden in.",
+     "<strong>Ordenen op artiest en album...</strong> toont waar de nummers heen zouden gaan en verplaatst ze, als je ja zegt, naar mappen Artiest/Album. Alles is ongedaan te maken via het Logboek."
+    ]
+   ],
+   [
     "Afbeeldingen",
     [
      "Wijzigt het formaat en de afmetingen van afbeeldingen en verwijdert verborgen gegevens. Leest JPG, PNG, WebP, BMP, TIFF en GIF; schrijft JPG, PNG en WebP. HEIC-bestanden kunnen voorlopig niet worden gelezen.",
@@ -736,6 +829,13 @@
       "<strong>resultaat</strong>: <strong>nieuw bestand naast het origineel</strong> of <strong>vervangen (origineel in de Prullenbak)</strong>."
      ],
      "Druk op <strong>Voorvertoning</strong>, daarna op <strong>Op aangevinkte uitvoeren</strong>. Het nieuwe bestand krijgt nooit de naam van een bestaand bestand (het wordt “naam (2)”). Met “vervangen” gaat het origineel pas naar de Prullenbak nadat het nieuwe bestand is geschreven en gecontroleerd. Geanimeerde afbeeldingen, 16-bit-afbeeldingen, bestanden met meerdere afbeeldingen erin en afbeeldingen die al zijn zoals gevraagd, worden overgeslagen, met de reden."
+    ]
+   ],
+   [
+    "Watermerk",
+    [
+     "Zet een tekst of logo op foto's en PDF's. Druk op <strong>Bestanden tonen</strong>, kies het merkteken, waar het komt, hoe transparant en hoe breed het is, dan <strong>Proberen op het eerste</strong> om het resultaat te zien en <strong>Op aangevinkte uitvoeren</strong> om ze allemaal te doen.",
+     "De nieuwe bestanden komen in de submap „met watermerk”. In de tekst kun je <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> en <code>{pagine}</code> gebruiken. In de nieuwe foto's blijven de locatie en andere verborgen gegevens weg; in PDF's blijft tekst tekst."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Doorzoekbare PDF's",
+    [
+     "Verandert scans in PDF's waarin je de tekst kunt doorzoeken en kopiëren. <strong>Voorvertoning</strong> zegt hoeveel pagina's geen tekst hebben; <strong>Aangevinkte doorzoekbaar maken</strong> maakt naast elk bestand een nieuw bestand dat eindigt op „_ocr”. Het uiterlijk van de pagina's verandert niet en de originelen blijven. Met <strong>ook foto's (JPG, PNG, TIFF)</strong> wordt elke foto van een document een PDF.",
+     "De tekst wordt door Tesseract op je computer gelezen: de documenten gaan nooit online. Tesseract en, voor PDF's, Ghostscript zijn nodig: als ze ontbreken, installeert de sectie ze. Kies de <strong>Taal van de documenten</strong>; de eerste keer wordt het taalbestand van GitHub gedownload."
+    ]
+   ],
+   [
     "Programma's",
     [
      "Installeert de programma's die je gebruikt in één keer, bijvoorbeeld op een pas ingerichte computer. Je schrijft de lijst één keer: <strong>Lijst openen</strong> opent het lijstbestand (en maakt het aan als het ontbreekt), <strong>Herladen</strong> leest het opnieuw. In het begin is de lijst leeg.",
@@ -819,6 +926,51 @@
      "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Op Windows opent het bijwerken in een apart venster. Aan het eind wordt de lijst opnieuw gelezen.",
      "<strong>Aangevinkte de-installeren</strong> haalt de aangevinkte programma's van de computer, ook die zonder updates, na een vraag met de lijst. Op Windows opent de de-installatie in het aparte venster en sommige programma's stellen hun eigen vragen. Op Linux met apt wordt eerst een proefrun gedaan, en de vraag zegt ook welke andere pakketten mee zouden gaan omdat ze de aangevinkte nodig hebben; pacman en Homebrew weigeren uit zichzelf als een ander programma het nodig heeft.",
      "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>."
+    ]
+   ],
+   [
+    "Netwerk",
+    [
+     "Bovenaan hoeveel je op dit moment downloadt en uploadt, met de grafiek van de laatste twee minuten. Daaronder, per netwerkadapter: adressen, router, DNS en verkeer sinds het aanzetten van de computer. <strong>Verbonden programma's</strong> toont welke programma's open verbindingen met internet hebben, en met wie.",
+     "<strong>Snelheid testen</strong> meet vertraging, download en upload met speed.cloudflare.com. Hij start alleen als je ja zegt en kan tot 500 MB verbruiken: pas op met mobiele data. Al het andere wordt van de computer gelezen, zonder online te gaan."
+    ]
+   ],
+   [
+    "Gezondheid van de schijven",
+    [
+     "<strong>Snelle controle</strong> vraagt de schijven of het goed met ze gaat. <strong>Volledige controle</strong> voegt temperatuur, slijtage, uren en fouten toe, en daarvoor vraagt het systeem om toestemming van de beheerder. Als een schijf in gevaar is, kopieer dan meteen de belangrijke bestanden ergens anders heen.",
+     "Op Linux en macOS is smartmontools nodig, dat de sectie installeert. Sommige USB-schijven geven niets over zichzelf prijs. Vanaf de opdrachtregel: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Tijdelijk en cache",
+    [
+     "<strong>Bekijken hoeveel ruimte ze innemen</strong> weegt de tijdelijke bestanden, de browsercaches en die van het systeem, en zegt bij elk wat er gebeurt als je het verwijdert. <strong>Aangevinkte opruimen</strong> verwijdert ze voorgoed, zonder via de Prullenbak te gaan. Recente bestanden en bestanden in gebruik blijven; documenten, wachtwoorden, geschiedenis en favorieten blijven onaangeroerd."
+    ]
+   ],
+   [
+    "Opstartprogramma's",
+    [
+     "Toont wat vanzelf start als je de computer aanzet en waar het vandaan start. <strong>Aangevinkte uitzetten</strong> stopt het, <strong>Aangevinkte aanzetten</strong> zet het terug: het item blijft staan, er wordt niets de-geïnstalleerd. De items voor alle gebruikers kan alleen de beheerder wijzigen, in de systeeminstellingen."
+    ]
+   ],
+   [
+    "Vergrendelde bestanden",
+    [
+     "Als het systeem zegt dat een bestand in gebruik is, kies je het bestand of de map en druk je op <strong>Wie gebruikt het?</strong>: je ziet de programma's die het open houden. <strong>Vragen om af te sluiten</strong> sluit ze zonder te forceren. Op Windows vragen ze het je zelf als ze niet-opgeslagen werk hebben; op Linux en macOS sluiten ze meteen: sla eerst op. Systeemprogramma's blijven met rust."
+    ]
+   ],
+   [
+    "Verhuizing pc",
+    [
+     "Druk op de oude computer op <strong>Programmalijst opslaan...</strong> en kopieer het bestand naar een USB-stick. Druk op de nieuwe op <strong>Een lijst openen...</strong>: de ontbrekende programma's zijn aangevinkt, <strong>Aangevinkte installeren</strong> installeert ze allemaal met winget, Homebrew of het pakketbeheer van Linux.",
+     "Programma's die met de hand zijn geïnstalleerd en die het pakketbeheer niet kent, worden apart getoond. De lijst werkt tussen computers met hetzelfde pakketbeheer; hij bevat alleen namen en versies, niet de gegevens van de programma's."
+    ]
+   ],
+   [
+    "Pc-specificaties",
+    [
+     "Toont systeem, processor, geheugen, moederbord, videokaart en schijven. <strong>Alles kopiëren</strong> zet het op het klembord, klaar om te plakken als je om hulp vraagt. De naam van de computer, de serienummers en de adressen blijven erbuiten."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
      "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het hooguit één keer per dag het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
+     "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres.",
      "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Gestart met argumenten werkt Master Organizer zonder venster, met dezelfde functies. Zonder --applica toont het alleen de voorvertoning en raakt het niets aan; wat wordt verwijderd, gaat altijd naar de Prullenbak; <kbd>Ctrl</kbd>+<kbd>C</kbd> stopt de taak en houdt het gedeeltelijke resultaat. --help somt de opdrachten op, --version toont de versie, --json geeft de uitvoer in JSON. Afsluitcodes: 0 alles goed, 1 fouten tijdens de taak, 2 verkeerde opdracht.",
      "Opdrachten: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Elke opdracht heeft zijn eigen --help. De opdracht apri gevolgd door een map opent in plaats daarvan het venster, al op die map.",
+     "Andere opdrachten: <code>rapporto</code> gevolgd door een map (hoeveel hij weegt en wat er is gegroeid), <code>scadenze</code> (de verlopen bestanden volgens je regels; met --applica gaan ze naar de Prullenbak), <code>dischi</code> (gezondheid van de schijven).",
      "Op Windows schrijft het programma naar de terminal waaruit je het hebt gestart."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): comprimeert pdf's. winget, Homebrew, apt, dnf, zypper of pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): gebruikt voor schijven en audio-cd's."
      ],
+     "Doorzoekbare PDF's gebruikt Tesseract (Apache 2.0-licentie); Gezondheid van de schijven gebruikt op Linux en macOS smartmontools (GPL). Ze worden vanuit hun secties geïnstalleerd, alleen als je erom vraagt.",
      "Op macOS is Homebrew nodig: als het ontbreekt, zegt het programma dat (het wordt geïnstalleerd vanaf brew.sh). Op Linux vraagt de installatie om het wachtwoord met pkexec. De lijst met de licenties staat ook in <strong>Info en licentie</strong>, onder <strong>Programma's van derden en licenties</strong>."
     ]
    ],

@@ -121,3 +121,31 @@ pub mod avvio_sistema;
 pub mod ffmpeg;
 #[cfg(feature = "video")]
 pub mod video;
+
+// --- 0.16.0: il computer e i nuovi strumenti per i file ---
+#[cfg(feature = "avvio_programmi")]
+pub mod avvio_programmi;
+#[cfg(feature = "bloccati")]
+pub mod bloccati;
+#[cfg(feature = "filigrana")]
+pub mod filigrana;
+#[cfg(feature = "musica")]
+pub mod musica;
+#[cfg(feature = "ocr")]
+pub mod ocr;
+#[cfg(feature = "protetta")]
+pub mod protetta;
+#[cfg(feature = "rapporto")]
+pub mod rapporto;
+#[cfg(feature = "rete_pc")]
+pub mod rete_pc;
+#[cfg(feature = "scadenze")]
+pub mod scadenze;
+#[cfg(feature = "scheda_pc")]
+pub mod scheda_pc;
+#[cfg(feature = "smart")]
+pub mod smart;
+#[cfg(feature = "temporanei")]
+pub mod temporanei;
+#[cfg(feature = "trasloco")]
+pub mod trasloco;

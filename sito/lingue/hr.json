@@ -93,6 +93,58 @@
     "Koliko prostora zauzima pojedina vrsta datoteka u mapi i koje su datoteke najveće, s izvozom u CSV."
    ],
    [
+    "Zaštićena mapa",
+    "Zatvara mapu u jednu datoteku s lozinkom (AES-256), i sa skrivenim nazivima, i ponovno je otvara. Otvara je i 7-Zip."
+   ],
+   [
+    "Pretraživi PDF-ovi",
+    "Čita tekst iz skenova i fotografija dokumenata, na 27 jezika: u novom PDF-u možeš tražiti i kopirati. Sve na tvom računalu."
+   ],
+   [
+    "Vodeni žig",
+    "Tekst ili logotip na mnogo fotografija i PDF-ova odjednom: položaj, prozirnost, dijagonalno ili ponovljeno. Izvornici ostaju kakvi su bili."
+   ],
+   [
+    "Glazbena biblioteka",
+    "Pronalazi pjesme bez izvođača, albuma, godine ili naslovnice, dopunjuje ih i slaže u mape Izvođač/Album."
+   ],
+   [
+    "Istek",
+    "Pravila poput „u Preuzimanjima, nakon 90 dana, u koš“. Prvo ih pogledaš ili se izvršavaju same svaki dan."
+   ],
+   [
+    "Mjesečno izvješće",
+    "Koliko je prostora zauzeto, što je poraslo od zadnjeg puta i što se može osloboditi, na jednoj stranici."
+   ],
+   [
+    "Mreža",
+    "Koliko trenutno preuzimaš i šalješ, s grafikonom. Mrežne kartice, usmjerivač, DNS, povezani programi i test brzine."
+   ],
+   [
+    "Zdravlje diskova",
+    "Temperatura, istrošenost, sati rada i pogreške svakog diska, s ocjenom jednostavnim riječima prije nego se pokvari."
+   ],
+   [
+    "Privremene datoteke i predmemorija",
+    "Koliko prostora zauzimaju privremene datoteke i predmemorija preglednika te čišćenje onih koje odabereš."
+   ],
+   [
+    "Programi pri pokretanju",
+    "Što se pokreće samo s računalom: isključiš i ponovno uključiš, bez ičega deinstaliranog."
+   ],
+   [
+    "Zaključane datoteke",
+    "Kaže koji program drži datoteku koja se ne da premjestiti i traži od njega da se zatvori."
+   ],
+   [
+    "Selidba računala",
+    "Sprema popis instaliranih programa i instalira ih sve zajedno na novom računalu."
+   ],
+   [
+    "Kartica računala",
+    "Procesor, memorija, grafička kartica, diskovi i sustav na jednoj stranici, spremni za kopiranje kad tražiš pomoć."
+   ],
+   [
     "Povijest",
     "Svako preimenovanje, premještanje i promjena oznaka se bilježi. Jedan klik i datoteke su opet onakve kakve su bile."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.16.0": [
+   "Trinaest novih odjeljaka. Mreža: koliko trenutno preuzimaš i šalješ, podaci mrežnih kartica, povezani programi i test brzine.",
+   "Selidba računala: sprema popis programa i ponovno ih instalira na novom računalu. Programi pri pokretanju: što se pokreće samo, za isključivanje i uključivanje.",
+   "Privremene datoteke i predmemorija, Zdravlje diskova, Zaključane datoteke i Kartica računala: računalo pod kontrolom.",
+   "Pretraživi PDF-ovi: čita tekst iz skenova i fotografija na 27 jezika, na tvom računalu. Vodeni žig: tekst ili logotip na mnogo fotografija i PDF-ova odjednom.",
+   "Zaštićena mapa: mapa u jednoj datoteci s lozinkom, šifrirana AES-256.",
+   "Glazbena biblioteka: dopunjuje izvođača, album, godinu i naslovnicu te slaže pjesme. Istek: stare datoteke u koš za smeće, prema tvojim pravilima.",
+   "Mjesečno izvješće: koliko je prostora zauzeto, što je poraslo i što se može osloboditi."
+  ],
   "0.15.2": [
    "Fedora, RHEL i openSUSE: kartice Programi i Instalirani programi rade s dnf i zypper.",
    "Linux: Master Organizer može se skloniti u područje obavijesti (KDE, XFCE, Cinnamon; GNOME treba proširenje AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "obavijest o novoj verziji: najviše jednom dnevno program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
       "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
+      "odjeljak Mreža, test brzine, kad ga pokreneš: razmjenjuje probne podatke sa speed.cloudflare.com (Cloudflare, Inc.), koji prima tvoju IP adresu;",
+      "odjeljak Pretraživi PDF-ovi, prvi put kad koristiš neki jezik: datoteka jezika preuzima se s GitHuba (GitHub, Inc.), koji prima tvoju IP adresu. Dokumenti se čitaju na tvom računalu i nikamo se ne šalju;",
+      "odjeljak Glazbena biblioteka, ako ostaviš kvačicu na „traži godinu i naslovnicu na mreži“: izvođač i album, zajedno s tvojom IP adresom, stižu do MusicBrainza i Cover Art Archivea (Internet Archive);",
       "odjeljak Mediji, podaci i omoti, kad to zatražite: traženi naslov i autor, zajedno s vašom IP adresom, stižu do TMDB-a, MusicBrainza, Cover Art Archivea (Internet Archive), Open Libraryja (Internet Archive) ili AniLista, svaki pod vlastitom obavijesti o privatnosti; neki su izvan Europske unije."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Zaštićena mapa",
+    [
+     "Odaberi <strong>Mapa</strong>, dvaput upiši lozinku (najmanje 8 znakova) i pritisni <strong>Zaštiti</strong>. Pokraj nastaje datoteka .zip, šifrirana AES-256 i ponovno pročitana prije nego ti kaže da je u redu. S opcijom <strong>sakrij i nazive datoteka</strong> onaj tko pronađe datoteku ne vidi ni što sadrži.",
+     "Lozinka se nigdje ne sprema: ako je zaboraviš, datoteke se ne mogu povratiti. Izvorna mapa ostaje gdje jest, osim ako je odlučiš poslati u koš za smeće: dok se koš ne isprazni, odande se još može čitati.",
+     "Za ponovno otvaranje odaberi <strong>Zaštićena datoteka</strong>, upiši lozinku i pritisni <strong>Ponovno otvori</strong>: datoteke se vraćaju u novu mapu pokraj."
+    ]
+   ],
+   [
     "Problematični nazivi",
     [
      "Pronalazi nazive koji stvaraju probleme, posebno na Windowsu i s drugim programima: predugačka putanja (260 znakova ili više), naziv koji završava točkom ili razmakom, znak koji nije dopušten na Windowsu, rezervirani naziv sustava Windows, prazna datoteka (0 bajtova, uz <strong>i prazne datoteke (0 bajtova)</strong>), poveznica koja ne pokazuje ni na što.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Istek",
+    [
+     "Pravilo kaže: u ovoj mapi datoteke starije od toliko dana idu u koš za smeće. Možeš ga ograničiti na neke ekstenzije. Računa se novije od datuma stvaranja i izmjene, pa tek preuzeta datoteka nikad ne istječe odmah.",
+     "<strong>Pogledaj što je isteklo</strong> prikazuje popis, a ti odlučuješ. S opcijom <strong>svaki dan sama</strong> pravilo se izvršava jednom dnevno dok je Master Organizer otvoren, i u području obavijesti; ako nađe više od 500 datoteka, staje i čeka tebe. Može se poništiti iz Dnevnika. Iz naredbenog retka: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Planiraj",
     [
      "Izvodi provjeru svaki dan u određeno vrijeme, čak i kad je program zatvoren. Odaberite <strong>Provjera</strong> (duplikati prema sadržaju, slične fotografije, oštećene datoteke (brza provjera), veličina mapa, analiza po ekstenziji), <strong>Mapa</strong> i vrijeme u <strong>svaki dan u</strong> (24-satni format HH:MM, prema zadanim postavkama 03:00), zatim <strong>Dodaj</strong>.",
@@ -683,6 +762,13 @@
       "Linux: korisnički systemd timer (ako je računalo bilo isključeno u planirano vrijeme, provjera počinje čim bude moguće). Bez systemd-a program to javlja i predlaže korištenje crona;",
       "macOS: korisnički launchd agent."
      ]
+    ]
+   ],
+   [
+    "Mjesečno izvješće",
+    [
+     "<strong>Napravi izvješće</strong> važe odabranu mapu i kaže što je poraslo u usporedbi s otprilike mjesec dana prije, koliko je mjesta ostalo na diskovima, koliko se može osloboditi i koje su datoteke najveće. Samo čita; <strong>Spremi u datoteku...</strong> ga čuva kao tekst.",
+     "Prvo izvješće služi kao usporedba za sljedeća. Da se radi samo, koristi Planiraj ili <code>organizer rapporto</code> i iza njega mapu."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Glazbena biblioteka",
+    [
+     "<strong>Provjeri pjesme</strong> ispisuje one kojima nedostaje izvođač, album, naslov, broj pjesme, godina ili naslovnica i kaže čime bi ih dopunio: drugim pjesmama u mapi, nazivima datoteka i, ako ostaviš kvačicu, MusicBrainzom i Cover Art Archiveom (primaju izvođača, album i tvoju IP adresu). <strong>Dopuni označene</strong> popunjava samo prazna polja.",
+     "<strong>Složi po izvođaču i albumu...</strong> pokazuje kamo bi pjesme išle i, ako kažeš da, premješta ih u mape Izvođač/Album. Sve se može poništiti iz Dnevnika."
+    ]
+   ],
+   [
     "Slike",
     [
      "Mijenja format i veličinu slika i uklanja skrivene podatke. Čita JPG, PNG, WebP, BMP, TIFF i GIF; zapisuje JPG, PNG i WebP. Datoteke HEIC zasad se ne mogu čitati.",
@@ -736,6 +829,13 @@
       "<strong>rezultat</strong>: <strong>nova datoteka pokraj originala</strong> ili <strong>zamijeni (original u Koš za smeće)</strong>."
      ],
      "Pritisnite <strong>Pregled</strong>, zatim <strong>Izvrši na označenima</strong>. Nova datoteka nikad ne preuzima naziv postojeće datoteke (postaje „naziv (2)”). Uz „zamijeni” original ide u koš za smeće tek nakon što je nova datoteka zapisana i provjerena. Animirane slike, 16-bitne slike, datoteke s više slika unutra i slike koje su već onakve kakve se traže preskaču se, s razlogom."
+    ]
+   ],
+   [
+    "Vodeni žig",
+    [
+     "Stavlja tekst ili logotip na fotografije i PDF-ove. Pritisni <strong>Ispiši datoteke</strong>, odaberi znak, kamo ide, koliko je proziran i koliko širok, zatim <strong>Probaj na prvoj</strong> da vidiš rezultat i <strong>Izvrši na označenima</strong> da ih napraviš sve.",
+     "Nove datoteke idu u podmapu „s vodenim žigom“. U tekstu možeš koristiti <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> i <code>{pagine}</code>. U nove fotografije ne prelaze lokacija i drugi skriveni podaci; u PDF-ovima tekst ostaje tekst."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Pretraživi PDF-ovi",
+    [
+     "Pretvara skenove u PDF-ove u kojima se tekst može tražiti i kopirati. <strong>Pregled</strong> kaže koliko stranica nema teksta; <strong>Učini označene pretraživima</strong> uz svaku stvara novu datoteku s nastavkom „_ocr“. Izgled stranica se ne mijenja, a izvornici ostaju. S opcijom <strong>i fotografije (JPG, PNG, TIFF)</strong> svaka fotografija dokumenta postaje PDF.",
+     "Tekst čita Tesseract na tvom računalu: dokumenti ne idu na mrežu. Trebaju Tesseract i, za PDF-ove, Ghostscript: ako nedostaju, odjeljak ih instalira. Odaberi <strong>Jezik dokumenata</strong>; prvi put se njegova datoteka preuzima s GitHuba."
+    ]
+   ],
+   [
     "Programi",
     [
      "Instalira programe koje koristite u jednom potezu, na primjer na tek postavljenom računalu. Popis napišete jednom: <strong>Otvori popis</strong> otvara datoteku popisa (i stvara je ako nedostaje), <strong>Učitaj ponovo</strong> ponovno je čita. Isprva je popis prazan.",
@@ -819,6 +926,51 @@
      "<strong>Traži</strong> filtrira po nazivu ili id-u, <strong>Samo s ažuriranjima</strong> skriva ostale. <strong>Ažuriraj označene</strong> ažurira odabrane; <strong>Ažuriraj sve</strong> ažurira sve što ima novu verziju. Na Windowsu se ažuriranje otvara u zasebnom prozoru. Na kraju se popis ponovno čita.",
      "<strong>Deinstaliraj označene</strong> uklanja s računala označene programe, i one bez ažuriranja, nakon pitanja s popisom. Na Windowsu se deinstalacija otvara u zasebnom prozoru i neki programi postavljaju svoja pitanja. Na Linuxu s apt-om najprije se radi proba na prazno, a pitanje kaže i koji bi još paketi otišli jer trebaju označene; pacman i Homebrew sami odbijaju ako je program potreban nekom drugom.",
      "Redak s novom verzijom, ali nesigurnim id-om (winget ga ponekad skraćuje) ne može se označiti: ažurira se samo gumbom <strong>Ažuriraj sve</strong>."
+    ]
+   ],
+   [
+    "Mreža",
+    [
+     "Gore se vidi koliko trenutno preuzimaš i šalješ, s grafikonom posljednje dvije minute. Ispod, za svaku mrežnu karticu: adrese, usmjerivač, DNS i promet od uključivanja računala. <strong>Povezani programi</strong> ispisuje koji programi imaju otvorene veze prema internetu i s kim.",
+     "<strong>Testiraj brzinu</strong> mjeri kašnjenje, preuzimanje i slanje putem speed.cloudflare.com. Počinje samo ako kažeš da i može potrošiti do 500 MB: pazi na mobilne podatke. Sve ostalo čita se s računala, bez izlaska na mrežu."
+    ]
+   ],
+   [
+    "Zdravlje diskova",
+    [
+     "<strong>Brza provjera</strong> pita diskove jesu li u redu. <strong>Potpuna provjera</strong> dodaje temperaturu, istrošenost, sate rada i pogreške, pa sustav traži dopuštenje administratora. Ako je disk u opasnosti, odmah kopiraj važne datoteke drugamo.",
+     "Na Linuxu i macOS-u treba smartmontools, koji odjeljak instalira. Neki USB diskovi ne kažu ništa o sebi. Iz naredbenog retka: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Privremene datoteke i predmemorija",
+    [
+     "<strong>Pogledaj koliko zauzimaju</strong> važe privremene datoteke, predmemoriju preglednika i sustava i za svaku kaže što se događa ako se ukloni. <strong>Očisti označene</strong> ih briše zauvijek, mimo koša za smeće. Svježe datoteke i one u upotrebi ostaju; dokumenti, lozinke, povijest i favoriti se ne diraju."
+    ]
+   ],
+   [
+    "Programi pri pokretanju",
+    [
+     "Ispisuje što se pokreće samo kad uključiš računalo i odakle se pokreće. <strong>Isključi označene</strong> to zaustavlja, <strong>Uključi označene</strong> to vraća: stavka ostaje, ništa se ne deinstalira. Stavke za sve korisnike može promijeniti samo administrator, u postavkama sustava."
+    ]
+   ],
+   [
+    "Zaključane datoteke",
+    [
+     "Kad sustav kaže da je datoteka u upotrebi, odaberi datoteku ili mapu i pritisni <strong>Tko ga koristi?</strong>: vidiš programe koji je drže otvorenom. <strong>Zamoli da se zatvori</strong> ih zatvara bez prisile. U Windowsima, ako imaju nespremljen rad, pitat će te sami; na Linuxu i macOS-u zatvaraju se odmah: prvo spremi. Sustavni se programi ne diraju."
+    ]
+   ],
+   [
+    "Selidba računala",
+    [
+     "Na starom računalu pritisni <strong>Spremi popis programa...</strong> i kopiraj datoteku na USB stick. Na novom pritisni <strong>Otvori popis...</strong>: programi koji nedostaju su označeni, <strong>Instaliraj označene</strong> ih sve instalira putem winget, Homebrew ili upravitelja paketa na Linuxu.",
+     "Programi instalirani ručno, koje upravitelj ne poznaje, ispisuju se zasebno. Popis vrijedi među računalima s istim upraviteljem; sadrži samo nazive i verzije, ne podatke programa."
+    ]
+   ],
+   [
+    "Kartica računala",
+    [
+     "Prikazuje sustav, procesor, memoriju, matičnu ploču, grafičku karticu i diskove. <strong>Kopiraj sve</strong> to stavlja u međuspremnik, spremno za lijepljenje kad tražiš pomoć. Naziv računala, serijski brojevi i adrese ostaju izvan."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (ili mapa postavljena u XDG_DATA_HOME)."
      ],
      "Privatnost: bez računa i bez telemetrije. Program se spaja na internet samo kad to zatražite: winget, apt, dnf, zypper, pacman ili Homebrew za instalaciju, preuzimanja FFmpeg-a i ab-av1 s GitHuba, i usluge odjeljka Mediji (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), koje primaju traženi naslov i vašu IP adresu. Sam od sebe, najviše jednom dnevno, čita broj najnovije verzije s web-stranice Master Organizera: stranica prima vašu IP adresu i verziju koju koristite. To se može isključiti u Postavkama.",
+     "Uvijek i samo na tvoj zahtjev na mrežu idu i test brzine (speed.cloudflare.com), datoteke jezika za pretražive PDF-ove (GitHub) i traženje godine i naslovnice u Glazbenoj biblioteci (MusicBrainz i Cover Art Archive): primaju tvoju IP adresu.",
      "Kad izađe nova verzija, u donjoj traci pojavljuje se gumb „Dostupna je verzija …”. Ako se ova instalacija zna sama ažurirati (instalacijski program ili jedna datoteka za Windows, AppImage, jedna datoteka za Linux, paket .deb, Arch ili .rpm, aplikacija za Mac), program pita „Preuzeti je i instalirati sada?”: uz „Da” preuzima datoteku s ove stranice, provjerava SHA-256 otisak i digitalni potpis (Ed25519, s javnim ključem upisanim u program) i, ako se nešto ne podudara, briše je i nikad je ne pokreće. Zatim instalira: instalacijski program za Windows sam se zatvara i ponovno otvara, jedna datoteka i AppImage se zamjenjuju, Linux paketi traže lozinku od sustava (pkexec), aplikacija za Mac zamjenjuje se u Aplikacijama. U Dockeru nema ažuriranja: preuzima se nova slika. Gdje nije predviđeno, prikazuje SHA-256 otisak i otvara stranicu za preuzimanje.",
      "Master Organizer je slobodan softver (GPL-3.0-or-later), pruža se kakav jest i bez jamstva. Čuvajte sigurnosnu kopiju važnih datoteka, provjerite pregled i koristite ga samo na datotekama kojima imate pravo upravljati."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Pokrenut s argumentima, Master Organizer radi bez prozora, s istim mogućnostima. Bez --applica samo prikazuje pregled i ništa ne dira; ono što se uklanja uvijek ide u koš za smeće; <kbd>Ctrl</kbd>+<kbd>C</kbd> zaustavlja posao i zadržava djelomični rezultat. --help navodi naredbe, --version prikazuje verziju, --json daje izlaz u JSON-u. Izlazni kodovi: 0 sve u redu, 1 pogreške tijekom posla, 2 pogrešna naredba.",
      "Naredbe: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Svaka naredba ima vlastiti --help. Naredba apri iza koje slijedi mapa umjesto toga otvara prozor, već na toj mapi.",
+     "Ostale naredbe: <code>rapporto</code> i iza njega mapa (koliko zauzima i što je poraslo), <code>scadenze</code> (datoteke koje su istekle prema tvojim pravilima; s --applica idu u koš za smeće), <code>dischi</code> (zdravlje diskova).",
      "Na Windowsu program piše u terminal iz kojeg ste ga pokrenuli."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): komprimira PDF-ove. winget, Homebrew, apt, dnf, zypper ili pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): koriste se za diskove i audio CD-ove."
      ],
+     "Pretraživi PDF-ovi koriste Tesseract (licenca Apache 2.0); Zdravlje diskova, na Linuxu i macOS-u, koristi smartmontools (GPL). Instaliraju se iz svojih odjeljaka, samo ako to zatražiš.",
      "Na macOS-u Homebrew je obavezan: ako nedostaje, program to javlja (instalira se s brew.sh). Na Linuxu instalacija traži lozinku pomoću pkexec. Popis s licencama nalazi se i u <strong>Informacije i licenca</strong>, pod <strong>Programi trećih strana i licence</strong>."
     ]
    ],

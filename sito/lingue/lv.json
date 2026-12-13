@@ -93,6 +93,58 @@
     "Cik vietas mapē aizņem katrs failu veids un kuri faili ir lielākie; eksportējams uz CSV."
    ],
    [
+    "Aizsargāta mape",
+    "Aizver mapi failā ar paroli (AES-256), arī ar paslēptiem nosaukumiem, un atkal to atver. Atveras arī ar 7-Zip."
+   ],
+   [
+    "Meklējami PDF",
+    "Nolasa tekstu no skenētiem dokumentiem un to fotoattēliem 27 valodās: jaunajā PDF varat meklēt un kopēt. Viss jūsu datorā."
+   ],
+   [
+    "Ūdenszīme",
+    "Teksts vai logotips uz daudziem fotoattēliem un PDF uzreiz: vieta, caurspīdīgums, pa diagonāli vai atkārtots. Oriģināli paliek tādi, kādi bija."
+   ],
+   [
+    "Mūzikas bibliotēka",
+    "Atrod dziesmas bez izpildītāja, albuma, gada vai vāciņa, tās papildina un ievieto mapēs Izpildītājs/Albums."
+   ],
+   [
+    "Derīgums",
+    "Noteikumi, piemēram, «mapē Lejupielādes pēc 90 dienām uz Atkritni». Vispirms tos apskatāt, vai arī tie darbojas paši katru dienu."
+   ],
+   [
+    "Mēneša pārskats",
+    "Cik vietas aizņemts, kas pieaudzis kopš pēdējās reizes un ko var atbrīvot, vienā lapā."
+   ],
+   [
+    "Tīkls",
+    "Cik pašlaik lejupielādējat un augšupielādējat, ar grafiku. Tīkla kartes, maršrutētājs, DNS, pieslēgtās programmas un ātruma tests."
+   ],
+   [
+    "Disku stāvoklis",
+    "Katra diska temperatūra, nolietojums, stundas un kļūdas, ar vērtējumu vienkāršiem vārdiem, pirms tas sabojājas."
+   ],
+   [
+    "Pagaidu faili un kešatmiņa",
+    "Cik vietas aizņem pagaidu faili un pārlūku kešatmiņas, un jūsu izvēlēto notīrīšana."
+   ],
+   [
+    "Startēšanas programmas",
+    "Kas startē pats kopā ar datoru: varat to izslēgt un atkal ieslēgt, neko neatinstalējot."
+   ],
+   [
+    "Bloķētie faili",
+    "Pasaka, kura programma tur atvērtu failu, ko nevar pārvietot, un lūdz to aizvērties."
+   ],
+   [
+    "Datora pārcelšana",
+    "Saglabā instalēto programmu sarakstu un visas kopā ievieto atpakaļ jaunajā datorā."
+   ],
+   [
+    "Datora kartīte",
+    "Procesors, atmiņa, videokarte, diski un sistēma vienā lapā, gatava kopēšanai, kad lūdzat palīdzību."
+   ],
+   [
     "Žurnāls",
     "Katra pārdēvēšana, pārvietošana un tagu maiņa tiek ierakstīta. Ar vienu klikšķi faili atgriežas tādi, kādi bija."
    ],
@@ -245,6 +297,15 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
+  "0.16.0": [
+   "Trīspadsmit jaunas sadaļas. Tīkls: cik pašlaik lejupielādējat un augšupielādējat, tīkla karšu dati, pieslēgtās programmas un ātruma tests.",
+   "Datora pārcelšana: saglabā programmu sarakstu un instalē tās no jauna jaunajā datorā. Startēšanas programmas: kas startē pats, izslēdzams un ieslēdzams.",
+   "Pagaidu faili un kešatmiņa, Disku stāvoklis, Bloķētie faili un Datora kartīte: dators jūsu kontrolē.",
+   "Meklējami PDF: nolasa tekstu no skenējumiem un fotoattēliem 27 valodās, jūsu datorā. Ūdenszīme: teksts vai logotips uz daudziem fotoattēliem un PDF uzreiz.",
+   "Aizsargāta mape: mape vienā failā ar paroli, šifrēta ar AES-256.",
+   "Mūzikas bibliotēka: papildina izpildītāju, albumu, gadu un vāciņu un sakārto dziesmas. Derīgums: veci faili uz Atkritni pēc jūsu noteikumiem.",
+   "Mēneša pārskats: cik vietas aizņemts, kas pieaudzis un ko var atbrīvot."
+  ],
   "0.15.2": [
    "Fedora, RHEL un openSUSE: cilnes Programmas un Instalētās programmas darbojas ar dnf un zypper.",
    "Linux: Master Organizer var paslēpties paziņojumu apgabalā (KDE, XFCE, Cinnamon; GNOME vajag paplašinājumu AppIndicator).",
@@ -402,6 +463,9 @@
      [
       "paziņojums par jaunu versiju: ne biežāk kā reizi dienā programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
+      "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi;",
+      "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
+      "sadaļa Mūzikas bibliotēka, ja atstājat ķeksi «meklēt gadu un vāciņu tīklā»: izpildītājs un albums kopā ar jūsu IP adresi nonāk pie MusicBrainz un Cover Art Archive (Internet Archive);",
       "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības."
      ]
     ]
@@ -603,6 +667,14 @@
     ]
    ],
    [
+    "Aizsargāta mape",
+    [
+     "Izvēlieties <strong>Mape</strong>, divreiz ierakstiet paroli (vismaz 8 rakstzīmes) un nospiediet <strong>Aizsargāt</strong>. Blakus rodas .zip fails, šifrēts ar AES-256 un pārlasīts, pirms jums pasaka, ka viss kārtībā. Ar <strong>slēpt arī failu nosaukumus</strong> tas, kas atrod failu, neredz pat to, kas tajā ir.",
+     "Parole netiek saglabāta nekur: ja to aizmirsīsiet, failus atgūt nevar. Sākotnējā mape paliek, kur bija, ja vien neizvēlaties to pārvietot uz Atkritni: kamēr Atkritne nav iztukšota, no tās to vēl var nolasīt.",
+     "Lai to atvērtu vēlreiz, izvēlieties <strong>Aizsargāts fails</strong>, ierakstiet paroli un nospiediet <strong>Atvērt vēlreiz</strong>: faili atgriežas jaunā mapē blakus."
+    ]
+   ],
+   [
     "Problemātiski nosaukumi",
     [
      "Atrod nosaukumus, kas rada problēmas, it īpaši Windows sistēmā un ar citām programmām: pārāk garš ceļš (260 rakstzīmes vai vairāk), nosaukums, kas beidzas ar punktu vai atstarpi, Windows sistēmā neatļauta rakstzīme, rezervēts Windows nosaukums, tukšs fails (0 baitu, ar <strong>arī tukšie faili (0 baitu)</strong>), saite, kas nenorāda uz neko.",
@@ -673,6 +745,13 @@
     ]
    ],
    [
+    "Derīgums",
+    [
+     "Noteikums saka: šajā mapē faili, kas vecāki par noteiktu dienu skaitu, iet uz Atkritni. To var ierobežot ar noteiktiem paplašinājumiem. Skaita jaunāko datumu no izveides un izmaiņu datuma, tāpēc tikko lejupielādēts fails nekad nenovecojas uzreiz.",
+     "<strong>Skatīt, kas novecojis</strong> parāda sarakstu, un lemjat jūs. Ar <strong>katru dienu pati</strong> noteikums darbojas reizi dienā, kamēr Master Organizer ir atvērts, arī paziņojumu apgabalā; ja atrod vairāk nekā 500 failu, apstājas un gaida jūs. Var atsaukt no Žurnāla. No komandrindas: <code>organizer scadenze</code>."
+    ]
+   ],
+   [
     "Plānot",
     [
      "Izpilda pārbaudi katru dienu noteiktā laikā, arī kad programma ir aizvērta. Izvēlieties <strong>Pārbaude</strong> (dublikāti pēc satura, līdzīgi foto, bojāti faili (ātrā pārbaude), mapju izmērs, analīze pēc paplašinājuma), <strong>Mape</strong> un laiku laukā <strong>katru dienu plkst.</strong> (24 stundu formāts HH:MM, pēc noklusējuma 03:00), tad <strong>Pievienot</strong>.",
@@ -683,6 +762,13 @@
       "Linux: lietotāja systemd taimeris (ja dators plānotajā laikā bija izslēgts, pārbaude sākas, tiklīdz iespējams). Bez systemd programma par to paziņo un iesaka izmantot cron;",
       "macOS: lietotāja launchd aģents."
      ]
+    ]
+   ],
+   [
+    "Mēneša pārskats",
+    [
+     "<strong>Izveidot pārskatu</strong> nosver izvēlēto mapi un pasaka, kas pieaudzis salīdzinājumā ar apmēram pirms mēneša, cik vietas palicis diskos, cik var atbrīvot un kuri ir lielākie faili. Tikai nolasa; <strong>Saglabāt failā...</strong> to saglabā kā tekstu.",
+     "Pirmais pārskats kalpo kā salīdzinājuma pamats nākamajiem. Lai tas notiktu pats, izmantojiet Plānot vai <code>organizer rapporto</code> un mapi."
     ]
    ],
    [
@@ -725,6 +811,13 @@
     ]
    ],
    [
+    "Mūzikas bibliotēka",
+    [
+     "<strong>Pārbaudīt dziesmas</strong> uzskaita tās, kurām trūkst izpildītāja, albuma, nosaukuma, ieraksta numura, gada vai vāciņa, un pasaka, ar ko tās papildinātu: citām mapes dziesmām, failu nosaukumiem un, ja atstājat ķeksi, MusicBrainz un Cover Art Archive (tie saņem izpildītāju, albumu un jūsu IP adresi). <strong>Papildināt atzīmētos</strong> aizpilda tikai tukšos laukus.",
+     "<strong>Sakārtot pēc izpildītāja un albuma...</strong> parāda, kur dziesmas nonāktu, un, ja sakāt jā, pārvieto tās mapēs Izpildītājs/Albums. Visu var atsaukt no Žurnāla."
+    ]
+   ],
+   [
     "Attēli",
     [
      "Maina attēlu formātu un izmēru un noņem slēptos datus. Nolasa JPG, PNG, WebP, BMP, TIFF un GIF; ieraksta JPG, PNG un WebP. HEIC failus pagaidām nevar nolasīt.",
@@ -736,6 +829,13 @@
       "<strong>rezultāts</strong>: <strong>jauns fails blakus oriģinālam</strong> vai <strong>aizvietot (oriģināls Atkritnē)</strong>."
      ],
      "Nospiediet <strong>Priekšskatījums</strong>, tad <strong>Izpildīt atzīmētajiem</strong>. Jaunais fails nekad nesaņem esoša faila nosaukumu (tas kļūst par „nosaukums (2)”). Ar „aizvietot” oriģināls nonāk Atkritnē tikai pēc tam, kad jaunais fails ir ierakstīts un pārbaudīts. Animēti attēli, 16 bitu attēli, faili ar vairākiem attēliem iekšā un attēli, kas jau atbilst prasītajam, tiek izlaisti, norādot iemeslu."
+    ]
+   ],
+   [
+    "Ūdenszīme",
+    [
+     "Uzliek tekstu vai logotipu uz fotoattēliem un PDF. Nospiediet <strong>Uzskaitīt failus</strong>, izvēlieties zīmi, kur to likt, cik tā caurspīdīga un cik plata, tad <strong>Izmēģināt uz pirmā</strong>, lai redzētu rezultātu, un <strong>Izpildīt atzīmētajiem</strong>, lai izdarītu visus.",
+     "Jaunie faili iet apakšmapē «ar ūdenszīmi». Tekstā varat izmantot <code>{data}</code>, <code>{nome}</code>, <code>{pagina}</code> un <code>{pagine}</code>. Jaunajos fotoattēlos neiekļūst atrašanās vieta un citi slēptie dati; PDF teksts paliek teksts."
     ]
    ],
    [
@@ -801,6 +901,13 @@
     ]
    ],
    [
+    "Meklējami PDF",
+    [
+     "Pārvērš skenējumus par PDF, kuros tekstu var meklēt un kopēt. <strong>Priekšskatījums</strong> pasaka, cik lapu nav teksta; <strong>Padarīt atzīmētos meklējamus</strong> blakus izveido jaunu failu, kura nosaukums beidzas ar «_ocr». Lapu izskats nemainās, oriģināli paliek. Ar <strong>arī fotoattēli (JPG, PNG, TIFF)</strong> katrs dokumenta fotoattēls kļūst par PDF.",
+     "Tekstu nolasa Tesseract jūsu datorā: dokumenti netiek sūtīti uz internetu. Vajag Tesseract un, PDF gadījumā, Ghostscript: ja to nav, sadaļa tos instalē. Izvēlieties <strong>Dokumentu valoda</strong>; pirmoreiz tās fails tiek lejupielādēts no GitHub."
+    ]
+   ],
+   [
     "Programmas",
     [
      "Instalē jūsu lietotās programmas vienā piegājienā, piemēram, tikko iestatītā datorā. Sarakstu uzrakstāt vienreiz: <strong>Atvērt sarakstu</strong> atver saraksta failu (un izveido to, ja tā nav), <strong>Pārlādēt</strong> to nolasa vēlreiz. Sākumā saraksts ir tukšs.",
@@ -819,6 +926,51 @@
      "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Windows sistēmā atjaunināšana atveras atsevišķā logā. Beigās saraksts tiek nolasīts vēlreiz.",
      "<strong>Atinstalēt atzīmētās</strong> noņem no datora atzīmētās programmas, arī tās, kurām nav atjauninājumu, pēc jautājuma ar to sarakstu. Windows sistēmā atinstalēšana atveras atsevišķā logā, un dažas programmas uzdod savus jautājumus. Linux sistēmā ar apt vispirms tiek veikts izmēģinājums, un jautājums pasaka arī, kuras citas pakotnes tiktu noņemtas, jo tām vajag atzīmētās; pacman un Homebrew paši atsakās, ja kādai citai programmai tās vajag.",
      "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>."
+    ]
+   ],
+   [
+    "Tīkls",
+    [
+     "Augšā: cik pašlaik lejupielādējat un augšupielādējat, ar pēdējo divu minūšu grafiku. Zemāk katrai tīkla kartei: adreses, maršrutētājs, DNS un datplūsma kopš datora ieslēgšanas. <strong>Pieslēgtās programmas</strong> uzskaita, kurām programmām ir atvērti savienojumi ar internetu un ar ko.",
+     "<strong>Pārbaudīt ātrumu</strong> izmēra aizkavi, lejupielādi un augšupielādi ar speed.cloudflare.com. Sākas tikai tad, ja sakāt jā, un var patērēt līdz 500 MB: uzmanīgi ar mobilajiem datiem. Viss pārējais tiek nolasīts no datora, neejot tīklā."
+    ]
+   ],
+   [
+    "Disku stāvoklis",
+    [
+     "<strong>Ātra pārbaude</strong> pajautā diskiem, vai tie ir veseli. <strong>Pilna pārbaude</strong> pievieno temperatūru, nolietojumu, stundas un kļūdas, un tāpēc sistēma prasa administratora atļauju. Ja diskam draud briesmas, nekavējoties nokopējiet svarīgos failus citur.",
+     "Linux un macOS vajag smartmontools, ko sadaļa instalē. Daži USB diski par sevi neko nepasaka. No komandrindas: <code>organizer dischi</code>."
+    ]
+   ],
+   [
+    "Pagaidu faili un kešatmiņa",
+    [
+     "<strong>Skatīt, cik aizņem</strong> nosver pagaidu failus, pārlūku un sistēmas kešatmiņas un katrai pasaka, kas notiek, to noņemot. <strong>Notīrīt atzīmētos</strong> dzēš tos uz visiem laikiem, neejot caur Atkritni. Jaunie un lietošanā esošie faili paliek; dokumenti, paroles, vēsture un grāmatzīmes netiek aiztikti."
+    ]
+   ],
+   [
+    "Startēšanas programmas",
+    [
+     "Uzskaita, kas startē pats, ieslēdzot datoru, un no kurienes. <strong>Izslēgt atzīmētos</strong> to aptur, <strong>Ieslēgt atzīmētos</strong> to atjauno: ieraksts paliek, nekas netiek atinstalēts. Visu lietotāju ierakstus var mainīt tikai administrators, sistēmas iestatījumos."
+    ]
+   ],
+   [
+    "Bloķētie faili",
+    [
+     "Kad sistēma saka, ka fails tiek lietots, izvēlieties failu vai mapi un nospiediet <strong>Kas to lieto?</strong>: redzēsiet programmas, kas to tur atvērtu. <strong>Lūgt aizvērties</strong> aizver tās bez spaidiem. Sistēmā Windows, ja tām ir nesaglabāts darbs, tās pašas pajautās; Linux un macOS tās aizveras uzreiz: vispirms saglabājiet. Sistēmas programmas netiek aiztiktas."
+    ]
+   ],
+   [
+    "Datora pārcelšana",
+    [
+     "Vecajā datorā nospiediet <strong>Saglabāt programmu sarakstu...</strong> un nokopējiet failu uz atmiņas karti. Jaunajā nospiediet <strong>Atvērt sarakstu...</strong>: trūkstošās programmas ir atzīmētas, <strong>Instalēt atzīmētos</strong> instalē tās visas ar winget, Homebrew vai Linux pakotņu pārvaldnieku.",
+     "Ar roku instalētās programmas, ko pakotņu pārvaldnieks nepazīst, tiek uzskaitītas atsevišķi. Saraksts der datoriem ar to pašu pakotņu pārvaldnieku; tajā ir tikai nosaukumi un versijas, nevis programmu dati."
+    ]
+   ],
+   [
+    "Datora kartīte",
+    [
+     "Parāda sistēmu, procesoru, atmiņu, pamatplati, videokarti un diskus. <strong>Kopēt visu</strong> to ievieto starpliktuvē, gatavu ielīmēšanai, kad lūdzat palīdzību. Datora nosaukums, sērijas numuri un adreses netiek iekļauti."
     ]
    ],
    [
@@ -867,6 +1019,7 @@
       "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
      ],
      "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, dnf, zypper, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, ne biežāk kā reizi dienā, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
+     "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi.",
      "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Ja šī instalācija prot atjaunināties pati (Windows instalētājs vai viens fails, AppImage, Linux viens fails, pakotne .deb, Arch vai .rpm, Mac lietotne), programma jautā „Lejupielādēt un instalēt tagad?”: ar „Jā” tā lejupielādē failu no šīs vietnes, pārbauda SHA-256 kontrolsummu un digitālo parakstu (Ed25519, ar programmā ierakstīto publisko atslēgu) un, ja kaut kas nesakrīt, izdzēš failu un nekad to neatver. Pēc tam instalē: Windows instalētājs pats aizveras un atkal atveras, viens fails un AppImage tiek aizstāti, Linux pakotnes prasa sistēmai paroli (pkexec), Mac lietotne tiek aizstāta mapē Applications. Docker iekšienē atjauninājuma nav: tiek lejupielādēts jaunais attēls. Kur tas nav paredzēts, tā parāda SHA-256 kontrolsummu un atver lejupielādes lapu.",
      "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."
     ]
@@ -881,6 +1034,7 @@
      ],
      "Palaists ar argumentiem, Master Organizer strādā bez loga, ar tām pašām funkcijām. Bez --applica tas tikai parāda priekšskatījumu un neko neaiztiek; noņemtais vienmēr nonāk Atkritnē; <kbd>Ctrl</kbd>+<kbd>C</kbd> aptur darbu un patur daļējo rezultātu. --help uzskaita komandas, --version parāda versiju, --json sniedz izvadi JSON formātā. Izejas kodi: 0 viss kārtībā, 1 kļūdas darba laikā, 2 nepareiza komanda.",
      "Komandas: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Katrai komandai ir savs --help. Komanda apri, aiz kuras norādīta mape, tā vietā atver logu, jau ar šo mapi.",
+     "Citas komandas: <code>rapporto</code> un mape (cik sver un kas pieaudzis), <code>scadenze</code> (novecojušie faili pēc jūsu noteikumiem; ar --applica tie iet uz Atkritni), <code>dischi</code> (disku stāvoklis).",
      "Windows sistēmā programma raksta terminālī, no kura tā palaista."
     ]
    ],
@@ -897,6 +1051,7 @@
       "Ghostscript (AGPL-3.0): saspiež PDF failus. winget, Homebrew, apt, dnf, zypper vai pacman;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): tiek izmantoti diskiem un audio CD."
      ],
+     "Meklējami PDF izmanto Tesseract (Apache 2.0 licence); Disku stāvoklis Linux un macOS izmanto smartmontools (GPL). Tos instalē no to sadaļām, tikai ja to lūdzat.",
      "macOS sistēmā Homebrew ir obligāts: ja tā nav, programma par to paziņo (to instalē no brew.sh). Linux sistēmā instalēšana prasa paroli ar pkexec. Saraksts ar licencēm ir arī sadaļā <strong>Informācija un licence</strong>, zem <strong>Trešo pušu programmas un licences</strong>."
     ]
    ],
