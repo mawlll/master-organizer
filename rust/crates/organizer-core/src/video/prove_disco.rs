@@ -750,3 +750,25 @@ fn dal_vero_blu_ray_convertito() {
     println!("3) film: {} {}", esito.status, String::from_utf8_lossy(&esito.stderr).lines().take(5).collect::<Vec<_>>().join(" | "));
     std::fs::remove_file(&meta).unwrap();
 }
+
+/// Dal vero, il giro intero della sezione: cerca nella cartella del disco `ORGANIZER_PROVA_DISCO`,
+/// prende le sole voci spuntate (il film) e le converte in `ORGANIZER_PROVA_ARRIVO` come MKV
+/// H.264 con la scheda video, qualita' alta.
+#[test]
+#[ignore = "serve un Blu-ray vero: ORGANIZER_PROVA_DISCO, ORGANIZER_PROVA_ARRIVO, ORG_FFMPEG"]
+fn dal_vero_film_intero() {
+    let v = crate::ambiente::variabile;
+    let (Some(disco), Some(arrivo), Some(ff)) = (v("ORGANIZER_PROVA_DISCO"), v("ORGANIZER_PROVA_ARRIVO"), v("ORG_FFMPEG")) else { return };
+    let ff = PathBuf::from(ff);
+    let probe = ff.with_file_name(if cfg!(windows) { "ffprobe.exe" } else { "ffprobe" });
+    let pr = Programmi { ffmpeg: ff, ffprobe: Some(probe), ..Default::default() };
+    let voci = disco::raggruppa(elenca(Path::new(&disco), true), &Ferma::nuovo());
+    for voce in &voci {
+        println!("{} {:>7.2} GB {}", if voce.extra { "[ ]" } else { "[x]" }, voce.byte as f64 / 1e9, crate::base::nome(&voce.file));
+    }
+    let scelti: Vec<PathBuf> = voci.into_iter().filter(|x| !x.extra).map(|x| x.file).collect();
+    let o = Opzioni { formato: Formato::MkvH264, qualita: 0, scheda: true, ..Opzioni::default() };
+    let r = converti_tutti(&pr, &scelti, Some(Path::new(&arrivo)), &o, false, &Ferma::nuovo(), &|_, _| {});
+    println!("fatti {:?} errori {:?} scheda {:?} ripieghi {}", r.fatti, r.errori, r.scheda, r.ripieghi);
+    assert!(r.errori.is_empty());
+}
