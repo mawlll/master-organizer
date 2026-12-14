@@ -211,14 +211,14 @@
       <p>Dva způsoby práce:</p>
       <ul><li><strong>upozornit mě a počkat na mé potvrzení</strong>: nové soubory se hromadí v tabulce a přesunete je sami pomocí <strong>Přesunout zaškrtnuté</strong>;</li><li><strong>přesouvá samo (lze vrátit zpět z Protokolu)</strong>: každý nový soubor se přesune bez ptaní. Při spuštění program žádá o potvrzení.</li></ul>
       <p><strong>Spustit / Zastavit</strong> zapíná a vypíná sledování. <strong>kontrolovat každých (s)</strong> je počet sekund mezi pohledy do složky (ve výchozím stavu 10). <strong>soubor beze změny po dobu (s)</strong> je počet sekund, po který se soubor nesmí změnit, aby se považoval za hotový (ve výchozím stavu 10); ve Windows navíc nesmí být otevřený pro zápis jiným programem. Lze sledovat více složek najednou: změňte sledovanou složku a stiskněte znovu; každá má své tlačítko <strong>Zastavit</strong>.</p>
-      <p>Co se vynechává: soubory, které tam byly už při zapnutí sledování, podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“. Vynechány jsou i prázdné soubory. U souborů identických s těmi v cíli při automatickém přesunu volíte předem v poli <strong>identické soubory</strong>; jinak se zeptá ve chvíli přesunu.</p>
+      <p>Jsou-li při zapnutí sledování ve složce už nějaké soubory, program se zeptá, co s nimi. Co se vynechává: podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“. Vynechány jsou i prázdné soubory. U souborů identických s těmi v cíli při automatickém přesunu volíte předem v poli <strong>identické soubory</strong>; jinak se zeptá ve chvíli přesunu.</p>
       <p>Sledování funguje jen tehdy, když je Master Organizer otevřený (i když používáte jinou sekci). Se zavřeným programem se nic neděje: pro kontroly se zavřeným programem je tu Naplánovat.</p>
       <h2 id="s17">Expirace</h2>
       <p>Pravidlo říká: v této složce soubory starší než tolik dnů jdou do Koše. Můžeš ho omezit na některé přípony. Počítá se novější z data vytvoření a změny, takže právě stažený soubor nikdy nepropadne hned.</p>
       <p><strong>Spustit hledání</strong> ukáže seznam a rozhodneš ty. S volbou <strong>každý den sama</strong> pravidlo běží jednou denně, dokud je Master Organizer otevřený, i v oznamovací oblasti; když najde víc než 500 souborů, zastaví se a počká na tebe. Lze vrátit zpět z Protokolu. Z příkazového řádku: <code>organizer scadenze</code>.</p>
       <h2 id="s18">Naplánovat</h2>
       <p>Spustí kontrolu každý den v pevný čas, i se zavřeným programem. Zvolte <strong>Kontrola</strong> (duplikáty podle obsahu, podobné fotky, poškozené soubory (rychlá kontrola), velikost složek, analýza podle přípony), <strong>Složka</strong> a čas v <strong>každý den v</strong> (24hodinový formát HH:MM, ve výchozím stavu 03:00), potom <strong>Přidat</strong>.</p>
-      <p>Plánovaná kontrola vytvoří jen náhled: nikdy nic nemaže ani nepřesouvá. <strong>Zobrazit poslední výsledek</strong> ukáže, co našla minule; chcete-li jednat, otevřete příslušnou sekci a potvrďte to sami. <strong>Provést teď</strong> spustí kontrolu hned, <strong>Odebrat</strong> ji smaže.</p>
+      <p>Běžně plánovaná kontrola vytvoří jen náhled. U „duplicit podle obsahu“ můžete v poli <strong>akce</strong> zvolit, aby s přesnými duplikáty nakládala sama: „do Koše“, „přesunout do složky“ nebo „trvale smazat“. Potvrdíte to jednou, při přidání; z každé skupiny zůstane nejstarší soubor. <strong>Zobrazit poslední výsledek</strong> ukáže, co našla minule; chcete-li jednat, otevřete příslušnou sekci a potvrďte to sami. <strong>Provést teď</strong> spustí kontrolu hned, <strong>Odebrat</strong> ji smaže.</p>
       <p>Kde je plán zaregistrovaný:</p>
       <ul><li>Windows: Plánovač úloh, ve složce Organizer;</li><li>Linux: uživatelský časovač systemd (pokud byl počítač v plánovaný čas vypnutý, kontrola se spustí co nejdříve). Bez systemd to program řekne a navrhne použít cron;</li><li>macOS: uživatelský agent launchd.</li></ul>
       <h2 id="s19">Měsíční zpráva</h2>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.19.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
+  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
     <p>Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.</p>
     <p><a href="/cs/docs.html">Dokumentace</a> · <a href="/cs/privacy.html">Soukromí a cookies</a> · <a href="/cs/legal.html">Právní upozornění</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -211,14 +211,14 @@
       <p>Kaks töötamise viisi:</p>
       <ul><li><strong>teavita mind ja oota minu kinnitust</strong>: uued failid kogunevad tabelisse ja sina teisaldad need ise nupuga <strong>Teisalda märgitud</strong>;</li><li><strong>teisaldab ise (võib Logist tagasi võtta)</strong>: iga uus fail teisaldatakse küsimata. Käivitamisel küsib programm kinnitust.</li></ul>
       <p><strong>Käivita / Peata</strong> lülitab jälgimise sisse ja välja. <strong>kontrolli iga (s)</strong> on see, mitu sekundit möödub kausta vaatamiste vahel (vaikimisi 10). <strong>fail muutumatu vähemalt (s)</strong> on see, mitu sekundit peab fail muutumatuna püsima, enne kui seda loetakse valmis olevaks (vaikimisi 10); Windowsis ei tohi see olla ka mõne teise programmi poolt kirjutamiseks avatud. Korraga saab jälgida mitut kausta: muutke jälgitavat kausta ja vajutage uuesti; igaühel on oma nupp <strong>Peata</strong>.</p>
-      <p>Mis jäetakse välja: failid, mis olid juba olemas, kui jälgimise sisse lülitasid, alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”. Välja jäävad ka tühjad failid. Sihtkohas olevatega identsete failide puhul valite automaatsel teisaldamisel ette väljal <strong>identsed failid</strong>; muidu küsitakse sel hetkel.</p>
+      <p>Kui jälgimise sisselülitamisel on kaustas juba faile, küsib programm, mida nendega teha. Mis jäetakse välja: alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”. Välja jäävad ka tühjad failid. Sihtkohas olevatega identsete failide puhul valite automaatsel teisaldamisel ette väljal <strong>identsed failid</strong>; muidu küsitakse sel hetkel.</p>
       <p>Jälgimine töötab ainult siis, kui Master Organizer on avatud (ka siis, kui kasutad mõnda teist jaotist). Kui programm on suletud, ei juhtu midagi: kontrollideks suletud programmiga on olemas Ajasta.</p>
       <h2 id="s17">Aegumine</h2>
       <p>Reegel ütleb: selles kaustas lähevad teatud arvust päevadest vanemad failid Prügikasti. Võid selle piirata teatud laienditega. Loeb loomise ja muutmise hilisem kuupäev, nii et äsja alla laaditud fail ei aegu kunagi kohe.</p>
       <p><strong>Alusta otsingut</strong> näitab loendit ja otsustad sina. Valikuga <strong>iga päev ise</strong> töötab reegel kord päevas, kuni Master Organizer on avatud, ka teavitusalas; kui see leiab üle 500 faili, peatub ja ootab sind. Saab Logist tagasi võtta. Käsureal: <code>organizer scadenze</code>.</p>
       <h2 id="s18">Ajasta</h2>
       <p>Käivitab kontrolli iga päev kindlal kellaajal, ka siis, kui programm on suletud. Vali <strong>Kontroll</strong> (duplikaadid sisu järgi, sarnased fotod, katkised failid (kiire kontroll), kaustade suurus, analüüs laiendi järgi), <strong>Kaust</strong> ja kellaaeg väljal <strong>iga päev kell</strong> (24 tunni vorming HH:MM, vaikimisi 03:00), seejärel <strong>Lisa</strong>.</p>
-      <p>Ajastus teeb ainult eelvaate: see ei kustuta ega teisalda kunagi midagi. <strong>Vaata viimast tulemust</strong> näitab, mida see eelmisel korral leidis; tegutsemiseks ava vastav jaotis ja kinnita ise. <strong>Käivita kohe</strong> alustab kontrolli kohe, <strong>Eemalda</strong> kustutab selle.</p>
+      <p>Tavaliselt teeb ajastus ainult eelvaate. Valiku „duplikaadid sisu järgi” puhul saad väljal <strong>toiming</strong> lasta tal täpsete duplikaatidega ise tegutseda: „Prügikasti”, „teisalda kausta” või „kustuta jäädavalt”. Kinnitad üks kord, ajastuse lisamisel; igast rühmast jääb alles vanim fail. <strong>Vaata viimast tulemust</strong> näitab, mida see eelmisel korral leidis; tegutsemiseks ava vastav jaotis ja kinnita ise. <strong>Käivita kohe</strong> alustab kontrolli kohe, <strong>Eemalda</strong> kustutab selle.</p>
       <p>Kuhu ajastus registreeritakse:</p>
       <ul><li>Windows: Tööajastur, kaustas Organizer;</li><li>Linux: kasutaja systemd taimer (kui arvuti oli ajastatud ajal välja lülitatud, alustab kontroll esimesel võimalusel). Ilma systemd-ta ütleb programm seda ja soovitab kasutada cron-i;</li><li>macOS: kasutaja launchd agent.</li></ul>
       <h2 id="s19">Kuuaruanne</h2>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.19.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
+  <div class="giro">Master Organizer 0.20.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
     <p>Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.</p>
     <p><a href="/et/docs.html">Dokumentatsioon</a> · <a href="/et/privacy.html">Privaatsus ja küpsised</a> · <a href="/et/legal.html">Õiguslik teave</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

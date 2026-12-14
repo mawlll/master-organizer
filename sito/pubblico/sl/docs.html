@@ -211,14 +211,14 @@
       <p>Dva načina dela:</p>
       <ul><li><strong>obvesti me in počakaj na moj ok</strong>: nove datoteke se nabirajo v tabeli in jih premaknete sami s <strong>Premakni označene</strong>;</li><li><strong>premakne samo (razveljavi se iz Dnevnika)</strong>: vsaka nova datoteka se premakne brez vprašanja. Ob zagonu program prosi za potrditev.</li></ul>
       <p><strong>Zaženi / Ustavi</strong> vklopi in izklopi spremljanje. <strong>preverjaj vsakih (s)</strong> je, koliko sekund mine med pogledi v mapo (privzeto 10). <strong>datoteka nespremenjena že (s)</strong> je, koliko sekund mora datoteka ostati nespremenjena, preden šteje za dokončano (privzeto 10); v Windows je tudi ne sme imeti odprte za pisanje drug program. Hkrati lahko spremljate več map: zamenjajte spremljano mapo in znova pritisnite; vsaka ima svoj gumb <strong>Ustavi</strong>.</p>
-      <p>Kaj je izpuščeno: datoteke, ki so bile tam že ob vklopu spremljanja, podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“. Izpuščene so tudi prazne datoteke. Za datoteke, enake tistim na cilju, pri samodejnem premikanju izberete vnaprej v <strong>enake datoteke</strong>; sicer vpraša takrat.</p>
+      <p>Če so ob vklopu spremljanja v mapi že datoteke, program vpraša, kaj z njimi. Kaj je izpuščeno: podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“. Izpuščene so tudi prazne datoteke. Za datoteke, enake tistim na cilju, pri samodejnem premikanju izberete vnaprej v <strong>enake datoteke</strong>; sicer vpraša takrat.</p>
       <p>Spremljanje deluje samo, ko je Master Organizer odprt (tudi če uporabljate drug razdelek). Ko je program zaprt, se nič ne zgodi: za preverjanja pri zaprtem programu je Načrtuj.</p>
       <h2 id="s17">Zapadlost</h2>
       <p>Pravilo pravi: v tej mapi gredo datoteke, starejše od toliko dni, v Koš. Omejiš ga lahko na nekatere končnice. Šteje novejši od datuma ustvarjanja in spremembe, zato pravkar prenesena datoteka nikoli ne zapade takoj.</p>
       <p><strong>Začni iskanje</strong> pokaže seznam, odločiš pa ti. Z možnostjo <strong>vsak dan samo</strong> se pravilo izvede enkrat na dan, dokler je Master Organizer odprt, tudi v obvestilnem območju; če najde več kot 500 datotek, se ustavi in počaka nate. Lahko se razveljavi iz Dnevnika. Iz ukazne vrstice: <code>organizer scadenze</code>.</p>
       <h2 id="s18">Načrtuj</h2>
       <p>Vsak dan ob določeni uri izvede preverjanje, tudi ko je program zaprt. Izberite <strong>Preverjanje</strong> (dvojniki po vsebini, podobne fotografije, pokvarjene datoteke (hitro preverjanje), velikost map, analiza po končnici), <strong>Mapa</strong> in uro v <strong>vsak dan ob</strong> (24-urna oblika HH:MM, privzeto 03:00), nato <strong>Dodaj</strong>.</p>
-      <p>Načrtovano opravilo naredi samo predogled: nikoli ničesar ne izbriše ali premakne. <strong>Poglej zadnji rezultat</strong> pokaže, kaj je našlo zadnjič; za ukrepanje odprite ustrezni razdelek in potrdite sami. <strong>Izvedi zdaj</strong> takoj zažene preverjanje, <strong>Odstrani</strong> ga izbriše.</p>
+      <p>Načrtovano opravilo običajno naredi samo predogled. Pri „dvojnikih po vsebini“ lahko v polju <strong>dejanje</strong> izberete, da samo ukrepa z natančnimi dvojniki: „v Koš“, „premakni v mapo“ ali „trajno izbriši“. Potrdite enkrat, ob dodajanju; iz vsake skupine ostane najstarejša datoteka. <strong>Poglej zadnji rezultat</strong> pokaže, kaj je našlo zadnjič; za ukrepanje odprite ustrezni razdelek in potrdite sami. <strong>Izvedi zdaj</strong> takoj zažene preverjanje, <strong>Odstrani</strong> ga izbriše.</p>
       <p>Kje je načrtovano opravilo zapisano:</p>
       <ul><li>Windows: Razporejevalnik opravil, v mapi Organizer;</li><li>Linux: uporabniški časovnik systemd (če je bil računalnik ob načrtovani uri izklopljen, se preverjanje začne čim prej). Brez systemd program to sporoči in predlaga uporabo cron;</li><li>macOS: uporabniški agent launchd.</li></ul>
       <h2 id="s19">Mesečno poročilo</h2>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.19.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
+  <div class="giro">Master Organizer 0.20.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
     <p>Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.</p>
     <p><a href="/sl/docs.html">Dokumentacija</a> · <a href="/sl/privacy.html">Zasebnost in piškotki</a> · <a href="/sl/legal.html">Pravno obvestilo</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

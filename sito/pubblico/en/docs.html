@@ -211,14 +211,14 @@
       <p>Two ways of working:</p>
       <ul><li><strong>alert me and wait for my ok</strong>: new files pile up in the table and you move them yourself with <strong>Move checked</strong>;</li><li><strong>moves by itself (undo from the Log)</strong>: every new file is moved without asking. When starting, the program asks for confirmation.</li></ul>
       <p><strong>Start / Stop</strong> turns watching on and off. <strong>check every (s)</strong> is how many seconds pass between looks at the folder (10 by default). <strong>file idle for (s)</strong> is how many seconds a file must stay unchanged before it counts as finished (10 by default); on Windows it must also not be open for writing by another program. Several folders can be watched at once: change the folder to watch and press again; each one has its own <strong>Stop</strong> button.</p>
-      <p>What is left out: files already there when you turn watching on, subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”. Empty files are left out too. For files identical to ones already in the destination, when it moves by itself you choose beforehand in <strong>identical files</strong>; otherwise it asks at that moment.</p>
+      <p>If the folder already contains files when you turn watching on, the program asks what to do with them. What is left out: subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”. Empty files are left out too. For files identical to ones already in the destination, when it moves by itself you choose beforehand in <strong>identical files</strong>; otherwise it asks at that moment.</p>
       <p>Watching only works while Master Organizer is open (even if you are using another section). With the program closed nothing happens: for checks with the program closed there is Schedule.</p>
       <h2 id="s17">Expiry rules</h2>
       <p>A rule says: in this folder, files older than so many days go to the Recycle Bin. You can limit it to certain extensions. The more recent of the creation and modification dates counts, so a file you have just downloaded never expires right away.</p>
       <p><strong>Start search</strong> shows the list and you decide. With <strong>every day by itself</strong> the rule runs once a day while Master Organizer is open, also in the notification area; if it finds more than 500 files it stops and waits for you. It can be undone from the Log. From the command line: <code>organizer scadenze</code>.</p>
       <h2 id="s18">Schedule</h2>
       <p>Runs a check every day at a fixed time, even with the program closed. Choose the <strong>Check</strong> (duplicates by content, similar photos, broken files (quick check), size of the folders, analysis by extension), the <strong>Folder</strong> and the time in <strong>every day at</strong> (24-hour HH:MM format, 03:00 by default), then <strong>Add</strong>.</p>
-      <p>A schedule only produces a preview: it never deletes or moves anything. <strong>See the last result</strong> shows what it found last time; to act, open the matching section and confirm yourself. <strong>Run now</strong> starts the check right away, <strong>Remove</strong> deletes it.</p>
+      <p>By default a schedule only produces a preview. With “duplicates by content” you can choose in <strong>action</strong> to have it act on exact duplicates by itself: “send to Recycle Bin”, “move to folder” or “delete permanently”. You confirm once, when you add the schedule; the oldest file of each group stays. <strong>See the last result</strong> shows what it found last time; to act, open the matching section and confirm yourself. <strong>Run now</strong> starts the check right away, <strong>Remove</strong> deletes it.</p>
       <p>Where the schedule is registered:</p>
       <ul><li>Windows: Task Scheduler, in the Organizer folder;</li><li>Linux: a user systemd timer (if the computer was off at the scheduled time, the check starts as soon as possible). Without systemd the program says so and suggests using cron;</li><li>macOS: a user launchd agent.</li></ul>
       <h2 id="s19">Monthly report</h2>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.19.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
