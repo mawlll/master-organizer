@@ -290,7 +290,7 @@
    "Mesečno poročilo: Na eni strani: koliko prostora je zasedenega, kaj je zraslo od zadnjič in kaj je mogoče sprostiti.",
    "Opazuj: Opazuje mapo in sam razvrsti nove datoteke, ki prispejo, po pravilih, ki jih izbereš.",
    "Zapadlost: Pravila, kot so „v Prenosih, po 90 dneh, v Koš“. Najprej pogledaš, kaj je zapadlo, ali pa se izvajajo same vsak dan.",
-   "Načrtuj: Vsak dan ob uri, ki jo izbereš, zažene preverjanje, tudi ko je program zaprt. Pokaže, kaj je našel, datotek ne spreminja.",
+   "Načrtuj: Vsak dan ob uri, ki jo izbereš, zažene preverjanje, tudi ko je program zaprt. Pokaže, kaj je našel; datotek se dotakne le, če za dvojnike izberete dejanje.",
    "Mediji: Razvrsti filme, serije, glasbo in knjige v mape medijskih strežnikov, pri čemer prebere ime datoteke in .nfo.",
    "Oznake: Zapiše oznake več datotek hkrati: glasba in zvočne knjige (naslov, izvajalec, album, naslovnica) ter podatki PDF in EPUB.",
    "Slike: Spremeni obliko in velikost slik ter odstrani skrite podatke, kot je lokacija GPS. Izberi, ali shraniš zraven ali zamenjaš.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.20.0": [
+   "Načrtuj: lahko samo ukrepa z natančnimi dvojniki (koš, premik v mapo ali trajni izbris), po potrditvi ob ustvarjanju opravila.",
+   "Spremljaj: ob vklopu vpraša, kaj z datotekami, ki so že tam."
+  ],
   "0.19.0": [
    "Video: izbirate zvočne sledi in podnapise (ITA 7.1, ENG 5.1…); izvirni zvok ostane tudi v H.264 in H.265, ko zapis to dopušča; HDR v SDR; serije z diska se oštevilčijo S01E01.",
    "Med delom se vidi, koliko še manjka, na koncu pa lahko računalnik sam preide v spanje ali se izklopi, z minuto za preklic.",
@@ -783,7 +787,7 @@
       "<strong>premakne samo (razveljavi se iz Dnevnika)</strong>: vsaka nova datoteka se premakne brez vprašanja. Ob zagonu program prosi za potrditev."
      ],
      "<strong>Zaženi / Ustavi</strong> vklopi in izklopi spremljanje. <strong>preverjaj vsakih (s)</strong> je, koliko sekund mine med pogledi v mapo (privzeto 10). <strong>datoteka nespremenjena že (s)</strong> je, koliko sekund mora datoteka ostati nespremenjena, preden šteje za dokončano (privzeto 10); v Windows je tudi ne sme imeti odprte za pisanje drug program. Hkrati lahko spremljate več map: zamenjajte spremljano mapo in znova pritisnite; vsaka ima svoj gumb <strong>Ustavi</strong>.",
-     "Kaj je izpuščeno: datoteke, ki so bile tam že ob vklopu spremljanja, podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“. Izpuščene so tudi prazne datoteke. Za datoteke, enake tistim na cilju, pri samodejnem premikanju izberete vnaprej v <strong>enake datoteke</strong>; sicer vpraša takrat.",
+     "Če so ob vklopu spremljanja v mapi že datoteke, program vpraša, kaj z njimi. Kaj je izpuščeno: podmape, prenosi v teku (.part, .crdownload, .tmp in podobne), datoteke, ki se začnejo z „~$“ ali s piko, povezave in v Windows skrite ali sistemske datoteke. Največ 50 datotek na krog. Če je ime že zasedeno, datoteka prispe kot „ime (2)“. Izpuščene so tudi prazne datoteke. Za datoteke, enake tistim na cilju, pri samodejnem premikanju izberete vnaprej v <strong>enake datoteke</strong>; sicer vpraša takrat.",
      "Spremljanje deluje samo, ko je Master Organizer odprt (tudi če uporabljate drug razdelek). Ko je program zaprt, se nič ne zgodi: za preverjanja pri zaprtem programu je Načrtuj."
     ]
    ],
@@ -798,7 +802,7 @@
     "Načrtuj",
     [
      "Vsak dan ob določeni uri izvede preverjanje, tudi ko je program zaprt. Izberite <strong>Preverjanje</strong> (dvojniki po vsebini, podobne fotografije, pokvarjene datoteke (hitro preverjanje), velikost map, analiza po končnici), <strong>Mapa</strong> in uro v <strong>vsak dan ob</strong> (24-urna oblika HH:MM, privzeto 03:00), nato <strong>Dodaj</strong>.",
-     "Načrtovano opravilo naredi samo predogled: nikoli ničesar ne izbriše ali premakne. <strong>Poglej zadnji rezultat</strong> pokaže, kaj je našlo zadnjič; za ukrepanje odprite ustrezni razdelek in potrdite sami. <strong>Izvedi zdaj</strong> takoj zažene preverjanje, <strong>Odstrani</strong> ga izbriše.",
+     "Načrtovano opravilo običajno naredi samo predogled. Pri „dvojnikih po vsebini“ lahko v polju <strong>dejanje</strong> izberete, da samo ukrepa z natančnimi dvojniki: „v Koš“, „premakni v mapo“ ali „trajno izbriši“. Potrdite enkrat, ob dodajanju; iz vsake skupine ostane najstarejša datoteka. <strong>Poglej zadnji rezultat</strong> pokaže, kaj je našlo zadnjič; za ukrepanje odprite ustrezni razdelek in potrdite sami. <strong>Izvedi zdaj</strong> takoj zažene preverjanje, <strong>Odstrani</strong> ga izbriše.",
      "Kje je načrtovano opravilo zapisano:",
      [
       "Windows: Razporejevalnik opravil, v mapi Organizer;",

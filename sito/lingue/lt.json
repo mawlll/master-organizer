@@ -290,7 +290,7 @@
    "Mėnesio ataskaita: Viename puslapyje: kiek vietos užimta, kas išaugo nuo praėjusio karto ir ką galima atlaisvinti.",
    "Stebėti: Stebi aplanką ir pats išrūšiuoja atkeliaujančius naujus failus pagal tavo pasirinktas taisykles.",
    "Galiojimas: Taisyklės, pavyzdžiui, „aplanke Atsisiuntimai po 90 dienų į Šiukšlinę“. Pirmiausia pažiūrite, kas pasenę, arba jos vykdomos pačios kasdien.",
-   "Planuoti: Kasdien tavo pasirinktu laiku paleidžia patikrą, net kai programa uždaryta. Parodo, ką rado, failų neliečia.",
+   "Planuoti: Kasdien tavo pasirinktu laiku paleidžia patikrą, net kai programa uždaryta. Parodo, ką rado; failus liečia tik tada, jei dublikatams pasirenki veiksmą.",
    "Medija: Sutvarko filmus, serialus, muziką ir knygas į medijos serverių aplankus, skaitydama failo pavadinimą ir .nfo.",
    "Žymos: Rašo daugelio failų žymas iš karto: muzikos ir garsinių knygų (pavadinimas, atlikėjas, albumas, viršelis) bei PDF ir EPUB duomenis.",
    "Paveikslėliai: Keičia vaizdų formatą ir dydį ir pašalina paslėptus duomenis, pvz., GPS vietą. Pasirink, ar išsaugoti šalia, ar pakeisti.",
@@ -316,6 +316,10 @@
   "don_copiato": "Nukopijuota"
  },
  "novita": {
+  "0.20.0": [
+   "Planuoti: gali pats tvarkyti tikslius dublikatus (šiukšlinė, perkėlimas į aplanką arba galutinis ištrynimas) po patvirtinimo, duodamo kuriant planą.",
+   "Stebėti: įjungiant paklausia, ką daryti su jau esančiais failais."
+  ],
   "0.19.0": [
    "Vaizdo įrašai: pasirenkami garso takeliai ir subtitrai (ITA 7.1, ENG 5.1…); originalus garsas išlieka ir H.264 bei H.265, kai formatas leidžia; HDR į SDR; serialai iš disko numeruojami S01E01.",
    "Dirbant matyti, kiek liko, o pabaigoje kompiuteris gali pats užmigti arba išsijungti, atšaukti duodama minutė.",
@@ -783,7 +787,7 @@
       "<strong>perkelia pats (atšaukiama per Žurnalą)</strong>: kiekvienas naujas failas perkeliamas neklausiant. Paleidžiant programa prašo patvirtinimo."
      ],
      "<strong>Paleisti / Stabdyti</strong> įjungia ir išjungia stebėjimą. <strong>tikrinti kas (s)</strong> – kiek sekundžių praeina tarp aplanko patikrinimų (numatytai 10). <strong>failas nesikeičia nuo (s)</strong> – kiek sekundžių failas turi likti nepakitęs, kad būtų laikomas baigtu (numatytai 10); Windows sistemoje jis taip pat neturi būti atidarytas rašymui kitoje programoje. Vienu metu galima stebėti kelis aplankus: pakeiskite stebimą aplanką ir paspauskite dar kartą; kiekvienas turi savo mygtuką <strong>Stabdyti</strong>.",
-     "Kas praleidžiama: failai, kurie jau buvo įjungiant stebėjimą, poaplankiai, vykstantys atsisiuntimai (.part, .crdownload, .tmp ir panašūs), failai, prasidedantys „~$“ arba tašku, nuorodos ir, Windows sistemoje, paslėpti ar sisteminiai failai. Daugiausia 50 failų per kartą. Jei pavadinimas jau užimtas, failas atkeliauja kaip „pavadinimas (2)“. Tušti failai taip pat praleidžiami. Dėl failų, identiškų esantiems paskirties vietoje, automatinio perkėlimo atveju pasirenkate iš anksto lauke <strong>identiški failai</strong>; kitaip paklausiama tuo metu.",
+     "Jei įjungiant stebėjimą aplanke jau yra failų, programa paklausia, ką su jais daryti. Kas praleidžiama: poaplankiai, vykstantys atsisiuntimai (.part, .crdownload, .tmp ir panašūs), failai, prasidedantys „~$“ arba tašku, nuorodos ir, Windows sistemoje, paslėpti ar sisteminiai failai. Daugiausia 50 failų per kartą. Jei pavadinimas jau užimtas, failas atkeliauja kaip „pavadinimas (2)“. Tušti failai taip pat praleidžiami. Dėl failų, identiškų esantiems paskirties vietoje, automatinio perkėlimo atveju pasirenkate iš anksto lauke <strong>identiški failai</strong>; kitaip paklausiama tuo metu.",
      "Stebėjimas veikia tik tol, kol Master Organizer atidaryta (net jei naudojatės kitu skyriumi). Kai programa uždaryta, nieko nevyksta: patikroms uždarius programą yra Planuoti."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planuoti",
     [
      "Kiekvieną dieną nustatytu laiku atlieka patikrą, net kai programa uždaryta. Pasirinkite <strong>Tikrinimas</strong> (dublikatai pagal turinį, panašios nuotraukos, sugadinti failai (greita patikra), aplankų dydis, analizė pagal plėtinį), <strong>Aplankas</strong> ir laiką lauke <strong>kasdien</strong> (24 valandų formatas HH:MM, numatytai 03:00), tada <strong>Pridėti</strong>.",
-     "Planas pateikia tik peržiūrą: jis niekada nieko netrina ir neperkelia. <strong>Rodyti paskutinį rezultatą</strong> parodo, ką rado paskutinį kartą; norėdami veikti, atidarykite atitinkamą skyrių ir patvirtinkite patys. <strong>Vykdyti dabar</strong> paleidžia patikrą iš karto, <strong>Pašalinti</strong> ją ištrina.",
+     "Paprastai planas pateikia tik peržiūrą. Su „dublikatais pagal turinį“ lauke <strong>veiksmas</strong> galima pasirinkti, kad jis pats tvarkytų tikslius dublikatus: „į Šiukšlinę“, „perkelti į aplanką“ arba „ištrinti visam laikui“. Patvirtinate vieną kartą, pridėdami planą; iš kiekvienos grupės lieka seniausias failas. <strong>Rodyti paskutinį rezultatą</strong> parodo, ką rado paskutinį kartą; norėdami veikti, atidarykite atitinkamą skyrių ir patvirtinkite patys. <strong>Vykdyti dabar</strong> paleidžia patikrą iš karto, <strong>Pašalinti</strong> ją ištrina.",
      "Kur užregistruojamas planas:",
      [
       "Windows: Užduočių planuoklė, aplanke Organizer;",

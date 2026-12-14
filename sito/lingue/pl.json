@@ -290,7 +290,7 @@
    "Raport miesięczny: Na jednej stronie: ile miejsca zajęto, co urosło od ostatniego razu i co można zwolnić.",
    "Obserwuj: Pilnuje folderu i sam sortuje nowe pliki, które się pojawiają, według wybranych przez ciebie reguł.",
    "Wygasanie: Reguły typu „w Pobranych, po 90 dniach, do Kosza”. Najpierw sprawdzasz, co wygasło, albo działają same codziennie.",
-   "Zaplanuj: Uruchamia kontrolę codziennie o wybranej godzinie, nawet przy zamkniętym programie. Pokazuje, co znalazł, nie rusza plików.",
+   "Zaplanuj: Uruchamia kontrolę codziennie o wybranej godzinie, nawet przy zamkniętym programie. Pokazuje, co znalazł; rusza pliki tylko, gdy dla duplikatów wybierzesz działanie.",
    "Media: Porządkuje filmy, seriale, muzykę i książki w folderach serwerów multimedialnych, odczytując nazwę pliku i .nfo.",
    "Tag: Zapisuje tagi wielu plików naraz: muzyki i audiobooków (tytuł, wykonawca, album, okładka) oraz dane PDF i EPUB.",
    "Obrazy: Zmienia format i rozmiar obrazów oraz usuwa ukryte dane, np. lokalizację GPS. Wybierz, czy zapisać obok, czy zastąpić.",
@@ -316,6 +316,10 @@
   "don_copiato": "Skopiowano"
  },
  "novita": {
+  "0.20.0": [
+   "Zaplanuj: może samo zajmować się dokładnymi duplikatami (kosz, przeniesienie do folderu lub trwałe usunięcie), po potwierdzeniu udzielonym przy tworzeniu.",
+   "Obserwuj: po włączeniu pyta, co zrobić z plikami, które już tam są."
+  ],
   "0.19.0": [
    "Wideo: można wybrać ścieżki dźwiękowe i napisy (ITA 7.1, ENG 5.1…); oryginalny dźwięk zostaje także w H.264 i H.265, gdy format na to pozwala; HDR na SDR; seriale z płyty są numerowane S01E01.",
    "Podczas pracy widać, ile zostało, a na koniec komputer może sam się uśpić lub wyłączyć, z minutą na anulowanie.",
@@ -783,7 +787,7 @@
       "<strong>przenosi sam (można cofnąć z Dziennika)</strong>: każdy nowy plik jest przenoszony bez pytania. Przy uruchamianiu program prosi o potwierdzenie."
      ],
      "<strong>Start / Stop</strong> włącza i wyłącza obserwowanie. <strong>sprawdzaj co (s)</strong> to liczba sekund między kolejnymi sprawdzeniami folderu (domyślnie 10). <strong>plik nieruszany od (s)</strong> to liczba sekund, przez które plik musi pozostać niezmieniony, zanim zostanie uznany za gotowy (domyślnie 10); w Windows nie może też być otwarty do zapisu przez inny program. Można obserwować kilka folderów naraz: zmień obserwowany folder i naciśnij ponownie; każdy ma swój przycisk <strong>Stop</strong>.",
-     "Co jest pomijane: pliki, które już były w folderze, gdy włączasz obserwowanie, podfoldery, trwające pobierania (.part, .crdownload, .tmp i podobne), pliki zaczynające się od „~$” lub od kropki, dowiązania oraz, w Windows, pliki ukryte lub systemowe. Najwyżej 50 plików na jeden przebieg. Jeśli nazwa jest już zajęta, plik trafia jako „nazwa (2)”. Puste pliki też są pomijane. Dla plików identycznych z tymi w miejscu docelowym przy automatycznym przenoszeniu wybierasz wcześniej w polu <strong>identyczne pliki</strong>; w przeciwnym razie pyta w danej chwili.",
+     "Jeśli przy włączaniu obserwowania w folderze są już pliki, program pyta, co z nimi zrobić. Co jest pomijane: podfoldery, trwające pobierania (.part, .crdownload, .tmp i podobne), pliki zaczynające się od „~$” lub od kropki, dowiązania oraz, w Windows, pliki ukryte lub systemowe. Najwyżej 50 plików na jeden przebieg. Jeśli nazwa jest już zajęta, plik trafia jako „nazwa (2)”. Puste pliki też są pomijane. Dla plików identycznych z tymi w miejscu docelowym przy automatycznym przenoszeniu wybierasz wcześniej w polu <strong>identyczne pliki</strong>; w przeciwnym razie pyta w danej chwili.",
      "Obserwowanie działa tylko wtedy, gdy Master Organizer jest otwarty (nawet jeśli korzystasz z innej sekcji). Przy zamkniętym programie nic się nie dzieje: do kontroli przy zamkniętym programie służy sekcja Zaplanuj."
     ]
    ],
@@ -798,7 +802,7 @@
     "Zaplanuj",
     [
      "Wykonuje kontrolę codziennie o stałej godzinie, nawet przy zamkniętym programie. Wybierz <strong>Kontrola</strong> (duplikaty według zawartości, podobne zdjęcia, uszkodzone pliki (szybka kontrola), rozmiar folderów, analiza według rozszerzeń), <strong>Folder</strong> i godzinę w polu <strong>codziennie o</strong> (format 24-godzinny HH:MM, domyślnie 03:00), a potem <strong>Dodaj</strong>.",
-     "Zaplanowane zadanie tworzy tylko podgląd: nigdy niczego nie usuwa ani nie przenosi. <strong>Zobacz ostatni wynik</strong> pokazuje, co znalazło ostatnim razem; aby działać, otwórz odpowiednią sekcję i potwierdź sam. <strong>Wykonaj teraz</strong> uruchamia kontrolę od razu, <strong>Usuń z listy</strong> ją kasuje.",
+     "Zwykle zaplanowane zadanie tworzy tylko podgląd. Przy „duplikatach według zawartości” w polu <strong>działanie</strong> możesz wybrać, by samo zajmowało się dokładnymi duplikatami: „przenieś do Kosza”, „przenieś do folderu” lub „usuń trwale”. Potwierdzasz raz, przy dodawaniu; z każdej grupy zostaje najstarszy plik. <strong>Zobacz ostatni wynik</strong> pokazuje, co znalazło ostatnim razem; aby działać, otwórz odpowiednią sekcję i potwierdź sam. <strong>Wykonaj teraz</strong> uruchamia kontrolę od razu, <strong>Usuń z listy</strong> ją kasuje.",
      "Gdzie zaplanowane zadanie jest zapisywane:",
      [
       "Windows: Harmonogram zadań, w folderze Organizer;",

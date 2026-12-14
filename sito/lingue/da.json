@@ -290,7 +290,7 @@
    "Månedsrapport: På én side: hvor meget plads der er brugt, hvad der er vokset siden sidst, og hvad der kan frigøres.",
    "Overvåg: Holder øje med en mappe og sorterer selv nye filer, der kommer, efter de regler, du vælger.",
    "Udløb: Regler som „i Downloads, efter 90 dage, til Papirkurven”. Du ser først, hvad der er udløbet, eller den gør det selv hver dag.",
-   "Planlæg: Starter en kontrol hver dag på det tidspunkt, du vælger, også når programmet er lukket. Viser, hvad den fandt, rører ikke filerne.",
+   "Planlæg: Starter en kontrol hver dag på det tidspunkt, du vælger, også når programmet er lukket. Viser, hvad den fandt; rører kun filer, hvis du vælger en handling for dubletterne.",
    "Medier: Sorterer film, serier, musik og bøger i medieservernes mapper ud fra filnavnet og .nfo.",
    "Tags: Skriver tags for mange filer på én gang: musik og lydbøger (titel, kunstner, album, cover) samt data i PDF og EPUB.",
    "Billeder: Ændrer format og størrelse på billeder og fjerner skjulte data som GPS-placering. Du vælger, om der gemmes ved siden af eller erstattes.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopieret"
  },
  "novita": {
+  "0.20.0": [
+   "Planlæg: kan selv handle på nøjagtige dubletter (papirkurv, flytning til en mappe eller permanent sletning) efter den bekræftelse, du giver ved oprettelsen.",
+   "Overvåg: når den slås til, spørger den, hvad der skal ske med de filer, der allerede er der."
+  ],
   "0.19.0": [
    "Video: vælg lydspor og undertekster (ITA 7.1, ENG 5.1…); den originale lyd bevares også i H.264 og H.265, når formatet tillader det; HDR til SDR; tv-serier fra disk nummereres S01E01.",
    "Undervejs ser du, hvor lang tid der er tilbage, og til sidst kan computeren selv gå i dvale eller lukke ned, med et minut til at fortryde.",
@@ -783,7 +787,7 @@
       "<strong>flytter selv (kan fortrydes fra Loggen)</strong>: hver ny fil flyttes uden at spørge. Ved start beder programmet om bekræftelse."
      ],
      "<strong>Start / Stop</strong> slår overvågningen til og fra. <strong>tjek hver (s)</strong> er, hvor mange sekunder der går mellem hvert kig på mappen (10 som standard). <strong>filen uændret i (s)</strong> er, hvor mange sekunder en fil skal være uændret, før den tæller som færdig (10 som standard); på Windows må den heller ikke være åben for skrivning i et andet program. Flere mapper kan overvåges på én gang: skift den overvågede mappe og tryk igen; hver har sin egen knap <strong>Stop</strong>.",
-     "Det udelades: filer, der allerede var der, da du slog overvågningen til, undermapper, downloads i gang (.part, .crdownload, .tmp og lignende), filer, der starter med »~$« eller med et punktum, links og, på Windows, skjulte filer eller systemfiler. Højst 50 filer pr. runde. Hvis navnet allerede er optaget, ankommer filen som »navn (2)«. Tomme filer udelades også. For filer, der er identiske med dem i målet, vælger du ved automatisk flytning på forhånd under <strong>identiske filer</strong>; ellers spørger programmet i øjeblikket.",
+     "Er der allerede filer i mappen, når du slår overvågningen til, spørger programmet, hvad der skal ske med dem. Det udelades: undermapper, downloads i gang (.part, .crdownload, .tmp og lignende), filer, der starter med »~$« eller med et punktum, links og, på Windows, skjulte filer eller systemfiler. Højst 50 filer pr. runde. Hvis navnet allerede er optaget, ankommer filen som »navn (2)«. Tomme filer udelades også. For filer, der er identiske med dem i målet, vælger du ved automatisk flytning på forhånd under <strong>identiske filer</strong>; ellers spørger programmet i øjeblikket.",
      "Overvågningen virker kun, mens Master Organizer er åben (også hvis du bruger en anden sektion). Med programmet lukket sker der intet: til kontroller med programmet lukket findes Planlæg."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planlæg",
     [
      "Kører en kontrol hver dag på et fast tidspunkt, også med programmet lukket. Vælg <strong>Kontrol</strong> (dubletter efter indhold, lignende fotos, defekte filer (hurtig kontrol), mappernes størrelse, analyse efter filendelse), <strong>Mappe</strong> og tidspunktet i <strong>hver dag kl.</strong> (24-timers format TT:MM, 03:00 som standard), derefter <strong>Tilføj</strong>.",
-     "En planlægning laver kun en forhåndsvisning: den sletter og flytter aldrig noget. <strong>Se det seneste resultat</strong> viser, hvad den fandt sidste gang; for at handle skal du åbne den tilsvarende sektion og selv bekræfte. <strong>Kør nu</strong> starter kontrollen med det samme, <strong>Fjern</strong> sletter den.",
+     "Som standard laver en planlægning kun en forhåndsvisning. Med »dubletter efter indhold« kan du under <strong>handling</strong> lade den selv handle på nøjagtige dubletter: »til Papirkurven«, »flyt til mappe« eller »slet permanent«. Du bekræfter én gang, når du tilføjer den; den ældste fil i hver gruppe bliver. <strong>Se det seneste resultat</strong> viser, hvad den fandt sidste gang; for at handle skal du åbne den tilsvarende sektion og selv bekræfte. <strong>Kør nu</strong> starter kontrollen med det samme, <strong>Fjern</strong> sletter den.",
      "Hvor planlægningen registreres:",
      [
       "Windows: Opgavestyring, i mappen Organizer;",

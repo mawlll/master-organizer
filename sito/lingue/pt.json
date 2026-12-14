@@ -290,7 +290,7 @@
    "Relatório mensal: Numa página: quanto espaço está ocupado, o que cresceu desde a última vez e o que se pode libertar.",
    "Observar: Vigia uma pasta e organiza sozinho os ficheiros novos que chegam, com as regras que escolheres.",
    "Prazos: Regras como «em Transferências, após 90 dias, para a Reciclagem». Vê primeiro o que expirou, ou corre sozinha todos os dias.",
-   "Agendar: Inicia uma verificação todos os dias à hora que escolheres, mesmo com o programa fechado. Mostra o que encontrou, não mexe nos ficheiros.",
+   "Agendar: Inicia uma verificação todos os dias à hora que escolheres, mesmo com o programa fechado. Mostra o que encontrou; só mexe nos ficheiros se escolher uma ação para os duplicados.",
    "Multimédia: Organiza filmes, séries, música e livros nas pastas dos servidores multimédia, lendo o nome do ficheiro e o .nfo.",
    "Etiquetas: Escreve as etiquetas de muitos ficheiros de uma vez: música e audiolivros (título, artista, álbum, capa), e os dados de PDF e EPUB.",
    "Imagens: Muda o formato e o tamanho das imagens e remove os dados ocultos, como a localização GPS. Escolhes se guardas ao lado ou substituis.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copiado"
  },
  "novita": {
+  "0.20.0": [
+   "Agendar: pode atuar sozinho sobre os duplicados exatos (Reciclagem, mover para uma pasta ou eliminar definitivamente), após a confirmação dada ao criar o agendamento.",
+   "Observar: ao ligar, pergunta o que fazer com os ficheiros já presentes."
+  ],
   "0.19.0": [
    "Vídeo: escolhem-se as faixas de áudio e as legendas (ITA 7.1, ENG 5.1…); o áudio original mantém-se também em H.264 e H.265 quando o formato o permite; HDR para SDR; as séries em disco são numeradas S01E01.",
    "Durante o trabalho vê-se o tempo que falta, e no fim o computador pode suspender-se ou desligar-se sozinho, com um minuto para cancelar.",
@@ -783,7 +787,7 @@
       "<strong>move sozinho (anula-se a partir do Registo)</strong>: cada ficheiro novo é movido sem perguntar. Ao iniciar, o programa pede confirmação."
      ],
      "<strong>Iniciar / Parar</strong> liga e desliga a observação. <strong>verificar a cada (s)</strong> é quantos segundos passam entre uma olhadela à pasta e a seguinte (10 por predefinição). <strong>ficheiro parado há (s)</strong> é quantos segundos um ficheiro tem de ficar sem mudanças antes de contar como terminado (10 por predefinição); no Windows também não pode estar aberto para escrita por outro programa. É possível vigiar várias pastas ao mesmo tempo: mude a pasta a vigiar e prima de novo; cada uma tem o seu botão <strong>Parar</strong>.",
-     "O que fica de fora: os ficheiros que já lá estavam quando liga a observação, as subpastas, as transferências em curso (.part, .crdownload, .tmp e semelhantes), os ficheiros que começam por “~$” ou por um ponto, as ligações e, no Windows, os ficheiros ocultos ou de sistema. No máximo 50 ficheiros por ronda. Se o nome já estiver ocupado, o ficheiro chega como “nome (2)”. Os ficheiros vazios também ficam de fora. Para ficheiros idênticos aos do destino, quando move sozinho escolhe antes em <strong>ficheiros idênticos</strong>; caso contrário pergunta na altura.",
+     "Se a pasta já tiver ficheiros quando liga a observação, o programa pergunta o que fazer com eles. O que fica de fora: as subpastas, as transferências em curso (.part, .crdownload, .tmp e semelhantes), os ficheiros que começam por “~$” ou por um ponto, as ligações e, no Windows, os ficheiros ocultos ou de sistema. No máximo 50 ficheiros por ronda. Se o nome já estiver ocupado, o ficheiro chega como “nome (2)”. Os ficheiros vazios também ficam de fora. Para ficheiros idênticos aos do destino, quando move sozinho escolhe antes em <strong>ficheiros idênticos</strong>; caso contrário pergunta na altura.",
      "A observação só funciona enquanto o Master Organizer está aberto (mesmo que esteja a usar outra secção). Com o programa fechado não acontece nada: para verificações com o programa fechado existe Agendar."
     ]
    ],
@@ -798,7 +802,7 @@
     "Agendar",
     [
      "Executa uma verificação todos os dias a uma hora fixa, mesmo com o programa fechado. Escolha a <strong>Verificação</strong> (duplicados por conteúdo, fotografias semelhantes, ficheiros danificados (verificação rápida), dimensão das pastas, análise por extensão), a <strong>Pasta</strong> e a hora em <strong>todos os dias às</strong> (formato de 24 horas HH:MM, 03:00 por predefinição), depois <strong>Adicionar</strong>.",
-     "Um agendamento só produz uma pré-visualização: nunca apaga nem move nada. <strong>Ver o último resultado</strong> mostra o que encontrou da última vez; para agir, abra a secção correspondente e confirme você mesmo. <strong>Executar agora</strong> inicia a verificação de imediato, <strong>Retirar</strong> apaga-a.",
+     "Normalmente um agendamento só produz uma pré-visualização. Com “duplicados por conteúdo” pode escolher em <strong>ação</strong> que ele atue sozinho sobre os duplicados exatos: “enviar para a Reciclagem”, “mover para pasta” ou “eliminar para sempre”. Confirma uma vez, ao adicionar; de cada grupo fica o ficheiro mais antigo. <strong>Ver o último resultado</strong> mostra o que encontrou da última vez; para agir, abra a secção correspondente e confirme você mesmo. <strong>Executar agora</strong> inicia a verificação de imediato, <strong>Retirar</strong> apaga-a.",
      "Onde o agendamento fica registado:",
      [
       "Windows: Agendador de Tarefas, na pasta Organizer;",

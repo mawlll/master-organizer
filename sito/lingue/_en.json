@@ -290,7 +290,7 @@
    "Monthly report: On one page: how much space is used, what has grown since last time and what can be freed.",
    "Watch: Watches a folder and sorts new incoming files by itself, with the rules you choose.",
    "Expiry rules: Rules such as \"in Downloads, after 90 days, to the Recycle Bin\". You check what has expired first, or it runs by itself every day.",
-   "Schedule: Starts a check every day at the time you choose, even with the program closed. Shows what it found, does not touch files.",
+   "Schedule: Starts a check every day at the time you choose, even with the program closed. Shows what it found; touches files only if you choose an action for duplicates.",
    "Media: Sorts films, series, music and books into media server folders, reading the file name and the .nfo.",
    "Tags: Writes tags for many files at once: music and audiobooks (title, artist, album, cover), and PDF and EPUB metadata.",
    "Images: Changes image format and size and removes hidden data, such as GPS location. Choose whether to keep originals alongside or replace them.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copied"
  },
  "novita": {
+  "0.20.0": [
+   "Schedule: it can act on exact duplicates by itself (Recycle Bin, move to a folder or delete permanently), after the confirmation you give when you create the schedule.",
+   "Watch: when turned on, it asks what to do with the files already there."
+  ],
   "0.19.0": [
    "Video: choose the audio tracks and subtitles (ITA 7.1, ENG 5.1…); the original audio is kept also in H.264 and H.265 when the format allows it; HDR to SDR; TV series from disc are numbered S01E01.",
    "While working you see the time left, and at the end the computer can sleep or shut down by itself, with one minute to cancel.",
@@ -783,7 +787,7 @@
       "<strong>moves by itself (undo from the Log)</strong>: every new file is moved without asking. When starting, the program asks for confirmation."
      ],
      "<strong>Start / Stop</strong> turns watching on and off. <strong>check every (s)</strong> is how many seconds pass between looks at the folder (10 by default). <strong>file idle for (s)</strong> is how many seconds a file must stay unchanged before it counts as finished (10 by default); on Windows it must also not be open for writing by another program. Several folders can be watched at once: change the folder to watch and press again; each one has its own <strong>Stop</strong> button.",
-     "What is left out: files already there when you turn watching on, subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”. Empty files are left out too. For files identical to ones already in the destination, when it moves by itself you choose beforehand in <strong>identical files</strong>; otherwise it asks at that moment.",
+     "If the folder already contains files when you turn watching on, the program asks what to do with them. What is left out: subfolders, downloads in progress (.part, .crdownload, .tmp and similar), files starting with “~$” or with a dot, links and, on Windows, hidden or system files. At most 50 files per round. If the name is already taken the file arrives as “name (2)”. Empty files are left out too. For files identical to ones already in the destination, when it moves by itself you choose beforehand in <strong>identical files</strong>; otherwise it asks at that moment.",
      "Watching only works while Master Organizer is open (even if you are using another section). With the program closed nothing happens: for checks with the program closed there is Schedule."
     ]
    ],
@@ -798,7 +802,7 @@
     "Schedule",
     [
      "Runs a check every day at a fixed time, even with the program closed. Choose the <strong>Check</strong> (duplicates by content, similar photos, broken files (quick check), size of the folders, analysis by extension), the <strong>Folder</strong> and the time in <strong>every day at</strong> (24-hour HH:MM format, 03:00 by default), then <strong>Add</strong>.",
-     "A schedule only produces a preview: it never deletes or moves anything. <strong>See the last result</strong> shows what it found last time; to act, open the matching section and confirm yourself. <strong>Run now</strong> starts the check right away, <strong>Remove</strong> deletes it.",
+     "By default a schedule only produces a preview. With “duplicates by content” you can choose in <strong>action</strong> to have it act on exact duplicates by itself: “send to Recycle Bin”, “move to folder” or “delete permanently”. You confirm once, when you add the schedule; the oldest file of each group stays. <strong>See the last result</strong> shows what it found last time; to act, open the matching section and confirm yourself. <strong>Run now</strong> starts the check right away, <strong>Remove</strong> deletes it.",
      "Where the schedule is registered:",
      [
       "Windows: Task Scheduler, in the Organizer folder;",

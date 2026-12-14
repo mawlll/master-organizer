@@ -290,7 +290,7 @@
    "Kuuaruanne: Ühel lehel: kui palju ruumi on kasutusel, mis on eelmisest korrast kasvanud ja mida saab vabastada.",
    "Jälgi: Jälgib kausta ja sorteerib ise uued saabuvad failid sinu valitud reeglite järgi.",
    "Aegumine: Reeglid nagu «kaustas Allalaadimised, 90 päeva pärast, Prügikasti». Vaatad kõigepealt, mis on aegunud, või töötavad need ise iga päev.",
-   "Ajasta: Käivitab iga päev sinu valitud ajal kontrolli, ka siis, kui programm on suletud. Näitab, mida leidis, faile ei puuduta.",
+   "Ajasta: Käivitab iga päev sinu valitud ajal kontrolli, ka siis, kui programm on suletud. Näitab, mida leidis; faile puudutab ainult siis, kui valid duplikaatidele toimingu.",
    "Meedia: Paigutab filmid, sarjad, muusika ja raamatud meediaserverite kaustadesse, lugedes failinime ja .nfo-faili.",
    "Sildid: Kirjutab korraga paljude failide sildid: muusika ja audioraamatud (pealkiri, esitaja, album, kaanepilt) ning PDF- ja EPUB-failide andmed.",
    "Pildid: Muudab piltide vormingut ja suurust ning eemaldab peidetud andmed, nagu GPS-asukoha. Vali, kas salvestada kõrvale või asendada.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopeeritud"
  },
  "novita": {
+  "0.20.0": [
+   "Ajasta: saab täpsete duplikaatidega ise tegutseda (prügikast, teisaldamine kausta või lõplik kustutamine) pärast kinnitust, mille annad ajastuse loomisel.",
+   "Jälgi: sisselülitamisel küsib, mida teha juba olemasolevate failidega."
+  ],
   "0.19.0": [
    "Video: saab valida helirajad ja subtiitrid (ITA 7.1, ENG 5.1…); originaalheli jääb alles ka H.264 ja H.265 puhul, kui vorming lubab; HDR-ist SDR-i; plaadilt pärit sarjad nummerdatakse S01E01.",
    "Töö ajal on näha järelejäänud aeg ja lõpus võib arvuti ise unerežiimi minna või välja lülituda, tühistamiseks on üks minut.",
@@ -783,7 +787,7 @@
       "<strong>teisaldab ise (võib Logist tagasi võtta)</strong>: iga uus fail teisaldatakse küsimata. Käivitamisel küsib programm kinnitust."
      ],
      "<strong>Käivita / Peata</strong> lülitab jälgimise sisse ja välja. <strong>kontrolli iga (s)</strong> on see, mitu sekundit möödub kausta vaatamiste vahel (vaikimisi 10). <strong>fail muutumatu vähemalt (s)</strong> on see, mitu sekundit peab fail muutumatuna püsima, enne kui seda loetakse valmis olevaks (vaikimisi 10); Windowsis ei tohi see olla ka mõne teise programmi poolt kirjutamiseks avatud. Korraga saab jälgida mitut kausta: muutke jälgitavat kausta ja vajutage uuesti; igaühel on oma nupp <strong>Peata</strong>.",
-     "Mis jäetakse välja: failid, mis olid juba olemas, kui jälgimise sisse lülitasid, alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”. Välja jäävad ka tühjad failid. Sihtkohas olevatega identsete failide puhul valite automaatsel teisaldamisel ette väljal <strong>identsed failid</strong>; muidu küsitakse sel hetkel.",
+     "Kui jälgimise sisselülitamisel on kaustas juba faile, küsib programm, mida nendega teha. Mis jäetakse välja: alamkaustad, pooleli olevad allalaadimised (.part, .crdownload, .tmp ja sarnased), failid, mis algavad märkidega „~$” või punktiga, lingid ning Windowsis peidetud ja süsteemifailid. Ühe ringiga kuni 50 faili. Kui nimi on juba võetud, saabub fail nimega „nimi (2)”. Välja jäävad ka tühjad failid. Sihtkohas olevatega identsete failide puhul valite automaatsel teisaldamisel ette väljal <strong>identsed failid</strong>; muidu küsitakse sel hetkel.",
      "Jälgimine töötab ainult siis, kui Master Organizer on avatud (ka siis, kui kasutad mõnda teist jaotist). Kui programm on suletud, ei juhtu midagi: kontrollideks suletud programmiga on olemas Ajasta."
     ]
    ],
@@ -798,7 +802,7 @@
     "Ajasta",
     [
      "Käivitab kontrolli iga päev kindlal kellaajal, ka siis, kui programm on suletud. Vali <strong>Kontroll</strong> (duplikaadid sisu järgi, sarnased fotod, katkised failid (kiire kontroll), kaustade suurus, analüüs laiendi järgi), <strong>Kaust</strong> ja kellaaeg väljal <strong>iga päev kell</strong> (24 tunni vorming HH:MM, vaikimisi 03:00), seejärel <strong>Lisa</strong>.",
-     "Ajastus teeb ainult eelvaate: see ei kustuta ega teisalda kunagi midagi. <strong>Vaata viimast tulemust</strong> näitab, mida see eelmisel korral leidis; tegutsemiseks ava vastav jaotis ja kinnita ise. <strong>Käivita kohe</strong> alustab kontrolli kohe, <strong>Eemalda</strong> kustutab selle.",
+     "Tavaliselt teeb ajastus ainult eelvaate. Valiku „duplikaadid sisu järgi” puhul saad väljal <strong>toiming</strong> lasta tal täpsete duplikaatidega ise tegutseda: „Prügikasti”, „teisalda kausta” või „kustuta jäädavalt”. Kinnitad üks kord, ajastuse lisamisel; igast rühmast jääb alles vanim fail. <strong>Vaata viimast tulemust</strong> näitab, mida see eelmisel korral leidis; tegutsemiseks ava vastav jaotis ja kinnita ise. <strong>Käivita kohe</strong> alustab kontrolli kohe, <strong>Eemalda</strong> kustutab selle.",
      "Kuhu ajastus registreeritakse:",
      [
       "Windows: Tööajastur, kaustas Organizer;",

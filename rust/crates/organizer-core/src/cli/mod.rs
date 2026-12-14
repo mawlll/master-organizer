@@ -379,9 +379,9 @@ fn secondi(nome: &'static str, aiuto: &str) -> Arg {
 
 #[cfg(feature = "pianifica")]
 fn pianificazioni(p: Command) -> Command {
-    let giro = con_aiuto(comando("giro"), "(pianificazioni) esegue una volta una pianificazione, solo anteprima")
+    let giro = con_aiuto(comando("giro"), "(pianificazioni) esegue una volta una pianificazione")
         .arg(Arg::new("id").required(true));
-    let pianifica = con_aiuto(comando("pianifica"), "controlli ricorrenti: solo anteprima, mai azioni da soli")
+    let pianifica = con_aiuto(comando("pianifica"), "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)")
         .subcommand_required(true)
         .subcommand(comando("elenco"))
         .subcommand(
@@ -1324,7 +1324,16 @@ fn pianificazione(u: &mut Uscita, comando: &str, m: &ArgMatches) -> Esito<i32> {
                     o.insert("ultimo".to_string(), json!(ultimo));
                 }
                 voci.push(v);
-                u.riga(&tf("{0}  ogni giorno alle {1}  {2}  [{3}]", &[&j.id, &j.ora, &j.nome, &ultimo]));
+                let azione = match &j.azione {
+                    None => String::new(),
+                    Some(pianifica::Azione::Cestino) => format!("  {}", t("manda al Cestino")),
+                    Some(pianifica::Azione::Sposta { cartella }) => {
+                        format!("  {}: {cartella}", t("sposta in cartella"))
+                    }
+                    Some(pianifica::Azione::Elimina) => format!("  {}", t("elimina per sempre")),
+                };
+                let riga = tf("{0}  ogni giorno alle {1}  {2}  [{3}]", &[&j.id, &j.ora, &j.nome, &ultimo]);
+                u.riga(&(riga + &azione));
             }
             u.metti("pianificazioni", Value::Array(voci));
         }

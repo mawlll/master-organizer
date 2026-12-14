@@ -290,7 +290,7 @@
    "Havi jelentés: Egy oldalon: mennyi hely foglalt, mi nőtt az utolsó alkalom óta, és mi szabadítható fel.",
    "Figyelés: Figyel egy mappát, és az újonnan érkező fájlokat magától rendezi az általad választott szabályok szerint.",
    "Lejáratok: Szabályok, például «a Letöltésekben, 90 nap után, a Lomtárba». Előbb megnézed, mi járt le, vagy naponta magától lefut.",
-   "Ütemezés: Minden nap a választott időpontban ellenőrzést indít, bezárt program mellett is. Megmutatja, mit talált, a fájlokhoz nem nyúl.",
+   "Ütemezés: Minden nap a választott időpontban ellenőrzést indít, bezárt program mellett is. Megmutatja, mit talált; a fájlokhoz csak akkor nyúl, ha a másolatokra műveletet választasz.",
    "Média: A filmeket, sorozatokat, zenéket és könyveket a médiaszerverek mappáiba rendezi a fájlnév és a .nfo alapján.",
    "Címke: Egyszerre sok fájl címkéit írja: zenék és hangoskönyvek (cím, előadó, album, borító), valamint PDF és EPUB adatai.",
    "Képek: Módosítja a képek formátumát és méretét, és eltávolítja a rejtett adatokat, például a GPS-helyet. Te választod, hogy mellé mentsen vagy cserélje.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kimásolva"
  },
  "novita": {
+  "0.20.0": [
+   "Ütemezés: a pontos másolatokkal magától is bánhat (lomtár, áthelyezés mappába vagy végleges törlés), a létrehozáskor adott megerősítés után.",
+   "Figyelés: bekapcsoláskor megkérdezi, mi legyen a már ott lévő fájlokkal."
+  ],
   "0.19.0": [
    "Videó: kiválaszthatók a hangsávok és a feliratok (ITA 7.1, ENG 5.1…); az eredeti hang H.264 és H.265 esetén is megmarad, ha a formátum engedi; HDR-ből SDR; a lemezes sorozatok S01E01 számozást kapnak.",
    "Munka közben látszik a hátralévő idő, a végén pedig a számítógép magától alvó állapotba léphet vagy kikapcsolhat, egy perc áll rendelkezésre a megszakításra.",
@@ -783,7 +787,7 @@
       "<strong>magától áthelyez (visszavonható a Naplóból)</strong>: minden új fájlt kérdés nélkül áthelyez. Indításkor a program megerősítést kér."
      ],
      "Az <strong>Indítás / Leállítás</strong> be- és kikapcsolja a figyelést. Az <strong>ellenőrzés ennyi másodpercenként</strong> azt adja meg, hány másodperc telik el a mappa két megtekintése között (alapból 10). Az <strong>ennyi másodperce nem változó fájl</strong> azt adja meg, hány másodpercig kell egy fájlnak változatlannak maradnia, hogy késznek számítson (alapból 10); Windowson ráadásul más program sem tarthatja nyitva írásra. Egyszerre több mappa is figyelhető: módosítsa a figyelt mappát, és nyomja meg újra; mindegyiknek saját <strong>Leállítás</strong> gombja van.",
-     "Mi marad ki: a figyelés bekapcsolásakor már ott lévő fájlok, az almappák, a folyamatban lévő letöltések (.part, .crdownload, .tmp és hasonlók), a „~$” jellel vagy ponttal kezdődő fájlok, a hivatkozások és Windowson a rejtett vagy rendszerfájlok. Körönként legfeljebb 50 fájl. Ha a név már foglalt, a fájl „név (2)” néven érkezik. Az üres fájlok is kimaradnak. A célhelyen lévőkkel azonos fájlokról automatikus áthelyezéskor előre dönt itt: <strong>azonos fájlok</strong>; különben ott helyben kérdez rá.",
+     "Ha a figyelés bekapcsolásakor a mappában már vannak fájlok, a program megkérdezi, mi legyen velük. Mi marad ki: az almappák, a folyamatban lévő letöltések (.part, .crdownload, .tmp és hasonlók), a „~$” jellel vagy ponttal kezdődő fájlok, a hivatkozások és Windowson a rejtett vagy rendszerfájlok. Körönként legfeljebb 50 fájl. Ha a név már foglalt, a fájl „név (2)” néven érkezik. Az üres fájlok is kimaradnak. A célhelyen lévőkkel azonos fájlokról automatikus áthelyezéskor előre dönt itt: <strong>azonos fájlok</strong>; különben ott helyben kérdez rá.",
      "A figyelés csak akkor működik, amíg a Master Organizer nyitva van (akkor is, ha egy másik szakaszt használsz). Bezárt programmal semmi sem történik: a bezárt programmal végzett ellenőrzésekre ott az Ütemezés."
     ]
    ],
@@ -798,7 +802,7 @@
     "Ütemezés",
     [
      "Minden nap adott időpontban lefuttat egy ellenőrzést, akár bezárt programmal is. Válaszd ki az <strong>Ellenőrzés</strong> értékét (duplikátumok tartalom szerint, hasonló fotók, sérült fájlok (gyors ellenőrzés), a mappák mérete, elemzés kiterjesztés szerint), a <strong>Mappa</strong> értékét és az időpontot a <strong>minden nap ekkor:</strong> mezőben (24 órás ÓÓ:PP formátum, alapból 03:00), majd nyomd meg a <strong>Hozzáadás</strong> gombot.",
-     "Egy ütemezés csak előnézetet készít: soha nem töröl és nem helyez át semmit. Az <strong>Utolsó eredmény megtekintése</strong> megmutatja, mit talált legutóbb; a cselekvéshez nyisd meg a megfelelő szakaszt, és erősítsd meg magad. A <strong>Végrehajtás most</strong> azonnal elindítja az ellenőrzést, az <strong>Eltávolítás</strong> törli.",
+     "Alapesetben egy ütemezés csak előnézetet készít. A „tartalom szerinti másolatok” ellenőrzésnél a <strong>művelet</strong> mezőben kérheted, hogy a pontos másolatokkal magától bánjon: „Lomtárba küldés”, „áthelyezés mappába” vagy „végleges törlés”. Egyszer erősíted meg, a hozzáadáskor; minden csoportból a legrégebbi fájl marad. Az <strong>Utolsó eredmény megtekintése</strong> megmutatja, mit talált legutóbb; a cselekvéshez nyisd meg a megfelelő szakaszt, és erősítsd meg magad. A <strong>Végrehajtás most</strong> azonnal elindítja az ellenőrzést, az <strong>Eltávolítás</strong> törli.",
      "Hol van bejegyezve az ütemezés:",
      [
       "Windows: Feladatütemező, az Organizer mappában;",

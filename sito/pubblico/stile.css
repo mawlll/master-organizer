@@ -258,7 +258,11 @@ table.versioni { width: 100%; border-collapse: collapse; font-size: 15px; }
 .requisiti { margin-top: 20px; color: var(--tenue); font-size: 15px; }
 h3.linux { font-size: 22px; font-weight: 600; margin: 56px 0 4px; }
 .comandi { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
-.comandi li { min-width: 0; }                  /* la griglia non si allarga sul comando lungo */
+.comandi li { min-width: 0; display: flex; gap: 6px; align-items: stretch; }
+.comandi li code { flex: 1; min-width: 0; }
+.comandi button { font: inherit; font-size: 13px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--linea); background: transparent; color: var(--testo); cursor: pointer; }
+.comandi button:hover { color: var(--accento); border-color: var(--accento); }
+.comandi button:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }                 /* la griglia non si allarga sul comando lungo */
 .comandi code { display: block; overflow-x: auto; white-space: nowrap; padding: 10px 14px; border-radius: 8px;
   background: var(--carta); border: 1px solid var(--linea); font-size: 14px; }
 .avviso { background: var(--avviso-fondo); border: 1px solid var(--avviso-linea); border-radius: 12px; padding: 20px 24px; margin-top: 24px; font-size: 15px; }

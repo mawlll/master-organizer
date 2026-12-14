@@ -290,7 +290,7 @@
    "Mesačná správa: Na jednej stránke: koľko miesta je obsadené, čo od minulého razu narástlo a čo sa dá uvoľniť.",
    "Sledovať: Sleduje priečinok a sám triedi nové súbory, ktoré prídu, podľa pravidiel, ktoré zvolíš.",
    "Expirácia: Pravidlá ako „v Prevzatých súboroch, po 90 dňoch, do Koša“. Najprv sa pozrieš, čo expirovalo, alebo to beží samo každý deň.",
-   "Naplánovať: Spustí kontrolu každý deň v čase, ktorý zvolíš, aj pri zatvorenom programe. Ukáže, čo našla, súbory nemení.",
+   "Naplánovať: Spustí kontrolu každý deň v čase, ktorý zvolíš, aj pri zatvorenom programe. Ukáže, čo našla; na súbory siahne, len keď pre duplikáty zvolíš akciu.",
    "Médiá: Roztriedi filmy, seriály, hudbu a knihy do priečinkov mediálnych serverov podľa názvu súboru a .nfo.",
    "Tag: Zapisuje tagy mnohých súborov naraz: hudba a audioknihy (názov, interpret, album, obal) a údaje PDF a EPUB.",
    "Obrázky: Mení formát a veľkosť obrázkov a odstraňuje skryté údaje, napríklad polohu GPS. Vyber, či uložiť vedľa, alebo nahradiť.",
@@ -316,6 +316,10 @@
   "don_copiato": "Skopírované"
  },
  "novita": {
+  "0.20.0": [
+   "Naplánovať: s presnými duplikátmi vie naložiť sama (kôš, presun do priečinka alebo trvalé vymazanie) po potvrdení pri vytvorení plánu.",
+   "Sledovať: pri zapnutí sa opýta, čo so súbormi, ktoré tam už sú."
+  ],
   "0.19.0": [
    "Video: vyberajú sa zvukové stopy a titulky (ITA 7.1, ENG 5.1…); pôvodný zvuk zostane aj v H.264 a H.265, keď to formát dovolí; HDR do SDR; seriály z disku sa číslujú S01E01.",
    "Počas práce vidno, koľko zostáva, a na konci sa počítač môže sám uspať alebo vypnúť, s minútou na zrušenie.",
@@ -783,7 +787,7 @@
       "<strong>presúva samo (možno vrátiť späť z Denníka)</strong>: každý nový súbor sa presunie bez pýtania. Pri spustení si program vyžiada potvrdenie."
      ],
      "<strong>Spustiť / Zastaviť</strong> zapína a vypína sledovanie. <strong>kontrolovať každých (s)</strong> je počet sekúnd medzi pohľadmi do priečinka (predvolene 10). <strong>súbor bez zmeny po dobu (s)</strong> je počet sekúnd, počas ktorých musí súbor zostať nezmenený, aby sa považoval za hotový (predvolene 10); vo Windows ho navyše nesmie mať otvorený na zápis iný program. Dá sa sledovať viac priečinkov naraz: zmeňte sledovaný priečinok a stlačte znova; každý má svoje tlačidlo <strong>Zastaviť</strong>.",
-     "Čo sa vynecháva: súbory, ktoré tam už boli pri zapnutí sledovania, podpriečinky, prebiehajúce sťahovania (.part, .crdownload, .tmp a podobné), súbory začínajúce na „~$“ alebo bodkou, odkazy a vo Windows skryté alebo systémové súbory. Najviac 50 súborov za kolo. Ak je názov už obsadený, súbor príde ako „názov (2)“. Vynechané sú aj prázdne súbory. Pri súboroch identických s tými v cieli si pri automatickom presune vyberáte vopred v poli <strong>identické súbory</strong>; inak sa opýta v danej chvíli.",
+     "Ak sú pri zapnutí sledovania v priečinku už nejaké súbory, program sa opýta, čo s nimi. Čo sa vynecháva: podpriečinky, prebiehajúce sťahovania (.part, .crdownload, .tmp a podobné), súbory začínajúce na „~$“ alebo bodkou, odkazy a vo Windows skryté alebo systémové súbory. Najviac 50 súborov za kolo. Ak je názov už obsadený, súbor príde ako „názov (2)“. Vynechané sú aj prázdne súbory. Pri súboroch identických s tými v cieli si pri automatickom presune vyberáte vopred v poli <strong>identické súbory</strong>; inak sa opýta v danej chvíli.",
      "Sledovanie funguje len vtedy, keď je Master Organizer otvorený (aj keď používate inú sekciu). Pri zatvorenom programe sa nič nedeje: na kontroly pri zatvorenom programe slúži Naplánovať."
     ]
    ],
@@ -798,7 +802,7 @@
     "Naplánovať",
     [
      "Spustí kontrolu každý deň v pevnom čase, aj pri zatvorenom programe. Zvoľte <strong>Kontrola</strong> (duplikáty podľa obsahu, podobné fotky, poškodené súbory (rýchla kontrola), veľkosť priečinkov, analýza podľa prípony), <strong>Priečinok</strong> a čas v poli <strong>každý deň o</strong> (24-hodinový formát HH:MM, predvolene 03:00), potom <strong>Pridať</strong>.",
-     "Plán vytvorí len náhľad: nikdy nič nemaže ani nepresúva. <strong>Zobraziť posledný výsledok</strong> ukáže, čo našiel naposledy; ak chcete konať, otvorte príslušnú sekciu a potvrďte sami. <strong>Vykonať teraz</strong> spustí kontrolu hneď, <strong>Odobrať</strong> ju zmaže.",
+     "Bežne plán vytvorí len náhľad. Pri „duplikátoch podľa obsahu“ môžete v poli <strong>akcia</strong> zvoliť, aby s presnými duplikátmi naložil sám: „do Koša“, „presunúť do priečinka“ alebo „natrvalo vymazať“. Potvrdíte raz, pri pridaní; z každej skupiny zostane najstarší súbor. <strong>Zobraziť posledný výsledok</strong> ukáže, čo našiel naposledy; ak chcete konať, otvorte príslušnú sekciu a potvrďte sami. <strong>Vykonať teraz</strong> spustí kontrolu hneď, <strong>Odobrať</strong> ju zmaže.",
      "Kde je plán zaregistrovaný:",
      [
       "Windows: Plánovač úloh, v priečinku Organizer;",

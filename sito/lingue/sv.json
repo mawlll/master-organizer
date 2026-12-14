@@ -290,7 +290,7 @@
    "Månadsrapport: På en sida: hur mycket plats som används, vad som har vuxit sedan senast och vad som kan frigöras.",
    "Bevaka: Bevakar en mapp och sorterar själv nya filer som kommer in, med de regler du väljer.",
    "Utgångsdatum: Regler som ”i Downloads, efter 90 dagar, till Papperskorgen”. Du ser först vad som har gått ut, eller så gör den det själv varje dag.",
-   "Schemalägg: Startar en kontroll varje dag på den tid du väljer, även när programmet är stängt. Visar vad den hittade, rör inte filerna.",
+   "Schemalägg: Startar en kontroll varje dag på den tid du väljer, även när programmet är stängt. Visar vad den hittade; rör filer bara om du väljer en åtgärd för dubbletterna.",
    "Media: Sorterar filmer, serier, musik och böcker i mediaservrarnas mappar utifrån filnamnet och .nfo.",
    "Taggar: Skriver taggar för många filer på en gång: musik och ljudböcker (titel, artist, album, omslag), samt data i PDF och EPUB.",
    "Bilder: Ändrar format och storlek på bilder och tar bort dolda data, som GPS-position. Du väljer om de sparas bredvid eller ersätts.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopierad"
  },
  "novita": {
+  "0.20.0": [
+   "Schemalägg: kan själv ta hand om exakta dubbletter (papperskorgen, flytt till en mapp eller permanent borttagning) efter bekräftelsen du ger när du skapar den.",
+   "Bevaka: när den slås på frågar den vad som ska göras med filerna som redan finns."
+  ],
   "0.19.0": [
    "Video: välj ljudspår och undertexter (ITA 7.1, ENG 5.1…); originalljudet behålls även i H.264 och H.265 när formatet tillåter det; HDR till SDR; tv-serier från skiva numreras S01E01.",
    "Under arbetet syns hur lång tid som återstår, och på slutet kan datorn själv gå i viloläge eller stängas av, med en minut att avbryta.",
@@ -783,7 +787,7 @@
       "<strong>flyttar själv (kan ångras från Loggen)</strong>: varje ny fil flyttas utan att fråga. Vid start ber programmet om bekräftelse."
      ],
      "<strong>Starta / Stoppa</strong> slår på och av bevakningen. <strong>kontrollera var (s)</strong> är hur många sekunder som går mellan varje titt i mappen (10 som standard). <strong>filen oförändrad sedan (s)</strong> är hur många sekunder en fil måste förbli oförändrad innan den räknas som färdig (10 som standard); på Windows får den dessutom inte vara öppen för skrivning i ett annat program. Flera mappar kan bevakas samtidigt: byt mappen som bevakas och tryck igen; var och en har sin egen knapp <strong>Stoppa</strong>.",
-     "Det som utelämnas: filer som redan fanns när du slog på bevakningen, undermappar, pågående nedladdningar (.part, .crdownload, .tmp och liknande), filer som börjar med ”~$” eller med en punkt, länkar och, på Windows, dolda filer eller systemfiler. Högst 50 filer per varv. Om namnet redan är upptaget kommer filen fram som ”namn (2)”. Även tomma filer lämnas utanför. För filer identiska med dem i målmappen väljer du vid automatisk flytt i förväg under <strong>identiska filer</strong>; annars frågar programmet i stunden.",
+     "Finns det redan filer i mappen när du slår på bevakningen frågar programmet vad som ska göras med dem. Det som utelämnas: undermappar, pågående nedladdningar (.part, .crdownload, .tmp och liknande), filer som börjar med ”~$” eller med en punkt, länkar och, på Windows, dolda filer eller systemfiler. Högst 50 filer per varv. Om namnet redan är upptaget kommer filen fram som ”namn (2)”. Även tomma filer lämnas utanför. För filer identiska med dem i målmappen väljer du vid automatisk flytt i förväg under <strong>identiska filer</strong>; annars frågar programmet i stunden.",
      "Bevakningen fungerar bara medan Master Organizer är öppet (även om du använder en annan sektion). När programmet är stängt händer ingenting: för kontroller med programmet stängt finns Schemalägg."
     ]
    ],
@@ -798,7 +802,7 @@
     "Schemalägg",
     [
      "Kör en kontroll varje dag på en bestämd tid, även med programmet stängt. Välj <strong>Kontroll</strong> (dubbletter efter innehåll, liknande foton, trasiga filer (snabb kontroll), mapparnas storlek, analys efter filändelse), <strong>Mapp</strong> och tiden i <strong>varje dag kl.</strong> (24-timmarsformat HH:MM, 03:00 som standard), sedan <strong>Lägg till</strong>.",
-     "En schemaläggning ger bara en förhandsgranskning: den tar aldrig bort eller flyttar något. <strong>Se det senaste resultatet</strong> visar vad den hittade förra gången; för att agera öppnar du motsvarande sektion och bekräftar själv. <strong>Kör nu</strong> startar kontrollen direkt, <strong>Ta bort</strong> tar bort den.",
+     "Normalt ger en schemaläggning bara en förhandsgranskning. Med ”dubbletter efter innehåll” kan du under <strong>åtgärd</strong> låta den själv ta hand om exakta dubbletter: ”till Papperskorgen”, ”flytta till mapp” eller ”ta bort permanent”. Du bekräftar en gång, när du lägger till den; den äldsta filen i varje grupp blir kvar. <strong>Se det senaste resultatet</strong> visar vad den hittade förra gången; för att agera öppnar du motsvarande sektion och bekräftar själv. <strong>Kör nu</strong> startar kontrollen direkt, <strong>Ta bort</strong> tar bort den.",
      "Var schemaläggningen registreras:",
      [
       "Windows: Schemaläggaren, i mappen Organizer;",

@@ -290,7 +290,7 @@
    "Rapport mensuel : En une page : quelle place est occupée, ce qui a grossi depuis la dernière fois et ce qui peut être libéré.",
    "Surveiller : Surveille un dossier et trie tout seul les nouveaux fichiers qui arrivent, avec les règles que tu choisis.",
    "Échéances : Des règles comme « dans Téléchargements, après 90 jours, à la Corbeille ». Vous regardez d'abord ce qui a expiré, ou elle s'exécute toute seule chaque jour.",
-   "Planifier : Lance un contrôle chaque jour à l'heure que tu choisis, même programme fermé. Montre ce qu'il a trouvé, ne touche pas aux fichiers.",
+   "Planifier : Lance un contrôle chaque jour à l'heure que tu choisis, même programme fermé. Montre ce qu’il a trouvé ; ne touche aux fichiers que si vous choisissez une action pour les doublons.",
    "Médias : Range films, séries, musique et livres dans les dossiers des serveurs multimédias, en lisant le nom du fichier et le .nfo.",
    "Balises : Écrit les tags de nombreux fichiers à la fois : musique et livres audio (titre, artiste, album, pochette), et les données des PDF et EPUB.",
    "Images : Change le format et la taille des images et retire les données cachées, comme la position GPS. Tu choisis de garder l'original à côté ou de le remplacer.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copiée"
  },
  "novita": {
+  "0.20.0": [
+   "Planifier : peut agir seul sur les doublons exacts (corbeille, déplacement dans un dossier ou suppression définitive), après la confirmation donnée à la création.",
+   "Surveiller : à l’allumage, demande quoi faire des fichiers déjà présents."
+  ],
   "0.19.0": [
    "Vidéo : on choisit les pistes audio et les sous-titres (ITA 7.1, ENG 5.1…) ; le son d'origine est conservé aussi en H.264 et H.265 quand le format le permet ; HDR vers SDR ; les séries sur disque sont numérotées S01E01.",
    "Pendant le travail, le temps restant s'affiche, et à la fin l'ordinateur peut se mettre en veille ou s'éteindre seul, avec une minute pour annuler.",
@@ -783,7 +787,7 @@
       "<strong>déplace tout seul (annulable depuis le Journal)</strong> : chaque nouveau fichier est déplacé sans demander. Au démarrage, le programme demande une confirmation."
      ],
      "<strong>Démarrer / Arrêter</strong> allume et éteint la surveillance. <strong>contrôler toutes les (s)</strong> indique combien de secondes passent entre deux coups d'œil au dossier (10 au départ). <strong>fichier inchangé depuis (s)</strong> indique combien de secondes un fichier doit rester sans changement avant de compter comme terminé (10 au départ) ; sous Windows, il ne doit pas non plus être ouvert en écriture par un autre programme. Plusieurs dossiers peuvent être surveillés à la fois : changez le dossier à surveiller et appuyez de nouveau ; chacun a son bouton <strong>Arrêter</strong>.",
-     "Ce qui est laissé de côté : les fichiers déjà présents quand vous allumez la surveillance, les sous-dossiers, les téléchargements en cours (.part, .crdownload, .tmp et semblables), les fichiers qui commencent par « ~$ » ou par un point, les liens et, sous Windows, les fichiers cachés ou système. Au plus 50 fichiers par tour. Si le nom est déjà pris, le fichier arrive comme « nom (2) ». Les fichiers vides sont aussi laissés de côté. Pour les fichiers identiques à ceux de la destination, en déplacement automatique vous choisissez à l'avance dans <strong>fichiers identiques</strong> ; sinon la question est posée au moment voulu.",
+     "Si le dossier contient déjà des fichiers quand vous allumez la surveillance, le programme demande quoi en faire. Ce qui est laissé de côté : les sous-dossiers, les téléchargements en cours (.part, .crdownload, .tmp et semblables), les fichiers qui commencent par « ~$ » ou par un point, les liens et, sous Windows, les fichiers cachés ou système. Au plus 50 fichiers par tour. Si le nom est déjà pris, le fichier arrive comme « nom (2) ». Les fichiers vides sont aussi laissés de côté. Pour les fichiers identiques à ceux de la destination, en déplacement automatique vous choisissez à l'avance dans <strong>fichiers identiques</strong> ; sinon la question est posée au moment voulu.",
      "La surveillance ne fonctionne que tant que Master Organizer est ouvert (même si vous utilisez une autre section). Programme fermé, rien ne se passe : pour des contrôles programme fermé, il y a Planifier."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planifier",
     [
      "Lance un contrôle chaque jour à heure fixe, même programme fermé. Choisissez le <strong>Contrôle</strong> (doublons par contenu, photos similaires, fichiers abîmés (contrôle rapide), taille des dossiers, analyse par extension), le <strong>Dossier</strong> et l'heure dans <strong>tous les jours à</strong> (format 24 heures HH:MM, 03:00 au départ), puis <strong>Ajouter</strong>.",
-     "Une planification ne produit qu'un aperçu : elle ne supprime et ne déplace jamais rien. <strong>Voir le dernier résultat</strong> montre ce qu'elle a trouvé la dernière fois ; pour agir, ouvrez la section correspondante et confirmez vous-même. <strong>Exécuter maintenant</strong> lance le contrôle tout de suite, <strong>Retirer</strong> le supprime.",
+     "Normalement une planification ne produit qu’un aperçu. Avec « doublons par contenu », vous pouvez choisir dans <strong>action</strong> qu’elle agisse seule sur les doublons exacts : « envoyer à la Corbeille », « déplacer dans un dossier » ou « supprimer définitivement ». Vous confirmez une fois, à l’ajout ; le fichier le plus ancien de chaque groupe reste. <strong>Voir le dernier résultat</strong> montre ce qu'elle a trouvé la dernière fois ; pour agir, ouvrez la section correspondante et confirmez vous-même. <strong>Exécuter maintenant</strong> lance le contrôle tout de suite, <strong>Retirer</strong> le supprime.",
      "Où la planification est enregistrée :",
      [
       "Windows : Planificateur de tâches, dans le dossier Organizer ;",

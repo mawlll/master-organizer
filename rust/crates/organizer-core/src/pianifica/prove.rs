@@ -23,7 +23,7 @@ fn finto(p: &Prova) -> Arc<Mutex<Vec<String>>> {
 }
 
 fn job(id: &str, ora: &str) -> Job {
-    Job { id: id.into(), nome: "x".into(), ora: ora.into(), comando: vec!["spazio".into(), "x".into()] }
+    Job { id: id.into(), nome: "x".into(), ora: ora.into(), comando: vec!["spazio".into(), "x".into()], azione: None }
 }
 
 fn v(pezzi: &[&str]) -> Vec<String> {
@@ -213,7 +213,7 @@ fn test_crea_e_togli_nel_mac() {
             Ok(processo::Uscita { codice: Some(codice), out: String::new(), err: "Input/output error".into() })
         }) as processo::EseguiFinto,
     );
-    let j = Job { id: "ab12cd34".into(), nome: "x".into(), ora: "06:00".into(), comando: v(&["analisi", "/x"]) };
+    let j = Job { id: "ab12cd34".into(), nome: "x".into(), ora: "06:00".into(), comando: v(&["analisi", "/x"]), azione: None };
     sistema_crea(&j).unwrap();
     let f = p.t.join("Library/LaunchAgents/space.multiutility.organizer.ab12cd34.plist");
     assert!(f.exists());
@@ -317,4 +317,90 @@ fn test_cli() {
     assert_eq!(esegui(&["pianifica", "aggiungi", "--ora", "04:00", "--", "pulizia", "vuote", &d]).0, 2);
     assert_eq!(esegui(&["pianifica", "togli", &id]).0, 0);
     assert!(carica().is_empty());
+}
+
+/// Due doppioni in «in»: il giro con un'azione ne lascia uno solo.
+fn con_azione(azione: impl FnOnce(&Prova) -> Azione) -> (Prova, Map<String, Value>) {
+    let p = Prova::nuova();
+    let _visti = finto(&p);
+    p.file("in/a.txt", "stesso");
+    p.file("in/b.txt", "stesso");
+    let cmd = v(&["duplicati", "contenuto", &p.d.join("in").display().to_string()]);
+    let azione = azione(&p);
+    let j = aggiungi_con("x", "03:00", &cmd, Some(azione)).unwrap();
+    assert_eq!(carica(), std::slice::from_ref(&j));
+    let d = giro(&j.id, &esegui_cli).unwrap();
+    (p, d)
+}
+
+fn rimasti(p: &Prova) -> usize {
+    ["in/a.txt", "in/b.txt"].iter().filter(|n| p.d.join(n).exists()).count()
+}
+
+#[test]
+fn test_giro_con_azione_cestino_elimina_sposta() {
+    for azione in [Azione::Cestino, Azione::Elimina] {
+        let (p, d) = con_azione(|_| azione);
+        assert_eq!(d["risultato"]["fatti"], 1, "{d:?}");
+        assert_eq!(d["codice"], 0);
+        assert_eq!(rimasti(&p), 1);
+    }
+    let (p, d) = con_azione(|p| {
+        p.file("fuori/segno.bin", "altro");
+        Azione::Sposta { cartella: p.d.join("fuori").display().to_string() }
+    });
+    assert_eq!(d["risultato"]["fatti"], 1, "{d:?}");
+    assert_eq!(rimasti(&p), 1);
+    assert_eq!(fs::read_dir(p.d.join("fuori")).unwrap().count(), 2);
+    assert_eq!(crate::sicuro::elenco_registri().len(), 1);
+}
+
+#[test]
+fn test_azione_salta_i_riservati_e_tiene_il_diario() {
+    let (p, d) = con_azione(|p| {
+        p.file("in/.git/a.txt", "stesso");
+        p.file("in/node_modules/a.txt", "stesso");
+        p.file("in/Foto.photoslibrary/a.txt", "stesso");
+        Azione::Elimina
+    });
+    assert_eq!(d["risultato"]["fatti"], 1, "{d:?}");
+    assert_eq!(rimasti(&p), 1);
+    for r in ["in/.git/a.txt", "in/node_modules/a.txt", "in/Foto.photoslibrary/a.txt"] {
+        assert!(p.d.join(r).exists(), "{r}");
+    }
+    let diario = fs::read_to_string(crate::ambiente::cartella_dati().join("automatic_actions.log")).unwrap();
+    assert_eq!(diario.lines().count(), 1, "{diario}");
+}
+
+#[test]
+fn test_azione_rifiutata_in_rete() {
+    assert!(di_rete(Path::new(r"\\?\UNC\localhost\Users")));
+    assert!(di_rete(Path::new(r"\\server\dati")));
+    assert!(!di_rete(Path::new(r"\\?\C:\Users")));
+}
+
+#[test]
+fn test_azione_rifiutata_dove_non_si_puo() {
+    let p = Prova::nuova();
+    p.file("in/sotto/a.txt", "x");
+    let dentro = p.d.join("in");
+    let cartella = dentro.display().to_string();
+    let buono = v(&["duplicati", "contenuto", &cartella]);
+    let casa = crate::ambiente::casa().display().to_string();
+    let radice = dentro.ancestors().last().unwrap().display().to_string();
+    for cmd in [
+        v(&["duplicati", "foto", &cartella]),
+        v(&["spazio", &cartella]),
+        v(&["duplicati", "contenuto", &radice]),
+        v(&["duplicati", "contenuto", &casa]),
+        v(&["duplicati", "contenuto", "relativa"]),
+        v(&["duplicati", "contenuto", &cartella, "--ext", "txt"]),
+    ] {
+        assert!(controlla_azione(&cmd, &Azione::Elimina).is_err(), "{cmd:?}");
+    }
+    for verso in [dentro.join("sotto"), p.d.clone(), p.d.join("non-esiste")] {
+        let azione = Azione::Sposta { cartella: verso.display().to_string() };
+        assert!(controlla_azione(&buono, &azione).is_err(), "{verso:?}");
+    }
+    assert!(controlla_azione(&buono, &Azione::Cestino).is_ok());
 }

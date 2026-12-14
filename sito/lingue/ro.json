@@ -290,7 +290,7 @@
    "Raport lunar: Pe o pagină: cât spațiu este ocupat, ce a crescut de data trecută și ce se poate elibera.",
    "Urmărește: Supraveghează un dosar și sortează singur fișierele noi care apar, după regulile alese de tine.",
    "Expirări: Reguli precum «în Descărcări, după 90 de zile, în Coșul de reciclare». Vezi mai întâi ce a expirat sau le lași să ruleze singure în fiecare zi.",
-   "Programează: Pornește o verificare în fiecare zi la ora pe care o alegi, chiar și cu programul închis. Arată ce a găsit, nu atinge fișierele.",
+   "Programează: Pornește o verificare în fiecare zi la ora pe care o alegi, chiar și cu programul închis. Arată ce a găsit; atinge fișierele doar dacă alegi o acțiune pentru dubluri.",
    "Media: Ordonează filme, seriale, muzică și cărți în dosarele serverelor media, citind numele fișierului și .nfo.",
    "Etichetă: Scrie etichetele multor fișiere deodată: muzică și cărți audio (titlu, artist, album, copertă) și datele PDF și EPUB.",
    "Imagini: Schimbă formatul și dimensiunea imaginilor și elimină datele ascunse, cum ar fi locația GPS. Alegi dacă salvezi alături sau înlocuiești.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copiată"
  },
  "novita": {
+  "0.20.0": [
+   "Programează: poate acționa singură asupra dublurilor exacte (coș, mutare într-un dosar sau ștergere definitivă), după confirmarea dată la creare.",
+   "Urmărire: la pornire întreabă ce să facă cu fișierele deja prezente."
+  ],
   "0.19.0": [
    "Video: se aleg pistele audio și subtitrările (ITA 7.1, ENG 5.1…); sunetul original se păstrează și în H.264 și H.265 când formatul permite; HDR în SDR; serialele de pe disc sunt numerotate S01E01.",
    "În timpul lucrului se vede cât a mai rămas, iar la final calculatorul poate intra singur în repaus sau se poate închide, cu un minut pentru anulare.",
@@ -783,7 +787,7 @@
       "<strong>mută singur (se anulează din Jurnal)</strong>: fiecare fișier nou este mutat fără să se ceară nimic. La pornire programul cere confirmare."
      ],
      "<strong>Pornește / Oprește</strong> pornește și oprește urmărirea. <strong>verifică la fiecare (s)</strong> este numărul de secunde dintre două priviri în dosar (implicit 10). <strong>fișier neschimbat de (s)</strong> este numărul de secunde în care un fișier trebuie să rămână neschimbat ca să fie considerat terminat (implicit 10); pe Windows nu trebuie nici să fie deschis pentru scriere de alt program. Poți urmări mai multe dosare odată: schimbă dosarul urmărit și apasă din nou; fiecare are butonul său <strong>Oprește</strong>.",
-     "Ce rămâne pe dinafară: fișierele care erau deja acolo când pornești urmărirea, subdosarele, descărcările în curs (.part, .crdownload, .tmp și altele asemănătoare), fișierele care încep cu „~$” sau cu punct, legăturile și, pe Windows, fișierele ascunse sau de sistem. Cel mult 50 de fișiere pe tură. Dacă numele este deja ocupat, fișierul ajunge ca „nume (2)”. Rămân pe dinafară și fișierele goale. Pentru fișierele identice cu cele de la destinație, la mutarea automată alegi dinainte la <strong>fișiere identice</strong>; altfel întreabă pe loc.",
+     "Dacă în dosar există deja fișiere când pornești urmărirea, programul întreabă ce să facă cu ele. Ce rămâne pe dinafară: subdosarele, descărcările în curs (.part, .crdownload, .tmp și altele asemănătoare), fișierele care încep cu „~$” sau cu punct, legăturile și, pe Windows, fișierele ascunse sau de sistem. Cel mult 50 de fișiere pe tură. Dacă numele este deja ocupat, fișierul ajunge ca „nume (2)”. Rămân pe dinafară și fișierele goale. Pentru fișierele identice cu cele de la destinație, la mutarea automată alegi dinainte la <strong>fișiere identice</strong>; altfel întreabă pe loc.",
      "Urmărirea funcționează doar cât timp Master Organizer este deschis (chiar dacă folosești altă secțiune). Cu programul închis nu se întâmplă nimic: pentru verificări cu programul închis există Programează."
     ]
    ],
@@ -798,7 +802,7 @@
     "Programează",
     [
      "Execută o verificare în fiecare zi la o oră fixă, chiar și cu programul închis. Alege <strong>Verificare</strong> (duplicate după conținut, fotografii similare, fișiere defecte (verificare rapidă), dimensiunea dosarelor, analiză după extensie), <strong>Dosar</strong> și ora în <strong>în fiecare zi la</strong> (format de 24 de ore HH:MM, implicit 03:00), apoi <strong>Adaugă</strong>.",
-     "O programare produce doar o previzualizare: nu șterge și nu mută niciodată nimic. <strong>Vezi ultimul rezultat</strong> arată ce a găsit ultima dată; ca să acționezi, deschide secțiunea potrivită și confirmă tu. <strong>Execută acum</strong> pornește verificarea imediat, <strong>Scoate</strong> o șterge.",
+     "De regulă o programare produce doar o previzualizare. La „dubluri după conținut” poți alege în <strong>acțiune</strong> să acționeze singură asupra dublurilor exacte: „trimite în Coș”, „mută în dosar” sau „șterge definitiv”. Confirmi o dată, la adăugare; din fiecare grup rămâne cel mai vechi fișier. <strong>Vezi ultimul rezultat</strong> arată ce a găsit ultima dată; ca să acționezi, deschide secțiunea potrivită și confirmă tu. <strong>Execută acum</strong> pornește verificarea imediat, <strong>Scoate</strong> o șterge.",
      "Unde este înregistrată programarea:",
      [
       "Windows: Programatorul de activități, în dosarul Organizer;",

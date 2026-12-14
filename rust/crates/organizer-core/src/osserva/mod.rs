@@ -3,7 +3,8 @@
 //! Cartella osservata: guarda una cartella (es. Download) e propone, o fa da solo se l'utente lo
 //! sceglie, lo smistamento dei file NUOVI. Un file è pronto solo quando è stabile: stessa
 //! dimensione e data per `stabile_s` secondi, non è un file temporaneo di un download in corso e
-//! non è aperto da un altro programma. All'avvio i file già presenti non contano (baseline).
+//! non è aperto da un altro programma. All'avvio i file già presenti non contano (baseline),
+//! salvo che dalla finestra si risponda «Sì» alla domanda su di loro.
 //! Nessuna cancellazione: si sposta con registro (annullabile). [`passo`] non tocca niente: stesso
 //! codice per finestra, riga di comando e collaudi.
 

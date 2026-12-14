@@ -85,7 +85,7 @@ impl Default for Osserva {
                 .con_testo("stabile", "10"),
             tab: Tabella::new(&["file", "verso", "dimensione"], &[360.0, 360.0, 100.0]),
             attiva: false,
-            stato_testo: t("Spenta. I file già presenti all'avvio non si toccano."),
+            stato_testo: t("Spenta. All'avvio ti chiedo cosa fare dei file già presenti."),
             adesso: None,
             attive: Vec::new(),
             senza_domanda: false,
@@ -262,6 +262,8 @@ impl Osserva {
             }
         }
         self.in_lista(&attesa, &cfg);
+        let gia: Vec<PathBuf> = visti.iter().filter(|(_, v)| v.gia).map(|(k, _)| PathBuf::from(k)).collect();
+        let (cartella, sposta_da_solo) = (cfg.cartella.clone(), cfg.auto);
         let prossimo = Instant::now() + Duration::from_secs_f64(cfg.ogni);
         self.attive.push(Attiva { cfg, valori: self.campi.valori(false), visti, prossimo });
         self.attiva = true;
@@ -274,6 +276,35 @@ impl Osserva {
         match self.tab.len() {
             0 => f.stato(self.stato_testo.clone()),
             n => f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&n])),
+        }
+        f.ctx().request_repaint();
+        // riaccesa all'avvio del programma (senza domande): i presenti restano dove sono
+        if !gia.is_empty() && !self.senza_domanda {
+            let domanda = if sposta_da_solo {
+                tf("Ci sono già {0} file in questa cartella. Sposto anche loro?", &[&gia.len()])
+            } else {
+                tf("Ci sono già {0} file in questa cartella. Li metto in lista?", &[&gia.len()])
+            };
+            f.chiedi::<Osserva>(&t("Osserva"), domanda, move |s, f| s.prendi_presenti(&cartella, &gia, f));
+        }
+    }
+
+    /// «Sì» alla domanda dell'accensione: i file gia' presenti contano come nuovi.
+    fn prendi_presenti(&mut self, cartella: &Path, file: &[PathBuf], f: &mut Finestra) {
+        let Some(a) = self.attive.iter_mut().find(|a| sposta::stessa_cartella(&a.cfg.cartella, cartella)) else {
+            return;
+        };
+        for p in file {
+            if let Some(v) = a.visti.get_mut(&p.display().to_string()) {
+                v.gia = false;
+            }
+        }
+        // chi sposta da solo li prende al prossimo giro; gli altri li vedono subito in lista
+        if !a.cfg.auto {
+            let cfg = a.cfg.clone();
+            self.in_lista(file, &cfg);
+            self.ricorda_accesa();
+            f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
         }
         f.ctx().request_repaint();
     }
@@ -487,7 +518,7 @@ impl Scheda for Osserva {
         ui.horizontal_wrapped(|ui| {
             ui.label(t("Tempi"));
             self.campi.campo(ui, "ogni", &t("controlla ogni (s)"), 40.0);
-            self.campi.campo(ui, "stabile", &t("file fermo da (s)"), 40.0);
+            self.campi.campo(ui, "stabile", &t("file fermo da (s)"), 52.0);
             ui.label(RichText::new(&self.stato_testo).color(p.tenue));
         });
         ui.add_space(6.0);

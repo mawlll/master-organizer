@@ -139,7 +139,7 @@ definitiva). `--json` prima del comando dà l'uscita per gli script. Codici di u
 
 Schede nuove: **Integrità** (file rotti o troncati), **Confronto** (due cartelle per percorso, copia i mancanti senza sovrascrivere),
 **Spazio** (mappa a riquadri), **Osserva** (cartella guardata: avviso, o sposta da solo con registro), **Pianifica** (controlli
-giornalieri: Utilità di pianificazione su Windows, timer systemd utente su Linux; solo anteprima, mai azioni da soli).
+giornalieri: Utilità di pianificazione su Windows, timer systemd utente su Linux; di norma solo anteprima; sui doppioni esatti, se scelto e confermato dalla finestra, anche Cestino, spostamento o eliminazione automatica).
 Il **Registro** rimette dal Cestino i file mandati dalla Pulizia, dai Duplicati e dall'Integrità (tutti o solo alcuni).
 Duplicati ha anche i modi: ebook (stesso libro in più formati), doppioni della seconda cartella già nella prima, foto simili.
 

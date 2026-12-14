@@ -290,7 +290,7 @@
    "Měsíční zpráva: Na jedné stránce: kolik místa je zabráno, co od posledně narostlo a co se dá uvolnit.",
    "Sledovat: Hlídá složku a sám třídí nově příchozí soubory podle pravidel, která zvolíš.",
    "Expirace: Pravidla jako „ve Stažených souborech, po 90 dnech, do Koše“. Nejdřív se podíváš, co propadlo, nebo to běží samo každý den.",
-   "Naplánovat: Spustí kontrolu každý den v čase, který zvolíš, i při zavřeném programu. Ukáže, co našla, soubory nemění.",
+   "Naplánovat: Spustí kontrolu každý den v čase, který zvolíš, i při zavřeném programu. Ukáže, co našla; na soubory sáhne, jen když pro duplikáty zvolíš akci.",
    "Média: Roztřídí filmy, seriály, hudbu a knihy do složek mediálních serverů podle názvu souboru a .nfo.",
    "Tag: Zapisuje tagy mnoha souborů najednou: hudba a audioknihy (název, interpret, album, obal) a údaje PDF a EPUB.",
    "Obrázky: Mění formát a velikost obrázků a odstraňuje skrytá data, třeba polohu GPS. Vyber, zda uložit vedle, nebo nahradit.",
@@ -316,6 +316,10 @@
   "don_copiato": "Zkopírováno"
  },
  "novita": {
+  "0.20.0": [
+   "Naplánovat: s přesnými duplikáty umí naložit sama (koš, přesun do složky nebo trvalé smazání) po potvrzení při vytvoření kontroly.",
+   "Sledovat: při zapnutí se zeptá, co se soubory, které už ve složce jsou."
+  ],
   "0.19.0": [
    "Video: vybírají se zvukové stopy a titulky (ITA 7.1, ENG 5.1…); původní zvuk zůstane i v H.264 a H.265, když to formát dovolí; HDR do SDR; seriály z disku se číslují S01E01.",
    "Během práce je vidět, kolik zbývá, a na konci se počítač může sám uspat nebo vypnout, s minutou na zrušení.",
@@ -783,7 +787,7 @@
       "<strong>přesouvá samo (lze vrátit zpět z Protokolu)</strong>: každý nový soubor se přesune bez ptaní. Při spuštění program žádá o potvrzení."
      ],
      "<strong>Spustit / Zastavit</strong> zapíná a vypíná sledování. <strong>kontrolovat každých (s)</strong> je počet sekund mezi pohledy do složky (ve výchozím stavu 10). <strong>soubor beze změny po dobu (s)</strong> je počet sekund, po který se soubor nesmí změnit, aby se považoval za hotový (ve výchozím stavu 10); ve Windows navíc nesmí být otevřený pro zápis jiným programem. Lze sledovat více složek najednou: změňte sledovanou složku a stiskněte znovu; každá má své tlačítko <strong>Zastavit</strong>.",
-     "Co se vynechává: soubory, které tam byly už při zapnutí sledování, podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“. Vynechány jsou i prázdné soubory. U souborů identických s těmi v cíli při automatickém přesunu volíte předem v poli <strong>identické soubory</strong>; jinak se zeptá ve chvíli přesunu.",
+     "Jsou-li při zapnutí sledování ve složce už nějaké soubory, program se zeptá, co s nimi. Co se vynechává: podsložky, rozpracovaná stahování (.part, .crdownload, .tmp a podobné), soubory začínající na „~$“ nebo tečkou, odkazy a ve Windows skryté nebo systémové soubory. Nejvýše 50 souborů na jedno kolo. Pokud je název už obsazený, soubor dorazí jako „název (2)“. Vynechány jsou i prázdné soubory. U souborů identických s těmi v cíli při automatickém přesunu volíte předem v poli <strong>identické soubory</strong>; jinak se zeptá ve chvíli přesunu.",
      "Sledování funguje jen tehdy, když je Master Organizer otevřený (i když používáte jinou sekci). Se zavřeným programem se nic neděje: pro kontroly se zavřeným programem je tu Naplánovat."
     ]
    ],
@@ -798,7 +802,7 @@
     "Naplánovat",
     [
      "Spustí kontrolu každý den v pevný čas, i se zavřeným programem. Zvolte <strong>Kontrola</strong> (duplikáty podle obsahu, podobné fotky, poškozené soubory (rychlá kontrola), velikost složek, analýza podle přípony), <strong>Složka</strong> a čas v <strong>každý den v</strong> (24hodinový formát HH:MM, ve výchozím stavu 03:00), potom <strong>Přidat</strong>.",
-     "Plánovaná kontrola vytvoří jen náhled: nikdy nic nemaže ani nepřesouvá. <strong>Zobrazit poslední výsledek</strong> ukáže, co našla minule; chcete-li jednat, otevřete příslušnou sekci a potvrďte to sami. <strong>Provést teď</strong> spustí kontrolu hned, <strong>Odebrat</strong> ji smaže.",
+     "Běžně plánovaná kontrola vytvoří jen náhled. U „duplicit podle obsahu“ můžete v poli <strong>akce</strong> zvolit, aby s přesnými duplikáty nakládala sama: „do Koše“, „přesunout do složky“ nebo „trvale smazat“. Potvrdíte to jednou, při přidání; z každé skupiny zůstane nejstarší soubor. <strong>Zobrazit poslední výsledek</strong> ukáže, co našla minule; chcete-li jednat, otevřete příslušnou sekci a potvrďte to sami. <strong>Provést teď</strong> spustí kontrolu hned, <strong>Odebrat</strong> ji smaže.",
      "Kde je plán zaregistrovaný:",
      [
       "Windows: Plánovač úloh, ve složce Organizer;",

@@ -290,7 +290,7 @@
    "Rapporto mensile: In una pagina: quanto spazio è occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare.",
    "Osserva: Tiene d'occhio una cartella e smista da solo i file nuovi che arrivano, con le regole che scegli.",
    "Scadenze: Regole come «in Download, dopo 90 giorni, nel Cestino». Guardi prima cosa è scaduto, oppure lo fa da sola ogni giorno.",
-   "Pianifica: Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Mostra cosa ha trovato, non tocca i file.",
+   "Pianifica: Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Mostra cosa ha trovato; tocca i file solo se per i doppioni scegli un’azione.",
    "Media: Riordina film, serie, musica e libri nelle cartelle dei server multimediali, leggendo il nome del file e il .nfo.",
    "Tag: Scrive i tag di tanti file insieme: musica e audiolibri (titolo, artista, album, copertina), e i dati di PDF ed EPUB.",
    "Immagini: Cambia formato e misura alle immagini e toglie i dati nascosti, come la posizione GPS. Scegli se affiancare o sostituire.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copiato"
  },
  "novita": {
+  "0.20.0": [
+   "Pianifica: sui doppioni esatti può agire da sola (Cestino, spostamento in una cartella o eliminazione definitiva), dopo la conferma che dai quando crei la pianificazione.",
+   "Osserva: all’accensione chiede cosa fare dei file già presenti."
+  ],
   "0.19.0": [
    "Video: si scelgono le tracce audio e i sottotitoli (ITA 7.1, ENG 5.1…); l'audio originale resta anche in H.264 e H.265 quando il formato lo permette; HDR in SDR; le serie TV da disco si numerano S01E01.",
    "Durante il lavoro si vede quanto manca, e alla fine il computer può sospendersi o spegnersi da solo, con un minuto per annullare.",
@@ -783,7 +787,7 @@
       "<strong>sposta da solo (si annulla dal Registro)</strong>: ogni file nuovo viene spostato senza chiedere. All'avvio il programma chiede conferma."
      ],
      "<strong>Avvia / Ferma</strong> accende e spegne l'osservazione. <strong>controlla ogni (s)</strong> è ogni quanti secondi si guarda la cartella (di partenza 10). <strong>file fermo da (s)</strong> è da quanti secondi un file deve restare uguale prima di essere considerato finito (di partenza 10); su Windows deve anche non essere aperto in scrittura da un altro programma. Si possono osservare più cartelle insieme: cambia la cartella da osservare e premi di nuovo; ognuna ha il suo pulsante <strong>Ferma</strong>.",
-     "Cosa resta fuori: i file presenti quando accendi l'osservazione, le sottocartelle, i download in corso (.part, .crdownload, .tmp e simili), i file che iniziano con «~$» o con un punto, i collegamenti e, su Windows, i file nascosti o di sistema. Al massimo 50 file per giro. Se il nome è già preso il file arriva come «nome (2)». Restano fuori anche i file vuoti. Per i file identici a quelli già a destinazione, quando sposta da solo scegli prima in <strong>file identici</strong>; altrimenti te lo chiede al momento.",
+     "Se accendendo l’osservazione nella cartella ci sono già dei file, il programma chiede cosa farne. Cosa resta fuori: le sottocartelle, i download in corso (.part, .crdownload, .tmp e simili), i file che iniziano con «~$» o con un punto, i collegamenti e, su Windows, i file nascosti o di sistema. Al massimo 50 file per giro. Se il nome è già preso il file arriva come «nome (2)». Restano fuori anche i file vuoti. Per i file identici a quelli già a destinazione, quando sposta da solo scegli prima in <strong>file identici</strong>; altrimenti te lo chiede al momento.",
      "L'osservazione funziona solo con Master Organizer aperto (anche se stai usando un'altra sezione). A programma chiuso non succede niente: per i controlli a programma chiuso c'è Pianifica."
     ]
    ],
@@ -798,7 +802,7 @@
     "Pianifica",
     [
      "Fa un controllo ogni giorno a un'ora fissa, anche a programma chiuso. Scegli il <strong>Controllo</strong> (doppioni per contenuto, foto simili, file rotti (controllo veloce), peso delle cartelle, analisi per estensione), la <strong>Cartella</strong> e l'ora in <strong>ogni giorno alle</strong> (formato HH:MM a 24 ore, di partenza 03:00), poi <strong>Aggiungi</strong>.",
-     "Una pianificazione produce solo un'anteprima: non cancella e non sposta mai niente. <strong>Vedi l'ultimo risultato</strong> mostra cosa ha trovato l'ultima volta; per agire apri la sezione corrispondente e conferma tu. <strong>Esegui ora</strong> lancia subito il controllo, <strong>Togli</strong> lo cancella.",
+     "Di norma una pianificazione produce solo un’anteprima. Con «doppioni per contenuto» puoi scegliere in <strong>azione</strong> di agire da sola sui doppioni esatti: «manda al Cestino», «sposta in cartella» o «elimina per sempre». Lo confermi una volta, quando aggiungi la pianificazione; di ogni gruppo resta il file più vecchio. <strong>Vedi l'ultimo risultato</strong> mostra cosa ha trovato l'ultima volta; per agire apri la sezione corrispondente e conferma tu. <strong>Esegui ora</strong> lancia subito il controllo, <strong>Togli</strong> lo cancella.",
      "Dove viene registrata la pianificazione:",
      [
       "Windows: Utilità di pianificazione, nella cartella Organizer;",

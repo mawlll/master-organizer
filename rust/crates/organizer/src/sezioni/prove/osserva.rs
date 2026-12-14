@@ -34,6 +34,8 @@ fn propone_solo_i_nuovi_e_sposta_al_mio_ok() {
     prepara(&p, &mut h);
     premi(&mut h, &t("Avvia / Ferma"));
     assert!(banco::sezione::<Osserva>(&mut h).attiva);
+    assert!(banco::messaggio(&mut h).unwrap().contains(&tf("Ci sono già {0} file in questa cartella. Li metto in lista?", &[&1])));
+    premi(&mut h, &t("No"));
     p.file("in/nuovo.pdf", "n");
     due_giri(&mut h);
     let s = banco::sezione::<Osserva>(&mut h);
@@ -237,4 +239,19 @@ fn file_identici_al_mio_ok_chiede_cosa_fare() {
     aspetta(&mut h);
     assert!(p.d.join("fuori/PDF/a (2).pdf").is_file());
     assert!(!p.d.join("in/a.pdf").exists());
+}
+
+#[test]
+fn con_si_i_file_gia_presenti_vanno_in_lista() {
+    let p = Prova::nuova();
+    p.file("in/vecchio.pdf", "v");
+    let mut h = banco::apri("Osserva");
+    prepara(&p, &mut h);
+    premi(&mut h, &t("Avvia / Ferma"));
+    banco::si(&mut h);
+    let s = banco::sezione::<Osserva>(&mut h);
+    assert_eq!(s.tab.len(), 1);
+    assert_eq!(s.tab.righe[0].valori[0], "vecchio.pdf");
+    due_giri(&mut h);
+    assert_eq!(banco::sezione::<Osserva>(&mut h).tab.len(), 1); // niente doppi
 }

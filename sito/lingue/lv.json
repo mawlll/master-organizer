@@ -290,7 +290,7 @@
    "Mēneša pārskats: Vienā lapā: cik vietas aizņemts, kas pieaudzis kopš pēdējās reizes un ko var atbrīvot.",
    "Vērot: Uzrauga mapi un pats sakārto jaunos ienākošos failus pēc tevis izvēlētajiem noteikumiem.",
    "Derīgums: Noteikumi, piemēram, «mapē Lejupielādes pēc 90 dienām uz Atkritni». Vispirms apskatāt, kas novecojis, vai arī tie darbojas paši katru dienu.",
-   "Plānot: Katru dienu tevis izvēlētajā laikā palaiž pārbaudi, arī ja programma ir aizvērta. Parāda, ko atrada, failus neaiztiek.",
+   "Plānot: Katru dienu tevis izvēlētajā laikā palaiž pārbaudi, arī ja programma ir aizvērta. Parāda, ko atrada; failus aiztiek tikai tad, ja dublikātiem izvēlaties darbību.",
    "Mediji: Sakārto filmas, seriālus, mūziku un grāmatas multivides serveru mapēs, nolasot faila nosaukumu un .nfo.",
    "Tagi: Raksta daudzu failu tagus vienlaikus: mūzikai un audiogrāmatām (nosaukums, izpildītājs, albums, vāciņš) un PDF un EPUB datus.",
    "Attēli: Maina attēlu formātu un izmēru un noņem slēptos datus, piemēram, GPS atrašanās vietu. Izvēlies, vai saglabāt blakus vai aizstāt.",
@@ -316,6 +316,10 @@
   "don_copiato": "Nokopēts"
  },
  "novita": {
+  "0.20.0": [
+   "Plānot: var pati rīkoties ar precīziem dublikātiem (atkritne, pārvietošana uz mapi vai neatgriezeniska dzēšana) pēc apstiprinājuma, ko dodat izveidošanas brīdī.",
+   "Vērot: ieslēdzot jautā, ko darīt ar jau esošajiem failiem."
+  ],
   "0.19.0": [
    "Video: var izvēlēties audio celiņus un subtitrus (ITA 7.1, ENG 5.1…); oriģinālā skaņa saglabājas arī H.264 un H.265, ja formāts to ļauj; HDR uz SDR; seriāli no diska tiek numurēti S01E01.",
    "Darba laikā redzams atlikušais laiks, un beigās dators var pats aizmigt vai izslēgties, atcelšanai ir viena minūte.",
@@ -783,7 +787,7 @@
       "<strong>pārvieto pats (var atsaukt no Žurnāla)</strong>: katrs jauns fails tiek pārvietots, neko nejautājot. Sākot programma lūdz apstiprinājumu."
      ],
      "<strong>Sākt / Apturēt</strong> ieslēdz un izslēdz vērošanu. <strong>pārbaudīt ik pēc (s)</strong> ir sekunžu skaits starp mapes pārbaudēm (pēc noklusējuma 10). <strong>fails nemainīgs vismaz (s)</strong> ir sekunžu skaits, cik ilgi failam jāpaliek nemainīgam, lai to uzskatītu par pabeigtu (pēc noklusējuma 10); Windows sistēmā tas arī nedrīkst būt atvērts rakstīšanai citā programmā. Vienlaikus var uzraudzīt vairākas mapes: nomainiet uzraugāmo mapi un nospiediet vēlreiz; katrai ir sava poga <strong>Apturēt</strong>.",
-     "Kas netiek ņemts: faili, kas jau bija mapē, kad ieslēdzāt vērošanu, apakšmapes, notiekošas lejupielādes (.part, .crdownload, .tmp un līdzīgi), faili, kuru nosaukums sākas ar „~$” vai ar punktu, saites un Windows sistēmā slēptie vai sistēmas faili. Vienā reizē ne vairāk kā 50 faili. Ja nosaukums jau ir aizņemts, fails tiek saglabāts kā „nosaukums (2)”. Izlaisti tiek arī tukši faili. Par failiem, kas identiski mērķī esošajiem, automātiskā pārvietošanā izvēlaties iepriekš laukā <strong>identiski faili</strong>; citādi jautā tajā brīdī.",
+     "Ja, ieslēdzot vērošanu, mapē jau ir faili, programma jautā, ko ar tiem darīt. Kas netiek ņemts: apakšmapes, notiekošas lejupielādes (.part, .crdownload, .tmp un līdzīgi), faili, kuru nosaukums sākas ar „~$” vai ar punktu, saites un Windows sistēmā slēptie vai sistēmas faili. Vienā reizē ne vairāk kā 50 faili. Ja nosaukums jau ir aizņemts, fails tiek saglabāts kā „nosaukums (2)”. Izlaisti tiek arī tukši faili. Par failiem, kas identiski mērķī esošajiem, automātiskā pārvietošanā izvēlaties iepriekš laukā <strong>identiski faili</strong>; citādi jautā tajā brīdī.",
      "Vērošana darbojas tikai tad, kad Master Organizer ir atvērts (arī ja izmantojat citu sadaļu). Kad programma ir aizvērta, nekas nenotiek: pārbaudēm ar aizvērtu programmu ir sadaļa Plānot."
     ]
    ],
@@ -798,7 +802,7 @@
     "Plānot",
     [
      "Izpilda pārbaudi katru dienu noteiktā laikā, arī kad programma ir aizvērta. Izvēlieties <strong>Pārbaude</strong> (dublikāti pēc satura, līdzīgi foto, bojāti faili (ātrā pārbaude), mapju izmērs, analīze pēc paplašinājuma), <strong>Mape</strong> un laiku laukā <strong>katru dienu plkst.</strong> (24 stundu formāts HH:MM, pēc noklusējuma 03:00), tad <strong>Pievienot</strong>.",
-     "Plānota pārbaude veido tikai priekšskatījumu: tā nekad neko neizdzēš un nepārvieto. <strong>Skatīt pēdējo rezultātu</strong> parāda, ko tā atrada pēdējo reizi; lai rīkotos, atveriet atbilstošo sadaļu un apstipriniet paši. <strong>Izpildīt tagad</strong> uzreiz sāk pārbaudi, <strong>Noņemt</strong> to izdzēš.",
+     "Parasti plānota pārbaude veido tikai priekšskatījumu. Ar „dublikātiem pēc satura” laukā <strong>darbība</strong> var izvēlēties, lai tā pati rīkojas ar precīziem dublikātiem: „uz Atkritni”, „pārvietot uz mapi” vai „dzēst neatgriezeniski”. Apstiprināt vienreiz, pievienojot; no katras grupas paliek vecākais fails. <strong>Skatīt pēdējo rezultātu</strong> parāda, ko tā atrada pēdējo reizi; lai rīkotos, atveriet atbilstošo sadaļu un apstipriniet paši. <strong>Izpildīt tagad</strong> uzreiz sāk pārbaudi, <strong>Noņemt</strong> to izdzēš.",
      "Kur plānotā pārbaude tiek reģistrēta:",
      [
       "Windows: Uzdevumu plānotājs, mapē Organizer;",

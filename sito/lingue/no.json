@@ -290,7 +290,7 @@
    "Månedsrapport: På én side: hvor mye plass som er brukt, hva som har vokst siden sist og hva som kan frigjøres.",
    "Overvåk: Overvåker en mappe og sorterer selv nye filer som kommer inn, etter reglene du velger.",
    "Utløp: Regler som «i Downloads, etter 90 dager, til Papirkurven». Du ser først hva som er utløpt, eller den gjør det selv hver dag.",
-   "Planlegg: Starter en kontroll hver dag på tidspunktet du velger, også med programmet lukket. Viser hva den fant, rører ikke filene.",
+   "Planlegg: Starter en kontroll hver dag på tidspunktet du velger, også med programmet lukket. Viser hva den fant; rører filer bare hvis du velger en handling for duplikatene.",
    "Medier: Sorterer filmer, serier, musikk og bøker i mappene til medieservere, ut fra filnavnet og .nfo.",
    "Tagger: Skriver tagger for mange filer samtidig: musikk og lydbøker (tittel, artist, album, omslag), og dataene i PDF og EPUB.",
    "Bilder: Endrer format og størrelse på bilder og fjerner skjulte data, som GPS-posisjon. Du velger om det lagres ved siden av eller erstattes.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.20.0": [
+   "Planlegg: kan selv ta seg av nøyaktige duplikater (papirkurv, flytting til en mappe eller permanent sletting) etter bekreftelsen du gir når du oppretter den.",
+   "Overvåk: når den slås på, spør den hva som skal skje med filene som allerede er der."
+  ],
   "0.19.0": [
    "Video: velg lydspor og undertekster (ITA 7.1, ENG 5.1…); originallyden beholdes også i H.264 og H.265 når formatet tillater det; HDR til SDR; TV-serier fra plate nummereres S01E01.",
    "Underveis ser du hvor lang tid som gjenstår, og til slutt kan datamaskinen selv gå i hvilemodus eller slå seg av, med ett minutt til å avbryte.",
@@ -783,7 +787,7 @@
       "<strong>flytter selv (kan angres fra Loggen)</strong>: hver ny fil flyttes uten å spørre. Ved start ber programmet om bekreftelse."
      ],
      "<strong>Start / Stopp</strong> slår overvåkingen på og av. <strong>kontroller hver (s)</strong> er hvor mange sekunder det går mellom hver gang mappen sjekkes (10 som standard). <strong>filen uendret i (s)</strong> er hvor mange sekunder en fil må være uendret før den regnes som ferdig (10 som standard); i Windows må den heller ikke være åpen for skriving i et annet program. Flere mapper kan overvåkes samtidig: endre mappen som overvåkes og trykk igjen; hver har sin egen knapp <strong>Stopp</strong>.",
-     "Dette blir utelatt: filer som allerede var der da du slo på overvåkingen, undermapper, nedlastinger som pågår (.part, .crdownload, .tmp og lignende), filer som begynner med «~$» eller med et punktum, lenker og, i Windows, skjulte filer eller systemfiler. Høyst 50 filer per runde. Hvis navnet allerede er tatt, kommer filen fram som «navn (2)». Tomme filer utelates også. For filer som er identiske med dem i målet, velger du ved automatisk flytting på forhånd under <strong>identiske filer</strong>; ellers spør programmet der og da.",
+     "Ligger det allerede filer i mappen når du slår på overvåkingen, spør programmet hva som skal skje med dem. Dette blir utelatt: undermapper, nedlastinger som pågår (.part, .crdownload, .tmp og lignende), filer som begynner med «~$» eller med et punktum, lenker og, i Windows, skjulte filer eller systemfiler. Høyst 50 filer per runde. Hvis navnet allerede er tatt, kommer filen fram som «navn (2)». Tomme filer utelates også. For filer som er identiske med dem i målet, velger du ved automatisk flytting på forhånd under <strong>identiske filer</strong>; ellers spør programmet der og da.",
      "Overvåkingen virker bare mens Master Organizer er åpent (også hvis du bruker en annen seksjon). Med programmet lukket skjer ingenting: for kontroller med programmet lukket finnes Planlegg."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planlegg",
     [
      "Kjører en kontroll hver dag til et fast klokkeslett, også med programmet lukket. Velg <strong>Kontroll</strong> (duplikater etter innhold, lignende bilder, ødelagte filer (rask kontroll), størrelse på mappene, analyse etter filtype), <strong>Mappe</strong> og klokkeslettet i <strong>hver dag kl.</strong> (24-timersformat TT:MM, 03:00 som standard), og så <strong>Legg til</strong>.",
-     "En planlagt kontroll gir bare en forhåndsvisning: den sletter eller flytter aldri noe. <strong>Se det siste resultatet</strong> viser hva den fant sist; for å handle åpner du den tilsvarende seksjonen og bekrefter selv. <strong>Kjør nå</strong> starter kontrollen med en gang, <strong>Fjern</strong> sletter den.",
+     "Vanligvis gir en planlagt kontroll bare en forhåndsvisning. Med «duplikater etter innhold» kan du under <strong>handling</strong> la den selv ta seg av nøyaktige duplikater: «til Papirkurven», «flytt til mappe» eller «slett permanent». Du bekrefter én gang, når du legger den til; den eldste filen i hver gruppe blir igjen. <strong>Se det siste resultatet</strong> viser hva den fant sist; for å handle åpner du den tilsvarende seksjonen og bekrefter selv. <strong>Kjør nå</strong> starter kontrollen med en gang, <strong>Fjern</strong> sletter den.",
      "Hvor planen blir registrert:",
      [
       "Windows: Oppgaveplanlegging, i mappen Organizer;",

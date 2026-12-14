@@ -91,6 +91,21 @@
         });
       });
     }
+    // «Copia» accanto a ogni riga di comando da terminale
+    if (navigator.clipboard) {
+      document.querySelectorAll(".comandi[data-copia] li").forEach(function (riga) {
+        var elenco = riga.parentNode, comando = riga.querySelector("code"), c = document.createElement("button");
+        c.type = "button";
+        c.textContent = elenco.dataset.copia;
+        c.addEventListener("click", function () {
+          navigator.clipboard.writeText(comando.textContent).then(function () {
+            c.textContent = elenco.dataset.copiato;
+            setTimeout(function () { c.textContent = elenco.dataset.copia; }, 2000);
+          });
+        });
+        riga.appendChild(c);
+      });
+    }
     if (!radice.classList.contains("js")) return;
 
     // in una griglia o nell'anteprima, ogni elemento parte un poco dopo il precedente

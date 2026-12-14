@@ -22,7 +22,7 @@ use regex::Regex;
 
 use crate::base::{Avanzamento, AvanzamentoMb, Errore, Esito, Ferma};
 use crate::lingua::{t, tf};
-use crate::sicuro::{assoluto, cammina, cestino, collegamento, di_sistema, giro_cestino, tutti};
+use crate::sicuro::{assoluto, cammina, cestino, collegamento, di_sistema, giro_cestino, nome_libero, scrivi_registro, sposta_file, tutti};
 
 #[cfg(test)]
 mod prove;
@@ -735,6 +735,20 @@ fn dimensione(p: &Path) -> Result<u64, Lettura> {
     Ok(fs::metadata(p)?.len())
 }
 
+/// Lo stesso file visto da due percorsi (bind mount): toglierne uno toglie anche l'altro. Un
+/// collegamento fisico invece ha due nomi (`nlink` > 1) e l'altro resta.
+#[cfg(unix)]
+fn stesso_file_montato(a: &Path, b: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    matches!((fs::metadata(a), fs::metadata(b)),
+        (Ok(a), Ok(b)) if a.dev() == b.dev() && a.ino() == b.ino() && a.nlink() == 1)
+}
+
+#[cfg(not(unix))]
+fn stesso_file_montato(_: &Path, _: &Path) -> bool {
+    false
+}
+
 /// Ricontrollo subito prima del Cestino: il motivo per saltare, o `None` se si può togliere.
 fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<String>, Lettura> {
     if let Some(visto) = crate::innesto!("duplicati.ricontrollo", RicontrolloVisto) {
@@ -757,7 +771,9 @@ fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<S
                 }
             }
             Modo::Contenuto | Modo::Confronto => {
-                if dimensione(p)? != dimensione(&g.tieni)? || !stessa_impronta(p, &g.tieni, ferma)? {
+                if stesso_file_montato(p, &g.tieni) {
+                    Some(tf("è lo stesso file di quello da tenere: {0}", &[&p.display()]))
+                } else if dimensione(p)? != dimensione(&g.tieni)? || !stessa_impronta(p, &g.tieni, ferma)? {
                     Some(tf("contenuto cambiato dopo l'anteprima: {0}", &[&p.display()]))
                 } else {
                     None
@@ -810,6 +826,48 @@ fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<S
         Err(Lettura::Io(e)) => Ok(Some(format!("{}: {e}", p.display()))),
         altro => altro,
     }
+}
+
+/// Sposta i `da_togliere` di ogni gruppo in `destinazione`, senza sovrascrivere niente e con
+/// un registro «sposta» per rimetterli dov'erano. Stessi ricontrolli di `togli`.
+/// Ritorna (quanti spostati, errori e file saltati).
+pub fn sposta_doppi(
+    gruppi: &[Gruppo],
+    destinazione: &Path,
+    ferma: Option<&Ferma>,
+    avanzamento: Avanzamento,
+) -> (usize, Vec<String>) {
+    let lista: Vec<(&Gruppo, PathBuf)> =
+        gruppi.iter().flat_map(|g| g.da_togliere().into_iter().map(move |p| (g, p))).collect();
+    let mut fatte: Vec<(PathBuf, PathBuf)> = Vec::new();
+    let mut errori = Vec::new();
+    for (i, (g, p)) in lista.iter().enumerate() {
+        if fermato(ferma) {
+            break;
+        }
+        let esito = ancora_doppio(g, p, ferma);
+        if let Some(av) = avanzamento {
+            av(i + 1, lista.len());
+        }
+        match esito {
+            Err(Lettura::Fermato) => break,
+            Err(Lettura::Io(e)) => errori.push(format!("{}: {e}", p.display())),
+            Ok(Some(motivo)) => errori.push(tf("saltato, {0}", &[&motivo])),
+            Ok(None) => {
+                let dove = nome_libero(&destinazione.join(p.file_name().unwrap_or_default()), None);
+                match sposta_file(p, &dove, false) {
+                    Ok(()) => fatte.push((p.clone(), dove)),
+                    Err(e) => errori.push(format!("{}: {e}", p.display())),
+                }
+            }
+        }
+    }
+    if !fatte.is_empty()
+        && let Err(e) = scrivi_registro("sposta", &fatte, &tf("{0} file", &[&fatte.len()]))
+    {
+        errori.push(tf("spostati, ma registro non scritto (annullamento non disponibile): {0}", &[&e]));
+    }
+    (fatte.len(), errori)
 }
 
 /// Manda al Cestino i `da_togliere` di ogni gruppo, tranne gli `esclusi`. Mai il file da

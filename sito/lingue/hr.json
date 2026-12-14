@@ -290,7 +290,7 @@
    "Mjesečno izvješće: Na jednoj stranici: koliko je prostora zauzeto, što je poraslo od zadnjeg puta i što se može osloboditi.",
    "Prati: Prati mapu i sam razvrstava nove datoteke koje stignu, prema pravilima koja odabereš.",
    "Istek: Pravila poput „u Preuzimanjima, nakon 90 dana, u koš“. Prvo pogledaš što je isteklo ili se izvršavaju same svaki dan.",
-   "Planiraj: Svaki dan u vrijeme koje odabereš pokreće provjeru, i kad je program zatvoren. Pokazuje što je pronašao, ne dira datoteke.",
+   "Planiraj: Svaki dan u vrijeme koje odabereš pokreće provjeru, i kad je program zatvoren. Pokazuje što je pronašao; datoteke dira samo ako za duplikate odaberete radnju.",
    "Mediji: Razvrstava filmove, serije, glazbu i knjige u mape medijskih poslužitelja, čitajući naziv datoteke i .nfo.",
    "Oznake: Upisuje oznake mnogih datoteka odjednom: glazba i audioknjige (naslov, izvođač, album, omot) te podaci PDF-a i EPUB-a.",
    "Slike: Mijenja format i veličinu slika i uklanja skrivene podatke, poput GPS lokacije. Odaberi hoćeš li spremiti uz original ili zamijeniti.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopirano"
  },
  "novita": {
+  "0.20.0": [
+   "Planiraj: može sam postupati s točnim duplikatima (koš, premještanje u mapu ili trajno brisanje), nakon potvrde koju date pri stvaranju zadatka.",
+   "Prati: pri uključivanju pita što s datotekama koje su već tamo."
+  ],
   "0.19.0": [
    "Video: biraju se zvučni zapisi i titlovi (ITA 7.1, ENG 5.1…); izvorni zvuk ostaje i u H.264 i H.265 kad format to dopušta; HDR u SDR; serije s diska numeriraju se S01E01.",
    "Tijekom rada vidi se koliko je preostalo, a na kraju računalo može samo otići u mirovanje ili se ugasiti, uz minutu za odustajanje.",
@@ -783,7 +787,7 @@
       "<strong>premješta samo (poništava se iz Dnevnika)</strong>: svaka nova datoteka premješta se bez pitanja. Pri pokretanju program traži potvrdu."
      ],
      "<strong>Pokreni / Zaustavi</strong> uključuje i isključuje praćenje. <strong>provjeravaj svakih (s)</strong> je broj sekundi između dva pogleda na mapu (prema zadanim postavkama 10). <strong>datoteka nepromijenjena od (s)</strong> je broj sekundi koliko datoteka mora ostati nepromijenjena da bi se smatrala gotovom (prema zadanim postavkama 10); na Windowsu je osim toga ne smije držati otvorenom za pisanje neki drugi program. Može se pratiti više mapa odjednom: promijenite praćenu mapu i pritisnite ponovno; svaka ima svoj gumb <strong>Zaustavi</strong>.",
-     "Što se izostavlja: datoteke koje su već bile tamo kad uključite praćenje, podmape, preuzimanja u tijeku (.part, .crdownload, .tmp i slično), datoteke koje počinju s „~$” ili točkom, poveznice i, na Windowsu, skrivene ili sistemske datoteke. Najviše 50 datoteka po krugu. Ako je naziv već zauzet, datoteka stiže kao „naziv (2)”. Izostavljaju se i prazne datoteke. Za datoteke identične onima na odredištu pri automatskom premještanju birate unaprijed u <strong>identične datoteke</strong>; inače pita u tom trenutku.",
+     "Ako u mapi pri uključivanju praćenja već ima datoteka, program pita što s njima. Što se izostavlja: podmape, preuzimanja u tijeku (.part, .crdownload, .tmp i slično), datoteke koje počinju s „~$” ili točkom, poveznice i, na Windowsu, skrivene ili sistemske datoteke. Najviše 50 datoteka po krugu. Ako je naziv već zauzet, datoteka stiže kao „naziv (2)”. Izostavljaju se i prazne datoteke. Za datoteke identične onima na odredištu pri automatskom premještanju birate unaprijed u <strong>identične datoteke</strong>; inače pita u tom trenutku.",
      "Praćenje radi samo dok je Master Organizer otvoren (čak i ako koristite drugi odjeljak). Kad je program zatvoren, ništa se ne događa: za provjere dok je program zatvoren postoji Planiraj."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planiraj",
     [
      "Izvodi provjeru svaki dan u određeno vrijeme, čak i kad je program zatvoren. Odaberite <strong>Provjera</strong> (duplikati prema sadržaju, slične fotografije, oštećene datoteke (brza provjera), veličina mapa, analiza po ekstenziji), <strong>Mapa</strong> i vrijeme u <strong>svaki dan u</strong> (24-satni format HH:MM, prema zadanim postavkama 03:00), zatim <strong>Dodaj</strong>.",
-     "Planirani zadatak samo izrađuje pregled: nikad ništa ne briše niti premješta. <strong>Pogledaj zadnji rezultat</strong> pokazuje što je pronašao zadnji put; za radnju otvorite odgovarajući odjeljak i sami potvrdite. <strong>Izvrši sada</strong> odmah pokreće provjeru, <strong>Ukloni</strong> je briše.",
+     "Planirani zadatak obično samo izrađuje pregled. Uz „duplikate po sadržaju” u polju <strong>radnja</strong> možete odabrati da sam postupa s točnim duplikatima: „u Koš”, „premjesti u mapu” ili „trajno izbriši”. Potvrđujete jednom, pri dodavanju; iz svake skupine ostaje najstarija datoteka. <strong>Pogledaj zadnji rezultat</strong> pokazuje što je pronašao zadnji put; za radnju otvorite odgovarajući odjeljak i sami potvrdite. <strong>Izvrši sada</strong> odmah pokreće provjeru, <strong>Ukloni</strong> je briše.",
      "Gdje se planirani zadatak upisuje:",
      [
       "Windows: Planer zadataka, u mapi Organizer;",

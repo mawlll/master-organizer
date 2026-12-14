@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Pianificazione (`core/pianifica.py`): controlli ricorrenti (Utilita' di pianificazione su
-//! Windows, timer systemd utente su Linux, agente launchd su macOS). Il giro pianificato NON agisce
-//! mai: lancia il comando in anteprima e salva il risultato in `anteprime/<id>.json`. Per agire si
-//! apre la finestra, si rifa' l'anteprima e si conferma. Per questo i comandi accettati sono solo
-//! di lettura e qualunque opzione che agisce (--applica, --automatico, --copia-in-*) e' rifiutata
+//! Windows, timer systemd utente su Linux, agente launchd su macOS). Di norma il giro lancia il
+//! comando in anteprima e salva il risultato in `previews/<id>.json`. I comandi accettati sono solo
+//! di lettura: qualunque opzione che agisce (--applica, --automatico, --copia-in-*) e' rifiutata
 //! sia quando si salva sia quando si esegue.
+//! Unica eccezione, scelta e confermata dalla finestra: un'[`Azione`] sui doppioni per contenuto
+//! (Cestino, spostamento o eliminazione), mai sulle cartelle di sistema o troppo larghe.
 
+use std::collections::HashSet;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -18,6 +20,7 @@ use serde_json::{Map, Value, json};
 
 use crate::ambiente::{self, Sistema, cartella_dati};
 use crate::base::{Errore, Esito, Ferma};
+use crate::duplicati::{self, Gruppo};
 use crate::lingua::{t, tf};
 use crate::processo;
 
@@ -59,6 +62,156 @@ pub struct Job {
     pub nome: String,
     pub ora: String,
     pub comando: Vec<String>,
+    /// cosa fare dei doppioni trovati; senza, solo anteprima
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub azione: Option<Azione>,
+}
+
+/// L'azione automatica sui doppioni esatti: di ogni gruppo resta sempre il file piu' vecchio.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "tipo", rename_all = "lowercase")]
+pub enum Azione {
+    Cestino,
+    Elimina,
+    Sposta { cartella: String },
+}
+
+/// Le cartelle di sistema: niente azioni ne' dentro ne' sopra di loro.
+fn di_sistema() -> Vec<PathBuf> {
+    if ambiente::sistema() == Sistema::Windows {
+        ["SystemRoot", "ProgramFiles", "ProgramFiles(x86)", "ProgramData"]
+            .iter()
+            .filter_map(|v| ambiente::variabile_piena(v))
+            .map(PathBuf::from)
+            .collect()
+    } else {
+        ["/bin", "/etc", "/usr", "/boot", "/System", "/Library", "/Applications"].iter().map(PathBuf::from).collect()
+    }
+}
+
+/// Cartelle che un'azione automatica non tocca: nascoste (`.git`, `.ssh`...), `node_modules` e i
+/// pacchetti di macOS (la libreria di Foto si rompe se le si toglie un originale).
+fn riservato(nome: &std::ffi::OsStr) -> bool {
+    let nome = nome.to_string_lossy().to_lowercase();
+    nome.starts_with('.')
+        || nome == "node_modules"
+        || [".app", ".photoslibrary", ".musiclibrary", ".tvlibrary", ".aplibrary"].iter().any(|e| nome.ends_with(e))
+}
+
+/// Vero se sotto `radice` il percorso passa per qualcosa di riservato.
+fn protetto(percorso: &Path, radice: &Path) -> bool {
+    percorso.strip_prefix(radice).is_ok_and(|r| r.components().any(|c| riservato(c.as_os_str())))
+}
+
+/// Un percorso di rete (anche un'unita' mappata, che da vera diventa UNC): i confronti con le
+/// cartelle di sistema non varrebbero.
+fn di_rete(vera: &Path) -> bool {
+    let testo = vera.to_string_lossy();
+    testo.starts_with(r"\\?\UNC\") || (testo.starts_with(r"\\") && !testo.starts_with(r"\\?\"))
+}
+
+/// Vero se in questa cartella (vera, senza collegamenti) un'azione automatica e' ammessa: non la
+/// radice di un disco, non la casa o sopra, niente sistema, niente rete, niente dati dei programmi.
+fn adatta(cartella: &Path) -> bool {
+    let vera = |p: &Path| fs::canonicalize(p).ok();
+    let Some(c) = vera(cartella) else { return false };
+    if !c.is_dir() || c.parent().is_none() || di_rete(&c) {
+        return false;
+    }
+    let casa = ambiente::casa();
+    if vera(&casa).is_some_and(|h| h.starts_with(&c)) {
+        return false;
+    }
+    if di_sistema().iter().filter_map(|s| vera(s)).any(|s| c.starts_with(&s) || s.starts_with(&c)) {
+        return false;
+    }
+    let provvisori = vera(&std::env::temp_dir());
+    let in_provvisori = provvisori.is_some_and(|t| c.starts_with(t));
+    let nascosta = vera(&casa).is_some_and(|h| protetto(&c, &h));
+    if nascosta && !in_provvisori {
+        return false;
+    }
+    let dati = [casa.join("AppData"), casa.join("Library"), casa.join(".config"), cartella_dati()];
+    !dati.iter().filter_map(|d| vera(d)).any(|d| d.starts_with(&c) || (c.starts_with(&d) && !in_provvisori))
+}
+
+/// Errore se l'azione non si puo' fare con questo comando e queste cartelle.
+pub fn controlla_azione<S: AsRef<str>>(cmd: &[S], azione: &Azione) -> Esito<()> {
+    let pezzi: Vec<&str> = cmd.iter().map(AsRef::as_ref).collect();
+    let ["duplicati", "contenuto", cartella] = pezzi.as_slice() else {
+        return Err(Errore::valore(t("l'azione automatica vale solo per i doppioni per contenuto")));
+    };
+    let non_adatta = |c: &str| Errore::valore(tf("cartella non adatta a un'azione automatica: {0}", &[&c]));
+    let origine = Path::new(cartella);
+    if !origine.is_absolute() || !adatta(origine) {
+        return Err(non_adatta(cartella));
+    }
+    let Azione::Sposta { cartella: verso } = azione else { return Ok(()) };
+    let destinazione = Path::new(verso);
+    if !destinazione.is_absolute() || !adatta(destinazione) {
+        return Err(non_adatta(verso));
+    }
+    let (a, b) = (fs::canonicalize(origine)?, fs::canonicalize(destinazione)?);
+    if a.starts_with(&b) || b.starts_with(&a) {
+        return Err(Errore::valore(t("la destinazione deve stare fuori dalla cartella controllata, e viceversa")));
+    }
+    Ok(())
+}
+
+/// Cerca i doppioni esatti e fa l'azione: (risultato del giro, codice d'uscita).
+fn agisci(cmd: &[String], azione: &Azione) -> Esito<(Value, i32)> {
+    controlla_azione(cmd, azione)?;
+    let cartella = PathBuf::from(cmd.get(2).map_or("", String::as_str));
+    let mut gruppi =
+        duplicati::per_contenuto(&cartella, true, &[] as &[&str], duplicati::Criterio::PiuVecchio, None, None);
+    // fuori i file riservati; se e' riservato quello da tenere, il gruppo resta com'e'
+    gruppi.retain_mut(|g| {
+        g.elementi.retain(|p| !protetto(p, &cartella));
+        g.elementi.len() > 1 && g.elementi.contains(&g.tieni)
+    });
+    let byte: u64 = gruppi
+        .iter()
+        .flat_map(|g| g.da_togliere().into_iter().filter_map(|p| g.dimensioni.get(&p).copied()))
+        .sum();
+    let nessuno = HashSet::new();
+    let (tipo, (fatti, errori)) = match azione {
+        Azione::Cestino => ("cestino", duplicati::togli_con(&gruppi, &nessuno, None, None, false)),
+        Azione::Elimina => ("elimina", duplicati::togli_con(&gruppi, &nessuno, None, None, true)),
+        Azione::Sposta { cartella } => {
+            ("sposta", duplicati::sposta_doppi(&gruppi, Path::new(cartella), None, None))
+        }
+    };
+    // solo i file tolti davvero, e una riga ciascuno nel diario (in sola aggiunta)
+    let tolti: Vec<(PathBuf, &Gruppo)> = gruppi
+        .iter()
+        .flat_map(|g| g.da_togliere().into_iter().map(move |p| (p, g)))
+        .filter(|(p, _)| !p.exists())
+        .collect();
+    let mut errori = errori;
+    if let Err(e) = annota(tipo, &tolti) {
+        errori.push(e.to_string());
+    }
+    let file: Vec<String> = tolti.iter().map(|(p, _)| p.display().to_string()).collect();
+    let risultato = json!({
+        "azione": tipo, "fatti": fatti, "errori": errori,
+        "gruppi_n": gruppi.len(), "byte_da_liberare": byte, "doppioni": file,
+    });
+    let codice = if risultato["errori"].as_array().is_some_and(Vec::is_empty) { 0 } else { 1 };
+    Ok((risultato, codice))
+}
+
+/// Il diario delle azioni automatiche: quando, cosa, file tolto, file tenuto.
+fn annota(tipo: &str, tolti: &[(PathBuf, &Gruppo)]) -> io::Result<()> {
+    if tolti.is_empty() {
+        return Ok(());
+    }
+    let mut diario =
+        fs::OpenOptions::new().create(true).append(true).open(cartella_dati().join("automatic_actions.log"))?;
+    let quando = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
+    for (p, g) in tolti {
+        writeln!(diario, "{quando}\t{tipo}\t{}\t{}", p.display(), g.tieni.display())?;
+    }
+    Ok(())
 }
 
 /// La registrazione nel sistema, finta nei collaudi: (crea, togli).
@@ -367,14 +520,22 @@ fn nuovo_id() -> String {
 }
 
 pub fn aggiungi<S: AsRef<str>>(nome: &str, ora: &str, cmd: &[S]) -> Esito<Job> {
+    aggiungi_con(nome, ora, cmd, None)
+}
+
+/// Come [`aggiungi`], con un'azione sui doppioni (solo dalla finestra, dopo la conferma).
+pub fn aggiungi_con<S: AsRef<str>>(nome: &str, ora: &str, cmd: &[S], azione: Option<Azione>) -> Esito<Job> {
     controlla_comando(cmd)?;
+    if let Some(a) = &azione {
+        controlla_azione(cmd, a)?;
+    }
     if !ora_buona(ora) {
         return Err(Errore::valore(t("l'ora è nella forma HH:MM (24 ore)")));
     }
     let cmd: Vec<String> = cmd.iter().map(|s| s.as_ref().to_string()).collect();
     let nome = if nome.is_empty() { cmd.join(" ") } else { nome.to_string() };
     let nome: String = nome.chars().take(80).collect::<String>().trim().to_string();
-    let job = Job { id: nuovo_id(), nome, ora: ora.to_string(), comando: cmd };
+    let job = Job { id: nuovo_id(), nome, ora: ora.to_string(), comando: cmd, azione };
     sistema_crea(&job)?; // prima il sistema: se fallisce, niente a meta'
     let mut jobs = carica();
     jobs.push(job.clone());
@@ -431,13 +592,30 @@ pub fn giro(job_id: &str, esegui: &EseguiCli) -> Esito<Map<String, Value>> {
         return Err(Errore::valore(tf("pianificazione sconosciuta: {0}", &[&job_id])));
     };
     controlla_comando(&job.comando)?; // riletto dal disco: ricontrollato
-    let mut argv = vec!["--json".to_string()];
-    argv.extend(job.comando.iter().cloned());
-    let (mut out, mut err) = (Vec::new(), Vec::new());
-    let codice = esegui(&argv, &mut out, &mut err);
-    let out = String::from_utf8_lossy(&out).into_owned();
-    let err = String::from_utf8_lossy(&err).into_owned();
-    let risultato = serde_json::from_str::<Value>(&out).unwrap_or_else(|_| json!({"testo": coda(&out, 4000)}));
+    let (risultato, codice, err) = if let Some(azione) = &job.azione {
+        // un rifiuto (cartella sparita, non piu' adatta) si scrive: se no resta l'ultimo successo
+        match agisci(&job.comando, azione) {
+            Ok((risultato, codice)) => (risultato, codice, String::new()),
+            Err(e) => {
+                let tipo = match azione {
+                    Azione::Cestino => "cestino",
+                    Azione::Elimina => "elimina",
+                    Azione::Sposta { .. } => "sposta",
+                };
+                let testo = e.to_string();
+                (json!({"azione": tipo, "fatti": 0, "errori": [testo.clone()]}), 1, testo)
+            }
+        }
+    } else {
+        let mut argv = vec!["--json".to_string()];
+        argv.extend(job.comando.iter().cloned());
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        let codice = esegui(&argv, &mut out, &mut err);
+        let out = String::from_utf8_lossy(&out).into_owned();
+        let err = String::from_utf8_lossy(&err).into_owned();
+        let risultato = serde_json::from_str::<Value>(&out).unwrap_or_else(|_| json!({"testo": coda(&out, 4000)}));
+        (risultato, codice, err)
+    };
     let mut d = Map::new();
     d.insert("id".into(), json!(job_id));
     d.insert("nome".into(), json!(job.nome));
@@ -477,7 +655,18 @@ pub fn riassunto(d: Option<&Map<String, Value>>) -> String {
         _ => &vuoto,
     };
     let num = |k: &str| r.get(k).map_or_else(|| "0".to_string(), |v| come_str(Some(v)));
-    let parte = if r.contains_key("gruppi_n") {
+    let parte = if let Some(azione) = r.get("azione").and_then(Value::as_str) {
+        let quanti = num("fatti");
+        let fatto = match azione {
+            "cestino" => tf("{0} doppioni al Cestino", &[&quanti]),
+            "sposta" => tf("{0} doppioni spostati", &[&quanti]),
+            _ => tf("{0} doppioni eliminati per sempre", &[&quanti]),
+        };
+        match lunghezza(r.get("errori")) {
+            0 => fatto,
+            n => fatto + &tf(" Errori: {0}", &[&n]),
+        }
+    } else if r.contains_key("gruppi_n") {
         tf("{0} gruppi, {1} byte da liberare", &[&num("gruppi_n"), &num("byte_da_liberare")])
     } else if r.contains_key("rovinati") {
         tf(

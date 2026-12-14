@@ -290,7 +290,7 @@
    "Informe mensual: En una página: cuánto espacio está ocupado, qué ha crecido desde la última vez y qué se puede liberar.",
    "Vigilar: Vigila una carpeta y ordena solo los archivos nuevos que llegan, con las reglas que elijas.",
    "Caducidades: Reglas como «en Descargas, a los 90 días, a la Papelera de reciclaje». Primero miras qué ha caducado, o lo hace solo cada día.",
-   "Programar: Lanza una comprobación cada día a la hora que elijas, incluso con el programa cerrado. Muestra lo que ha encontrado, no toca los archivos.",
+   "Programar: Lanza una comprobación cada día a la hora que elijas, incluso con el programa cerrado. Muestra lo que ha encontrado; solo toca archivos si eliges una acción para los duplicados.",
    "Medios: Ordena películas, series, música y libros en las carpetas de los servidores multimedia, leyendo el nombre del archivo y el .nfo.",
    "Etiquetas: Escribe las etiquetas de muchos archivos a la vez: música y audiolibros (título, artista, álbum, portada), y los datos de PDF y EPUB.",
    "Imágenes: Cambia el formato y el tamaño de las imágenes y quita los datos ocultos, como la ubicación GPS. Eliges si guardar al lado o sustituir.",
@@ -316,6 +316,10 @@
   "don_copiato": "Copiada"
  },
  "novita": {
+  "0.20.0": [
+   "Programar: puede actuar sola sobre los duplicados exactos (papelera, mover a una carpeta o eliminar para siempre), tras la confirmación que das al crear la programación.",
+   "Vigilar: al activarse pregunta qué hacer con los archivos que ya estaban."
+  ],
   "0.19.0": [
    "Vídeo: se eligen las pistas de audio y los subtítulos (ITA 7.1, ENG 5.1…); el audio original se conserva también en H.264 y H.265 cuando el formato lo permite; HDR a SDR; las series de disco se numeran S01E01.",
    "Mientras trabaja se ve cuánto falta, y al final el ordenador puede suspenderse o apagarse solo, con un minuto para cancelar.",
@@ -783,7 +787,7 @@
       "<strong>mueve por sí solo (se deshace desde el Registro)</strong>: cada archivo nuevo se mueve sin preguntar. Al iniciar, el programa pide confirmación."
      ],
      "<strong>Iniciar / Detener</strong> activa y desactiva la vigilancia. <strong>comprobar cada (s)</strong> es cuántos segundos pasan entre una mirada a la carpeta y la siguiente (10 por defecto). <strong>archivo quieto desde hace (s)</strong> es cuántos segundos debe quedar un archivo sin cambios antes de darlo por terminado (10 por defecto); en Windows además no debe estar abierto para escritura por otro programa. Se pueden vigilar varias carpetas a la vez: cambia la carpeta a vigilar y pulsa otra vez; cada una tiene su botón <strong>Detener</strong>.",
-     "Lo que queda fuera: los archivos que ya estaban al activar la vigilancia, las subcarpetas, las descargas en curso (.part, .crdownload, .tmp y parecidos), los archivos que empiezan por «~$» o por un punto, los enlaces y, en Windows, los archivos ocultos o de sistema. Como máximo 50 archivos por pasada. Si el nombre ya está ocupado el archivo llega como «nombre (2)». También quedan fuera los archivos vacíos. Para los archivos idénticos a los del destino, cuando mueve solo eliges antes en <strong>archivos idénticos</strong>; si no, pregunta en ese momento.",
+     "Si al activar la vigilancia la carpeta ya tiene archivos, el programa pregunta qué hacer con ellos. Lo que queda fuera: las subcarpetas, las descargas en curso (.part, .crdownload, .tmp y parecidos), los archivos que empiezan por «~$» o por un punto, los enlaces y, en Windows, los archivos ocultos o de sistema. Como máximo 50 archivos por pasada. Si el nombre ya está ocupado el archivo llega como «nombre (2)». También quedan fuera los archivos vacíos. Para los archivos idénticos a los del destino, cuando mueve solo eliges antes en <strong>archivos idénticos</strong>; si no, pregunta en ese momento.",
      "La vigilancia solo funciona mientras Master Organizer está abierto (aunque estés usando otra sección). Con el programa cerrado no pasa nada: para comprobaciones con el programa cerrado está Programar."
     ]
    ],
@@ -798,7 +802,7 @@
     "Programar",
     [
      "Ejecuta una comprobación cada día a una hora fija, incluso con el programa cerrado. Elige la <strong>Comprobación</strong> (duplicados por contenido, fotos similares, archivos dañados (comprobación rápida), tamaño de las carpetas, análisis por extensión), la <strong>Carpeta</strong> y la hora en <strong>cada día a las</strong> (formato de 24 horas HH:MM, 03:00 por defecto), luego <strong>Añadir</strong>.",
-     "Una programación solo produce una vista previa: nunca borra ni mueve nada. <strong>Ver el último resultado</strong> muestra lo que encontró la última vez; para actuar, abre la sección correspondiente y confirma tú. <strong>Ejecutar ahora</strong> lanza la comprobación enseguida, <strong>Quitar</strong> la borra.",
+     "Normalmente una programación solo produce una vista previa. Con «duplicados por contenido» puedes elegir en <strong>acción</strong> que actúe sola sobre los duplicados exactos: «enviar a la Papelera», «mover a una carpeta» o «eliminar para siempre». Lo confirmas una vez, al añadirla; de cada grupo queda el archivo más antiguo. <strong>Ver el último resultado</strong> muestra lo que encontró la última vez; para actuar, abre la sección correspondiente y confirma tú. <strong>Ejecutar ahora</strong> lanza la comprobación enseguida, <strong>Quitar</strong> la borra.",
      "Dónde se registra la programación:",
      [
       "Windows: Programador de tareas, en la carpeta Organizer;",

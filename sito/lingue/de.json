@@ -290,7 +290,7 @@
    "Monatsbericht: Auf einer Seite: wie viel Platz belegt ist, was seit dem letzten Mal gewachsen ist und was sich freigeben lässt.",
    "Beobachten: Behält einen Ordner im Auge und sortiert neu eintreffende Dateien selbst, nach den Regeln, die du wählst.",
    "Ablaufregeln: Regeln wie „in Downloads, nach 90 Tagen, in den Papierkorb“. Du siehst zuerst, was abgelaufen ist, oder es läuft täglich von selbst.",
-   "Planen: Startet jeden Tag zur gewählten Uhrzeit eine Prüfung, auch bei geschlossenem Programm. Zeigt, was sie gefunden hat, ändert keine Dateien.",
+   "Planen: Startet jeden Tag zur gewählten Uhrzeit eine Prüfung, auch bei geschlossenem Programm. Zeigt, was gefunden wurde; ändert Dateien nur, wenn du für Duplikate eine Aktion wählst.",
    "Medien: Ordnet Filme, Serien, Musik und Bücher in die Ordner von Medienservern ein und liest dabei Dateinamen und .nfo.",
    "Tags: Schreibt Tags vieler Dateien auf einmal: Musik und Hörbücher (Titel, Interpret, Album, Cover) sowie die Daten von PDF und EPUB.",
    "Bilder: Ändert Format und Größe von Bildern und entfernt versteckte Daten wie den GPS-Standort. Du wählst, ob daneben gespeichert oder ersetzt wird.",
@@ -316,6 +316,10 @@
   "don_copiato": "Kopiert"
  },
  "novita": {
+  "0.20.0": [
+   "Planen: kann exakte Duplikate selbst behandeln (Papierkorb, Verschieben in einen Ordner oder endgültiges Löschen), nach der Bestätigung beim Anlegen der Planung.",
+   "Beobachten: fragt beim Einschalten, was mit den schon vorhandenen Dateien geschehen soll."
+  ],
   "0.19.0": [
    "Video: Tonspuren und Untertitel sind wählbar (ITA 7.1, ENG 5.1…); der Originalton bleibt auch in H.264 und H.265 erhalten, wenn das Format es zulässt; HDR zu SDR; Serien von Disc werden als S01E01 nummeriert.",
    "Während der Arbeit sieht man die Restzeit, und am Ende kann der Computer von selbst in den Ruhezustand gehen oder herunterfahren, mit einer Minute zum Abbrechen.",
@@ -783,7 +787,7 @@
       "<strong>verschiebt von selbst (im Protokoll rückgängig zu machen)</strong>: Jede neue Datei wird ohne Nachfrage verschoben. Beim Starten bittet das Programm um Bestätigung."
      ],
      "<strong>Starten / Anhalten</strong> schaltet das Beobachten ein und aus. <strong>Prüfung alle (s)</strong> ist, wie viele Sekunden zwischen zwei Blicken in den Ordner vergehen (standardmäßig 10). <strong>Datei unverändert seit (s)</strong> ist, wie viele Sekunden eine Datei unverändert bleiben muss, bevor sie als fertig gilt (standardmäßig 10); unter Windows darf sie außerdem nicht von einem anderen Programm zum Schreiben geöffnet sein. Mehrere Ordner lassen sich gleichzeitig überwachen: den zu überwachenden Ordner ändern und erneut drücken; jeder hat seine eigene Schaltfläche <strong>Anhalten</strong>.",
-     "Was ausgelassen wird: Dateien, die schon da waren, als du das Beobachten eingeschaltet hast, Unterordner, laufende Downloads (.part, .crdownload, .tmp und ähnliche), Dateien, die mit „~$“ oder einem Punkt beginnen, Verknüpfungen und unter Windows versteckte oder Systemdateien. Höchstens 50 Dateien pro Runde. Wenn der Name schon vergeben ist, kommt die Datei als „Name (2)“ an. Auch leere Dateien bleiben außen vor. Für Dateien, die mit vorhandenen identisch sind, wählen Sie beim automatischen Verschieben vorher unter <strong>identische Dateien</strong>; sonst wird im Moment gefragt.",
+     "Liegen beim Einschalten des Beobachtens schon Dateien im Ordner, fragt das Programm, was damit geschehen soll. Was ausgelassen wird: Unterordner, laufende Downloads (.part, .crdownload, .tmp und ähnliche), Dateien, die mit „~$“ oder einem Punkt beginnen, Verknüpfungen und unter Windows versteckte oder Systemdateien. Höchstens 50 Dateien pro Runde. Wenn der Name schon vergeben ist, kommt die Datei als „Name (2)“ an. Auch leere Dateien bleiben außen vor. Für Dateien, die mit vorhandenen identisch sind, wählen Sie beim automatischen Verschieben vorher unter <strong>identische Dateien</strong>; sonst wird im Moment gefragt.",
      "Das Beobachten funktioniert nur, solange Master Organizer offen ist (auch wenn du einen anderen Bereich benutzt). Bei geschlossenem Programm passiert nichts: Für Prüfungen bei geschlossenem Programm gibt es Planen."
     ]
    ],
@@ -798,7 +802,7 @@
     "Planen",
     [
      "Führt jeden Tag zu einer festen Uhrzeit eine Prüfung aus, auch bei geschlossenem Programm. Wähle die <strong>Prüfung</strong> (Duplikate nach Inhalt, ähnliche Fotos, defekte Dateien (schnelle Prüfung), Größe der Ordner, Analyse nach Endung), den <strong>Ordner</strong> und die Uhrzeit in <strong>jeden Tag um</strong> (24-Stunden-Format HH:MM, standardmäßig 03:00), dann <strong>Hinzufügen</strong>.",
-     "Eine Planung erzeugt nur eine Vorschau: Sie löscht und verschiebt nie etwas. <strong>Letztes Ergebnis ansehen</strong> zeigt, was sie beim letzten Mal gefunden hat; um zu handeln, öffne den passenden Bereich und bestätige selbst. <strong>Jetzt ausführen</strong> startet die Prüfung sofort, <strong>Entfernen</strong> löscht sie.",
+     "Normalerweise erzeugt eine Planung nur eine Vorschau. Bei „Duplikate nach Inhalt“ kannst du unter <strong>Aktion</strong> wählen, dass sie exakte Duplikate selbst behandelt: „in den Papierkorb“, „in Ordner verschieben“ oder „endgültig löschen“. Du bestätigst einmal beim Hinzufügen; aus jeder Gruppe bleibt die älteste Datei. <strong>Letztes Ergebnis ansehen</strong> zeigt, was sie beim letzten Mal gefunden hat; um zu handeln, öffne den passenden Bereich und bestätige selbst. <strong>Jetzt ausführen</strong> startet die Prüfung sofort, <strong>Entfernen</strong> löscht sie.",
      "Wo die Planung eingetragen wird:",
      [
       "Windows: Aufgabenplanung, im Ordner Organizer;",

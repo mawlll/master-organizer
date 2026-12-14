@@ -19,7 +19,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Disco", segna("Analizza un disco intero: mappa a blocchi di ogni file colorata per tipo, albero delle cartelle più pesanti e peso per estensione.")),
     ("Analisi", segna("Mostra COSA occupa spazio: totali per tipo di file, i file più grandi, e un CSV da salvare.")),
     ("Osserva", segna("Tiene d'occhio una cartella e smista da solo i file nuovi che arrivano, con le regole che scegli.")),
-    ("Pianifica", segna("Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Mostra cosa ha trovato, non tocca i file.")),
+    ("Pianifica", segna("Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.")),
     ("Media", segna("Riordina film, serie, musica e libri nelle cartelle dei server multimediali, leggendo il nome del file e il .nfo.")),
     ("Tag", segna("Scrive i tag di tanti file insieme: musica e audiolibri (titolo, artista, album, copertina), e i dati di PDF ed EPUB.")),
     ("Immagini", segna("Cambia formato e misura alle immagini e toglie i dati nascosti, come la posizione GPS. Scegli se affiancare o sostituire.")),

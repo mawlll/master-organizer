@@ -711,10 +711,11 @@ impl Sito {
         let comandi: String = cmd.iter().map(|c| format!("        <li><code>{c}</code></li>\n")).collect();
         let l_cmd_t = &t.l_cmd_t;
         let l_req = &t.l_req;
+        let (copia, copiato) = (escape(&t.don_copia), escape(&t.don_copiato));
         let scheda = Self::scheda_os("linux", &t.l_h3, &t.l_sotto, &righe);
         let note = format!(
             r#"{vecchia}      <p class="requisiti">{l_cmd_t}</p>
-      <ul class="comandi">
+      <ul class="comandi" data-copia="{copia}" data-copiato="{copiato}">
 {comandi}      </ul>
       <p class="requisiti">{l_req}</p>
 "#
