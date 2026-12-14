@@ -471,7 +471,7 @@
    [
     "Prevádzkovateľ údajov",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonymný prevádzkovateľ (pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Tieto informácie sa poskytujú podľa článkov 13 a 14 nariadenia (EÚ) 2016/679 (GDPR) a talianskeho legislatívneho dekrétu 196/2003 v znení dekrétu 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Web tvoria statické stránky: žiadne účty, formuláre, spravodajce, reklama, štatistiky návštevnosti ani profilovanie. Nenačítava nič z iných webov.",
      [
-      "Prístupový protokol servera: <strong>vypnutý</strong>.",
-      "Chybový protokol servera: môže zaznamenať IP adresu a požiadavku, keď niečo zlyhá alebo sa prekročí limit požiadaviek. Rotuje v celkovom rozsahu 15 MB a používa sa len na bezpečnosť a prevádzku. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f)).",
-      "Ak nám napíšete, spracujeme vašu adresu a správu, aby sme odpovedali, a uchováme ich najviac 12 mesiacov po uzavretí požiadavky (čl. 6 ods. 1 písm. f))."
+      "Server webu <strong>nezaznamenáva ani neuchováva IP adresy</strong>: záznam prístupov je vypnutý a chyby požiadaviek sa nezapisujú.",
+      "Počítadlo stiahnutí: pri každom úplne stiahnutom programe server zaznamená len dátum, čas a názov súboru, bez IP adresy či iných údajov o sťahujúcom; slúži na zobrazenie celkového počtu.",
+      "Ak na GitHube vytvoríte hlásenie, jeho text a vaše používateľské meno sú <strong>verejné</strong> a spracúva ich aj GitHub, Inc. podľa svojich zásad; používame ich na odpoveď (čl. 6 ods. 1 písm. f). To, čo ste napísali, môžete upraviť alebo zmazať, prípadne nás požiadať o odstránenie hlásenia."
      ]
     ]
    ],
    [
     "Sieťový poskytovateľ",
     [
-     "Prevádzka prechádza sieťou spoločnosti Cloudflare, Inc., ktorá spracúva IP adresu a technické údaje požiadavky ako sprostredkovateľ, aby stránky doručila a chránila, a môže nastaviť cookies nevyhnutné pre bezpečnosť. Údaje sa môžu spracúvať v Spojených štátoch na základe rámca EÚ – USA na ochranu osobných údajov (Data Privacy Framework) a štandardných zmluvných doložiek. Informácie: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Prevádzkovateľ IP adresy nezbiera ani neuchováva: spracúva ich Cloudflare podľa vlastných zásad. Prevádzka prechádza sieťou spoločnosti Cloudflare, Inc., ktorá spracúva IP adresu a technické údaje požiadavky ako sprostredkovateľ, aby stránky doručila a chránila, a môže nastaviť cookies nevyhnutné pre bezpečnosť. Údaje sa môžu spracúvať v Spojených štátoch na základe rámca EÚ – USA na ochranu osobných údajov (Data Privacy Framework) a štandardných zmluvných doložiek. Informácie: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare môže tiež požiadať prehliadač, aby mu poslal technické hlásenie, keď sa stránka nenačíta pre chybu siete (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kto web prevádzkuje",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonymný prevádzkovateľ (pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Osobný, bezplatný, nekomerčný projekt: žiadny predaj, predplatné ani reklama. Dobrovoľné dary v kryptomene nezakladajú nárok na žiadne protiplnenie."
     ]
    ],

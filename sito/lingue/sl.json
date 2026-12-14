@@ -471,7 +471,7 @@
    [
     "Upravljavec podatkov",
     [
-     "[[TITOLARE]]. Stik: [[CONTATTO]].",
+     "Anonimni upravljavec (psevdonim [[TITOLARE]]). Stik: [[CONTATTO]].",
      "To obvestilo je podano na podlagi členov 13 in 14 Uredbe (EU) 2016/679 (GDPR) ter italijanske zakonodajne uredbe 196/2003, kot jo je spremenila uredba 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Stran je sestavljena iz statičnih strani: brez računov, obrazcev, novic po e-pošti, oglaševanja, statistike obiskov ali profiliranja. Ne nalaga ničesar z drugih strani.",
      [
-      "Dnevnik dostopov do strežnika: <strong>izklopljen</strong>.",
-      "Dnevnik napak strežnika: lahko zabeleži naslov IP in zahtevo, kadar kaj spodleti ali je presežena omejitev zahtev. Rotira se v skupni velikosti 15 MB in se uporablja samo za varnost in delovanje. Pravna podlaga: zakoniti interes (člen 6(1)(f)).",
-      "Če nam pišete, obdelujemo vaš naslov in sporočilo, da odgovorimo, in ju hranimo največ 12 mesecev po zaprtju zahteve (člen 6(1)(f))."
+      "Strežnik spletišča <strong>ne beleži in ne hrani naslovov IP</strong>: dnevnik dostopov je izklopljen, napake zahtev pa se ne zapisujejo.",
+      "Števec prenosov: za vsak v celoti prenesen program strežnik zabeleži le datum, uro in ime datoteke, brez naslova IP ali drugih podatkov o tem, kdo prenaša; služi prikazu skupnega števila.",
+      "Če na GitHubu odprete prijavo, sta njeno besedilo in vaše uporabniško ime <strong>javna</strong>, obdeluje pa ju tudi GitHub, Inc. po svojem pravilniku o zasebnosti; uporabljamo ju, da vam odgovorimo (člen 6(1)(f)). Kar ste napisali, lahko uredite ali izbrišete ali nas prosite, da prijavo odstranimo."
      ]
     ]
    ],
    [
     "Omrežni ponudnik",
     [
-     "Promet poteka prek omrežja družbe Cloudflare, Inc., ki kot obdelovalec obdeluje naslov IP in tehnične podatke zahteve za dostavo in zaščito strani ter lahko nastavi piškotke, ki so nujno potrebni za varnost. Podatki se lahko obdelujejo v Združenih državah Amerike na podlagi okvira EU–ZDA za varstvo podatkov in standardnih pogodbenih klavzul. Obvestilo: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Upravljavec naslovov IP ne zbira in ne hrani: obdeluje jih Cloudflare po svojem pravilniku o zasebnosti. Promet poteka prek omrežja družbe Cloudflare, Inc., ki kot obdelovalec obdeluje naslov IP in tehnične podatke zahteve za dostavo in zaščito strani ter lahko nastavi piškotke, ki so nujno potrebni za varnost. Podatki se lahko obdelujejo v Združenih državah Amerike na podlagi okvira EU–ZDA za varstvo podatkov in standardnih pogodbenih klavzul. Obvestilo: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare lahko brskalnik tudi prosi, naj mu pošlje tehnično poročilo, kadar se stran zaradi omrežne napake ne naloži (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kdo vodi stran",
     [
-     "[[TITOLARE]]. Stik: [[CONTATTO]].",
+     "Anonimni upravljavec (psevdonim [[TITOLARE]]). Stik: [[CONTATTO]].",
      "Osebni, brezplačen, nekomercialen projekt: brez prodaje, naročnin ali oglaševanja. Prostovoljne donacije v kriptovaluti ne dajejo pravice do ničesar v zameno."
     ]
    ],

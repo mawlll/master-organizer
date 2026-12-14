@@ -471,7 +471,7 @@
    [
     "Titolare del trattamento",
     [
-     "[[TITOLARE]]. Contatto: [[CONTATTO]].",
+     "Titolare anonimo (pseudonimo [[TITOLARE]]). Contatto: [[CONTATTO]].",
      "Questa informativa è resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Il sito è fatto di pagine statiche: non ha registrazione, moduli, newsletter, pubblicità, statistiche di visita né profilazione. Non carica risorse da altri siti.",
      [
-      "Registro degli accessi del server: <strong>disattivato</strong>.",
-      "Registro degli errori del server: può annotare l'indirizzo IP e la richiesta quando qualcosa va storto o quando un limite di frequenza viene superato. È tenuto a rotazione entro 15 MB complessivi e serve solo alla sicurezza e al funzionamento. Base giuridica: legittimo interesse (art. 6, par. 1, lett. f).",
-      "Se ci scrivi, trattiamo il tuo indirizzo e il contenuto del messaggio per risponderti, e li conserviamo non oltre 12 mesi dalla chiusura della richiesta (art. 6, par. 1, lett. f)."
+      "Il server del sito <strong>non registra né conserva indirizzi IP</strong>: il registro degli accessi è disattivato e gli errori sulle richieste non vengono scritti.",
+      "Contatore degli scaricamenti: per ogni programma scaricato per intero il server annota solo data, ora e nome del file, senza indirizzo IP né altri dati su chi scarica; serve a mostrare il totale.",
+      "Se apri una segnalazione su GitHub, il testo e il tuo nome utente sono <strong>pubblici</strong> e li tratta anche GitHub, Inc. secondo la sua informativa; li usiamo per risponderti (art. 6, par. 1, lett. f). Puoi modificare o cancellare ciò che hai scritto, o chiederci di rimuovere la segnalazione."
      ]
     ]
    ],
    [
     "Fornitore di rete",
     [
-     "Il traffico passa dalla rete di Cloudflare, Inc., che per consegnare e proteggere le pagine tratta l'indirizzo IP e i dati tecnici della richiesta come responsabile del trattamento e può impostare cookie strettamente necessari alla sicurezza. I dati possono essere trattati negli Stati Uniti sulla base del quadro UE-USA per la protezione dei dati (Data Privacy Framework) e delle clausole contrattuali tipo. Informativa: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Il titolare non raccoglie né conserva indirizzi IP: a trattarli è Cloudflare, secondo la propria informativa. Il traffico passa dalla rete di Cloudflare, Inc., che per consegnare e proteggere le pagine tratta l'indirizzo IP e i dati tecnici della richiesta come responsabile del trattamento e può impostare cookie strettamente necessari alla sicurezza. I dati possono essere trattati negli Stati Uniti sulla base del quadro UE-USA per la protezione dei dati (Data Privacy Framework) e delle clausole contrattuali tipo. Informativa: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare può inoltre chiedere al browser di inviarle un rapporto tecnico quando una pagina non si carica per un errore di rete (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Chi cura il sito",
     [
-     "[[TITOLARE]]. Contatto: [[CONTATTO]].",
+     "Titolare anonimo (pseudonimo [[TITOLARE]]). Contatto: [[CONTATTO]].",
      "Progetto personale, gratuito e non commerciale: niente vendite, abbonamenti o pubblicità; le donazioni volontarie in criptovaluta non danno diritto a niente in cambio; il titolare non agisce come impresa e non ha partita IVA per questa attività."
     ]
    ],

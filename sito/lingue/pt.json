@@ -471,7 +471,7 @@
    [
     "Responsável pelo tratamento",
     [
-     "[[TITOLARE]]. Contacto: [[CONTATTO]].",
+     "Responsável anónimo (pseudónimo [[TITOLARE]]). Contacto: [[CONTATTO]].",
      "Esta informação é prestada nos termos dos artigos 13.º e 14.º do Regulamento (UE) 2016/679 (RGPD) e do Decreto Legislativo italiano 196/2003, alterado pelo Decreto 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "O site é feito de páginas estáticas: sem contas, formulários, boletins informativos, publicidade, estatísticas de visitas nem definição de perfis. Não carrega nada de outros sites.",
      [
-      "Registo de acessos do servidor: <strong>desativado</strong>.",
-      "Registo de erros do servidor: pode registar o endereço IP e o pedido quando algo falha ou um limite de pedidos é excedido. Rota dentro de 15 MB no total e é usado só para segurança e funcionamento. Base jurídica: interesse legítimo (art. 6.º, n.º 1, alínea f).",
-      "Se nos escrever, tratamos o seu endereço e a sua mensagem para responder, e conservamo-los no máximo 12 meses após o encerramento do pedido (art. 6.º, n.º 1, alínea f)."
+      "O servidor do site <strong>não regista nem conserva endereços IP</strong>: o registo de acessos está desativado e os erros dos pedidos não são escritos.",
+      "Contador de transferências: por cada programa transferido por completo, o servidor anota apenas data, hora e nome do ficheiro, sem endereço IP nem outros dados sobre quem transfere; serve para mostrar o total.",
+      "Se abrir um relato no GitHub, o texto e o seu nome de utilizador são <strong>públicos</strong> e também são tratados pela GitHub, Inc. segundo a sua política de privacidade; usamo-los para lhe responder (art. 6.º, n.º 1, al. f). Pode editar ou apagar o que escreveu, ou pedir-nos que removamos o relato."
      ]
     ]
    ],
    [
     "Fornecedor de rede",
     [
-     "O tráfego passa pela rede da Cloudflare, Inc., que trata o endereço IP e os dados técnicos do pedido como subcontratante para entregar e proteger as páginas, e pode colocar cookies estritamente necessários para a segurança. Os dados podem ser tratados nos Estados Unidos ao abrigo do Quadro de Proteção de Dados UE-EUA e de cláusulas contratuais-tipo. Informação: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "O responsável não recolhe nem conserva endereços IP: quem os trata é a Cloudflare, segundo a sua própria política de privacidade. O tráfego passa pela rede da Cloudflare, Inc., que trata o endereço IP e os dados técnicos do pedido como subcontratante para entregar e proteger as páginas, e pode colocar cookies estritamente necessários para a segurança. Os dados podem ser tratados nos Estados Unidos ao abrigo do Quadro de Proteção de Dados UE-EUA e de cláusulas contratuais-tipo. Informação: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. A Cloudflare pode também pedir ao navegador que lhe envie um relatório técnico quando uma página não carrega por um erro de rede (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Quem gere o site",
     [
-     "[[TITOLARE]]. Contacto: [[CONTATTO]].",
+     "Responsável anónimo (pseudónimo [[TITOLARE]]). Contacto: [[CONTATTO]].",
      "Um projeto pessoal, gratuito e sem fins comerciais: sem vendas, subscrições nem publicidade. Os donativos voluntários em criptomoeda não dão direito a nada em troca."
     ]
    ],

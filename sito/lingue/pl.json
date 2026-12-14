@@ -471,7 +471,7 @@
    [
     "Administrator danych",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonimowy administrator (pseudonim [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Niniejsza informacja jest udzielana na podstawie art. 13 i 14 rozporządzenia (UE) 2016/679 (RODO) oraz włoskiego dekretu ustawodawczego 196/2003 ze zmianami wprowadzonymi dekretem 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Strona składa się ze statycznych podstron: bez kont, formularzy, newsletterów, reklam, statystyk odwiedzin ani profilowania. Niczego nie ładuje z innych stron.",
      [
-      "Dziennik dostępu serwera: <strong>wyłączony</strong>.",
-      "Dziennik błędów serwera: może zapisać adres IP i żądanie, gdy coś zawiedzie lub zostanie przekroczony limit żądań. Jest rotowany w łącznym rozmiarze do 15 MB i służy wyłącznie bezpieczeństwu i działaniu. Podstawa prawna: prawnie uzasadniony interes (art. 6 ust. 1 lit. f).",
-      "Jeśli do nas napiszesz, przetwarzamy Twój adres i wiadomość, aby odpowiedzieć, i przechowujemy je nie dłużej niż 12 miesięcy po zamknięciu sprawy (art. 6 ust. 1 lit. f)."
+      "Serwer strony <strong>nie zapisuje ani nie przechowuje adresów IP</strong>: dziennik dostępu jest wyłączony, a błędy żądań nie są zapisywane.",
+      "Licznik pobrań: dla każdego programu pobranego w całości serwer zapisuje tylko datę, godzinę i nazwę pliku, bez adresu IP i innych danych o pobierającym; służy do pokazania łącznej liczby.",
+      "Jeśli otworzysz zgłoszenie na GitHubie, jego treść i Twoja nazwa użytkownika są <strong>publiczne</strong> i przetwarza je także GitHub, Inc. zgodnie ze swoją polityką prywatności; używamy ich, aby Ci odpowiedzieć (art. 6 ust. 1 lit. f). Możesz edytować lub usunąć to, co napisałeś, albo poprosić nas o usunięcie zgłoszenia."
      ]
     ]
    ],
    [
     "Dostawca sieci",
     [
-     "Ruch przechodzi przez sieć Cloudflare, Inc., która przetwarza adres IP i techniczne dane żądania jako podmiot przetwarzający, aby dostarczać i chronić strony, i może ustawiać pliki cookie ściśle niezbędne dla bezpieczeństwa. Dane mogą być przetwarzane w Stanach Zjednoczonych na podstawie EU-US Data Privacy Framework i standardowych klauzul umownych. Informacja: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Administrator nie zbiera ani nie przechowuje adresów IP: przetwarza je Cloudflare zgodnie z własną polityką prywatności. Ruch przechodzi przez sieć Cloudflare, Inc., która przetwarza adres IP i techniczne dane żądania jako podmiot przetwarzający, aby dostarczać i chronić strony, i może ustawiać pliki cookie ściśle niezbędne dla bezpieczeństwa. Dane mogą być przetwarzane w Stanach Zjednoczonych na podstawie EU-US Data Privacy Framework i standardowych klauzul umownych. Informacja: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare może też poprosić przeglądarkę o przesłanie raportu technicznego, gdy strona nie wczytuje się z powodu błędu sieci (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kto prowadzi stronę",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonimowy administrator (pseudonim [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Osobisty, bezpłatny, niekomercyjny projekt: bez sprzedaży, subskrypcji i reklam. Dobrowolne darowizny w kryptowalucie nie uprawniają do żadnego świadczenia w zamian."
     ]
    ],

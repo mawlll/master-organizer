@@ -471,7 +471,7 @@
    [
     "Adatkezelő",
     [
-     "[[TITOLARE]]. Kapcsolat: [[CONTATTO]].",
+     "Névtelen adatkezelő (álnév: [[TITOLARE]]). Kapcsolat: [[CONTATTO]].",
      "Ez a tájékoztató a 2016/679 európai uniós rendelet (GDPR) 13. és 14. cikke, valamint a 101/2018. számú rendelettel módosított 196/2003. számú olasz törvényerejű rendelet alapján készült."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Az oldal statikus oldalakból áll: nincs fiók, űrlap, hírlevél, hirdetés, látogatottsági statisztika vagy profilozás. Semmit nem tölt be más oldalakról.",
      [
-      "A szerver hozzáférési naplója: <strong>kikapcsolva</strong>.",
-      "A szerver hibanaplója: rögzítheti az IP-címet és a kérést, ha valami meghiúsul vagy túllépik a kérések korlátját. Összesen 15 MB-on belül forog, és csak biztonsági és üzemeltetési célra használjuk. Jogalap: jogos érdek (6. cikk (1) bekezdés f) pont).",
-      "Ha írsz nekünk, a címedet és az üzeneted a válaszadáshoz kezeljük, és legfeljebb 12 hónapig őrizzük a kérés lezárása után (6. cikk (1) bekezdés f) pont)."
+      "A webhely kiszolgálója <strong>nem naplóz és nem tárol IP-címeket</strong>: a hozzáférési napló ki van kapcsolva, és a kérések hibáit nem írja le.",
+      "Letöltésszámláló: minden teljesen letöltött programnál a kiszolgáló csak a dátumot, az időpontot és a fájlnevet jegyzi fel, IP-cím és a letöltőre vonatkozó más adat nélkül; az összes letöltés megjelenítésére szolgál.",
+      "Ha bejelentést nyit a GitHubon, annak szövege és a felhasználóneve <strong>nyilvános</strong>, és a GitHub, Inc. is kezeli a saját adatvédelmi tájékoztatója szerint; a válaszadásra használjuk (6. cikk (1) bekezdés f) pont). Amit írt, szerkesztheti vagy törölheti, vagy kérheti a bejelentés eltávolítását."
      ]
     ]
    ],
    [
     "Hálózati szolgáltató",
     [
-     "A forgalom a Cloudflare, Inc. hálózatán halad át, amely adatfeldolgozóként kezeli az IP-címet és a kérés műszaki adatait az oldalak kézbesítése és védelme érdekében, és a biztonsághoz feltétlenül szükséges sütiket állíthat be. Az adatok az Egyesült Államokban is feldolgozhatók az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) és általános szerződési feltételek alapján. Tájékoztató: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Az adatkezelő nem gyűjt és nem tárol IP-címeket: azokat a Cloudflare kezeli a saját adatvédelmi tájékoztatója szerint. A forgalom a Cloudflare, Inc. hálózatán halad át, amely adatfeldolgozóként kezeli az IP-címet és a kérés műszaki adatait az oldalak kézbesítése és védelme érdekében, és a biztonsághoz feltétlenül szükséges sütiket állíthat be. Az adatok az Egyesült Államokban is feldolgozhatók az EU–USA adatvédelmi keretrendszer (Data Privacy Framework) és általános szerződési feltételek alapján. Tájékoztató: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. A Cloudflare azt is kérheti a böngészőtől, hogy küldjön neki műszaki jelentést, ha egy oldal hálózati hiba miatt nem töltődik be (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Ki üzemelteti az oldalt",
     [
-     "[[TITOLARE]]. Kapcsolat: [[CONTATTO]].",
+     "Névtelen adatkezelő (álnév: [[TITOLARE]]). Kapcsolat: [[CONTATTO]].",
      "Személyes, ingyenes, nem kereskedelmi projekt: nincs értékesítés, előfizetés vagy hirdetés. Az önkéntes kriptovaluta-adományok semmilyen ellenszolgáltatásra nem jogosítanak."
     ]
    ],

@@ -471,7 +471,7 @@
    [
     "Verantwortlicher",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonymer Verantwortlicher (Pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Diese Information erfolgt nach den Artikeln 13 und 14 der Verordnung (EU) 2016/679 (DSGVO) und dem italienischen Gesetzesdekret 196/2003 in der durch das Dekret 101/2018 geänderten Fassung."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Die Website besteht aus statischen Seiten: keine Konten, Formulare, Newsletter, Werbung, Besucherstatistiken oder Profilbildung. Sie lädt nichts von anderen Websites nach.",
      [
-      "Zugriffsprotokoll des Servers: <strong>deaktiviert</strong>.",
-      "Fehlerprotokoll des Servers: Es kann die IP-Adresse und die Anfrage aufzeichnen, wenn etwas fehlschlägt oder ein Ratenlimit überschritten wird. Es rotiert innerhalb von insgesamt 15 MB und dient nur der Sicherheit und dem Betrieb. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f).",
-      "Wenn du uns schreibst, verarbeiten wir deine Adresse und Nachricht, um zu antworten, und bewahren sie nicht länger als 12 Monate nach Abschluss der Anfrage auf (Art. 6 Abs. 1 Buchst. f)."
+      "Der Server der Website <strong>protokolliert und speichert keine IP-Adressen</strong>: Das Zugriffsprotokoll ist deaktiviert und Fehler bei Anfragen werden nicht geschrieben.",
+      "Download-Zähler: Für jedes vollständig heruntergeladene Programm notiert der Server nur Datum, Uhrzeit und Dateiname, ohne IP-Adresse oder andere Angaben zur herunterladenden Person; er dient dazu, die Gesamtzahl anzuzeigen.",
+      "Wenn du auf GitHub eine Meldung eröffnest, sind ihr Text und dein Benutzername <strong>öffentlich</strong> und werden auch von GitHub, Inc. nach dessen Datenschutzerklärung verarbeitet; wir nutzen sie, um dir zu antworten (Art. 6 Abs. 1 Buchst. f). Du kannst deine Texte ändern oder löschen oder uns bitten, die Meldung zu entfernen."
      ]
     ]
    ],
    [
     "Netzwerkanbieter",
     [
-     "Der Datenverkehr läuft über das Netzwerk von Cloudflare, Inc., das die IP-Adresse und technische Anfragedaten als Auftragsverarbeiter verarbeitet, um die Seiten auszuliefern und zu schützen, und das für die Sicherheit unbedingt erforderliche Cookies setzen kann. Die Daten können in den Vereinigten Staaten auf Grundlage des EU-US-Datenschutzrahmens und von Standardvertragsklauseln verarbeitet werden. Datenschutzhinweis: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Der Verantwortliche erhebt und speichert keine IP-Adressen: Verarbeitet werden sie von Cloudflare nach dessen eigener Datenschutzerklärung. Der Datenverkehr läuft über das Netzwerk von Cloudflare, Inc., das die IP-Adresse und technische Anfragedaten als Auftragsverarbeiter verarbeitet, um die Seiten auszuliefern und zu schützen, und das für die Sicherheit unbedingt erforderliche Cookies setzen kann. Die Daten können in den Vereinigten Staaten auf Grundlage des EU-US-Datenschutzrahmens und von Standardvertragsklauseln verarbeitet werden. Datenschutzhinweis: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare kann deinen Browser außerdem auffordern, einen technischen Bericht zu senden, wenn eine Seite wegen eines Netzwerkfehlers nicht lädt (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Wer die Website betreibt",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonymer Verantwortlicher (Pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Ein privates, kostenloses, nicht kommerzielles Projekt: kein Verkauf, keine Abonnements, keine Werbung. Freiwillige Spenden in Kryptowährung begründen keinen Anspruch auf eine Gegenleistung."
     ]
    ],

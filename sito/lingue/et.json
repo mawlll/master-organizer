@@ -471,7 +471,7 @@
    [
     "Vastutav töötleja",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonüümne vastutav töötleja (varjunimi [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "See teave esitatakse määruse (EL) 2016/679 (isikuandmete kaitse üldmäärus, GDPR) artiklite 13 ja 14 ning Itaalia 2003. aasta seadusandliku dekreedi nr 196 alusel, mida on muudetud 2018. aasta dekreediga nr 101."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Sait koosneb staatilistest lehtedest: kontosid, vorme, uudiskirju, reklaami, külastusstatistikat ega profileerimist pole. See ei laadi midagi teistelt saitidelt.",
      [
-      "Serveri juurdepääsulogi: <strong>välja lülitatud</strong>.",
-      "Serveri vealogi: sinna võidakse salvestada IP-aadress ja päring, kui midagi ebaõnnestub või päringute piirmäär ületatakse. See roteerub kokku 15 MB piires ja seda kasutatakse ainult turvalisuse ja toimimise jaoks. Õiguslik alus: õigustatud huvi (artikli 6 lõike 1 punkt f).",
-      "Kui sa meile kirjutad, töötleme sinu aadressi ja sõnumit vastamiseks ning säilitame neid kuni 12 kuud pärast päringu sulgemist (artikli 6 lõike 1 punkt f)."
+      "Saidi server <strong>ei salvesta ega säilita IP-aadresse</strong>: juurdepääsulogi on välja lülitatud ja päringute vigu ei kirjutata.",
+      "Allalaadimiste loendur: iga tervikuna allalaaditud programmi kohta märgib server üles ainult kuupäeva, kellaaja ja faili nime, ilma IP-aadressi ja muude allalaadija andmeteta; see näitab koguarvu.",
+      "Kui avad GitHubis pöördumise, on selle tekst ja sinu kasutajanimi <strong>avalikud</strong> ning neid töötleb ka GitHub, Inc. oma privaatsusteate järgi; kasutame neid sulle vastamiseks (art 6 lg 1 p f). Saad kirjutatut muuta või kustutada või paluda meil pöördumise eemaldada."
      ]
     ]
    ],
    [
     "Võrguteenuse pakkuja",
     [
-     "Liiklus läheb läbi Cloudflare, Inc. võrgu, mis töötleb IP-aadressi ja päringu tehnilisi andmeid volitatud töötlejana lehtede edastamiseks ja kaitsmiseks ning võib määrata turvalisuse jaoks hädavajalikke küpsiseid. Andmeid võidakse töödelda Ameerika Ühendriikides ELi ja USA andmekaitseraamistiku ning standardsete lepingutingimuste alusel. Teave: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Vastutav töötleja IP-aadresse ei kogu ega säilita: neid töötleb Cloudflare oma privaatsusteate järgi. Liiklus läheb läbi Cloudflare, Inc. võrgu, mis töötleb IP-aadressi ja päringu tehnilisi andmeid volitatud töötlejana lehtede edastamiseks ja kaitsmiseks ning võib määrata turvalisuse jaoks hädavajalikke küpsiseid. Andmeid võidakse töödelda Ameerika Ühendriikides ELi ja USA andmekaitseraamistiku ning standardsete lepingutingimuste alusel. Teave: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare võib paluda brauseril saata talle ka tehnilise teate, kui leht võrguvea tõttu ei laadi (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kes saiti haldab",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonüümne vastutav töötleja (varjunimi [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Isiklik, tasuta, mittekaubanduslik projekt: ei mingit müüki, tellimusi ega reklaami. Vabatahtlikud krüptoraha annetused ei anna õigust mingile vastutasule."
     ]
    ],

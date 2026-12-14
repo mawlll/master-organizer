@@ -471,7 +471,7 @@
    [
     "Responsable du traitement",
     [
-     "[[TITOLARE]]. Contact : [[CONTATTO]].",
+     "Responsable anonyme (pseudonyme [[TITOLARE]]). Contact : [[CONTATTO]].",
      "Cette information est fournie en application des articles 13 et 14 du règlement (UE) 2016/679 (RGPD) et du décret législatif italien 196/2003 tel que modifié par le décret 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Le site est composé de pages statiques : ni comptes, ni formulaires, ni lettres d'information, ni publicité, ni statistiques de visite, ni profilage. Il ne charge rien depuis d'autres sites.",
      [
-      "Journal d'accès du serveur : <strong>désactivé</strong>.",
-      "Journal d'erreurs du serveur : il peut enregistrer l'adresse IP et la requête lorsqu'un échec se produit ou qu'une limite de débit est dépassée. Il tourne dans une limite de 15 Mo au total et sert uniquement à la sécurité et au fonctionnement. Base juridique : intérêt légitime (art. 6, par. 1, point f).",
-      "Si vous nous écrivez, nous traitons votre adresse et votre message pour vous répondre, et les conservons au plus 12 mois après la clôture de la demande (art. 6, par. 1, point f)."
+      "Le serveur du site <strong>n’enregistre ni ne conserve aucune adresse IP</strong> : le journal des accès est désactivé et les erreurs de requête ne sont pas écrites.",
+      "Compteur de téléchargements : pour chaque programme téléchargé en entier, le serveur note seulement la date, l’heure et le nom du fichier, sans adresse IP ni autre donnée sur la personne ; il sert à afficher le total.",
+      "Si vous ouvrez un signalement sur GitHub, son texte et votre nom d’utilisateur sont <strong>publics</strong> et sont aussi traités par GitHub, Inc. selon sa politique de confidentialité ; nous les utilisons pour vous répondre (art. 6, par. 1, point f). Vous pouvez modifier ou supprimer ce que vous avez écrit, ou nous demander de retirer le signalement."
      ]
     ]
    ],
    [
     "Fournisseur réseau",
     [
-     "Le trafic passe par le réseau de Cloudflare, Inc., qui traite l'adresse IP et les données techniques de la requête en qualité de sous-traitant pour distribuer et protéger les pages, et peut déposer des cookies strictement nécessaires à la sécurité. Les données peuvent être traitées aux États-Unis dans le cadre du cadre de protection des données UE-États-Unis et de clauses contractuelles types. Information : <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Le responsable ne collecte ni ne conserve aucune adresse IP : c’est Cloudflare qui les traite, selon sa propre politique de confidentialité. Le trafic passe par le réseau de Cloudflare, Inc., qui traite l'adresse IP et les données techniques de la requête en qualité de sous-traitant pour distribuer et protéger les pages, et peut déposer des cookies strictement nécessaires à la sécurité. Les données peuvent être traitées aux États-Unis dans le cadre du cadre de protection des données UE-États-Unis et de clauses contractuelles types. Information : <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare peut aussi demander à votre navigateur de lui envoyer un rapport technique lorsqu’une page ne se charge pas à cause d’une erreur réseau (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Qui gère le site",
     [
-     "[[TITOLARE]]. Contact : [[CONTATTO]].",
+     "Responsable anonyme (pseudonyme [[TITOLARE]]). Contact : [[CONTATTO]].",
      "Un projet personnel, gratuit et non commercial : ni ventes, ni abonnements, ni publicité. Les dons volontaires en cryptomonnaie ne donnent droit à aucune contrepartie."
     ]
    ],

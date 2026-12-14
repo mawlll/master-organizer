@@ -471,7 +471,7 @@
    [
     "Pārzinis",
     [
-     "[[TITOLARE]]. Kontakti: [[CONTATTO]].",
+     "Anonīms pārzinis (pseidonīms [[TITOLARE]]). Kontakti: [[CONTATTO]].",
      "Šis paziņojums tiek sniegts saskaņā ar Regulas (ES) 2016/679 (Vispārīgā datu aizsardzības regula, VDAR) 13. un 14. pantu un Itālijas 2003. gada Likumdošanas dekrētu Nr. 196, kas grozīts ar 2018. gada Dekrētu Nr. 101."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Vietne sastāv no statiskām lapām: nav kontu, veidlapu, jaunumu vēstuļu, reklāmas, apmeklējumu statistikas vai profilēšanas. Tā neielādē neko no citām vietnēm.",
      [
-      "Servera piekļuves žurnāls: <strong>izslēgts</strong>.",
-      "Servera kļūdu žurnāls: tajā var tikt ierakstīta IP adrese un pieprasījums, kad kaut kas neizdodas vai tiek pārsniegts pieprasījumu ierobežojums. Tas rotē, kopā nepārsniedzot 15 MB, un tiek izmantots tikai drošībai un darbībai. Tiesiskais pamats: leģitīmās intereses (6. panta 1. punkta f) apakšpunkts).",
-      "Ja mums rakstāt, mēs apstrādājam jūsu adresi un ziņojumu, lai atbildētu, un glabājam tos ne ilgāk kā 12 mēnešus pēc pieprasījuma slēgšanas (6. panta 1. punkta f) apakšpunkts)."
+      "Vietnes serveris <strong>nereģistrē un neglabā IP adreses</strong>: piekļuves žurnāls ir izslēgts, un pieprasījumu kļūdas netiek rakstītas.",
+      "Lejupielāžu skaitītājs: par katru pilnībā lejupielādētu programmu serveris pieraksta tikai datumu, laiku un faila nosaukumu, bez IP adreses un citiem datiem par lejupielādētāju; tas rāda kopējo skaitu.",
+      "Ja GitHub atverat pieteikumu, tā teksts un jūsu lietotājvārds ir <strong>publiski</strong>, un tos saskaņā ar savu privātuma paziņojumu apstrādā arī GitHub, Inc.; izmantojam tos, lai jums atbildētu (6. panta 1. punkta f) apakšpunkts). Varat labot vai dzēst uzrakstīto vai lūgt mūs noņemt pieteikumu."
      ]
     ]
    ],
    [
     "Tīkla pakalpojumu sniedzējs",
     [
-     "Datplūsma iet caur uzņēmuma Cloudflare, Inc. tīklu, kas kā apstrādātājs apstrādā IP adresi un pieprasījuma tehniskos datus, lai piegādātu un aizsargātu lapas, un var iestatīt drošībai stingri nepieciešamas sīkdatnes. Dati var tikt apstrādāti Amerikas Savienotajās Valstīs saskaņā ar ES un ASV datu privātuma satvaru un standarta līguma klauzulām. Paziņojums: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Pārzinis IP adreses nevāc un neglabā: tās saskaņā ar savu privātuma paziņojumu apstrādā Cloudflare. Datplūsma iet caur uzņēmuma Cloudflare, Inc. tīklu, kas kā apstrādātājs apstrādā IP adresi un pieprasījuma tehniskos datus, lai piegādātu un aizsargātu lapas, un var iestatīt drošībai stingri nepieciešamas sīkdatnes. Dati var tikt apstrādāti Amerikas Savienotajās Valstīs saskaņā ar ES un ASV datu privātuma satvaru un standarta līguma klauzulām. Paziņojums: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare var arī lūgt pārlūkprogrammai nosūtīt tehnisku ziņojumu, ja lapa netiek ielādēta tīkla kļūdas dēļ (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kas uztur vietni",
     [
-     "[[TITOLARE]]. Kontakti: [[CONTATTO]].",
+     "Anonīms pārzinis (pseidonīms [[TITOLARE]]). Kontakti: [[CONTATTO]].",
      "Personīgs, bezmaksas, nekomerciāls projekts: nav pārdošanas, abonementu vai reklāmas. Brīvprātīgi ziedojumi kriptovalūtā nedod tiesības neko saņemt pretī."
     ]
    ],

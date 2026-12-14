@@ -471,7 +471,7 @@
    [
     "Duomenų valdytojas",
     [
-     "[[TITOLARE]]. Kontaktai: [[CONTATTO]].",
+     "Anoniminis duomenų valdytojas (slapyvardis [[TITOLARE]]). Kontaktai: [[CONTATTO]].",
      "Šis pranešimas pateikiamas pagal Reglamento (ES) 2016/679 (BDAR) 13 ir 14 straipsnius ir Italijos įstatyminį dekretą 196/2003, pakeistą dekretu 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Svetainę sudaro statiniai puslapiai: jokių paskyrų, formų, naujienlaiškių, reklamos, apsilankymų statistikos ar profiliavimo. Nieko nekrauna iš kitų svetainių.",
      [
-      "Serverio prieigos žurnalas: <strong>išjungtas</strong>.",
-      "Serverio klaidų žurnalas: gali užfiksuoti IP adresą ir užklausą, kai kas nors nepavyksta arba viršijamas užklausų limitas. Rotuojamas iki 15 MB iš viso ir naudojamas tik saugumui ir veikimui. Teisinis pagrindas: teisėtas interesas (6 straipsnio 1 dalies f punktas).",
-      "Jei mums rašote, jūsų adresą ir žinutę tvarkome, kad atsakytume, ir saugome ne ilgiau kaip 12 mėnesių po užklausos uždarymo (6 straipsnio 1 dalies f punktas)."
+      "Svetainės serveris <strong>neįrašo ir nesaugo IP adresų</strong>: prieigos žurnalas išjungtas, o užklausų klaidos nerašomos.",
+      "Atsisiuntimų skaitiklis: kiekvienai iki galo atsisiųstai programai serveris užrašo tik datą, laiką ir failo pavadinimą, be IP adreso ir kitų duomenų apie atsisiunčiantį; jis rodo bendrą skaičių.",
+      "Jei GitHub pateikiate pranešimą, jo tekstas ir jūsų naudotojo vardas yra <strong>vieši</strong>, juos pagal savo privatumo pranešimą tvarko ir GitHub, Inc.; naudojame juos jums atsakyti (6 str. 1 d. f p.). Galite redaguoti ar ištrinti tai, ką parašėte, arba paprašyti pašalinti pranešimą."
      ]
     ]
    ],
    [
     "Tinklo paslaugų teikėjas",
     [
-     "Srautas eina per Cloudflare, Inc. tinklą, kuris kaip duomenų tvarkytojas tvarko IP adresą ir techninius užklausos duomenis puslapiams pateikti ir apsaugoti ir gali nustatyti saugumui griežtai būtinus slapukus. Duomenys gali būti tvarkomi Jungtinėse Amerikos Valstijose pagal ES ir JAV duomenų privatumo sistemą ir standartines sutarčių sąlygas. Pranešimas: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Duomenų valdytojas IP adresų nerenka ir nesaugo: juos pagal savo privatumo pranešimą tvarko Cloudflare. Srautas eina per Cloudflare, Inc. tinklą, kuris kaip duomenų tvarkytojas tvarko IP adresą ir techninius užklausos duomenis puslapiams pateikti ir apsaugoti ir gali nustatyti saugumui griežtai būtinus slapukus. Duomenys gali būti tvarkomi Jungtinėse Amerikos Valstijose pagal ES ir JAV duomenų privatumo sistemą ir standartines sutarčių sąlygas. Pranešimas: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare taip pat gali paprašyti naršyklės atsiųsti techninę ataskaitą, kai puslapis neįkeliamas dėl tinklo klaidos (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kas valdo svetainę",
     [
-     "[[TITOLARE]]. Kontaktai: [[CONTATTO]].",
+     "Anoniminis duomenų valdytojas (slapyvardis [[TITOLARE]]). Kontaktai: [[CONTATTO]].",
      "Asmeninis, nemokamas, nekomercinis projektas: jokių pardavimų, prenumeratų ar reklamos. Savanoriškos aukos kriptovaliuta nesuteikia teisės į jokį atlygį."
     ]
    ],

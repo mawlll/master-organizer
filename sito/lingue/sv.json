@@ -471,7 +471,7 @@
    [
     "Personuppgiftsansvarig",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonym personuppgiftsansvarig (pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Denna information lämnas enligt artiklarna 13 och 14 i förordning (EU) 2016/679 (GDPR) och den italienska lagstiftande förordningen 196/2003 i dess lydelse enligt förordning 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Webbplatsen består av statiska sidor: inga konton, formulär, nyhetsbrev, reklam, besöksstatistik eller profilering. Den laddar ingenting från andra webbplatser.",
      [
-      "Serverns åtkomstlogg: <strong>avstängd</strong>.",
-      "Serverns fellogg: den kan registrera IP-adressen och begäran när något misslyckas eller en hastighetsgräns överskrids. Den roteras inom totalt 15 MB och används bara för säkerhet och drift. Rättslig grund: berättigat intresse (art. 6.1 f).",
-      "Om du skriver till oss behandlar vi din adress och ditt meddelande för att svara, och sparar dem högst 12 månader efter att ärendet har avslutats (art. 6.1 f)."
+      "Webbplatsens server <strong>registrerar och sparar inga IP-adresser</strong>: åtkomstloggen är avstängd och fel i förfrågningar skrivs inte.",
+      "Nedladdningsräknare: för varje program som laddas ned helt noterar servern bara datum, tid och filnamn, utan IP-adress eller andra uppgifter om vem som laddar ned; den används för att visa totalen.",
+      "Om du öppnar ett ärende på GitHub är texten och ditt användarnamn <strong>offentliga</strong> och behandlas även av GitHub, Inc. enligt deras integritetspolicy; vi använder dem för att svara dig (art. 6.1 f). Du kan redigera eller radera det du har skrivit, eller be oss ta bort ärendet."
      ]
     ]
    ],
    [
     "Nätverksleverantör",
     [
-     "Trafiken går genom nätverket som drivs av Cloudflare, Inc., som behandlar IP-adressen och tekniska uppgifter om begäran som personuppgiftsbiträde för att leverera och skydda sidorna, och som kan sätta cookies som är strikt nödvändiga för säkerheten. Uppgifter kan behandlas i USA enligt EU-US Data Privacy Framework och standardavtalsklausuler. Information: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Den personuppgiftsansvarige samlar inte in och sparar inte IP-adresser: de behandlas av Cloudflare enligt företagets egen integritetspolicy. Trafiken går genom nätverket som drivs av Cloudflare, Inc., som behandlar IP-adressen och tekniska uppgifter om begäran som personuppgiftsbiträde för att leverera och skydda sidorna, och som kan sätta cookies som är strikt nödvändiga för säkerheten. Uppgifter kan behandlas i USA enligt EU-US Data Privacy Framework och standardavtalsklausuler. Information: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare kan också be webbläsaren att skicka en teknisk rapport när en sida inte läses in på grund av ett nätverksfel (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Vem som driver webbplatsen",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonym personuppgiftsansvarig (pseudonym [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Ett personligt, gratis, icke-kommersiellt projekt: ingen försäljning, inga prenumerationer och ingen reklam. Frivilliga donationer i kryptovaluta ger inte rätt till någonting i gengäld."
     ]
    ],

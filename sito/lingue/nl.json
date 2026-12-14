@@ -471,7 +471,7 @@
    [
     "Verwerkingsverantwoordelijke",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Anonieme verwerkingsverantwoordelijke (pseudoniem [[TITOLARE]]). Contact: [[CONTATTO]].",
      "Deze kennisgeving wordt gedaan op grond van de artikelen 13 en 14 van Verordening (EU) 2016/679 (AVG) en het Italiaanse wetsbesluit 196/2003, zoals gewijzigd bij besluit 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "De site bestaat uit statische pagina's: geen accounts, formulieren, nieuwsbrieven, advertenties, bezoekstatistieken of profilering. Hij laadt niets van andere sites.",
      [
-      "Toegangslog van de server: <strong>uitgeschakeld</strong>.",
-      "Foutlog van de server: het kan het IP-adres en het verzoek vastleggen als er iets misgaat of een limiet voor aanvragen wordt overschreden. Het roteert binnen in totaal 15 MB en wordt alleen gebruikt voor beveiliging en werking. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, onder f).",
-      "Als je ons schrijft, verwerken we je adres en bericht om te antwoorden en bewaren we ze niet langer dan 12 maanden nadat het verzoek is afgehandeld (art. 6, lid 1, onder f)."
+      "De server van de site <strong>registreert en bewaart geen IP-adressen</strong>: het toegangslog staat uit en fouten in verzoeken worden niet weggeschreven.",
+      "Downloadteller: voor elk volledig gedownload programma noteert de server alleen datum, tijd en bestandsnaam, zonder IP-adres of andere gegevens over wie downloadt; hij dient om het totaal te tonen.",
+      "Als je op GitHub een melding opent, zijn de tekst en je gebruikersnaam <strong>openbaar</strong> en worden ze ook door GitHub, Inc. verwerkt volgens diens privacyverklaring; wij gebruiken ze om je te antwoorden (art. 6, lid 1, onder f). Je kunt je tekst wijzigen of wissen, of ons vragen de melding te verwijderen."
      ]
     ]
    ],
    [
     "Netwerkaanbieder",
     [
-     "Het verkeer loopt via het netwerk van Cloudflare, Inc., dat het IP-adres en technische verzoekgegevens als verwerker verwerkt om de pagina's te leveren en te beschermen, en dat voor de beveiliging strikt noodzakelijke cookies kan plaatsen. Gegevens kunnen in de Verenigde Staten worden verwerkt op grond van het EU-VS-gegevensprivacykader en standaardcontractbepalingen. Kennisgeving: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "De verwerkingsverantwoordelijke verzamelt en bewaart geen IP-adressen: die worden verwerkt door Cloudflare, volgens diens eigen privacyverklaring. Het verkeer loopt via het netwerk van Cloudflare, Inc., dat het IP-adres en technische verzoekgegevens als verwerker verwerkt om de pagina's te leveren en te beschermen, en dat voor de beveiliging strikt noodzakelijke cookies kan plaatsen. Gegevens kunnen in de Verenigde Staten worden verwerkt op grond van het EU-VS-gegevensprivacykader en standaardcontractbepalingen. Kennisgeving: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare kan je browser ook vragen een technisch rapport te sturen wanneer een pagina door een netwerkfout niet laadt (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Wie de site beheert",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Anonieme verwerkingsverantwoordelijke (pseudoniem [[TITOLARE]]). Contact: [[CONTATTO]].",
      "Een persoonlijk, gratis, niet-commercieel project: geen verkoop, abonnementen of advertenties. Vrijwillige donaties in cryptovaluta geven nergens recht op."
     ]
    ],

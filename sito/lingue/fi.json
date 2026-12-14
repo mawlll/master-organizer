@@ -471,7 +471,7 @@
    [
     "Rekisterinpitäjä",
     [
-     "[[TITOLARE]]. Yhteystiedot: [[CONTATTO]].",
+     "Nimetön rekisterinpitäjä (salanimi [[TITOLARE]]). Yhteystiedot: [[CONTATTO]].",
      "Tämä tiedote annetaan asetuksen (EU) 2016/679 (GDPR) 13 ja 14 artiklan sekä Italian lainsäädäntöasetuksen 196/2003 nojalla, sellaisena kuin se on muutettuna asetuksella 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Sivusto koostuu staattisista sivuista: ei tilejä, lomakkeita, uutiskirjeitä, mainontaa, kävijätilastoja eikä profilointia. Se ei lataa mitään muilta sivustoilta.",
      [
-      "Palvelimen käyttöloki: <strong>pois käytöstä</strong>.",
-      "Palvelimen virheloki: se voi tallentaa IP-osoitteen ja pyynnön, kun jokin epäonnistuu tai pyyntöraja ylittyy. Se kiertää enintään 15 Mt:n kokonaiskoossa ja sitä käytetään vain turvallisuuteen ja toimintaan. Oikeusperuste: oikeutettu etu (6 artiklan 1 kohdan f alakohta).",
-      "Jos kirjoitat meille, käsittelemme osoitteesi ja viestisi vastataksemme ja säilytämme ne enintään 12 kuukautta pyynnön päättymisen jälkeen (6 artiklan 1 kohdan f alakohta)."
+      "Sivuston palvelin <strong>ei kirjaa eikä säilytä IP-osoitteita</strong>: käyttöloki on pois käytöstä eikä pyyntöjen virheitä kirjoiteta.",
+      "Latauslaskuri: jokaisesta kokonaan ladatusta ohjelmasta palvelin kirjaa vain päivämäärän, kellonajan ja tiedoston nimen, ei IP-osoitetta eikä muita tietoja lataajasta; sitä käytetään kokonaismäärän näyttämiseen.",
+      "Jos avaat ilmoituksen GitHubissa, sen teksti ja käyttäjänimesi ovat <strong>julkisia</strong>, ja myös GitHub, Inc. käsittelee niitä oman tietosuojaselosteensa mukaisesti; käytämme niitä vastataksemme sinulle (6 artiklan 1 kohdan f alakohta). Voit muokata tai poistaa kirjoittamasi tai pyytää meitä poistamaan ilmoituksen."
      ]
     ]
    ],
    [
     "Verkkopalveluntarjoaja",
     [
-     "Liikenne kulkee Cloudflare, Inc. -yhtiön verkon kautta, joka käsittelee IP-osoitetta ja pyynnön teknisiä tietoja henkilötietojen käsittelijänä sivujen toimittamiseksi ja suojaamiseksi ja voi asettaa turvallisuuden kannalta ehdottoman välttämättömiä evästeitä. Tietoja voidaan käsitellä Yhdysvalloissa EU:n ja Yhdysvaltojen tietosuojakehyksen (EU-US Data Privacy Framework) ja vakiosopimuslausekkeiden nojalla. Tiedote: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Rekisterinpitäjä ei kerää eikä säilytä IP-osoitteita: niitä käsittelee Cloudflare oman tietosuojaselosteensa mukaisesti. Liikenne kulkee Cloudflare, Inc. -yhtiön verkon kautta, joka käsittelee IP-osoitetta ja pyynnön teknisiä tietoja henkilötietojen käsittelijänä sivujen toimittamiseksi ja suojaamiseksi ja voi asettaa turvallisuuden kannalta ehdottoman välttämättömiä evästeitä. Tietoja voidaan käsitellä Yhdysvalloissa EU:n ja Yhdysvaltojen tietosuojakehyksen (EU-US Data Privacy Framework) ja vakiosopimuslausekkeiden nojalla. Tiedote: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare voi myös pyytää selainta lähettämään sille teknisen raportin, kun sivu ei lataudu verkkovirheen vuoksi (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Kuka sivustoa ylläpitää",
     [
-     "[[TITOLARE]]. Yhteystiedot: [[CONTATTO]].",
+     "Nimetön rekisterinpitäjä (salanimi [[TITOLARE]]). Yhteystiedot: [[CONTATTO]].",
      "Henkilökohtainen, ilmainen, ei-kaupallinen hanke: ei myyntiä, tilauksia eikä mainontaa. Vapaaehtoiset kryptovaluuttalahjoitukset eivät oikeuta mihinkään vastineeseen."
     ]
    ],

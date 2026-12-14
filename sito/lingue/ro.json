@@ -471,7 +471,7 @@
    [
     "Operatorul de date",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Operator anonim (pseudonim [[TITOLARE]]). Contact: [[CONTATTO]].",
      "Această informare este dată în temeiul articolelor 13 și 14 din Regulamentul (UE) 2016/679 (GDPR) și al Decretului legislativ italian 196/2003, modificat prin Decretul 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Site-ul este format din pagini statice: fără conturi, formulare, buletine informative, publicitate, statistici de vizitare sau creare de profiluri. Nu încarcă nimic de pe alte site-uri.",
      [
-      "Jurnalul de acces al serverului: <strong>dezactivat</strong>.",
-      "Jurnalul de erori al serverului: poate înregistra adresa IP și cererea atunci când ceva eșuează sau când se depășește o limită de cereri. Se rotește în limita a 15 MB în total și este folosit doar pentru securitate și funcționare. Temei juridic: interes legitim (art. 6 alin. (1) lit. (f)).",
-      "Dacă ne scrii, prelucrăm adresa și mesajul tău pentru a-ți răspunde și le păstrăm cel mult 12 luni după închiderea solicitării (art. 6 alin. (1) lit. (f))."
+      "Serverul site-ului <strong>nu înregistrează și nu păstrează adrese IP</strong>: jurnalul de acces este dezactivat, iar erorile cererilor nu se scriu.",
+      "Contor de descărcări: pentru fiecare program descărcat integral serverul notează doar data, ora și numele fișierului, fără adresă IP sau alte date despre cine descarcă; servește la afișarea totalului.",
+      "Dacă deschizi o sesizare pe GitHub, textul și numele tău de utilizator sunt <strong>publice</strong> și sunt prelucrate și de GitHub, Inc. conform politicii sale de confidențialitate; le folosim ca să îți răspundem (art. 6 alin. 1 lit. f). Poți modifica sau șterge ce ai scris ori ne poți cere să eliminăm sesizarea."
      ]
     ]
    ],
    [
     "Furnizorul de rețea",
     [
-     "Traficul trece prin rețeaua Cloudflare, Inc., care prelucrează adresa IP și datele tehnice ale cererii în calitate de persoană împuternicită de operator, pentru a livra și a proteja paginile, și poate seta cookie-uri strict necesare securității. Datele pot fi prelucrate în Statele Unite în temeiul cadrului UE-SUA privind confidențialitatea datelor (Data Privacy Framework) și al clauzelor contractuale standard. Informare: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Operatorul nu colectează și nu păstrează adrese IP: acestea sunt prelucrate de Cloudflare, conform propriei politici de confidențialitate. Traficul trece prin rețeaua Cloudflare, Inc., care prelucrează adresa IP și datele tehnice ale cererii în calitate de persoană împuternicită de operator, pentru a livra și a proteja paginile, și poate seta cookie-uri strict necesare securității. Datele pot fi prelucrate în Statele Unite în temeiul cadrului UE-SUA privind confidențialitatea datelor (Data Privacy Framework) și al clauzelor contractuale standard. Informare: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare poate cere browserului să îi trimită un raport tehnic când o pagină nu se încarcă din cauza unei erori de rețea (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Cine administrează site-ul",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Operator anonim (pseudonim [[TITOLARE]]). Contact: [[CONTATTO]].",
      "Un proiect personal, gratuit, necomercial: fără vânzări, abonamente sau publicitate. Donațiile voluntare în criptomonedă nu dau dreptul la nimic în schimb."
     ]
    ],

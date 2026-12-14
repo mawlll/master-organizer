@@ -471,7 +471,7 @@
    [
     "Voditelj obrade",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonimni voditelj obrade (pseudonim [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Ova obavijest daje se na temelju članaka 13. i 14. Uredbe (EU) 2016/679 (GDPR) i talijanske zakonodavne uredbe 196/2003, kako je izmijenjena Uredbom 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "Stranica se sastoji od statičkih stranica: nema računa, obrazaca, newslettera, oglašavanja, statistike posjeta ni izrade profila. Ne učitava ništa s drugih stranica.",
      [
-      "Zapisnik pristupa poslužitelju: <strong>isključen</strong>.",
-      "Zapisnik pogrešaka poslužitelja: može bilježiti IP adresu i zahtjev kad nešto ne uspije ili se prekorači ograničenje zahtjeva. Rotira se unutar ukupno 15 MB i koristi se samo za sigurnost i rad. Pravna osnova: legitimni interes (čl. 6. st. 1. toč. (f)).",
-      "Ako nam pišete, obrađujemo vašu adresu i poruku kako bismo odgovorili te ih čuvamo najviše 12 mjeseci nakon zatvaranja zahtjeva (čl. 6. st. 1. toč. (f))."
+      "Poslužitelj stranice <strong>ne bilježi i ne čuva IP adrese</strong>: zapisnik pristupa je isključen, a pogreške zahtjeva se ne zapisuju.",
+      "Brojač preuzimanja: za svaki u cijelosti preuzet program poslužitelj bilježi samo datum, vrijeme i naziv datoteke, bez IP adrese i drugih podataka o osobi koja preuzima; služi za prikaz ukupnog broja.",
+      "Ako otvorite prijavu na GitHubu, njezin tekst i vaše korisničko ime <strong>javni</strong> su i obrađuje ih i GitHub, Inc. prema svojim pravilima privatnosti; koristimo ih da vam odgovorimo (čl. 6. st. 1. t. f). Možete urediti ili izbrisati ono što ste napisali ili zatražiti da uklonimo prijavu."
      ]
     ]
    ],
    [
     "Mrežni pružatelj",
     [
-     "Promet prolazi kroz mrežu tvrtke Cloudflare, Inc., koja kao izvršitelj obrade obrađuje IP adresu i tehničke podatke zahtjeva radi isporuke i zaštite stranica te može postaviti kolačiće strogo potrebne za sigurnost. Podaci se mogu obrađivati u Sjedinjenim Američkim Državama na temelju Okvira za privatnost podataka EU–SAD i standardnih ugovornih klauzula. Obavijest: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "Voditelj obrade ne prikuplja i ne čuva IP adrese: obrađuje ih Cloudflare prema vlastitim pravilima privatnosti. Promet prolazi kroz mrežu tvrtke Cloudflare, Inc., koja kao izvršitelj obrade obrađuje IP adresu i tehničke podatke zahtjeva radi isporuke i zaštite stranica te može postaviti kolačiće strogo potrebne za sigurnost. Podaci se mogu obrađivati u Sjedinjenim Američkim Državama na temelju Okvira za privatnost podataka EU–SAD i standardnih ugovornih klauzula. Obavijest: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare također može zatražiti od preglednika da mu pošalje tehničko izvješće kad se stranica ne učita zbog mrežne pogreške (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Tko vodi stranicu",
     [
-     "[[TITOLARE]]. Kontakt: [[CONTATTO]].",
+     "Anonimni voditelj obrade (pseudonim [[TITOLARE]]). Kontakt: [[CONTATTO]].",
      "Osobni, besplatni, nekomercijalni projekt: bez prodaje, pretplata ili oglašavanja. Dobrovoljne donacije u kriptovaluti ne daju pravo ni na kakvu protuuslugu."
     ]
    ],

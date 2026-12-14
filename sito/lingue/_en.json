@@ -471,7 +471,7 @@
    [
     "Data controller",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Anonymous controller (pseudonym [[TITOLARE]]). Contact: [[CONTATTO]].",
      "This notice is given under Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003 as amended by Decree 101/2018."
     ]
    ],
@@ -480,16 +480,16 @@
     [
      "The site is made of static pages: no accounts, forms, newsletters, advertising, visit statistics or profiling. It loads nothing from other sites.",
      [
-      "Server access log: <strong>disabled</strong>.",
-      "Server error log: it may record the IP address and the request when something fails or a rate limit is exceeded. It rotates within 15 MB in total and is used only for security and operation. Legal basis: legitimate interest (Art. 6(1)(f)).",
-      "If you write to us, we process your address and message to answer, and keep them no longer than 12 months after the request is closed (Art. 6(1)(f))."
+      "The site's server <strong>does not record or keep IP addresses</strong>: the access log is off and request errors are not written.",
+      "Download counter: for each program downloaded in full the server records only date, time and file name, with no IP address or other data about who downloads; it is used to show the total.",
+      "If you open an issue on GitHub, its text and your username are <strong>public</strong> and are also processed by GitHub, Inc. under its own privacy notice; we use them to reply to you (Art. 6(1)(f)). You can edit or delete what you wrote, or ask us to remove the issue."
      ]
     ]
    ],
    [
     "Network provider",
     [
-     "Traffic goes through the network of Cloudflare, Inc., which processes the IP address and technical request data as a processor to deliver and protect the pages, and may set cookies strictly necessary for security. Data may be processed in the United States under the EU-US Data Privacy Framework and standard contractual clauses. Notice: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>."
+     "The controller does not collect or keep IP addresses: they are processed by Cloudflare, under its own privacy notice. Traffic goes through the network of Cloudflare, Inc., which processes the IP address and technical request data as a processor to deliver and protect the pages, and may set cookies strictly necessary for security. Data may be processed in the United States under the EU-US Data Privacy Framework and standard contractual clauses. Notice: <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noreferrer\">cloudflare.com/privacypolicy</a>. Cloudflare may also ask your browser to send it a technical report when a page fails to load because of a network error (Network Error Logging)."
     ]
    ],
    [
@@ -525,7 +525,7 @@
    [
     "Who runs the site",
     [
-     "[[TITOLARE]]. Contact: [[CONTATTO]].",
+     "Anonymous controller (pseudonym [[TITOLARE]]). Contact: [[CONTATTO]].",
      "A personal, free, non-commercial project: no sales, subscriptions or advertising. Voluntary cryptocurrency donations give nothing in return."
     ]
    ],
