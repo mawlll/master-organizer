@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Дупликата обрисано заувек: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(распореди) једном извршава распоред",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "периодичне провере (аутоматске радње бирају се само у прозору)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Покреће проверу сваког дана у изабрано време, и када је програм затворен. Дира датотеке само ако изаберете радњу за дупликате."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Покреће проверу сваког дана у изабрано време, и када је програм затворен. Дира датотеке само ако изаберете радњу за дупликате.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Проверавати све дискове рачунара сваког дана у 12:00 и упозорити вас ако се неки погорша?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Упозорење је укључено: сваког дана у 12:00 проверавам све дискове рачунара.",
+"Spazio libero": "Slobodan prostor",
+"Spazio occupato, non letto": "Zauzet prostor, nije pročitan",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Ova stavka je slobodan prostor ili prostor koji čitanje ne vidi: nema ništa za brisanje."
 }

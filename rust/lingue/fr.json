@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} doublons supprimés définitivement",
 "(pianificazioni) esegue una volta una pianificazione": "(planifications) exécute une fois une planification",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "contrôles récurrents (les actions automatiques se choisissent uniquement dans la fenêtre)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Lance un contrôle chaque jour à l’heure choisie, même programme fermé. Les fichiers ne sont touchés que si vous choisissez une action pour les doublons."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Lance un contrôle chaque jour à l’heure choisie, même programme fermé. Les fichiers ne sont touchés que si vous choisissez une action pour les doublons.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Vérifier tous les disques de l'ordinateur chaque jour à 12:00 et vous prévenir si l'un se dégrade ?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Alerte activée : chaque jour à 12:00, je vérifie tous les disques de l'ordinateur.",
+"Spazio libero": "Espace libre",
+"Spazio occupato, non letto": "Espace occupé, non lu",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Cette entrée est de l'espace libre ou de l'espace que la lecture ne voit pas : il n'y a rien à supprimer."
 }

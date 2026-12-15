@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Visam laikui ištrinta dublikatų: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(tvarkaraščiai) vieną kartą įvykdo tvarkaraštį",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "pasikartojantys tikrinimai (automatiniai veiksmai pasirenkami tik lange)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Kasdien pasirinktu laiku paleidžia tikrinimą, net kai programa uždaryta. Failus liečia tik jei pasirinksite veiksmą dublikatams."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Kasdien pasirinktu laiku paleidžia tikrinimą, net kai programa uždaryta. Failus liečia tik jei pasirinksite veiksmą dublikatams.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Ar tikrinti visus kompiuterio diskus kasdien 12:00 ir įspėti, jei kuris nors pablogėtų?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Įspėjimas įjungtas: kasdien 12:00 patikrinu visus kompiuterio diskus.",
+"Spazio libero": "Laisva vieta",
+"Spazio occupato, non letto": "Užimta vieta, neperskaityta",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Šis įrašas yra laisva vieta arba vieta, kurios skaitymas nemato: nėra ką trinti."
 }

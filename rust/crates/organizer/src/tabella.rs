@@ -135,6 +135,8 @@ pub struct Tabella<T> {
     ancora: Option<usize>,
     /// la colonna dove compare la barra di avanzamento di una riga
     pub colonna_passo: usize,
+    /// elenco di sola lettura: niente conteggio ne' «Togli spunte» / «Spunta tutto»
+    pub senza_spunte: bool,
 }
 
 impl<T> Tabella<T> {
@@ -147,6 +149,7 @@ impl<T> Tabella<T> {
             scelte: BTreeSet::new(),
             ancora: None,
             colonna_passo: 0,
+            senza_spunte: false,
         }
     }
 
@@ -404,16 +407,20 @@ impl<T> Tabella<T> {
             }
         }
         ui.horizontal(|ui| {
-            ui.label(RichText::new(self.conteggio()).color(p.muto));
+            if !self.senza_spunte {
+                ui.label(RichText::new(self.conteggio()).color(p.muto));
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui.add(Pulsante::new(t("Esporta CSV"), p)).clicked() {
                     self.esporta_csv(f);
                 }
-                if ui.add(Pulsante::new(t("Spunta tutto"), p)).clicked() {
-                    self.tutti(true);
-                }
-                if ui.add(Pulsante::new(t("Togli spunte"), p)).clicked() {
-                    self.tutti(false);
+                if !self.senza_spunte {
+                    if ui.add(Pulsante::new(t("Spunta tutto"), p)).clicked() {
+                        self.tutti(true);
+                    }
+                    if ui.add(Pulsante::new(t("Togli spunte"), p)).clicked() {
+                        self.tutti(false);
+                    }
                 }
             });
         });

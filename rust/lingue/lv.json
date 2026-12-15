@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Neatgriezeniski dzēstie dublikāti: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(grafiki) vienu reizi izpilda grafiku",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "regulāras pārbaudes (automātiskās darbības izvēlas tikai logā)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Katru dienu izvēlētajā laikā palaiž pārbaudi, arī ja programma aizvērta. Failus aiztiek tikai tad, ja izvēlaties darbību dublikātiem."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Katru dienu izvēlētajā laikā palaiž pārbaudi, arī ja programma aizvērta. Failus aiztiek tikai tad, ja izvēlaties darbību dublikātiem.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Vai katru dienu plkst. 12:00 pārbaudīt visus datora diskus un brīdināt, ja kāds pasliktinās?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Brīdinājums ieslēgts: katru dienu plkst. 12:00 pārbaudu visus datora diskus.",
+"Spazio libero": "Brīva vieta",
+"Spazio occupato, non letto": "Aizņemta vieta, nenolasīta",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Šis ieraksts ir brīva vieta vai vieta, ko nolasīšana neredz: nav ko dzēst."
 }

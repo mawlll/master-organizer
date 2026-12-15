@@ -8,6 +8,8 @@ use super::*;
 use crate::banco::{self, aspetta, premi};
 
 fn analizzata(p: &Prova) -> banco::Finestra {
+    // pesi a numeri tondi: la lunghezza dei file, non lo spazio a cluster
+    p.innesta("spazio.fisica", false);
     let mut h = banco::apri("Disco");
     banco::sezione::<Disco>(&mut h).campi.metti_testo("cartella", &p.d.display().to_string());
     premi(&mut h, &t("Avvia ricerca"));
@@ -110,4 +112,21 @@ fn elenchi_estensioni_grandi_e_albero() {
     let x = a.trova(&p.d.join("x")).unwrap();
     s.aperti.insert(x);
     assert_eq!(s.righe_albero().len(), 4);
+}
+
+/// A mano: disegna la mappa a cuscini di una cartella vera in un file PPM (`ORGANIZER_DISCO`, `ORGANIZER_PPM`).
+#[test]
+#[ignore = "a mano, per guardare la mappa"]
+fn sul_campo_immagine_mappa() {
+    let d = organizer_core::ambiente::variabile("ORGANIZER_DISCO").unwrap();
+    let fuori = organizer_core::ambiente::variabile("ORGANIZER_PPM").unwrap();
+    let a = dc::scansiona(std::path::Path::new(&d), None, None);
+    let (w, h) = (1100usize, 520usize);
+    let blocchi = dc::mappa(&a, 0, w as f64, h as f64, 6.0, 30_000);
+    let img = crate::sezioni::disco::immagine_mappa(&a, &blocchi, w, h, egui::Color32::from_gray(30));
+    let mut out = format!("P6\n{w} {h}\n255\n").into_bytes();
+    for c in img.pixels() {
+        out.extend_from_slice(&[c.r(), c.g(), c.b()]);
+    }
+    std::fs::write(fuori, out).unwrap();
 }

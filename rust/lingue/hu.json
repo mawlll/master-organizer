@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} másolat véglegesen törölve",
 "(pianificazioni) esegue una volta una pianificazione": "(ütemezések) egyszer végrehajt egy ütemezést",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "rendszeres ellenőrzések (automatikus művelet csak az ablakban választható)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Minden nap a választott időben ellenőrzést indít, bezárt programnál is. Fájlokhoz csak akkor nyúl, ha műveletet választ a másolatokhoz."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Minden nap a választott időben ellenőrzést indít, bezárt programnál is. Fájlokhoz csak akkor nyúl, ha műveletet választ a másolatokhoz.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Ellenőrizzem a számítógép összes lemezét minden nap 12:00-kor, és figyelmeztesselek, ha valamelyik romlik?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "A figyelmeztetés be van kapcsolva: minden nap 12:00-kor ellenőrzöm a számítógép összes lemezét.",
+"Spazio libero": "Szabad hely",
+"Spazio occupato, non letto": "Foglalt hely, nem beolvasott",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Ez a tétel szabad hely vagy olyan hely, amelyet a beolvasás nem lát: nincs mit törölni."
 }

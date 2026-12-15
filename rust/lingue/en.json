@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} duplicates permanently deleted",
 "(pianificazioni) esegue una volta una pianificazione": "(schedules) run a schedule once",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "recurring checks (automatic actions can only be chosen in the window)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starts a check every day at the time you choose, even when the program is closed. It touches files only if you choose an action for duplicates."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starts a check every day at the time you choose, even when the program is closed. It touches files only if you choose an action for duplicates.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Check all the disks in this computer every day at 12:00 and warn you if one gets worse?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Alert on: every day at 12:00 I check all the disks in this computer.",
+"Spazio libero": "Free space",
+"Spazio occupato, non letto": "Used space, not scanned",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "This entry is free space or space the scan cannot see: there is nothing to delete."
 }

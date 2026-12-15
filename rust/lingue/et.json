@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} duplikaati jäädavalt kustutatud",
 "(pianificazioni) esegue una volta una pianificazione": "(ajakavad) käivitab ajakava ühe korra",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "korduvad kontrollid (automaatseid toiminguid saab valida ainult aknas)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Käivitab iga päev valitud ajal kontrolli, ka suletud programmiga. Faile puudutab ainult siis, kui valid duplikaatidele toimingu."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Käivitab iga päev valitud ajal kontrolli, ka suletud programmiga. Faile puudutab ainult siis, kui valid duplikaatidele toimingu.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Kas kontrollida arvuti kõiki kettaid iga päev kell 12:00 ja anda märku, kui mõni halveneb?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Hoiatus on sees: iga päev kell 12:00 kontrollin arvuti kõiki kettaid.",
+"Spazio libero": "Vaba ruum",
+"Spazio occupato, non letto": "Hõivatud ruum, lugemata",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "See kirje on vaba ruum või ruum, mida lugemine ei näe: kustutada pole midagi."
 }

@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} duplicaten definitief verwijderd",
 "(pianificazioni) esegue una volta una pianificazione": "(planningen) voert een planning eenmaal uit",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "terugkerende controles (automatische acties kies je alleen in het venster)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Start elke dag op het gekozen tijdstip een controle, ook als het programma gesloten is. Bestanden worden alleen aangeraakt als je een actie voor duplicaten kiest."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Start elke dag op het gekozen tijdstip een controle, ook als het programma gesloten is. Bestanden worden alleen aangeraakt als je een actie voor duplicaten kiest.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Alle schijven van de computer elke dag om 12:00 controleren en je waarschuwen als er een slechter wordt?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Waarschuwing aan: elke dag om 12:00 controleer ik alle schijven van de computer.",
+"Spazio libero": "Vrije ruimte",
+"Spazio occupato, non letto": "Bezette ruimte, niet gelezen",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Dit item is vrije ruimte of ruimte die het inlezen niet ziet: er valt niets te verwijderen."
 }

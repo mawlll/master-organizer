@@ -21,13 +21,13 @@ pub struct Salute {
 
 impl Default for Salute {
     fn default() -> Self {
-        Salute {
-            avviso: None,
-            tab: Tabella::new(
-                &["disco", "tipo", "misura", "giudizio", "temperatura", "usura", "ore acceso", "errori", "perché"],
-                &[230.0, 50.0, 80.0, 110.0, 90.0, 60.0, 90.0, 60.0, 280.0],
-            ),
-        }
+        let mut tab = Tabella::new(
+            &["disco", "tipo", "misura", "giudizio", "temperatura", "usura", "ore acceso", "errori", "perché"],
+            &[230.0, 50.0, 80.0, 110.0, 90.0, 60.0, 90.0, 60.0, 280.0],
+        );
+        // i dischi si leggono e basta: spunte e conteggio non servono
+        tab.senza_spunte = true;
+        Salute { avviso: None, tab }
     }
 }
 
@@ -50,7 +50,7 @@ const COMANDO: [&str; 2] = ["dischi", "--avvisa"];
 impl Salute {
     /// «Avvisami se un disco peggiora»: un controllo al giorno del sistema, anche a finestra chiusa.
     pub fn attiva_avviso(&mut self, f: &mut Finestra) {
-        let mut domanda = t("Controllare i dischi ogni giorno alle 12:00 e avvisarti se uno peggiora?");
+        let mut domanda = t("Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?");
         if organizer_core::ambiente::windows() {
             domanda = format!("{domanda}\n{}", t("Senza permessi di amministratore Windows dice solo se un disco sta bene o no."));
         }
@@ -165,6 +165,9 @@ impl Scheda for Salute {
             Some(0) => self.controlla(false, f),
             Some(1) => self.controlla(true, f),
             _ => {}
+        }
+        if self.avviso.is_some() {
+            ui.label(RichText::new(t("Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.")).color(p.ok));
         }
         let voce = if self.avviso.is_some() { segna("Non avvisarmi più") } else { segna("Avvisami se un disco peggiora") };
         if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {

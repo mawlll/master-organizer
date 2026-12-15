@@ -101,7 +101,7 @@ pub fn fai(cartella: &Path, ferma: &Ferma, avanzamento: Avanzamento) -> Esito<Ra
         return Err(Errore::valore(tf("non c'è: {0}", &[&cartella.display()])));
     }
     let oggi = chrono::Local::now().format("%Y-%m-%d").to_string();
-    let albero = disco::scansiona(cartella, Some(ferma), avanzamento);
+    let albero = disco::scansiona_con(cartella, Some(ferma), avanzamento, false);
     if ferma.richiesto() {
         return Err(Errore::Annullato);
     }

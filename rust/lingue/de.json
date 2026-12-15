@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} Duplikate endgültig gelöscht",
 "(pianificazioni) esegue una volta una pianificazione": "(Zeitpläne) führt einen Zeitplan einmal aus",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "wiederkehrende Prüfungen (automatische Aktionen wählt man nur im Fenster)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Startet jeden Tag zur gewählten Zeit eine Prüfung, auch bei geschlossenem Programm. Dateien werden nur angefasst, wenn du eine Aktion für Duplikate wählst."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Startet jeden Tag zur gewählten Zeit eine Prüfung, auch bei geschlossenem Programm. Dateien werden nur angefasst, wenn du eine Aktion für Duplikate wählst.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Alle Datenträger des Computers täglich um 12:00 prüfen und warnen, wenn sich einer verschlechtert?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Warnung aktiv: Jeden Tag um 12:00 prüfe ich alle Datenträger des Computers.",
+"Spazio libero": "Freier Speicher",
+"Spazio occupato, non letto": "Belegter Speicher, nicht gelesen",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Dieser Eintrag ist freier Speicher oder Speicher, den das Einlesen nicht sieht: Es gibt nichts zu löschen."
 }

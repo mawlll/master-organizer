@@ -1,17 +1,26 @@
 # Desktop Linux di prova per Organizer su Arch Linux, con XFCE, aperto nel browser (noVNC).
 # Gemello di Dockerfile (Debian/Ubuntu): stesso avvio.sh, stesso utente «prova», contenitore separato.
 # Solo per provare a mano il programma: il binario arriva da fuori (cartella montata in /opt/organizer).
+# noVNC (solo file web) da Debian: nei depositi di Arch non c'e' piu'
+FROM debian:trixie-slim AS novnc
+RUN apt-get update && apt-get install -y --no-install-recommends novnc
+
 FROM archlinux:latest
 # le librerie grafiche sono quelle che chiede il pacchetto Arch (PKGBUILD.in), piu' il desktop;
 # python per websockify e per il sito finto della prova di aggiornamento
 RUN pacman -Syu --noconfirm --needed \
-        xorg-server-xvfb x11vnc novnc python-websockify python dbus xfce4 xfce4-terminal xfce4-notifyd \
+        xorg-server-xvfb x11vnc python python-pip dbus xfce4 xfce4-terminal xfce4-notifyd \
         libnotify thunar mesa libglvnd libxkbcommon-x11 libxcursor libxi libxrandr wayland xdg-utils \
         ttf-dejavu sudo ca-certificates curl file zip unzip which polkit \
     && pacman -Scc --noconfirm
+# websockify non e' piu' nei depositi di Arch: versione fissata da PyPI, in un ambiente a parte
+RUN python -m venv /opt/websockify \
+    && /opt/websockify/bin/pip install --no-cache-dir websockify==0.13.0 \
+    && ln -s /opt/websockify/bin/websockify /usr/local/bin/websockify
 # utente normale come su un PC vero; sudo senza password perche' il contenitore e' usa e getta
 RUN useradd -m -s /bin/bash prova \
     && echo 'prova ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/prova && chmod 440 /etc/sudoers.d/prova
+COPY --from=novnc /usr/share/novnc /usr/share/novnc
 COPY avvio.sh /usr/local/bin/avvio.sh
 RUN tr -d '\r' < /usr/local/bin/avvio.sh > /tmp/a && install -m755 /tmp/a /usr/local/bin/avvio.sh && rm /tmp/a
 USER prova

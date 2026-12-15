@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} kaksoiskappaletta poistettu pysyvästi",
 "(pianificazioni) esegue una volta una pianificazione": "(ajastukset) suorittaa ajastuksen kerran",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "toistuvat tarkistukset (automaattiset toiminnot valitaan vain ikkunassa)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Käynnistää tarkistuksen joka päivä valittuna aikana, myös ohjelman ollessa suljettuna. Tiedostoihin kosketaan vain, jos valitset toiminnon kaksoiskappaleille."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Käynnistää tarkistuksen joka päivä valittuna aikana, myös ohjelman ollessa suljettuna. Tiedostoihin kosketaan vain, jos valitset toiminnon kaksoiskappaleille.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Tarkistetaanko tietokoneen kaikki levyt joka päivä klo 12.00 ja varoitetaanko, jos jokin huononee?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Varoitus on päällä: tarkistan tietokoneen kaikki levyt joka päivä klo 12.00.",
+"Spazio libero": "Vapaa tila",
+"Spazio occupato, non letto": "Käytetty tila, ei luettu",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Tämä kohde on vapaata tilaa tai tilaa, jota lukeminen ei näe: poistettavaa ei ole."
 }

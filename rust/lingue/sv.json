@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} dubbletter permanent borttagna",
 "(pianificazioni) esegue una volta una pianificazione": "(scheman) kör ett schema en gång",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "återkommande kontroller (automatiska åtgärder väljs bara i fönstret)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Startar en kontroll varje dag vid vald tid, även när programmet är stängt. Rör filer bara om du väljer en åtgärd för dubbletter."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Startar en kontroll varje dag vid vald tid, även när programmet är stängt. Rör filer bara om du väljer en åtgärd för dubbletter.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Kontrollera alla datorns diskar varje dag kl. 12:00 och varna dig om någon försämras?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Varning på: varje dag kl. 12:00 kontrollerar jag alla datorns diskar.",
+"Spazio libero": "Ledigt utrymme",
+"Spazio occupato, non letto": "Upptaget utrymme, inte läst",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Den här posten är ledigt utrymme eller utrymme som inläsningen inte ser: det finns inget att radera."
 }

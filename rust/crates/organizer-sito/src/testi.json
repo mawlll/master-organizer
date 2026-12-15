@@ -34,6 +34,20 @@
  },
  "versioni": [
   {
+   "versione": "0.21.0",
+   "data": "2026-12-15",
+   "it": [
+    "Disco: la mappa ora è a cuscini come in WinDirStat, conta lo spazio che i file occupano davvero sul disco, conta una volta sola i file con più nomi e, su un disco intero, mostra lo spazio libero e quello non letto.",
+    "Salute dei dischi: senza i pulsanti di spunta che non servivano, l’usura resta vuota quando il disco non la dà e l’avviso dice che controlla tutti i dischi.",
+    "Annullare uno spostamento di una cartella e dei file dentro, fatti insieme, ora riesce in un colpo; due copie del programma non fanno più il giro delle scadenze nello stesso momento."
+   ],
+   "en": [
+    "Disk: the map is now cushion-shaded like WinDirStat, counts the space files really take on the disk, counts files with several names once and, on a whole disk, shows free space and unread space.",
+    "Disk health: without the tick buttons that were not needed, wear stays empty when the disk does not report it, and the alert says it checks every disk.",
+    "Undoing the move of a folder and the files inside it, done together, now works in one go; two copies of the program no longer run the expiry round at the same time."
+   ]
+  },
+  {
    "versione": "0.20.0",
    "data": "2026-12-14",
    "it": [
@@ -1045,7 +1059,7 @@
        ],
        "Per non riempire la memoria, di ogni cartella restano voci a sé solo i 24 file più grandi; gli altri diventano una voce sola, «N file più piccoli», in grigio. I pesi delle cartelle contano sempre tutto.",
        "Con la voce scelta: <strong>Apri la cartella</strong> la apre nel gestore dei file (per un file, la cartella che lo contiene); <strong>Manda al Cestino</strong> manda al Cestino il file o la cartella intera, dopo una domanda che dice quanto pesa, e si recupera dal Registro; <strong>Elimina per sempre</strong> vale solo per i file. La radice di un disco, la cartella utente e quelle del sistema (Windows, Programmi, /usr e simili) da qui non si cancellano. Dopo una cancellazione i pesi si aggiornano senza rileggere il disco.",
-       "Non si entra nei collegamenti e nelle giunzioni, che farebbero contare due volte lo stesso spazio; su Linux e sul Mac nemmeno negli altri dischi montati dentro la cartella. Le cartelle che non si possono leggere per i permessi si contano e si dicono alla fine."
+       "Il peso è lo spazio che il file occupa davvero sul disco (a blocchi, meno se è compresso), non la sua lunghezza: per questo può essere un po’ più grande della somma dei file. Un file con più nomi (collegamento fisico) si conta una volta sola. La mappa è a «cuscini»: ogni cartella annidata alza una cresta e la luce fa vedere i confini. Se analizzi un disco intero compaiono due blocchi in più: <strong>Spazio libero</strong> e <strong>Spazio occupato, non letto</strong> (file di sistema e cose che la lettura non vede); non si possono cancellare. Non si entra nei collegamenti e nelle giunzioni, che farebbero contare due volte lo stesso spazio; su Linux e sul Mac nemmeno negli altri dischi montati dentro la cartella. Le cartelle che non si possono leggere per i permessi si contano e si dicono alla fine."
       ]
      ],
      [
@@ -2055,7 +2069,7 @@
        ],
        "To avoid filling the memory, only the 24 largest files of each folder stay separate items; the others become a single item, “N smaller files”, in gray. Folder sizes always count everything.",
        "With the chosen item: <strong>Open folder</strong> opens it in the file manager (for a file, the folder that contains it); <strong>Send to Recycle Bin</strong> sends the file or the whole folder to the Recycle Bin, after a question that says how big it is, and it can be recovered from the Log; <strong>Delete permanently</strong> works only for files. The root of a disk, the user folder and the system folders (Windows, Program Files, /usr and the like) cannot be deleted from here. After a deletion the sizes are updated without reading the disk again.",
-       "Links and junctions are not followed, since they would count the same space twice; on Linux and on the Mac neither are other disks mounted inside the folder. Folders that cannot be read because of permissions are counted and reported at the end."
+       "The weight is the space a file really takes on the disk (in blocks, less if compressed), not its length, so it can be a little more than the sum of the files. A file with several names (hard link) is counted once. The map is cushion-shaded: every nested folder raises a ridge and the light shows the borders. If you analyse a whole disk two more blocks appear: <strong>Free space</strong> and <strong>Used space, not scanned</strong> (system files and things the scan cannot see); they cannot be deleted. Links and junctions are not followed, since they would count the same space twice; on Linux and on the Mac neither are other disks mounted inside the folder. Folders that cannot be read because of permissions are counted and reported at the end."
       ]
      ],
      [

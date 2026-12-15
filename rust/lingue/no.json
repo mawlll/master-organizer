@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} duplikater slettet permanent",
 "(pianificazioni) esegue una volta una pianificazione": "(tidsplaner) kjører en tidsplan én gang",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "gjentakende kontroller (automatiske handlinger velges bare i vinduet)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starter en kontroll hver dag på valgt tidspunkt, også når programmet er lukket. Rører filer bare hvis du velger en handling for duplikater."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starter en kontroll hver dag på valgt tidspunkt, også når programmet er lukket. Rører filer bare hvis du velger en handling for duplikater.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Sjekke alle diskene i datamaskinen hver dag kl. 12:00 og varsle deg hvis en blir dårligere?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Varsling på: hver dag kl. 12:00 sjekker jeg alle diskene i datamaskinen.",
+"Spazio libero": "Ledig plass",
+"Spazio occupato, non letto": "Brukt plass, ikke lest",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Denne oppføringen er ledig plass eller plass som lesingen ikke ser: det er ingenting å slette."
 }

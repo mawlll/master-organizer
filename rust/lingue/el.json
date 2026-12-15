@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} διπλότυπα διαγράφηκαν οριστικά",
 "(pianificazioni) esegue una volta una pianificazione": "(προγραμματισμοί) εκτελεί μία φορά έναν προγραμματισμό",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "περιοδικοί έλεγχοι (οι αυτόματες ενέργειες επιλέγονται μόνο στο παράθυρο)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Ξεκινά έλεγχο κάθε μέρα την ώρα που επιλέγετε, ακόμη και με κλειστό πρόγραμμα. Αγγίζει αρχεία μόνο αν επιλέξετε ενέργεια για τα διπλότυπα."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Ξεκινά έλεγχο κάθε μέρα την ώρα που επιλέγετε, ακόμη και με κλειστό πρόγραμμα. Αγγίζει αρχεία μόνο αν επιλέξετε ενέργεια για τα διπλότυπα.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Να ελέγχω όλους τους δίσκους του υπολογιστή κάθε μέρα στις 12:00 και να σας προειδοποιώ αν κάποιος χειροτερέψει;",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Η ειδοποίηση είναι ενεργή: κάθε μέρα στις 12:00 ελέγχω όλους τους δίσκους του υπολογιστή.",
+"Spazio libero": "Ελεύθερος χώρος",
+"Spazio occupato, non letto": "Κατειλημμένος χώρος, μη αναγνωσμένος",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Αυτή η εγγραφή είναι ελεύθερος χώρος ή χώρος που η ανάγνωση δεν βλέπει: δεν υπάρχει τίποτα να διαγραφεί."
 }

@@ -256,6 +256,7 @@ fn analizza_windows(v: &Value) -> Vec<Disco> {
             let testo = |k: &str| d.get(k).and_then(Value::as_str).unwrap_or("").trim().to_string();
             let numero = |k: &str| d.get(k).and_then(Value::as_i64);
             let tipo = testo("tipo");
+            let ssd = tipo == "SSD";
             Disco {
                 nome: testo("nome"),
                 tipo: if tipo == "SSD" || tipo == "HDD" { tipo } else { String::new() },
@@ -266,7 +267,9 @@ fn analizza_windows(v: &Value) -> Vec<Disco> {
                     _ => None,
                 },
                 gradi: numero("gradi").filter(|n| *n > 0),
-                usura: numero("usura").filter(|n| *n >= 0),
+                // «0%» di Windows per un disco meccanico o di tipo ignoto non e' un'usura: e' un dato che
+                // non c'e'. Vale solo per un SSD (o se e' sopra zero, come dal registro NVMe)
+                usura: numero("usura").filter(|n| *n > 0 || ssd),
                 ore: numero("ore").and_then(|n| u64::try_from(n).ok()).filter(|n| *n > 0),
                 errori: numero("errori").and_then(|n| u64::try_from(n).ok()),
             }
@@ -415,6 +418,15 @@ mod prove {
         assert_eq!(v.len(), 2);
         assert_eq!((v[0].nome.as_str(), v[0].sano, v[0].gradi, v[0].errori), ("SSD A", Some(true), None, None));
         assert_eq!((v[1].sano, v[1].gradi, v[1].ore, v[1].errori), (Some(false), Some(41), Some(9000), Some(7)));
+        // usura 0 dichiarata da un HDD o da un disco senza tipo: non si sa, non «0%»
+        let strani = analizza_windows(&json!([
+            {"nome":"A","tipo":"HDD","usura":0},
+            {"nome":"B","tipo":"Unspecified","usura":0},
+            {"nome":"C","tipo":"SSD","usura":0},
+            {"nome":"D","tipo":"SSD","usura":51},
+            {"nome":"E","tipo":"Unspecified","usura":12}
+        ]));
+        assert_eq!(strani.iter().map(|d| d.usura).collect::<Vec<_>>(), [None, None, Some(0), Some(51), Some(12)]);
         assert_eq!(analizza_windows(&uno).len(), 1); // un disco solo puo' non essere in una lista
         assert!(!COMANDO.to_lowercase().contains("serial"));
         assert_eq!(base64_utf16("ab"), "YQBiAA==");

@@ -29,23 +29,38 @@ const RIGA: f32 = 22.0;
 /// Quanti blocchi al massimo nella mappa (oltre, le cartelle restano chiuse).
 const TETTO_BLOCCHI: usize = 30_000;
 
-/// I colori delle estensioni piu' pesanti (le altre in grigio): toni pieni ma non accesi, che si
-/// leggono sia sul chiaro sia sullo scuro.
-const COLORI: [Color32; 12] = [
-    Color32::from_rgb(0x4e, 0x79, 0xa7),
-    Color32::from_rgb(0xf2, 0x8e, 0x2b),
-    Color32::from_rgb(0xe1, 0x57, 0x59),
-    Color32::from_rgb(0x76, 0xb7, 0xb2),
-    Color32::from_rgb(0x59, 0xa1, 0x4f),
-    Color32::from_rgb(0xed, 0xc9, 0x48),
-    Color32::from_rgb(0xb0, 0x7a, 0xa1),
-    Color32::from_rgb(0xff, 0x9d, 0xa7),
-    Color32::from_rgb(0x9c, 0x75, 0x5f),
-    Color32::from_rgb(0x5f, 0x8f, 0xbf),
-    Color32::from_rgb(0x8c, 0xd1, 0x7d),
-    Color32::from_rgb(0xd4, 0xa6, 0xc8),
+/// I colori delle estensioni piu' pesanti, quelli di WinDirStat (le altre in grigio). Sulla mappa
+/// vengono resi brillanti e ombreggiati a cuscino.
+const COLORI: [[u8; 3]; 18] = [
+    [0, 0, 255],
+    [255, 0, 0],
+    [0, 255, 0],
+    [255, 255, 0],
+    [0, 255, 255],
+    [255, 0, 255],
+    [255, 170, 0],
+    [0, 85, 255],
+    [255, 0, 85],
+    [85, 255, 0],
+    [170, 0, 255],
+    [0, 255, 85],
+    [255, 0, 170],
+    [0, 170, 255],
+    [255, 85, 0],
+    [0, 255, 170],
+    [85, 0, 255],
+    [255, 255, 255],
 ];
-const GRIGIO: Color32 = Color32::from_rgb(0x8a, 0x8a, 0x8a);
+const GRIGIO: [u8; 3] = [138, 138, 138];
+/// Cartella chiusa troppo piccola per aprirsi, spazio libero, spazio che non si vede.
+const CARTELLA: [u8; 3] = [122, 134, 150];
+const LIBERO: [u8; 3] = [70, 110, 70];
+const IGNOTO: [u8; 3] = [150, 120, 90];
+
+/// Il colore di base (brillante) di un'estensione: quello della mappa e della legenda.
+fn colore_estensione(k: usize) -> [u8; 3] {
+    dc::rendi_brillante(COLORI.get(k).copied().unwrap_or(GRIGIO))
+}
 
 /// Per che cosa e' stata calcolata la mappa: (nodo, larghezza, altezza, versione dell'albero).
 type ChiaveMappa = (u32, u32, u32, u64);
@@ -73,7 +88,7 @@ pub struct Disco {
     /// Cresce a ogni cambio dell'albero: la mappa si ricalcola.
     versione: u64,
     /// (nodo, larghezza, altezza, versione) e i blocchi calcolati per quelli.
-    mappa: Option<(ChiaveMappa, Vec<Blocco>)>,
+    mappa: Option<(ChiaveMappa, Vec<Blocco>, egui::TextureHandle)>,
     /// La voce che sta per essere cancellata per sempre (per toglierla dall'albero dopo).
     in_eliminazione: Option<u32>,
     unita_lette: bool,
@@ -97,19 +112,47 @@ impl Default for Disco {
     }
 }
 
-/// Il colore di un nodo nella mappa e nella legenda.
-fn colore(a: &Albero, i: u32, p: &crate::tema::Palette) -> Color32 {
+/// Il colore di base di un nodo nella mappa e nella legenda.
+fn colore_base(a: &Albero, i: u32) -> [u8; 3] {
     match a.nodo(i) {
-        Some(n) if n.tipo == Tipo::File => COLORI.get(n.estensione as usize).copied().unwrap_or(GRIGIO),
-        Some(n) if n.tipo == Tipo::Cartella => p.barra,
-        _ => GRIGIO,
+        Some(n) if n.tipo == Tipo::File => colore_estensione(n.estensione as usize),
+        Some(n) if n.tipo == Tipo::Cartella => dc::rendi_brillante(CARTELLA),
+        Some(n) if n.tipo == Tipo::Libero => dc::rendi_brillante(LIBERO),
+        Some(n) if n.tipo == Tipo::Ignoto => dc::rendi_brillante(IGNOTO),
+        _ => dc::rendi_brillante(GRIGIO),
     }
+}
+
+/// Lo stesso colore per le caselle dell'elenco.
+fn colore(a: &Albero, i: u32) -> Color32 {
+    let [r, g, b] = colore_base(a, i);
+    Color32::from_rgb(r, g, b)
+}
+
+/// Disegna la mappa a cuscini in pixel: solo i blocchi in fondo (le foglie) hanno colore, la luce
+/// fa il resto.
+pub(crate) fn immagine_mappa(a: &Albero, blocchi: &[Blocco], w: usize, h: usize, sfondo: Color32) -> egui::ColorImage {
+    let mut pixel = vec![sfondo; w * h];
+    for b in blocchi.iter().filter(|b| !b.aperto) {
+        let base = colore_base(a, b.nodo);
+        let (x0, x1) = ((b.x.round().max(0.0) as usize).min(w), ((b.x + b.w).round().max(0.0) as usize).min(w));
+        let (y0, y1) = ((b.y.round().max(0.0) as usize).min(h), ((b.y + b.h).round().max(0.0) as usize).min(h));
+        for y in y0..y1 {
+            for x in x0..x1 {
+                let [r, g, bl] = dc::ombreggia(base, b.cuscino, x as f64, y as f64);
+                pixel[y * w + x] = Color32::from_rgb(r, g, bl);
+            }
+        }
+    }
+    egui::ColorImage::new([w, h], pixel)
 }
 
 /// Il nome da mostrare: per i file piccoli messi insieme, quanti sono.
 pub fn nome_di(a: &Albero, i: u32) -> String {
     match a.nodo(i) {
         Some(n) if n.tipo == Tipo::Altri => tf("{0} file più piccoli", &[&n.file]),
+        Some(n) if n.tipo == Tipo::Libero => t("Spazio libero"),
+        Some(n) if n.tipo == Tipo::Ignoto => t("Spazio occupato, non letto"),
         Some(n) => n.nome.clone(),
         None => String::new(),
     }
@@ -215,6 +258,10 @@ impl Disco {
         let Some((i, percorso, tipo, byte)) = self.scelta(f) else { return };
         if tipo == Tipo::Altri {
             f.avviso(&t("Disco"), t("Questa voce mette insieme tanti file piccoli: scegline uno o la cartella."));
+            return;
+        }
+        if tipo == Tipo::Libero || tipo == Tipo::Ignoto {
+            f.avviso(&t("Disco"), t("Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare."));
             return;
         }
         if i == 0 || dc::intoccabile(&percorso) {
@@ -384,11 +431,13 @@ impl Disco {
         };
         let (w, h) = ((spazio.width() - 2.0).max(1.0), (spazio.height() - 2.0).max(1.0));
         let chiave = (self.qui, w as u32, h as u32, self.versione);
-        if self.mappa.as_ref().is_none_or(|(k, _)| *k != chiave) {
+        if self.mappa.as_ref().is_none_or(|(k, _, _)| *k != chiave) {
             let blocchi = dc::mappa(a, self.qui, f64::from(w), f64::from(h), 6.0, TETTO_BLOCCHI);
-            self.mappa = Some((chiave, blocchi));
+            let img = immagine_mappa(a, &blocchi, w as usize, h as usize, p.campo);
+            let trama = ui.ctx().load_texture("disco_mappa", img, egui::TextureOptions::LINEAR);
+            self.mappa = Some((chiave, blocchi, trama));
         }
-        let Some((_, blocchi)) = &self.mappa else { return };
+        let Some((_, blocchi, trama)) = &self.mappa else { return };
         let origine = spazio.min + vec2(1.0, 1.0);
         let rett = |b: &Blocco| {
             Rect::from_min_max(
@@ -396,20 +445,12 @@ impl Disco {
                 origine + vec2((b.x + b.w) as f32, (b.y + b.h) as f32),
             )
         };
-        let mut forme: Vec<Shape> = Vec::with_capacity(blocchi.len() * 2);
-        for b in blocchi {
-            let r = rett(b);
-            if b.aperto {
-                forme.push(Shape::rect_filled(r, 0.0, p.carta));
-                forme.push(Shape::rect_stroke(r, 0.0, Stroke::new(1.0, p.bordo), StrokeKind::Inside));
-            } else {
-                forme.push(Shape::rect_filled(r, 0.0, colore(a, b.nodo, p)));
-                if r.width() > 3.0 && r.height() > 3.0 {
-                    forme.push(Shape::rect_stroke(r, 0.0, Stroke::new(0.5, p.fondo), StrokeKind::Inside));
-                }
-            }
-        }
-        pittore.extend(forme);
+        pittore.image(
+            trama.id(),
+            Rect::from_min_size(origine, vec2(w, h)),
+            Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
+            Color32::WHITE,
+        );
         // i nomi dei blocchi grandi del primo livello
         for b in blocchi.iter().filter(|b| b.fondo == 0 && b.w > 90.0 && b.h > 34.0) {
             let r = rett(b);
@@ -428,9 +469,14 @@ impl Disco {
             let (x, y) = punto(pos);
             if let Some(b) = dc::blocco_in(blocchi, x, y) {
                 let n = b.nodo;
+                let dove = if a.nodo(n).is_some_and(|x| matches!(x.tipo, Tipo::Libero | Tipo::Ignoto)) {
+                    nome_di(a, n)
+                } else {
+                    a.percorso(n).display().to_string()
+                };
                 let testo = format!(
                     "{}\n{}",
-                    a.percorso(n).display(),
+                    dove,
                     misura(a.nodo(n).map_or(0, |x| x.byte) as f64)
                 );
                 pittore.rect_stroke(rett(b), 0.0, Stroke::new(1.0, p.testo), StrokeKind::Inside);
@@ -499,7 +545,7 @@ impl Disco {
                 }
                 // quadratino del colore (file) o della cartella
                 let q = Rect::from_center_size(pos2(x + 18.0, cy), vec2(9.0, 9.0));
-                pittore.rect_filled(q, 2.0, colore(a, i, p));
+                pittore.rect_filled(q, 2.0, colore(a, i));
                 let destra = r.max.x;
                 let colonne = 360.0f32.min(r.width() * 0.45);
                 let fine_nome = destra - colonne - 8.0;
@@ -510,7 +556,13 @@ impl Disco {
                     p.testo,
                 );
                 // barra della quota sul padre, percentuale, peso, file
-                let padre = a.nodo(n.padre).map_or(n.byte, |x| x.byte).max(1);
+                // il libero e il non letto si confrontano con tutto il disco, il resto con la sua cartella
+                let padre = if matches!(n.tipo, Tipo::Libero | Tipo::Ignoto) {
+                    a.figli(n.padre).filter_map(|c| a.nodo(c)).map(|c| c.byte).sum::<u64>()
+                } else {
+                    a.nodo(n.padre).map_or(n.byte, |x| x.byte)
+                }
+                .max(1);
                 let quota = n.byte as f32 / padre as f32;
                 let barra = Rect::from_min_size(pos2(destra - colonne, cy - 4.0), vec2(90.0, 8.0));
                 pittore.rect_filled(barra, 2.0, p.linea);
@@ -555,7 +607,8 @@ impl Disco {
                     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), RIGA), Sense::hover());
                     let pittore = ui.painter_at(r);
                     let cy = r.center().y;
-                    let c = COLORI.get(k).copied().unwrap_or(GRIGIO);
+                    let [cr, cg, cb] = colore_estensione(k);
+                    let c = Color32::from_rgb(cr, cg, cb);
                     pittore.rect_filled(Rect::from_center_size(pos2(r.min.x + 12.0, cy), vec2(10.0, 10.0)), 2.0, c);
                     let nome = if e.nome.is_empty() { senza.clone() } else { format!(".{}", e.nome) };
                     pittore.text(pos2(r.min.x + 26.0, cy), Align2::LEFT_CENTER, nome, FontId::proportional(13.0), p.testo);

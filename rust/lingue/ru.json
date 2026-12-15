@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Дубликатов удалено навсегда: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(расписания) однократно выполняет расписание",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "регулярные проверки (автоматические действия выбираются только в окне)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Запускает проверку каждый день в выбранное время, даже при закрытой программе. Файлы затрагиваются, только если выбрать действие для дубликатов."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Запускает проверку каждый день в выбранное время, даже при закрытой программе. Файлы затрагиваются, только если выбрать действие для дубликатов.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Проверять все диски компьютера каждый день в 12:00 и предупредить, если какой-то ухудшится?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Предупреждение включено: каждый день в 12:00 я проверяю все диски компьютера.",
+"Spazio libero": "Свободное место",
+"Spazio occupato, non letto": "Занятое место, не прочитано",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Эта запись — свободное место или место, которое чтение не видит: удалять нечего."
 }

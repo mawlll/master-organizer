@@ -69,6 +69,13 @@ pub struct Strumento {
     pub pacchetto_sistema: &'static str,
 }
 
+/// Il gestore dei pacchetti dice che il pacchetto non ce l'ha (es. cyanrip su Fedora e Leap).
+fn manca_nei_depositi(errore: &str) -> bool {
+    ["No match for argument", "Unable to find a match", "not found in package names", "No provider of"]
+        .iter()
+        .any(|m| errore.contains(m))
+}
+
 fn arch() -> &'static str {
     crate::innesto!("ffmpeg.arch", &'static str).unwrap_or(std::env::consts::ARCH)
 }
@@ -137,7 +144,12 @@ impl Strumento {
             if u.riuscito() {
                 return Ok(());
             }
-            return Err(crate::esterni::motivo(&u.err, &comando));
+            // l'ultima riga di dnf in quel caso e' un consiglio che non aiuta: si dice che manca
+            return Err(if manca_nei_depositi(&u.err) {
+                tf("{0}: nessuna versione per questo computer", &[&self.nome])
+            } else {
+                crate::esterni::motivo(&u.err, &comando)
+            });
         };
         let r = Richiesta::get(p.url)
             .intestazione("User-Agent", &format!("Organizer/{}", crate::VERSIONE))

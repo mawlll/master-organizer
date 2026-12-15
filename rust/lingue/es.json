@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} duplicados eliminados para siempre",
 "(pianificazioni) esegue una volta una pianificazione": "(programaciones) ejecuta una vez una programación",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "controles periódicos (las acciones automáticas se eligen solo en la ventana)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Lanza un control cada día a la hora que elijas, incluso con el programa cerrado. Solo toca los archivos si eliges una acción para los duplicados."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Lanza un control cada día a la hora que elijas, incluso con el programa cerrado. Solo toca los archivos si eliges una acción para los duplicados.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "¿Revisar todos los discos del ordenador cada día a las 12:00 y avisarte si alguno empeora?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Aviso activado: cada día a las 12:00 reviso todos los discos del ordenador.",
+"Spazio libero": "Espacio libre",
+"Spazio occupato, non letto": "Espacio ocupado, no leído",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Esta entrada es espacio libre o espacio que la lectura no ve: no hay nada que borrar."
 }

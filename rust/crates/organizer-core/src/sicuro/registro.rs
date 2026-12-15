@@ -338,7 +338,14 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
     // una mossa saltata NON libera il suo posto: si ricalcola finche' l'elenco non cambia piu',
     // altrimenti una catena con un anello rotto bloccava tutto l'annullamento
     let mut bloccate: HashSet<(PathBuf, PathBuf)> = HashSet::new();
-    let (inverse, mut problemi, mut saltate) = loop {
+    // cartella rinominata DOPO un file che ci sta dentro (nomi sistemati dal fondo): il percorso del
+    // file torna vero solo quando la cartella e' tornata. Si va in ordine, controllando ogni volta.
+    let annidate = mosse.iter().enumerate().any(|(i, (_, a))| {
+        mosse.iter().skip(i + 1).any(|(da, _)| a != da && a.starts_with(da))
+    });
+    let (inverse, mut problemi, mut saltate) = if annidate {
+        (mosse.iter().rev().map(|(da, a)| (a.clone(), da.clone())).collect(), Vec::new(), Vec::new())
+    } else { loop {
         let liberati: HashSet<String> = mosse
             .iter()
             .filter(|(da, a)| a.exists() && !bloccate.contains(&(da.clone(), a.clone())))
@@ -362,9 +369,9 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
             break (inverse, problemi, saltate);
         }
         bloccate.extend(saltate);
-    };
+    } };
     let mut fatte: Vec<(PathBuf, PathBuf)> = Vec::new();
-    let mut insieme = !inverse.is_empty() && inverse.iter().all(|(a, b)| stesso_disco(a, b));
+    let mut insieme = !annidate && !inverse.is_empty() && inverse.iter().all(|(a, b)| stesso_disco(a, b));
     if insieme {
         match sposta_a_due_fasi(&inverse, None, None) {
             Ok(f) => fatte = f,
@@ -377,6 +384,20 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
     if !insieme {
         // una per volta, mai sopra
         for (a, b) in &inverse {
+            if annidate {
+                let guaio = if !a.exists() {
+                    Some(tf("sparito: {0}", &[&a.display()]))
+                } else if b.exists() && minuscolo(a) != minuscolo(b) {
+                    Some(tf("posto occupato: {0}", &[&b.display()]))
+                } else {
+                    None
+                };
+                if let Some(g) = guaio {
+                    problemi.push(g);
+                    saltate.push((b.clone(), a.clone()));
+                    continue;
+                }
+            }
             let esito = (|| -> io::Result<()> {
                 if let Some(sopra) = b.parent()
                     && !sopra.as_os_str().is_empty()

@@ -163,8 +163,18 @@ pub fn da_fare() -> bool {
     (adesso >= ultimo.saturating_add(86_400) || adesso < ultimo) && carica().iter().any(|r| r.da_sola)
 }
 
+/// Il blocco del giro: `None` = lo sta gia' facendo un'altra copia. Si libera chiudendo il file.
+fn blocco() -> Esito<Option<std::fs::File>> {
+    let cartella = crate::ambiente::cartella_dati();
+    std::fs::create_dir_all(&cartella)?;
+    let f = std::fs::File::options().create(true).truncate(false).write(true).open(cartella.join("expiry.lock"))?;
+    Ok(f.try_lock().is_ok().then_some(f))
+}
+
 /// Il giro automatico: (file nel Cestino, righe da mostrare). Segna la data anche se trova errori.
 pub fn giro_automatico(ferma: &Ferma) -> Esito<(usize, Vec<String>)> {
+    // due copie del programma aperte insieme: il giro lo fa una sola
+    let Some(_mio) = blocco()? else { return Ok((0, Vec::new())) };
     let adesso = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap_or(Duration::ZERO).as_secs();
     impostazioni::metti(CHIAVE_GIRO, json!(adesso))?;
     let mut fatti = 0usize;
@@ -208,6 +218,16 @@ mod prove {
         let quando = SystemTime::now() - Duration::from_secs(giorni * 86_400 + 60);
         let file = std::fs::OpenOptions::new().write(true).open(f).unwrap();
         file.set_times(std::fs::FileTimes::new().set_modified(quando).set_created(quando)).unwrap();
+    }
+
+    #[test]
+    fn un_solo_giro_alla_volta() {
+        let _p = Prova::nuova();
+        let mio = blocco().unwrap();
+        assert!(mio.is_some() && blocco().unwrap().is_none());
+        assert_eq!(giro_automatico(&Ferma::nuovo()).unwrap(), (0, Vec::new()));
+        drop(mio);
+        assert!(blocco().unwrap().is_some());
     }
 
     #[cfg(windows)]

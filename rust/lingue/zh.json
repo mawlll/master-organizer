@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} 个重复文件已永久删除",
 "(pianificazioni) esegue una volta una pianificazione": "（计划任务）运行一次计划任务",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "定期检查（自动操作只能在窗口中选择）",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "每天在所选时间启动检查，即使程序已关闭。仅当您为重复文件选择了操作时才会改动文件。"
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "每天在所选时间启动检查，即使程序已关闭。仅当您为重复文件选择了操作时才会改动文件。",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "每天 12:00 检查电脑上的所有磁盘，并在有磁盘变差时提醒你？",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "提醒已开启：每天 12:00 我会检查电脑上的所有磁盘。",
+"Spazio libero": "可用空间",
+"Spazio occupato, non letto": "已占用空间,未读取",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "此项是可用空间或扫描看不到的空间:没有可删除的内容。"
 }

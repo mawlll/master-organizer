@@ -36,6 +36,17 @@ pub enum Tipo {
     File,
     /// I file piccoli di una cartella messi insieme (`file` = quanti sono).
     Altri,
+    /// Lo spazio libero del disco (solo se si legge un disco intero).
+    Libero,
+    /// Lo spazio occupato che la lettura non vede (file di sistema, permessi, giornale del disco).
+    Ignoto,
+}
+
+impl Tipo {
+    /// True per le voci che non sono file ne' cartelle vere: non hanno un percorso proprio.
+    pub fn sintetico(self) -> bool {
+        matches!(self, Tipo::Altri | Tipo::Libero | Tipo::Ignoto)
+    }
 }
 
 /// Una voce dell'albero.
@@ -96,7 +107,7 @@ impl Albero {
         let mut j = i;
         while j != 0 && j != NESSUNO {
             let Some(n) = self.nodo(j) else { break };
-            if n.tipo != Tipo::Altri {
+            if !n.tipo.sintetico() {
                 nomi.push(n.nome.as_str());
             }
             j = n.padre;
@@ -131,7 +142,7 @@ impl Albero {
         let mut j = 0u32;
         for parte in rel.components() {
             let nome = parte.as_os_str().to_string_lossy();
-            j = self.figli(j).find(|&c| self.nodo(c).is_some_and(|n| n.tipo != Tipo::Altri && n.nome == nome))?;
+            j = self.figli(j).find(|&c| self.nodo(c).is_some_and(|n| !n.tipo.sintetico() && n.nome == nome))?;
         }
         Some(j)
     }
@@ -225,8 +236,90 @@ fn disco_di(_: &std::fs::Metadata) -> Option<u64> {
     None
 }
 
+/// I file gia' contati con piu' nomi (collegamenti fisici): (disco, numero del file).
+type Visti = Mutex<std::collections::HashSet<(u64, u64)>>;
+
+/// Il segno di un file con piu' nomi: la prima volta `true`, le altre `false`.
+fn primo_nome(visti: &Visti, segno: (u64, u64)) -> bool {
+    visti.lock().map_or(true, |mut v| v.insert(segno))
+}
+
+/// Quanto occupa il file sul disco (a cluster, ridotto se compresso o sparso), non quanto e' lungo;
+/// `None` se e' un secondo nome dello stesso file (si conta una volta sola).
+#[cfg(unix)]
+fn su_disco(_: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
+    use std::os::unix::fs::MetadataExt;
+    if m.nlink() > 1 && !primo_nome(visti, (m.dev(), m.ino())) {
+        return None;
+    }
+    Some(if fisica { m.blocks().saturating_mul(512) } else { m.len() })
+}
+
+#[cfg(windows)]
+fn su_disco(percorso: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::Storage::FileSystem::{
+        BY_HANDLE_FILE_INFORMATION, CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_READ_ATTRIBUTES, FILE_SHARE_DELETE,
+        FILE_SHARE_READ, FILE_SHARE_WRITE, FILE_STANDARD_INFO, FileStandardInfo, GetFileInformationByHandle,
+        GetFileInformationByHandleEx, OPEN_EXISTING,
+    };
+    // un file vuoto non occupa niente: niente apertura
+    if m.len() == 0 {
+        return Some(0);
+    }
+    let a_cluster = if fisica { m.len().div_ceil(4096) * 4096 } else { m.len() }; // se non si riesce a chiedere al sistema
+    let largo: Vec<u16> = percorso.as_os_str().encode_wide().chain(std::iter::once(0)).collect();
+    // SAFETY: stringa terminata da zero; si chiede solo il permesso di leggere gli attributi
+    let h = unsafe {
+        CreateFileW(
+            largo.as_ptr(),
+            FILE_READ_ATTRIBUTES,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+            std::ptr::null(),
+            OPEN_EXISTING,
+            FILE_FLAG_BACKUP_SEMANTICS,
+            std::ptr::null_mut(),
+        )
+    };
+    if h == INVALID_HANDLE_VALUE {
+        return Some(a_cluster);
+    }
+    // SAFETY: strutture di sola lettura riempite dal sistema, dimensioni passate giuste; maniglia chiusa sotto
+    let (spazio, nomi, segno) = unsafe {
+        let mut st: FILE_STANDARD_INFO = std::mem::zeroed();
+        let ok = GetFileInformationByHandleEx(
+            h,
+            FileStandardInfo,
+            std::ptr::addr_of_mut!(st).cast(),
+            std::mem::size_of::<FILE_STANDARD_INFO>() as u32,
+        );
+        let mut segno = None;
+        if ok != 0 && st.NumberOfLinks > 1 {
+            let mut info: BY_HANDLE_FILE_INFORMATION = std::mem::zeroed();
+            if GetFileInformationByHandle(h, &mut info) != 0 {
+                segno = Some((
+                    u64::from(info.dwVolumeSerialNumber),
+                    (u64::from(info.nFileIndexHigh) << 32) | u64::from(info.nFileIndexLow),
+                ));
+            }
+        }
+        CloseHandle(h);
+        (if ok != 0 { Some(st.AllocationSize.max(0) as u64) } else { None }, ok != 0 && st.NumberOfLinks > 1, segno)
+    };
+    if nomi && segno.is_some_and(|s| !primo_nome(visti, s)) {
+        return None;
+    }
+    Some(if fisica { spazio.unwrap_or(a_cluster) } else { m.len() })
+}
+
+#[cfg(not(any(unix, windows)))]
+fn su_disco(_: &Path, m: &std::fs::Metadata, _: &Visti, _: bool) -> Option<u64> {
+    Some(m.len())
+}
+
 /// Legge una cartella: (voci, sottocartelle su un altro disco, letta?).
-fn leggi(cartella: &Path, disco: Option<u64>) -> (Vec<Voce>, Vec<PathBuf>, bool) {
+fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> (Vec<Voce>, Vec<PathBuf>, bool) {
     let Ok(lettura) = std::fs::read_dir(cartella) else { return (Vec::new(), Vec::new(), false) };
     let mut voci = Vec::new();
     let mut altrove = Vec::new();
@@ -246,7 +339,8 @@ fn leggi(cartella: &Path, disco: Option<u64>) -> (Vec<Voce>, Vec<PathBuf>, bool)
             }
             voci.push(Voce { nome, byte: 0, cartella: true });
         } else if tipo.is_file() {
-            voci.push(Voce { nome, byte: m.len(), cartella: false });
+            let Some(byte) = su_disco(&v.path(), &m, visti, fisica) else { continue };
+            voci.push(Voce { nome, byte, cartella: false });
         }
     }
     (voci, altrove, true)
@@ -255,6 +349,12 @@ fn leggi(cartella: &Path, disco: Option<u64>) -> (Vec<Voce>, Vec<PathBuf>, bool)
 /// Legge tutta la cartella `radice` (anche un disco intero: `C:\`, `/`). `avanzamento(file, 0)`
 /// circa dieci volte al secondo.
 pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento) -> Albero {
+    scansiona_con(radice, ferma, avanzamento, crate::innesto!("spazio.fisica", bool).unwrap_or(true))
+}
+
+/// Come [`scansiona`]; con `fisica` falso conta la lunghezza dei file e non lo spazio che
+/// occupano sul disco (le prove usano questo: i pesi tornano a numeri tondi).
+pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento, fisica: bool) -> Albero {
     let radice = crate::sicuro::assoluto(radice);
     let disco = std::fs::metadata(&radice).ok().and_then(|m| disco_di(&m));
     let nome_radice = radice.display().to_string();
@@ -277,6 +377,7 @@ pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento)
         altri_dischi: Vec::new(),
     });
     let sveglia = Condvar::new();
+    let visti: Visti = Mutex::new(std::collections::HashSet::new());
     let contati = AtomicUsize::new(0);
     let finiti = AtomicUsize::new(0);
     let fili = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(2, 8);
@@ -304,7 +405,7 @@ pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento)
                     c = c2.0;
                 }
             };
-            let (voci, altrove, letta) = leggi(&cartella, disco);
+            let (voci, altrove, letta) = leggi(&cartella, disco, &visti, fisica);
             // i file: i piu' grandi restano voci, gli altri insieme
             let mut file: Vec<&Voce> = voci.iter().filter(|v| !v.cartella).collect();
             file.sort_by_key(|v| std::cmp::Reverse(v.byte));
@@ -449,6 +550,32 @@ pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento)
             p.file += file;
         }
     }
+    // un disco intero: lo spazio libero e quello occupato che non si vede, come blocchi in piu'
+    let disco_intero = if fermato() { None } else { unita().into_iter().find(|u| stessa_unita(&radice, &u.percorso)) };
+    if let Some(u) = disco_intero {
+        let letto = nodi.first().map_or(0, |n| n.byte);
+        let ignoto = u.totale.saturating_sub(u.libero).saturating_sub(letto);
+        for (tipo, byte) in [(Tipo::Libero, u.libero), (Tipo::Ignoto, ignoto)] {
+            if byte == 0 {
+                continue;
+            }
+            let i = nodi.len() as u32;
+            nodi.push(Nodo {
+                nome: String::new(),
+                padre: 0,
+                tipo,
+                byte,
+                file: 0,
+                figli: Vec::new(),
+                estensione: SENZA_ESTENSIONE,
+                tolto: false,
+                resto: Vec::new(),
+            });
+            if let Some(r) = nodi.first_mut() {
+                r.figli.push(i);
+            }
+        }
+    }
     let pesi: Vec<u64> = nodi.iter().map(|n| n.byte).collect();
     for n in &mut nodi {
         n.figli.sort_by_key(|&f| std::cmp::Reverse(pesi.get(f as usize).copied().unwrap_or(0)));
@@ -494,6 +621,16 @@ pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento)
     }
 }
 
+/// True se `radice` e' proprio la radice del disco `unita` (senza badare a maiuscole su Windows).
+fn stessa_unita(radice: &Path, unita: &Path) -> bool {
+    let pulisci = |p: &Path| -> String {
+        let s = p.display().to_string();
+        let s = s.strip_prefix(r"\\?\").unwrap_or(&s).trim_end_matches(['\\', '/']).to_string();
+        if cfg!(windows) { s.to_lowercase() } else { s }
+    };
+    pulisci(radice) == pulisci(unita)
+}
+
 // --- mappa a blocchi annidata ---------------------------------------------------------------
 
 /// Un blocco della mappa: posizione, misure, il nodo e quanto e' in fondo (0 = figli diretti).
@@ -507,6 +644,26 @@ pub struct Blocco {
     pub fondo: u8,
     /// True se dentro ci sono altri blocchi (cartella abbastanza grande da aprirsi).
     pub aperto: bool,
+    /// La superficie a cuscino (come WinDirStat): ogni cartella annidata aggiunge una cresta,
+    /// `[a, b, c, d]` di `z = a*x^2 + b*y^2 + c*x + d*y`.
+    pub cuscino: [f32; 4],
+}
+
+/// Altezza della prima cresta, e quanto scende a ogni livello (i valori di WinDirStat).
+const CRESTA: f64 = 0.38;
+const SCALA_CRESTA: f64 = 0.91;
+
+/// Aggiunge a `s` la cresta di un rettangolo alto `h` (la formula di WinDirStat).
+fn aggiungi_cresta(s: &mut [f64; 4], x: f64, y: f64, w: f64, h: f64, alt: f64) {
+    if w <= 0.0 || h <= 0.0 {
+        return;
+    }
+    let wf = 4.0 * alt / w;
+    s[2] += wf * (2.0 * x + w);
+    s[0] -= wf;
+    let hf = 4.0 * alt / h;
+    s[3] += hf * (2.0 * y + h);
+    s[1] -= hf;
 }
 
 /// La mappa del nodo `da` in `larghezza` x `altezza`: ogni cartella abbastanza grande (lati di
@@ -514,23 +671,85 @@ pub struct Blocco {
 pub fn mappa(albero: &Albero, da: u32, larghezza: f64, altezza: f64, minimo: f64, tetto: usize) -> Vec<Blocco> {
     let mut out: Vec<Blocco> = Vec::new();
     let mut coda = std::collections::VecDeque::new();
-    coda.push_back((da, 0.0f64, 0.0f64, larghezza, altezza, 0u8));
-    while let Some((nodo, x, y, w, h, fondo)) = coda.pop_front() {
+    coda.push_back((da, 0.0f64, 0.0f64, larghezza, altezza, 0u8, [0.0f64; 4], CRESTA));
+    while let Some((nodo, x, y, w, h, fondo, superficie, alt)) = coda.pop_front() {
         let figli: Vec<u32> = albero.figli(nodo).filter(|&c| albero.nodo(c).is_some_and(|n| n.byte > 0)).collect();
         let pesi: Vec<f64> = figli.iter().map(|&c| albero.nodo(c).map_or(0.0, |n| n.byte as f64)).collect();
+        let alt_figli = alt * SCALA_CRESTA;
         for r in super::treemap(&pesi, w, h) {
             let Some(&c) = figli.get(r.indice) else { continue };
             let cartella = albero.nodo(c).is_some_and(|n| n.tipo == Tipo::Cartella);
             let apri = cartella && r.w >= minimo && r.h >= minimo && out.len() + coda.len() < tetto && fondo < 60;
-            out.push(Blocco { x: x + r.x, y: y + r.y, w: r.w, h: r.h, nodo: c, fondo, aperto: apri });
+            let (bx, by) = (x + r.x, y + r.y);
+            let mut s = superficie;
+            aggiungi_cresta(&mut s, bx, by, r.w, r.h, alt_figli);
+            out.push(Blocco {
+                x: bx,
+                y: by,
+                w: r.w,
+                h: r.h,
+                nodo: c,
+                fondo,
+                aperto: apri,
+                cuscino: [s[0] as f32, s[1] as f32, s[2] as f32, s[3] as f32],
+            });
             if apri {
-                // un filo di margine: si vede dove finisce la cartella
-                let m = if r.w > 8.0 && r.h > 8.0 { 1.0 } else { 0.0 };
-                coda.push_back((c, x + r.x + m, y + r.y + m, r.w - 2.0 * m, r.h - 2.0 * m, fondo + 1));
+                coda.push_back((c, bx, by, r.w, r.h, fondo + 1, s, alt_figli));
             }
         }
     }
     out
+}
+
+/// Luminosita' del cuscino e luce ambiente (i valori di WinDirStat); la luce arriva da sopra a sinistra.
+const LUMINOSITA: f64 = 0.88;
+const AMBIENTE: f64 = 0.13;
+
+/// Il colore di un pixel `(x, y)` (centro del pixel) di un cuscino, dato il colore di base gia'
+/// reso brillante con [`rendi_brillante`].
+pub fn ombreggia(base: [u8; 3], s: [f32; 4], x: f64, y: f64) -> [u8; 3] {
+    const L: [f64; 3] = [-1.0, -1.0, 10.0];
+    let norma = (L[0] * L[0] + L[1] * L[1] + L[2] * L[2]).sqrt();
+    let (lx, ly, lz) = (L[0] / norma, L[1] / norma, L[2] / norma);
+    let (px, py) = (x + 0.5, y + 0.5);
+    let nx = -(2.0 * f64::from(s[0]) * px + f64::from(s[2]));
+    let ny = -(2.0 * f64::from(s[1]) * py + f64::from(s[3]));
+    let cos = ((nx * lx + ny * ly + lz) / (nx * nx + ny * ny + 1.0).sqrt()).min(1.0);
+    let luce = (cos * (1.0 - AMBIENTE)).max(0.0) + AMBIENTE;
+    let k = LUMINOSITA / 0.6 * luce;
+    normalizza([f64::from(base[0]) * k, f64::from(base[1]) * k, f64::from(base[2]) * k])
+}
+
+/// Se un canale supera 255 l'eccesso passa agli altri due (come `NormalizeColor` di WinDirStat).
+fn normalizza(mut c: [f64; 3]) -> [u8; 3] {
+    let mut eccesso = 0.0;
+    for v in &mut c {
+        if *v > 255.0 {
+            eccesso += *v - 255.0;
+            *v = 255.0;
+        }
+    }
+    if eccesso > 0.0 {
+        let liberi: Vec<usize> = (0..3).filter(|&i| c[i] < 255.0).collect();
+        if liberi.is_empty() {
+            return [255, 255, 255];
+        }
+        let quota = eccesso / 3.0;
+        for i in liberi {
+            c[i] = (c[i] + quota).min(255.0);
+        }
+    }
+    [c[0] as u8, c[1] as u8, c[2] as u8]
+}
+
+/// Porta un colore alla luminosita' media 0,6 (come `MakeBrightColor`), poi lo ricontrolla.
+pub fn rendi_brillante(c: [u8; 3]) -> [u8; 3] {
+    let media = (f64::from(c[0]) + f64::from(c[1]) + f64::from(c[2])) / 3.0 / 255.0;
+    if media <= 0.0 {
+        return [153, 153, 153];
+    }
+    let k = 0.6 / media;
+    normalizza([f64::from(c[0]) * k, f64::from(c[1]) * k, f64::from(c[2]) * k])
 }
 
 /// Il blocco piu' in fondo che contiene il punto (x, y).

@@ -13,7 +13,7 @@ fn albero_di_prova() -> (Prova, Albero) {
     p.file("b/nota.txt", &"x".repeat(300));
     p.file("radice.bin", &"x".repeat(100));
     p.file("vuoto/.bashrc", "");
-    let a = scansiona(&p.d, None, None);
+    let a = scansiona_con(&p.d, None, None, false);
     (p, a)
 }
 
@@ -57,7 +57,7 @@ fn i_file_piccoli_diventano_una_voce() {
     for k in 0..(FILE_PER_CARTELLA + 5) {
         p.file(&format!("tanti/f{k:03}.dat"), &"x".repeat(k + 1));
     }
-    let a = scansiona(&p.d, None, None);
+    let a = scansiona_con(&p.d, None, None, false);
     let t = a.trova(&p.d.join("tanti")).unwrap();
     let n = &a.nodi[t as usize];
     assert_eq!(n.file, (FILE_PER_CARTELLA + 5) as u64);
@@ -91,7 +91,7 @@ fn togli_una_cartella_con_tanti_file_toglie_anche_le_estensioni_dei_file_messi_i
     for k in 0..40 {
         p.file(&format!("molti/f{k}.txt"), "0123456789");
     }
-    let mut a = scansiona(&p.d, None, None);
+    let mut a = scansiona_con(&p.d, None, None, false);
     let t = a.estensioni.iter().find(|e| e.nome == "txt").unwrap();
     assert_eq!((t.byte, t.file), (400, 40));
     let i = a.trova(&p.d.join("molti")).unwrap();
@@ -105,7 +105,7 @@ fn ferma_subito() {
     let (p, _) = albero_di_prova();
     let f = Ferma::nuovo();
     f.ferma();
-    let a = scansiona(&p.d, Some(&f), None);
+    let a = scansiona_con(&p.d, Some(&f), None, false);
     assert!(a.fermato);
 }
 
@@ -114,7 +114,7 @@ fn ferma_subito() {
 fn i_collegamenti_non_si_seguono() {
     let (p, _) = albero_di_prova();
     std::os::unix::fs::symlink(p.d.join("a"), p.d.join("giro")).unwrap();
-    let a = scansiona(&p.d, None, None);
+    let a = scansiona_con(&p.d, None, None, false);
     assert_eq!(a.nodi[0].byte, 7410);
     assert!(a.trova(&p.d.join("giro")).is_none());
 }
@@ -193,4 +193,84 @@ fn sul_campo_tempo() {
     let t1 = std::time::Instant::now();
     let b = mappa(&a, 0, 1400.0, 330.0, 6.0, 30_000);
     println!("mappa {:?}: {} blocchi", t1.elapsed(), b.len());
+}
+
+#[test]
+fn un_file_con_due_nomi_si_conta_una_volta() {
+    let p = Prova::nuova();
+    p.file("a/originale.bin", &"x".repeat(3000));
+    std::fs::create_dir_all(p.d.join("b")).unwrap();
+    std::fs::hard_link(p.d.join("a/originale.bin"), p.d.join("b/secondo_nome.bin")).unwrap();
+    p.file("b/altro.bin", &"x".repeat(100));
+    let a = scansiona_con(&p.d, None, None, false);
+    assert_eq!(a.nodi[0].byte, 3100);
+    assert_eq!(a.nodi[0].file, 2);
+}
+
+#[test]
+fn la_misura_fisica_non_e_sotto_la_lunghezza() {
+    let p = Prova::nuova();
+    p.file("x/uno.bin", &"x".repeat(5000));
+    p.file("x/due.bin", &"x".repeat(9000));
+    let logica = scansiona_con(&p.d, None, None, false);
+    let fisica = scansiona(&p.d, None, None);
+    assert_eq!(logica.nodi[0].byte, 14_000);
+    // a cluster il disco tiene almeno quanto e' lungo il file (nessun file qui e' compresso o sparso)
+    assert!(fisica.nodi[0].byte >= 14_000, "{}", fisica.nodi[0].byte);
+    assert!(fisica.nodi[0].byte < 14_000 + 2 * 65_536, "{}", fisica.nodi[0].byte);
+    assert_eq!(fisica.nodi[0].file, 2);
+}
+
+#[test]
+fn un_disco_intero_mostra_libero_e_non_letto() {
+    let p = Prova::nuova();
+    p.file("a/dato.bin", &"x".repeat(1000));
+    p.innesta("spazio.unita", vec![Unita { percorso: p.d.clone(), totale: 10_000, libero: 6_000 }]);
+    let a = scansiona_con(&p.d, None, None, false);
+    p.togli_innesto("spazio.unita");
+    // il libero e il non letto (10000 - 6000 - 1000) stanno accanto ai file, la radice resta quella letta
+    assert_eq!(a.nodi[0].byte, 1000);
+    let voce = |t: Tipo| a.nodi.iter().find(|n| n.tipo == t).map(|n| (n.byte, n.padre));
+    assert_eq!(voce(Tipo::Libero), Some((6_000, 0)));
+    assert_eq!(voce(Tipo::Ignoto), Some((3_000, 0)));
+    let b = mappa(&a, 0, 400.0, 300.0, 4.0, 1000);
+    let area: f64 = b.iter().filter(|x| x.fondo == 0).map(|x| x.w * x.h).sum();
+    assert!((area - 400.0 * 300.0).abs() < 1.0);
+    // le voci senza percorso non si confondono con la radice
+    let l = a.nodi.iter().position(|n| n.tipo == Tipo::Libero).unwrap() as u32;
+    assert_eq!(a.percorso(l), a.radice);
+}
+
+#[test]
+fn una_cartella_qualunque_non_ha_libero_ne_non_letto() {
+    let (_p, a) = albero_di_prova();
+    assert!(a.nodi.iter().all(|n| !matches!(n.tipo, Tipo::Libero | Tipo::Ignoto)));
+}
+
+#[test]
+fn i_cuscini_illuminano_come_windirstat() {
+    let (_p, a) = albero_di_prova();
+    let b = mappa(&a, 0, 400.0, 300.0, 4.0, 1000);
+    // le creste si sommano a ogni livello: un blocco in fondo ha una superficie diversa dal padre
+    let padre = b.iter().find(|x| a.nodi[x.nodo as usize].nome == "a").unwrap();
+    let figlio = b.iter().find(|x| a.nodi[x.nodo as usize].nome == "grande.mkv").unwrap();
+    assert_ne!(padre.cuscino, figlio.cuscino);
+    // il centro di un blocco e' il punto piu' chiaro, gli angoli sono piu' scuri
+    let base = rendi_brillante([255, 0, 0]);
+    let somma = |c: [u8; 3]| u32::from(c[0]) + u32::from(c[1]) + u32::from(c[2]);
+    let centro = ombreggia(base, figlio.cuscino, figlio.x + figlio.w / 2.0, figlio.y + figlio.h / 2.0);
+    let angolo = ombreggia(base, figlio.cuscino, figlio.x + figlio.w - 1.0, figlio.y + figlio.h - 1.0);
+    assert!(somma(centro) > somma(angolo), "{centro:?} {angolo:?}");
+    // un blocco piatto (nessuna cresta) prende la luce ambiente piena: il colore non esce da 0..255
+    let piatto = ombreggia([200, 100, 50], [0.0; 4], 5.0, 5.0);
+    assert!(piatto[0] >= piatto[1] && piatto[1] >= piatto[2]);
+}
+
+#[test]
+fn i_colori_brillanti_stanno_vicino_alla_media() {
+    for c in [[0u8, 0, 255], [255, 0, 0], [255, 255, 0], [85, 0, 255]] {
+        let b = rendi_brillante(c);
+        let media = (u32::from(b[0]) + u32::from(b[1]) + u32::from(b[2])) as f64 / 3.0 / 255.0;
+        assert!((0.5..=0.62).contains(&media), "{c:?} -> {b:?} {media}");
+    }
 }

@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} dubluri șterse definitiv",
 "(pianificazioni) esegue una volta una pianificazione": "(planificări) execută o dată o planificare",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "verificări periodice (acțiunile automate se aleg doar din fereastră)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Pornește o verificare în fiecare zi la ora aleasă, chiar cu programul închis. Atinge fișierele doar dacă alegeți o acțiune pentru dubluri."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Pornește o verificare în fiecare zi la ora aleasă, chiar cu programul închis. Atinge fișierele doar dacă alegeți o acțiune pentru dubluri.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Verific toate discurile computerului în fiecare zi la 12:00 și te avertizez dacă unul se înrăutățește?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Avertizare activă: în fiecare zi la 12:00 verific toate discurile computerului.",
+"Spazio libero": "Spațiu liber",
+"Spazio occupato, non letto": "Spațiu ocupat, necitit",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Această intrare este spațiu liber sau spațiu pe care citirea nu îl vede: nu e nimic de șters."
 }

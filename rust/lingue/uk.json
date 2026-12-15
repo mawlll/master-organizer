@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Дублікатів видалено назавжди: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(розклади) один раз виконує розклад",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "регулярні перевірки (автоматичні дії вибирають лише у вікні)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Запускає перевірку щодня у вибраний час, навіть коли програму закрито. Файли чіпає, лише якщо вибрати дію для дублікатів."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Запускає перевірку щодня у вибраний час, навіть коли програму закрито. Файли чіпає, лише якщо вибрати дію для дублікатів.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Перевіряти всі диски комп'ютера щодня о 12:00 і попередити, якщо якийсь погіршиться?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Попередження увімкнено: щодня о 12:00 я перевіряю всі диски комп'ютера.",
+"Spazio libero": "Вільне місце",
+"Spazio occupato, non letto": "Зайняте місце, не прочитано",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Цей запис — вільне місце або місце, яке читання не бачить: видаляти нічого."
 }

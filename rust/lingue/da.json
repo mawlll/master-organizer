@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "{0} dubletter slettet permanent",
 "(pianificazioni) esegue una volta una pianificazione": "(planlægninger) kører en planlægning én gang",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "tilbagevendende kontroller (automatiske handlinger vælges kun i vinduet)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starter en kontrol hver dag på det valgte tidspunkt, også når programmet er lukket. Rører kun filer, hvis du vælger en handling for dubletter."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Starter en kontrol hver dag på det valgte tidspunkt, også når programmet er lukket. Rører kun filer, hvis du vælger en handling for dubletter.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Tjekke alle computerens diske hver dag kl. 12:00 og advare dig, hvis en bliver dårligere?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Advarsel slået til: hver dag kl. 12:00 tjekker jeg alle computerens diske.",
+"Spazio libero": "Ledig plads",
+"Spazio occupato, non letto": "Brugt plads, ikke læst",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Denne post er ledig plads eller plads, som læsningen ikke ser: der er intet at slette."
 }

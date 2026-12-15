@@ -130,6 +130,20 @@ fn rinomina_annullabile_dal_registro() {
     assert!(p.d.join("con.txt").exists());
 }
 
+// cartella e file dentro sistemati insieme: un annulla solo li rimette tutti e due
+#[test]
+fn annulla_cartella_e_file_in_un_colpo() {
+    let p = Prova::nuova();
+    let finale = p.file("nuova/nuovo.txt", "x");
+    let (vecchia, nuova) = (p.d.join("vecchia"), p.d.join("nuova"));
+    let mosse = [(vecchia.join("vecchio.txt"), vecchia.join("nuovo.txt")), (vecchia.clone(), nuova.clone())];
+    let reg = sicuro::scrivi_registro("rinomina", &mosse, "prova").unwrap().expect("registro scritto");
+    let (n, problemi) = sicuro::annulla_registro(&reg).unwrap();
+    assert_eq!((n, problemi), (2, Vec::new()));
+    assert!(vecchia.join("vecchio.txt").exists());
+    assert!(!finale.exists() && !nuova.exists());
+}
+
 #[test]
 fn piu_voci_con_lo_stesso_nome_nuovo() {
     let p = Prova::nuova();

@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Duplikaty usunięte trwale: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(harmonogramy) wykonuje raz harmonogram",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "cykliczne kontrole (działania automatyczne wybiera się tylko w oknie)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Uruchamia kontrolę codziennie o wybranej godzinie, także przy zamkniętym programie. Rusza pliki tylko wtedy, gdy wybierzesz działanie dla duplikatów."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Uruchamia kontrolę codziennie o wybranej godzinie, także przy zamkniętym programie. Rusza pliki tylko wtedy, gdy wybierzesz działanie dla duplikatów.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Sprawdzać wszystkie dyski komputera codziennie o 12:00 i ostrzec, jeśli któryś się pogorszy?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Ostrzeżenie włączone: codziennie o 12:00 sprawdzam wszystkie dyski komputera.",
+"Spazio libero": "Wolne miejsce",
+"Spazio occupato, non letto": "Zajęte miejsce, nieodczytane",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Ten wpis to wolne miejsce lub miejsce, którego odczyt nie widzi: nie ma czego usuwać."
 }

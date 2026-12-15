@@ -1832,5 +1832,10 @@
 "{0} doppioni eliminati per sempre": "Natrvalo vymazané duplicity: {0}",
 "(pianificazioni) esegue una volta una pianificazione": "(plány) raz vykoná plán",
 "controlli ricorrenti (le azioni automatiche si scelgono solo dalla finestra)": "pravidelné kontroly (automatické akcie sa vyberajú len v okne)",
-"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Spúšťa kontrolu každý deň vo zvolenom čase, aj keď je program zatvorený. Súborov sa dotkne, len keď zvolíte akciu pre duplicity."
+"Fa partire un controllo ogni giorno all'ora che scegli, anche a programma chiuso. Tocca i file solo se scegli un'azione per i doppioni.": "Spúšťa kontrolu každý deň vo zvolenom čase, aj keď je program zatvorený. Súborov sa dotkne, len keď zvolíte akciu pre duplicity.",
+"Controllare tutti i dischi del computer ogni giorno alle 12:00 e avvisarti se uno peggiora?": "Kontrolovať všetky disky v počítači každý deň o 12:00 a upozorniť vás, ak sa niektorý zhorší?",
+"Avviso attivo: ogni giorno alle 12:00 controllo tutti i dischi del computer.": "Upozornenie je zapnuté: každý deň o 12:00 skontrolujem všetky disky v počítači.",
+"Spazio libero": "Voľné miesto",
+"Spazio occupato, non letto": "Obsadené miesto, nenačítané",
+"Questa voce è spazio libero o spazio che la lettura non vede: non c'è niente da cancellare.": "Táto položka je voľné miesto alebo miesto, ktoré čítanie nevidí: nie je čo mazať."
 }

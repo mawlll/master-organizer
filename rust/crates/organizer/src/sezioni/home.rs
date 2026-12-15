@@ -3,7 +3,9 @@
 //! La pagina di partenza: un saluto, e una tessera per ogni sezione con le sue due righe di
 //! aiuto. Un clic sulla tessera apre la sezione.
 
-use egui::{Align2, CornerRadius, Frame, Margin, RichText, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
+use std::sync::Arc;
+
+use egui::{Align2, CornerRadius, Frame, Galley, Margin, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 use organizer_core::{t, tf};
 
 use crate::app::GRUPPI_MENU;
@@ -67,9 +69,16 @@ impl Scheda for Home {
                 let larghezza = (libero - SPAZIO * (colonne - 1) as f32) / colonne as f32;
                 ui.spacing_mut().item_spacing = vec2(SPAZIO, SPAZIO);
                 for riga in voci.chunks(colonne) {
+                    // la riga e' alta quanto il suo aiuto piu' lungo: con certe lingue o finestre
+                    // strette le righe di testo sono piu' di due e non si devono tagliare
+                    let altezza = riga
+                        .iter()
+                        .filter_map(|(titolo, _)| guida_di(titolo))
+                        .map(|g| 44.0 + aiuto(ui, f, g, larghezza).size().y + 10.0)
+                        .fold(ALTEZZA_TESSERA, f32::max);
                     ui.horizontal(|ui| {
                         for (titolo, icona) in riga {
-                            if tessera(ui, f, titolo, icona, larghezza) {
+                            if tessera(ui, f, titolo, icona, vec2(larghezza, altezza)) {
                                 f.all_app(Richiesta::Vai((*titolo).to_string()));
                             }
                         }
@@ -81,10 +90,15 @@ impl Scheda for Home {
     }
 }
 
-/// Una tessera: icona, titolo e due righe di aiuto. Vero se e' stata cliccata.
-fn tessera(ui: &mut Ui, f: &Finestra, titolo: &str, icona: &str, larghezza: f32) -> bool {
+/// Il testo di aiuto impaginato alla larghezza della tessera.
+fn aiuto(ui: &Ui, f: &Finestra, guida: &str, larghezza: f32) -> Arc<Galley> {
+    ui.painter().layout(t(guida), egui::FontId::proportional(12.5), f.palette().tenue, larghezza - 28.0)
+}
+
+/// Una tessera: icona, titolo e aiuto. Vero se e' stata cliccata.
+fn tessera(ui: &mut Ui, f: &Finestra, titolo: &str, icona: &str, misure: Vec2) -> bool {
     let p = f.palette();
-    let (rect, risposta) = ui.allocate_exact_size(vec2(larghezza, ALTEZZA_TESSERA), Sense::click());
+    let (rect, risposta) = ui.allocate_exact_size(misure, Sense::click());
     let risposta = risposta.on_hover_cursor(egui::CursorIcon::PointingHand);
     // nome per i lettori di schermo: titolo e aiuto (diverso da quello della voce nel menu)
     let nome = match guida_di(titolo) {
@@ -107,12 +121,7 @@ fn tessera(ui: &mut Ui, f: &Finestra, titolo: &str, icona: &str, larghezza: f32)
         p.testo,
     );
     if let Some(g) = guida_di(titolo) {
-        let galley = painter.layout(
-            t(g),
-            egui::FontId::proportional(12.5),
-            p.tenue,
-            larghezza - 28.0,
-        );
+        let galley = aiuto(ui, f, g, misure.x);
         let in_alto = pos2(rect.left() + 14.0, rect.top() + 44.0);
         let ritaglio = egui::Rect::from_min_max(in_alto, pos2(rect.right() - 10.0, rect.bottom() - 6.0));
         painter.with_clip_rect(ritaglio).galley(in_alto, galley, p.tenue);
