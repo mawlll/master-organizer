@@ -12,6 +12,9 @@
   "intro": "Master Organizer installerer programmene du alltid bruker i én omgang, og samler i ett vindu verktøyene for å gi nytt navn, finne duplikater, sortere og rydde opp i mappene dine.",
   "scarica": "Last ned Master Organizer {v}",
   "nota": "Windows 10 og 11, 64-bit · {p} · én enkelt fil, ingen installasjon",
+  "nota_linux": "64-bit Linux · {p} · AppImage, én enkelt fil",
+  "nota_mac": "macOS 12 eller nyere · Apple Silicon og Intel",
+  "anche": "Også for",
   "fin_titolo": "Gi nytt navn",
   "fin_schede": [
    "Programmer",
@@ -43,6 +46,14 @@
    [
     "Flytt og sorter",
     "Samle alle PDF-filer (eller epub-filer eller arkiver) som ligger spredt i undermapper, sorter i mapper fra A til Å, etter filtype eller etter datoen et bilde ble tatt."
+   ],
+   [
+    "Synkroniser",
+    "Holder en mappe lik en annen i én retning, i modusene Kopier og Speil, med forhåndsvisning og konflikter som du avgjør selv. Gamle versjoner og fjernede filer havner i Papirkurven."
+   ],
+   [
+    "Sikkerhetskopi med versjoner",
+    "Daterte versjoner av flere mapper: identiske filer tar ikke ekstra plass, verifisering med kontrollsummer, versjoner per dag, uke og måned, gjenoppretting til en ny mappe."
    ],
    [
     "Opprydding",
@@ -121,6 +132,10 @@
     "Hvor mye du laster ned og opp akkurat nå, med graf. Nettverkskort, ruter, DNS, tilkoblede programmer og hastighetstest."
    ],
    [
+    "Fjernstyring og Android-app",
+    "Telefonen styrer Master Organizer på PC-en: filer, plass, duplikater, disker, automatiseringer, sikkerhetskopier. Kryptert kanal, sammenkobling med en QR-kode, ingen porter åpne mot internett."
+   ],
+   [
     "Diskenes helse",
     "Temperatur, slitasje, timer og feil for hver disk, med en vurdering i vanlige ord før den går i stykker."
    ],
@@ -131,6 +146,10 @@
    [
     "Midlertidig og hurtigminne",
     "Hvor mye plass midlertidige filer og nettleserbuffer tar, og opprydding av det du velger."
+   ],
+   [
+    "Nettlesere",
+    "Hvor mye plass profilene i Chrome, Edge, Brave, Opera, Vivaldi og Firefox tar, tømming av bare hurtigminnet, bokmerker til HTML eller til en kryptert kopi. Passord og informasjonskapsler røres ikke."
    ],
    [
     "Programmer ved oppstart",
@@ -187,10 +206,6 @@
   "sezioni": "Sidens deler",
   "d_h2": "Last ned",
   "d_sotto": "To varianter for Windows: den portable, bare .exe-filen som åpnes, selv fra en USB-pinne, eller installasjonsprogrammet.",
-  "d_per": {
-   "exe": "Portabel: bare .exe-filen, ingenting å installere.",
-   "setup": "Installasjonsprogram: Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter."
-  },
   "d_col": [
    "Versjon",
    "Dato",
@@ -207,6 +222,18 @@
    "Størrelse",
    "SHA-256"
   ],
+  "m_sotto": "Det samme vinduet på en Mac. Fanen Programmer installerer med Homebrew.",
+  "m_per": {
+   "arm": "Mac med Apple-brikke (M1 og nyere)",
+   "intel": "Mac med Intel-prosessor"
+  },
+  "m_req": "Krever macOS 12 Monterey eller nyere. Åpne .dmg-filen og dra Master Organizer til Programmer-mappen.",
+  "m_avv_t": "Ved første oppstart kan macOS si at utvikleren ikke kan verifiseres.",
+  "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel».",
+  "d_per": {
+   "exe": "Portabel: bare .exe-filen, ingenting å installere.",
+   "setup": "Installasjonsprogram: Start-menyen, fjernes under apper i Windows, krever ikke administratorrettigheter."
+  },
   "l_per": {
    "appimage": "AppImage: nesten alle distribusjoner, også eldre",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Data i fanen Medier: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dette produktet bruker TMDBs API, men er ikke godkjent eller sertifisert av TMDB."
   ],
   "l_vecchia": "Linux er for øyeblikket på versjon {v}: fanen Medier følger etter.",
-  "nota_linux": "64-bit Linux · {p} · AppImage, én enkelt fil",
-  "nota_mac": "macOS 12 eller nyere · Apple Silicon og Intel",
-  "anche": "Også for",
-  "m_sotto": "Det samme vinduet på en Mac. Fanen Programmer installerer med Homebrew.",
-  "m_per": {
-   "arm": "Mac med Apple-brikke (M1 og nyere)",
-   "intel": "Mac med Intel-prosessor"
-  },
-  "m_req": "Krever macOS 12 Monterey eller nyere. Åpne .dmg-filen og dra Master Organizer til Programmer-mappen.",
-  "m_avv_t": "Ved første oppstart kan macOS si at utvikleren ikke kan verifiseres.",
-  "m_avv": "Dette skjer med apper som ikke er signert av Apple. Sjekk at SHA-256-fingeravtrykket stemmer med det ovenfor (i Terminal: <code>shasum -a 256 {f}</code>), åpne deretter Systeminnstillinger, Personvern og sikkerhet, og velg «Åpne likevel».",
   "d_github": "Eller: last ned fra GitHub",
   "d_conto": "nedlastinger totalt, alle versjoner (vi teller bare antallet, ingenting om hvem som laster ned)",
   "cap": [
@@ -259,7 +275,7 @@
    "Hva hver del gjør: navneendring, duplikater, opprydding, medier og mer.",
    "Reglene som beskytter filene dine.",
    "Det ekte vinduet i alle utseender.",
-   "Windows, Linux og macOS: velg filen din.",
+   "Windows, Linux, macOS og Android: velg filen din.",
    "Slik klargjør du en nyinstallert PC.",
    "Hva som endres i hver versjon.",
    "Offentlig kode og lisens.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer er gratis og uten reklame. Har du nytte av det, kan du støtte det med en donasjon i kryptovaluta.",
   "don_avv": "Send bare den oppgitte mynten, på det oppgitte nettverket: en feil overføring går tapt. Sjekk adressen før du bekrefter.",
   "don_copia": "Kopier",
-  "don_copiato": "Kopiert"
+  "don_copiato": "Kopiert",
+  "a_sotto": "Telefonappen som styrer Master Organizer på PC-en. Den har egne versjonsnumre, forskjellige fra programmets.",
+  "a_per": "Signert APK, for Android 8 eller nyere.",
+  "a_req": "APK-en lastes bare ned fra dette nettstedet og fra GitHub: den finnes ikke i Play Store. Når du åpner filen, ber Android deg tillate installasjon fra ukjente kilder for appen du åpner den med (nettleseren eller filbehandleren): tillat det for denne installasjonen. Slå deretter på <strong>Fjern</strong> i Master Organizer på PC-en, og skann QR-koden med appen.",
+  "a_avv_t": "Sjekk signaturen før du installerer.",
+  "a_avv": "SHA-256-fingeravtrykket til sertifikatet APK-en er signert med, er <code class=\"impronta\">{c}</code>. Med Android-verktøyene: <code>apksigner verify --print-certs {f}</code>. Oppdateringer av appen har alltid samme sertifikat: Android nekter å installere en APK signert av noen andre over den."
  },
  "novita": {
+  "0.22.0": [
+   "Nettleser: profilene i Chrome, Edge, Brave, Opera, Vivaldi og Firefox og hvor mye plass de tar; tømming av bare hurtigminnet (informasjonskapsler, passord og historikk blir aldri lest eller rørt); bokmerker eksportert til HTML eller til en kopi kryptert med passord; liste over utvidelser.",
+   "Synkroniser: par av mapper som holdes like i én retning, i modusene Kopier og Speil, med forhåndsvisning og valg ved konflikter. Ingenting overskrives uten en vei tilbake: gamle versjoner og fjernede filer havner i Papirkurven. Speil stopper hvis kilden er tom, hvis den ville fjerne for mange filer, eller hvis Papirkurven ikke er stor nok.",
+   "Sikkerhetskopi: daterte versjoner av én eller flere mapper, der identiske filer ikke tar ekstra plass (harde lenker), verifisering med kontrollsummer, versjoner å beholde per dag, uke og måned, gjenoppretting alltid til en ny mappe, og planlegging. Gamle versjoner havner i «_da_svuotare», som bare tømmes når du bekrefter.",
+   "Fjernstyring og Android-app: telefonen styrer Master Organizer på PC-en, på hjemmenettet, gjennom Tailscale eller gjennom et relé du drifter selv, over en kryptert kanal sammenkoblet med en QR-kode. Mapper og filer, plass, duplikater, Papirkurv, diskhelse (også USB-disker, med smartmontools), overvåking, filkontroll, midlertidige filer, programmer som låser en fil, automatiseringer, installerte programmer, nettlesere, synkroniseringer og sikkerhetskopier. APK-en lastes ned fra dette nettstedet og fra GitHub.",
+   "Rettelser: når winget svarer «allerede oppdatert», er det ikke lenger en feil; avinstallering av et program blir nå virkelig kontrollert."
+  ],
+  "0.21.0": [
+   "Disk: kartet er nå skyggelagt som puter, som i WinDirStat, teller plassen filene faktisk tar på disken, teller filer med flere navn bare én gang og viser, på en hel disk, ledig plass og ulest plass.",
+   "Diskhelse: uten avkrysningsknappene som ikke trengtes, forblir slitasjen tom når disken ikke oppgir den, og varselet sier at den sjekker alle disker.",
+   "Å angre en flytting av en mappe og filene i den, gjort samtidig, lykkes nå i én omgang; to kopier av programmet kjører ikke lenger runden med utløpsdatoer samtidig."
+  ],
   "0.20.0": [
    "Planlegg: kan selv ta seg av nøyaktige duplikater (papirkurv, flytting til en mappe eller permanent sletting) etter bekreftelsen du gir når du oppretter den.",
    "Overvåk: når den slås på, spør den hva som skal skje med filene som allerede er der."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synkroniser",
+    [
+     "Holder en mappe lik en annen, bare i én retning: fra <strong>Kilde</strong> til <strong>Mål</strong>. Velg de to mappene, et navn og <strong>Modus</strong>, deretter <strong>Legg til paret</strong>: parene blir lagret og kan kjøres igjen når du vil.",
+     [
+      "<strong>Kopier</strong> legger til nye filer og oppdaterer endrede; det som bare finnes i målet, blir værende;",
+      "<strong>Speil</strong> fjerner også fra målet filene som ikke lenger er i kilden: de havner i systemets Papirkurv."
+     ],
+     "<strong>Sammenlign</strong> viser for hver fil hva som ville skje: ny, endret, identisk, bare i målet eller i konflikt. En konflikt er en fil i målet som er nyere enn den i kilden: velg for hver av dem om den skal hoppes over, om begge skal beholdes (kopien fra kilden legges ved siden av, med et annet navn) eller om den fra kilden skal brukes (den i målet havner i Papirkurven). De uten valg hoppes over. <strong>Synkroniser</strong> ber om bekreftelse med et sammendrag.",
+     "Ingenting overskrives uten en vei tilbake: den gamle versjonen av en oppdatert fil havner i Papirkurven, og hver kopi går gjennom en midlertidig fil som får det riktige navnet først når kopien er ferdig. Speil stopper av seg selv, uten å fjerne noe, hvis kilden er tom (for eksempel en frakoblet disk), hvis den ville fjerne for mange filer fra målet uten et uttrykkelig ja, eller hvis det ikke er plass i Papirkurven. Filer som bare ligger i skyen, og lenker hoppes over og telles.",
+     "Fra kommandolinjen: <code>organizer sincronizza elenco</code> og <code>organizer sincronizza esegui</code> (uten <code>--si</code> vises bare forhåndsvisningen; konflikter hoppes over)."
+    ]
+   ],
+   [
+    "Sikkerhetskopi",
+    [
+     "Kopierer én eller flere mapper (<strong>Legg til kilde</strong>) til et <strong>Mål</strong>, hver gang som en ny versjon: en mappe med dato og klokkeslett i navnet. Versjonene er vanlige mapper som kan åpnes også uten Master Organizer. En fil som er identisk med den i forrige versjon, kopieres ikke på nytt: den blir en hard lenke og tar ikke ekstra plass. Hvis måldisken ikke kan lage dem (FAT, exFAT, noen nettverksstasjoner), er hver versjon en full kopi, og seksjonen sier fra på forhånd.",
+     "<strong>Kjør nå</strong> lager en ny versjon; en avbrutt versjon teller aldri. Etter kopieringen leser en kontroll et utvalg av filene på nytt og sammenligner det med kontrollsummene fra kilden; <strong>Full verifisering</strong> leser alle på nytt. Lampen til hver sikkerhetskopi er grønn hvis den nyeste versjonen er under 2 dager gammel. <strong>Beregn plass</strong> sier hvor mye versjonene tar, og hvor mye som er ledig i målet.",
+     "<strong>Versjoner å beholde</strong>: hvor mange som beholdes per dag, uke og måned. De andre slettes ikke: de havner i sikkerhetskopiens mappe «_da_svuotare», aldri i systemets Papirkurv, og <strong>Tøm…</strong> sletter dem permanent bare etter et spørsmål. Den nyeste versjonen blir alltid værende, og opprydningen skjer bare etter en vellykket kjøring: en tom eller halvert versjon (kildedisk frakoblet, mappe tømt) tar ikke bort de gode.",
+     "<strong>Gjenopprett…</strong> legger tilbake en versjon, eller bare én av undermappene, alltid i en ny mappe du velger: originalene røres ikke. <strong>Planlegg…</strong> kjører sikkerhetskopien hver dag på valgt tidspunkt, gjennom seksjonen Planlegg. Fra kommandolinjen: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Opprydding",
     [
      "Finner filer og mapper som kan fjernes. Tre moduser:",
@@ -767,7 +822,7 @@
      ],
      "For ikke å fylle minnet forblir bare de 24 største filene i hver mappe egne elementer; de andre blir ett element, «N mindre filer», i grått. Mappenes størrelser teller alltid alt.",
      "Med det valgte elementet: <strong>Åpne mappen</strong> åpner den i filbehandleren (for en fil mappen som inneholder den); <strong>Send til Papirkurven</strong> sender filen eller hele mappen til Papirkurven, etter et spørsmål som sier hvor stor den er, og den kan gjenopprettes fra Loggen; <strong>Slett for godt</strong> gjelder bare filer. Roten på en disk, brukermappen og systemets mapper (Windows, Program Files, /usr og lignende) kan ikke slettes herfra. Etter en sletting oppdateres størrelsene uten at disken leses på nytt.",
-     "Snarveier og junctions følges ikke, siden de ville telle den samme plassen to ganger; på Linux og på Mac heller ikke andre disker som er montert inne i mappen. Mapper som ikke kan leses på grunn av tillatelser, telles og nevnes til slutt."
+     "Størrelsen er plassen filen faktisk tar på disken (i blokker, mindre hvis den er komprimert), ikke lengden: derfor kan den bli litt større enn summen av filene. En fil med flere navn (hard lenke) telles bare én gang. Kartet er skyggelagt som «puter»: hver nestede mappe hever en rygg, og lyset viser grensene. Hvis du analyserer en hel disk, vises to blokker til: <strong>Ledig plass</strong> og <strong>Brukt plass, ikke lest</strong> (systemfiler og ting lesingen ikke ser); de kan ikke slettes. Snarveier og junctions følges ikke, siden de ville telle den samme plassen to ganger; på Linux og på Mac heller ikke andre disker som er montert inne i mappen. Mapper som ikke kan leses på grunn av tillatelser, telles og nevnes til slutt."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Fjernstyring og Android-app",
+    [
+     "Med Organizer-appen for Android styrer telefonen Master Organizer på denne PC-en. I seksjonen <strong>Fjern</strong> velger du <strong>Mapper delt med telefonen</strong> (telefonen ser bare dem), <strong>Vei</strong> og etter hvor mange minutter den slår seg av selv; deretter <strong>Slå på</strong> og <strong>Koble til en telefon</strong>, og skann QR-koden med appen. QR-koden gjelder i noen få minutter og bare for én telefon; en godkjent telefon fjernes med <strong>Tilbakekall</strong>. Fjernstyringen er av til du slår den på.",
+     "Veiene:",
+     [
+      "<strong>hjemmenett</strong>: PC-en lytter bare på de private adressene i det lokale nettverket;",
+      "<strong>Tailscale</strong>, hvis det er installert: også borte fra hjemmet, bare på det private Tailscale-nettverket;",
+      "<strong>relé</strong>: et relé du drifter selv (programmet organizer-relay, i kildekoden). PC og telefon kobler seg begge ut til det, og det sender bare krypterte bytes videre. Prosjektet har ikke noe eget relé."
+     ],
+     "I <strong>Automatisk</strong> prøves de i denne rekkefølgen. Aldri porter åpne mot internett, aldri UPnP. Kanalen er kryptert ende til ende (Noise) med nøklene utvekslet gjennom QR-koden: ikke engang reléet kan lese det som går gjennom. PC-en svarer bare på en lukket liste med forespørsler: ingen terminal, intet eksternt skrivebord, ingen filer utenfor de delte mappene.",
+     "Fra telefonen: mapper og filer (også til og fra PC-en, med kontrollsummen sjekket etter overføringen), plass, duplikater, Papirkurv med angre, diskhelse (også USB-disker, med smartmontools), overvåking, filkontroll, midlertidige filer, programmer som låser en fil, automatiseringer (kjør, slå på, slå av), installerte programmer (oppdater og avinstaller bare dem som fjernes uten vinduer på PC-en), nettlesere, synkroniseringer og sikkerhetskopier som allerede er laget på PC-en. Filer som fjernes fra de delte mappene, havner i PC-ens Papirkurv; sikkerhetskopienes mappe «_da_svuotare» tømmes ikke fra telefonen.",
+     "Appen krever Android 8 eller nyere. Det er en signert APK som lastes ned fra dette nettstedet (nedlastingssiden, med sertifikatets fingeravtrykk) eller fra GitHub; den finnes ikke i Play Store. Den har egne versjonsnumre. Fra PC-ens kommandolinje: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Diskenes helse",
     [
      "<strong>Hurtigsjekk</strong> spør diskene om de har det bra. <strong>Full sjekk</strong> legger til temperatur, slitasje, timer og feil, og til det ber systemet om administratorens tillatelse. Er en disk i fare, kopier de viktige filene et annet sted med en gang.",
@@ -1002,6 +1072,15 @@
     "Midlertidig og hurtigminne",
     [
      "<strong>Start søk</strong> veier de midlertidige filene, nettleserbufferne og systemets, og sier for hver hva som skjer hvis du fjerner den. <strong>Rydd de avmerkede</strong> sletter dem for godt, uten om Papirkurven. Nye filer og filer i bruk blir; dokumenter, passord, historikk og favoritter røres ikke."
+    ]
+   ],
+   [
+    "Nettlesere",
+    [
+     "Finner profilene i Chrome, Edge, Brave, Opera, Vivaldi og Firefox og, for hver av dem, hvor mye plass hurtigminne, informasjonskapsler, historikk, bokmerker og utvidelser tar: trykk <strong>Start søk</strong>. Av informasjonskapsler, passord, historikk og økter ses bare størrelsen: de åpnes aldri og røres aldri.",
+     "<strong>Tøm hurtigminnet for de avkryssede</strong> fjerner bare filene i hurtigminnemappene, som nettleseren bygger opp igjen selv: permanent, uten å gå via Papirkurven. Med nettleseren åpen frigjøres mindre (på Linux og Mac hoppes profilen helt over): lukk den først. For informasjonskapsler og historikk åpner <strong>Åpne datainnstillinger</strong> nettleserens egen side som sletter dem.",
+     "Velg en profil med et klikk på raden: <strong>Eksporter bokmerker</strong> skriver dem til en HTML-fil i en ny mappe, som kan importeres i hvilken som helst nettleser; <strong>Filendelser</strong> viser listen, bare for lesing. Firefox-bokmerker eksporteres fra Firefox selv (Bokmerker, Behandle bokmerker, Eksporter bokmerker til HTML).",
+     "<strong>Kryptert kopi av bokmerkene</strong> lagrer bokmerker, listen over utvidelser og noen få harmløse innstillinger i en .orgsegnalibri-fil låst med et passord på minst 10 tegn (Argon2id og XChaCha20-Poly1305). Aldri passord, informasjonskapsler eller historikk. Passordet lagres ikke: glemmer du det, kan ingen åpne filen igjen. <strong>Åpne en kryptert kopi</strong> skriver HTML-filen som skal importeres i nettleseren, og en leggimi.txt til en ny mappe; Organizer skriver aldri inne i profilene. Fra kommandolinjen: <code>organizer browser elenco</code>."
     ]
    ],
    [

@@ -318,6 +318,23 @@ fn parser() -> Command {
     let dischi = con_aiuto(comando("dischi"), "salute dei dischi (SMART)")
         .arg(bandiera("avvisa").help(t("manda un avviso del sistema se un disco è peggiorato")));
 
+    #[cfg(feature = "remoto")]
+    let remoto = con_aiuto(comando("remoto"), "il telefono usa Organizer su questo PC (Remoto)")
+        .subcommand_required(true)
+        .subcommand(
+            con_aiuto(comando("avvia"), "accende il Remoto finché non lo fermi o scade")
+                .arg(scelta("livello", &["automatico", "casa", "tailscale", "relay"], "automatico"))
+                .arg(Arg::new("relay").long("relay").value_name("HOST:PORTA").help(t("il relay che ospiti tu")))
+                .arg(Arg::new("porta").long("porta").value_name("N").value_parser(clap::value_parser!(u16)))
+                .arg(Arg::new("minuti").long("minuti").value_name("N").value_parser(clap::value_parser!(u32)).help(t("si spegne da solo dopo questi minuti (0 = mai)")))
+                .arg(bandiera("invito").help(t("mostra il QR per abbinare un telefono nuovo"))),
+        )
+        .subcommand(con_aiuto(comando("dispositivi"), "i telefoni abilitati"))
+        .subcommand(con_aiuto(comando("revoca"), "un telefono non entra più").arg(Arg::new("chiave").required(true)))
+        .subcommand(con_aiuto(comando("cartelle"), "le cartelle condivise con il telefono"))
+        .subcommand(con_aiuto(comando("condividi"), "condivide una cartella con il telefono").arg(posizionale_cartella("cartella")))
+        .subcommand(con_aiuto(comando("togli"), "smette di condividere una cartella").arg(posizionale_percorso("cartella")));
+
     let osserva = con_aiuto(comando("osserva"), "guarda una cartella e smista i file nuovi (avviso o automatico)")
         .arg(posizionale_cartella("cartella"))
         .arg(posizionale_percorso("destinazione"))
@@ -364,8 +381,563 @@ fn parser() -> Command {
             duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi,
             osserva,
         ]);
+    #[cfg(feature = "remoto")]
+    let p = p.subcommand(remoto);
+    #[cfg(feature = "browser")]
+    let p = p.subcommand(browser());
+    #[cfg(feature = "sincronizza")]
+    let p = p.subcommand(sincronizza());
+    #[cfg(feature = "backup")]
+    let p = p.subcommand(backup());
     let p = pianificazioni(p);
     p.subcommands([storico, annulla])
+}
+
+/// `browser`: i profili dei browser, la pulizia della sola cache e i segnalibri in HTML.
+#[cfg(feature = "browser")]
+fn browser() -> Command {
+    let profili = |obbligatorio: bool, tanti: bool| {
+        let a = Arg::new("profilo").long("profilo").value_name("ID").required(obbligatorio).help(t("l'id del profilo (vedi browser elenco)"));
+        if tanti { a.num_args(1..).action(ArgAction::Append) } else { a }
+    };
+    con_aiuto(comando("browser"), "i profili dei browser: quanto pesano, pulizia della sola cache, segnalibri")
+        .subcommand_required(true)
+        .subcommand(con_aiuto(comando("elenco"), "i profili trovati e quanto pesa ogni parte").arg(bandiera("json").help(t("uscita in JSON"))))
+        .subcommand(
+            con_aiuto(comando("pulisci-cache"), "toglie per sempre i file di cache dei profili scelti (non passano dal Cestino)")
+                .arg(profili(true, true))
+                .arg(bandiera("si").help(t("toglie davvero i file: senza, solo anteprima"))),
+        )
+        .subcommand(
+            con_aiuto(comando("segnalibri"), "salva i segnalibri di un profilo in un file HTML")
+                .arg(profili(true, false))
+                .arg(Arg::new("in").long("in").value_name("CARTELLA").required(true).value_parser(cartella)),
+        )
+        .subcommand(
+            con_aiuto(comando("copia-cifrata"), "copia cifrata con password di segnalibri, impostazioni semplici ed estensioni (la password si chiede dopo, senza eco)")
+                .arg(profili(true, false))
+                .arg(Arg::new("in").long("in").value_name("CARTELLA").required(true).value_parser(cartella)),
+        )
+        .subcommand(
+            con_aiuto(comando("apri-copia"), "apre una copia cifrata: segnalibri in HTML e leggimi.txt in una cartella nuova (la password si chiede dopo, senza eco)")
+                .arg(posizionale_percorso("file"))
+                .arg(Arg::new("in").long("in").value_name("CARTELLA").required(true).value_parser(cartella)),
+        )
+}
+
+/// La password scritta da chi usa il programma, senza eco sullo schermo. Mai dalla riga di
+/// comando (resterebbe nella cronologia e nell'elenco dei processi). Nei collaudi dalla variabile
+/// `ORGANIZER_PASSWORD`, che nel programma vero non si legge.
+#[cfg(feature = "browser")]
+fn leggi_password(domanda: &str) -> Esito<zeroize::Zeroizing<String>> {
+    #[cfg(any(test, feature = "prova"))]
+    if let Some(p) = crate::ambiente::variabile_piena("ORGANIZER_PASSWORD") {
+        return Ok(zeroize::Zeroizing::new(p));
+    }
+    let mut err = io::stderr();
+    let _ = write!(err, "{domanda} ");
+    let _ = err.flush();
+    let mut riga = zeroize::Zeroizing::new(String::new());
+    let letti = senza_eco(|| io::stdin().read_line(&mut riga))?;
+    let _ = writeln!(err);
+    if letti == 0 {
+        return Err(Errore::valore(t("Scrivi la password.")));
+    }
+    Ok(zeroize::Zeroizing::new(riga.trim_end_matches(['\r', '\n']).to_string()))
+}
+
+/// Il modo della console di prima, finche' l'eco e' spenta: se si esce in mezzo (due Ctrl+C
+/// mentre si scrive la password) il gestore di Ctrl+C lo rimette con [`rimetti_eco`], altrimenti
+/// la console resterebbe senza eco anche dopo.
+#[cfg(all(feature = "browser", any(windows, unix)))]
+static ECO_DI_PRIMA: std::sync::Mutex<Option<ModoConsole>> = std::sync::Mutex::new(None);
+#[cfg(all(feature = "browser", windows))]
+type ModoConsole = windows_sys::Win32::System::Console::CONSOLE_MODE;
+#[cfg(all(feature = "browser", unix))]
+type ModoConsole = libc::termios;
+
+#[cfg(all(feature = "browser", any(windows, unix)))]
+fn eco_di_prima() -> std::sync::MutexGuard<'static, Option<ModoConsole>> {
+    ECO_DI_PRIMA.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// Riaccende l'eco se e' ancora spenta da [`senza_eco`] (niente se e' gia' accesa).
+#[cfg(all(feature = "browser", windows))]
+pub(crate) fn rimetti_eco() {
+    use windows_sys::Win32::System::Console::{GetStdHandle, STD_INPUT_HANDLE, SetConsoleMode};
+    if let Some(modo) = eco_di_prima().take() {
+        // SAFETY: rimette il modo letto da `senza_eco` sulla maniglia dell'ingresso del processo.
+        unsafe {
+            SetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), modo);
+        }
+    }
+}
+
+#[cfg(all(feature = "browser", unix))]
+pub(crate) fn rimetti_eco() {
+    if let Some(vecchio) = eco_di_prima().take() {
+        // SAFETY: rimette le impostazioni lette da `senza_eco` sul descrittore 0.
+        unsafe {
+            libc::tcsetattr(0, libc::TCSANOW, &vecchio);
+        }
+    }
+}
+
+#[cfg(not(all(feature = "browser", any(windows, unix))))]
+pub(crate) fn rimetti_eco() {}
+
+/// Esegue `leggi` con l'eco della console spenta (se l'ingresso e' una console), poi la riaccende.
+#[cfg(all(feature = "browser", windows))]
+fn senza_eco<T>(leggi: impl FnOnce() -> io::Result<T>) -> io::Result<T> {
+    use windows_sys::Win32::System::Console::{CONSOLE_MODE, ENABLE_ECHO_INPUT, GetConsoleMode, GetStdHandle, STD_INPUT_HANDLE, SetConsoleMode};
+    // SAFETY: chiamate alla console con la maniglia dell'ingresso del processo e una variabile locale.
+    unsafe {
+        let h = GetStdHandle(STD_INPUT_HANDLE);
+        let mut modo: CONSOLE_MODE = 0;
+        if GetConsoleMode(h, &mut modo) == 0 {
+            // non e' una console (ingresso da un file o da un tubo): niente eco da spegnere
+            return leggi();
+        }
+        *eco_di_prima() = Some(modo);
+        SetConsoleMode(h, modo & !ENABLE_ECHO_INPUT);
+    }
+    let r = leggi();
+    rimetti_eco();
+    r
+}
+
+/// Esegue `leggi` con l'eco del terminale spenta (se l'ingresso e' un terminale), poi la riaccende.
+#[cfg(all(feature = "browser", unix))]
+fn senza_eco<T>(leggi: impl FnOnce() -> io::Result<T>) -> io::Result<T> {
+    // SAFETY: `termios` e' una struttura di soli numeri: azzerata e' valida; il descrittore 0 e'
+    // l'ingresso del processo.
+    unsafe {
+        let mut t: libc::termios = std::mem::zeroed();
+        if libc::tcgetattr(0, &mut t) != 0 {
+            return leggi();
+        }
+        *eco_di_prima() = Some(t);
+        t.c_lflag &= !libc::ECHO;
+        libc::tcsetattr(0, libc::TCSANOW, &t);
+    }
+    let r = leggi();
+    rimetti_eco();
+    r
+}
+
+#[cfg(feature = "browser")]
+fn cmd_browser(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::browser;
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    match modo {
+        "elenco" => {
+            u.json |= s.get_flag("json");
+            let v = browser::rileva(&c.ferma, c.av())?;
+            c.fine_avanzamento();
+            for p in &v {
+                let aperto = if p.in_esecuzione { format!("  [{}]", t("aperto")) } else { String::new() };
+                u.riga(&format!("{}  {} - {}{aperto}", p.id, p.browser, p.nome));
+                u.riga(&tf(
+                    "    cache {0}, cookie e sessioni {1}, cronologia {2}, estensioni {3}",
+                    &[&misura(p.cache), &misura(p.cookie), &misura(p.cronologia), &misura(p.estensioni)],
+                ));
+            }
+            if v.is_empty() {
+                u.riga(&t("Nessun browser trovato."));
+            }
+            u.metti("profili", serde_json::to_value(&v).unwrap_or_default());
+            Ok(OK)
+        }
+        "pulisci-cache" => {
+            let scelti: Vec<String> = s.get_many::<String>("profilo").map(|v| v.cloned().collect()).unwrap_or_default();
+            let v: Vec<browser::Profilo> = browser::rileva(&c.ferma, None)?.into_iter().filter(|p| scelti.contains(&p.id)).collect();
+            if let Some(manca) = scelti.iter().find(|x| !v.iter().any(|p| &p.id == *x)) {
+                return Err(Errore::valore(tf("Nessun profilo di browser con questo nome: {0}", &[manca])));
+            }
+            let totale: u64 = v.iter().map(|p| p.cache).sum();
+            for p in &v {
+                u.riga(&format!("{}  {}", p.id, misura(p.cache)));
+            }
+            if v.iter().any(|p| p.in_esecuzione) {
+                u.riga(&browser::avviso_aperti());
+            }
+            u.metti("anteprima", json!(totale));
+            if !s.get_flag("si") {
+                u.riga(&tf("Si possono liberare fino a {0}.", &[&misura(totale)]));
+                u.riga(&t("Aggiungi --si per togliere i file: non passano dal Cestino."));
+                return Ok(OK);
+            }
+            let r = browser::pulisci_cache(&scelti, &c.ferma, c.av());
+            c.fine_avanzamento();
+            u.riga(&browser::esito_pulizia(&r));
+            u.metti("pulito", serde_json::to_value(r).unwrap_or_default());
+            Ok(OK)
+        }
+        "segnalibri" => {
+            let id = testo_di(s, "profilo").to_string();
+            let (f, n, persi) = browser::esporta_segnalibri(&id, &percorso_di(s, "in"))?;
+            u.riga(&tf("{0} segnalibri salvati in {1}", &[&n, &f.display()]));
+            if let Some(a) = browser::avviso_persi(persi) {
+                u.riga(&a);
+            }
+            u.metti("file", json!(testo(&f)));
+            u.metti("segnalibri", json!(n));
+            u.metti("persi", json!(persi));
+            Ok(OK)
+        }
+        "copia-cifrata" => {
+            let id = testo_di(s, "profilo").to_string();
+            let cartella = percorso_di(s, "in");
+            // profilo e cartella prima della password: non la si fa scrivere per niente
+            browser::segnalibri(&id)?;
+            browser::copia::cartella_buona(&cartella)?;
+            let pw = leggi_password(&format!("{}:", t("Password")))?;
+            let ripetuta = leggi_password(&format!("{}:", t("Ripeti la password")))?;
+            browser::copia::password_buona(&pw, &ripetuta)?;
+            let (f, n, persi) = browser::copia_cifrata_con(&id, &cartella, &pw, &c.ferma)?;
+            u.riga(&tf("{0} segnalibri nella copia cifrata {1}", &[&n, &f.display()]));
+            if let Some(a) = browser::avviso_persi(persi) {
+                u.riga(&a);
+            }
+            u.riga(&t("Se dimentichi la password nessuno può riaprire i file: non c'è modo di recuperarla."));
+            u.metti("file", json!(testo(&f)));
+            u.metti("segnalibri", json!(n));
+            u.metti("persi", json!(persi));
+            Ok(OK)
+        }
+        "apri-copia" => {
+            let file = percorso_di(s, "file");
+            let cartella = percorso_di(s, "in");
+            browser::copia::file_buono(&file)?;
+            browser::copia::cartella_buona(&cartella)?;
+            let pw = leggi_password(&format!("{}:", t("Password")))?;
+            let (nuova, n) = browser::apri_copia_con(&file, &cartella, &pw, &c.ferma)?;
+            u.riga(&tf("{0} segnalibri pronti da importare nel browser, in {1}", &[&n, &nuova.display()]));
+            u.metti("cartella", json!(testo(&nuova)));
+            u.metti("segnalibri", json!(n));
+            Ok(OK)
+        }
+        _ => Ok(USO),
+    }
+}
+
+/// Byte in parole («1,2 GB»).
+#[cfg(any(feature = "browser", feature = "sincronizza", feature = "backup"))]
+fn misura(byte: u64) -> String {
+    analisi::misura(byte as f64)
+}
+
+/// `sincronizza`: le coppie salvate, il confronto e la sincronizzazione (una via).
+#[cfg(feature = "sincronizza")]
+fn sincronizza() -> Command {
+    let id = || Arg::new("id").value_name("ID").help(t("l'id della coppia (vedi sincronizza elenco)"));
+    let specchio = || bandiera("specchio").help(t("toglie anche (nel Cestino) i file che ci sono solo nella destinazione"));
+    con_aiuto(comando("sincronizza"), "tiene una cartella uguale a un'altra, in una sola direzione")
+        .subcommand_required(true)
+        .subcommand(con_aiuto(comando("elenco"), "le coppie di cartelle salvate").arg(bandiera("json").help(t("uscita in JSON"))))
+        .subcommand(
+            con_aiuto(comando("confronta"), "cosa farebbe la sincronizzazione, senza toccare niente")
+                .arg(id().required_unless_present("da"))
+                .arg(Arg::new("da").long("da").value_name("CARTELLA").value_parser(cartella).requires("a").conflicts_with("id"))
+                .arg(Arg::new("a").long("a").value_name("CARTELLA").value_parser(cartella).requires("da"))
+                .arg(specchio())
+                .arg(bandiera("json").help(t("uscita in JSON"))),
+        )
+        .subcommand(
+            con_aiuto(comando("esegui"), "sincronizza una coppia salvata (i conflitti si saltano)")
+                .arg(id().required(true))
+                .arg(specchio())
+                .arg(bandiera("si").help(t("sincronizza davvero: senza, solo anteprima")))
+                .arg(bandiera("consenti-molte-rimozioni").help(t(
+                    "modo Specchio: permette di togliere più della metà dei file della destinazione (o più di 1000)",
+                ))),
+        )
+}
+
+#[cfg(feature = "sincronizza")]
+fn cmd_sincronizza(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::sicuro::assoluto;
+    use crate::sincronizza::{self as sinc, Categoria, Coppia, Modo, Piano, Scelte};
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    let coppia_di = |s: &ArgMatches| -> Esito<Coppia> {
+        let mut coppia = match s.try_get_one::<String>("id").ok().flatten() {
+            Some(id) => sinc::trova(id).ok_or_else(|| Errore::valore(tf("Nessuna coppia con questo id: {0}", &[id])))?,
+            None => {
+                let da = assoluto(&percorso_di(s, "da"));
+                // il nome della cartella d'origine (non si salva: serve solo al riassunto)
+                let nome: String = crate::base::nome(&da).chars().take(crate::impostazioni::NOME_MAX).collect();
+                Coppia::nuova(&nome, &da, &assoluto(&percorso_di(s, "a")), Modo::Copia)
+            }
+        };
+        if s.get_flag("specchio") {
+            coppia.modo = Modo::Specchio;
+        }
+        Ok(coppia)
+    };
+    let riassunto = |u: &mut Uscita, piano: &Piano| {
+        let k = &piano.coppia;
+        u.riga(&format!("{}: {} -> {}  ({})", k.nome, k.origine.display(), k.destinazione.display(), k.modo.testo()));
+        for cat in Categoria::TUTTE {
+            u.riga(&format!("  {}: {}", cat.testo(), piano.quanti(cat)));
+        }
+        for v in piano.voci.iter().filter(|v| v.categoria != Categoria::Uguale) {
+            u.riga(&format!("    [{}] {}", v.categoria.testo(), v.rel));
+        }
+        if !piano.cartelle.is_empty() {
+            u.riga(&format!("  {}", tf("Cartelle da creare: {0}.", &[&piano.cartelle.len()])));
+        }
+        if !piano.saltati.is_empty() {
+            u.riga(&format!("  {}", tf("Collegamenti saltati: {0}.", &[&piano.saltati.len()])));
+        }
+        if !piano.solo_cloud.is_empty() {
+            u.riga(&tf("{0} file solo cloud saltati (non scaricati).", &[&piano.solo_cloud.len()]));
+        }
+        for x in &piano.illeggibili {
+            u.riga(&format!("  ! {}: {}", x.percorso, x.motivo));
+        }
+        if k.modo == Modo::Copia && piano.quanti(Categoria::SoloDestinazione) > 0 {
+            u.riga(&format!("  {}", t("Modo Copia: i file che ci sono solo nella destinazione restano.")));
+        }
+        if k.modo == Modo::Specchio && piano.incompleto {
+            u.riga(&t("Confronto incompleto (cartelle dell'origine non lette): nessun file tolto dalla destinazione."));
+        }
+        u.riga(&format!("  {}", tf("Da copiare: {0}.", &[&misura(piano.byte_da_copiare(&Scelte::new()))])));
+        u.metti("piano", serde_json::to_value(piano).unwrap_or_default());
+    };
+    match modo {
+        "elenco" => {
+            u.json |= s.get_flag("json");
+            let v = sinc::carica();
+            for k in &v {
+                u.riga(&format!(
+                    "{}  {}: {} -> {}  ({})",
+                    k.id,
+                    k.nome,
+                    k.origine.display(),
+                    k.destinazione.display(),
+                    k.modo.testo()
+                ));
+            }
+            if v.is_empty() {
+                u.riga(&t("Nessuna coppia salvata."));
+            }
+            u.metti("coppie", serde_json::to_value(&v).unwrap_or_default());
+            Ok(OK)
+        }
+        "confronta" => {
+            u.json |= s.get_flag("json");
+            let piano = sinc::confronta(&coppia_di(s)?, Some(&c.ferma), c.av())?;
+            c.fine_avanzamento();
+            riassunto(u, &piano);
+            Ok(OK)
+        }
+        "esegui" => {
+            let mut piano = sinc::confronta(&coppia_di(s)?, Some(&c.ferma), c.av())?;
+            c.fine_avanzamento();
+            riassunto(u, &piano);
+            if piano.molte_rimozioni() {
+                u.riga(&tf(
+                    "ATTENZIONE: lo Specchio toglierebbe {0} file su {1} della destinazione. Serve anche --consenti-molte-rimozioni.",
+                    &[&piano.quanti(Categoria::SoloDestinazione), &piano.file_destinazione],
+                ));
+            }
+            if !s.get_flag("si") {
+                u.riga(&t("Aggiungi --si per sincronizzare davvero: le versioni vecchie e i file tolti vanno nel Cestino."));
+                return Ok(OK);
+            }
+            piano.consenti_molte_rimozioni = s.get_flag("consenti-molte-rimozioni");
+            let r = sinc::applica(&piano, &Scelte::new(), Some(&c.ferma), c.av())?;
+            c.fine_avanzamento();
+            u.riga(&tf(
+                "Copiati {0}, aggiornati {1} (le versioni vecchie nel Cestino), nel Cestino {2}, conflitti saltati {3}.",
+                &[&r.copiati, &r.aggiornati, &r.al_cestino, &r.conflitti_saltati],
+            ));
+            for x in r.avvisi.iter().chain(&r.non_riusciti) {
+                u.riga(x);
+            }
+            if r.fermato {
+                u.riga(&t("fermato dall'utente"));
+            }
+            let codice = if r.non_riusciti.is_empty() { OK } else { ERRORI };
+            u.metti("risultato", serde_json::to_value(&r).unwrap_or_default());
+            Ok(codice)
+        }
+        _ => Ok(USO),
+    }
+}
+
+/// `backup`: i processi salvati, un giro adesso, le versioni, il ripristino e lo stato.
+#[cfg(feature = "backup")]
+fn backup() -> Command {
+    let id = || Arg::new("id").value_name("ID").required(true).help(t("l'id del backup (vedi backup elenco)"));
+    let json = || bandiera("json").help(t("uscita in JSON"));
+    con_aiuto(comando("backup"), "copie con versioni datate di una o più cartelle")
+        .subcommand_required(true)
+        .subcommand(con_aiuto(comando("elenco"), "i backup salvati").arg(json()))
+        .subcommand(
+            con_aiuto(comando("esegui"), "fa adesso una versione nuova di un backup salvato")
+                .arg(id())
+                .arg(bandiera("verifica-completa").help(t("rilegge tutti i file invece di un campione"))),
+        )
+        .subcommand(con_aiuto(comando("versioni"), "le versioni complete di un backup").arg(id()).arg(json()))
+        .subcommand(
+            con_aiuto(comando("ripristina"), "rimette una versione in una cartella nuova (mai sopra l'originale)")
+                .arg(id())
+                .arg(Arg::new("versione").value_name("VERSIONE").required(true))
+                .arg(Arg::new("in").long("in").value_name("CARTELLA").required(true).value_parser(percorso))
+                .arg(Arg::new("sotto").long("sotto").value_name("CARTELLA").help(t("solo questa sottocartella della versione")))
+                .arg(bandiera("si").help(t("ripristina davvero: senza, solo anteprima"))),
+        )
+        .subcommand(con_aiuto(comando("stato"), "età dell'ultima versione, esito e spazio di ogni backup").arg(json()))
+        .subcommand(
+            con_aiuto(comando("svuota"), "cancella per sempre le versioni potate (la cartella «_da_svuotare»)")
+                .arg(id())
+                .arg(bandiera("si").help(t("cancella davvero, per sempre: senza, dice solo cosa c'è"))),
+        )
+}
+
+#[cfg(feature = "backup")]
+fn cmd_backup(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::backup::{self, Fine};
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    let processo = |s: &ArgMatches| -> Esito<backup::Processo> {
+        let id = testo_di(s, "id");
+        backup::trova(id).ok_or_else(|| Errore::valore(tf("Nessun backup con questo id: {0}", &[&id])))
+    };
+    let ore = |h: Option<f64>| h.map_or_else(|| t("mai"), |h| tf("{0} ore fa", &[&format!("{h:.0}")]));
+    match modo {
+        "elenco" => {
+            u.json |= s.get_flag("json");
+            let v = backup::carica();
+            for k in &v {
+                let origini: Vec<String> = k.origini.iter().map(|o| o.display().to_string()).collect();
+                u.riga(&format!("{}  {}: {} -> {}", k.id, k.nome, origini.join(", "), k.radice().display()));
+            }
+            if v.is_empty() {
+                u.riga(&t("Nessun backup salvato."));
+            }
+            u.metti("backup", serde_json::to_value(&v).unwrap_or_default());
+            Ok(OK)
+        }
+        "esegui" => {
+            let k = processo(s)?;
+            let opzioni = backup::Opzioni { verifica_completa: s.get_flag("verifica-completa") };
+            let r = backup::esegui(&k, opzioni, Some(&c.ferma), c.av())?;
+            c.fine_avanzamento();
+            let breve = backup::in_breve(&r);
+            u.riga(&breve);
+            for x in r.avvisi.iter().chain(&r.non_riusciti) {
+                u.riga(x);
+            }
+            for x in &r.illeggibili {
+                u.riga(&format!("  ! {}: {}", x.percorso, x.motivo));
+            }
+            if !r.solo_cloud.is_empty() {
+                u.riga(&tf("{0} file solo cloud saltati (non scaricati).", &[&r.solo_cloud.len()]));
+            }
+            if let Some(v) = &r.verifica {
+                for x in &v.rovinati {
+                    u.riga(&format!("  ! {x}"));
+                }
+            }
+            u.metti("in_breve", json!(breve));
+            u.metti("rapporto", serde_json::to_value(&r).unwrap_or_default());
+            Ok(if r.fine == Fine::Riuscito { OK } else { ERRORI })
+        }
+        "versioni" => {
+            u.json |= s.get_flag("json");
+            let k = processo(s)?;
+            let mut voci = Vec::new();
+            for v in backup::versioni(&k) {
+                let (file, byte) = backup::leggi_manifest(&v.percorso).map_or((0, 0), |m| (m.file.len(), m.byte()));
+                u.riga(&tf("{0}  {1} file, {2}", &[&v.nome, &file, &misura(byte)]));
+                voci.push(json!({"nome": v.nome, "percorso": testo(&v.percorso), "file": file, "byte": byte}));
+            }
+            if voci.is_empty() {
+                u.riga(&t("Nessuna versione."));
+            }
+            u.metti("versioni", Value::Array(voci));
+            Ok(OK)
+        }
+        "ripristina" => {
+            let k = processo(s)?;
+            let sotto = s.try_get_one::<String>("sotto").ok().flatten().map(String::as_str);
+            let a = backup::anteprima_ripristino(&k, testo_di(s, "versione"), sotto, &percorso_di(s, "in"))?;
+            u.riga(&tf(
+                "Versione {0}: {1} file ({2}) e {3} cartelle in {4}.",
+                &[&a.versione, &a.file, &misura(a.byte), &a.cartelle, &a.dove.display()],
+            ));
+            u.metti("anteprima", serde_json::to_value(&a).unwrap_or_default());
+            if !s.get_flag("si") {
+                u.riga(&t("Aggiungi --si per ripristinare davvero (in una cartella nuova: l'originale non si tocca)."));
+                return Ok(OK);
+            }
+            let r = backup::ripristina(&a, Some(&c.ferma), c.av())?;
+            c.fine_avanzamento();
+            u.riga(&tf("Ripristinati {0} file ({1}).", &[&r.copiati, &misura(r.byte)]));
+            for x in &r.non_riusciti {
+                u.riga(x);
+            }
+            if r.fermato {
+                u.riga(&t("fermato dall'utente"));
+            }
+            u.metti("risultato", serde_json::to_value(&r).unwrap_or_default());
+            Ok(if r.non_riusciti.is_empty() && !r.fermato { OK } else { ERRORI })
+        }
+        "stato" => {
+            u.json |= s.get_flag("json");
+            let v = backup::stati(true);
+            for x in &v {
+                let esito = x.ultimo.as_ref().map_or_else(|| t("mai eseguito"), |g| g.fine.testo());
+                u.riga(&format!("{}  {}: {} ({})", x.processo.id, x.processo.nome, x.giudizio, ore(x.ore)));
+                let occupato = x.occupato.map_or_else(String::new, |b| if x.stima { format!("~{}", misura(b)) } else { misura(b) });
+                let libero = x.libero.map_or_else(|| "?".to_string(), misura);
+                u.riga(&format!(
+                    "    {}",
+                    tf("versioni {0}, ultimo giro: {1}, occupato {2}, libero {3}", &[&x.versioni, &esito, &occupato, &libero])
+                ));
+                if x.da_svuotare > 0 {
+                    let byte = x.byte_da_svuotare.map_or_else(|| "?".to_string(), misura);
+                    u.riga(&format!(
+                        "    {}",
+                        tf("in «_da_svuotare»: {0} versioni, {1} (backup svuota {2} --si)", &[&x.da_svuotare, &byte, &x.processo.id])
+                    ));
+                }
+                for a in &x.avvisi {
+                    u.riga(&format!("    ! {a}"));
+                }
+            }
+            if v.is_empty() {
+                u.riga(&t("Nessun backup salvato."));
+            }
+            u.metti("stato", serde_json::to_value(&v).unwrap_or_default());
+            Ok(OK)
+        }
+        "svuota" => {
+            let k = processo(s)?;
+            let d = backup::da_svuotare(&k);
+            u.riga(&tf(
+                "In «_da_svuotare» di «{0}»: {1} versioni, si liberano {2}.",
+                &[&k.nome, &d.versioni.len(), &misura(d.byte)],
+            ));
+            if d.versioni.is_empty() {
+                return Ok(OK);
+            }
+            if !s.get_flag("si") {
+                u.riga(&t("Aggiungi --si per cancellarle davvero: per sempre, non vanno nel Cestino."));
+                u.metti("da_svuotare", serde_json::to_value(&d).unwrap_or_default());
+                return Ok(OK);
+            }
+            let r = backup::svuota(&k)?;
+            u.riga(&tf("Cancellate per sempre {0} versioni.", &[&r.versioni.len()]));
+            for x in &r.non_riusciti {
+                u.riga(x);
+            }
+            u.metti("svuotate", serde_json::to_value(&r).unwrap_or_default());
+            Ok(if r.non_riusciti.is_empty() { OK } else { ERRORI })
+        }
+        _ => Ok(USO),
+    }
 }
 
 fn secondi(nome: &'static str, aiuto: &str) -> Arg {
@@ -1292,6 +1864,114 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "giro" | "pianifica" => pianificazione(u, comando, s),
         "storico" => Ok(cmd_storico(u)),
         "annulla" => cmd_annulla(u, s, err),
+        #[cfg(feature = "remoto")]
+        "remoto" => cmd_remoto(u, c, s),
+        #[cfg(feature = "browser")]
+        "browser" => cmd_browser(u, c, s),
+        #[cfg(feature = "sincronizza")]
+        "sincronizza" => cmd_sincronizza(u, c, s),
+        #[cfg(feature = "backup")]
+        "backup" => cmd_backup(u, c, s),
+        _ => Ok(USO),
+    }
+}
+
+#[cfg(feature = "remoto")]
+fn cmd_remoto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::remoto::{chiavi::Chiavi, comandi, dispositivi, invito, server::Servizio, strade};
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    match modo {
+        "dispositivi" => {
+            let v = dispositivi::elenco();
+            for d in &v {
+                let stato = if d.revocato { t("revocato") } else { t("abilitato") };
+                u.riga(&format!("{}  {}  {}", d.chiave, stato, d.nome));
+            }
+            u.metti("dispositivi", serde_json::to_value(&v).unwrap_or_default());
+            Ok(OK)
+        }
+        "revoca" => {
+            let chiave = s.get_one::<String>("chiave").cloned().unwrap_or_default();
+            if dispositivi::revoca(&chiave)? {
+                u.riga(&t("Telefono revocato."));
+                Ok(OK)
+            } else {
+                u.riga(&t("Nessun telefono con questa chiave."));
+                Ok(ERRORI)
+            }
+        }
+        "cartelle" => {
+            let v: Vec<String> = comandi::radici().iter().map(|p| testo(p)).collect();
+            for r in &v {
+                u.riga(r);
+            }
+            u.metti("cartelle", json!(v));
+            Ok(OK)
+        }
+        "condividi" => {
+            let cartella = s.get_one::<PathBuf>("cartella").cloned().unwrap_or_default();
+            comandi::aggiungi_radice(&cartella)?;
+            u.riga(&tf("Condivisa con il telefono: {0}", &[&cartella.display()]));
+            Ok(OK)
+        }
+        "togli" => {
+            let cartella = s.get_one::<PathBuf>("cartella").cloned().unwrap_or_default();
+            let reale = std::fs::canonicalize(&cartella).unwrap_or(cartella);
+            comandi::togli_radice(&reale)?;
+            u.riga(&tf("Non più condivisa: {0}", &[&reale.display()]));
+            Ok(OK)
+        }
+        "avvia" => {
+            let mut scelte = strade::Scelte::leggi();
+            if let Some(l) = s.get_one::<String>("livello") {
+                scelte.livello = serde_json::from_value(json!(l)).unwrap_or_default();
+            }
+            if let Some(r) = s.get_one::<String>("relay") {
+                scelte.relay = r.clone();
+            }
+            if let Some(p) = s.get_one::<u16>("porta") {
+                scelte.porta = *p;
+            }
+            if let Some(n) = s.get_one::<u32>("minuti") {
+                scelte.minuti = *n;
+            }
+            scelte.controlla()?;
+            let chiavi = Chiavi::del_servizio()?;
+            let servizio = Servizio::avvia_con(&scelte.opzioni(), chiavi.clone(), std::sync::Arc::new(comandi::GestoreBase))?;
+            let indirizzi: Vec<String> = servizio.indirizzi().iter().map(ToString::to_string).collect();
+            u.riga(&tf("Remoto acceso su: {0}", &[&indirizzi.join(", ")]));
+            if !scelte.relay.trim().is_empty() {
+                u.riga(&tf("Relay: {0}", &[&scelte.relay.trim()]));
+            }
+            u.metti("indirizzi", json!(indirizzi));
+            if s.get_flag("invito") {
+                let codice = invito::crea()?;
+                let q = invito::Collegamento {
+                    chiave: chiavi.pubblica.clone(),
+                    codice,
+                    indirizzi: indirizzi.clone(),
+                    relay: Some(scelte.relay.trim().to_string()).filter(|r| !r.is_empty()),
+                };
+                let testo_qr = q.testo();
+                u.riga(&t("Inquadra questo QR con Organizer sul telefono (vale 5 minuti, una volta sola):"));
+                if let Some(disegno) = invito::qr_terminale(&testo_qr) {
+                    u.riga(&disegno);
+                }
+                // anche come testo: si incolla nell'app quando il QR non si puo' inquadrare
+                u.riga(&testo_qr);
+                u.metti("invito", json!(testo_qr));
+            }
+            u.riga(&t("Ctrl+C per spegnere."));
+            u.fine();
+            u.dati.clear();
+            while servizio.acceso() && !c.ferma.richiesto() {
+                std::thread::sleep(std::time::Duration::from_millis(300));
+            }
+            invito::annulla();
+            servizio.ferma();
+            u.riga(&t("Remoto spento."));
+            Ok(OK)
+        }
         _ => Ok(USO),
     }
 }
@@ -1331,6 +2011,7 @@ fn pianificazione(u: &mut Uscita, comando: &str, m: &ArgMatches) -> Esito<i32> {
                         format!("  {}: {cartella}", t("sposta in cartella"))
                     }
                     Some(pianifica::Azione::Elimina) => format!("  {}", t("elimina per sempre")),
+                    Some(pianifica::Azione::Backup { .. }) => format!("  {}", t("Backup")),
                 };
                 let riga = tf("{0}  ogni giorno alle {1}  {2}  [{3}]", &[&j.id, &j.ora, &j.nome, &ultimo]);
                 u.riga(&(riga + &azione));
@@ -1412,6 +2093,8 @@ pub fn main(argv: &[String]) -> i32 {
     let per_segnale = ferma.clone();
     let _ = ctrlc::set_handler(move || {
         if per_segnale.richiesto() {
+            // se si stava scrivendo una password, la console torna con l'eco
+            rimetti_eco();
             std::process::exit(ERRORI);
         }
         per_segnale.ferma();

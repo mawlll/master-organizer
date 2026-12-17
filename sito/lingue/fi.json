@@ -12,6 +12,9 @@
   "intro": "Master Organizer asentaa tarvitsemasi ohjelmat kerralla ja kokoaa yhteen ikkunaan työkalut, joilla nimeät uudelleen, löydät kaksoiskappaleet, lajittelet ja siivoat kansiosi.",
   "scarica": "Lataa Master Organizer {v}",
   "nota": "Windows 10 ja 11, 64-bittinen · {p} · yksi tiedosto, ei asennusta",
+  "nota_linux": "64-bittinen Linux · {p} · AppImage, yksi tiedosto",
+  "nota_mac": "macOS 12 tai uudempi · Apple Silicon ja Intel",
+  "anche": "Myös",
   "fin_titolo": "Nimeä uudelleen",
   "fin_schede": [
    "Ohjelmat",
@@ -43,6 +46,14 @@
    [
     "Siirrä ja lajittele",
     "Kokoa kaikki alikansioihin hajaantuneet PDF-tiedostot (tai epubit tai arkistot), lajittele kansioihin A:sta Ö:hön, tiedostotyypin tai valokuvan ottopäivän mukaan."
+   ],
+   [
+    "Synkronoi",
+    "Pitää kansion samanlaisena kuin toinen yhteen suuntaan, Kopioi- ja Peili-tilassa, esikatselun kera ja niin, että ristiriidat ratkaiset itse. Vanhat versiot ja poistetut tiedostot menevät Roskakoriin."
+   ],
+   [
+    "Varmuuskopio versioineen",
+    "Päivätyt versiot useista kansioista: samanlaiset tiedostot eivät vie lisätilaa, tarkistus tarkistussummilla, versiot päivän, viikon ja kuukauden mukaan, palautus uuteen kansioon."
    ],
    [
     "Siivous",
@@ -121,6 +132,10 @@
     "Kuinka paljon lataat ja lähetät juuri nyt, kaavion kanssa. Verkkokortit, reititin, DNS, yhdistetyt ohjelmat ja nopeustesti."
    ],
    [
+    "Etäkäyttö ja Android-sovellus",
+    "Puhelin ohjaa Master Organizeria tietokoneella: tiedostot, tila, kaksoiskappaleet, levyt, automaatiot, varmuuskopiot. Salattu kanava, yhdistäminen QR-koodilla, ei avoimia portteja internetiin."
+   ],
+   [
     "Levyjen kunto",
     "Jokaisen levyn lämpötila, kuluminen, tunnit ja virheet, arvio tavallisin sanoin ennen kuin se hajoaa."
    ],
@@ -131,6 +146,10 @@
    [
     "Tilapäiset ja välimuisti",
     "Kuinka paljon tilaa tilapäiset tiedostot ja selainten välimuistit vievät, ja valitsemiesi siivous."
+   ],
+   [
+    "Selaimet",
+    "Kuinka paljon tilaa Chromen, Edgen, Braven, Operan, Vivaldin ja Firefoxin profiilit vievät, pelkän välimuistin tyhjennys, kirjanmerkit HTML-tiedostoon tai salattuun kopioon. Salasanoihin ja evästeisiin ei kosketa."
    ],
    [
     "Käynnistyksessä alkavat ohjelmat",
@@ -187,10 +206,6 @@
   "sezioni": "Sivun osiot",
   "d_h2": "Lataa",
   "d_sotto": "Windowsille kaksi muotoa: siirrettävä, pelkkä .exe-tiedosto, joka aukeaa vaikka USB-tikulta, tai asennusohjelma.",
-  "d_per": {
-   "exe": "Siirrettävä: pelkkä .exe-tiedosto, ei mitään asennettavaa.",
-   "setup": "Asennusohjelma: Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia."
-  },
   "d_col": [
    "Versio",
    "Päivämäärä",
@@ -207,6 +222,18 @@
    "Koko",
    "SHA-256"
   ],
+  "m_sotto": "Sama ikkuna Macissa. Ohjelmat-välilehti asentaa Homebrew'lla.",
+  "m_per": {
+   "arm": "Macit, joissa Apple-siru (M1 ja uudemmat)",
+   "intel": "Macit, joissa Intel-suoritin"
+  },
+  "m_req": "Vaatii macOS 12 Montereyn tai uudemman. Avaa .dmg-tiedosto ja vedä Master Organizer Ohjelmat-kansioon.",
+  "m_avv_t": "Ensimmäisellä käynnistyskerralla macOS voi ilmoittaa, ettei se voi vahvistaa kehittäjää.",
+  "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”.",
+  "d_per": {
+   "exe": "Siirrettävä: pelkkä .exe-tiedosto, ei mitään asennettavaa.",
+   "setup": "Asennusohjelma: Käynnistä-valikko, poisto Windowsin sovelluksista, ei vaadi järjestelmänvalvojan oikeuksia."
+  },
   "l_per": {
    "appimage": "AppImage: lähes mikä tahansa jakelu, myös vanhempi",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Media-välilehden tiedot: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä."
   ],
   "l_vecchia": "Linuxin nykyinen versio on {v}: Media-välilehti tulee perässä.",
-  "nota_linux": "64-bittinen Linux · {p} · AppImage, yksi tiedosto",
-  "nota_mac": "macOS 12 tai uudempi · Apple Silicon ja Intel",
-  "anche": "Myös",
-  "m_sotto": "Sama ikkuna Macissa. Ohjelmat-välilehti asentaa Homebrew'lla.",
-  "m_per": {
-   "arm": "Macit, joissa Apple-siru (M1 ja uudemmat)",
-   "intel": "Macit, joissa Intel-suoritin"
-  },
-  "m_req": "Vaatii macOS 12 Montereyn tai uudemman. Avaa .dmg-tiedosto ja vedä Master Organizer Ohjelmat-kansioon.",
-  "m_avv_t": "Ensimmäisellä käynnistyskerralla macOS voi ilmoittaa, ettei se voi vahvistaa kehittäjää.",
-  "m_avv": "Näin käy apeille, joita Apple ei ole allekirjoittanut. Tarkista, että SHA-256-sormenjälki täsmää yllä olevan kanssa (Päätteessä: <code>shasum -a 256 {f}</code>), avaa sitten Järjestelmäasetukset, Tietosuoja ja turvallisuus, ja valitse ”Avaa silti”.",
   "d_github": "Tai: lataa GitHubista",
   "d_conto": "latausta yhteensä, kaikki versiot (laskemme vain määrän, emme mitään lataajasta)",
   "cap": [
@@ -259,7 +275,7 @@
    "Mitä kukin osio tekee: nimeäminen, kaksoiskappaleet, siivous, media ja muuta.",
    "Säännöt, jotka suojaavat tiedostojasi.",
    "Oikea ikkuna kaikilla ulkoasuilla.",
-   "Windows, Linux ja macOS: valitse tiedosto.",
+   "Windows, Linux, macOS ja Android: valitse tiedostosi.",
    "Näin valmistelet juuri asennetun tietokoneen.",
    "Mitä kussakin versiossa muuttuu.",
    "Julkinen koodi ja lisenssi.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer on ilmainen ja mainokseton. Jos siitä on sinulle hyötyä, voit tukea sitä kryptovaluuttalahjoituksella.",
   "don_avv": "Lähetä vain ilmoitettua kolikkoa ilmoitetussa verkossa: väärä siirto menetetään. Tarkista osoite ennen vahvistamista.",
   "don_copia": "Kopioi",
-  "don_copiato": "Kopioitu"
+  "don_copiato": "Kopioitu",
+  "a_sotto": "Puhelinsovellus, joka ohjaa Master Organizeria tietokoneella. Sillä on omat versionumeronsa, eri kuin ohjelmalla.",
+  "a_per": "Allekirjoitettu APK, Android 8:lle tai uudemmalle.",
+  "a_req": "APK ladataan vain tältä sivustolta ja GitHubista: se ei ole Play Storessa. Kun avaat tiedoston, Android pyytää sallimaan asennukset tuntemattomista lähteistä sille sovellukselle, jolla avaat sen (selain tai tiedostonhallinta): salli se tätä asennusta varten. Käynnistä sitten tietokoneen Master Organizerissa <strong>Etäkäyttö</strong> ja skannaa QR-koodi sovelluksella.",
+  "a_avv_t": "Tarkista allekirjoitus ennen asennusta.",
+  "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.22.0": [
+   "Selain: Chromen, Edgen, Braven, Operan, Vivaldin ja Firefoxin profiilit ja kuinka paljon tilaa ne vievät; pelkän välimuistin tyhjennys (evästeitä, salasanoja ja historiaa ei koskaan lueta eikä niihin kosketa); kirjanmerkkien vienti HTML-tiedostoon tai salasanalla salattuun kopioon; luettelo laajennuksista.",
+   "Synkronoi: kansiopareja, jotka pidetään samanlaisina yhteen suuntaan, Kopioi- ja Peili-tilassa, esikatselun ja ristiriitojen valinnan kera. Mitään ei korvata ilman paluutietä: vanhat versiot ja poistetut tiedostot menevät Roskakoriin. Peili pysähtyy, jos lähde on tyhjä, jos se poistaisi liian monta tiedostoa tai jos Roskakori ei ole tarpeeksi suuri.",
+   "Varmuuskopio: päivätyt versiot yhdestä tai useammasta kansiosta, samanlaiset tiedostot eivät vie lisätilaa (kovat linkit), tarkistus tarkistussummilla, säilytettävät versiot päivän, viikon ja kuukauden mukaan, palautus aina uuteen kansioon sekä ajastus. Vanhat versiot menevät kansioon ”_da_svuotare”, joka tyhjennetään vain, kun vahvistat.",
+   "Etäkäyttö ja Android-sovellus: puhelin ohjaa Master Organizeria tietokoneella, kotiverkossa, Tailscalen kautta tai itse ylläpitämäsi välityspalvelimen kautta, QR-koodilla yhdistettyä salattua kanavaa pitkin. Kansiot ja tiedostot, tila, kaksoiskappaleet, Roskakori, levyjen kunto (myös USB-levyt, smartmontoolsilla), valvonta, tiedostojen tarkistukset, tilapäiset tiedostot, tiedostoa lukitsevat ohjelmat, automaatiot, asennetut ohjelmat, selaimet, synkronoinnit ja varmuuskopiot. APK ladataan tältä sivustolta ja GitHubista.",
+   "Korjaukset: kun winget vastaa ”jo ajan tasalla”, se ei ole enää virhe; ohjelman asennuksen poisto tarkistetaan nyt oikeasti."
+  ],
+  "0.21.0": [
+   "Levy: kartta on nyt varjostettu tyynyiksi kuten WinDirStatissa, laskee tilan, jonka tiedostot todella vievät levyltä, laskee moninimiset tiedostot vain kerran ja näyttää koko levyllä vapaan tilan ja lukemattoman tilan.",
+   "Levyjen kunto: ilman valintapainikkeita, joita ei tarvittu, kuluma jää tyhjäksi, kun levy ei sitä ilmoita, ja varoitus kertoo tarkistavansa kaikki levyt.",
+   "Kansion ja sen sisällä olevien tiedostojen yhtä aikaa tehdyn siirron kumoaminen onnistuu nyt kerralla; kaksi ohjelman kopiota ei enää aja määräaikojen kierrosta samaan aikaan."
+  ],
   "0.20.0": [
    "Ajasta: voi käsitellä täsmälliset kaksoiskappaleet itse (roskakori, siirto kansioon tai pysyvä poisto) sen vahvistuksen jälkeen, jonka annat ajastusta luodessasi.",
    "Tarkkaile: päälle kytkettäessä kysyy, mitä jo olemassa oleville tiedostoille tehdään."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synkronoi",
+    [
+     "Pitää kansion samanlaisena kuin toinen, vain yhteen suuntaan: kohdasta <strong>Lähde</strong> kohtaan <strong>Kohde</strong>. Valitse kaksi kansiota, nimi ja <strong>Tila</strong>, sitten <strong>Lisää pari</strong>: parit tallentuvat ja ne voi suorittaa uudelleen milloin haluat.",
+     [
+      "<strong>Kopioi</strong> lisää uudet tiedostot ja päivittää muuttuneet; se, mikä on vain kohteessa, jää;",
+      "<strong>Peili</strong> poistaa kohteesta myös tiedostot, joita lähteessä ei enää ole: ne menevät järjestelmän Roskakoriin."
+     ],
+     "<strong>Vertaa</strong> näyttää jokaiselle tiedostolle, mitä tapahtuisi: uusi, muuttunut, sama, vain kohteessa tai ristiriidassa. Ristiriita on kohteessa oleva tiedosto, joka on uudempi kuin lähteessä oleva: valitse jokaiselle, ohitetaanko se, säilytetäänkö molemmat (lähteen kopio tulee viereen toisella nimellä) vai käytetäänkö lähteen tiedostoa (kohteen tiedosto menee Roskakoriin). Ne, joille ei ole valintaa, ohitetaan. <strong>Synkronoi</strong> pyytää vahvistuksen yhteenvedon kera.",
+     "Mitään ei korvata ilman paluutietä: päivitetyn tiedoston vanha versio menee Roskakoriin, ja jokainen kopio kulkee tilapäisen tiedoston kautta, joka saa oikean nimensä vasta, kun kopio on valmis. Peili pysähtyy itsestään poistamatta mitään, jos lähde on tyhjä (esimerkiksi irrotettu levy), jos se poistaisi kohteesta liian monta tiedostoa ilman nimenomaista kyllä-vastausta tai jos Roskakorissa ei ole tilaa. Vain pilvessä olevat tiedostot ja linkit ohitetaan ja lasketaan.",
+     "Komentoriviltä: <code>organizer sincronizza elenco</code> ja <code>organizer sincronizza esegui</code> (ilman <code>--si</code> näytetään vain esikatselu; ristiriidat ohitetaan)."
+    ]
+   ],
+   [
+    "Varmuuskopio",
+    [
+     "Kopioi yhden tai useamman kansion (<strong>Lisää lähde</strong>) kohteeseen <strong>Kohde</strong>, joka kerta uutena versiona: kansio, jonka nimessä on päivämäärä ja kellonaika. Versiot ovat tavallisia kansioita, jotka aukeavat myös ilman Master Organizeria. Tiedostoa, joka on sama kuin edellisessä versiossa, ei kopioida uudelleen: siitä tulee kova linkki, joka ei vie lisätilaa. Jos kohdelevy ei osaa tehdä niitä (FAT, exFAT, jotkin verkkoasemat), jokainen versio on täysi kopio, ja osio kertoo sen etukäteen.",
+     "<strong>Suorita nyt</strong> tekee uuden version; keskeytetty versio ei koskaan kelpaa. Kopioinnin jälkeen tarkistus lukee otoksen tiedostoista uudelleen ja vertaa sitä lähteestä otettuihin tarkistussummiin; <strong>Täysi tarkistus</strong> lukee ne kaikki uudelleen. Kunkin varmuuskopion merkkivalo on vihreä, jos uusin versio on alle 2 päivää vanha. <strong>Laske tila</strong> kertoo, paljonko versiot vievät tilaa ja paljonko kohteessa on vapaana.",
+     "<strong>Säilytettävät versiot</strong>: montako säilytetään päivän, viikon ja kuukauden mukaan. Muita ei poisteta: ne menevät varmuuskopion kansioon ”_da_svuotare”, ei koskaan järjestelmän Roskakoriin, ja <strong>Tyhjennä…</strong> poistaa ne pysyvästi vasta kysymyksen jälkeen. Uusin versio jää aina, ja karsinta tehdään vain onnistuneen suorituksen jälkeen: tyhjä tai puolittunut versio (lähdelevy irrotettu, kansio tyhjennetty) ei vie pois hyviä versioita.",
+     "<strong>Palauta…</strong> palauttaa version tai vain yhden sen alikansioista, aina valitsemaasi uuteen kansioon: alkuperäisiin ei kosketa. <strong>Ajasta…</strong> suorittaa varmuuskopion joka päivä valittuna aikana Ajasta-osion kautta. Komentoriviltä: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Siivous",
     [
      "Etsii poistettavia tiedostoja ja kansioita. Kolme tilaa:",
@@ -767,7 +822,7 @@
      ],
      "Muistin säästämiseksi jokaisesta kansiosta jäävät omiksi kohteikseen vain 24 suurinta tiedostoa; muista tulee yksi harmaa kohde, ”N pienempää tiedostoa”. Kansioiden koot laskevat aina kaiken.",
      "Valitulle kohteelle: <strong>Avaa kansio</strong> avaa sen tiedostonhallinnassa (tiedostolle sen sisältävän kansion); <strong>Siirrä Roskakoriin</strong> siirtää tiedoston tai koko kansion Roskakoriin kysymyksen jälkeen, joka kertoo sen koon, ja sen voi palauttaa Lokista; <strong>Poista pysyvästi</strong> toimii vain tiedostoille. Levyn juurta, käyttäjän kansiota ja järjestelmän kansioita (Windows, Program Files, /usr ja vastaavat) ei voi poistaa täältä. Poiston jälkeen koot päivittyvät lukematta levyä uudelleen.",
-     "Linkkeihin ja liitoskohtiin (junction) ei mennä, koska ne laskisivat saman tilan kahdesti; Linuxissa ja Macissa ei myöskään muihin kansion sisään liitettyihin levyihin. Kansiot, joita ei voi lukea käyttöoikeuksien vuoksi, lasketaan ja ilmoitetaan lopuksi."
+     "Koko on tila, jonka tiedosto todella vie levyltä (lohkoina, vähemmän jos se on pakattu), ei sen pituus: siksi se voi olla hieman suurempi kuin tiedostojen summa. Tiedosto, jolla on useita nimiä (kova linkki), lasketaan vain kerran. Kartta on varjostettu ”tyynyiksi”: jokainen sisäkkäinen kansio nostaa harjanteen ja valo näyttää rajat. Jos analysoit koko levyn, näkyviin tulee kaksi lohkoa lisää: <strong>Vapaa tila</strong> ja <strong>Käytetty tila, ei luettu</strong> (järjestelmätiedostot ja asiat, joita lukeminen ei näe); niitä ei voi poistaa. Linkkeihin ja liitoskohtiin (junction) ei mennä, koska ne laskisivat saman tilan kahdesti; Linuxissa ja Macissa ei myöskään muihin kansion sisään liitettyihin levyihin. Kansiot, joita ei voi lukea käyttöoikeuksien vuoksi, lasketaan ja ilmoitetaan lopuksi."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Etäkäyttö ja Android-sovellus",
+    [
+     "Organizer-sovelluksella Androidille puhelin ohjaa Master Organizeria tällä tietokoneella. Valitse osiossa <strong>Etäkäyttö</strong> <strong>Puhelimen kanssa jaetut kansiot</strong> (puhelin näkee vain ne), <strong>Reitti</strong> ja montako minuuttia myöhemmin se sammuu itsestään; sitten <strong>Käynnistä</strong> ja <strong>Yhdistä puhelin</strong>, ja skannaa QR-koodi sovelluksella. QR-koodi on voimassa muutaman minuutin ja vain yhdelle puhelimelle; hyväksytty puhelin poistetaan painikkeella <strong>Peru</strong>. Etäkäyttö pysyy pois päältä, kunnes käynnistät sen.",
+     "Reitit:",
+     [
+      "<strong>kotiverkko</strong>: tietokone kuuntelee vain lähiverkon yksityisissä osoitteissa;",
+      "<strong>Tailscale</strong>, jos se on asennettu: myös kodin ulkopuolella, vain yksityisessä Tailscale-verkossa;",
+      "<strong>välityspalvelin</strong>: itse ylläpitämäsi välityspalvelin (ohjelma organizer-relay, lähdekoodissa). Tietokone ja puhelin ottavat kumpikin yhteyden siihen, ja se välittää vain salattuja tavuja. Projektilla ei ole omaa välityspalvelinta."
+     ],
+     "Tilassa <strong>Automaattinen</strong> niitä kokeillaan tässä järjestyksessä. Ei koskaan avoimia portteja internetiin, ei koskaan UPnP:tä. Kanava on päästä päähän salattu (Noise), ja avaimet vaihdetaan QR-koodin kautta: edes välityspalvelin ei voi lukea, mitä kulkee läpi. Tietokone vastaa vain suljettuun pyyntöjen luetteloon: ei pääteikkunaa, ei etätyöpöytää, ei tiedostoja jaettujen kansioiden ulkopuolelta.",
+     "Puhelimesta: kansiot ja tiedostot (myös tietokoneelle ja sieltä, tarkistussumma tarkistetaan siirron lopuksi), tila, kaksoiskappaleet, Roskakori kumoamisen kera, levyjen kunto (myös USB-levyt, smartmontoolsilla), valvonta, tiedostojen tarkistukset, tilapäiset tiedostot, tiedostoa lukitsevat ohjelmat, automaatiot (suorita, ota käyttöön, poista käytöstä), asennetut ohjelmat (päivitä ja poista vain ne, jotka poistuvat ilman ikkunoita tietokoneella), selaimet, synkronoinnit ja tietokoneella jo luodut varmuuskopiot. Jaetuista kansioista poistetut tiedostot menevät tietokoneen Roskakoriin; varmuuskopioiden kansiota ”_da_svuotare” ei tyhjennetä puhelimesta.",
+     "Sovellus vaatii Android 8:n tai uudemman. Se on allekirjoitettu APK, joka ladataan tältä sivustolta (lataussivu, jossa on varmenteen sormenjälki) tai GitHubista; se ei ole Play Storessa. Sillä on omat versionumeronsa. Tietokoneen komentoriviltä: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Levyjen kunto",
     [
      "<strong>Pikatarkistus</strong> kysyy levyiltä, voivatko ne hyvin. <strong>Täysi tarkistus</strong> lisää lämpötilan, kulumisen, tunnit ja virheet, ja siihen järjestelmä pyytää järjestelmänvalvojan luvan. Jos levy on vaarassa, kopioi tärkeät tiedostot heti muualle.",
@@ -1002,6 +1072,15 @@
     "Tilapäiset ja välimuisti",
     [
      "<strong>Aloita haku</strong> punnitsee tilapäiset tiedostot, selainten välimuistit ja järjestelmän omat, ja kertoo jokaisesta, mitä tapahtuu, jos sen poistaa. <strong>Siivoa valitut</strong> poistaa ne pysyvästi, Roskakorin kautta kulkematta. Tuoreet ja käytössä olevat tiedostot säilyvät; asiakirjoihin, salasanoihin, historiaan ja kirjanmerkkeihin ei kosketa."
+    ]
+   ],
+   [
+    "Selaimet",
+    [
+     "Löytää Chromen, Edgen, Braven, Operan, Vivaldin ja Firefoxin profiilit ja kustakin, paljonko tilaa välimuisti, evästeet, historia, kirjanmerkit ja laajennukset vievät: paina <strong>Aloita haku</strong>. Evästeistä, salasanoista, historiasta ja istunnoista katsotaan vain koko: niitä ei koskaan avata eikä niihin kosketa.",
+     "<strong>Tyhjennä valittujen välimuisti</strong> poistaa vain välimuistikansioiden tiedostot, jotka selain rakentaa itse uudelleen: pysyvästi, Roskakorin ohi. Kun selain on auki, vapautuu vähemmän (Linuxissa ja Macissa sen profiili ohitetaan kokonaan): sulje se ensin. Evästeitä ja historiaa varten <strong>Avaa tietoasetukset</strong> avaa selaimen oman sivun, joka poistaa ne.",
+     "Valitse profiili napsauttamalla sen riviä: <strong>Vie kirjanmerkit</strong> kirjoittaa ne HTML-tiedostoon uuteen kansioon, tuotavaksi mihin tahansa selaimeen; <strong>Tiedostopäätteet</strong> näyttää luettelon, vain luettavaksi. Firefoxin kirjanmerkit viedään Firefoxista itsestään (Kirjanmerkit, Järjestä kirjanmerkkejä, Vie kirjanmerkit HTML-tiedostoon).",
+     "<strong>Kirjanmerkkien salattu kopio</strong> tallentaa kirjanmerkit, laajennusten luettelon ja muutaman harmittoman asetuksen .orgsegnalibri-tiedostoon, joka on lukittu vähintään 10 merkin salasanalla (Argon2id ja XChaCha20-Poly1305). Ei koskaan salasanoja, evästeitä eikä historiaa. Salasanaa ei tallenneta: jos unohdat sen, kukaan ei voi enää avata tiedostoa. <strong>Avaa salattu kopio</strong> kirjoittaa uuteen kansioon selaimeen tuotavan HTML-tiedoston ja leggimi.txt-tiedoston; Organizer ei koskaan kirjoita profiilien sisään. Komentoriviltä: <code>organizer browser elenco</code>."
     ]
    ],
    [

@@ -251,8 +251,26 @@ impl Campi {
             Some(Valore::Testo(s)) => s,
             _ => &mut vuoto,
         };
-        let r = ui.add(egui::TextEdit::singleline(testo).password(true).desired_width(larghezza));
+        let r = ui.add(egui::TextEdit::singleline(testo).password(true).id(Self::id_segreto(nome)).desired_width(larghezza));
         accessibile(r, id_etichetta, nome)
+    }
+
+    /// L'id fisso del campo segreto `nome`: serve a ritrovarne lo stato per cancellarlo.
+    pub fn id_segreto(nome: &str) -> egui::Id {
+        egui::Id::unique(("campo segreto", nome))
+    }
+
+    /// Dimentica i campi segreti: il testo si azzera in memoria prima di svuotarlo, e lo stato
+    /// del campo (con la cronologia per annullare, che terrebbe le versioni di prima) si toglie.
+    pub fn dimentica(&mut self, ctx: &egui::Context, nomi: &[&str]) {
+        use zeroize::Zeroize;
+        for nome in nomi {
+            if let Some(Valore::Testo(s)) = self.mappa.get_mut(*nome) {
+                s.zeroize();
+            }
+            let id = Self::id_segreto(nome);
+            ctx.data_mut(|d| d.remove::<egui::text_edit::TextEditState>(id));
+        }
     }
 
     /// Un campo cartella con «Sfoglia...» e trascinamento (`campo_cartella` di Python).

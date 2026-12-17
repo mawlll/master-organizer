@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use organizer_core::prova::Prova;
 use serde_json::Value;
 
-use crate::genera::{PAGINE, QUALI, Quale, Sito, escape, formatta};
+use crate::genera::{IMPRONTA_CERTIFICATO_APK, PAGINE, QUALI, Quale, Sito, escape, formatta, versione_apk};
 use crate::lingue_sito::{self, LINGUE, controlla};
 
 /// sito/lingue del progetto (solo lettura): None se la cartella non c'e' (come skipUnless di Python).
@@ -246,6 +246,58 @@ fn sito_generato_con_tutti_i_sistemi() {
     let chiavi: Vec<&String> = vj["sha256"].as_object().unwrap().keys().collect();
     assert_eq!(chiavi, ["windows", "linux", "mac-arm64", "mac-x86_64"]);
     assert_eq!(vj["versione"], v);
+}
+
+/// L'APK ha una versione sua (da rust/android/versione.properties), una scheda propria nei
+/// download con l'impronta del certificato, e non entra mai in versione.json (il programma per
+/// PC lo leggerebbe come un suo aggiornamento). Senza il file, niente scheda e niente link.
+#[test]
+fn android_con_e_senza_apk() {
+    let va = versione_apk().unwrap();
+    let props = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../android/versione.properties")).unwrap();
+    assert!(props.lines().any(|r| r.trim() == format!("nome={va}")));
+    let p = Prova::nuova();
+    let v = Sito::carica(&p.t.join("nessuna"), &p.t.join("vuota")).unwrap().versioni()[0].versione.clone();
+    assert_ne!(va, v, "la versione dell'APK non e' quella del programma");
+    let apk = format!("Organizer-{va}.apk");
+    // senza APK: niente scheda, niente link, niente impronta del certificato
+    let Some(sito) = carica_vero(&p, &[]) else { return };
+    assert!(sito.file_android().unwrap().is_empty());
+    for l in &sito.lingue {
+        let sc = sito.pagina_sezione(l, "download.html").unwrap();
+        assert!(!sc.contains("id=\"android\"") && !sc.contains(IMPRONTA_CERTIFICATO_APK), "{}", l.codice);
+        assert!(!sito.pagina(l).unwrap().contains("download.html#android"), "{}", l.codice);
+    }
+    // con l'APK (e una .firma accanto, che non deve contare); una Prova per volta (lucchetto)
+    drop(sito);
+    drop(p);
+    let p = Prova::nuova();
+    let Some(sito) = carica_vero(&p, &[(apk.as_str(), 25_000_000)]) else { return };
+    fs::write(sito.download.join(format!("{apk}.firma")), "a".repeat(128)).unwrap();
+    let fa = sito.file_android().unwrap();
+    assert_eq!(fa.len(), 1);
+    assert_eq!(fa[0].1, apk);
+    for l in &sito.lingue {
+        let c = &l.codice;
+        let sc = sito.pagina_sezione(l, "download.html").unwrap();
+        assert!(sc.contains("<article class=\"os-scheda\" id=\"android\">"), "{c}");
+        assert!(sc.contains(&format!("href=\"/download/{apk}\" download>")), "{c}");
+        assert!(sc.contains("<use href=\"#os-android\"/>") && sc.contains("<symbol id=\"os-android\""), "{c}");
+        assert!(sc.contains(&format!("<code class=\"impronta\">{IMPRONTA_CERTIFICATO_APK}</code>")), "{c}");
+        assert!(sc.contains(&format!("apksigner verify --print-certs {apk}")), "{c}");
+        // download_finto: l'impronta finta e' il numero del file (gli exe di ogni versione, poi l'APK)
+        let n = sito.versioni().len() + 1;
+        assert!(sc.contains(&format!("<code class=\"impronta\">{n:064x}</code>")), "{c}: impronta del file");
+        for resto in ["{c}", "{f}"] {
+            assert!(!sc.contains(resto), "{c}: {resto}");
+        }
+        let pg = sito.pagina(l).unwrap();
+        assert!(pg.contains(&format!("<a href=\"{}download.html#android\">Android</a>", l.casa)), "{c}");
+    }
+    let vj = sito.versione_json().unwrap();
+    assert!(!vj.contains("apk") && !vj.contains("android") && !vj.contains("firme"), "{vj}");
+    let letto: Value = serde_json::from_str(&vj).unwrap();
+    assert_eq!(letto["versione"], v.as_str());
 }
 
 #[test]

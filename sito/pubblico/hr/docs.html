@@ -202,7 +202,7 @@
       <ul><li><strong>Mape</strong>: stablo od najteže mape, s udjelom u mapi iznad, veličinom i brojem datoteka. Trokut otvara i zatvara, dvostruki klik prikazuje mapu na karti;</li><li><strong>Ekstenzije</strong>: koliko teži svaka vrsta datoteka, istom bojom kao na karti;</li><li><strong>Najveće datoteke</strong>: 1000 najvećih datoteka cijele analize.</li></ul>
       <p>Da se memorija ne bi napunila, od svake mape kao zasebne stavke ostaju samo 24 najveće datoteke; ostale postaju jedna stavka, „Manje datoteke: N”, u sivoj boji. Veličine mapa uvijek obuhvaćaju sve.</p>
       <p>S odabranom stavkom: <strong>Otvori mapu</strong> otvara je u upravitelju datoteka (za datoteku, mapu u kojoj se nalazi); <strong>Pošalji u Koš za smeće</strong> šalje u Koš za smeće datoteku ili cijelu mapu, nakon pitanja koje kaže koliko teži, i vraća se iz Dnevnika; <strong>Izbriši zauvijek</strong> vrijedi samo za datoteke. Korijen diska, korisnička mapa i sustavske mape (Windows, Program Files, /usr i slično) odavde se ne brišu. Nakon brisanja veličine se ažuriraju bez ponovnog čitanja diska.</p>
-      <p>Ne ulazi se u simboličke veze i spojnice (junctions), koje bi isti prostor brojale dvaput; na Linuxu i na Macu ni u druge diskove montirane unutar mape. Mape koje se ne mogu pročitati zbog dozvola broje se i navode na kraju.</p>
+      <p>Veličina je prostor koji datoteka stvarno zauzima na disku (u blokovima, manje ako je sažeta), a ne njezina duljina: zato može biti malo veća od zbroja datoteka. Datoteka s više imena (čvrsta poveznica) broji se samo jednom. Karta je s „jastucima”: svaka ugniježđena mapa podiže greben, a svjetlo pokazuje granice. Ako analiziraš cijeli disk, pojavljuju se još dva bloka: <strong>Slobodan prostor</strong> i <strong>Zauzet prostor, nepročitan</strong> (sistemske datoteke i ono što čitanje ne vidi); ne mogu se obrisati. Ne ulazi se u simboličke veze i spojnice (junctions), koje bi isti prostor brojale dvaput; na Linuxu i na Macu ni u druge diskove montirane unutar mape. Mape koje se ne mogu pročitati zbog dozvola broje se i navode na kraju.</p>
       <h2 id="s15">Analiza</h2>
       <p>Pokazuje što zauzima prostor u mapi: za svaku ekstenziju koliko ima datoteka i koliko teže, od najteže, a zatim 50 najvećih datoteka. Pritisnite <strong>Pokreni pretragu</strong>. Služi samo za čitanje: ne dira nijednu datoteku.</p>
       <p><strong>Izvezi CSV</strong> sprema rezultat u CSV datoteku (predloženi naziv analysis_YYYYMMDD.csv), koja se otvara u programu za proračunske tablice.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
+  <div class="giro">Master Organizer 0.21.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
     <p>Slobodan softver koji se pruža „kakav jest”, bez jamstva. Nema povezanosti s Microsoftom, distribucijama Linuxa ni spomenutim izvorima podataka; žigovi pripadaju njihovim vlasnicima.</p>
     <p><a href="/hr/docs.html">Dokumentacija</a> · <a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

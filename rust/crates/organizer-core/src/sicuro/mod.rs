@@ -26,7 +26,10 @@ use crate::base::{con_nome, radice, suffisso, testo};
 use crate::lingua::{t, tf};
 
 pub use crate::ambiente::cartella_dati;
-pub use cestino::{GiroCestino, cestino, giro_cestino, scrivi_registro_cestino, senza_cestino};
+pub use cestino::{
+    GiroCestino, PostoCestino, cestino, ci_sta_nel_cestino, giro_cestino, posto_cestino, scrivi_registro_cestino,
+    senza_cestino, troppo_lungo_per_il_cestino,
+};
 pub use registro::{
     RipristinoIncompleto, annulla_cestino, annulla_registro, elenco_registri, ripristino_incompleto, scrivi_registro,
     sposta_a_due_fasi,
@@ -656,7 +659,7 @@ pub(crate) fn copia2(da: &Path, tmp: &Path) -> io::Result<()> {
 }
 
 /// I permessi con la scrittura per il proprietario (`modo | S_IWRITE`).
-fn scrivibile(perm: Permissions) -> Permissions {
+pub(crate) fn scrivibile(perm: Permissions) -> Permissions {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

@@ -1,0 +1,17 @@
+[package]
+name = "organizer-relay"
+description = "Organizer: il relay del Remoto (punto d'incontro fra telefono e PC, ospitato da chi lo vuole)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# solo il relay: niente file, niente immagini, niente rete verso fuori
+organizer-core = { path = "../organizer-core", default-features = false, features = ["relay"] }

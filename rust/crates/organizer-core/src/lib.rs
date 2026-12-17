@@ -128,6 +128,12 @@ pub mod video;
 pub mod avvio_programmi;
 #[cfg(feature = "bloccati")]
 pub mod bloccati;
+#[cfg(feature = "browser")]
+pub mod browser;
+#[cfg(feature = "sincronizza")]
+pub mod sincronizza;
+#[cfg(feature = "backup")]
+pub mod backup;
 #[cfg(feature = "filigrana")]
 pub mod filigrana;
 #[cfg(feature = "musica")]
@@ -138,6 +144,8 @@ pub mod ocr;
 pub mod protetta;
 #[cfg(feature = "rapporto")]
 pub mod rapporto;
+#[cfg(any(feature = "remoto", feature = "relay"))]
+pub mod remoto;
 #[cfg(feature = "rete_pc")]
 pub mod rete_pc;
 #[cfg(feature = "scadenze")]

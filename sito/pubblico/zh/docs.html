@@ -202,7 +202,7 @@
       <ul><li><strong>文件夹</strong>：从最大的文件夹开始的树，显示占上级文件夹的比例、大小和文件数。三角形用于展开和折叠，双击在图中显示该文件夹；</li><li><strong>扩展名</strong>：每种文件类型占用多少空间，颜色与图中相同；</li><li><strong>最大的文件</strong>：整个分析中最大的 1000 个文件。</li></ul>
       <p>为了不占满内存，每个文件夹只保留最大的 24 个文件作为单独的项目；其余的合并为一个灰色项目“N 个较小的文件”。文件夹的大小始终计算全部内容。</p>
       <p>选中项目后：<strong>打开文件夹</strong>在文件管理器中打开它（对文件则打开包含它的文件夹）；<strong>移入回收站</strong>会先询问并说明其大小，然后把文件或整个文件夹移入回收站，可从日志中恢复；<strong>永久删除</strong>仅适用于文件。磁盘的根目录、用户文件夹和系统文件夹（Windows、Program Files、/usr 等）不能在这里删除。删除后大小会更新，无需重新读取磁盘。</p>
-      <p>不会进入符号链接和联接点（junction），否则同一空间会被计算两次；在 Linux 和 Mac 上也不会进入挂载在该文件夹内的其他磁盘。因权限而无法读取的文件夹会被计数，并在最后报告。</p>
+      <p>大小是文件在磁盘上实际占用的空间（按块计算，压缩后会更少），而不是文件长度，因此可能比文件总和稍大。有多个名称的文件（硬链接）只算一次。地图采用立体阴影：每个嵌套文件夹会隆起一道脊，光线显示出边界。分析整个磁盘时会多出两个块：<strong>可用空间</strong>和<strong>已用空间，未读取</strong>（系统文件以及读取时看不到的内容）；它们不能删除。 不会进入符号链接和联接点（junction），否则同一空间会被计算两次；在 Linux 和 Mac 上也不会进入挂载在该文件夹内的其他磁盘。因权限而无法读取的文件夹会被计数，并在最后报告。</p>
       <h2 id="s15">分析</h2>
       <p>显示文件夹中什么占用了空间：按扩展名列出文件数量和总大小，从最大的开始，然后是最大的 50 个文件。按<strong>开始搜索</strong>。它是只读的：不会改动任何文件。</p>
       <p><strong>导出 CSV</strong>把结果保存为 CSV 文件（建议名称 analysis_YYYYMMDD.csv），可用电子表格打开。</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.21.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

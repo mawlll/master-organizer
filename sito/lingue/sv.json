@@ -12,6 +12,9 @@
   "intro": "Master Organizer installerar apparna du alltid använder i ett svep och samlar i ett enda fönster verktygen för att byta namn, hitta dubbletter, sortera och städa i dina mappar.",
   "scarica": "Ladda ner Master Organizer {v}",
   "nota": "Windows 10 och 11, 64-bit · {p} · en enda fil, ingen installation",
+  "nota_linux": "64-bitars Linux · {p} · AppImage, en enda fil",
+  "nota_mac": "macOS 12 eller senare · Apple Silicon och Intel",
+  "anche": "Även för",
   "fin_titolo": "Byt namn",
   "fin_schede": [
    "Program",
@@ -43,6 +46,14 @@
    [
     "Flytta och sortera",
     "Samla alla PDF-filer (eller epub-filer eller arkiv) som ligger utspridda i undermappar, sortera i mappar från A till Ö, efter filtyp eller efter datumet då ett foto togs."
+   ],
+   [
+    "Synkronisera",
+    "Håller en mapp likadan som en annan i en riktning, i lägena Kopiera och Spegel, med förhandsvisning och konflikter som du själv avgör. Gamla versioner och borttagna filer hamnar i Papperskorgen."
+   ],
+   [
+    "Säkerhetskopiering med versioner",
+    "Daterade versioner av flera mappar: identiska filer tar inget extra utrymme, kontroll med kontrollsummor, versioner per dag, vecka och månad, återställning till en ny mapp."
    ],
    [
     "Rensning",
@@ -121,6 +132,10 @@
     "Hur mycket du laddar ner och upp just nu, med diagram. Nätverkskort, router, DNS, anslutna program och hastighetstest."
    ],
    [
+    "Fjärrstyrning och Android-app",
+    "Telefonen styr Master Organizer på datorn: filer, utrymme, dubbletter, diskar, automatiseringar, säkerhetskopior. Krypterad kanal, ihopparning med en QR-kod, inga portar öppna mot internet."
+   ],
+   [
     "Diskarnas hälsa",
     "Temperatur, slitage, timmar och fel för varje disk, med ett omdöme i vanliga ord innan den går sönder."
    ],
@@ -131,6 +146,10 @@
    [
     "Tillfälligt och cache",
     "Hur mycket plats tillfälliga filer och webbläsarcache tar, och rensning av det du väljer."
+   ],
+   [
+    "Webbläsare",
+    "Hur mycket utrymme profilerna i Chrome, Edge, Brave, Opera, Vivaldi och Firefox tar, rensning av bara cachen, bokmärken till HTML eller till en krypterad kopia. Lösenord och kakor rörs inte."
    ],
    [
     "Program vid start",
@@ -187,10 +206,6 @@
   "sezioni": "Sidans delar",
   "d_h2": "Ladda ner",
   "d_sotto": "Två varianter för Windows: den portabla, bara .exe-filen som öppnas, även från ett USB-minne, eller installationsprogrammet.",
-  "d_per": {
-   "exe": "Portabel: bara .exe-filen, inget att installera.",
-   "setup": "Installationsprogram: Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter."
-  },
   "d_col": [
    "Version",
    "Datum",
@@ -207,6 +222,18 @@
    "Storlek",
    "SHA-256"
   ],
+  "m_sotto": "Samma fönster på en Mac. Fliken Program installerar med Homebrew.",
+  "m_per": {
+   "arm": "Mac med Apple-chip (M1 och senare)",
+   "intel": "Mac med Intel-processor"
+  },
+  "m_req": "Kräver macOS 12 Monterey eller senare. Öppna .dmg-filen och dra Master Organizer till mappen Program.",
+  "m_avv_t": "Vid första starten kan macOS säga att utvecklaren inte kan verifieras.",
+  "m_avv": "Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 {f}</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”.",
+  "d_per": {
+   "exe": "Portabel: bara .exe-filen, inget att installera.",
+   "setup": "Installationsprogram: Start-menyn, avinstalleras bland apparna i Windows, kräver inte administratörsrättigheter."
+  },
   "l_per": {
    "appimage": "AppImage: nästan alla distributioner, även äldre",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Data i fliken Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Den här produkten använder TMDB:s API men är inte godkänd eller certifierad av TMDB."
   ],
   "l_vecchia": "Linux är för närvarande på version {v}: fliken Media följer efter.",
-  "nota_linux": "64-bitars Linux · {p} · AppImage, en enda fil",
-  "nota_mac": "macOS 12 eller senare · Apple Silicon och Intel",
-  "anche": "Även för",
-  "m_sotto": "Samma fönster på en Mac. Fliken Program installerar med Homebrew.",
-  "m_per": {
-   "arm": "Mac med Apple-chip (M1 och senare)",
-   "intel": "Mac med Intel-processor"
-  },
-  "m_req": "Kräver macOS 12 Monterey eller senare. Öppna .dmg-filen och dra Master Organizer till mappen Program.",
-  "m_avv_t": "Vid första starten kan macOS säga att utvecklaren inte kan verifieras.",
-  "m_avv": "Det händer med appar som inte är signerade av Apple. Kontrollera att SHA-256-fingeravtrycket stämmer med det ovan (i Terminal: <code>shasum -a 256 {f}</code>), öppna sedan Systeminställningar, Integritet och säkerhet, och välj ”Öppna ändå”.",
   "d_github": "Eller: ladda ner från GitHub",
   "d_conto": "nedladdningar totalt, alla versioner (vi räknar bara antalet, inget om vem som hämtar)",
   "cap": [
@@ -259,7 +275,7 @@
    "Vad varje avdelning gör: namnbyte, dubbletter, rensning, media och mer.",
    "Reglerna som skyddar dina filer.",
    "Det riktiga fönstret i alla utseenden.",
-   "Windows, Linux och macOS: välj din fil.",
+   "Windows, Linux, macOS och Android: välj din fil.",
    "Så ställer du i ordning en nyinstallerad dator.",
    "Vad som ändras i varje version.",
    "Öppen kod och licens.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer är gratis och utan reklam. Har du nytta av det kan du stödja det med en donation i kryptovaluta.",
   "don_avv": "Skicka bara angivet mynt, via angivet nätverk: en felaktig överföring går förlorad. Kontrollera adressen innan du bekräftar.",
   "don_copia": "Kopiera",
-  "don_copiato": "Kopierad"
+  "don_copiato": "Kopierad",
+  "a_sotto": "Telefonappen som styr Master Organizer på datorn. Den har egna versionsnummer, skilda från programmets.",
+  "a_per": "Signerad APK, för Android 8 eller senare.",
+  "a_req": "APK-filen laddas bara ner från den här webbplatsen och från GitHub: den finns inte på Play Store. När du öppnar filen ber Android dig att tillåta installation från okända källor för appen du öppnar den med (webbläsaren eller filhanteraren): tillåt det för den här installationen. Slå sedan på <strong>Fjärr</strong> i Master Organizer på datorn och skanna QR-koden med appen.",
+  "a_avv_t": "Kontrollera signaturen innan du installerar.",
+  "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den."
  },
  "novita": {
+  "0.22.0": [
+   "Webbläsare: profilerna i Chrome, Edge, Brave, Opera, Vivaldi och Firefox och hur mycket utrymme de tar; rensning av bara cachen (kakor, lösenord och historik läses eller rörs aldrig); bokmärken exporterade till HTML eller till en lösenordskrypterad kopia; lista över tillägg.",
+   "Synkronisera: par av mappar som hålls likadana i en riktning, i lägena Kopiera och Spegel, med förhandsvisning och val vid konflikter. Inget skrivs över utan en väg tillbaka: gamla versioner och borttagna filer hamnar i Papperskorgen. Spegel stannar om källan är tom, om den skulle ta bort för många filer eller om Papperskorgen inte är tillräckligt stor.",
+   "Säkerhetskopiering: daterade versioner av en eller flera mappar, där identiska filer inte tar något extra utrymme (hårda länkar), kontroll med kontrollsummor, versioner att behålla per dag, vecka och månad, återställning alltid till en ny mapp, och schemaläggning. Gamla versioner hamnar i ”_da_svuotare”, som töms bara när du bekräftar.",
+   "Fjärrstyrning och Android-app: telefonen styr Master Organizer på datorn, i hemnätverket, via Tailscale eller via ett relä som du själv driver, över en krypterad kanal ihopparad med en QR-kod. Mappar och filer, utrymme, dubbletter, Papperskorgen, diskarnas hälsa (även USB-diskar, med smartmontools), övervakning, filkontroller, tillfälliga filer, program som låser en fil, automatiseringar, installerade program, webbläsare, synkroniseringar och säkerhetskopior. APK-filen laddas ner från den här webbplatsen och från GitHub.",
+   "Rättelser: när winget svarar ”redan uppdaterad” är det inte längre ett fel; avinstallation av ett program kontrolleras nu på riktigt."
+  ],
+  "0.21.0": [
+   "Disk: kartan är nu skuggad som kuddar, som i WinDirStat, räknar det utrymme som filerna verkligen tar på disken, räknar filer med flera namn bara en gång och visar, på en hel disk, ledigt utrymme och oläst utrymme.",
+   "Diskhälsa: utan kryssknapparna som inte behövdes förblir slitaget tomt när disken inte anger det, och varningen säger att den kontrollerar alla diskar.",
+   "Att ångra en flytt av en mapp och filerna i den, gjorda samtidigt, lyckas nu i ett svep; två kopior av programmet kör inte längre förfallorundan samtidigt."
+  ],
   "0.20.0": [
    "Schemalägg: kan själv ta hand om exakta dubbletter (papperskorgen, flytt till en mapp eller permanent borttagning) efter bekräftelsen du ger när du skapar den.",
    "Bevaka: när den slås på frågar den vad som ska göras med filerna som redan finns."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synkronisera",
+    [
+     "Håller en mapp likadan som en annan, bara i en riktning: från <strong>Källa</strong> till <strong>Mål</strong>. Välj de två mapparna, ett namn och <strong>Läge</strong>, sedan <strong>Lägg till paret</strong>: paren sparas och kan köras igen när du vill.",
+     [
+      "<strong>Kopiera</strong> lägger till nya filer och uppdaterar ändrade; det som bara finns i målet stannar kvar;",
+      "<strong>Spegel</strong> tar även bort de filer från målet som inte längre finns i källan: de hamnar i systemets Papperskorg."
+     ],
+     "<strong>Jämför</strong> visar för varje fil vad som skulle hända: ny, ändrad, identisk, bara i målet eller i konflikt. En konflikt är en fil i målet som är nyare än den i källan: välj för var och en om den ska hoppas över, om båda ska behållas (kopian från källan läggs bredvid, med ett annat namn) eller om källans ska användas (den i målet hamnar i Papperskorgen). De utan val hoppas över. <strong>Synkronisera</strong> ber om bekräftelse med en sammanfattning.",
+     "Inget skrivs över utan en väg tillbaka: den gamla versionen av en uppdaterad fil hamnar i Papperskorgen, och varje kopia går via en tillfällig fil som får sitt riktiga namn först när kopian är klar. Spegel stannar av sig själv, utan att ta bort något, om källan är tom (till exempel en frånkopplad disk), om den skulle ta bort för många filer från målet utan ett uttryckligt ja, eller om det inte finns plats i Papperskorgen. Filer som bara finns i molnet och länkar hoppas över och räknas.",
+     "Från kommandoraden: <code>organizer sincronizza elenco</code> och <code>organizer sincronizza esegui</code> (utan <code>--si</code> visas bara förhandsvisningen; konflikter hoppas över)."
+    ]
+   ],
+   [
+    "Säkerhetskopiering",
+    [
+     "Kopierar en eller flera mappar (<strong>Lägg till källa</strong>) till ett <strong>Mål</strong>, varje gång som en ny version: en mapp med datum och tid i namnet. Versionerna är vanliga mappar som går att öppna även utan Master Organizer. En fil som är identisk med den i föregående version kopieras inte igen: den blir en hård länk och tar inget extra utrymme. Om måldisken inte kan skapa sådana (FAT, exFAT, vissa nätverksenheter) är varje version en fullständig kopia, och avsnittet säger det i förväg.",
+     "<strong>Kör nu</strong> skapar en ny version; en avbruten version räknas aldrig. Efter kopieringen läser en kontroll om ett urval av filerna och jämför det med kontrollsummorna från källan; <strong>Fullständig kontroll</strong> läser om alla. Varje säkerhetskopias lampa är grön om den senaste versionen är yngre än 2 dagar. <strong>Beräkna utrymme</strong> visar hur mycket versionerna tar och hur mycket som är ledigt i målet.",
+     "<strong>Versioner att behålla</strong>: hur många som behålls per dag, vecka och månad. De andra raderas inte: de hamnar i säkerhetskopians mapp ”_da_svuotare”, aldrig i systemets Papperskorg, och <strong>Töm…</strong> raderar dem permanent först efter en fråga. Den senaste versionen stannar alltid kvar, och gallringen sker bara efter en lyckad körning: en tom eller halverad version (källdisken frånkopplad, mappen tömd) tar inte bort de bra.",
+     "<strong>Återställ…</strong> lägger tillbaka en version, eller bara en av dess undermappar, alltid i en ny mapp som du väljer: originalen rörs inte. <strong>Schemalägg…</strong> kör säkerhetskopieringen varje dag vid vald tid, via avsnittet Schemalägg. Från kommandoraden: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Rensning",
     [
      "Hittar filer och mappar att ta bort. Tre lägen:",
@@ -767,7 +822,7 @@
      ],
      "För att inte fylla minnet förblir bara de 24 största filerna i varje mapp egna poster; de andra blir en enda post, ”N mindre filer”, i grått. Mapparnas storlekar räknar alltid allt.",
      "Med den valda posten: <strong>Öppna mappen</strong> öppnar den i filhanteraren (för en fil mappen som innehåller den); <strong>Flytta till Papperskorgen</strong> flyttar filen eller hela mappen till Papperskorgen, efter en fråga som säger hur stor den är, och den kan återställas från Loggen; <strong>Ta bort permanent</strong> gäller bara filer. Roten på en disk, användarmappen och systemets mappar (Windows, Program Files, /usr och liknande) kan inte tas bort härifrån. Efter en borttagning uppdateras storlekarna utan att disken läses om.",
-     "Genvägar och junctions följs inte, eftersom de skulle räkna samma utrymme två gånger; på Linux och på Mac inte heller andra diskar som är monterade i mappen. Mappar som inte kan läsas på grund av behörigheter räknas och nämns i slutet."
+     "Storleken är det utrymme som filen verkligen tar på disken (i block, mindre om den är komprimerad), inte dess längd: därför kan den bli lite större än summan av filerna. En fil med flera namn (hård länk) räknas bara en gång. Kartan är skuggad som ”kuddar”: varje kapslad mapp höjer en ås och ljuset visar gränserna. Om du analyserar en hel disk visas två block till: <strong>Ledigt utrymme</strong> och <strong>Använt utrymme, inte läst</strong> (systemfiler och sådant som läsningen inte ser); de kan inte raderas. Genvägar och junctions följs inte, eftersom de skulle räkna samma utrymme två gånger; på Linux och på Mac inte heller andra diskar som är monterade i mappen. Mappar som inte kan läsas på grund av behörigheter räknas och nämns i slutet."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Fjärrstyrning och Android-app",
+    [
+     "Med Organizer-appen för Android styr telefonen Master Organizer på den här datorn. I avsnittet <strong>Fjärr</strong> väljer du <strong>Mappar delade med telefonen</strong> (telefonen ser bara dem), <strong>Väg</strong> och efter hur många minuter den stängs av av sig själv; sedan <strong>Slå på</strong> och <strong>Para ihop en telefon</strong>, och skanna QR-koden med appen. QR-koden gäller några minuter och bara för en telefon; en godkänd telefon tas bort med <strong>Återkalla</strong>. Fjärrstyrningen är avstängd tills du slår på den.",
+     "Vägarna:",
+     [
+      "<strong>hemnätverk</strong>: datorn lyssnar bara på det lokala nätverkets privata adresser;",
+      "<strong>Tailscale</strong>, om det är installerat: även utanför hemmet, bara i det privata Tailscale-nätverket;",
+      "<strong>relä</strong>: ett relä som du själv driver (programmet organizer-relay, i källkoden). Datorn och telefonen ansluter båda ut till det, och det skickar bara vidare krypterade byte. Projektet har inget eget relä."
+     ],
+     "I <strong>Automatiskt</strong> provas de i den här ordningen. Aldrig portar öppna mot internet, aldrig UPnP. Kanalen är krypterad från ände till ände (Noise) med nycklarna utbytta via QR-koden: inte ens reläet kan läsa det som passerar. Datorn svarar bara på en stängd lista med förfrågningar: ingen terminal, inget fjärrskrivbord, inga filer utanför de delade mapparna.",
+     "Från telefonen: mappar och filer (även till och från datorn, med kontrollsumman kontrollerad efter överföringen), utrymme, dubbletter, Papperskorgen med ångra, diskarnas hälsa (även USB-diskar, med smartmontools), övervakning, filkontroller, tillfälliga filer, program som låser en fil, automatiseringar (kör, slå på, stäng av), installerade program (uppdatera och avinstallera bara de som tas bort utan fönster på datorn), webbläsare, synkroniseringar och säkerhetskopior som redan skapats på datorn. Filer som tas bort från de delade mapparna hamnar i datorns Papperskorg; säkerhetskopiornas mapp ”_da_svuotare” töms inte från telefonen.",
+     "Appen kräver Android 8 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Diskarnas hälsa",
     [
      "<strong>Snabbkontroll</strong> frågar diskarna om de mår bra. <strong>Fullständig kontroll</strong> lägger till temperatur, slitage, timmar och fel, och för det ber systemet om administratörens tillstånd. Är en disk i fara, kopiera de viktiga filerna någon annanstans direkt.",
@@ -1002,6 +1072,15 @@
     "Tillfälligt och cache",
     [
      "<strong>Starta sökning</strong> väger de tillfälliga filerna, webbläsarnas cache och systemets, och säger för var och en vad som händer om du tar bort den. <strong>Rensa de markerade</strong> tar bort dem för gott, utan att gå via Papperskorgen. Nya filer och filer i bruk blir kvar; dokument, lösenord, historik och favoriter rörs inte."
+    ]
+   ],
+   [
+    "Webbläsare",
+    [
+     "Hittar profilerna i Chrome, Edge, Brave, Opera, Vivaldi och Firefox och, för var och en, hur mycket utrymme cache, kakor, historik, bokmärken och tillägg tar: tryck på <strong>Starta sökning</strong>. Av kakor, lösenord, historik och sessioner tittar programmet bara på storleken: de öppnas aldrig och rörs aldrig.",
+     "<strong>Rensa cachen för de markerade</strong> tar bara bort filerna i cachemapparna, som webbläsaren bygger upp igen själv: permanent, utan att gå via Papperskorgen. Med webbläsaren öppen frigörs mindre (på Linux och Mac hoppas dess profil över helt): stäng den först. För kakor och historik öppnar <strong>Öppna datainställningar</strong> webbläsarens egen sida som raderar dem.",
+     "Välj en profil med ett klick på dess rad: <strong>Exportera bokmärken</strong> skriver dem till en HTML-fil i en ny mapp, att importera i vilken webbläsare som helst; <strong>Filändelser</strong> visar listan, endast för läsning. Bokmärken i Firefox exporteras från Firefox själv (Bokmärken, Hantera bokmärken, Exportera bokmärken till HTML).",
+     "<strong>Krypterad kopia av bokmärkena</strong> sparar bokmärken, listan över tillägg och några ofarliga inställningar i en .orgsegnalibri-fil låst med ett lösenord på minst 10 tecken (Argon2id och XChaCha20-Poly1305). Aldrig lösenord, kakor eller historik. Lösenordet sparas inte: glömmer du det kan ingen öppna filen igen. <strong>Öppna en krypterad kopia</strong> skriver HTML-filen att importera i webbläsaren och en leggimi.txt till en ny mapp; Organizer skriver aldrig inuti profilerna. Från kommandoraden: <code>organizer browser elenco</code>."
     ]
    ],
    [

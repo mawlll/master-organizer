@@ -12,6 +12,9 @@
   "intro": "Master Organizer nainštaluje aplikácie, ktoré stále používate, naraz a v jednom okne zhromaždí nástroje na premenovanie, hľadanie duplikátov, triedenie a upratovanie priečinkov.",
   "scarica": "Stiahnuť Master Organizer {v}",
   "nota": "Windows 10 a 11, 64-bitový · {p} · jediný súbor, bez inštalácie",
+  "nota_linux": "64-bitový Linux · {p} · AppImage, jediný súbor",
+  "nota_mac": "macOS 12 alebo novší · Apple Silicon a Intel",
+  "anche": "Aj pre",
   "fin_titolo": "Premenovať",
   "fin_schede": [
    "Programy",
@@ -43,6 +46,14 @@
    [
     "Presun a triedenie",
     "Zhromaždí všetky PDF (alebo epub, alebo archívy) roztrúsené po podpriečinkoch, roztriedi do priečinkov od A po Z, podľa typu súboru alebo podľa dátumu nasnímania fotografie."
+   ],
+   [
+    "Synchronizácia",
+    "Udržiava priečinok rovnaký ako iný v jednom smere, v režimoch Kopírovanie a Zrkadlo, s ukážkou a konfliktmi, o ktorých rozhodnete vy. Staré verzie a odstránené súbory idú do Koša."
+   ],
+   [
+    "Záloha s verziami",
+    "Datované verzie viacerých priečinkov: rovnaké súbory nezaberajú miesto navyše, overenie kontrolnými súčtami, verzie po dňoch, týždňoch a mesiacoch, obnovenie do nového priečinka."
    ],
    [
     "Čistenie",
@@ -121,6 +132,10 @@
     "Koľko práve sťahuješ a odosielaš, s grafom. Sieťové karty, router, DNS, pripojené programy a test rýchlosti."
    ],
    [
+    "Vzdialený prístup a aplikácia pre Android",
+    "Telefón ovláda Master Organizer na PC: súbory, miesto, duplikáty, disky, automatizácie, zálohy. Šifrovaný kanál, spárovanie QR kódom, žiadne porty otvorené do internetu."
+   ],
+   [
     "Zdravie diskov",
     "Teplota, opotrebovanie, hodiny prevádzky a chyby každého disku, s hodnotením jednoduchými slovami skôr, než sa pokazí."
    ],
@@ -131,6 +146,10 @@
    [
     "Dočasné súbory a vyrovnávacia pamäť",
     "Koľko miesta zaberajú dočasné súbory a vyrovnávacia pamäť prehliadačov a vyčistenie tých, ktoré vyberieš."
+   ],
+   [
+    "Prehliadače",
+    "Koľko miesta zaberajú profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox, čistenie len vyrovnávacej pamäte, záložky do HTML alebo do šifrovanej kópie. Heslá a cookies sa nemenia."
    ],
    [
     "Programy pri spustení",
@@ -187,10 +206,6 @@
   "sezioni": "Sekcie stránky",
   "d_h2": "Stiahnutie",
   "d_sotto": "Pre Windows sú dve podoby: prenosná, len súbor .exe, ktorý otvoríte aj z USB kľúča, alebo inštalátor.",
-  "d_per": {
-   "exe": "Prenosná verzia: len súbor .exe, nič sa neinštaluje.",
-   "setup": "Inštalátor: ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu."
-  },
   "d_col": [
    "Verzia",
    "Dátum",
@@ -207,6 +222,18 @@
    "Veľkosť",
    "SHA-256"
   ],
+  "m_sotto": "To isté okno na Macu. Karta Programy inštaluje cez Homebrew.",
+  "m_per": {
+   "arm": "Macy s čipom Apple (M1 a novšie)",
+   "intel": "Macy s procesorom Intel"
+  },
+  "m_req": "Vyžaduje macOS 12 Monterey alebo novší. Otvorte súbor .dmg a presuňte Master Organizer do priečinka Aplikácie.",
+  "m_avv_t": "Pri prvom spustení môže macOS hlásiť, že nemôže overiť vývojára.",
+  "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“.",
+  "d_per": {
+   "exe": "Prenosná verzia: len súbor .exe, nič sa neinštaluje.",
+   "setup": "Inštalátor: ponuka Štart, odstránenie v aplikáciách Windows, bez práv správcu."
+  },
   "l_per": {
    "appimage": "AppImage: takmer každá distribúcia, aj staršia",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Dáta karty Médiá: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tento produkt využíva API služby TMDB, ale nie je ňou schválený ani certifikovaný."
   ],
   "l_vecchia": "Linux je zatiaľ vo verzii {v}: karta Médiá príde neskôr.",
-  "nota_linux": "64-bitový Linux · {p} · AppImage, jediný súbor",
-  "nota_mac": "macOS 12 alebo novší · Apple Silicon a Intel",
-  "anche": "Aj pre",
-  "m_sotto": "To isté okno na Macu. Karta Programy inštaluje cez Homebrew.",
-  "m_per": {
-   "arm": "Macy s čipom Apple (M1 a novšie)",
-   "intel": "Macy s procesorom Intel"
-  },
-  "m_req": "Vyžaduje macOS 12 Monterey alebo novší. Otvorte súbor .dmg a presuňte Master Organizer do priečinka Aplikácie.",
-  "m_avv_t": "Pri prvom spustení môže macOS hlásiť, že nemôže overiť vývojára.",
-  "m_avv": "Stáva sa to pri aplikáciách, ktoré Apple nepodpísal. Skontrolujte, či odtlačok SHA-256 zodpovedá tomu vyššie (v Termináli: <code>shasum -a 256 {f}</code>), potom otvorte Systémové nastavenia, Súkromie a bezpečnosť, a zvoľte „Napriek tomu otvoriť“.",
   "d_github": "Alebo stiahnuť z GitHubu",
   "d_conto": "stiahnutí celkom, všetky verzie (počítame len číslo, nič o tom, kto sťahuje)",
   "cap": [
@@ -259,7 +275,7 @@
    "Čo robí každá sekcia: premenovanie, duplikáty, upratovanie, médiá a ďalšie.",
    "Pravidlá, ktoré chránia vaše súbory.",
    "Skutočné okno vo všetkých vzhľadoch.",
-   "Windows, Linux a macOS: vyberte súbor.",
+   "Windows, Linux, macOS a Android: vyberte si svoj súbor.",
    "Ako pripraviť čerstvo nainštalovaný počítač.",
    "Čo sa mení v každej verzii.",
    "Verejný kód a licencia.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer je zadarmo a bez reklám. Ak je vám užitočný, môžete ho podporiť darom v kryptomene.",
   "don_avv": "Posielajte len uvedenú mincu po uvedenej sieti: chybný prevod je stratený. Pred potvrdením skontrolujte adresu.",
   "don_copia": "Kopírovať",
-  "don_copiato": "Skopírované"
+  "don_copiato": "Skopírované",
+  "a_sotto": "Aplikácia pre telefón, ktorá ovláda Master Organizer na PC. Má vlastné čísla verzií, iné ako program.",
+  "a_per": "Podpísaný APK, pre Android 8 alebo novší.",
+  "a_req": "APK sa sťahuje len z tejto stránky a z GitHub: v Play Store nie je. Keď súbor otvoríte, Android požiada o povolenie inštalácie z neznámych zdrojov pre aplikáciu, ktorou ho otvárate (prehliadač alebo správca súborov): pre túto inštaláciu ho povoľte. Potom v Master Organizer na PC zapnite <strong>Vzdialený prístup</strong> a naskenujte QR kód aplikáciou.",
+  "a_avv_t": "Pred inštaláciou skontrolujte podpis.",
+  "a_avv": "Odtlačok SHA-256 certifikátu, ktorým je APK podpísaný, je <code class=\"impronta\">{c}</code>. Pomocou nástrojov Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizácie aplikácie majú vždy rovnaký certifikát: Android odmietne nainštalovať cez ňu APK podpísaný niekým iným."
  },
  "novita": {
+  "0.22.0": [
+   "Prehliadače: profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox s tým, koľko miesta zaberajú; čistenie len vyrovnávacej pamäte (cookies, heslá a história sa nikdy nečítajú ani nemenia); export záložiek do HTML alebo do kópie šifrovanej heslom; zoznam rozšírení.",
+   "Synchronizácia: dvojice priečinkov udržiavané rovnaké v jednom smere, v režimoch Kopírovanie a Zrkadlo, s ukážkou a voľbou pri konfliktoch. Nič sa neprepíše bez cesty späť: staré verzie a odstránené súbory idú do Koša. Zrkadlo sa zastaví, ak je zdroj prázdny, ak by odstránilo príliš veľa súborov alebo ak Kôš nie je dosť veľký.",
+   "Záloha: datované verzie jedného alebo viacerých priečinkov, rovnaké súbory bez miesta navyše (pevné odkazy), overenie kontrolnými súčtami, verzie na uchovanie po dňoch, týždňoch a mesiacoch, obnovenie vždy do nového priečinka a plánovanie. Staré verzie idú do „_da_svuotare“, ktorý sa vyprázdni len po vašom potvrdení.",
+   "Vzdialený prístup a aplikácia pre Android: telefón ovláda Master Organizer na PC, v domácej sieti, cez Tailscale alebo cez relay, ktorý si hostujete sami, šifrovaným kanálom spárovaným QR kódom. Priečinky a súbory, miesto, duplikáty, Kôš, stav diskov (aj USB, so smartmontools), monitor, kontroly súborov, dočasné súbory, programy, ktoré zamykajú súbor, automatizácie, nainštalované programy, prehliadače, synchronizácie a zálohy. APK sa sťahuje z tejto stránky a z GitHub.",
+   "Opravy: odpoveď winget „už aktuálne“ už nie je chyba; odinštalovanie programu sa teraz naozaj kontroluje."
+  ],
+  "0.21.0": [
+   "Disk: mapa má teraz tieňovanie „vankúšov“ ako vo WinDirStat, počíta miesto, ktoré súbory na disku naozaj zaberajú, súbory s viacerými názvami počíta len raz a na celom disku ukazuje voľné a neprečítané miesto.",
+   "Stav diskov: bez zaškrtávacích tlačidiel, ktoré neboli potrebné; opotrebenie zostane prázdne, keď ho disk neuvádza, a upozornenie hovorí, že kontroluje všetky disky.",
+   "Vrátenie presunu priečinka a súborov v ňom, vykonaných spolu, sa teraz podarí naraz; dve kópie programu už neprechádzajú termíny v rovnakej chvíli."
+  ],
   "0.20.0": [
    "Naplánovať: s presnými duplikátmi vie naložiť sama (kôš, presun do priečinka alebo trvalé vymazanie) po potvrdení pri vytvorení plánu.",
    "Sledovať: pri zapnutí sa opýta, čo so súbormi, ktoré tam už sú."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchronizácia",
+    [
+     "Udržiava priečinok rovnaký ako iný, len v jednom smere: z poľa <strong>Zdroj</strong> do poľa <strong>Cieľ</strong>. Zvoľte dva priečinky, názov a <strong>Režim</strong>, potom <strong>Pridať dvojicu</strong>: dvojice zostanú uložené a dajú sa spustiť znova, kedykoľvek chcete.",
+     [
+      "<strong>Kopírovanie</strong> pridáva nové súbory a aktualizuje zmenené; čo je len v cieli, zostáva;",
+      "<strong>Zrkadlo</strong> navyše odstráni z cieľa súbory, ktoré už v zdroji nie sú: idú do systémového Koša."
+     ],
+     "<strong>Porovnať</strong> ukáže pri každom súbore, čo by sa stalo: nový, zmenený, rovnaký, len v cieli alebo v konflikte. Konflikt je súbor v cieli, ktorý je novší ako ten v zdroji: pri každom zvoľte, či ho preskočiť, ponechať oba (kópia zo zdroja sa uloží vedľa, pod iným názvom) alebo použiť ten zo zdroja (ten z cieľa ide do Koša). Tie bez voľby sa preskočia. <strong>Synchronizovať</strong> požiada o potvrdenie so súhrnom.",
+     "Nič sa neprepíše bez cesty späť: stará verzia aktualizovaného súboru ide do Koša a každá kópia prechádza dočasným súborom, ktorý dostane skutočný názov až po dokončení kópie. Zrkadlo sa samo zastaví a nič neodstráni, ak je zdroj prázdny (napríklad odpojený disk), ak by z cieľa odstránilo príliš veľa súborov bez výslovného áno alebo ak v Koši nie je miesto. Súbory len v cloude a odkazy sa preskočia a započítajú.",
+     "Z príkazového riadka: <code>organizer sincronizza elenco</code> a <code>organizer sincronizza esegui</code> (bez <code>--si</code> ukáže len ukážku; konflikty sa preskočia)."
+    ]
+   ],
+   [
+    "Záloha",
+    [
+     "Kopíruje jeden alebo viac priečinkov (<strong>Pridať zdroj</strong>) do poľa <strong>Cieľ</strong>, zakaždým ako novú verziu: priečinok pomenovaný dátumom a časom. Verzie sú bežné priečinky, ktoré sa otvoria aj bez Master Organizer. Súbor rovnaký ako v predchádzajúcej verzii sa znova nekopíruje: stane sa pevným odkazom (hard link) a nezaberá miesto navyše. Ak ich cieľový disk nevie vytvoriť (FAT, exFAT, niektoré sieťové jednotky), každá verzia je úplná kópia a sekcia to povie vopred.",
+     "<strong>Vykonať teraz</strong> vytvorí novú verziu; prerušená verzia sa nikdy nepočíta. Po kópii kontrola znova prečíta vzorku súborov a porovná ju s kontrolnými súčtami získanými zo zdroja; <strong>Úplné overenie</strong> prečíta znova všetky. Kontrolka každej zálohy je zelená, ak je najnovšia verzia mladšia ako 2 dni. <strong>Vypočítať miesto</strong> povie, koľko verzie zaberajú a koľko voľného miesta je v cieli.",
+     "<strong>Počet verzií na uchovanie</strong>: koľko ponechať po dňoch, týždňoch a mesiacoch. Ostatné sa nemažú: idú do priečinka „_da_svuotare“ zálohy, nikdy do systémového Koša, a <strong>Vyprázdniť…</strong> ich natrvalo zmaže až po otázke. Najnovšia verzia zostáva vždy a preriedenie prebehne len po úspešnom behu: prázdna alebo polovičná verzia (odpojený zdrojový disk, vyprázdnený priečinok) neodnesie tie dobré.",
+     "<strong>Obnoviť…</strong> vráti verziu, alebo len jeden z jej podpriečinkov, vždy do nového priečinka, ktorý zvolíte: originály sa nemenia. <strong>Naplánovať…</strong> spúšťa zálohu každý deň vo zvolenom čase, cez sekciu Naplánovať. Z príkazového riadka: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Čistenie",
     [
      "Nájde súbory a priečinky na odstránenie. Tri režimy:",
@@ -767,7 +822,7 @@
      ],
      "Aby sa nezaplnila pamäť, z každého priečinka zostáva ako samostatné položky len 24 najväčších súborov; ostatné sa stanú jedinou sivou položkou „Menšie súbory: N“. Veľkosti priečinkov vždy počítajú všetko.",
      "S vybranou položkou: <strong>Otvoriť priečinok</strong> ho otvorí v správcovi súborov (pri súbore priečinok, ktorý ho obsahuje); <strong>Poslať do Koša</strong> pošle súbor alebo celý priečinok do Koša po otázke, ktorá povie jeho veľkosť, a dá sa obnoviť z Denníka; <strong>Zmazať navždy</strong> platí len pre súbory. Koreň disku, používateľský priečinok a systémové priečinky (Windows, Program Files, /usr a podobné) sa odtiaľto zmazať nedajú. Po zmazaní sa veľkosti aktualizujú bez nového čítania disku.",
-     "Do odkazov a spojení (junction) sa nevstupuje, pretože by rovnaké miesto započítali dvakrát; v Linuxe a na Macu ani do iných diskov pripojených vnútri priečinka. Priečinky, ktoré sa nedajú prečítať pre oprávnenia, sa spočítajú a uvedú na konci."
+     "Veľkosť je miesto, ktoré súbor na disku naozaj zaberá (v blokoch, menej ak je komprimovaný), nie jeho dĺžka: preto môže byť o niečo väčšia ako súčet súborov. Súbor s viacerými názvami (pevný odkaz) sa počíta len raz. Mapa má tieňovanie „vankúšov“: každý vnorený priečinok vytvorí hrebeň a svetlo ukazuje hranice. Ak analyzujete celý disk, objavia sa dva bloky navyše: <strong>Voľné miesto</strong> a <strong>Obsadené miesto, neprečítané</strong> (systémové súbory a veci, ktoré čítanie nevidí); nedajú sa vymazať. Do odkazov a spojení (junction) sa nevstupuje, pretože by rovnaké miesto započítali dvakrát; v Linuxe a na Macu ani do iných diskov pripojených vnútri priečinka. Priečinky, ktoré sa nedajú prečítať pre oprávnenia, sa spočítajú a uvedú na konci."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Vzdialený prístup a aplikácia pre Android",
+    [
+     "S aplikáciou Organizer pre Android telefón ovláda Master Organizer na tomto PC. V sekcii <strong>Vzdialený prístup</strong> zvoľte <strong>Priečinky zdieľané s telefónom</strong> (telefón vidí len tie), pole <strong>Cesta</strong> a po koľkých minútach sa sám vypne; potom <strong>Zapnúť</strong> a <strong>Spárovať telefón</strong> a naskenujte QR kód aplikáciou. QR kód platí niekoľko minút a len pre jeden telefón; povolený telefón sa odstráni tlačidlom <strong>Odvolať</strong>. Vzdialený prístup zostáva vypnutý, kým ho nezapnete.",
+     "Cesty:",
+     [
+      "<strong>domáca sieť</strong>: PC počúva len na súkromných adresách miestnej siete;",
+      "<strong>Tailscale</strong>, ak je nainštalovaný: aj mimo domova, len v súkromnej sieti Tailscale;",
+      "<strong>relay</strong>: relay, ktorý si hostujete sami (program organizer-relay, v zdrojovom kóde). PC aj telefón sa k nemu pripájajú smerom von a on odovzdáva len šifrované bajty. Projekt nemá žiadny vlastný relay."
+     ],
+     "V režime <strong>Automaticky</strong> sa skúšajú v tomto poradí. Nikdy porty otvorené do internetu, nikdy UPnP. Kanál je šifrovaný medzi koncovými bodmi (Noise) s kľúčmi vymenenými cez QR kód: ani relay nemôže prečítať, čo ním prechádza. PC odpovedá len na uzavretý zoznam požiadaviek: žiadny terminál, žiadna vzdialená plocha, žiadne súbory mimo zdieľaných priečinkov.",
+     "Z telefónu: priečinky a súbory (aj do PC a z PC, s kontrolným súčtom overeným na konci prenosu), miesto, duplikáty, Kôš s vrátením späť, stav diskov (aj USB, so smartmontools), monitor, kontroly súborov, dočasné súbory, programy, ktoré zamykajú súbor, automatizácie (spustiť, zapnúť, vypnúť), nainštalované programy (aktualizácia a odinštalovanie len tých, ktoré sa odstraňujú bez okien na PC), prehliadače, synchronizácie a zálohy už vytvorené na PC. Súbory odstránené zo zdieľaných priečinkov idú do Koša na PC; priečinok „_da_svuotare“ záloh sa z telefónu nevyprázdňuje.",
+     "Aplikácia potrebuje Android 8 alebo novší. Je to podpísaný APK stiahnutý z tejto stránky (stránka na stiahnutie, s odtlačkom certifikátu) alebo z GitHub; v Play Store nie je. Má vlastné čísla verzií. Z príkazového riadka na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Zdravie diskov",
     [
      "<strong>Rýchla kontrola</strong> sa diskov spýta, či sú v poriadku. <strong>Úplná kontrola</strong> pridá teplotu, opotrebovanie, hodiny prevádzky a chyby, a preto systém žiada o povolenie správcu. Ak je disk v ohrození, hneď skopíruj dôležité súbory inam.",
@@ -1002,6 +1072,15 @@
     "Dočasné súbory a vyrovnávacia pamäť",
     [
      "<strong>Spustiť hľadanie</strong> zváži dočasné súbory, vyrovnávaciu pamäť prehliadačov a systému a pri každej povie, čo sa stane po jej odstránení. <strong>Vyčistiť zaškrtnuté</strong> ich vymaže navždy, bez prechodu Košom. Čerstvé súbory a tie, ktoré sa používajú, zostanú; dokumenty, heslá, história a obľúbené sa nemenia."
+    ]
+   ],
+   [
+    "Prehliadače",
+    [
+     "Nájde profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox a pri každom, koľko miesta zaberajú vyrovnávacia pamäť, cookies, história, záložky a rozšírenia: stlačte <strong>Spustiť hľadanie</strong>. Pri cookies, heslách, histórii a reláciách sa zisťuje len veľkosť: nikdy sa neotvárajú a nikdy sa nemenia.",
+     "<strong>Vyčistiť vyrovnávaciu pamäť začiarknutých</strong> odstráni len súbory v priečinkoch vyrovnávacej pamäte, ktoré si prehliadač sám znova vytvorí: natrvalo, bez Koša. S otvoreným prehliadačom sa uvoľní menej (na Linuxe a na Macu sa jeho profil úplne preskočí): najprv ho zatvorte. Pre cookies a históriu <strong>Otvoriť nastavenia údajov</strong> otvorí vlastnú stránku prehliadača, ktorá ich maže.",
+     "Zvoľte profil kliknutím na jeho riadok: <strong>Exportovať záložky</strong> ich zapíše do súboru HTML v novom priečinku, na import do ľubovoľného prehliadača; <strong>Prípony</strong> ukáže zoznam rozšírení, len na čítanie. Záložky Firefox sa exportujú priamo z Firefox (Záložky, Spravovať záložky, Exportovať záložky do HTML).",
+     "<strong>Šifrovaná kópia záložiek</strong> uloží záložky, zoznam rozšírení a pár neškodných nastavení do súboru .orgsegnalibri zamknutého heslom s dĺžkou aspoň 10 znakov (Argon2id a XChaCha20-Poly1305). Nikdy heslá, cookies ani históriu. Heslo sa neukladá: ak ho zabudnete, súbor už nikto neotvorí. <strong>Otvoriť šifrovanú kópiu</strong> zapíše do nového priečinka súbor HTML na import do prehliadača a leggimi.txt; Organizer nikdy nezapisuje do profilov. Z príkazového riadka: <code>organizer browser elenco</code>."
     ]
    ],
    [

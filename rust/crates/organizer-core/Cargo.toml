@@ -29,7 +29,8 @@ tutto = [
     "media", "tmdb", "immagini", "duplicati", "confronto", "rinomina", "sposta", "osserva", "tag",
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
     "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
-    "filigrana", "scadenze", "musica", "rapporto", "sensori",
+    "filigrana", "scadenze", "musica", "rapporto", "sensori", "remoto", "browser",
+    "sincronizza", "backup",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -62,7 +63,7 @@ archivi = ["sicuro", "esterni", "x_zip", "dep:tar", "dep:flate2", "dep:bzip2", "
 media = ["sicuro", "esporta", "documenti"]
 tmdb = ["media", "rete"]
 immagini = ["sicuro", "x_immagini", "dep:webp"]
-duplicati = ["sicuro", "integrita", "x_hash", "x_immagini"]        # duplicati + foto + ebook
+duplicati = ["sicuro", "pulizia", "integrita", "x_hash", "x_immagini"]        # duplicati + foto + ebook
 confronto = ["duplicati"]
 rinomina = ["sicuro", "documenti", "x_immagini", "x_audio"]
 sposta = ["rinomina"]
@@ -95,6 +96,15 @@ scadenze = ["pulizia", "impostazioni", "spazio"]
 musica = ["tag", "raccolte", "online"]
 rapporto = ["spazio", "temporanei"]
 sensori = ["rete_pc", "smart", "dep:sysinfo", "sysinfo/disk"]
+# --- 0.22.0: il telefono controlla il PC (Remoto) e si scambiano file ---
+remoto = ["relay", "sicuro", "spazio", "duplicati", "impostazioni", "archivi", "aggiorna", "x_hash", "dep:snow", "dep:ring", "dep:qrcode", "rete_pc"]
+relay = ["dep:sha2"]                      # solo il relay (il programma organizer-relay): leggero
+# --- browser: profili, pulizia della sola cache, segnalibri, estensioni ---
+browser = ["sicuro", "spazio", "dep:sysinfo", "dep:argon2", "dep:chacha20poly1305", "dep:getrandom", "dep:zeroize"]
+# --- sincronizza: una cartella tenuta uguale in un'altra (una via, Cestino per cio' che esce) ---
+sincronizza = ["sicuro", "impostazioni", "analisi", "spazio", "archivi", "duplicati", "confronto", "browser"]
+# --- backup: versioni datate con hard link per i file invariati, rotazione nel Cestino, ripristino in una cartella nuova ---
+backup = ["sincronizza", "pianifica", "dep:sysinfo"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -128,7 +138,13 @@ lzma-rust2 = { version = "0.25", optional = true, default-features = false, feat
 ruzstd = { version = "0.9", optional = true, default-features = false, features = ["std"] }   # video: il .tar.zst di ab-av1 per Linux (Rust puro)
 sysinfo = { version = "0.40", optional = true, default-features = false, features = ["system", "network"] }   # scheda_pc e rete_pc: processore, memoria, schede di rete (MIT)
 ab_glyph = { version = "0.2", optional = true }                 # filigrana: disegna il testo con un carattere del sistema (Apache-2.0, Rust puro)
+qrcode = { version = "0.14", optional = true, default-features = false }   # remoto: il QR dell'invito (MIT/Apache-2.0, Rust puro)
+snow = { version = "0.10", optional = true, default-features = false, features = ["std", "default-resolver", "use-chacha20poly1305", "use-blake2", "use-curve25519", "use-getrandom"] }   # remoto: canale cifrato Noise IK da capo a capo (Rust puro)
 webp = { version = "0.3", optional = true, default-features = false }   # immagini: WebP con perdita (libwebp; image scrive solo senza perdita)
+argon2 = { version = "0.6", optional = true, default-features = false, features = ["alloc", "zeroize"] }   # browser: chiave della copia cifrata dei segnalibri da password (Argon2id, RustCrypto, Rust puro)
+chacha20poly1305 = { version = "0.11", optional = true, default-features = false, features = ["alloc", "zeroize"] }   # browser: cifratura della copia dei segnalibri (XChaCha20-Poly1305, gia' usato da snow)
+getrandom = { version = "0.4", optional = true, default-features = false }   # browser: sale e nonce casuali dal sistema
+zeroize = { version = "1", optional = true }                    # browser: chiave e dati in chiaro azzerati dopo l'uso
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56"
@@ -147,7 +163,7 @@ windows-sys = { version = "0.101", features = [
 [target.'cfg(unix)'.dependencies]
 libc = { version = "0.2", optional = true }                     # pacchetti_linux: geteuid; archivi: statvfs (solo Unix)
 
-[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+[target.'cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))'.dependencies]
 trash = "5"
 
 [target.'cfg(target_os = "macos")'.dependencies]

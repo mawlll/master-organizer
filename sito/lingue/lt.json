@@ -12,6 +12,9 @@
   "intro": "Master Organizer vienu kartu įdiegia programas, kurias visada naudojate, o viename lange sujungia įrankius pervadinti, ieškoti dublikatų, rūšiuoti ir valyti jūsų aplankus.",
   "scarica": "Atsisiųsti Master Organizer {v}",
   "nota": "Windows 10 ir 11, 64 bitų · {p} · vienas failas, be diegimo",
+  "nota_linux": "64 bitų Linux · {p} · AppImage, vienas failas",
+  "nota_mac": "macOS 12 ar naujesnė · Apple Silicon ir Intel",
+  "anche": "Taip pat",
   "fin_titolo": "Pervadinti",
   "fin_schede": [
    "Programos",
@@ -43,6 +46,14 @@
    [
     "Perkėlimas ir rūšiavimas",
     "Surenka visus PDF (arba epub, arba archyvus), išsibarsčiusius po poaplankius, ir išrūšiuoja į aplankus nuo A iki Ž, pagal failo tipą arba nuotraukos darymo datą."
+   ],
+   [
+    "Sinchronizuoti",
+    "Palaiko aplanką tokį patį kaip kitas viena kryptimi, Kopijavimo ir Veidrodžio režimais, su peržiūra ir konfliktais, kuriuos sprendžiate jūs. Senos versijos ir pašalinti failai keliauja į Šiukšlinę."
+   ],
+   [
+    "Atsarginė kopija su versijomis",
+    "Kelių aplankų versijos su data: vienodi failai neužima papildomos vietos, patikra kontrolinėmis sumomis, versijos pagal dieną, savaitę ir mėnesį, atkūrimas į naują aplanką."
    ],
    [
     "Valymas",
@@ -121,6 +132,10 @@
     "Kiek dabar atsisiunčiate ir išsiunčiate, su grafiku. Tinklo plokštės, maršrutizatorius, DNS, prisijungusios programos ir greičio bandymas."
    ],
    [
+    "Nuotolinė prieiga ir Android programėlė",
+    "Telefonas valdo Master Organizer kompiuteryje: failus, vietą, dublikatus, diskus, automatizavimus, atsargines kopijas. Šifruotas kanalas, susiejimas QR kodu, jokių į internetą atvirų prievadų."
+   ],
+   [
     "Diskų būklė",
     "Kiekvieno disko temperatūra, nusidėvėjimas, valandos ir klaidos, su vertinimu paprastais žodžiais, kol jis nesugedo."
    ],
@@ -131,6 +146,10 @@
    [
     "Laikinieji failai ir podėlis",
     "Kiek vietos užima laikinieji failai ir naršyklių podėliai, ir jūsų pasirinktų išvalymas."
+   ],
+   [
+    "Naršyklės",
+    "Kiek vietos užima Chrome, Edge, Brave, Opera, Vivaldi ir Firefox profiliai, tik podėlio valymas, žymelės į HTML arba į šifruotą kopiją. Slaptažodžiai ir slapukai neliečiami."
    ],
    [
     "Paleidžiamos programos",
@@ -187,10 +206,6 @@
   "sezioni": "Puslapio skyriai",
   "d_h2": "Atsisiuntimas",
   "d_sotto": "Windows sistemai dvi formos: nešiojamoji, tik .exe failas, atveriamas net iš USB laikmenos, arba diegimo programa.",
-  "d_per": {
-   "exe": "Nešiojamoji: tik .exe failas, nieko diegti nereikia.",
-   "setup": "Diegimo programa: meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia."
-  },
   "d_col": [
    "Versija",
    "Data",
@@ -207,6 +222,18 @@
    "Dydis",
    "SHA-256"
   ],
+  "m_sotto": "Tas pats langas Mac kompiuteryje. Skirtukas Programos diegia per Homebrew.",
+  "m_per": {
+   "arm": "Mac su Apple lustu (M1 ir naujesni)",
+   "intel": "Mac su Intel procesoriumi"
+  },
+  "m_req": "Reikia macOS 12 Monterey ar naujesnės. Atidarykite .dmg failą ir nutempkite Master Organizer į aplanką Programos.",
+  "m_avv_t": "Pirmą kartą paleidus macOS gali pranešti, kad negali patikrinti kūrėjo.",
+  "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“.",
+  "d_per": {
+   "exe": "Nešiojamoji: tik .exe failas, nieko diegti nereikia.",
+   "setup": "Diegimo programa: meniu Pradžia, šalinama iš Windows programų, administratoriaus teisių nereikia."
+  },
   "l_per": {
    "appimage": "AppImage: beveik bet kuri distribucija, ir senesnė",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Skirtuko Medija duomenys: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produktas naudoja TMDB API, bet TMDB jo nepatvirtino ir nesertifikavo."
   ],
   "l_vecchia": "Linux šiuo metu yra {v} versijos: skirtukas Medija bus vėliau.",
-  "nota_linux": "64 bitų Linux · {p} · AppImage, vienas failas",
-  "nota_mac": "macOS 12 ar naujesnė · Apple Silicon ir Intel",
-  "anche": "Taip pat",
-  "m_sotto": "Tas pats langas Mac kompiuteryje. Skirtukas Programos diegia per Homebrew.",
-  "m_per": {
-   "arm": "Mac su Apple lustu (M1 ir naujesni)",
-   "intel": "Mac su Intel procesoriumi"
-  },
-  "m_req": "Reikia macOS 12 Monterey ar naujesnės. Atidarykite .dmg failą ir nutempkite Master Organizer į aplanką Programos.",
-  "m_avv_t": "Pirmą kartą paleidus macOS gali pranešti, kad negali patikrinti kūrėjo.",
-  "m_avv": "Taip nutinka su programomis, kurių nepasirašė Apple. Patikrinkite, ar SHA-256 kontrolinė suma sutampa su pateikta aukščiau (Terminale: <code>shasum -a 256 {f}</code>), tada atidarykite Sistemos nustatymai, Privatumas ir sauga, ir pasirinkite „Vis tiek atidaryti“.",
   "d_github": "Arba atsisiųskite iš GitHub",
   "d_conto": "atsisiuntimų iš viso, visos versijos (skaičiuojame tik skaičių, nieko apie atsisiunčiantįjį)",
   "cap": [
@@ -259,7 +275,7 @@
    "Ką daro kiekvienas skyrius: pervadinimas, dublikatai, valymas, medija ir kita.",
    "Taisyklės, saugančios jūsų failus.",
    "Tikras langas visomis išvaizdomis.",
-   "Windows, Linux ir macOS: pasirinkite failą.",
+   "Windows, Linux, macOS ir Android: pasirinkite savo failą.",
    "Kaip paruošti ką tik įdiegtą kompiuterį.",
    "Kas keičiasi kiekvienoje versijoje.",
    "Viešas kodas ir licencija.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer yra nemokamas ir be reklamų. Jei jis jums naudingas, galite jį paremti auka kriptovaliuta.",
   "don_avv": "Siųskite tik nurodytą monetą nurodytu tinklu: neteisingas pervedimas prarandamas. Prieš patvirtindami patikrinkite adresą.",
   "don_copia": "Kopijuoti",
-  "don_copiato": "Nukopijuota"
+  "don_copiato": "Nukopijuota",
+  "a_sotto": "Telefono programėlė, valdanti Master Organizer kompiuteryje. Ji turi savo versijų numerius, kitokius nei programos.",
+  "a_per": "Pasirašytas APK, skirtas Android 8 ar naujesnei.",
+  "a_req": "APK atsisiunčiamas tik iš šios svetainės ir iš GitHub: jo nėra Play Store. Kai atidarote failą, Android paprašo leisti diegti iš nežinomų šaltinių tai programėlei, kuria jį atidarote (naršyklei ar failų tvarkyklei): leiskite tai šiam diegimui. Tada kompiuteryje, Master Organizer, įjunkite <strong>Nuotolinė prieiga</strong> ir programėle nuskaitykite QR kodą.",
+  "a_avv_t": "Prieš diegdami patikrinkite parašą.",
+  "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.22.0": [
+   "Naršyklės: Chrome, Edge, Brave, Opera, Vivaldi ir Firefox profiliai ir kiek vietos jie užima; tik podėlio valymas (slapukai, slaptažodžiai ir istorija niekada neskaitomi ir neliečiami); žymelių eksportas į HTML arba į slaptažodžiu šifruotą kopiją; plėtinių sąrašas.",
+   "Sinchronizavimas: aplankų poros, palaikomos vienodos viena kryptimi, Kopijavimo ir Veidrodžio režimais, su peržiūra ir pasirinkimu konfliktuose. Niekas neperrašoma be kelio atgal: senos versijos ir pašalinti failai keliauja į Šiukšlinę. Veidrodis sustoja, jei šaltinis tuščias, jei pašalintų per daug failų arba jei Šiukšlinė per maža.",
+   "Atsarginės kopijos: vieno ar kelių aplankų versijos su data, vienodi failai neužima papildomos vietos (hard link), patikra kontrolinėmis sumomis, laikomos versijos pagal dieną, savaitę ir mėnesį, atkūrimas visada į naują aplanką, planavimas. Senos versijos keliauja į „_da_svuotare“, kuris ištuštinamas tik jums patvirtinus.",
+   "Nuotolinė prieiga ir Android programėlė: telefonas valdo Master Organizer kompiuteryje namų tinkle, per Tailscale arba per jūsų pačių laikomą retransliatorių, šifruotu kanalu, susietu QR kodu. Aplankai ir failai, vieta, dublikatai, Šiukšlinė, diskų būklė (ir USB diskų, su smartmontools), stebėjimas, failų patikros, laikinieji failai, failą užrakinusios programos, automatizavimai, įdiegtos programos, naršyklės, sinchronizavimai ir atsarginės kopijos. APK atsisiunčiamas iš šios svetainės ir iš GitHub.",
+   "Pataisymai: winget atsakymas „jau naujausia versija“ nebėra klaida; programos pašalinimas dabar tikrai patikrinamas."
+  ],
+  "0.21.0": [
+   "Diskas: žemėlapis dabar su „pagalvėlėmis“ kaip WinDirStat, skaičiuoja vietą, kurią failai tikrai užima diske, failus su keliais vardais skaičiuoja tik kartą ir viso disko atveju rodo laisvą ir neperskaitytą vietą.",
+   "Diskų sveikata: be nereikalingų žymėjimo mygtukų nusidėvėjimas lieka tuščias, kai diskas jo nepateikia, o įspėjimas sako, kad tikrina visus diskus.",
+   "Aplanko ir jame esančių failų perkėlimo, atlikto kartu, atšaukimas dabar pavyksta iš karto; dvi programos kopijos nebetikrina terminų tuo pačiu metu."
+  ],
   "0.20.0": [
    "Planuoti: gali pats tvarkyti tikslius dublikatus (šiukšlinė, perkėlimas į aplanką arba galutinis ištrynimas) po patvirtinimo, duodamo kuriant planą.",
    "Stebėti: įjungiant paklausia, ką daryti su jau esančiais failais."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sinchronizuoti",
+    [
+     "Palaiko aplanką tokį patį kaip kitas, tik viena kryptimi: iš <strong>Šaltinis</strong> į <strong>Paskirtis</strong>. Pasirinkite du aplankus, pavadinimą ir <strong>Režimas</strong>, tada <strong>Pridėti porą</strong>: poros lieka išsaugotos ir jas galima vykdyti vėl kada tik norite.",
+     [
+      "<strong>Kopijuoti</strong> prideda naujus failus ir atnaujina pakeistus; tai, kas yra tik paskirties aplanke, lieka;",
+      "<strong>Veidrodis</strong> taip pat pašalina iš paskirties failus, kurių nebėra šaltinyje: jie keliauja į sistemos Šiukšlinę."
+     ],
+     "<strong>Lyginti</strong> rodo kiekvienam failui, kas nutiktų: naujas, pakeistas, vienodas, tik paskirtyje arba konflikte. Konfliktas yra paskirties failas, naujesnis už esantį šaltinyje: kiekvienam pasirinkite, ar jį praleisti, palikti abu (šaltinio kopija dedama šalia, kitu pavadinimu), ar naudoti šaltinio failą (paskirties failas keliauja į Šiukšlinę). Failai be pasirinkimo praleidžiami. <strong>Sinchronizuoti</strong> paprašo patvirtinimo su santrauka.",
+     "Niekas neperrašoma be kelio atgal: atnaujinto failo sena versija keliauja į Šiukšlinę, o kiekviena kopija eina per laikinąjį failą, kuris gauna tikrąjį pavadinimą tik baigus kopijuoti. Veidrodis sustoja pats, nieko nepašalinęs, jei šaltinis tuščias (pavyzdžiui, atjungtas diskas), jei be aiškaus sutikimo pašalintų per daug failų iš paskirties arba jei Šiukšlinėje nėra vietos. Tik debesyje esantys failai ir nuorodos praleidžiami ir suskaičiuojami.",
+     "Iš komandinės eilutės: <code>organizer sincronizza elenco</code> ir <code>organizer sincronizza esegui</code> (be <code>--si</code> rodo tik peržiūrą; konfliktai praleidžiami)."
+    ]
+   ],
+   [
+    "Atsarginė kopija",
+    [
+     "Nukopijuoja vieną ar kelis aplankus (<strong>Pridėti šaltinį</strong>) į <strong>Paskirtis</strong>, kaskart kaip naują versiją: aplanką, pavadintą data ir laiku. Versijos yra įprasti aplankai, kurie atsidaro ir be Master Organizer. Failas, vienodas su ankstesnės versijos failu, nekopijuojamas iš naujo: jis tampa hard link ir neužima papildomos vietos. Jei paskirties diskas jų sukurti negali (FAT, exFAT, kai kurie tinklo diskai), kiekviena versija yra pilna kopija, ir skyrius tai pasako iš anksto.",
+     "<strong>Vykdyti dabar</strong> sukuria naują versiją; nutraukta versija niekada neįskaitoma. Po kopijavimo patikra perskaito dalį failų ir palygina su iš šaltinio paimtomis kontrolinėmis sumomis; <strong>Pilna patikra</strong> perskaito juos visus. Kiekvienos atsarginės kopijos lemputė žalia, jei naujausia versija jaunesnė nei 2 dienų. <strong>Apskaičiuoti vietą</strong> parodo, kiek užima versijos ir kiek laisvos vietos yra paskirtyje.",
+     "<strong>Kiek versijų laikyti</strong>: kiek laikyti pagal dieną, savaitę ir mėnesį. Kitos neištrinamos: jos keliauja į atsarginės kopijos aplanką „_da_svuotare“, niekada į sistemos Šiukšlinę, o <strong>Ištuštinti…</strong> jas ištrina visam laikui tik po klausimo. Naujausia versija visada lieka, o valymas vyksta tik po sėkmingo vykdymo: tuščia ar perpus mažesnė versija (atjungtas šaltinio diskas, ištuštintas aplankas) neatima gerųjų.",
+     "<strong>Atkurti…</strong> grąžina versiją arba tik vieną jos poaplankį, visada į naują jūsų pasirinktą aplanką: originalai neliečiami. <strong>Planuoti…</strong> vykdo atsarginę kopiją kasdien pasirinktu laiku, per skyrių Planuoti. Iš komandinės eilutės: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Valymas",
     [
      "Randa šalintinus failus ir aplankus. Trys režimai:",
@@ -767,7 +822,7 @@
      ],
      "Kad neužpildytų atminties, iš kiekvieno aplanko atskirais elementais lieka tik 24 didžiausi failai; kiti tampa vienu pilku elementu „Mažesnių failų: N“. Aplankų dydžiai visada apima viską.",
      "Su pasirinktu elementu: <strong>Atidaryti aplanką</strong> atidaro jį failų tvarkyklėje (failui – aplanką, kuriame jis yra); <strong>Siųsti į Šiukšlinę</strong> nusiunčia failą ar visą aplanką į Šiukšlinę po klausimo, kuriame nurodytas jo dydis, ir jį galima atkurti iš Žurnalo; <strong>Ištrinti visam laikui</strong> veikia tik failams. Disko šaknies, naudotojo aplanko ir sistemos aplankų (Windows, Program Files, /usr ir panašių) iš čia ištrinti negalima. Po ištrynimo dydžiai atnaujinami iš naujo neskaitant disko.",
-     "Į nuorodas ir jungtis (junction) neinama, nes jos tą pačią vietą suskaičiuotų du kartus; Linux ir Mac – ir į kitus diskus, prijungtus aplanko viduje. Aplankai, kurių negalima perskaityti dėl teisių, suskaičiuojami ir nurodomi pabaigoje."
+     "Dydis yra vieta, kurią failas tikrai užima diske (blokais, mažiau, jei suglaudintas), o ne jo ilgis: todėl jis gali būti šiek tiek didesnis už failų sumą. Failas su keliais vardais (kietoji nuoroda) skaičiuojamas tik kartą. Žemėlapis yra su „pagalvėlėmis“: kiekvienas įdėtas aplankas iškelia keterą, o šviesa parodo ribas. Jei analizuoji visą diską, atsiranda dar du blokai: <strong>Laisva vieta</strong> ir <strong>Užimta vieta, neperskaityta</strong> (sistemos failai ir tai, ko skaitymas nemato); jų negalima ištrinti. Į nuorodas ir jungtis (junction) neinama, nes jos tą pačią vietą suskaičiuotų du kartus; Linux ir Mac – ir į kitus diskus, prijungtus aplanko viduje. Aplankai, kurių negalima perskaityti dėl teisių, suskaičiuojami ir nurodomi pabaigoje."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Nuotolinė prieiga ir Android programėlė",
+    [
+     "Su Organizer programėle, skirta Android, telefonas valdo Master Organizer šiame kompiuteryje. Skyriuje <strong>Nuotolinė prieiga</strong> pasirinkite <strong>Su telefonu bendrinami aplankai</strong> (telefonas mato tik juos), <strong>Kelias</strong> ir po kiek minučių ji išsijungia pati; tada <strong>Įjungti</strong> ir <strong>Susieti telefoną</strong>, ir programėle nuskaitykite QR kodą. QR kodas galioja kelias minutes ir tik vienam telefonui; leistas telefonas pašalinamas su <strong>Atšaukti prieigą</strong>. Nuotolinė prieiga lieka išjungta, kol jos neįjungsite.",
+     "Keliai:",
+     [
+      "<strong>namų tinklas</strong>: kompiuteris klausosi tik vietinio tinklo privačiais adresais;",
+      "<strong>Tailscale</strong>, jei įdiegta: ir ne namuose, tik privačiame Tailscale tinkle;",
+      "<strong>retransliatorius</strong>: jūsų pačių laikomas retransliatorius (programa organizer-relay, išeitiniame kode). Kompiuteris ir telefonas abu jungiasi prie jo, o jis perduoda tik šifruotus baitus. Projektas neturi savo retransliatoriaus."
+     ],
+     "Režimu <strong>Automatiškai</strong> jie bandomi šia tvarka. Niekada jokių į internetą atvirų prievadų, niekada UPnP. Kanalas šifruotas nuo galo iki galo (Noise), raktais pasikeičiama per QR kodą: net retransliatorius negali perskaityti, kas perduodama. Kompiuteris atsako tik į uždarą užklausų sąrašą: jokio terminalo, jokio nuotolinio darbalaukio, jokių failų už bendrinamų aplankų ribų.",
+     "Iš telefono: aplankai ir failai (taip pat į kompiuterį ir iš jo, perdavimo pabaigoje patikrinant kontrolinę sumą), vieta, dublikatai, Šiukšlinė su atšaukimu, diskų būklė (ir USB diskų, su smartmontools), stebėjimas, failų patikros, laikinieji failai, failą užrakinusios programos, automatizavimai (vykdyti, įjungti, išjungti), įdiegtos programos (atnaujinti ir pašalinti tik tas, kurios šalinamos be langų kompiuteryje), naršyklės, sinchronizavimai ir jau kompiuteryje sukurtos atsarginės kopijos. Iš bendrinamų aplankų pašalinti failai keliauja į kompiuterio Šiukšlinę; atsarginių kopijų aplankas „_da_svuotare“ iš telefono neištuštinamas.",
+     "Programėlei reikia Android 8 ar naujesnės. Tai pasirašytas APK, atsisiunčiamas iš šios svetainės (atsisiuntimo puslapis, su sertifikato kontroline suma) arba iš GitHub; jo nėra Play Store. Ji turi savo versijų numerius. Iš kompiuterio komandinės eilutės: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Diskų būklė",
     [
      "<strong>Greita patikra</strong> pasiteirauja diskų, ar jie sveiki. <strong>Pilna patikra</strong> prideda temperatūrą, nusidėvėjimą, valandas ir klaidas, todėl sistema paprašo administratoriaus leidimo. Jei diskui gresia pavojus, skubiai nukopijuokite svarbius failus kitur.",
@@ -1002,6 +1072,15 @@
     "Laikinieji failai ir podėlis",
     [
      "<strong>Pradėti paiešką</strong> pasveria laikinuosius failus, naršyklių ir sistemos podėlius ir kiekvienam pasako, kas nutinka jį pašalinus. <strong>Išvalyti pažymėtus</strong> ištrina juos visam laikui, neperkeldamas į Šiukšlinę. Nauji ir naudojami failai lieka; dokumentai, slaptažodžiai, istorija ir adresyno žymės neliečiami."
+    ]
+   ],
+   [
+    "Naršyklės",
+    [
+     "Suranda Chrome, Edge, Brave, Opera, Vivaldi ir Firefox profilius ir kiekvienam, kiek vietos užima podėlis, slapukai, istorija, žymelės ir plėtiniai: spauskite <strong>Pradėti paiešką</strong>. Iš slapukų, slaptažodžių, istorijos ir seansų žiūrimas tik dydis: jie niekada neatidaromi ir neliečiami.",
+     "<strong>Išvalyti pažymėtųjų podėlį</strong> pašalina tik podėlio aplankų failus, kuriuos naršyklė atkuria pati: visam laikui, neinant per Šiukšlinę. Kai naršyklė atidaryta, atlaisvinama mažiau (Linux ir Mac jos profilis visai praleidžiamas): pirma ją uždarykite. Slapukams ir istorijai <strong>Atidaryti duomenų nustatymus</strong> atidaro pačios naršyklės puslapį, kuris juos ištrina.",
+     "Pasirinkite profilį spustelėdami jo eilutę: <strong>Eksportuoti žymeles</strong> įrašo jas į HTML failą naujame aplanke, kurį galima importuoti į bet kurią naršyklę; <strong>Plėtiniai</strong> rodo sąrašą, tik skaityti. Firefox žymelės eksportuojamos pačioje Firefox (Žymelės, Tvarkyti žymeles, Eksportuoti į HTML).",
+     "<strong>Šifruota žymelių kopija</strong> įrašo žymeles, plėtinių sąrašą ir kelis nekenksmingus nustatymus į .orgsegnalibri failą, užrakintą bent 10 simbolių slaptažodžiu (Argon2id ir XChaCha20-Poly1305). Niekada slaptažodžių, slapukų ar istorijos. Slaptažodis neišsaugomas: jei jį pamiršite, niekas nebegalės atidaryti failo. <strong>Atidaryti šifruotą kopiją</strong> įrašo į naują aplanką HTML failą, kurį galima importuoti į naršyklę, ir leggimi.txt; Organizer niekada nerašo į profilius. Iš komandinės eilutės: <code>organizer browser elenco</code>."
     ]
    ],
    [

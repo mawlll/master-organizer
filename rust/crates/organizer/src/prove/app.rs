@@ -94,6 +94,8 @@ fn test_finestra_e_schede() {
             "Rinomina",
             "Duplicati",
             "Sposta e smista",
+            "Sincronizza",
+            "Backup",
             "Pulizia",
             "Integrità",
             "Impronte",
@@ -119,10 +121,12 @@ fn test_finestra_e_schede() {
             "Rapporto mensile",
             "Scheda del PC",
             "Rete",
+            "Remoto",
             "Monitor hardware",
             "Salute dei dischi",
             "Programmi all'avvio",
             "Temporanei e cache",
+            "Browser",
             "File bloccati",
             "Trasloco PC",
             "Sposta programmi",
@@ -144,7 +148,7 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 42);
+    assert_eq!(app.menu.chiavi().len(), 46);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");

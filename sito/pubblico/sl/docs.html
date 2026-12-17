@@ -202,7 +202,7 @@
       <ul><li><strong>Mape</strong>: drevo od najtežje mape, z deležem v mapi zgoraj, velikostjo in številom datotek. Trikotnik odpre in zapre, dvojni klik prikaže mapo na zemljevidu;</li><li><strong>Končnice</strong>: koliko tehta vsaka vrsta datotek, z isto barvo kot na zemljevidu;</li><li><strong>Največje datoteke</strong>: 1000 največjih datotek celotne analize.</li></ul>
       <p>Da se pomnilnik ne napolni, od vsake mape ostane kot samostojnih elementov le 24 največjih datotek; ostale postanejo en sam element, „Manjše datoteke: N“, v sivi barvi. Velikosti map vedno štejejo vse.</p>
       <p>Z izbranim elementom: <strong>Odpri mapo</strong> jo odpre v upravitelju datotek (za datoteko mapo, ki jo vsebuje); <strong>Pošlji v Koš</strong> pošlje v Koš datoteko ali celo mapo, po vprašanju, ki pove, koliko tehta, in se obnovi iz Dnevnika; <strong>Izbriši za vedno</strong> velja le za datoteke. Korena diska, uporabniške mape in sistemskih map (Windows, Program Files, /usr in podobne) od tu ni mogoče izbrisati. Po brisanju se velikosti posodobijo brez ponovnega branja diska.</p>
-      <p>V simbolne povezave in stičišča (junctions) ne vstopa, ker bi isti prostor štela dvakrat; v Linuxu in na Macu tudi ne v druge diske, priklopljene znotraj mape. Mape, ki jih zaradi dovoljenj ni mogoče prebrati, se preštejejo in navedejo na koncu.</p>
+      <p>Velikost je prostor, ki ga datoteka res zaseda na disku (v blokih, manj, če je stisnjena), ne njena dolžina: zato je lahko malo večja od vsote datotek. Datoteka z več imeni (trda povezava) se šteje samo enkrat. Zemljevid je z »blazinami«: vsaka gnezdena mapa dvigne greben, svetloba pa pokaže meje. Če analiziraš cel disk, se pojavita še dva bloka: <strong>Prosti prostor</strong> in <strong>Zasedeni prostor, neprebran</strong> (sistemske datoteke in stvari, ki jih branje ne vidi); ni ju mogoče izbrisati. V simbolne povezave in stičišča (junctions) ne vstopa, ker bi isti prostor štela dvakrat; v Linuxu in na Macu tudi ne v druge diske, priklopljene znotraj mape. Mape, ki jih zaradi dovoljenj ni mogoče prebrati, se preštejejo in navedejo na koncu.</p>
       <h2 id="s15">Analiza</h2>
       <p>Pokaže, kaj zaseda prostor v mapi: za vsako končnico, koliko je datotek in koliko tehtajo, od najtežje naprej, nato pa 50 največjih datotek. Pritisnite <strong>Začni iskanje</strong>. Je samo za branje: ne dotakne se nobene datoteke.</p>
       <p><strong>Izvozi CSV</strong> shrani rezultat v datoteko CSV (predlagano ime analysis_LLLLMMDD.csv), ki jo odprete s preglednico.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
+  <div class="giro">Master Organizer 0.21.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
     <p>Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.</p>
     <p><a href="/sl/docs.html">Dokumentacija</a> · <a href="/sl/privacy.html">Zasebnost in piškotki</a> · <a href="/sl/legal.html">Pravno obvestilo</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -12,6 +12,9 @@
   "intro": "O Master Organizer instala de uma vez as aplicações que usa sempre e reúne numa só janela as ferramentas para mudar nomes, encontrar duplicados, ordenar e limpar as suas pastas.",
   "scarica": "Transferir o Master Organizer {v}",
   "nota": "Windows 10 e 11, 64 bits · {p} · um único ficheiro, sem instalação",
+  "nota_linux": "Linux de 64 bits · {p} · AppImage, um único ficheiro",
+  "nota_mac": "macOS 12 ou posterior · Apple Silicon e Intel",
+  "anche": "Também para",
   "fin_titolo": "Mudar o nome",
   "fin_schede": [
    "Programas",
@@ -43,6 +46,14 @@
    [
     "Mover e ordenar",
     "Reúna todos os PDF (ou epub, ou arquivos) espalhados por subpastas, ordene-os em pastas de A a Z, por tipo de ficheiro ou pela data em que uma fotografia foi tirada."
+   ],
+   [
+    "Sincronizar",
+    "Mantém uma pasta igual a outra num só sentido, nos modos Cópia e Espelho, com pré-visualização e conflitos que decide você. As versões antigas e os ficheiros removidos vão para a Reciclagem."
+   ],
+   [
+    "Cópia de segurança com versões",
+    "Versões datadas de várias pastas: os ficheiros idênticos não ocupam espaço extra, verificação com impressões digitais, versões por dia, semana e mês, restauro numa pasta nova."
    ],
    [
     "Limpeza",
@@ -121,6 +132,10 @@
     "Quanto transfere e envia agora, com gráfico. Placas de rede, router, DNS, programas ligados e teste de velocidade."
    ],
    [
+    "Remoto e aplicação Android",
+    "O telemóvel controla o Master Organizer no PC: ficheiros, espaço, duplicados, discos, automatizações, cópias de segurança. Canal cifrado, emparelhamento com código QR, nenhuma porta aberta para a internet."
+   ],
+   [
     "Saúde dos discos",
     "Temperatura, desgaste, horas e erros de cada disco, com um veredicto em palavras simples antes de avariar."
    ],
@@ -131,6 +146,10 @@
    [
     "Temporários e caches",
     "Quanto ocupam os ficheiros temporários e as caches dos navegadores, e a limpeza dos que escolher."
+   ],
+   [
+    "Navegadores",
+    "Quanto espaço ocupam os perfis do Chrome, Edge, Brave, Opera, Vivaldi e Firefox, limpeza só da cache, marcadores para HTML ou para uma cópia cifrada. As palavras-passe e os cookies não são tocados."
    ],
    [
     "Programas no arranque",
@@ -187,10 +206,6 @@
   "sezioni": "Secções da página",
   "d_h2": "Transferência",
   "d_sotto": "Duas formas para Windows: a portátil, só o ficheiro .exe para abrir, até a partir de uma pen USB, ou o instalador.",
-  "d_per": {
-   "exe": "Portátil: só o ficheiro .exe, nada para instalar.",
-   "setup": "Instalador: menu Iniciar, remove-se nas aplicações do Windows, sem permissões de administrador."
-  },
   "d_col": [
    "Versão",
    "Data",
@@ -207,6 +222,18 @@
    "Tamanho",
    "SHA-256"
   ],
+  "m_sotto": "A mesma janela num Mac. O separador Programas instala com o Homebrew.",
+  "m_per": {
+   "arm": "Mac com chip da Apple (M1 e posteriores)",
+   "intel": "Mac com processador Intel"
+  },
+  "m_req": "Requer o macOS 12 Monterey ou posterior. Abra o ficheiro .dmg e arraste o Master Organizer para a pasta Aplicações.",
+  "m_avv_t": "Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.",
+  "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma».",
+  "d_per": {
+   "exe": "Portátil: só o ficheiro .exe, nada para instalar.",
+   "setup": "Instalador: menu Iniciar, remove-se nas aplicações do Windows, sem permissões de administrador."
+  },
   "l_per": {
    "appimage": "AppImage: quase todas as distribuições, mesmo antigas",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Dados do separador Multimédia: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Este produto usa a API do TMDB, mas não é apoiado nem certificado pelo TMDB."
   ],
   "l_vecchia": "O Linux está atualmente na versão {v}: o separador Multimédia seguirá.",
-  "nota_linux": "Linux de 64 bits · {p} · AppImage, um único ficheiro",
-  "nota_mac": "macOS 12 ou posterior · Apple Silicon e Intel",
-  "anche": "Também para",
-  "m_sotto": "A mesma janela num Mac. O separador Programas instala com o Homebrew.",
-  "m_per": {
-   "arm": "Mac com chip da Apple (M1 e posteriores)",
-   "intel": "Mac com processador Intel"
-  },
-  "m_req": "Requer o macOS 12 Monterey ou posterior. Abra o ficheiro .dmg e arraste o Master Organizer para a pasta Aplicações.",
-  "m_avv_t": "Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.",
-  "m_avv": "Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 {f}</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma».",
   "d_github": "Em alternativa: descarregar do GitHub",
   "d_conto": "transferências no total, todas as versões (contamos só o número, nada sobre quem transfere)",
   "cap": [
@@ -259,7 +275,7 @@
    "O que faz cada secção: mudar nomes, duplicados, limpeza, multimédia e mais.",
    "As regras que protegem os seus ficheiros.",
    "A janela verdadeira, em todos os aspetos.",
-   "Windows, Linux e macOS: escolha o ficheiro.",
+   "Windows, Linux, macOS e Android: escolha o seu ficheiro.",
    "Como preparar um PC acabado de instalar.",
    "O que muda em cada versão.",
    "Código público e licença.",
@@ -313,9 +329,26 @@
   "don_sotto": "O Master Organizer é gratuito e sem publicidade. Se lhe for útil, pode apoiá-lo com um donativo em criptomoeda.",
   "don_avv": "Envie apenas a moeda indicada, pela rede indicada: um envio errado perde-se. Verifique o endereço antes de confirmar.",
   "don_copia": "Copiar",
-  "don_copiato": "Copiado"
+  "don_copiato": "Copiado",
+  "a_sotto": "A aplicação para telemóvel que controla o Master Organizer no PC. Tem os seus próprios números de versão, diferentes dos do programa.",
+  "a_per": "APK assinado, para Android 8 ou posterior.",
+  "a_req": "O APK só se transfere deste site e do GitHub: não está na Play Store. Ao abrir o ficheiro, o Android pede-lhe que permita instalações de fontes desconhecidas para a aplicação com que o abre (o navegador ou o gestor de ficheiros): permita-o para esta instalação. Depois, no Master Organizer no PC, ligue <strong>Remoto</strong> e leia o código QR com a aplicação.",
+  "a_avv_t": "Antes de instalar, verifique a assinatura.",
+  "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
  },
  "novita": {
+  "0.22.0": [
+   "Navegadores: os perfis do Chrome, Edge, Brave, Opera, Vivaldi e Firefox com o espaço que ocupam; limpeza só da cache (cookies, palavras-passe e histórico nunca são lidos nem tocados); marcadores exportados para HTML ou para uma cópia cifrada com palavra-passe; lista das extensões.",
+   "Sincronizar: pares de pastas mantidas iguais num só sentido, nos modos Cópia e Espelho, com pré-visualização e escolha nos conflitos. Nada é substituído sem volta atrás: as versões antigas e os ficheiros removidos vão para a Reciclagem. O Espelho para se a origem estiver vazia, se fosse remover demasiados ficheiros ou se a Reciclagem não for grande o suficiente.",
+   "Cópia de segurança: versões datadas de uma ou mais pastas, com os ficheiros idênticos sem ocupar espaço extra (ligações físicas), verificação com impressões digitais, versões a manter por dia, semana e mês, restauro sempre numa pasta nova, e agendamento. As versões antigas vão para «_da_svuotare», que só é esvaziada quando confirmar.",
+   "Remoto e aplicação Android: o telemóvel controla o Master Organizer no PC, na rede de casa, através do Tailscale ou através de um retransmissor alojado por si, por um canal cifrado emparelhado com código QR. Pastas e ficheiros, espaço, duplicados, Reciclagem, saúde dos discos (também discos USB, com smartmontools), monitor, verificação de ficheiros, ficheiros temporários, programas que bloqueiam um ficheiro, automatizações, programas instalados, navegadores, sincronizações e cópias de segurança. O APK transfere-se deste site e do GitHub.",
+   "Correções: o winget responder «já está atualizado» deixou de ser um erro; a desinstalação de um programa é agora verificada a sério."
+  ],
+  "0.21.0": [
+   "Disco: o mapa agora é de almofadas como no WinDirStat, conta o espaço que os ficheiros ocupam de facto no disco, conta uma só vez os ficheiros com vários nomes e, num disco inteiro, mostra o espaço livre e o não lido.",
+   "Saúde dos discos: sem os botões de marcar que não eram precisos, o desgaste fica vazio quando o disco não o indica e o aviso diz que verifica todos os discos.",
+   "Anular a mudança de uma pasta e dos ficheiros lá dentro, feitas juntas, agora resulta de uma vez; duas cópias do programa já não fazem a ronda dos prazos ao mesmo tempo."
+  ],
   "0.20.0": [
    "Agendar: pode atuar sozinho sobre os duplicados exatos (Reciclagem, mover para uma pasta ou eliminar definitivamente), após a confirmação dada ao criar o agendamento.",
    "Observar: ao ligar, pergunta o que fazer com os ficheiros já presentes."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sincronizar",
+    [
+     "Mantém uma pasta igual a outra, num só sentido: da <strong>Origem</strong> para o <strong>Destino</strong>. Escolha as duas pastas, um nome e o <strong>Modo</strong>, depois <strong>Adicionar o par</strong>: os pares ficam guardados e podem ser executados de novo quando quiser.",
+     [
+      "<strong>Cópia</strong> adiciona os ficheiros novos e atualiza os alterados; o que só existe no destino fica;",
+      "<strong>Espelho</strong> também remove do destino os ficheiros que já não estão na origem: vão para a Reciclagem do sistema."
+     ],
+     "<strong>Comparar</strong> mostra para cada ficheiro o que aconteceria: novo, alterado, idêntico, só no destino ou em conflito. Um conflito é um ficheiro no destino mais recente do que o da origem: para cada um escolha se o salta, se mantém ambos (a cópia da origem fica ao lado, com outro nome) ou se usa o da origem (o do destino vai para a Reciclagem). Os que não têm escolha são saltados. <strong>Sincronizar</strong> pede confirmação com um resumo.",
+     "Nada é substituído sem volta atrás: a versão antiga de um ficheiro atualizado vai para a Reciclagem, e cada cópia passa por um ficheiro temporário que só recebe o nome verdadeiro quando a cópia está completa. O Espelho para sozinho, sem remover nada, se a origem estiver vazia (por exemplo um disco desligado), se fosse remover demasiados ficheiros do destino sem um sim explícito, ou se a Reciclagem não tiver espaço. Os ficheiros que estão só na nuvem e as ligações são saltados e contados.",
+     "Na linha de comandos: <code>organizer sincronizza elenco</code> e <code>organizer sincronizza esegui</code> (sem <code>--si</code> mostra só a pré-visualização; os conflitos são saltados)."
+    ]
+   ],
+   [
+    "Cópia de segurança",
+    [
+     "Copia uma ou mais pastas (<strong>Adicionar a origem</strong>) para um <strong>Destino</strong>, de cada vez como uma versão nova: uma pasta com a data e a hora no nome. As versões são pastas normais que se abrem mesmo sem o Master Organizer. Um ficheiro idêntico ao da versão anterior não é copiado de novo: torna-se uma ligação física e não ocupa espaço extra. Se o disco de destino não as conseguir criar (FAT, exFAT, algumas unidades de rede), cada versão é uma cópia completa, e a secção avisa antes.",
+     "<strong>Executar agora</strong> cria uma versão nova; uma versão interrompida nunca conta. Depois da cópia, uma verificação volta a ler uma amostra dos ficheiros e compara-a com as impressões digitais tiradas da origem; <strong>Verificação completa</strong> volta a lê-los todos. A luz de cada cópia de segurança fica verde se a última versão tiver menos de 2 dias. <strong>Calcular o espaço</strong> diz quanto ocupam as versões e quanto está livre no destino.",
+     "<strong>Versões a manter</strong>: quantas manter por dia, semana e mês. As outras não são apagadas: vão para a pasta «_da_svuotare» da cópia de segurança, nunca para a Reciclagem do sistema, e <strong>Esvaziar…</strong> elimina-as definitivamente só depois de uma pergunta. A versão mais recente fica sempre, e a limpeza só acontece depois de uma execução bem-sucedida: uma versão vazia ou a meio (disco de origem desligado, pasta esvaziada) não leva as boas.",
+     "<strong>Restaurar…</strong> repõe uma versão, ou só uma das suas subpastas, sempre numa pasta nova à sua escolha: os originais não são tocados. <strong>Agendar…</strong> executa a cópia de segurança todos os dias à hora escolhida, através da secção Agendar. Na linha de comandos: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Limpeza",
     [
      "Encontra ficheiros e pastas a retirar. Três modos:",
@@ -767,7 +822,7 @@
      ],
      "Para não encher a memória, de cada pasta só os 24 ficheiros maiores ficam como itens à parte; os outros tornam-se um único item, «N ficheiros mais pequenos», a cinzento. Os tamanhos das pastas contam sempre tudo.",
      "Com o item escolhido: <strong>Abrir a pasta</strong> abre-a no gestor de ficheiros (para um ficheiro, a pasta que o contém); <strong>Enviar para a Reciclagem</strong> envia para a Reciclagem o ficheiro ou a pasta inteira, depois de uma pergunta que diz quanto pesa, e recupera-se a partir do Registo; <strong>Eliminar para sempre</strong> vale só para os ficheiros. A raiz de um disco, a pasta do utilizador e as do sistema (Windows, Programas, /usr e semelhantes) não se apagam daqui. Depois de uma eliminação os tamanhos atualizam-se sem voltar a ler o disco.",
-     "Não se entra nos atalhos nem nas junções, que fariam contar duas vezes o mesmo espaço; no Linux e no Mac também não noutros discos montados dentro da pasta. As pastas que não se podem ler por causa das permissões são contadas e indicadas no fim."
+     "O peso é o espaço que o ficheiro ocupa de facto no disco (por blocos, menos se estiver comprimido), não o seu comprimento: por isso pode ser um pouco maior do que a soma dos ficheiros. Um ficheiro com vários nomes (ligação física) conta-se uma só vez. O mapa é de «almofadas»: cada pasta aninhada levanta uma crista e a luz mostra os limites. Se analisar um disco inteiro aparecem mais dois blocos: <strong>Espaço livre</strong> e <strong>Espaço ocupado, não lido</strong> (ficheiros do sistema e coisas que a leitura não vê); não se podem apagar. Não se entra nos atalhos nem nas junções, que fariam contar duas vezes o mesmo espaço; no Linux e no Mac também não noutros discos montados dentro da pasta. As pastas que não se podem ler por causa das permissões são contadas e indicadas no fim."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Remoto e aplicação Android",
+    [
+     "Com a aplicação Organizer para Android, o telemóvel controla o Master Organizer neste PC. Na secção <strong>Remoto</strong> escolha as <strong>Pastas partilhadas com o telemóvel</strong> (o telemóvel só vê essas), a <strong>Via</strong> e ao fim de quantos minutos se desliga sozinho; depois <strong>Ligar</strong> e <strong>Emparelhar um telemóvel</strong>, e leia o código QR com a aplicação. O código QR vale alguns minutos e para um só telemóvel; um telemóvel autorizado remove-se com <strong>Revogar</strong>. O acesso remoto fica desligado até o ligar.",
+     "As vias:",
+     [
+      "<strong>rede de casa</strong>: o PC só escuta nos endereços privados da rede local;",
+      "<strong>Tailscale</strong>, se estiver instalado: também fora de casa, só na rede privada do Tailscale;",
+      "<strong>retransmissor</strong>: um retransmissor alojado por si (o programa organizer-relay, no código-fonte). O PC e o telemóvel ligam-se ambos para fora até ele, e ele só passa bytes cifrados. O projeto não tem um retransmissor próprio."
+     ],
+     "Em <strong>Automático</strong> são tentadas por esta ordem. Nunca portas abertas para a internet, nunca UPnP. O canal é cifrado ponta a ponta (Noise) com as chaves trocadas através do código QR: nem o retransmissor consegue ler o que passa. O PC só responde a uma lista fechada de pedidos: nada de terminal, nada de ambiente de trabalho remoto, nada de ficheiros fora das pastas partilhadas.",
+     "A partir do telemóvel: pastas e ficheiros (também para e a partir do PC, com a impressão digital verificada no fim da transferência), espaço, duplicados, Reciclagem com anular, saúde dos discos (também discos USB, com smartmontools), monitor, verificação de ficheiros, ficheiros temporários, programas que bloqueiam um ficheiro, automatizações (executar, ligar, desligar), programas instalados (atualizar e desinstalar só os que se removem sem janelas no PC), navegadores, sincronizações e cópias de segurança já criadas no PC. Os ficheiros removidos das pastas partilhadas vão para a Reciclagem do PC; a pasta «_da_svuotare» das cópias de segurança não se esvazia a partir do telemóvel.",
+     "A aplicação precisa do Android 8 ou posterior. É um APK assinado transferido deste site (página de transferência, com a impressão digital do certificado) ou do GitHub; não está na Play Store. Tem os seus próprios números de versão. Na linha de comandos do PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Saúde dos discos",
     [
      "<strong>Verificação rápida</strong> pergunta aos discos se estão bem. <strong>Verificação completa</strong> acrescenta temperatura, desgaste, horas e erros, e por isso o sistema pede a permissão do administrador. Se um disco estiver em perigo, copie já para outro lado os ficheiros importantes.",
@@ -1002,6 +1072,15 @@
     "Temporários e caches",
     [
      "<strong>Iniciar pesquisa</strong> pesa os ficheiros temporários, as caches dos navegadores e as do sistema, e de cada uma diz o que acontece ao retirá-la. <strong>Limpar os assinalados</strong> apaga-os para sempre, sem passar pela Reciclagem. Os ficheiros recentes e os que estão em uso ficam; documentos, palavras-passe, histórico e favoritos não são tocados."
+    ]
+   ],
+   [
+    "Navegadores",
+    [
+     "Encontra os perfis do Chrome, Edge, Brave, Opera, Vivaldi e Firefox e, para cada um, quanto espaço ocupam cache, cookies, histórico, marcadores e extensões: carregue em <strong>Iniciar pesquisa</strong>. De cookies, palavras-passe, histórico e sessões só se olha para o tamanho: nunca são abertos nem tocados.",
+     "<strong>Limpar a cache dos marcados</strong> remove só os ficheiros das pastas de cache, que o navegador reconstrói sozinho: definitivamente, sem passar pela Reciclagem. Com o navegador aberto liberta-se menos (no Linux e no Mac o seu perfil é saltado por completo): feche-o antes. Para cookies e histórico, <strong>Abrir definições de dados</strong> abre a página do próprio navegador que os apaga.",
+     "Escolha um perfil com um clique na sua linha: <strong>Exportar marcadores</strong> escreve-os num ficheiro HTML numa pasta nova, para importar em qualquer navegador; <strong>Extensões</strong> mostra a lista, só para leitura. Os marcadores do Firefox exportam-se a partir do próprio Firefox (Marcadores, Gerir marcadores, Exportar marcadores para HTML).",
+     "<strong>Cópia cifrada dos marcadores</strong> guarda os marcadores, a lista de extensões e algumas definições inofensivas num ficheiro .orgsegnalibri protegido com uma palavra-passe de pelo menos 10 caracteres (Argon2id e XChaCha20-Poly1305). Nunca palavras-passe, cookies ou histórico. A palavra-passe não é guardada: se a esquecer, ninguém consegue voltar a abrir o ficheiro. <strong>Abrir uma cópia cifrada</strong> escreve numa pasta nova o ficheiro HTML para importar no navegador e um leggimi.txt; o Organizer nunca escreve dentro dos perfis. Na linha de comandos: <code>organizer browser elenco</code>."
     ]
    ],
    [

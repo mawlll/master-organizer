@@ -38,6 +38,10 @@ pub struct Scheda {
 pub struct Strada {
     pub gateway: Vec<String>,
     pub dns: Vec<String>,
+    /// gli indirizzi della scheda (solo Windows: servono per le schede che sysinfo non elenca)
+    pub indirizzi: Vec<String>,
+    /// accesa (solo Windows)
+    pub su: bool,
 }
 
 fn loopback(nome: &str) -> bool {
@@ -75,6 +79,20 @@ pub fn schede() -> Vec<Scheda> {
             }
         })
         .collect();
+    // le schede virtuali senza indirizzo hardware (Tailscale, WireGuard) sysinfo non le elenca su
+    // Windows: si prendono da GetAdaptersAddresses, se sono accese e hanno indirizzi
+    for (nome, s) in &strade {
+        if s.su && !s.indirizzi.is_empty() && !loopback(nome) && !out.iter().any(|x| &x.nome == nome) {
+            out.push(Scheda {
+                nome: nome.clone(),
+                attiva: true,
+                indirizzi: s.indirizzi.clone(),
+                gateway: s.gateway.clone(),
+                dns: s.dns.clone(),
+                ..Default::default()
+            });
+        }
+    }
     out.sort_by_key(|s| (!s.attiva, s.gateway.is_empty(), s.nome.to_lowercase()));
     out
 }
@@ -121,6 +139,15 @@ fn strade() -> BTreeMap<String, Strada> {
                 s.dns.extend(unsafe { indirizzo(&x.Address) }.filter(|i| !i.starts_with("fec0:")));
                 d = x.Next;
             }
+            let mut u = v.FirstUnicastAddress;
+            // SAFETY: come sopra
+            while let Some(x) = unsafe { u.as_ref() } {
+                // SAFETY: indirizzo del blocco. Niente fe80:: (valgono solo sul cavo)
+                s.indirizzi.extend(unsafe { indirizzo(&x.Address) }.filter(|i| !i.starts_with("fe80:")));
+                u = x.Next;
+            }
+            // IfOperStatusUp = 1
+            s.su = v.OperStatus == 1;
             // SAFETY: nome terminato da zero scritto da Windows
             out.insert(unsafe { largo(v.FriendlyName) }, s);
             a = v.Next;
@@ -236,7 +263,7 @@ fn analizza_mac(rotta: &str, scutil: &str) -> BTreeMap<String, Strada> {
             dns.push(v);
         }
     }
-    BTreeMap::from([(scheda, Strada { gateway: vec![gateway], dns })])
+    BTreeMap::from([(scheda, Strada { gateway: vec![gateway], dns, ..Default::default() })])
 }
 
 // --- quanto passa adesso -------------------------------------------------------------------------
@@ -412,7 +439,7 @@ mod prove {
             "   route to: default\n    gateway: 192.0.2.1\n  interface: en0\n",
             "  nameserver[0] : 192.0.2.53\n  nameserver[1] : 1.1.1.1\nresolver #2\n  nameserver[0] : 1.1.1.1\n",
         );
-        let atteso = Strada { gateway: vec!["192.0.2.1".into()], dns: vec!["192.0.2.53".into(), "1.1.1.1".into()] };
+        let atteso = Strada { gateway: vec!["192.0.2.1".into()], dns: vec!["192.0.2.53".into(), "1.1.1.1".into()], ..Default::default() };
         assert_eq!(m["en0"], atteso);
         assert!(analizza_mac("", "").is_empty());
     }

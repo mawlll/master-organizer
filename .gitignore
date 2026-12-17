@@ -26,3 +26,8 @@ rust/t/
 **/target/
 **/target-*/
 rust/lingue/_delta*.json
+# app Android: costruzione e uscita
+rust/android/app/build/
+rust/android/.gradle/
+rust/android/app/src/main/jniLibs/
+rust/android/uscita/

@@ -12,6 +12,9 @@
   "intro": "Master Organizer installe d'un coup les applications que vous utilisez toujours, et réunit dans une seule fenêtre les outils pour renommer, trouver les doublons, trier et nettoyer vos dossiers.",
   "scarica": "Télécharger Master Organizer {v}",
   "nota": "Windows 10 et 11, 64 bits · {p} · un seul fichier, sans installation",
+  "nota_linux": "Linux 64 bits · {p} · AppImage, un seul fichier",
+  "nota_mac": "macOS 12 ou ultérieur · Apple Silicon et Intel",
+  "anche": "Aussi pour",
   "fin_titolo": "Renommer",
   "fin_schede": [
    "Programmes",
@@ -43,6 +46,14 @@
    [
     "Déplacer et trier",
     "Rassemblez tous les PDF (ou epub, ou archives) éparpillés dans les sous-dossiers, triez-les dans des dossiers de A à Z, par type de fichier ou par date de prise de vue d'une photo."
+   ],
+   [
+    "Synchroniser",
+    "Garde un dossier identique à un autre dans un seul sens, en modes Copie et Miroir, avec un aperçu et des conflits que vous décidez. Les anciennes versions et les fichiers retirés vont dans la Corbeille."
+   ],
+   [
+    "Sauvegarde avec versions",
+    "Versions datées de plusieurs dossiers : les fichiers identiques ne prennent pas de place en plus, vérification par empreintes, versions par jour, semaine et mois, restauration dans un nouveau dossier."
    ],
    [
     "Nettoyage",
@@ -121,6 +132,10 @@
     "Ce que vous téléchargez et envoyez en ce moment, avec le graphique. Cartes réseau, routeur, DNS, programmes connectés et test de débit."
    ],
    [
+    "À distance et application Android",
+    "Le téléphone pilote Master Organizer sur le PC : fichiers, espace, doublons, disques, automatisations, sauvegardes. Canal chiffré, association par code QR, aucun port ouvert vers internet."
+   ],
+   [
     "Santé des disques",
     "Température, usure, heures et erreurs de chaque disque, avec un verdict en termes simples avant qu'il ne lâche."
    ],
@@ -131,6 +146,10 @@
    [
     "Temporaires et caches",
     "Quelle place occupent les fichiers temporaires et les caches des navigateurs, et le nettoyage de ceux que vous choisissez."
+   ],
+   [
+    "Navigateurs",
+    "La place que prennent les profils de Chrome, Edge, Brave, Opera, Vivaldi et Firefox, nettoyage du cache uniquement, favoris en HTML ou en copie chiffrée. Les mots de passe et les cookies ne sont pas touchés."
    ],
    [
     "Programmes au démarrage",
@@ -187,10 +206,6 @@
   "sezioni": "Sections de la page",
   "d_h2": "Téléchargement",
   "d_sotto": "Deux formes pour Windows : la version portable, juste le fichier .exe à ouvrir, même depuis une clé USB, ou le programme d'installation.",
-  "d_per": {
-   "exe": "Portable : juste le fichier .exe, rien à installer.",
-   "setup": "Programme d'installation : menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur."
-  },
   "d_col": [
    "Version",
    "Date",
@@ -207,6 +222,18 @@
    "Taille",
    "SHA-256"
   ],
+  "m_sotto": "La même fenêtre sur un Mac. L'onglet Programmes installe avec Homebrew.",
+  "m_per": {
+   "arm": "Mac avec puce Apple (M1 et ultérieurs)",
+   "intel": "Mac avec processeur Intel"
+  },
+  "m_req": "Nécessite macOS 12 Monterey ou ultérieur. Ouvrez le fichier .dmg et faites glisser Master Organizer dans le dossier Applications.",
+  "m_avv_t": "Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur.",
+  "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même ».",
+  "d_per": {
+   "exe": "Portable : juste le fichier .exe, rien à installer.",
+   "setup": "Programme d'installation : menu Démarrer, désinstallation depuis les applications de Windows, sans droits d'administrateur."
+  },
   "l_per": {
    "appimage": "AppImage : presque toute distribution, même ancienne",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Données de l'onglet Médias : TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ce produit utilise l'API de TMDB mais n'est ni approuvé ni certifié par TMDB."
   ],
   "l_vecchia": "Linux est actuellement à la version {v} : l'onglet Médias suivra.",
-  "nota_linux": "Linux 64 bits · {p} · AppImage, un seul fichier",
-  "nota_mac": "macOS 12 ou ultérieur · Apple Silicon et Intel",
-  "anche": "Aussi pour",
-  "m_sotto": "La même fenêtre sur un Mac. L'onglet Programmes installe avec Homebrew.",
-  "m_per": {
-   "arm": "Mac avec puce Apple (M1 et ultérieurs)",
-   "intel": "Mac avec processeur Intel"
-  },
-  "m_req": "Nécessite macOS 12 Monterey ou ultérieur. Ouvrez le fichier .dmg et faites glisser Master Organizer dans le dossier Applications.",
-  "m_avv_t": "Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur.",
-  "m_avv": "Cela arrive avec les applications non signées par Apple. Vérifiez que l'empreinte SHA-256 correspond à celle indiquée ci-dessus (dans le Terminal : <code>shasum -a 256 {f}</code>), puis ouvrez Réglages Système, Confidentialité et sécurité, et choisissez « Ouvrir quand même ».",
   "d_github": "Sinon : télécharger depuis GitHub",
   "d_conto": "téléchargements au total, toutes versions (nous ne comptons que le nombre, rien sur la personne)",
   "cap": [
@@ -259,7 +275,7 @@
    "Ce que fait chaque section : renommage, doublons, nettoyage, médias et plus.",
    "Les règles qui protègent vos fichiers.",
    "La vraie fenêtre, dans toutes ses apparences.",
-   "Windows, Linux et macOS : choisissez votre fichier.",
+   "Windows, Linux, macOS et Android : choisissez votre fichier.",
    "Préparer un PC fraîchement installé.",
    "Ce qui change à chaque version.",
    "Code public et licence.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer est gratuit et sans publicité. S'il vous est utile, vous pouvez le soutenir par un don en cryptomonnaie.",
   "don_avv": "Envoyez uniquement la monnaie indiquée, sur le réseau indiqué : un envoi erroné est perdu. Vérifiez l'adresse avant de confirmer.",
   "don_copia": "Copier",
-  "don_copiato": "Copiée"
+  "don_copiato": "Copiée",
+  "a_sotto": "L'application pour téléphone qui pilote Master Organizer sur le PC. Elle a ses propres numéros de version, différents de ceux du programme.",
+  "a_per": "APK signé, pour Android 8 ou plus récent.",
+  "a_req": "L'APK se télécharge uniquement sur ce site et sur GitHub : il n'est pas sur le Play Store. Quand vous ouvrez le fichier, Android vous demande d'autoriser les installations de sources inconnues pour l'application avec laquelle vous l'ouvrez (le navigateur ou le gestionnaire de fichiers) : autorisez-les pour cette installation. Ensuite, dans Master Organizer sur le PC, activez <strong>À distance</strong> et scannez le code QR avec l'application.",
+  "a_avv_t": "Avant d'installer, vérifiez la signature.",
+  "a_avv": "L'empreinte SHA-256 du certificat avec lequel l'APK est signé est <code class=\"impronta\">{c}</code>. Avec les outils Android : <code>apksigner verify --print-certs {f}</code>. Les mises à jour de l'application ont toujours le même certificat : Android refuse d'installer par-dessus un APK signé par quelqu'un d'autre."
  },
  "novita": {
+  "0.22.0": [
+   "Navigateurs : les profils de Chrome, Edge, Brave, Opera, Vivaldi et Firefox avec la place qu'ils prennent ; nettoyage du cache uniquement (cookies, mots de passe et historique ne sont jamais lus ni touchés) ; favoris exportés en HTML ou en copie chiffrée par mot de passe ; liste des extensions.",
+   "Synchroniser : des paires de dossiers gardées identiques dans un seul sens, en modes Copie et Miroir, avec un aperçu et un choix sur les conflits. Rien n'est écrasé sans retour possible : les anciennes versions et les fichiers retirés vont dans la Corbeille. Miroir s'arrête si la source est vide, s'il retirerait trop de fichiers ou si la Corbeille n'est pas assez grande.",
+   "Sauvegarde : versions datées d'un ou plusieurs dossiers, les fichiers identiques ne prenant pas de place en plus (liens physiques), vérification par empreintes, versions à garder par jour, semaine et mois, restauration toujours dans un nouveau dossier, et planification. Les anciennes versions vont dans « _da_svuotare », qui n'est vidé que quand vous confirmez.",
+   "À distance et application Android : le téléphone pilote Master Organizer sur le PC, sur le réseau de la maison, via Tailscale ou via un relais que vous hébergez vous-même, par un canal chiffré associé avec un code QR. Dossiers et fichiers, espace, doublons, Corbeille, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations, programmes installés, navigateurs, synchronisations et sauvegardes. L'APK se télécharge sur ce site et sur GitHub.",
+   "Corrections : winget qui répond « déjà à jour » n'est plus une erreur ; la désinstallation d'un programme est maintenant vraiment vérifiée."
+  ],
+  "0.21.0": [
+   "Disque : la carte est maintenant en coussins comme dans WinDirStat, compte l’espace que les fichiers occupent vraiment sur le disque, compte une seule fois les fichiers à plusieurs noms et, sur un disque entier, montre l’espace libre et l’espace non lu.",
+   "Santé des disques : sans les cases à cocher qui ne servaient à rien, l’usure reste vide quand le disque ne la donne pas, et l’alerte indique qu’elle contrôle tous les disques.",
+   "Annuler le déplacement d’un dossier et des fichiers qu’il contient, faits ensemble, réussit maintenant en une fois ; deux copies du programme ne font plus le tour des échéances au même moment."
+  ],
   "0.20.0": [
    "Planifier : peut agir seul sur les doublons exacts (corbeille, déplacement dans un dossier ou suppression définitive), après la confirmation donnée à la création.",
    "Surveiller : à l’allumage, demande quoi faire des fichiers déjà présents."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchroniser",
+    [
+     "Garde un dossier identique à un autre, dans un seul sens : de la <strong>Source</strong> vers la <strong>Destination</strong>. Choisissez les deux dossiers, un nom et le <strong>Mode</strong>, puis <strong>Ajouter la paire</strong> : les paires restent enregistrées et peuvent être relancées quand vous voulez.",
+     [
+      "<strong>Copie</strong> ajoute les nouveaux fichiers et met à jour ceux qui ont changé ; ce qui n'existe que dans la destination reste ;",
+      "<strong>Miroir</strong> retire aussi de la destination les fichiers qui ne sont plus dans la source : ils vont dans la Corbeille du système."
+     ],
+     "<strong>Comparer</strong> montre pour chaque fichier ce qui se passerait : nouveau, modifié, identique, seulement dans la destination ou en conflit. Un conflit est un fichier de la destination plus récent que celui de la source : pour chacun, choisissez de l'ignorer, de garder les deux (la copie de la source se place à côté, sous un autre nom) ou d'utiliser celui de la source (celui de la destination va dans la Corbeille). Ceux sans choix sont ignorés. <strong>Synchroniser</strong> demande une confirmation avec un résumé.",
+     "Rien n'est écrasé sans retour possible : l'ancienne version d'un fichier mis à jour va dans la Corbeille, et chaque copie passe par un fichier temporaire qui ne prend le vrai nom qu'une fois la copie terminée. Miroir s'arrête de lui-même, sans rien retirer, si la source est vide (par exemple un disque débranché), s'il retirerait trop de fichiers de la destination sans un oui explicite, ou si la Corbeille n'a pas de place. Les fichiers uniquement dans le cloud et les liens sont ignorés et comptés.",
+     "En ligne de commande : <code>organizer sincronizza elenco</code> et <code>organizer sincronizza esegui</code> (sans <code>--si</code> il montre seulement l'aperçu ; les conflits sont ignorés)."
+    ]
+   ],
+   [
+    "Sauvegarde",
+    [
+     "Copie un ou plusieurs dossiers (<strong>Ajouter la source</strong>) dans une <strong>Destination</strong>, chaque fois comme une nouvelle version : un dossier nommé avec la date et l'heure. Les versions sont des dossiers normaux qui s'ouvrent même sans Master Organizer. Un fichier identique à celui de la version précédente n'est pas recopié : il devient un lien physique et ne prend pas de place en plus. Si le disque de destination ne sait pas en créer (FAT, exFAT, certains lecteurs réseau), chaque version est une copie complète, et la section le dit avant.",
+     "<strong>Exécuter maintenant</strong> crée une nouvelle version ; une version interrompue ne compte jamais. Après la copie, un contrôle relit un échantillon des fichiers et le compare aux empreintes prises sur la source ; <strong>Vérification complète</strong> les relit tous. Le voyant de chaque sauvegarde est vert si la dernière version a moins de 2 jours. <strong>Calculer l'espace</strong> indique combien prennent les versions et combien il reste de libre dans la destination.",
+     "<strong>Versions à garder</strong> : combien en garder par jour, semaine et mois. Les autres ne sont pas effacées : elles vont dans le dossier « _da_svuotare » de la sauvegarde, jamais dans la Corbeille du système, et <strong>Vider…</strong> les supprime définitivement seulement après une question. La version la plus récente reste toujours, et le tri ne se fait qu'après une exécution réussie : une version vide ou réduite de moitié (disque source débranché, dossier vidé) n'emporte pas les bonnes.",
+     "<strong>Restaurer…</strong> remet une version, ou seulement un de ses sous-dossiers, toujours dans un nouveau dossier que vous choisissez : les originaux ne sont pas touchés. <strong>Planifier…</strong> lance la sauvegarde chaque jour à l'heure choisie, via la section Planifier. En ligne de commande : <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Nettoyage",
     [
      "Trouve les fichiers et dossiers à retirer. Trois modes :",
@@ -767,7 +822,7 @@
      ],
      "Pour ne pas remplir la mémoire, seuls les 24 plus gros fichiers de chaque dossier restent des éléments à part ; les autres deviennent un seul élément, « N fichiers plus petits », en gris. Les tailles des dossiers comptent toujours tout.",
      "Avec l'élément choisi : <strong>Ouvrir le dossier</strong> l'ouvre dans le gestionnaire de fichiers (pour un fichier, le dossier qui le contient) ; <strong>Mettre à la Corbeille</strong> envoie le fichier ou le dossier entier à la Corbeille, après une question qui dit combien il pèse, et se récupère depuis le Journal ; <strong>Supprimer définitivement</strong> ne vaut que pour les fichiers. La racine d'un disque, le dossier utilisateur et ceux du système (Windows, Program Files, /usr et semblables) ne se suppriment pas d'ici. Après une suppression, les tailles se mettent à jour sans relire le disque.",
-     "Les raccourcis et les jonctions ne sont pas suivis, car ils feraient compter deux fois le même espace ; sous Linux et sur Mac, les autres disques montés dans le dossier non plus. Les dossiers qu'on ne peut pas lire à cause des permissions sont comptés et signalés à la fin."
+     "Le poids est l’espace que le fichier occupe vraiment sur le disque (par blocs, moins s’il est compressé), pas sa longueur : il peut donc être un peu plus grand que la somme des fichiers. Un fichier à plusieurs noms (lien physique) n’est compté qu’une fois. La carte est « en coussins » : chaque dossier imbriqué forme une crête et la lumière fait voir les bords. Si vous analysez un disque entier, deux blocs de plus apparaissent : <strong>Espace libre</strong> et <strong>Espace occupé, non lu</strong> (fichiers système et éléments que la lecture ne voit pas) ; on ne peut pas les supprimer. Les raccourcis et les jonctions ne sont pas suivis, car ils feraient compter deux fois le même espace ; sous Linux et sur Mac, les autres disques montés dans le dossier non plus. Les dossiers qu'on ne peut pas lire à cause des permissions sont comptés et signalés à la fin."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "À distance et application Android",
+    [
+     "Avec l'application Organizer pour Android, le téléphone pilote Master Organizer sur ce PC. Dans la section <strong>À distance</strong>, choisissez les <strong>Dossiers partagés avec le téléphone</strong> (le téléphone ne voit que ceux-là), la <strong>Voie</strong> et après combien de minutes il s'éteint tout seul ; puis <strong>Activer</strong> et <strong>Associer un téléphone</strong>, et scannez le code QR avec l'application. Le code QR est valable quelques minutes et pour un seul téléphone ; un téléphone autorisé se retire avec <strong>Révoquer</strong>. L'accès à distance reste éteint tant que vous ne l'activez pas.",
+     "Les voies :",
+     [
+      "<strong>réseau de la maison</strong> : le PC n'écoute que sur les adresses privées du réseau local ;",
+      "<strong>Tailscale</strong>, s'il est installé : aussi hors de la maison, seulement sur le réseau privé Tailscale ;",
+      "<strong>relais</strong> : un relais que vous hébergez vous-même (le programme organizer-relay, dans le code source). Le PC et le téléphone s'y connectent tous deux vers l'extérieur et il ne fait passer que des octets chiffrés. Le projet n'a pas de relais à lui."
+     ],
+     "En <strong>Automatique</strong>, elles sont essayées dans cet ordre. Jamais de ports ouverts vers internet, jamais d'UPnP. Le canal est chiffré de bout en bout (Noise) avec les clés échangées par le code QR : même le relais ne peut pas lire ce qui passe. Le PC ne répond qu'à une liste fermée de demandes : pas de terminal, pas de bureau à distance, pas de fichiers hors des dossiers partagés.",
+     "Depuis le téléphone : dossiers et fichiers (aussi vers et depuis le PC, avec l'empreinte vérifiée à la fin du transfert), espace, doublons, Corbeille avec annulation, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations (lancer, activer, désactiver), programmes installés (mise à jour et désinstallation seulement de ceux qui se retirent sans fenêtres sur le PC), navigateurs, synchronisations et sauvegardes déjà créées sur le PC. Les fichiers retirés des dossiers partagés vont dans la Corbeille du PC ; le dossier « _da_svuotare » des sauvegardes ne se vide pas depuis le téléphone.",
+     "L'application demande Android 8 ou plus récent. C'est un APK signé téléchargé sur ce site (page de téléchargement, avec l'empreinte du certificat) ou sur GitHub ; il n'est pas sur le Play Store. Elle a ses propres numéros de version. En ligne de commande sur le PC : <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Santé des disques",
     [
      "<strong>Contrôle rapide</strong> demande aux disques s'ils vont bien. <strong>Contrôle complet</strong> ajoute température, usure, heures et erreurs, et pour cela le système demande l'autorisation de l'administrateur. Si un disque est en danger, copiez tout de suite ailleurs les fichiers importants.",
@@ -1002,6 +1072,15 @@
     "Temporaires et caches",
     [
      "<strong>Lancer la recherche</strong> pèse les fichiers temporaires, les caches des navigateurs et ceux du système, et dit pour chacun ce qui se passe si on le retire. <strong>Nettoyer les cochés</strong> les supprime définitivement, sans passer par la Corbeille. Les fichiers récents et ceux en cours d'utilisation restent ; documents, mots de passe, historique et favoris ne sont pas touchés."
+    ]
+   ],
+   [
+    "Navigateurs",
+    [
+     "Trouve les profils de Chrome, Edge, Brave, Opera, Vivaldi et Firefox et, pour chacun, la place que prennent cache, cookies, historique, favoris et extensions : appuyez sur <strong>Lancer la recherche</strong>. Des cookies, mots de passe, historique et sessions, seule la taille est regardée : ils ne sont jamais ouverts ni touchés.",
+     "<strong>Vider le cache des éléments cochés</strong> retire seulement les fichiers des dossiers de cache, que le navigateur reconstruit tout seul : définitivement, sans passer par la Corbeille. Avec le navigateur ouvert, on libère moins (sous Linux et sur le Mac son profil est entièrement ignoré) : fermez-le avant. Pour les cookies et l'historique, <strong>Ouvrir les paramètres des données</strong> ouvre la page du navigateur lui-même qui les efface.",
+     "Choisissez un profil d'un clic sur sa ligne : <strong>Exporter les favoris</strong> les écrit dans un fichier HTML dans un nouveau dossier, à importer dans n'importe quel navigateur ; <strong>Extensions</strong> montre la liste, en lecture seule. Les marque-pages de Firefox s'exportent depuis Firefox lui-même (Marque-pages, Gérer les marque-pages, Exporter des marque-pages au format HTML).",
+     "<strong>Copie chiffrée des favoris</strong> enregistre les favoris, la liste des extensions et quelques réglages sans risque dans un fichier .orgsegnalibri verrouillé par un mot de passe d'au moins 10 caractères (Argon2id et XChaCha20-Poly1305). Jamais de mots de passe, de cookies ni d'historique. Le mot de passe n'est pas enregistré : si vous l'oubliez, personne ne peut plus ouvrir le fichier. <strong>Ouvrir une copie chiffrée</strong> écrit dans un nouveau dossier le fichier HTML à importer dans le navigateur et un leggimi.txt ; Organizer n'écrit jamais dans les profils. En ligne de commande : <code>organizer browser elenco</code>."
     ]
    ],
    [

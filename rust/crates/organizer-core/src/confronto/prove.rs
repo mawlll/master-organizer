@@ -316,3 +316,30 @@ fn solo_cloud_non_si_legge_e_si_conta() {
     let r = confr(&p.d.join("A"), &p.d.join("B"));
     assert_eq!(r.diversi.len(), 2);
 }
+
+/// Lo specchio della scheda: se tutto cio' che va nel Cestino non ci sta insieme, niente ci va
+/// (le copie dei mancanti si fanno lo stesso).
+#[test]
+fn test_specchio_col_cestino_troppo_piccolo_non_toglie_niente() {
+    let p = Prova::nuova();
+    let (a, b) = (p.d.join("A"), p.d.join("B"));
+    p.file("A/nuovo.txt", "nuovo");
+    let extra = p.file("B/extra.txt", "in piu'");
+    let r = confr(&a, &b);
+    let azioni = piano_specchio(&r, &b, true).unwrap();
+    p.innesta("cestino.capacita", Some(3u64));
+    let s = esegui_specchio(&azioni, None, None, Some(&b));
+    assert_eq!((s.copiati, s.tolti, s.errori.len()), (1, 0, 1), "{s:?}");
+    assert!(extra.exists());
+    p.innesta("cestino.capacita", Some(100u64));
+    let s = esegui_specchio(&azioni[1..], None, None, Some(&b));
+    assert_eq!(s.tolti, 1, "{s:?}");
+}
+
+/// Un percorso che esce dalla cartella di arrivo: l'errore dice il motivo, non solo il percorso.
+#[test]
+fn test_dentro_dice_il_motivo() {
+    let p = Prova::nuova();
+    let e = dentro(&p.t.join("altrove/x.txt"), Some(&p.d.join("B"))).unwrap_err().to_string();
+    assert!(e.contains("fuori dalla cartella di arrivo"), "{e}");
+}

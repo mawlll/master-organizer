@@ -273,12 +273,17 @@ pub fn dentro(dest: &Path, b: Option<&Path>) -> Esito<()> {
     let Some(b) = b else {
         return Err(Errore::valore(t("copia senza la cartella B: rifiutata")));
     };
-    let rel = dest.strip_prefix(b).map_err(|_| Errore::valore(dest.display().to_string()))?;
+    let rel = dest
+        .strip_prefix(b)
+        .map_err(|_| Errore::valore(tf("fuori dalla cartella di arrivo, non lo tocco: {0}", &[&dest.display()])))?;
     let pezzi: Vec<_> = rel.components().collect();
     let mut q = b.to_path_buf();
     for pezzo in pezzi.iter().take(pezzi.len().saturating_sub(1)) {
         if !matches!(pezzo, std::path::Component::Normal(_)) {
-            return Err(Errore::valore(dest.display().to_string()));
+            return Err(Errore::valore(tf(
+                "percorso non valido (contiene «..» o una radice), non lo tocco: {0}",
+                &[&dest.display()],
+            )));
         }
         q.push(pezzo.as_os_str());
         if collegamento(&q) {
@@ -365,8 +370,9 @@ pub fn azioni_specchio(scelti: &[Scelto], b: &Path) -> Vec<Azione> {
 }
 
 /// Mette `da` al posto di `a`: la copia nuova è pronta accanto PRIMA di toccare quella
-/// vecchia, che va nel Cestino (mai sovrascritta).
-fn aggiorna(da: &Path, a: &Path) -> io::Result<()> {
+/// vecchia, che va nel Cestino (mai sovrascritta). Se il Cestino rifiuta, la copia nuova si
+/// toglie e la vecchia resta dov'e'. La copia porta la data di modifica di `da`.
+pub fn aggiorna(da: &Path, a: &Path) -> io::Result<()> {
     let cartella = a.parent().unwrap_or(Path::new("."));
     let tmp = nome_provvisorio(cartella, &suffisso(a));
     let esito = (|| {
@@ -403,26 +409,54 @@ pub fn esegui_specchio(
     b: Option<&Path>,
 ) -> Specchio {
     let mut s = Specchio::default();
+    // tutto cio' che va nel Cestino (versioni vecchie e file tolti) deve starci insieme:
+    // altrimenti Windows butta via in silenzio i piu' vecchi, anche quelli appena mandati
+    let al_cestino: Vec<&Path> = azioni
+        .iter()
+        .filter_map(|a| match a {
+            Azione::Aggiorna { a, .. } => Some(a.as_path()),
+            Azione::Togli { da } => Some(da.as_path()),
+            Azione::Copia { .. } => None,
+        })
+        .filter(|p| !crate::sicuro::troppo_lungo_per_il_cestino(p))
+        .collect();
+    let byte =
+        al_cestino.iter().filter_map(|p| fs::symlink_metadata(p).ok()).map(|m| m.len()).fold(0u64, u64::saturating_add);
+    let senza_cestino =
+        al_cestino.first().and_then(|primo| crate::sicuro::ci_sta_nel_cestino(primo, al_cestino.len(), byte).err());
     giro_cestino(&tf("specchio: {0} azioni", &[&azioni.len()]), || {
         for (i, azione) in azioni.iter().enumerate() {
             if ferma.is_some_and(Ferma::richiesto) {
                 break;
             }
-            let esito: Esito<()> = match azione {
-                Azione::Copia { da, a } => dentro(a, b).and_then(|()| {
+            let nel_cestino = match azione {
+                Azione::Aggiorna { a, .. } => Some(a),
+                Azione::Togli { da } => Some(da),
+                Azione::Copia { .. } => None,
+            };
+            let rifiuto = nel_cestino.and_then(|p| {
+                if crate::sicuro::troppo_lungo_per_il_cestino(p) {
+                    Some(t("percorso troppo lungo per il Cestino: non lo tocco"))
+                } else {
+                    senza_cestino.clone()
+                }
+            });
+            let esito: Esito<()> = match (azione, &rifiuto) {
+                (_, Some(m)) => Err(Errore::valore(m.clone())),
+                (Azione::Copia { da, a }, None) => dentro(a, b).and_then(|()| {
                     if let Some(c) = a.parent() {
                         fs::create_dir_all(c)?;
                     }
                     Ok(sposta_file(da, a, true)?)
                 }),
-                Azione::Aggiorna { da, a } => {
+                (Azione::Aggiorna { da, a }, None) => {
                     if a.is_file() {
                         aggiorna(da, a).map_err(Errore::Io)
                     } else {
                         Err(Errore::Io(io::Error::new(io::ErrorKind::NotFound, a.display().to_string())))
                     }
                 }
-                Azione::Togli { da } => cestino(da, true).map_err(Errore::Io),
+                (Azione::Togli { da }, None) => cestino(da, true).map_err(Errore::Io),
             };
             let da = match azione {
                 Azione::Copia { da, .. } | Azione::Aggiorna { da, .. } | Azione::Togli { da } => da,

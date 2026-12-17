@@ -202,7 +202,7 @@
       <ul><li><strong>Pastas</strong>: a árvore a partir da pasta mais pesada, com a quota sobre a pasta de cima, o tamanho e o número de ficheiros. O triângulo abre e fecha, o duplo clique mostra a pasta no mapa;</li><li><strong>Extensões</strong>: quanto pesa cada tipo de ficheiro, com a mesma cor do mapa;</li><li><strong>Ficheiros maiores</strong>: os 1000 ficheiros maiores de toda a análise.</li></ul>
       <p>Para não encher a memória, de cada pasta só os 24 ficheiros maiores ficam como itens à parte; os outros tornam-se um único item, «N ficheiros mais pequenos», a cinzento. Os tamanhos das pastas contam sempre tudo.</p>
       <p>Com o item escolhido: <strong>Abrir a pasta</strong> abre-a no gestor de ficheiros (para um ficheiro, a pasta que o contém); <strong>Enviar para a Reciclagem</strong> envia para a Reciclagem o ficheiro ou a pasta inteira, depois de uma pergunta que diz quanto pesa, e recupera-se a partir do Registo; <strong>Eliminar para sempre</strong> vale só para os ficheiros. A raiz de um disco, a pasta do utilizador e as do sistema (Windows, Programas, /usr e semelhantes) não se apagam daqui. Depois de uma eliminação os tamanhos atualizam-se sem voltar a ler o disco.</p>
-      <p>Não se entra nos atalhos nem nas junções, que fariam contar duas vezes o mesmo espaço; no Linux e no Mac também não noutros discos montados dentro da pasta. As pastas que não se podem ler por causa das permissões são contadas e indicadas no fim.</p>
+      <p>O peso é o espaço que o ficheiro ocupa de facto no disco (por blocos, menos se estiver comprimido), não o seu comprimento: por isso pode ser um pouco maior do que a soma dos ficheiros. Um ficheiro com vários nomes (ligação física) conta-se uma só vez. O mapa é de «almofadas»: cada pasta aninhada levanta uma crista e a luz mostra os limites. Se analisar um disco inteiro aparecem mais dois blocos: <strong>Espaço livre</strong> e <strong>Espaço ocupado, não lido</strong> (ficheiros do sistema e coisas que a leitura não vê); não se podem apagar. Não se entra nos atalhos nem nas junções, que fariam contar duas vezes o mesmo espaço; no Linux e no Mac também não noutros discos montados dentro da pasta. As pastas que não se podem ler por causa das permissões são contadas e indicadas no fim.</p>
       <h2 id="s15">Análise</h2>
       <p>Mostra o que ocupa espaço numa pasta: para cada extensão, quantos ficheiros há e quanto pesam, do mais pesado para o mais leve, e depois os 50 maiores ficheiros. Prima <strong>Iniciar pesquisa</strong>. É só de leitura: não mexe em nenhum ficheiro.</p>
       <p><strong>Exportar CSV</strong> guarda o resultado num ficheiro CSV (nome sugerido analysis_AAAAMMDD.csv), para abrir com uma folha de cálculo.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.21.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

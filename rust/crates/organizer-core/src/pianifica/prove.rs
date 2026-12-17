@@ -23,7 +23,7 @@ fn finto(p: &Prova) -> Arc<Mutex<Vec<String>>> {
 }
 
 fn job(id: &str, ora: &str) -> Job {
-    Job { id: id.into(), nome: "x".into(), ora: ora.into(), comando: vec!["spazio".into(), "x".into()], azione: None }
+    Job { id: id.into(), nome: "x".into(), ora: ora.into(), comando: vec!["spazio".into(), "x".into()], azione: None, spenta: false }
 }
 
 fn v(pezzi: &[&str]) -> Vec<String> {
@@ -76,6 +76,25 @@ fn test_abbreviazioni_e_csv_non_aggirano_il_divieto() {
     ] {
         assert!(controlla_comando(&cmd).is_err(), "{cmd:?}");
     }
+}
+
+#[test]
+fn spegnere_toglie_dal_sistema_e_riaccendere_rimette() {
+    let p = Prova::nuova();
+    let visti = finto(&p);
+    let d = p.d.display().to_string();
+    let j = aggiungi("Spazio", "04:00", &["spazio", &d]).unwrap();
+    assert!(accendi(&j.id, false).unwrap());
+    assert!(carica()[0].spenta);
+    assert!(accendi(&j.id, false).unwrap()); // gia' spenta: niente di nuovo al sistema
+    assert!(accendi(&j.id, true).unwrap());
+    assert!(!carica()[0].spenta);
+    let attesi = [format!("crea {}", j.id), format!("togli {}", j.id), format!("crea {}", j.id)];
+    assert_eq!(*visti.lock().unwrap(), attesi);
+    assert!(!accendi("ab12cd34", true).unwrap()); // non c'e'
+    assert!(accendi("../x", true).is_err());
+    // il JSON di chi non l'ha mai spenta resta quello di prima (niente campo «spenta»)
+    assert!(!serde_json::to_string(&carica()[0]).unwrap().contains("spenta"));
 }
 
 #[test]
@@ -213,7 +232,7 @@ fn test_crea_e_togli_nel_mac() {
             Ok(processo::Uscita { codice: Some(codice), out: String::new(), err: "Input/output error".into() })
         }) as processo::EseguiFinto,
     );
-    let j = Job { id: "ab12cd34".into(), nome: "x".into(), ora: "06:00".into(), comando: v(&["analisi", "/x"]), azione: None };
+    let j = Job { id: "ab12cd34".into(), nome: "x".into(), ora: "06:00".into(), comando: v(&["analisi", "/x"]), azione: None, spenta: false };
     sistema_crea(&j).unwrap();
     let f = p.t.join("Library/LaunchAgents/space.multiutility.organizer.ab12cd34.plist");
     assert!(f.exists());

@@ -202,7 +202,7 @@
       <ul><li><strong>Mappen</strong>: de boom vanaf de zwaarste map, met het aandeel in de map erboven, de grootte en het aantal bestanden. Het driehoekje opent en sluit, een dubbelklik toont de map in de kaart;</li><li><strong>Extensies</strong>: hoeveel elk bestandstype weegt, in dezelfde kleur als in de kaart;</li><li><strong>Grootste bestanden</strong>: de 1000 grootste bestanden van de hele analyse.</li></ul>
       <p>Om het geheugen niet te vullen, blijven van elke map alleen de 24 grootste bestanden losse items; de andere worden één item, “N kleinere bestanden”, in grijs. De groottes van de mappen tellen altijd alles.</p>
       <p>Met het gekozen item: <strong>Map openen</strong> opent het in bestandsbeheer (bij een bestand de map die het bevat); <strong>Naar de Prullenbak</strong> stuurt het bestand of de hele map naar de Prullenbak, na een vraag die zegt hoe groot het is, en is terug te halen via het Logboek; <strong>Definitief verwijderen</strong> geldt alleen voor bestanden. De hoofdmap van een schijf, de gebruikersmap en die van het systeem (Windows, Program Files, /usr en dergelijke) zijn hier niet te verwijderen. Na een verwijdering worden de groottes bijgewerkt zonder de schijf opnieuw te lezen.</p>
-      <p>Snelkoppelingen en junctions worden niet gevolgd, omdat ze dezelfde ruimte twee keer zouden tellen; op Linux en op de Mac ook geen andere schijven die in de map zijn gekoppeld. Mappen die door de rechten niet te lezen zijn, worden geteld en aan het eind gemeld.</p>
+      <p>Het gewicht is de ruimte die het bestand echt op de schijf inneemt (in blokken, minder als het gecomprimeerd is), niet de lengte: daarom kan het iets groter zijn dan de som van de bestanden. Een bestand met meerdere namen (harde koppeling) wordt maar één keer geteld. De kaart is met ‘kussens’ gearceerd: elke geneste map vormt een rug en het licht laat de grenzen zien. Als je een hele schijf analyseert, verschijnen er twee blokken extra: <strong>Vrije ruimte</strong> en <strong>Gebruikte ruimte, niet gelezen</strong> (systeembestanden en dingen die het lezen niet ziet); ze kunnen niet worden verwijderd. Snelkoppelingen en junctions worden niet gevolgd, omdat ze dezelfde ruimte twee keer zouden tellen; op Linux en op de Mac ook geen andere schijven die in de map zijn gekoppeld. Mappen die door de rechten niet te lezen zijn, worden geteld en aan het eind gemeld.</p>
       <h2 id="s15">Analyse</h2>
       <p>Toont wat ruimte inneemt in een map: per extensie hoeveel bestanden er zijn en hoeveel ze wegen, van zwaar naar licht, en daarna de 50 grootste bestanden. Druk op <strong>Zoeken starten</strong>. Het leest alleen: het raakt geen enkel bestand aan.</p>
       <p><strong>CSV exporteren</strong> slaat het resultaat op in een CSV-bestand (voorgestelde naam analysis_YYYYMMDD.csv), te openen met een spreadsheet.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
+  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
     <p>Vrije software, geleverd “zoals het is”, zonder garantie. Niet gelieerd aan Microsoft, Linux-distributies of de genoemde gegevensbronnen; merken zijn eigendom van hun eigenaren.</p>
     <p><a href="/nl/docs.html">Documentatie</a> · <a href="/nl/privacy.html">Privacy en cookies</a> · <a href="/nl/legal.html">Juridische kennisgeving</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

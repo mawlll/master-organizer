@@ -202,7 +202,7 @@
       <ul><li><strong>Složky</strong>: strom od nejtěžší složky, s podílem na složce nad ní, velikostí a počtem souborů. Trojúhelník otevírá a zavírá, dvojklik ukáže složku v mapě;</li><li><strong>Přípony</strong>: kolik zabírá každý typ souboru, stejnou barvou jako v mapě;</li><li><strong>Největší soubory</strong>: 1000 největších souborů celé analýzy.</li></ul>
       <p>Aby se nezaplnila paměť, z každé složky zůstává jako samostatné položky jen 24 největších souborů; ostatní se stanou jedinou šedou položkou „Menší soubory: N“. Velikosti složek vždy počítají všechno.</p>
       <p>S vybranou položkou: <strong>Otevřít složku</strong> ji otevře ve správci souborů (u souboru složku, která ho obsahuje); <strong>Poslat do Koše</strong> pošle soubor nebo celou složku do Koše po otázce, která řekne její velikost, a lze ji obnovit z Protokolu; <strong>Smazat navždy</strong> platí jen pro soubory. Kořen disku, uživatelskou složku a systémové složky (Windows, Program Files, /usr a podobné) odsud smazat nelze. Po smazání se velikosti aktualizují bez nového čtení disku.</p>
-      <p>Do odkazů a spojení (junction) se nevstupuje, protože by stejné místo započítaly dvakrát; v Linuxu a na Macu ani do jiných disků připojených uvnitř složky. Složky, které nelze přečíst kvůli oprávněním, se spočítají a uvedou na konci.</p>
+      <p>Velikost je místo, které soubor na disku opravdu zabírá (v blocích, méně pokud je komprimovaný), ne jeho délka: proto může být o něco větší než součet souborů. Soubor s více názvy (pevný odkaz) se počítá jen jednou. Mapa má stínování „polštářů“: každá vnořená složka vytvoří hřbet a světlo ukazuje hranice. Pokud analyzujete celý disk, objeví se dva bloky navíc: <strong>Volné místo</strong> a <strong>Obsazené místo, nepřečtené</strong> (systémové soubory a věci, které čtení nevidí); nelze je smazat. Do odkazů a spojení (junction) se nevstupuje, protože by stejné místo započítaly dvakrát; v Linuxu a na Macu ani do jiných disků připojených uvnitř složky. Složky, které nelze přečíst kvůli oprávněním, se spočítají a uvedou na konci.</p>
       <h2 id="s15">Analýza</h2>
       <p>Ukáže, co ve složce zabírá místo: pro každou příponu, kolik je souborů a kolik váží, od nejtěžších, a potom 50 největších souborů. Stiskněte <strong>Spustit hledání</strong>. Jen čte: nedotkne se žádného souboru.</p>
       <p><strong>Exportovat CSV</strong> uloží výsledek do souboru CSV (navržený název analysis_YYYYMMDD.csv), který otevřete v tabulkovém procesoru.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
+  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
     <p>Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.</p>
     <p><a href="/cs/docs.html">Dokumentace</a> · <a href="/cs/privacy.html">Soukromí a cookies</a> · <a href="/cs/legal.html">Právní upozornění</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -511,6 +511,27 @@ pub fn critico(fam: &str, id: &str) -> bool {
     }
 }
 
+/// Dal telefono non si disinstallano, oltre ai [`critico`], i pacchetti che tengono in piedi il PC
+/// o il collegamento: runtime (Visual C++, .NET, WebView2, Edge), driver (schede video, audio,
+/// rete), VPN e reti private, antivirus. Chi e' lontano non vede le domande e non puo' rimediare.
+/// Solo per togliere: aggiornarli resta permesso.
+pub fn critico_dal_telefono(fam: &str, id: &str) -> bool {
+    if critico(fam, id) {
+        return true;
+    }
+    if fam != "winget" {
+        return false;
+    }
+    let id = id.to_lowercase();
+    const INIZI: [&str; 16] = [
+        "microsoft.vcredist", "microsoft.dotnet", "microsoft.edgewebview2runtime", "microsoft.edge", "tailscale.",
+        "wireguard.", "cloudflare.", "nvidia.", "amd.", "intel.", "realtek.", "nordsecurity.", "proton.vpn",
+        "malwarebytes.", "eset.", "avg.",
+    ];
+    const PAROLE: [&str; 5] = ["openvpn", "protonvpn", "kaspersky", "bitdefender", "avast"];
+    INIZI.iter().any(|i| id.starts_with(i)) || PAROLE.iter().any(|p| id.contains(p))
+}
+
 /// Riga di comando che disinstalla SOLO `ids`. Errore `Valore` su id non validi.
 /// winget: una riga per programma, senza `--silent` (il programma di disinstallazione mostra le sue
 /// domande); apt: `remove` (i file di configurazione restano); pacman: `-R` (si rifiuta da solo se
@@ -603,3 +624,141 @@ pub fn anteprima_rimozione<S: AsRef<str>>(fam: &str, ids: &[S]) -> Esito<Vec<Str
 #[cfg(test)]
 #[path = "prove_installati.rs"]
 mod prove;
+
+// --- quali programmi si toccano in silenzio (Windows) ------------------------------------------------
+
+/// Una voce del registro di Windows «Programmi e funzionalita'».
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Deserialize)]
+pub struct VoceRegistro {
+    #[serde(default, rename = "n")]
+    pub nome: String,
+    #[serde(default, rename = "u")]
+    pub disinstalla: String,
+    #[serde(default, rename = "q")]
+    pub silenziosa: String,
+}
+
+/// Il disinstallatore di questa voce si lascia comandare senza finestre? E' una PREVISIONE dal tipo di
+/// programma, non una garanzia: vale se c'e' un comando silenzioso dichiarato dal programma, se e' un MSI
+/// (`msiexec`, sempre silenzioso con `/qn`) o se e' Inno Setup (`unins000.exe`, accetta `/VERYSILENT`).
+/// NSIS e gli altri «exe» non contano: ArtCraft e' NSIS e ha aperto la sua finestra lo stesso.
+pub fn disinstallazione_silenziosa(v: &VoceRegistro) -> bool {
+    if !v.silenziosa.trim().is_empty() {
+        return true;
+    }
+    let u = v.disinstalla.trim().to_lowercase();
+    if u.is_empty() {
+        return false;
+    }
+    u.starts_with("msiexec") || u.contains("msiexec.exe") || u.contains("\\unins0") && u.contains(".exe")
+}
+
+/// Il programma di nome `nome` (come lo scrive winget) si disinstalla in silenzio secondo il registro?
+/// Un nome che nel registro c'e' piu' volte conta solo se TUTTE le sue voci sono silenziose. Un nome
+/// tagliato da winget con «…» vale solo se il pezzo rimasto combacia con una voce sola del registro.
+pub fn silenzioso(nome: &str, voci: &[VoceRegistro]) -> bool {
+    let n = nome.trim().to_lowercase();
+    let nomi = || voci.iter().map(|v| (v.nome.trim().to_lowercase(), v));
+    if let Some(pezzo) = n.strip_suffix('\u{2026}') {
+        let pezzo = pezzo.trim_end();
+        if pezzo.is_empty() {
+            return false;
+        }
+        let mut uguali = nomi().filter(|(x, _)| x.starts_with(pezzo));
+        return match (uguali.next(), uguali.next()) {
+            (Some((_, v)), None) => disinstallazione_silenziosa(v),
+            _ => false,
+        };
+    }
+    if n.is_empty() {
+        return false;
+    }
+    let mut uguali = nomi().filter(|(x, _)| *x == n).peekable();
+    uguali.peek().is_some() && uguali.all(|(_, v)| disinstallazione_silenziosa(v))
+}
+
+/// Legge il registro (HKLM, HKLM 32 bit, HKCU) con PowerShell, in sola lettura. PowerShell col
+/// percorso completo (mai cercato nel PATH) e l'uscita in UTF-8 (nomi con accenti o ideogrammi).
+#[cfg(windows)]
+pub fn leggi_registro() -> Esito<Vec<VoceRegistro>> {
+    let script = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; $p='HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'; \
+        $r=@(Get-ItemProperty $p -ErrorAction SilentlyContinue | Where-Object DisplayName | ForEach-Object { @{n=[string]$_.DisplayName;u=[string]$_.UninstallString;q=[string]$_.QuietUninstallString} }); \
+        ConvertTo-Json -InputObject $r -Compress";
+    let mut cmd = vec![processo::powershell().to_string_lossy().into_owned()];
+    cmd.extend(["-NoProfile", "-NonInteractive", "-Command", script].map(String::from));
+    let opz = Opzioni { attesa: Some(Duration::from_secs(60)), ..Opzioni::default() };
+    let u = processo::esegui_con(&cmd, &opz).map_err(Errore::Io)?;
+    leggi_json_registro(&u.out)
+}
+
+/// Il JSON scritto da PowerShell (una voce sola o nessuna arrivano comunque come elenco).
+pub fn leggi_json_registro(testo: &str) -> Esito<Vec<VoceRegistro>> {
+    serde_json::from_str(testo.trim().trim_start_matches('\u{feff}')).map_err(|e| Errore::valore(format!("registro: {e}")))
+}
+
+#[cfg(not(windows))]
+pub fn leggi_registro() -> Esito<Vec<VoceRegistro>> {
+    Ok(Vec::new())
+}
+
+#[cfg(test)]
+mod prove_silenzio {
+    use super::*;
+
+    fn voce(u: &str, q: &str) -> VoceRegistro {
+        VoceRegistro { nome: "X".into(), disinstalla: u.into(), silenziosa: q.into() }
+    }
+
+    #[test]
+    fn si_prevede_il_silenzio_dal_tipo_di_disinstallatore() {
+        assert!(disinstallazione_silenziosa(&voce("", "\"C:\\p\\u.exe\" /S")));
+        assert!(disinstallazione_silenziosa(&voce("MsiExec.exe /X{44651775-1A24-402D-8FEB-69ABDFC598A0}", "")));
+        assert!(disinstallazione_silenziosa(&voce("\"C:\\Programmi\\App\\unins000.exe\"", "")));
+        // NSIS come ArtCraft, o niente: non si promette il silenzio
+        assert!(!disinstallazione_silenziosa(&voce("\"C:\\Users\\x\\AppData\\Local\\ArtCraft\\uninstall.exe\"", "")));
+        assert!(!disinstallazione_silenziosa(&voce("", "")));
+    }
+
+    #[test]
+    fn il_registro_si_legge_dal_json_di_powershell() {
+        let v = leggi_json_registro("\u{feff}[{\"n\":\"ArtCraft\",\"u\":\"x\\\\uninstall.exe\",\"q\":\"\"},{\"n\":\"7-Zip\",\"u\":\"msiexec /x{1}\",\"q\":\"\"}]\r\n").unwrap();
+        assert!(silenzioso("7-Zip", &v) && !silenzioso("ArtCraft", &v) && !silenzioso("Altro", &v));
+    }
+
+    fn di(nome: &str, u: &str) -> VoceRegistro {
+        VoceRegistro { nome: nome.into(), disinstalla: u.into(), silenziosa: String::new() }
+    }
+
+    #[test]
+    fn un_nome_doppio_o_tagliato_non_promette_il_silenzio() {
+        let msi = "msiexec /x{1}";
+        let nsis = "C:\\p\\uninstall.exe";
+        // accenti e ideogrammi arrivano interi (PowerShell scrive in UTF-8)
+        let v = vec![di("Café Studio", msi), di("写真ツール", msi), di("Doppio", msi), di("Doppio", nsis), di("Lungo nome di programma uno", msi)];
+        assert!(silenzioso("café studio", &v) && silenzioso("写真ツール", &v));
+        // lo stesso nome con due disinstallatori diversi: non si sa quale tocca, non e' silenzioso
+        assert!(!silenzioso("Doppio", &v));
+        // tagliato da winget: vale se il pezzo combacia con una voce sola
+        assert!(silenzioso("Lungo nome di\u{2026}", &v));
+        let mut due = v.clone();
+        due.push(di("Lungo nome di programma due", msi));
+        assert!(!silenzioso("Lungo nome di\u{2026}", &due));
+        assert!(!silenzioso("\u{2026}", &v) && !silenzioso("", &v));
+    }
+
+    #[test]
+    fn dal_telefono_non_si_tolgono_driver_runtime_vpn_e_antivirus() {
+        for id in [
+            "Microsoft.VCRedist.2015+.x64", "Microsoft.DotNet.DesktopRuntime.8", "Microsoft.EdgeWebView2Runtime", "Microsoft.Edge",
+            "tailscale.tailscale", "WireGuard.WireGuard", "Cloudflare.Warp", "Nvidia.GeForceExperience", "AMD.RyzenMaster",
+            "Intel.IntelDriverAndSupportAssistant", "Realtek.AudioDriver", "OpenVPNTechnologies.OpenVPN", "NordSecurity.NordVPN",
+            "Proton.ProtonVPN", "Malwarebytes.Malwarebytes", "ESET.Nod32", "Kaspersky.KasperskyFree", "Bitdefender.Bitdefender",
+            "XPDNZ9TBFFRGGB.AvastFreeAntivirus", "AVG.AVG", "Microsoft.AppInstaller",
+        ] {
+            assert!(critico_dal_telefono("winget", id), "{id}");
+        }
+        assert!(!critico_dal_telefono("winget", "VideoLAN.VLC") && !critico_dal_telefono("apt", "nvidia-driver"));
+        // il controllo e' solo per togliere dal telefono: dal PC (e per aggiornarli) restano normali
+        assert!(!critico("winget", "tailscale.tailscale") && !critico("winget", "Microsoft.VCRedist.2015+.x64"));
+    }
+}

@@ -202,7 +202,7 @@
       <ul><li><strong>Carpetas</strong>: el árbol desde la carpeta más pesada, con la cuota sobre la carpeta de arriba, el tamaño y el número de archivos. El triángulo abre y cierra, el doble clic muestra la carpeta en el mapa;</li><li><strong>Extensiones</strong>: cuánto pesa cada tipo de archivo, con el mismo color que en el mapa;</li><li><strong>Archivos más grandes</strong>: los 1000 archivos más grandes de todo el análisis.</li></ul>
       <p>Para no llenar la memoria, de cada carpeta solo los 24 archivos más grandes quedan como elementos aparte; los demás se convierten en un solo elemento, «N archivos más pequeños», en gris. Los tamaños de las carpetas siempre lo cuentan todo.</p>
       <p>Con el elemento elegido: <strong>Abrir la carpeta</strong> la abre en el gestor de archivos (para un archivo, la carpeta que lo contiene); <strong>Enviar a la Papelera</strong> envía a la Papelera el archivo o la carpeta entera, tras una pregunta que dice cuánto pesa, y se recupera desde el Registro; <strong>Eliminar para siempre</strong> vale solo para los archivos. La raíz de un disco, la carpeta del usuario y las del sistema (Windows, Archivos de programa, /usr y similares) no se borran desde aquí. Tras un borrado los tamaños se actualizan sin volver a leer el disco.</p>
-      <p>No se entra en los accesos directos ni en las uniones, que harían contar dos veces el mismo espacio; en Linux y en el Mac tampoco en otros discos montados dentro de la carpeta. Las carpetas que no se pueden leer por los permisos se cuentan y se indican al final.</p>
+      <p>El peso es el espacio que el archivo ocupa de verdad en el disco (por bloques, menos si está comprimido), no su longitud: por eso puede ser un poco mayor que la suma de los archivos. Un archivo con varios nombres (enlace físico) se cuenta una sola vez. El mapa es de «cojines»: cada carpeta anidada levanta una cresta y la luz deja ver los bordes. Si analizas un disco entero aparecen dos bloques más: <strong>Espacio libre</strong> y <strong>Espacio ocupado, no leído</strong> (archivos del sistema y cosas que la lectura no ve); no se pueden borrar. No se entra en los accesos directos ni en las uniones, que harían contar dos veces el mismo espacio; en Linux y en el Mac tampoco en otros discos montados dentro de la carpeta. Las carpetas que no se pueden leer por los permisos se cuentan y se indican al final.</p>
       <h2 id="s15">Análisis</h2>
       <p>Muestra qué ocupa espacio en una carpeta: para cada extensión cuántos archivos hay y cuánto pesan, del más pesado al más ligero, y luego los 50 archivos más grandes. Pulsa <strong>Iniciar búsqueda</strong>. Es solo de lectura: no toca ningún archivo.</p>
       <p><strong>Exportar CSV</strong> guarda el resultado en un archivo CSV (nombre sugerido analysis_AAAAMMDD.csv), para abrirlo con una hoja de cálculo.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
+  <div class="giro">Master Organizer 0.21.0 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
     <p>Software libre ofrecido «tal cual», sin garantía. Sin vínculo con Microsoft, las distribuciones de Linux ni las fuentes de datos mencionadas; las marcas pertenecen a sus propietarios.</p>
     <p><a href="/es/docs.html">Documentación</a> · <a href="/es/privacy.html">Privacidad y cookies</a> · <a href="/es/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

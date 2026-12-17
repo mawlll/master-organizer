@@ -12,6 +12,9 @@
   "intro": "Master Organizer naenkrat namesti programe, ki jih vedno uporabljate, v enem oknu pa zbere orodja za preimenovanje, iskanje dvojnikov, razvrščanje in čiščenje vaših map.",
   "scarica": "Prenesi Master Organizer {v}",
   "nota": "Windows 10 in 11, 64-bitni · {p} · ena datoteka, brez namestitve",
+  "nota_linux": "64-bitni Linux · {p} · AppImage, ena datoteka",
+  "nota_mac": "macOS 12 ali novejši · Apple Silicon in Intel",
+  "anche": "Tudi za",
   "fin_titolo": "Preimenuj",
   "fin_schede": [
    "Programi",
@@ -43,6 +46,14 @@
    [
     "Premik in razvrščanje",
     "Zbere vse PDF-je (ali epub ali arhive), razpršene po podmapah, in jih razvrsti v mape od A do Ž, po vrsti datoteke ali po datumu fotografiranja."
+   ],
+   [
+    "Sinhronizacija",
+    "Ohranja mapo enako drugi v eni smeri, v načinih Kopiranje in Zrcalo, s predogledom in spori, o katerih odločite vi. Stare različice in odstranjene datoteke gredo v Koš."
+   ],
+   [
+    "Varnostne kopije z različicami",
+    "Datirane različice več map: enake datoteke ne zasedajo dodatnega prostora, preverjanje s kontrolnimi vsotami, različice po dnevih, tednih in mesecih, obnovitev v novo mapo."
    ],
    [
     "Čiščenje",
@@ -121,6 +132,10 @@
     "Koliko trenutno prenašaš in nalagaš, z grafom. Omrežne kartice, usmerjevalnik, DNS, povezani programi in preizkus hitrosti."
    ],
    [
+    "Oddaljeni dostop in aplikacija za Android",
+    "Telefon upravlja Master Organizer na računalniku: datoteke, prostor, dvojniki, diski, avtomatizacije, varnostne kopije. Šifriran kanal, seznanjanje s kodo QR, nobenih vrat, odprtih v internet."
+   ],
+   [
     "Zdravje diskov",
     "Temperatura, obraba, ure delovanja in napake vsakega diska, z oceno v preprostih besedah, preden se pokvari."
    ],
@@ -131,6 +146,10 @@
    [
     "Začasne datoteke in predpomnilnik",
     "Koliko prostora zasedajo začasne datoteke in predpomnilnik brskalnikov ter čiščenje izbranih."
+   ],
+   [
+    "Brskalniki",
+    "Koliko prostora zasedajo profili Chrome, Edge, Brave, Opera, Vivaldi in Firefox, čiščenje samo predpomnilnika, zaznamki v HTML ali v šifrirano kopijo. Gesel in piškotkov se ne dotakne."
    ],
    [
     "Programi ob zagonu",
@@ -187,10 +206,6 @@
   "sezioni": "Razdelki strani",
   "d_h2": "Prenos",
   "d_sotto": "Za Windows sta dve obliki: prenosna, samo datoteka .exe, ki se odpre tudi s ključka USB, ali namestitveni program.",
-  "d_per": {
-   "exe": "Prenosna različica: samo datoteka .exe, nič se ne namešča.",
-   "setup": "Namestitveni program: meni Start, odstranitev med aplikacijami sistema Windows, brez skrbniških pravic."
-  },
   "d_col": [
    "Različica",
    "Datum",
@@ -207,6 +222,18 @@
    "Velikost",
    "SHA-256"
   ],
+  "m_sotto": "Isto okno na Macu. Zavihek Programi namešča s Homebrewom.",
+  "m_per": {
+   "arm": "Maci s čipom Apple (M1 in novejši)",
+   "intel": "Maci s procesorjem Intel"
+  },
+  "m_req": "Zahteva macOS 12 Monterey ali novejši. Odprite datoteko .dmg in povlecite Master Organizer v mapo Aplikacije.",
+  "m_avv_t": "Ob prvem zagonu lahko macOS sporoči, da ne more preveriti razvijalca.",
+  "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“.",
+  "d_per": {
+   "exe": "Prenosna različica: samo datoteka .exe, nič se ne namešča.",
+   "setup": "Namestitveni program: meni Start, odstranitev med aplikacijami sistema Windows, brez skrbniških pravic."
+  },
   "l_per": {
    "appimage": "AppImage: skoraj vsaka distribucija, tudi starejša",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Podatki zavihka Mediji: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ta izdelek uporablja API TMDB, vendar ga TMDB ni odobril ali certificiral."
   ],
   "l_vecchia": "Linux je trenutno na različici {v}: zavihek Mediji bo sledil.",
-  "nota_linux": "64-bitni Linux · {p} · AppImage, ena datoteka",
-  "nota_mac": "macOS 12 ali novejši · Apple Silicon in Intel",
-  "anche": "Tudi za",
-  "m_sotto": "Isto okno na Macu. Zavihek Programi namešča s Homebrewom.",
-  "m_per": {
-   "arm": "Maci s čipom Apple (M1 in novejši)",
-   "intel": "Maci s procesorjem Intel"
-  },
-  "m_req": "Zahteva macOS 12 Monterey ali novejši. Odprite datoteko .dmg in povlecite Master Organizer v mapo Aplikacije.",
-  "m_avv_t": "Ob prvem zagonu lahko macOS sporoči, da ne more preveriti razvijalca.",
-  "m_avv": "To se zgodi z aplikacijami, ki jih Apple ni podpisal. Preverite, ali se prstni odtis SHA-256 ujema z zgornjim (v Terminalu: <code>shasum -a 256 {f}</code>), nato odprite Sistemske nastavitve, Zasebnost in varnost, in izberite „Vseeno odpri“.",
   "d_github": "Ali: prenesi z GitHuba",
   "d_conto": "prenosov skupaj, vse različice (štejemo le število, ničesar o tem, kdo prenaša)",
   "cap": [
@@ -259,7 +275,7 @@
    "Kaj počne vsak razdelek: preimenovanje, dvojniki, čiščenje, večpredstavnost in več.",
    "Pravila, ki varujejo vaše datoteke.",
    "Pravo okno v vseh videzih.",
-   "Windows, Linux in macOS: izberite datoteko.",
+   "Windows, Linux, macOS in Android: izberite svojo datoteko.",
    "Kako pripraviti sveže nameščen računalnik.",
    "Kaj se spremeni v vsaki različici.",
    "Javna koda in licenca.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer je brezplačen in brez oglasov. Če vam koristi, ga lahko podprete z donacijo v kriptovaluti.",
   "don_avv": "Pošljite samo navedeni kovanec po navedenem omrežju: napačno nakazilo je izgubljeno. Pred potrditvijo preverite naslov.",
   "don_copia": "Kopiraj",
-  "don_copiato": "Kopirano"
+  "don_copiato": "Kopirano",
+  "a_sotto": "Aplikacija za telefon, ki upravlja Master Organizer na računalniku. Ima svoje številke različic, drugačne od programa.",
+  "a_per": "Podpisan APK, za Android 8 ali novejši.",
+  "a_req": "APK se prenese samo s tega spletnega mesta in z GitHub: v Play Store ga ni. Ko datoteko odprete, Android prosi za dovoljenje za namestitve iz neznanih virov za aplikacijo, s katero jo odprete (brskalnik ali upravitelj datotek): dovolite ga za to namestitev. Nato v Master Organizer na računalniku vklopite <strong>Oddaljeni dostop</strong> in z aplikacijo skenirajte kodo QR.",
+  "a_avv_t": "Pred namestitvijo preverite podpis.",
+  "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.22.0": [
+   "Brskalniki: profili Chrome, Edge, Brave, Opera, Vivaldi in Firefox s tem, koliko prostora zasedajo; čiščenje samo predpomnilnika (piškotki, gesla in zgodovina se nikoli ne berejo in se jih ne dotakne); izvoz zaznamkov v HTML ali v kopijo, šifrirano z geslom; seznam razširitev.",
+   "Sinhronizacija: pari map, ki ostanejo enaki v eni smeri, v načinih Kopiranje in Zrcalo, s predogledom in izbiro pri sporih. Nič se ne prepiše brez poti nazaj: stare različice in odstranjene datoteke gredo v Koš. Zrcalo se ustavi, če je izvor prazen, če bi odstranilo preveč datotek ali če Koš ni dovolj velik.",
+   "Varnostne kopije: datirane različice ene ali več map, enake datoteke brez dodatnega prostora (trde povezave), preverjanje s kontrolnimi vsotami, različice za hrambo po dnevih, tednih in mesecih, obnovitev vedno v novo mapo in načrtovanje. Stare različice gredo v „_da_svuotare“, ki se izprazni samo, ko potrdite.",
+   "Oddaljeni dostop in aplikacija za Android: telefon upravlja Master Organizer na računalniku, v domačem omrežju, prek Tailscale ali prek posrednika, ki ga gostite sami, po šifriranem kanalu, seznanjenem s kodo QR. Mape in datoteke, prostor, dvojniki, Koš, zdravje diskov (tudi USB, s smartmontools), nadzor, preverjanje datotek, začasne datoteke, programi, ki zaklepajo datoteko, avtomatizacije, nameščeni programi, brskalniki, sinhronizacije in varnostne kopije. APK se prenese s tega spletnega mesta in z GitHub.",
+   "Popravki: odgovor winget „že posodobljeno“ ni več napaka; odstranitev programa se zdaj zares preveri."
+  ],
+  "0.21.0": [
+   "Disk: zemljevid je zdaj z »blazinami« kot v WinDirStatu, šteje prostor, ki ga datoteke res zasedajo na disku, datoteke z več imeni šteje samo enkrat in na celem disku pokaže prosti in neprebrani prostor.",
+   "Zdravje diskov: brez nepotrebnih gumbov za kljukico obraba ostane prazna, ko je disk ne poda, opozorilo pa pove, da preverja vse diske.",
+   "Razveljavitev premika mape in datotek v njej, narejenih skupaj, zdaj uspe naenkrat; dve kopiji programa ne pregledujeta več rokov ob istem času."
+  ],
   "0.20.0": [
    "Načrtuj: lahko samo ukrepa z natančnimi dvojniki (koš, premik v mapo ali trajni izbris), po potrditvi ob ustvarjanju opravila.",
    "Spremljaj: ob vklopu vpraša, kaj z datotekami, ki so že tam."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sinhronizacija",
+    [
+     "Ohranja mapo enako drugi, samo v eni smeri: iz polja <strong>Izvor</strong> v polje <strong>Cilj</strong>. Izberite dve mapi, ime in <strong>Način</strong>, nato <strong>Dodaj par</strong>: pari ostanejo shranjeni in jih lahko znova zaženete, kadar želite.",
+     [
+      "<strong>Kopiranje</strong> doda nove datoteke in posodobi spremenjene; kar je samo v cilju, ostane;",
+      "<strong>Zrcalo</strong> iz cilja odstrani tudi datoteke, ki jih v izvoru ni več: gredo v sistemski Koš."
+     ],
+     "<strong>Primerjaj</strong> za vsako datoteko pokaže, kaj bi se zgodilo: nova, spremenjena, enaka, samo v cilju ali v sporu. Spor je datoteka v cilju, ki je novejša od tiste v izvoru: za vsako izberite, ali jo preskočite, obdržite obe (kopija iz izvora gre zraven, z drugim imenom) ali uporabite tisto iz izvora (tista iz cilja gre v Koš). Tiste brez izbire se preskočijo. <strong>Sinhroniziraj</strong> prosi za potrditev s povzetkom.",
+     "Nič se ne prepiše brez poti nazaj: stara različica posodobljene datoteke gre v Koš, vsaka kopija pa gre skozi začasno datoteko, ki dobi pravo ime šele, ko je kopija dokončana. Zrcalo se samo ustavi in ne odstrani ničesar, če je izvor prazen (na primer odklopljen disk), če bi iz cilja odstranilo preveč datotek brez izrecnega da ali če v Košu ni prostora. Datoteke samo v oblaku in povezave se preskočijo in preštejejo.",
+     "Iz ukazne vrstice: <code>organizer sincronizza elenco</code> in <code>organizer sincronizza esegui</code> (brez <code>--si</code> pokaže samo predogled; spori se preskočijo)."
+    ]
+   ],
+   [
+    "Varnostne kopije",
+    [
+     "Kopira eno ali več map (<strong>Dodaj izvor</strong>) v polje <strong>Cilj</strong>, vsakič kot novo različico: mapo, poimenovano z datumom in uro. Različice so običajne mape, ki se odprejo tudi brez Master Organizer. Datoteka, enaka tisti v prejšnji različici, se ne kopira znova: postane trda povezava (hard link) in ne zaseda dodatnega prostora. Če ciljni disk teh ne zna ustvariti (FAT, exFAT, nekateri omrežni pogoni), je vsaka različica polna kopija, razdelek pa to pove vnaprej.",
+     "<strong>Izvedi zdaj</strong> ustvari novo različico; prekinjena različica nikoli ne šteje. Po kopiranju preverjanje znova prebere vzorec datotek in ga primerja s kontrolnimi vsotami, vzetimi iz izvora; <strong>Popolno preverjanje</strong> znova prebere vse. Lučka vsake varnostne kopije je zelena, če je najnovejša različica mlajša od 2 dni. <strong>Izračunaj prostor</strong> pove, koliko zasedajo različice in koliko je prostora v cilju.",
+     "<strong>Različice za hrambo</strong>: koliko jih obdržati po dnevih, tednih in mesecih. Druge se ne izbrišejo: gredo v mapo „_da_svuotare“ varnostne kopije, nikoli v sistemski Koš, <strong>Izprazni…</strong> pa jih trajno izbriše šele po vprašanju. Najnovejša različica ostane vedno, redčenje pa se zgodi samo po uspešnem zagonu: prazna ali prepolovljena različica (odklopljen izvorni disk, izpraznjena mapa) ne odnese dobrih.",
+     "<strong>Obnovi…</strong> vrne različico ali samo eno od njenih podmap, vedno v novo mapo, ki jo izberete: izvirnikov se ne dotakne. <strong>Načrtuj…</strong> zažene varnostno kopijo vsak dan ob izbrani uri, prek razdelka Načrtuj. Iz ukazne vrstice: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Čiščenje",
     [
      "Najde datoteke in mape za odstranitev. Trije načini:",
@@ -767,7 +822,7 @@
      ],
      "Da se pomnilnik ne napolni, od vsake mape ostane kot samostojnih elementov le 24 največjih datotek; ostale postanejo en sam element, „Manjše datoteke: N“, v sivi barvi. Velikosti map vedno štejejo vse.",
      "Z izbranim elementom: <strong>Odpri mapo</strong> jo odpre v upravitelju datotek (za datoteko mapo, ki jo vsebuje); <strong>Pošlji v Koš</strong> pošlje v Koš datoteko ali celo mapo, po vprašanju, ki pove, koliko tehta, in se obnovi iz Dnevnika; <strong>Izbriši za vedno</strong> velja le za datoteke. Korena diska, uporabniške mape in sistemskih map (Windows, Program Files, /usr in podobne) od tu ni mogoče izbrisati. Po brisanju se velikosti posodobijo brez ponovnega branja diska.",
-     "V simbolne povezave in stičišča (junctions) ne vstopa, ker bi isti prostor štela dvakrat; v Linuxu in na Macu tudi ne v druge diske, priklopljene znotraj mape. Mape, ki jih zaradi dovoljenj ni mogoče prebrati, se preštejejo in navedejo na koncu."
+     "Velikost je prostor, ki ga datoteka res zaseda na disku (v blokih, manj, če je stisnjena), ne njena dolžina: zato je lahko malo večja od vsote datotek. Datoteka z več imeni (trda povezava) se šteje samo enkrat. Zemljevid je z »blazinami«: vsaka gnezdena mapa dvigne greben, svetloba pa pokaže meje. Če analiziraš cel disk, se pojavita še dva bloka: <strong>Prosti prostor</strong> in <strong>Zasedeni prostor, neprebran</strong> (sistemske datoteke in stvari, ki jih branje ne vidi); ni ju mogoče izbrisati. V simbolne povezave in stičišča (junctions) ne vstopa, ker bi isti prostor štela dvakrat; v Linuxu in na Macu tudi ne v druge diske, priklopljene znotraj mape. Mape, ki jih zaradi dovoljenj ni mogoče prebrati, se preštejejo in navedejo na koncu."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Oddaljeni dostop in aplikacija za Android",
+    [
+     "Z aplikacijo Organizer za Android telefon upravlja Master Organizer na tem računalniku. V razdelku <strong>Oddaljeni dostop</strong> izberite <strong>Mape v skupni rabi s telefonom</strong> (telefon vidi samo te), polje <strong>Pot</strong> in po koliko minutah se sam izklopi; nato <strong>Vklopi</strong> in <strong>Seznani telefon</strong> ter z aplikacijo skenirajte kodo QR. Koda QR velja nekaj minut in samo za en telefon; omogočen telefon odstranite z <strong>Odvzemi</strong>. Oddaljeni dostop ostane izklopljen, dokler ga ne vklopite.",
+     "Poti:",
+     [
+      "<strong>domače omrežje</strong>: računalnik posluša samo na zasebnih naslovih lokalnega omrežja;",
+      "<strong>Tailscale</strong>, če je nameščen: tudi zdoma, samo v zasebnem omrežju Tailscale;",
+      "<strong>posrednik</strong>: posrednik (relay), ki ga gostite sami (program organizer-relay, v izvorni kodi). Računalnik in telefon se oba povežeta navzven do njega, on pa prenaša samo šifrirane bajte. Projekt nima svojega posrednika."
+     ],
+     "V načinu <strong>Samodejno</strong> se poskusijo v tem vrstnem redu. Nikoli vrata, odprta v internet, nikoli UPnP. Kanal je šifriran od konca do konca (Noise) s ključi, izmenjanimi prek kode QR: niti posrednik ne more prebrati, kaj gre skozi. Računalnik odgovarja samo na zaprt seznam zahtev: brez terminala, brez oddaljenega namizja, brez datotek zunaj map v skupni rabi.",
+     "S telefona: mape in datoteke (tudi na računalnik in z njega, s kontrolno vsoto, preverjeno ob koncu prenosa), prostor, dvojniki, Koš z razveljavitvijo, zdravje diskov (tudi USB, s smartmontools), nadzor, preverjanje datotek, začasne datoteke, programi, ki zaklepajo datoteko, avtomatizacije (zaženi, vklopi, izklopi), nameščeni programi (posodobitev in odstranitev samo tistih, ki se odstranijo brez oken na računalniku), brskalniki, sinhronizacije in varnostne kopije, že ustvarjene na računalniku. Datoteke, odstranjene iz map v skupni rabi, gredo v Koš računalnika; mapa „_da_svuotare“ varnostnih kopij se s telefona ne prazni.",
+     "Aplikacija potrebuje Android 8 ali novejši. Je podpisan APK, prenesen s tega spletnega mesta (stran za prenos, s prstnim odtisom potrdila) ali z GitHub; v Play Store ga ni. Ima svoje številke različic. Iz ukazne vrstice na računalniku: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Zdravje diskov",
     [
      "<strong>Hiter pregled</strong> vpraša diske, ali so v redu. <strong>Popoln pregled</strong> doda temperaturo, obrabo, ure delovanja in napake, zato sistem zahteva dovoljenje skrbnika. Če je disk v nevarnosti, takoj kopiraj pomembne datoteke drugam.",
@@ -1002,6 +1072,15 @@
     "Začasne datoteke in predpomnilnik",
     [
      "<strong>Začni iskanje</strong> stehta začasne datoteke, predpomnilnik brskalnikov in sistema ter pri vsakem pove, kaj se zgodi, če ga odstraniš. <strong>Počisti označene</strong> jih izbriše za vedno, mimo Koša. Sveže datoteke in tiste v uporabi ostanejo; dokumenti, gesla, zgodovina in zaznamki se ne dotaknejo."
+    ]
+   ],
+   [
+    "Brskalniki",
+    [
+     "Poišče profile Chrome, Edge, Brave, Opera, Vivaldi in Firefox ter za vsakega, koliko prostora zasedajo predpomnilnik, piškotki, zgodovina, zaznamki in razširitve: pritisnite <strong>Začni iskanje</strong>. Pri piškotkih, geslih, zgodovini in sejah se gleda samo velikost: nikoli se ne odprejo in se jih nikoli ne dotakne.",
+     "<strong>Počisti predpomnilnik označenih</strong> odstrani samo datoteke v mapah predpomnilnika, ki jih brskalnik sam znova ustvari: trajno, brez Koša. Z odprtim brskalnikom se sprosti manj (na Linuxu in na Macu se njegov profil v celoti preskoči): najprej ga zaprite. Za piškotke in zgodovino <strong>Odpri nastavitve podatkov</strong> odpre stran samega brskalnika, ki jih izbriše.",
+     "Profil izberite s klikom na njegovo vrstico: <strong>Izvozi zaznamke</strong> jih zapiše v datoteko HTML v novi mapi, za uvoz v katerikoli brskalnik; <strong>Končnice</strong> pokaže seznam razširitev, samo za branje. Zaznamke Firefox izvozite iz samega Firefox (Zaznamki, Upravljanje zaznamkov, Izvozi zaznamke v HTML).",
+     "<strong>Šifrirana kopija zaznamkov</strong> shrani zaznamke, seznam razširitev in nekaj neškodljivih nastavitev v datoteko .orgsegnalibri, zaklenjeno z geslom z vsaj 10 znaki (Argon2id in XChaCha20-Poly1305). Nikoli gesel, piškotkov ali zgodovine. Geslo se ne shrani: če ga pozabite, datoteke nihče več ne more odpreti. <strong>Odpri šifrirano kopijo</strong> v novo mapo zapiše datoteko HTML za uvoz v brskalnik in leggimi.txt; Organizer nikoli ne piše v profile. Iz ukazne vrstice: <code>organizer browser elenco</code>."
     ]
    ],
    [

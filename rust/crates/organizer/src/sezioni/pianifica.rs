@@ -78,6 +78,10 @@ fn regola(azione: &Azione, ora: &str, dove: &str) -> String {
             "Ogni giorno alle {0}, senza chiedere altro, i doppioni esatti in «{1}» saranno eliminati PER SEMPRE: non si possono recuperare. Per ogni gruppo resta il file più vecchio. Confermi?",
             &[&ora, &dove],
         ),
+        Azione::Backup { id } => tf(
+            "Ogni giorno alle {0} parte da solo il backup {1}: una versione nuova nella destinazione, quelle in più vanno nel Cestino. Confermi?",
+            &[&ora, id],
+        ),
     }
 }
 
@@ -91,9 +95,15 @@ impl Pianifica {
                 Some(Azione::Cestino) => 1,
                 Some(Azione::Sposta { .. }) => 2,
                 Some(Azione::Elimina) => 3,
+                Some(Azione::Backup { .. }) => AZIONI.len(),
             };
-            let azione = t(AZIONI.get(quale).copied().unwrap_or(AZIONI[0]));
-            let valori = vec![j.nome.clone(), j.comando.join(" "), j.ora.clone(), ultimo, azione];
+            let azione = match AZIONI.get(quale) {
+                Some(a) => t(a),
+                None => t("Backup"),
+            };
+            // spenta dal telefono (Remoto): resta in elenco, il sistema non la lancia
+            let ora = if j.spenta { tf("{0} (spenta)", &[&j.ora]) } else { j.ora.clone() };
+            let valori = vec![j.nome.clone(), j.comando.join(" "), ora, ultimo, azione];
             self.tab.aggiungi(j, valori, Come::default().bloccato(true));
         }
     }

@@ -12,6 +12,9 @@
   "intro": "Master Organizer installiert die Programme, die du immer brauchst, in einem Rutsch und vereint in einem Fenster die Werkzeuge zum Umbenennen, Finden von Duplikaten, Sortieren und Aufräumen deiner Ordner.",
   "scarica": "Master Organizer {v} herunterladen",
   "nota": "Windows 10 und 11, 64 Bit · {p} · eine einzige Datei, keine Installation",
+  "nota_linux": "Linux 64 Bit · {p} · AppImage, eine einzige Datei",
+  "nota_mac": "macOS 12 oder neuer · Apple Silicon und Intel",
+  "anche": "Auch für",
   "fin_titolo": "Umbenennen",
   "fin_schede": [
    "Programme",
@@ -43,6 +46,14 @@
    [
     "Verschieben und sortieren",
     "Sammle alle PDFs (oder epubs oder Archive) aus den Unterordnern ein, sortiere sie in Ordner von A bis Z, nach Dateityp oder nach dem Aufnahmedatum eines Fotos."
+   ],
+   [
+    "Synchronisieren",
+    "Hält einen Ordner in einer Richtung gleich wie einen anderen, in den Modi Kopieren und Spiegel, mit Vorschau und Konflikten, über die du entscheidest. Alte Versionen und entfernte Dateien kommen in den Papierkorb."
+   ],
+   [
+    "Backup mit Versionen",
+    "Datierte Versionen mehrerer Ordner: Gleiche Dateien belegen keinen zusätzlichen Platz, Prüfung mit Prüfsummen, Versionen nach Tag, Woche und Monat, Wiederherstellung in einen neuen Ordner."
    ],
    [
     "Bereinigung",
@@ -121,6 +132,10 @@
     "Wie viel du gerade herunter- und hochlädst, mit Diagramm. Netzwerkadapter, Router, DNS, verbundene Programme und Geschwindigkeitstest."
    ],
    [
+    "Remote und Android-App",
+    "Das Handy steuert Master Organizer auf dem PC: Dateien, Platz, Duplikate, Laufwerke, Automatisierungen, Backups. Verschlüsselter Kanal, Kopplung per QR-Code, keine offenen Ports ins Internet."
+   ],
+   [
     "Datenträgerzustand",
     "Temperatur, Verschleiß, Betriebsstunden und Fehler jedes Datenträgers, mit einer Bewertung in einfachen Worten, bevor er ausfällt."
    ],
@@ -131,6 +146,10 @@
    [
     "Temporäres und Caches",
     "Wie viel Platz temporäre Dateien und Browser-Caches belegen, und das Bereinigen der von dir gewählten."
+   ],
+   [
+    "Browser",
+    "Wie viel Platz die Profile von Chrome, Edge, Brave, Opera, Vivaldi und Firefox belegen, Leeren nur des Caches, Lesezeichen als HTML oder als verschlüsselte Kopie. Passwörter und Cookies werden nicht angerührt."
    ],
    [
     "Autostart-Programme",
@@ -187,10 +206,6 @@
   "sezioni": "Abschnitte der Seite",
   "d_h2": "Download",
   "d_sotto": "Zwei Varianten für Windows: die portable, nur die .exe-Datei zum Öffnen, auch von einem USB-Stick, oder das Installationsprogramm.",
-  "d_per": {
-   "exe": "Portabel: nur die .exe-Datei, keine Installation.",
-   "setup": "Installationsprogramm: Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte."
-  },
   "d_col": [
    "Version",
    "Datum",
@@ -207,6 +222,18 @@
    "Größe",
    "SHA-256"
   ],
+  "m_sotto": "Dasselbe Fenster auf einem Mac. Der Tab Programme installiert mit Homebrew.",
+  "m_per": {
+   "arm": "Macs mit Apple-Chip (M1 und neuer)",
+   "intel": "Macs mit Intel-Prozessor"
+  },
+  "m_req": "Erfordert macOS 12 Monterey oder neuer. Öffne die .dmg-Datei und zieh Master Organizer in den Ordner Programme.",
+  "m_avv_t": "Beim ersten Start meldet macOS eventuell, dass der Entwickler nicht überprüft werden kann.",
+  "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“.",
+  "d_per": {
+   "exe": "Portabel: nur die .exe-Datei, keine Installation.",
+   "setup": "Installationsprogramm: Startmenü, Deinstallation über die Windows-Apps, ohne Administratorrechte."
+  },
   "l_per": {
    "appimage": "AppImage: fast jede Distribution, auch ältere",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Daten des Reiters Medien: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dieses Produkt verwendet die TMDB-API, wird aber von TMDB weder unterstützt noch zertifiziert."
   ],
   "l_vecchia": "Linux steht derzeit bei Version {v}: der Reiter Medien folgt.",
-  "nota_linux": "Linux 64 Bit · {p} · AppImage, eine einzige Datei",
-  "nota_mac": "macOS 12 oder neuer · Apple Silicon und Intel",
-  "anche": "Auch für",
-  "m_sotto": "Dasselbe Fenster auf einem Mac. Der Tab Programme installiert mit Homebrew.",
-  "m_per": {
-   "arm": "Macs mit Apple-Chip (M1 und neuer)",
-   "intel": "Macs mit Intel-Prozessor"
-  },
-  "m_req": "Erfordert macOS 12 Monterey oder neuer. Öffne die .dmg-Datei und zieh Master Organizer in den Ordner Programme.",
-  "m_avv_t": "Beim ersten Start meldet macOS eventuell, dass der Entwickler nicht überprüft werden kann.",
-  "m_avv": "Das passiert bei Apps, die nicht von Apple signiert sind. Prüfe, ob der SHA-256-Fingerabdruck mit dem oben genannten übereinstimmt (im Terminal: <code>shasum -a 256 {f}</code>), öffne dann Systemeinstellungen, Datenschutz &amp; Sicherheit, und wähle „Dennoch öffnen“.",
   "d_github": "Alternativ: von GitHub herunterladen",
   "d_conto": "Downloads insgesamt, alle Versionen (wir zählen nur die Zahl, nichts über die Person)",
   "cap": [
@@ -259,7 +275,7 @@
    "Was jeder Bereich tut: Umbenennen, Duplikate, Aufräumen, Medien und mehr.",
    "Die Regeln, die Ihre Dateien schützen.",
    "Das echte Fenster in allen Designs.",
-   "Windows, Linux und macOS: wählen Sie Ihre Datei.",
+   "Windows, Linux, macOS und Android: Wähle deine Datei.",
    "So richten Sie einen frisch installierten PC ein.",
    "Was sich in jeder Version ändert.",
    "Öffentlicher Code und Lizenz.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer ist kostenlos und werbefrei. Wenn es dir nützt, kannst du es mit einer Spende in Kryptowährung unterstützen.",
   "don_avv": "Sende nur die angegebene Münze über das angegebene Netzwerk: eine falsche Überweisung ist verloren. Prüfe die Adresse, bevor du bestätigst.",
   "don_copia": "Kopieren",
-  "don_copiato": "Kopiert"
+  "don_copiato": "Kopiert",
+  "a_sotto": "Die Handy-App, die Master Organizer auf dem PC steuert. Sie hat eigene Versionsnummern, andere als die des Programms.",
+  "a_per": "Signierte APK, für Android 8 oder neuer.",
+  "a_req": "Die APK gibt es nur auf dieser Seite und auf GitHub: Sie ist nicht im Play Store. Wenn du die Datei öffnest, fragt Android, ob du Installationen aus unbekannten Quellen für die App erlaubst, mit der du sie öffnest (Browser oder Dateimanager): Erlaube es für diese Installation. Schalte dann in Master Organizer auf dem PC <strong>Remote</strong> ein und scanne den QR-Code mit der App.",
+  "a_avv_t": "Prüfe vor der Installation die Signatur.",
+  "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
  },
  "novita": {
+  "0.22.0": [
+   "Browser: die Profile von Chrome, Edge, Brave, Opera, Vivaldi und Firefox mit ihrem Platzbedarf; Leeren nur des Caches (Cookies, Passwörter und Verlauf werden nie gelesen oder angerührt); Lesezeichen als HTML exportiert oder als mit Passwort verschlüsselte Kopie; Liste der Erweiterungen.",
+   "Synchronisieren: Ordnerpaare, die in einer Richtung gleich gehalten werden, in den Modi Kopieren und Spiegel, mit Vorschau und Entscheidung bei Konflikten. Nichts wird ohne Weg zurück überschrieben: Alte Versionen und entfernte Dateien kommen in den Papierkorb. Spiegel hält an, wenn die Quelle leer ist, wenn zu viele Dateien entfernt würden oder wenn der Papierkorb nicht groß genug ist.",
+   "Backup: datierte Versionen eines oder mehrerer Ordner, gleiche Dateien ohne zusätzlichen Platz (feste Links), Prüfung mit Prüfsummen, zu behaltende Versionen nach Tag, Woche und Monat, Wiederherstellung immer in einen neuen Ordner, und Planung. Alte Versionen kommen nach „_da_svuotare“, das erst geleert wird, wenn du es bestätigst.",
+   "Remote und Android-App: Das Handy steuert Master Organizer auf dem PC, im Heimnetz, über Tailscale oder über ein Relay, das du selbst betreibst, über einen verschlüsselten Kanal, gekoppelt per QR-Code. Ordner und Dateien, Platz, Duplikate, Papierkorb, Zustand der Laufwerke (auch USB-Laufwerke, mit smartmontools), Monitor, Dateiprüfungen, temporäre Dateien, Programme, die eine Datei sperren, Automatisierungen, installierte Programme, Browser, Synchronisierungen und Backups. Die APK gibt es auf dieser Seite und auf GitHub.",
+   "Korrekturen: Wenn winget „bereits aktuell“ antwortet, ist das kein Fehler mehr; die Deinstallation eines Programms wird jetzt wirklich geprüft."
+  ],
+  "0.21.0": [
+   "Datenträger: Die Karte ist jetzt wie in WinDirStat mit Kissen schattiert, zählt den Platz, den Dateien wirklich auf dem Datenträger belegen, zählt Dateien mit mehreren Namen nur einmal und zeigt bei einem ganzen Datenträger den freien und den nicht gelesenen Platz.",
+   "Zustand der Datenträger: Ohne die Häkchen-Schaltflächen, die nicht nötig waren, bleibt der Verschleiß leer, wenn der Datenträger ihn nicht meldet, und die Warnung sagt, dass sie alle Datenträger prüft.",
+   "Das Rückgängigmachen einer Verschiebung eines Ordners und der Dateien darin, die zusammen gemacht wurde, klappt jetzt in einem Schritt; zwei Kopien des Programms gehen die Fristen nicht mehr gleichzeitig durch."
+  ],
   "0.20.0": [
    "Planen: kann exakte Duplikate selbst behandeln (Papierkorb, Verschieben in einen Ordner oder endgültiges Löschen), nach der Bestätigung beim Anlegen der Planung.",
    "Beobachten: fragt beim Einschalten, was mit den schon vorhandenen Dateien geschehen soll."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchronisieren",
+    [
+     "Hält einen Ordner gleich wie einen anderen, nur in einer Richtung: von der <strong>Quelle</strong> zum <strong>Ziel</strong>. Wähle die beiden Ordner, einen Namen und den <strong>Modus</strong>, dann <strong>Paar hinzufügen</strong>: Die Paare bleiben gespeichert und lassen sich jederzeit wieder ausführen.",
+     [
+      "<strong>Kopieren</strong> fügt neue Dateien hinzu und aktualisiert geänderte; was nur im Ziel existiert, bleibt;",
+      "<strong>Spiegel</strong> entfernt aus dem Ziel auch die Dateien, die nicht mehr in der Quelle sind: Sie kommen in den Papierkorb des Systems."
+     ],
+     "<strong>Vergleichen</strong> zeigt für jede Datei, was passieren würde: neu, geändert, gleich, nur im Ziel oder im Konflikt. Ein Konflikt ist eine Datei im Ziel, die neuer ist als die in der Quelle: Wähle für jede, ob du sie überspringst, beide behältst (die Kopie aus der Quelle kommt mit anderem Namen daneben) oder die aus der Quelle verwendest (die im Ziel kommt in den Papierkorb). Die ohne Entscheidung werden übersprungen. <strong>Synchronisieren</strong> fragt mit einer Zusammenfassung nach einer Bestätigung.",
+     "Nichts wird ohne Weg zurück überschrieben: Die alte Version einer aktualisierten Datei kommt in den Papierkorb, und jede Kopie geht über eine temporäre Datei, die erst dann den richtigen Namen bekommt, wenn die Kopie vollständig ist. Spiegel hält von selbst an, ohne etwas zu entfernen, wenn die Quelle leer ist (zum Beispiel ein getrenntes Laufwerk), wenn es ohne ausdrückliches Ja zu viele Dateien aus dem Ziel entfernen würde oder wenn im Papierkorb kein Platz ist. Nur in der Cloud liegende Dateien und Verknüpfungen werden übersprungen und gezählt.",
+     "Über die Befehlszeile: <code>organizer sincronizza elenco</code> und <code>organizer sincronizza esegui</code> (ohne <code>--si</code> zeigt es nur die Vorschau; Konflikte werden übersprungen)."
+    ]
+   ],
+   [
+    "Backup",
+    [
+     "Kopiert einen oder mehrere Ordner (<strong>Quelle hinzufügen</strong>) in ein <strong>Ziel</strong>, jedes Mal als neue Version: ein Ordner, benannt mit Datum und Uhrzeit. Die Versionen sind normale Ordner, die sich auch ohne Master Organizer öffnen lassen. Eine Datei, die gleich der in der vorigen Version ist, wird nicht erneut kopiert: Sie wird ein fester Link und belegt keinen zusätzlichen Platz. Kann das Ziellaufwerk keine anlegen (FAT, exFAT, manche Netzlaufwerke), ist jede Version eine vollständige Kopie, und der Bereich sagt es vorher.",
+     "<strong>Jetzt ausführen</strong> erstellt eine neue Version; eine unterbrochene Version zählt nie. Nach dem Kopieren liest eine Prüfung eine Stichprobe der Dateien zurück und vergleicht sie mit den Prüfsummen aus der Quelle; <strong>Vollständige Überprüfung</strong> liest alle zurück. Das Licht jedes Backups ist grün, wenn die letzte Version jünger als 2 Tage ist. <strong>Platz berechnen</strong> sagt, wie viel die Versionen belegen und wie viel im Ziel frei ist.",
+     "<strong>Zu behaltende Versionen</strong>: wie viele nach Tag, Woche und Monat behalten werden. Die anderen werden nicht gelöscht: Sie kommen in den Ordner „_da_svuotare“ des Backups, nie in den Papierkorb des Systems, und <strong>Leeren…</strong> löscht sie endgültig erst nach einer Rückfrage. Die neueste Version bleibt immer, und ausgedünnt wird nur nach einem erfolgreichen Durchlauf: Eine leere oder halbierte Version (Quelllaufwerk getrennt, Ordner geleert) nimmt die guten nicht weg.",
+     "<strong>Wiederherstellen…</strong> holt eine Version zurück, oder nur einen ihrer Unterordner, immer in einen neuen Ordner deiner Wahl: Die Originale werden nicht angerührt. <strong>Planen…</strong> führt das Backup jeden Tag zur gewählten Uhrzeit aus, über den Bereich Planen. Über die Befehlszeile: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Bereinigung",
     [
      "Findet Dateien und Ordner zum Entfernen. Drei Modi:",
@@ -767,7 +822,7 @@
      ],
      "Damit der Speicher nicht vollläuft, bleiben von jedem Ordner nur die 24 größten Dateien eigene Einträge; die anderen werden zu einem einzigen Eintrag, „N kleinere Dateien“, in Grau. Die Größen der Ordner zählen immer alles.",
      "Mit dem gewählten Eintrag: <strong>Ordner öffnen</strong> öffnet ihn im Dateimanager (bei einer Datei den Ordner, der sie enthält); <strong>In den Papierkorb</strong> verschiebt die Datei oder den ganzen Ordner in den Papierkorb, nach einer Frage, die sagt, wie groß er ist, und lässt sich im Protokoll wiederherstellen; <strong>Endgültig löschen</strong> gilt nur für Dateien. Das Stammverzeichnis eines Datenträgers, der Benutzerordner und die Systemordner (Windows, Programme, /usr und ähnliche) lassen sich hier nicht löschen. Nach dem Löschen werden die Größen aktualisiert, ohne den Datenträger neu zu lesen.",
-     "Verknüpfungen und Junctions werden nicht betreten, weil sie denselben Platz doppelt zählen würden; unter Linux und auf dem Mac auch keine anderen Datenträger, die im Ordner eingehängt sind. Ordner, die wegen fehlender Berechtigungen nicht gelesen werden können, werden gezählt und am Ende genannt."
+     "Die Größe ist der Platz, den die Datei wirklich auf dem Datenträger belegt (in Blöcken, weniger wenn sie komprimiert ist), nicht ihre Länge: Deshalb kann sie etwas größer sein als die Summe der Dateien. Eine Datei mit mehreren Namen (fester Link) wird nur einmal gezählt. Die Karte ist mit „Kissen“ schattiert: Jeder verschachtelte Ordner hebt einen Grat an, und das Licht macht die Grenzen sichtbar. Wenn du einen ganzen Datenträger analysierst, erscheinen zwei zusätzliche Blöcke: <strong>Freier Platz</strong> und <strong>Belegter Platz, nicht gelesen</strong> (Systemdateien und Dinge, die das Lesen nicht sieht); sie können nicht gelöscht werden. Verknüpfungen und Junctions werden nicht betreten, weil sie denselben Platz doppelt zählen würden; unter Linux und auf dem Mac auch keine anderen Datenträger, die im Ordner eingehängt sind. Ordner, die wegen fehlender Berechtigungen nicht gelesen werden können, werden gezählt und am Ende genannt."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Remote und Android-App",
+    [
+     "Mit der Organizer-App für Android steuert das Handy Master Organizer auf diesem PC. Wähle im Bereich <strong>Remote</strong> die <strong>Mit dem Telefon geteilte Ordner</strong> (das Handy sieht nur diese), den <strong>Weg</strong> und nach wie vielen Minuten es sich von selbst ausschaltet; dann <strong>Einschalten</strong> und <strong>Telefon koppeln</strong>, und scanne den QR-Code mit der App. Der QR-Code gilt ein paar Minuten und nur für ein Handy; ein zugelassenes Handy entfernst du mit <strong>Widerrufen</strong>. Remote bleibt aus, bis du es einschaltest.",
+     "Die Wege:",
+     [
+      "<strong>Heimnetz</strong>: Der PC lauscht nur auf den privaten Adressen des lokalen Netzwerks;",
+      "<strong>Tailscale</strong>, falls installiert: auch außer Haus, nur im privaten Tailscale-Netz;",
+      "<strong>Relay</strong>: ein Relay, das du selbst betreibst (das Programm organizer-relay, im Quellcode). PC und Handy verbinden sich beide nach außen damit, und es leitet nur verschlüsselte Bytes weiter. Das Projekt hat kein eigenes Relay."
+     ],
+     "Bei <strong>Automatisch</strong> werden sie in dieser Reihenfolge versucht. Nie offene Ports ins Internet, nie UPnP. Der Kanal ist Ende-zu-Ende verschlüsselt (Noise), mit den Schlüsseln, die über den QR-Code ausgetauscht werden: Nicht einmal das Relay kann lesen, was durchgeht. Der PC beantwortet nur eine geschlossene Liste von Anfragen: kein Terminal, kein Remote-Desktop, keine Dateien außerhalb der geteilten Ordner.",
+     "Vom Handy aus: Ordner und Dateien (auch zum und vom PC, mit Prüfsummen-Kontrolle am Ende der Übertragung), Platz, Duplikate, Papierkorb mit Rückgängig, Zustand der Laufwerke (auch USB-Laufwerke, mit smartmontools), Monitor, Dateiprüfungen, temporäre Dateien, Programme, die eine Datei sperren, Automatisierungen (ausführen, einschalten, ausschalten), installierte Programme (aktualisieren und deinstallieren nur die, die sich ohne Fenster auf dem PC entfernen lassen), Browser, Synchronisierungen und Backups, die schon auf dem PC angelegt sind. Aus den geteilten Ordnern entfernte Dateien kommen in den Papierkorb des PCs; der Ordner „_da_svuotare“ der Backups wird nicht vom Handy aus geleert.",
+     "Die App braucht Android 8 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Datenträgerzustand",
     [
      "<strong>Schnellprüfung</strong> fragt die Datenträger, ob es ihnen gut geht. <strong>Vollständige Prüfung</strong> ergänzt Temperatur, Verschleiß, Betriebsstunden und Fehler, und dafür fragt das System nach der Erlaubnis des Administrators. Ist ein Datenträger in Gefahr, kopiere die wichtigen Dateien sofort woandershin.",
@@ -1002,6 +1072,15 @@
     "Temporäres und Caches",
     [
      "<strong>Suche starten</strong> wiegt die temporären Dateien, die Browser-Caches und die des Systems und sagt für jede, was beim Entfernen passiert. <strong>Markierte bereinigen</strong> löscht sie endgültig, ohne den Papierkorb. Neue Dateien und die in Benutzung bleiben; Dokumente, Passwörter, Verlauf und Favoriten bleiben unberührt."
+    ]
+   ],
+   [
+    "Browser",
+    [
+     "Findet die Profile von Chrome, Edge, Brave, Opera, Vivaldi und Firefox und für jedes, wie viel Platz Cache, Cookies, Verlauf, Lesezeichen und Erweiterungen belegen: Drücke <strong>Suche starten</strong>. Bei Cookies, Passwörtern, Verlauf und Sitzungen wird nur die Größe angesehen: Sie werden nie geöffnet und nie angerührt.",
+     "<strong>Cache der markierten leeren</strong> entfernt nur die Dateien in den Cache-Ordnern, die der Browser von selbst neu aufbaut: endgültig, ohne Umweg über den Papierkorb. Bei offenem Browser wird weniger frei (unter Linux und auf dem Mac wird sein Profil ganz übersprungen): Schließe ihn vorher. Für Cookies und Verlauf öffnet <strong>Dateneinstellungen öffnen</strong> die Seite des Browsers selbst, die sie löscht.",
+     "Wähle ein Profil mit einem Klick auf seine Zeile: <strong>Lesezeichen exportieren</strong> schreibt sie in eine HTML-Datei in einem neuen Ordner, zum Importieren in jeden Browser; <strong>Erweiterungen</strong> zeigt die Liste, nur zum Lesen. Die Lesezeichen von Firefox werden in Firefox selbst exportiert (Lesezeichen, Lesezeichen verwalten, Lesezeichen nach HTML exportieren).",
+     "<strong>Verschlüsselte Kopie der Lesezeichen</strong> speichert Lesezeichen, die Liste der Erweiterungen und ein paar harmlose Einstellungen in einer .orgsegnalibri-Datei, gesperrt mit einem Passwort von mindestens 10 Zeichen (Argon2id und XChaCha20-Poly1305). Nie Passwörter, Cookies oder Verlauf. Das Passwort wird nicht gespeichert: Vergisst du es, kann niemand die Datei wieder öffnen. <strong>Verschlüsselte Kopie öffnen</strong> schreibt in einen neuen Ordner die HTML-Datei zum Importieren in den Browser und eine leggimi.txt; Organizer schreibt nie in die Profile. Über die Befehlszeile: <code>organizer browser elenco</code>."
     ]
    ],
    [

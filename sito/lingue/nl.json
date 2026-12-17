@@ -12,6 +12,9 @@
   "intro": "Master Organizer installeert de apps die je altijd gebruikt in één keer en brengt in één venster de hulpmiddelen samen om te hernoemen, duplicaten te vinden, te sorteren en je mappen op te ruimen.",
   "scarica": "Master Organizer {v} downloaden",
   "nota": "Windows 10 en 11, 64-bits · {p} · één bestand, geen installatie",
+  "nota_linux": "64-bits Linux · {p} · AppImage, één bestand",
+  "nota_mac": "macOS 12 of nieuwer · Apple Silicon en Intel",
+  "anche": "Ook voor",
   "fin_titolo": "Hernoemen",
   "fin_schede": [
    "Programma's",
@@ -43,6 +46,14 @@
    [
     "Verplaatsen en sorteren",
     "Verzamel alle pdf's (of epubs, of archieven) uit submappen, sorteer ze in mappen van A tot Z, op bestandstype of op de opnamedatum van een foto."
+   ],
+   [
+    "Synchroniseren",
+    "Houdt een map in één richting gelijk aan een andere, in de modi Kopiëren en Spiegel, met een voorvertoning en conflicten waarover jij beslist. Oude versies en verwijderde bestanden gaan naar de Prullenbak."
+   ],
+   [
+    "Back-up met versies",
+    "Gedateerde versies van meerdere mappen: identieke bestanden nemen geen extra ruimte in, verificatie met vingerafdrukken, versies per dag, week en maand, herstellen naar een nieuwe map."
    ],
    [
     "Opruiming",
@@ -121,6 +132,10 @@
     "Hoeveel je nu downloadt en uploadt, met grafiek. Netwerkadapters, router, DNS, verbonden programma's en snelheidstest."
    ],
    [
+    "Op afstand en Android-app",
+    "De telefoon bestuurt Master Organizer op de pc: bestanden, ruimte, duplicaten, schijven, automatiseringen, back-ups. Versleuteld kanaal, koppelen met een QR-code, geen poorten open naar internet."
+   ],
+   [
     "Gezondheid van de schijven",
     "Temperatuur, slijtage, uren en fouten van elke schijf, met een oordeel in gewone woorden voordat hij kapotgaat."
    ],
@@ -131,6 +146,10 @@
    [
     "Tijdelijk en cache",
     "Hoeveel ruimte tijdelijke bestanden en browsercaches innemen, en het opruimen van wat je kiest."
+   ],
+   [
+    "Browsers",
+    "Hoeveel ruimte de profielen van Chrome, Edge, Brave, Opera, Vivaldi en Firefox innemen, alleen de cache opruimen, bladwijzers naar HTML of naar een versleutelde kopie. Wachtwoorden en cookies blijven onaangeroerd."
    ],
    [
     "Opstartprogramma's",
@@ -187,10 +206,6 @@
   "sezioni": "Onderdelen van de pagina",
   "d_h2": "Download",
   "d_sotto": "Twee vormen voor Windows: de draagbare, alleen het .exe-bestand om te openen, ook vanaf een USB-stick, of het installatieprogramma.",
-  "d_per": {
-   "exe": "Draagbaar: alleen het .exe-bestand, niets te installeren.",
-   "setup": "Installatieprogramma: Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig."
-  },
   "d_col": [
    "Versie",
    "Datum",
@@ -207,6 +222,18 @@
    "Grootte",
    "SHA-256"
   ],
+  "m_sotto": "Hetzelfde venster op een Mac. Het tabblad Programma's installeert met Homebrew.",
+  "m_per": {
+   "arm": "Macs met Apple-chip (M1 en nieuwer)",
+   "intel": "Macs met Intel-processor"
+  },
+  "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Master Organizer naar de map Apps.",
+  "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
+  "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”.",
+  "d_per": {
+   "exe": "Draagbaar: alleen het .exe-bestand, niets te installeren.",
+   "setup": "Installatieprogramma: Startmenu, te verwijderen via de Windows-apps, geen beheerdersrechten nodig."
+  },
   "l_per": {
    "appimage": "AppImage: bijna elke distributie, ook oudere",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Gegevens van het tabblad Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Dit product gebruikt de TMDB-API maar wordt niet onderschreven of gecertificeerd door TMDB."
   ],
   "l_vecchia": "Linux zit nu op versie {v}: het tabblad Media volgt.",
-  "nota_linux": "64-bits Linux · {p} · AppImage, één bestand",
-  "nota_mac": "macOS 12 of nieuwer · Apple Silicon en Intel",
-  "anche": "Ook voor",
-  "m_sotto": "Hetzelfde venster op een Mac. Het tabblad Programma's installeert met Homebrew.",
-  "m_per": {
-   "arm": "Macs met Apple-chip (M1 en nieuwer)",
-   "intel": "Macs met Intel-processor"
-  },
-  "m_req": "Vereist macOS 12 Monterey of nieuwer. Open het .dmg-bestand en sleep Master Organizer naar de map Apps.",
-  "m_avv_t": "Bij de eerste start kan macOS melden dat de ontwikkelaar niet kan worden geverifieerd.",
-  "m_avv": "Dit gebeurt bij apps die niet door Apple zijn ondertekend. Controleer of de SHA-256-vingerafdruk overeenkomt met die hierboven (in Terminal: <code>shasum -a 256 {f}</code>), open dan Systeeminstellingen, Privacy en beveiliging, en kies “Open toch”.",
   "d_github": "Of: downloaden via GitHub",
   "d_conto": "downloads in totaal, alle versies (we tellen alleen het aantal, niets over wie downloadt)",
   "cap": [
@@ -259,7 +275,7 @@
    "Wat elk onderdeel doet: hernoemen, duplicaten, opruimen, media en meer.",
    "De regels die je bestanden beschermen.",
    "Het echte venster, in alle stijlen.",
-   "Windows, Linux en macOS: kies je bestand.",
+   "Windows, Linux, macOS en Android: kies je bestand.",
    "Een pas geïnstalleerde pc inrichten.",
    "Wat er per versie verandert.",
    "Openbare code en licentie.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer is gratis en zonder reclame. Heb je er iets aan, dan kun je het steunen met een donatie in cryptovaluta.",
   "don_avv": "Stuur alleen de vermelde munt, via het vermelde netwerk: een verkeerde overboeking is verloren. Controleer het adres voordat je bevestigt.",
   "don_copia": "Kopiëren",
-  "don_copiato": "Gekopieerd"
+  "don_copiato": "Gekopieerd",
+  "a_sotto": "De telefoonapp die Master Organizer op de pc bestuurt. Hij heeft eigen versienummers, anders dan die van het programma.",
+  "a_per": "Ondertekende APK, voor Android 8 of nieuwer.",
+  "a_req": "De APK download je alleen van deze site en van GitHub: hij staat niet in de Play Store. Als je het bestand opent, vraagt Android of je installaties uit onbekende bronnen toestaat voor de app waarmee je het opent (de browser of de bestandsbeheerder): sta het toe voor deze installatie. Zet daarna in Master Organizer op de pc <strong>Op afstand</strong> aan en scan de QR-code met de app.",
+  "a_avv_t": "Controleer de handtekening voor je installeert.",
+  "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.22.0": [
+   "Browsers: de profielen van Chrome, Edge, Brave, Opera, Vivaldi en Firefox met de ruimte die ze innemen; alleen de cache opruimen (cookies, wachtwoorden en geschiedenis worden nooit gelezen of aangeraakt); bladwijzers geëxporteerd naar HTML of naar een met een wachtwoord versleutelde kopie; lijst met extensies.",
+   "Synchroniseren: paren van mappen die in één richting gelijk worden gehouden, in de modi Kopiëren en Spiegel, met een voorvertoning en een keuze bij conflicten. Niets wordt overschreven zonder weg terug: oude versies en verwijderde bestanden gaan naar de Prullenbak. Spiegel stopt als de bron leeg is, als hij te veel bestanden zou verwijderen of als de Prullenbak niet groot genoeg is.",
+   "Back-up: gedateerde versies van een of meer mappen, waarbij identieke bestanden geen extra ruimte innemen (harde koppelingen), verificatie met vingerafdrukken, te bewaren versies per dag, week en maand, herstellen altijd naar een nieuwe map, en plannen. Oude versies gaan naar “_da_svuotare”, dat pas wordt geleegd als jij het bevestigt.",
+   "Op afstand en Android-app: de telefoon bestuurt Master Organizer op de pc, op het thuisnetwerk, via Tailscale of via een relay die je zelf host, over een versleuteld kanaal dat met een QR-code is gekoppeld. Mappen en bestanden, ruimte, duplicaten, Prullenbak, gezondheid van schijven (ook USB-schijven, met smartmontools), monitor, bestandscontroles, tijdelijke bestanden, programma's die een bestand vergrendelen, automatiseringen, geïnstalleerde programma's, browsers, synchronisaties en back-ups. De APK download je van deze site en van GitHub.",
+   "Correcties: als winget “al up-to-date” antwoordt, is dat geen fout meer; het verwijderen van een programma wordt nu echt gecontroleerd."
+  ],
+  "0.21.0": [
+   "Schijf: de kaart is nu met kussens gearceerd zoals in WinDirStat, telt de ruimte die bestanden echt op de schijf innemen, telt bestanden met meerdere namen maar één keer en toont op een hele schijf de vrije en de niet gelezen ruimte.",
+   "Gezondheid van schijven: zonder de vinkknoppen die niet nodig waren, blijft de slijtage leeg als de schijf die niet doorgeeft, en de melding zegt dat alle schijven worden gecontroleerd.",
+   "Het ongedaan maken van het verplaatsen van een map en de bestanden erin, samen gedaan, lukt nu in één keer; twee kopieën van het programma lopen de termijnen niet meer tegelijk na."
+  ],
   "0.20.0": [
    "Plannen: kan zelf met exacte dubbele bestanden handelen (prullenbak, verplaatsen naar een map of definitief verwijderen), na de bevestiging bij het aanmaken.",
    "Observeren: vraagt bij het aanzetten wat er met de al aanwezige bestanden moet gebeuren."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchroniseren",
+    [
+     "Houdt een map gelijk aan een andere, alleen in één richting: van de <strong>Bron</strong> naar de <strong>Bestemming</strong>. Kies de twee mappen, een naam en de <strong>Modus</strong>, en dan <strong>Paar toevoegen</strong>: paren blijven bewaard en kun je opnieuw uitvoeren wanneer je wilt.",
+     [
+      "<strong>Kopiëren</strong> voegt nieuwe bestanden toe en werkt gewijzigde bij; wat alleen in de bestemming bestaat, blijft staan;",
+      "<strong>Spiegel</strong> verwijdert ook uit de bestemming de bestanden die niet meer in de bron staan: ze gaan naar de Prullenbak van het systeem."
+     ],
+     "<strong>Vergelijken</strong> laat per bestand zien wat er zou gebeuren: nieuw, gewijzigd, identiek, alleen in de bestemming of in conflict. Een conflict is een bestand in de bestemming dat nieuwer is dan dat in de bron: kies voor elk of je het overslaat, beide houdt (de kopie uit de bron komt ernaast, met een andere naam) of die uit de bron gebruikt (die in de bestemming gaat naar de Prullenbak). Die zonder keuze worden overgeslagen. <strong>Synchroniseren</strong> vraagt om bevestiging met een samenvatting.",
+     "Niets wordt overschreven zonder weg terug: de oude versie van een bijgewerkt bestand gaat naar de Prullenbak, en elke kopie loopt via een tijdelijk bestand dat pas de echte naam krijgt als de kopie compleet is. Spiegel stopt vanzelf, zonder iets te verwijderen, als de bron leeg is (bijvoorbeeld een losgekoppelde schijf), als hij zonder uitdrukkelijk ja te veel bestanden uit de bestemming zou verwijderen, of als de Prullenbak geen ruimte heeft. Bestanden die alleen in de cloud staan en koppelingen worden overgeslagen en geteld.",
+     "Vanaf de opdrachtregel: <code>organizer sincronizza elenco</code> en <code>organizer sincronizza esegui</code> (zonder <code>--si</code> toont hij alleen de voorvertoning; conflicten worden overgeslagen)."
+    ]
+   ],
+   [
+    "Back-up",
+    [
+     "Kopieert een of meer mappen (<strong>Bron toevoegen</strong>) naar een <strong>Bestemming</strong>, elke keer als een nieuwe versie: een map met datum en tijd in de naam. De versies zijn gewone mappen die ook zonder Master Organizer opengaan. Een bestand dat identiek is aan dat in de vorige versie wordt niet opnieuw gekopieerd: het wordt een harde koppeling en neemt geen extra ruimte in. Kan de doelschijf die niet maken (FAT, exFAT, sommige netwerkstations), dan is elke versie een volledige kopie, en het onderdeel zegt dat vooraf.",
+     "<strong>Nu uitvoeren</strong> maakt een nieuwe versie; een onderbroken versie telt nooit. Na het kopiëren leest een controle een steekproef van de bestanden terug en vergelijkt die met de vingerafdrukken uit de bron; <strong>Volledige verificatie</strong> leest ze allemaal terug. Het lampje van elke back-up is groen als de laatste versie minder dan 2 dagen oud is. <strong>Ruimte berekenen</strong> zegt hoeveel de versies innemen en hoeveel er vrij is in de bestemming.",
+     "<strong>Te bewaren versies</strong>: hoeveel er per dag, week en maand bewaard blijven. De andere worden niet gewist: ze gaan naar de map “_da_svuotare” van de back-up, nooit naar de Prullenbak van het systeem, en <strong>Legen…</strong> verwijdert ze definitief pas na een vraag. De nieuwste versie blijft altijd, en uitdunnen gebeurt alleen na een geslaagde run: een lege of gehalveerde versie (bronschijf losgekoppeld, map geleegd) neemt de goede niet weg.",
+     "<strong>Herstellen…</strong> zet een versie terug, of alleen een van de submappen, altijd in een nieuwe map die je zelf kiest: de originelen worden niet aangeraakt. <strong>Plannen…</strong> voert de back-up elke dag uit op het gekozen tijdstip, via het onderdeel Plannen. Vanaf de opdrachtregel: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Opruiming",
     [
      "Vindt bestanden en mappen om te verwijderen. Drie modi:",
@@ -767,7 +822,7 @@
      ],
      "Om het geheugen niet te vullen, blijven van elke map alleen de 24 grootste bestanden losse items; de andere worden één item, “N kleinere bestanden”, in grijs. De groottes van de mappen tellen altijd alles.",
      "Met het gekozen item: <strong>Map openen</strong> opent het in bestandsbeheer (bij een bestand de map die het bevat); <strong>Naar de Prullenbak</strong> stuurt het bestand of de hele map naar de Prullenbak, na een vraag die zegt hoe groot het is, en is terug te halen via het Logboek; <strong>Definitief verwijderen</strong> geldt alleen voor bestanden. De hoofdmap van een schijf, de gebruikersmap en die van het systeem (Windows, Program Files, /usr en dergelijke) zijn hier niet te verwijderen. Na een verwijdering worden de groottes bijgewerkt zonder de schijf opnieuw te lezen.",
-     "Snelkoppelingen en junctions worden niet gevolgd, omdat ze dezelfde ruimte twee keer zouden tellen; op Linux en op de Mac ook geen andere schijven die in de map zijn gekoppeld. Mappen die door de rechten niet te lezen zijn, worden geteld en aan het eind gemeld."
+     "Het gewicht is de ruimte die het bestand echt op de schijf inneemt (in blokken, minder als het gecomprimeerd is), niet de lengte: daarom kan het iets groter zijn dan de som van de bestanden. Een bestand met meerdere namen (harde koppeling) wordt maar één keer geteld. De kaart is met ‘kussens’ gearceerd: elke geneste map vormt een rug en het licht laat de grenzen zien. Als je een hele schijf analyseert, verschijnen er twee blokken extra: <strong>Vrije ruimte</strong> en <strong>Gebruikte ruimte, niet gelezen</strong> (systeembestanden en dingen die het lezen niet ziet); ze kunnen niet worden verwijderd. Snelkoppelingen en junctions worden niet gevolgd, omdat ze dezelfde ruimte twee keer zouden tellen; op Linux en op de Mac ook geen andere schijven die in de map zijn gekoppeld. Mappen die door de rechten niet te lezen zijn, worden geteld en aan het eind gemeld."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Op afstand en Android-app",
+    [
+     "Met de Organizer-app voor Android bestuurt de telefoon Master Organizer op deze pc. Kies in het onderdeel <strong>Op afstand</strong> de <strong>Mappen gedeeld met de telefoon</strong> (de telefoon ziet alleen die), de <strong>Route</strong> en na hoeveel minuten het vanzelf uitgaat; dan <strong>Inschakelen</strong> en <strong>Telefoon koppelen</strong>, en scan de QR-code met de app. De QR-code is een paar minuten geldig en voor één telefoon; een toegelaten telefoon verwijder je met <strong>Intrekken</strong>. Op afstand blijft uit tot jij het inschakelt.",
+     "De routes:",
+     [
+      "<strong>thuisnetwerk</strong>: de pc luistert alleen op de privéadressen van het lokale netwerk;",
+      "<strong>Tailscale</strong>, als het is geïnstalleerd: ook buitenshuis, alleen op het privénetwerk van Tailscale;",
+      "<strong>relay</strong>: een relay die je zelf host (het programma organizer-relay, in de broncode). Pc en telefoon maken allebei een uitgaande verbinding ermee, en hij geeft alleen versleutelde bytes door. Het project heeft geen eigen relay."
+     ],
+     "Bij <strong>Automatisch</strong> worden ze in deze volgorde geprobeerd. Nooit poorten open naar internet, nooit UPnP. Het kanaal is end-to-end versleuteld (Noise) met de sleutels die via de QR-code worden uitgewisseld: zelfs de relay kan niet lezen wat er doorgaat. De pc beantwoordt alleen een gesloten lijst met verzoeken: geen terminal, geen extern bureaublad, geen bestanden buiten de gedeelde mappen.",
+     "Vanaf de telefoon: mappen en bestanden (ook naar en van de pc, met de vingerafdruk gecontroleerd aan het eind van de overdracht), ruimte, duplicaten, Prullenbak met ongedaan maken, gezondheid van schijven (ook USB-schijven, met smartmontools), monitor, bestandscontroles, tijdelijke bestanden, programma's die een bestand vergrendelen, automatiseringen (uitvoeren, inschakelen, uitschakelen), geïnstalleerde programma's (bijwerken en verwijderen alleen van die zonder vensters op de pc te verwijderen zijn), browsers, synchronisaties en back-ups die al op de pc zijn aangemaakt. Bestanden die uit de gedeelde mappen worden verwijderd, gaan naar de Prullenbak van de pc; de map “_da_svuotare” van de back-ups wordt niet vanaf de telefoon geleegd.",
+     "De app heeft Android 8 of nieuwer nodig. Het is een ondertekende APK die je downloadt van deze site (downloadpagina, met de vingerafdruk van het certificaat) of van GitHub; hij staat niet in de Play Store. Hij heeft eigen versienummers. Vanaf de opdrachtregel van de pc: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Gezondheid van de schijven",
     [
      "<strong>Snelle controle</strong> vraagt de schijven of het goed met ze gaat. <strong>Volledige controle</strong> voegt temperatuur, slijtage, uren en fouten toe, en daarvoor vraagt het systeem om toestemming van de beheerder. Als een schijf in gevaar is, kopieer dan meteen de belangrijke bestanden ergens anders heen.",
@@ -1002,6 +1072,15 @@
     "Tijdelijk en cache",
     [
      "<strong>Zoeken starten</strong> weegt de tijdelijke bestanden, de browsercaches en die van het systeem, en zegt bij elk wat er gebeurt als je het verwijdert. <strong>Aangevinkte opruimen</strong> verwijdert ze voorgoed, zonder via de Prullenbak te gaan. Recente bestanden en bestanden in gebruik blijven; documenten, wachtwoorden, geschiedenis en favorieten blijven onaangeroerd."
+    ]
+   ],
+   [
+    "Browsers",
+    [
+     "Vindt de profielen van Chrome, Edge, Brave, Opera, Vivaldi en Firefox en per profiel hoeveel ruimte cache, cookies, geschiedenis, bladwijzers en extensies innemen: druk op <strong>Zoeken starten</strong>. Van cookies, wachtwoorden, geschiedenis en sessies wordt alleen naar de grootte gekeken: ze worden nooit geopend en nooit aangeraakt.",
+     "<strong>Cache van de aangevinkte legen</strong> verwijdert alleen de bestanden in de cachemappen, die de browser vanzelf opnieuw opbouwt: definitief, zonder via de Prullenbak te gaan. Met de browser open komt er minder vrij (op Linux en op de Mac wordt zijn profiel helemaal overgeslagen): sluit hem eerst. Voor cookies en geschiedenis opent <strong>Gegevensinstellingen openen</strong> de pagina van de browser zelf die ze wist.",
+     "Kies een profiel met een klik op de rij: <strong>Bladwijzers exporteren</strong> schrijft ze naar een HTML-bestand in een nieuwe map, om in elke browser te importeren; <strong>Extensies</strong> toont de lijst, alleen-lezen. Bladwijzers van Firefox exporteer je in Firefox zelf (Bladwijzers, Bladwijzers beheren, Bladwijzers exporteren naar HTML).",
+     "<strong>Versleutelde kopie van de bladwijzers</strong> bewaart bladwijzers, de lijst met extensies en een paar onschuldige instellingen in een .orgsegnalibri-bestand, vergrendeld met een wachtwoord van minstens 10 tekens (Argon2id en XChaCha20-Poly1305). Nooit wachtwoorden, cookies of geschiedenis. Het wachtwoord wordt niet bewaard: vergeet je het, dan kan niemand het bestand nog openen. <strong>Versleutelde kopie openen</strong> schrijft in een nieuwe map het HTML-bestand om in de browser te importeren en een leggimi.txt; Organizer schrijft nooit in de profielen. Vanaf de opdrachtregel: <code>organizer browser elenco</code>."
     ]
    ],
    [

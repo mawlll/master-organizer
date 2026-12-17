@@ -161,6 +161,14 @@ impl Scheda for Salute {
                 }
             });
         }
+        if smart::consigliato_smartctl() {
+            ui.horizontal(|ui| {
+                ui.label(tf("Per leggere anche i dischi USB serve {0}: installalo, poi premi «Controllo completo».", &[&SMARTMONTOOLS.nome]));
+                if ui.add(crate::pulsanti::Pulsante::new(t("Installa"), p)).clicked() {
+                    crate::esterni_ui::installa::<Salute>(f, &SMARTMONTOOLS, false, smart::smartctl_windows, |_| {});
+                }
+            });
+        }
         match Tabella::<()>::pulsanti(ui, p, &["Controllo veloce", "Controllo completo"], true) {
             Some(0) => self.controlla(false, f),
             Some(1) => self.controlla(true, f),

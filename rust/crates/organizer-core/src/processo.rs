@@ -412,11 +412,41 @@ pub fn trova(nome: &str) -> Option<PathBuf> {
     }
     let percorsi = ambiente::variabile("PATH")?;
     let separatore = if cfg!(windows) { ';' } else { ':' };
+    // le voci relative del PATH («.», «bin») dipendono dalla cartella corrente: si saltano
     percorsi
         .split(separatore)
-        .filter(|c| !c.is_empty())
-        .flat_map(|cartella| candidati(&Path::new(cartella.trim_matches('"')).join(nome)))
+        .map(|c| c.trim_matches('"'))
+        .filter(|c| !c.is_empty() && Path::new(c).is_absolute())
+        .flat_map(|cartella| candidati(&Path::new(cartella).join(nome)))
         .find(|p| eseguibile(p))
+}
+
+/// Il PowerShell di Windows col percorso completo (cartella di sistema data da Windows stesso),
+/// mai cercato nel PATH o nella cartella corrente.
+#[cfg(windows)]
+pub fn powershell() -> PathBuf {
+    cartella_di_sistema().join("WindowsPowerShell").join("v1.0").join("powershell.exe")
+}
+
+/// La cartella `System32` (`GetSystemDirectoryW`); se Windows non risponde, `SystemRoot` solo se
+/// e' un percorso assoluto, altrimenti `C:\Windows\System32`.
+#[cfg(windows)]
+pub fn cartella_di_sistema() -> PathBuf {
+    use windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW;
+    let mut buf = [0u16; 512];
+    // SAFETY: `buf` ha la lunghezza dichiarata; la funzione scrive al massimo quei caratteri.
+    let n = unsafe { GetSystemDirectoryW(buf.as_mut_ptr(), buf.len() as u32) } as usize;
+    if n > 0 && n < buf.len() {
+        let p = PathBuf::from(String::from_utf16_lossy(&buf[..n]));
+        if p.is_absolute() {
+            return p;
+        }
+    }
+    ambiente::variabile_piena("SystemRoot")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .unwrap_or_else(|| PathBuf::from(r"C:\Windows"))
+        .join("System32")
 }
 
 /// Come `trova`, ma su Mac e Linux guarda anche i posti dove si mettono di solito i programmi

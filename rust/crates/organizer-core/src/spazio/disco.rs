@@ -237,7 +237,7 @@ fn disco_di(_: &std::fs::Metadata) -> Option<u64> {
 }
 
 /// I file gia' contati con piu' nomi (collegamenti fisici): (disco, numero del file).
-type Visti = Mutex<std::collections::HashSet<(u64, u64)>>;
+pub(crate) type Visti = Mutex<std::collections::HashSet<(u64, u64)>>;
 
 /// Il segno di un file con piu' nomi: la prima volta `true`, le altre `false`.
 fn primo_nome(visti: &Visti, segno: (u64, u64)) -> bool {
@@ -247,7 +247,7 @@ fn primo_nome(visti: &Visti, segno: (u64, u64)) -> bool {
 /// Quanto occupa il file sul disco (a cluster, ridotto se compresso o sparso), non quanto e' lungo;
 /// `None` se e' un secondo nome dello stesso file (si conta una volta sola).
 #[cfg(unix)]
-fn su_disco(_: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
+pub(crate) fn su_disco(_: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
     use std::os::unix::fs::MetadataExt;
     if m.nlink() > 1 && !primo_nome(visti, (m.dev(), m.ino())) {
         return None;
@@ -256,7 +256,7 @@ fn su_disco(_: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Opt
 }
 
 #[cfg(windows)]
-fn su_disco(percorso: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
+pub(crate) fn su_disco(percorso: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool) -> Option<u64> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
     use windows_sys::Win32::Storage::FileSystem::{
@@ -314,7 +314,7 @@ fn su_disco(percorso: &Path, m: &std::fs::Metadata, visti: &Visti, fisica: bool)
 }
 
 #[cfg(not(any(unix, windows)))]
-fn su_disco(_: &Path, m: &std::fs::Metadata, _: &Visti, _: bool) -> Option<u64> {
+pub(crate) fn su_disco(_: &Path, m: &std::fs::Metadata, _: &Visti, _: bool) -> Option<u64> {
     Some(m.len())
 }
 

@@ -202,7 +202,7 @@
       <ul><li><strong>Foldery</strong>: drzewo od najcięższego folderu, z udziałem w folderze wyżej, rozmiarem i liczbą plików. Trójkąt otwiera i zamyka, dwukrotne kliknięcie pokazuje folder na mapie;</li><li><strong>Rozszerzenia</strong>: ile zajmuje każdy typ pliku, w tym samym kolorze co na mapie;</li><li><strong>Największe pliki</strong>: 1000 największych plików z całej analizy.</li></ul>
       <p>Aby nie zapełniać pamięci, z każdego folderu jako osobne pozycje zostaje tylko 24 największych plików; pozostałe stają się jedną szarą pozycją „Mniejsze pliki: N”. Rozmiary folderów zawsze liczą wszystko.</p>
       <p>Z wybraną pozycją: <strong>Otwórz folder</strong> otwiera go w menedżerze plików (dla pliku folder, który go zawiera); <strong>Wyślij do Kosza</strong> wysyła plik lub cały folder do Kosza po pytaniu, które podaje jego rozmiar, i można go odzyskać z Dziennika; <strong>Usuń na zawsze</strong> działa tylko dla plików. Katalogu głównego dysku, folderu użytkownika i folderów systemowych (Windows, Program Files, /usr i podobnych) nie można stąd usunąć. Po usunięciu rozmiary aktualizują się bez ponownego odczytu dysku.</p>
-      <p>Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu.</p>
+      <p>Rozmiar to miejsce, które plik naprawdę zajmuje na dysku (w blokach, mniej jeśli jest skompresowany), a nie jego długość: dlatego może być trochę większy niż suma plików. Plik o kilku nazwach (dowiązanie twarde) liczy się tylko raz. Mapa jest cieniowana „poduszkami”: każdy zagnieżdżony folder tworzy grzbiet, a światło pokazuje granice. Jeśli analizujesz cały dysk, pojawiają się dwa dodatkowe bloki: <strong>Wolne miejsce</strong> i <strong>Zajęte miejsce, nieodczytane</strong> (pliki systemowe i rzeczy, których odczyt nie widzi); nie można ich usunąć. Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu.</p>
       <h2 id="s15">Analiza</h2>
       <p>Pokazuje, co zajmuje miejsce w folderze: dla każdego rozszerzenia, ile jest plików i ile ważą, od najcięższych, a potem 50 największych plików. Naciśnij <strong>Rozpocznij wyszukiwanie</strong>. Działa tylko do odczytu: nie rusza żadnego pliku.</p>
       <p><strong>Eksportuj CSV</strong> zapisuje wynik do pliku CSV (proponowana nazwa analysis_YYYYMMDD.csv), do otwarcia w arkuszu kalkulacyjnym.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.21.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -37,6 +37,8 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 image = { version = "0.25", default-features = false, features = ["png"] }
 # legge la tabella dei caratteri (cmap) dei font del sistema: la stessa libreria di egui, Rust puro
 skrifa = { version = "0.49", default-features = false, features = ["std"] }
+# le password scritte nei campi segreti si azzerano prima di svuotarli (gia' usato dal nucleo)
+zeroize = "1"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56"

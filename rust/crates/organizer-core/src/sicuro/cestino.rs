@@ -25,36 +25,141 @@ thread_local! {
 /// True se il file sta su un disco dove Windows non ha il Cestino (rete, chiavette,
 /// schede): li' "cestinare" vorrebbe dire cancellare per sempre. Nel dubbio True.
 pub fn senza_cestino(percorso: &Path) -> bool {
-    senza_cestino_esito(percorso).unwrap_or(true)
+    senza_cestino_esito(percorso).map_or(true, |m| m.is_some())
 }
 
-fn senza_cestino_esito(percorso: &Path) -> io::Result<bool> {
+/// Perche' quel file non puo' andare nel Cestino (None = puo').
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Manca {
+    /// rete, chiavetta, Cestino spento, o non si sa
+    Spento,
+    /// il Cestino c'e' ma questo elemento non ci sta
+    Piccolo,
+}
+
+fn senza_cestino_esito(percorso: &Path) -> io::Result<Option<Manca>> {
     if let Some(finto) = crate::innesto!("sicuro.senza_cestino", bool) {
-        return Ok(finto);
+        return Ok(finto.then_some(Manca::Spento));
     }
     if !ambiente::windows() {
-        return Ok(false); // su Linux il Cestino si rifiuta da solo
+        return Ok(None); // su Linux il Cestino si rifiuta da solo
     }
     #[cfg(windows)]
     {
         let Some(radice) = super::sistema::radice_volume(&assoluto(percorso)) else {
-            return Ok(true); // non si sa: meglio non cancellare
+            return Ok(Some(Manca::Spento)); // non si sa: meglio non cancellare
         };
         let tipo = crate::innesto!("sicuro.GetDriveTypeW", u32).unwrap_or_else(|| super::sistema::tipo_disco(&radice));
         if tipo != 3 {
             // 3 = DRIVE_FIXED
-            return Ok(true);
+            return Ok(Some(Manca::Spento));
         }
         let Some(volume) = super::sistema::nome_volume(&radice) else {
-            return Ok(false); // disco "subst" e simili: resta l'avviso di Windows
+            return Ok(None); // disco "subst" e simili: resta l'avviso di Windows
         };
         cestino_spento_o_piccolo(percorso, &volume)
+            .map(|x| if x { spento(&volume).or(Some(Manca::Piccolo)) } else { None })
     }
     #[cfg(not(windows))]
     {
         let _ = percorso;
-        Ok(false)
+        Ok(None)
     }
+}
+
+/// Il Cestino di quel volume e' spento (`NukeOnDelete`)? Serve solo a dire il motivo giusto.
+#[cfg(windows)]
+fn spento(volume: &str) -> Option<Manca> {
+    let valori = match crate::innesto!("sicuro.bitbucket", Option<HashMap<String, u64>>) {
+        Some(finti) => finti,
+        None if ambiente::variabile_piena("ORGANIZER_CESTINO_PROVA").is_some() => None,
+        None => leggi_bitbucket(&guid_volume(volume)),
+    };
+    valori.and_then(|v| v.get("NukeOnDelete").copied()).is_some_and(|n| n != 0).then_some(Manca::Spento)
+}
+
+/// Quanto puo' ancora ricevere il Cestino di un disco prima che Windows butti via in silenzio
+/// gli elementi piu' vecchi (anche quelli appena mandati) o chieda «eliminare definitivamente?»
+/// senza nessuno davanti.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PostoCestino {
+    /// niente Cestino: rete, chiavetta, Cestino spento
+    Nessuno,
+    /// il sistema non lo dice: nel dubbio come se non ci stesse niente
+    Ignoto,
+    /// i byte che ci stanno ancora
+    Libero(u64),
+}
+
+/// Il posto che resta nel Cestino del disco di `percorso`. Su Windows: la capacita' scelta
+/// (`MaxCapacity` nel registro; se manca, una stima prudente del 5% del volume) meno quello che
+/// il Cestino tiene gia' (`SHQueryRecycleBinW`). Altrove, e nei collaudi col Cestino di prova,
+/// non c'e' un limite. Innesto `cestino.capacita` (`Option<u64>`: None = ignoto).
+pub fn posto_cestino(percorso: &Path) -> PostoCestino {
+    if crate::innesto!("sicuro.senza_cestino", bool) == Some(true) {
+        return PostoCestino::Nessuno;
+    }
+    if let Some(finto) = crate::innesto!("cestino.capacita", Option<u64>) {
+        return finto.map_or(PostoCestino::Ignoto, PostoCestino::Libero);
+    }
+    if !cfg!(windows) || ambiente::variabile_piena("ORGANIZER_CESTINO_PROVA").is_some() {
+        return PostoCestino::Libero(u64::MAX);
+    }
+    #[cfg(windows)]
+    {
+        posto_windows(percorso)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = percorso;
+        PostoCestino::Libero(u64::MAX)
+    }
+}
+
+#[cfg(windows)]
+fn posto_windows(percorso: &Path) -> PostoCestino {
+    let Some(radice) = super::sistema::radice_volume(&assoluto(percorso)) else { return PostoCestino::Ignoto };
+    let tipo = crate::innesto!("sicuro.GetDriveTypeW", u32).unwrap_or_else(|| super::sistema::tipo_disco(&radice));
+    if tipo != 3 {
+        return PostoCestino::Nessuno; // 3 = DRIVE_FIXED: rete e chiavette non hanno il Cestino
+    }
+    let Some(volume) = super::sistema::nome_volume(&radice) else { return PostoCestino::Ignoto };
+    let valori = leggi_bitbucket(&guid_volume(&volume)).unwrap_or_default();
+    if valori.get("NukeOnDelete").is_some_and(|v| *v != 0) {
+        return PostoCestino::Nessuno;
+    }
+    let Some((totale, occupato)) = super::sistema::volume_e_cestino(&radice) else { return PostoCestino::Ignoto };
+    let capacita = match valori.get("MaxCapacity") {
+        Some(mb) => mb.saturating_mul(1024 * 1024),
+        None => totale / 20,
+    };
+    PostoCestino::Libero(capacita.saturating_sub(occupato))
+}
+
+/// Prima di un giro: `quanti` elementi per `byte` in tutto andranno nel Cestino del disco di
+/// `dove`; ci stanno davvero? Err = il motivo, per chi usa il programma. Nel dubbio no.
+pub fn ci_sta_nel_cestino(dove: &Path, quanti: usize, byte: u64) -> Result<(), String> {
+    if quanti == 0 {
+        return Ok(());
+    }
+    match posto_cestino(dove) {
+        PostoCestino::Nessuno => Err(t("su questo disco il Cestino non c'è (rete, chiavetta o Cestino spento)")),
+        PostoCestino::Ignoto => Err(t("non so quanto posto resta nel Cestino di questo disco")),
+        PostoCestino::Libero(l) if byte > l => Err(tf(
+            "il Cestino di questo disco è troppo piccolo: servono {0}, ci stanno ancora {1}",
+            &[&crate::analisi::misura(byte as f64), &crate::analisi::misura(l as f64)],
+        )),
+        PostoCestino::Libero(_) => Ok(()),
+    }
+}
+
+/// Un percorso che il Cestino di Windows non prende (260 caratteri o piu'): Windows lo
+/// cancellerebbe dopo una domanda che nessuno vede. Non ci si manda.
+pub fn troppo_lungo_per_il_cestino(p: &Path) -> bool {
+    if let Some(n) = crate::innesto!("cestino.lunghezza_massima", usize) {
+        return testo(&assoluto(p)).encode_utf16().count() >= n;
+    }
+    cfg!(windows) && testo(&assoluto(p)).encode_utf16().count() >= 260
 }
 
 /// Il GUID dentro il nome del volume (`\\?\Volume{...}\` -> `{...}`).
@@ -231,23 +336,21 @@ fn metti_dove(voce: Option<&mut Vec<Value>>, dove: &str) {
 }
 
 fn cestino_interno(p: &Path, voce: Option<&mut Vec<Value>>) -> io::Result<()> {
-    if senza_cestino_esito(p)? {
-        return Err(io::Error::other(t(
-            "qui il Cestino non c'è (rete, chiavetta, Cestino spento o troppo piccolo): non cancello niente",
-        )));
+    match senza_cestino_esito(p)? {
+        Some(Manca::Spento) => {
+            return Err(io::Error::other(t(
+                "qui il Cestino non c'è (rete, chiavetta o Cestino spento): non cancello niente",
+            )));
+        }
+        Some(Manca::Piccolo) => {
+            return Err(io::Error::other(t(
+                "il Cestino di questo disco è troppo piccolo per questo elemento: non cancello niente",
+            )));
+        }
+        None => {}
     }
     if let Some(prova) = ambiente::variabile_piena("ORGANIZER_CESTINO_PROVA") {
-        let prova = PathBuf::from(prova);
-        fs::create_dir_all(&prova)?;
-        let dove = nome_libero(&prova.join(p.file_name().unwrap_or_default()), None);
-        // shutil.move: prima la rinomina, fra dischi diversi la copia
-        match rinomina_esclusiva(p, &dove) {
-            Ok(()) => {}
-            Err(e) if tra_dischi(&e) && !p.is_dir() => sposta_file(p, &dove, false)?,
-            Err(e) => return Err(e),
-        }
-        metti_dove(voce, &testo(&dove));
-        return Ok(());
+        return sposta_nel_cestino_proprio(p, &PathBuf::from(prova), voce);
     }
     // abspath e non canonicalize: un collegamento va al Cestino lui, non il file a cui punta
     let assoluto = assoluto(p);
@@ -267,7 +370,15 @@ fn cestino_interno(p: &Path, voce: Option<&mut Vec<Value>>) -> io::Result<()> {
         }
         Ok(())
     }
-    #[cfg(all(unix, not(target_os = "macos")))]
+    #[cfg(target_os = "android")]
+    {
+        // Android non ha un Cestino di sistema: l'app ne tiene uno suo (la cartella la da' l'app
+        // con ORGANIZER_CESTINO_ANDROID, altrimenti sta nella cartella di casa)
+        let cartella = ambiente::variabile_piena("ORGANIZER_CESTINO_ANDROID")
+            .map_or_else(|| ambiente::casa().join(".Cestino-Organizer"), PathBuf::from);
+        sposta_nel_cestino_proprio(&assoluto, &cartella, voce)
+    }
+    #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
     {
         let _ = &voce;
         trash::delete(&assoluto).map_err(|e| io::Error::other(e.to_string()))
@@ -277,4 +388,19 @@ fn cestino_interno(p: &Path, voce: Option<&mut Vec<Value>>) -> io::Result<()> {
         let _ = (&voce, &assoluto);
         Err(io::Error::other(t("cestino non disponibile: manca send2trash")))
     }
+}
+
+/// Il Cestino «proprio»: una cartella dove si sposta il file (collaudi e Android). Se si cambia
+/// disco si copia e poi si toglie l'originale. `voce` riceve dove e' finito, per il ripristino.
+fn sposta_nel_cestino_proprio(p: &Path, cartella: &Path, voce: Option<&mut Vec<Value>>) -> io::Result<()> {
+    fs::create_dir_all(cartella)?;
+    let dove = nome_libero(&cartella.join(p.file_name().unwrap_or_default()), None);
+    // shutil.move: prima la rinomina, fra dischi diversi la copia
+    match rinomina_esclusiva(p, &dove) {
+        Ok(()) => {}
+        Err(e) if tra_dischi(&e) && !p.is_dir() => sposta_file(p, &dove, false)?,
+        Err(e) => return Err(e),
+    }
+    metti_dove(voce, &testo(&dove));
+    Ok(())
 }

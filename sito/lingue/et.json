@@ -12,6 +12,9 @@
   "intro": "Master Organizer paigaldab rakendused, mida alati kasutad, ühe korraga ning toob ühte aknasse tööriistad failide ümbernimetamiseks, duplikaatide leidmiseks, sorteerimiseks ja puhastamiseks.",
   "scarica": "Laadi alla Master Organizer {v}",
   "nota": "Windows 10 ja 11, 64-bitine · {p} · üks fail, paigaldamist pole vaja",
+  "nota_linux": "64-bitine Linux · {p} · AppImage, üks fail",
+  "nota_mac": "macOS 12 või uuem · Apple Silicon ja Intel",
+  "anche": "Ka",
   "fin_titolo": "Nimeta ümber",
   "fin_schede": [
    "Programmid",
@@ -43,6 +46,14 @@
    [
     "Teisalda ja sorteeri",
     "Kogu kõik alamkaustades laiali olevad PDF-id (või epubid, või arhiivid) kokku, sorteeri kaustadesse A-st Z-ni, failitüübi või foto tegemise kuupäeva järgi."
+   ],
+   [
+    "Sünkrooni",
+    "Hoiab kausta teisega ühesugusena ühes suunas, režiimides Kopeeri ja Peegel, eelvaate ja konfliktidega, mille üle otsustad ise. Vanad versioonid ja eemaldatud failid lähevad Prügikasti."
+   ],
+   [
+    "Varukoopia versioonidega",
+    "Mitme kausta kuupäevaga versioonid: ühesugused failid ei võta lisaruumi, kontroll kontrollsummadega, versioonid päeva, nädala ja kuu kaupa, taastamine uude kausta."
    ],
    [
     "Puhastus",
@@ -121,6 +132,10 @@
     "Kui palju praegu alla ja üles laed, graafikuga. Võrgukaardid, ruuter, DNS, ühendatud programmid ja kiirustest."
    ],
    [
+    "Kaugjuhtimine ja Androidi rakendus",
+    "Telefon juhib arvutis olevat Master Organizerit: failid, ruum, duplikaadid, kettad, automaatika, varukoopiad. Krüpteeritud kanal, sidumine QR-koodiga, internetti avatud porte ei ole."
+   ],
+   [
     "Ketaste seisukord",
     "Iga ketta temperatuur, kulumine, töötunnid ja vead, hinnang lihtsate sõnadega enne, kui see rikki läheb."
    ],
@@ -131,6 +146,10 @@
    [
     "Ajutised failid ja vahemälu",
     "Kui palju ruumi võtavad ajutised failid ja brauserite vahemälud ning valitute puhastamine."
+   ],
+   [
+    "Brauserid",
+    "Kui palju ruumi võtavad Chrome'i, Edge'i, Brave'i, Opera, Vivaldi ja Firefoxi profiilid, ainult vahemälu puhastamine, järjehoidjad HTML-faili või krüpteeritud koopiasse. Paroole ja küpsiseid ei puudutata."
    ],
    [
     "Käivitusprogrammid",
@@ -187,10 +206,6 @@
   "sezioni": "Lehe jaotised",
   "d_h2": "Allalaadimine",
   "d_sotto": "Windowsi jaoks kaks kuju: kaasaskantav, ainult .exe-fail, mis avaneb ka USB-pulgalt, või paigaldaja.",
-  "d_per": {
-   "exe": "Kaasaskantav: ainult .exe-fail, midagi pole vaja paigaldada.",
-   "setup": "Paigaldaja: Start-menüü, eemaldatav Windowsi rakenduste alt, administraatoriõigusi pole vaja."
-  },
   "d_col": [
    "Versioon",
    "Kuupäev",
@@ -207,6 +222,18 @@
    "Suurus",
    "SHA-256"
   ],
+  "m_sotto": "Sama aken Macis. Vahekaart Programmid paigaldab Homebrew'ga.",
+  "m_per": {
+   "arm": "Apple'i kiibiga Macid (M1 ja uuemad)",
+   "intel": "Inteli protsessoriga Macid"
+  },
+  "m_req": "Vajab macOS 12 Montereyt või uuemat. Ava .dmg-fail ja lohista Master Organizer kausta Rakendused.",
+  "m_avv_t": "Esimesel käivitamisel võib macOS öelda, et ei saa arendajat kontrollida.",
+  "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”.",
+  "d_per": {
+   "exe": "Kaasaskantav: ainult .exe-fail, midagi pole vaja paigaldada.",
+   "setup": "Paigaldaja: Start-menüü, eemaldatav Windowsi rakenduste alt, administraatoriõigusi pole vaja."
+  },
   "l_per": {
    "appimage": "AppImage: peaaegu iga distributsioon, ka vanem",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Vahekaardi Meedia andmed: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. See toode kasutab TMDB API-t, kuid TMDB ei toeta ega sertifitseeri seda."
   ],
   "l_vecchia": "Linux on praegu versioonis {v}: vahekaart Meedia järgneb.",
-  "nota_linux": "64-bitine Linux · {p} · AppImage, üks fail",
-  "nota_mac": "macOS 12 või uuem · Apple Silicon ja Intel",
-  "anche": "Ka",
-  "m_sotto": "Sama aken Macis. Vahekaart Programmid paigaldab Homebrew'ga.",
-  "m_per": {
-   "arm": "Apple'i kiibiga Macid (M1 ja uuemad)",
-   "intel": "Inteli protsessoriga Macid"
-  },
-  "m_req": "Vajab macOS 12 Montereyt või uuemat. Ava .dmg-fail ja lohista Master Organizer kausta Rakendused.",
-  "m_avv_t": "Esimesel käivitamisel võib macOS öelda, et ei saa arendajat kontrollida.",
-  "m_avv": "Nii juhtub rakendustega, mida Apple pole allkirjastanud. Kontrolli, et SHA-256 sõrmejälg ühtib ülal olevaga (Terminalis: <code>shasum -a 256 {f}</code>), seejärel ava Süsteemiseaded, Privaatsus ja turvalisus, ja vali „Ava ikkagi”.",
   "d_github": "Või: laadi alla GitHubist",
   "d_conto": "allalaadimist kokku, kõik versioonid (loeme ainult arvu, mitte midagi laadija kohta)",
   "cap": [
@@ -259,7 +275,7 @@
    "Mida iga jaotis teeb: ümbernimetamine, duplikaadid, puhastus, meedia ja muu.",
    "Reeglid, mis kaitsevad su faile.",
    "Päris aken kõigis kujundustes.",
-   "Windows, Linux ja macOS: vali fail.",
+   "Windows, Linux, macOS ja Android: vali oma fail.",
    "Kuidas seadistada värskelt paigaldatud arvutit.",
    "Mis igas versioonis muutub.",
    "Avalik kood ja litsents.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer on tasuta ja reklaamivaba. Kui sellest on kasu, võid seda toetada krüptoraha annetusega.",
   "don_avv": "Saada ainult näidatud münti näidatud võrgus: vale ülekanne läheb kaotsi. Kontrolli aadressi enne kinnitamist.",
   "don_copia": "Kopeeri",
-  "don_copiato": "Kopeeritud"
+  "don_copiato": "Kopeeritud",
+  "a_sotto": "Telefonirakendus, mis juhib arvutis olevat Master Organizerit. Sellel on oma versiooninumbrid, mis erinevad programmi omadest.",
+  "a_per": "Allkirjastatud APK, Android 8 või uuema jaoks.",
+  "a_req": "APK laaditakse alla ainult sellelt saidilt ja GitHubist: seda ei ole Play Store'is. Kui faili avad, palub Android lubada tundmatutest allikatest paigaldamist rakendusele, millega selle avad (brauser või failihaldur): luba see selle paigalduse jaoks. Seejärel lülita arvutis Master Organizeris sisse <strong>Kaugjuhtimine</strong> ja skanni QR-kood rakendusega.",
+  "a_avv_t": "Enne paigaldamist kontrolli allkirja.",
+  "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.22.0": [
+   "Brauser: Chrome'i, Edge'i, Brave'i, Opera, Vivaldi ja Firefoxi profiilid ning kui palju ruumi need võtavad; ainult vahemälu puhastamine (küpsiseid, paroole ja ajalugu ei loeta ega puudutata kunagi); järjehoidjate eksport HTML-faili või parooliga krüpteeritud koopiasse; laiendite loend.",
+   "Sünkroonimine: kaustapaarid, mida hoitakse ühes suunas ühesugusena, režiimides Kopeeri ja Peegel, eelvaate ja valikuga konfliktide korral. Midagi ei kirjutata üle ilma tagasiteeta: vanad versioonid ja eemaldatud failid lähevad Prügikasti. Peegel peatub, kui allikas on tühi, kui see eemaldaks liiga palju faile või kui Prügikast pole piisavalt suur.",
+   "Varukoopia: ühe või mitme kausta kuupäevaga versioonid, kus ühesugused failid ei võta lisaruumi (kõvalingid), kontroll kontrollsummadega, säilitatavad versioonid päeva, nädala ja kuu kaupa, taastamine alati uude kausta ning ajastamine. Vanad versioonid lähevad kausta „_da_svuotare“, mis tühjendatakse alles siis, kui kinnitad.",
+   "Kaugjuhtimine ja Androidi rakendus: telefon juhib arvutis olevat Master Organizerit koduvõrgus, Tailscale'i kaudu või ise majutatud releeserveri kaudu, QR-koodiga seotud krüpteeritud kanalis. Kaustad ja failid, ruum, duplikaadid, Prügikast, ketaste tervis (ka USB-kettad, smartmontoolsiga), jälgimine, failide kontroll, ajutised failid, faili lukustavad programmid, automaatika, paigaldatud programmid, brauserid, sünkroonimised ja varukoopiad. APK laaditakse alla sellelt saidilt ja GitHubist.",
+   "Parandused: kui winget vastab „juba ajakohane“, ei ole see enam viga; programmi eemaldamist kontrollitakse nüüd päriselt."
+  ],
+  "0.21.0": [
+   "Ketas: kaart on nüüd padjavarjutusega nagu WinDirStatis, loeb ruumi, mida failid kettal tegelikult võtavad, loeb mitme nimega faile ainult üks kord ja näitab terve ketta puhul vaba ruumi ja lugemata ruumi.",
+   "Ketaste tervis: ilma linnukesenuppudeta, mida polnud vaja, jääb kulumine tühjaks, kui ketas seda ei anna, ja hoiatus ütleb, et see kontrollib kõiki kettaid.",
+   "Kausta ja selle sees olevate failide koos tehtud teisaldamise tagasivõtmine õnnestub nüüd ühe korraga; kaks programmi koopiat ei tee enam tähtaegade kontrolli samal ajal."
+  ],
   "0.20.0": [
    "Ajasta: saab täpsete duplikaatidega ise tegutseda (prügikast, teisaldamine kausta või lõplik kustutamine) pärast kinnitust, mille annad ajastuse loomisel.",
    "Jälgi: sisselülitamisel küsib, mida teha juba olemasolevate failidega."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sünkrooni",
+    [
+     "Hoiab kausta teisega ühesugusena, ainult ühes suunas: kaustast <strong>Allikas</strong> kausta <strong>Sihtkoht</strong>. Vali kaks kausta, nimi ja <strong>Režiim</strong>, seejärel <strong>Lisa paar</strong>: paarid jäävad salvestatuks ja neid saab uuesti käivitada, millal soovid.",
+     [
+      "<strong>Kopeeri</strong> lisab uued failid ja uuendab muutunud; see, mis on ainult sihtkohas, jääb alles;",
+      "<strong>Peegel</strong> eemaldab sihtkohast ka failid, mida allikas enam ei ole: need lähevad süsteemi Prügikasti."
+     ],
+     "<strong>Võrdle</strong> näitab iga faili kohta, mis juhtuks: uus, muutunud, sama, ainult sihtkohas või konfliktis. Konflikt on sihtkohas olev fail, mis on uuem kui allikas olev: vali igaühe jaoks, kas jätta see vahele, hoida mõlemad (allika koopia pannakse kõrvale teise nimega) või kasutada allika oma (sihtkoha oma läheb Prügikasti). Need, mille kohta valikut pole, jäetakse vahele. <strong>Sünkrooni</strong> küsib kokkuvõttega kinnitust.",
+     "Midagi ei kirjutata üle ilma tagasiteeta: uuendatud faili vana versioon läheb Prügikasti ja iga koopia käib läbi ajutise faili, mis saab päris nime alles siis, kui koopia on valmis. Peegel peatub ise, midagi eemaldamata, kui allikas on tühi (näiteks lahtiühendatud ketas), kui see eemaldaks sihtkohast ilma selge jah-vastuseta liiga palju faile või kui Prügikastis pole ruumi. Ainult pilves olevad failid ja lingid jäetakse vahele ja loendatakse.",
+     "Käsurealt: <code>organizer sincronizza elenco</code> ja <code>organizer sincronizza esegui</code> (ilma <code>--si</code> näidatakse ainult eelvaadet; konfliktid jäetakse vahele)."
+    ]
+   ],
+   [
+    "Varukoopia",
+    [
+     "Kopeerib ühe või mitu kausta (<strong>Lisa allikas</strong>) kausta <strong>Sihtkoht</strong>, iga kord uue versioonina: kaust, mille nimes on kuupäev ja kellaaeg. Versioonid on tavalised kaustad, mis avanevad ka ilma Master Organizerita. Faili, mis on sama kui eelmises versioonis, uuesti ei kopeerita: sellest saab kõvalink, mis ei võta lisaruumi. Kui sihtketas neid teha ei oska (FAT, exFAT, mõned võrgukettad), on iga versioon täielik koopia ja jaotis ütleb seda ette.",
+     "<strong>Käivita kohe</strong> teeb uue versiooni; katkestatud versioon ei lähe kunagi arvesse. Pärast kopeerimist loeb kontroll osa failidest uuesti ja võrdleb neid allikast võetud kontrollsummadega; <strong>Täielik kontroll</strong> loeb uuesti kõik. Iga varukoopia tuli on roheline, kui uusim versioon on alla 2 päeva vana. <strong>Arvuta ruum</strong> ütleb, kui palju versioonid võtavad ja kui palju on sihtkohas vaba.",
+     "<strong>Säilitatavad versioonid</strong>: mitu jätta alles päeva, nädala ja kuu kaupa. Ülejäänuid ei kustutata: need lähevad varukoopia kausta „_da_svuotare“, mitte kunagi süsteemi Prügikasti, ja <strong>Tühjenda…</strong> kustutab need jäädavalt alles pärast küsimust. Uusim versioon jääb alati alles ja harvendamine toimub ainult pärast õnnestunud käivitust: tühi või poolitunud versioon (allikketas lahti ühendatud, kaust tühjendatud) ei vii häid versioone ära.",
+     "<strong>Taasta…</strong> paneb tagasi versiooni või ainult ühe selle alamkaustadest, alati sinu valitud uude kausta: originaale ei puudutata. <strong>Ajasta…</strong> käivitab varukoopia iga päev valitud ajal jaotise Ajasta kaudu. Käsurealt: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Puhastus",
     [
      "Leiab eemaldatavad failid ja kaustad. Kolm režiimi:",
@@ -767,7 +822,7 @@
      ],
      "Mälu säästmiseks jäävad igast kaustast eraldi kirjeteks ainult 24 suurimat faili; ülejäänud saavad üheks halliks kirjeks „N väiksemat faili“. Kaustade suurused arvestavad alati kõike.",
      "Valitud kirjega: <strong>Ava kaust</strong> avab selle failihalduris (faili puhul kausta, kus see asub); <strong>Saada Prügikasti</strong> saadab faili või terve kausta Prügikasti pärast küsimust, mis ütleb selle suuruse, ja selle saab taastada Logist; <strong>Kustuta jäädavalt</strong> toimib ainult failidele. Ketta juurt, kasutaja kausta ja süsteemi kaustu (Windows, Program Files, /usr jms) siit kustutada ei saa. Pärast kustutamist suurused uuenevad ketast uuesti lugemata.",
-     "Linkidesse ja ühenduskohtadesse (junction) ei minda, sest need loeksid sama ruumi kaks korda; Linuxis ja Macis ka mitte teistesse kausta sisse ühendatud ketastesse. Kaustad, mida õiguste tõttu lugeda ei saa, loetakse kokku ja öeldakse lõpus."
+     "Kaal on ruum, mida fail kettal tegelikult võtab (plokkidena, vähem, kui see on tihendatud), mitte selle pikkus, seepärast võib see olla failide summast veidi suurem. Mitme nimega faili (kõvalink) loetakse ainult üks kord. Kaart on padjavarjutusega: iga pesastatud kaust tõstab harja ja valgus näitab piire. Kui analüüsid tervet ketast, ilmub kaks plokki juurde: <strong>Vaba ruum</strong> ja <strong>Kasutatud ruum, lugemata</strong> (süsteemifailid ja asjad, mida lugemine ei näe); neid ei saa kustutada. Linkidesse ja ühenduskohtadesse (junction) ei minda, sest need loeksid sama ruumi kaks korda; Linuxis ja Macis ka mitte teistesse kausta sisse ühendatud ketastesse. Kaustad, mida õiguste tõttu lugeda ei saa, loetakse kokku ja öeldakse lõpus."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Kaugjuhtimine ja Androidi rakendus",
+    [
+     "Androidi Organizeri rakendusega juhib telefon selles arvutis olevat Master Organizerit. Vali jaotises <strong>Kaugjuhtimine</strong> <strong>Telefoniga jagatud kaustad</strong> (telefon näeb ainult neid), <strong>Tee</strong> ja mitme minuti pärast see ise välja lülitub; seejärel <strong>Lülita sisse</strong> ja <strong>Seo telefon</strong> ning skanni QR-kood rakendusega. QR-kood kehtib mõne minuti ja ainult ühe telefoni jaoks; lubatud telefon eemaldatakse nupuga <strong>Tühista</strong>. Kaugjuhtimine on välja lülitatud, kuni selle sisse lülitad.",
+     "Teed:",
+     [
+      "<strong>koduvõrk</strong>: arvuti kuulab ainult kohtvõrgu privaatsetel aadressidel;",
+      "<strong>Tailscale</strong>, kui see on paigaldatud: ka kodust eemal, ainult privaatses Tailscale'i võrgus;",
+      "<strong>relee</strong>: ise majutatud releeserver (programm organizer-relay, lähtekoodis). Arvuti ja telefon ühenduvad mõlemad selle külge ja see edastab ainult krüpteeritud baite. Projektil ei ole oma releed."
+     ],
+     "Režiimis <strong>Automaatne</strong> proovitakse neid selles järjekorras. Mitte kunagi internetti avatud porte, mitte kunagi UPnP-d. Kanal on otspunktkrüpteeritud (Noise) ja võtmed vahetatakse QR-koodi kaudu: isegi relee ei saa lugeda, mis läbi läheb. Arvuti vastab ainult suletud päringute loendile: ei terminali, ei kaugtöölauda, ei faile väljaspool jagatud kaustu.",
+     "Telefonist: kaustad ja failid (ka arvutisse ja arvutist, kontrollsumma kontrollitakse ülekande lõpus), ruum, duplikaadid, Prügikast koos tagasivõtmisega, ketaste tervis (ka USB-kettad, smartmontoolsiga), jälgimine, failide kontroll, ajutised failid, faili lukustavad programmid, automaatika (käivita, lülita sisse, lülita välja), paigaldatud programmid (uuenda ja eemalda ainult neid, mis eemalduvad arvutis ilma akendeta), brauserid, sünkroonimised ja arvutis juba loodud varukoopiad. Jagatud kaustadest eemaldatud failid lähevad arvuti Prügikasti; varukoopiate kausta „_da_svuotare“ telefonist ei tühjendata.",
+     "Rakendus vajab Android 8 või uuemat. See on allkirjastatud APK, mis laaditakse alla sellelt saidilt (allalaadimisleht, kus on sertifikaadi sõrmejälg) või GitHubist; seda ei ole Play Store'is. Sellel on oma versiooninumbrid. Arvuti käsurealt: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Ketaste seisukord",
     [
      "<strong>Kiire kontroll</strong> küsib ketaste käest, kas nad on terved. <strong>Täielik kontroll</strong> lisab temperatuuri, kulumise, töötunnid ja vead, ja selle jaoks küsib süsteem administraatori luba. Kui ketas on ohus, kopeeri olulised failid kohe mujale.",
@@ -1002,6 +1072,15 @@
     "Ajutised failid ja vahemälu",
     [
      "<strong>Alusta otsingut</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa."
+    ]
+   ],
+   [
+    "Brauserid",
+    [
+     "Leiab Chrome'i, Edge'i, Brave'i, Opera, Vivaldi ja Firefoxi profiilid ning igaühe kohta, kui palju ruumi võtavad vahemälu, küpsised, ajalugu, järjehoidjad ja laiendid: vajuta <strong>Alusta otsingut</strong>. Küpsistest, paroolidest, ajaloost ja seanssidest vaadatakse ainult suurust: neid ei avata ega puudutata kunagi.",
+     "<strong>Puhasta märgitute vahemälu</strong> eemaldab ainult vahemälukaustade failid, mille brauser ise uuesti loob: jäädavalt, Prügikastist mööda minnes. Kui brauser on avatud, vabaneb vähem (Linuxis ja Macis jäetakse selle profiil täiesti vahele): sulge see enne. Küpsiste ja ajaloo jaoks avab <strong>Ava andmete seaded</strong> brauseri enda lehe, mis need kustutab.",
+     "Vali profiil, klõpsates selle real: <strong>Ekspordi järjehoidjad</strong> kirjutab need HTML-faili uues kaustas, mida saab importida igasse brauserisse; <strong>Laiendid</strong> näitab loendit, ainult lugemiseks. Firefoxi järjehoidjad eksporditakse Firefoxist endast (Järjehoidjad, Halda järjehoidjaid, Ekspordi järjehoidjad HTML-faili).",
+     "<strong>Järjehoidjate krüpteeritud koopia</strong> salvestab järjehoidjad, laiendite loendi ja mõned ohutud seaded .orgsegnalibri-faili, mis on lukustatud vähemalt 10-märgilise parooliga (Argon2id ja XChaCha20-Poly1305). Mitte kunagi paroole, küpsiseid ega ajalugu. Parooli ei salvestata: kui selle unustad, ei saa keegi faili enam avada. <strong>Ava krüpteeritud koopia</strong> kirjutab uude kausta brauserisse imporditava HTML-faili ja faili leggimi.txt; Organizer ei kirjuta kunagi profiilide sisse. Käsurealt: <code>organizer browser elenco</code>."
     ]
    ],
    [

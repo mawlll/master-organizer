@@ -12,6 +12,9 @@
   "intro": "Master Organizer instala de una vez las aplicaciones que usas siempre y reúne en una sola ventana las herramientas para renombrar, encontrar duplicados, clasificar y limpiar tus carpetas.",
   "scarica": "Descargar Master Organizer {v}",
   "nota": "Windows 10 y 11, 64 bits · {p} · un solo archivo, sin instalación",
+  "nota_linux": "Linux de 64 bits · {p} · AppImage, un solo archivo",
+  "nota_mac": "macOS 12 o posterior · Apple Silicon e Intel",
+  "anche": "También para",
   "fin_titolo": "Renombrar",
   "fin_schede": [
    "Programas",
@@ -43,6 +46,14 @@
    [
     "Mover y clasificar",
     "Reúne todos los PDF (o epub, o archivos comprimidos) dispersos en subcarpetas, clasifícalos en carpetas de la A a la Z, por tipo de archivo o por la fecha en que se hizo una foto."
+   ],
+   [
+    "Sincronizar",
+    "Mantiene una carpeta igual que otra en un solo sentido, en los modos Copia y Espejo, con vista previa y conflictos que decides tú. Las versiones antiguas y los archivos quitados van a la Papelera de reciclaje."
+   ],
+   [
+    "Copia de seguridad con versiones",
+    "Versiones con fecha de varias carpetas: los archivos idénticos no ocupan espacio extra, verificación con huellas, versiones por día, semana y mes, restauración en una carpeta nueva."
    ],
    [
     "Limpieza",
@@ -121,6 +132,10 @@
     "Cuánto descargas y subes ahora, con gráfico. Tarjetas de red, router, DNS, programas conectados y prueba de velocidad."
    ],
    [
+    "Remoto y aplicación Android",
+    "El teléfono controla Master Organizer en el PC: archivos, espacio, duplicados, discos, automatizaciones, copias de seguridad. Canal cifrado, vinculación con un código QR, ningún puerto abierto a internet."
+   ],
+   [
     "Salud de los discos",
     "Temperatura, desgaste, horas y errores de cada disco, con un veredicto en palabras sencillas antes de que se rompa."
    ],
@@ -131,6 +146,10 @@
    [
     "Temporales y cachés",
     "Cuánto ocupan los archivos temporales y las cachés de los navegadores, y la limpieza de los que elijas."
+   ],
+   [
+    "Navegadores",
+    "Cuánto espacio ocupan los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox, limpieza solo de la caché, marcadores a HTML o a una copia cifrada. Las contraseñas y las cookies no se tocan."
    ],
    [
     "Programas al inicio",
@@ -187,10 +206,6 @@
   "sezioni": "Secciones de la página",
   "d_h2": "Descarga",
   "d_sotto": "Dos formas para Windows: la portátil, solo el archivo .exe que se abre, incluso desde una memoria USB, o el instalador.",
-  "d_per": {
-   "exe": "Portátil: solo el archivo .exe, nada que instalar.",
-   "setup": "Instalador: menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador."
-  },
   "d_col": [
    "Versión",
    "Fecha",
@@ -207,6 +222,18 @@
    "Tamaño",
    "SHA-256"
   ],
+  "m_sotto": "La misma ventana en un Mac. La pestaña Programas instala con Homebrew.",
+  "m_per": {
+   "arm": "Mac con chip de Apple (M1 y posteriores)",
+   "intel": "Mac con procesador Intel"
+  },
+  "m_req": "Requiere macOS 12 Monterey o posterior. Abre el archivo .dmg y arrastra Master Organizer a la carpeta Aplicaciones.",
+  "m_avv_t": "La primera vez que lo abres, macOS puede decir que no puede verificar al desarrollador.",
+  "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente».",
+  "d_per": {
+   "exe": "Portátil: solo el archivo .exe, nada que instalar.",
+   "setup": "Instalador: menú Inicio, se quita desde las aplicaciones de Windows, sin permisos de administrador."
+  },
   "l_per": {
    "appimage": "AppImage: casi cualquier distribución, también antiguas",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Datos de la pestaña Medios: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB."
   ],
   "l_vecchia": "Linux está ahora en la versión {v}: la pestaña Medios llegará después.",
-  "nota_linux": "Linux de 64 bits · {p} · AppImage, un solo archivo",
-  "nota_mac": "macOS 12 o posterior · Apple Silicon e Intel",
-  "anche": "También para",
-  "m_sotto": "La misma ventana en un Mac. La pestaña Programas instala con Homebrew.",
-  "m_per": {
-   "arm": "Mac con chip de Apple (M1 y posteriores)",
-   "intel": "Mac con procesador Intel"
-  },
-  "m_req": "Requiere macOS 12 Monterey o posterior. Abre el archivo .dmg y arrastra Master Organizer a la carpeta Aplicaciones.",
-  "m_avv_t": "La primera vez que lo abres, macOS puede decir que no puede verificar al desarrollador.",
-  "m_avv": "Esto ocurre con las apps no firmadas por Apple. Comprueba que la huella SHA-256 coincide con la de arriba (en Terminal: <code>shasum -a 256 {f}</code>), luego abre Ajustes del Sistema, Privacidad y seguridad, y elige «Abrir igualmente».",
   "d_github": "O bien: descargar desde GitHub",
   "d_conto": "descargas en total, todas las versiones (solo contamos el número, nada sobre quién descarga)",
   "cap": [
@@ -259,7 +275,7 @@
    "Qué hace cada sección: renombrar, duplicados, limpieza, multimedia y más.",
    "Las reglas que protegen tus archivos.",
    "La ventana real, en todos los estilos.",
-   "Windows, Linux y macOS: elige tu archivo.",
+   "Windows, Linux, macOS y Android: elige tu archivo.",
    "Cómo preparar un PC recién instalado.",
    "Qué cambia en cada versión.",
    "Código público y licencia.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer es gratis y sin publicidad. Si te resulta útil, puedes apoyarlo con una donación en criptomoneda.",
   "don_avv": "Envía solo la moneda indicada, por la red indicada: un envío equivocado se pierde. Comprueba la dirección antes de confirmar.",
   "don_copia": "Copiar",
-  "don_copiato": "Copiada"
+  "don_copiato": "Copiada",
+  "a_sotto": "La aplicación del teléfono que controla Master Organizer en el PC. Tiene sus propios números de versión, distintos de los del programa.",
+  "a_per": "APK firmado, para Android 8 o posterior.",
+  "a_req": "El APK se descarga solo de este sitio y de GitHub: no está en Play Store. Al abrir el archivo, Android te pide permitir instalaciones de fuentes desconocidas para la aplicación con la que lo abres (el navegador o el gestor de archivos): permítelo para esta instalación. Después, en Master Organizer en el PC, activa <strong>Remoto</strong> y escanea el código QR con la aplicación.",
+  "a_avv_t": "Antes de instalar, comprueba la firma.",
+  "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
  },
  "novita": {
+  "0.22.0": [
+   "Navegadores: los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox con el espacio que ocupan; limpieza solo de la caché (cookies, contraseñas e historial nunca se leen ni se tocan); marcadores exportados a HTML o a una copia cifrada con contraseña; lista de extensiones.",
+   "Sincronizar: pares de carpetas que se mantienen iguales en un solo sentido, en los modos Copia y Espejo, con vista previa y elección en los conflictos. Nada se sobrescribe sin vuelta atrás: las versiones antiguas y los archivos quitados van a la Papelera de reciclaje. Espejo se detiene si el origen está vacío, si quitaría demasiados archivos o si la Papelera de reciclaje no es lo bastante grande.",
+   "Copia de seguridad: versiones con fecha de una o más carpetas, con los archivos idénticos sin ocupar espacio extra (enlaces físicos), verificación con huellas, versiones que conservar por día, semana y mes, restauración siempre en una carpeta nueva, y programación. Las versiones antiguas van a «_da_svuotare», que solo se vacía cuando lo confirmas.",
+   "Remoto y aplicación Android: el teléfono controla Master Organizer en el PC, en la red de casa, a través de Tailscale o a través de un relé que alojas tú mismo, por un canal cifrado vinculado con un código QR. Carpetas y archivos, espacio, duplicados, Papelera de reciclaje, salud de los discos (también discos USB, con smartmontools), monitor, comprobación de archivos, archivos temporales, programas que bloquean un archivo, automatizaciones, programas instalados, navegadores, sincronizaciones y copias de seguridad. El APK se descarga de este sitio y de GitHub.",
+   "Correcciones: que winget responda «ya está actualizado» ya no es un error; la desinstalación de un programa ahora se comprueba de verdad."
+  ],
+  "0.21.0": [
+   "Disco: el mapa ahora es de cojines como en WinDirStat, cuenta el espacio que los archivos ocupan de verdad en el disco, cuenta una sola vez los archivos con varios nombres y, en un disco entero, muestra el espacio libre y el no leído.",
+   "Salud de los discos: sin las casillas de marcar que no servían, el desgaste queda vacío cuando el disco no lo da y el aviso dice que revisa todos los discos.",
+   "Deshacer el traslado de una carpeta y de los archivos que contiene, hechos juntos, ahora sale de una vez; dos copias del programa ya no hacen la ronda de vencimientos al mismo tiempo."
+  ],
   "0.20.0": [
    "Programar: puede actuar sola sobre los duplicados exactos (papelera, mover a una carpeta o eliminar para siempre), tras la confirmación que das al crear la programación.",
    "Vigilar: al activarse pregunta qué hacer con los archivos que ya estaban."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sincronizar",
+    [
+     "Mantiene una carpeta igual que otra, en un solo sentido: del <strong>Origen</strong> al <strong>Destino</strong>. Elige las dos carpetas, un nombre y el <strong>Modo</strong>, y luego <strong>Añadir el par</strong>: los pares quedan guardados y se pueden volver a ejecutar cuando quieras.",
+     [
+      "<strong>Copia</strong> añade los archivos nuevos y actualiza los que han cambiado; lo que existe solo en el destino se queda;",
+      "<strong>Espejo</strong> también quita del destino los archivos que ya no están en el origen: van a la Papelera de reciclaje del sistema."
+     ],
+     "<strong>Comparar</strong> muestra para cada archivo lo que pasaría: nuevo, modificado, idéntico, solo en el destino o en conflicto. Un conflicto es un archivo del destino más reciente que el del origen: para cada uno elige si omitirlo, conservar ambos (la copia del origen se pone al lado, con otro nombre) o usar el del origen (el del destino va a la Papelera de reciclaje). Los que no tienen elección se omiten. <strong>Sincronizar</strong> pide confirmación con un resumen.",
+     "Nada se sobrescribe sin vuelta atrás: la versión antigua de un archivo actualizado va a la Papelera de reciclaje, y cada copia pasa por un archivo temporal que toma el nombre real solo cuando la copia está completa. Espejo se detiene solo, sin quitar nada, si el origen está vacío (por ejemplo un disco desconectado), si quitaría demasiados archivos del destino sin un sí explícito, o si la Papelera de reciclaje no tiene espacio. Los archivos que están solo en la nube y los enlaces se omiten y se cuentan.",
+     "Desde la línea de comandos: <code>organizer sincronizza elenco</code> y <code>organizer sincronizza esegui</code> (sin <code>--si</code> muestra solo la vista previa; los conflictos se omiten)."
+    ]
+   ],
+   [
+    "Copia de seguridad",
+    [
+     "Copia una o más carpetas (<strong>Añadir origen</strong>) en un <strong>Destino</strong>, cada vez como una versión nueva: una carpeta con la fecha y la hora en el nombre. Las versiones son carpetas normales que se abren incluso sin Master Organizer. Un archivo idéntico al de la versión anterior no se vuelve a copiar: se convierte en un enlace físico y no ocupa espacio extra. Si el disco de destino no puede crearlos (FAT, exFAT, algunas unidades de red), cada versión es una copia completa, y la sección lo avisa antes.",
+     "<strong>Ejecutar ahora</strong> crea una versión nueva; una versión interrumpida nunca cuenta. Después de la copia, una comprobación vuelve a leer una muestra de los archivos y la compara con las huellas tomadas del origen; <strong>Verificación completa</strong> los vuelve a leer todos. La luz de cada copia de seguridad está en verde si la última versión tiene menos de 2 días. <strong>Calcular espacio</strong> dice cuánto ocupan las versiones y cuánto queda libre en el destino.",
+     "<strong>Versiones que conservar</strong>: cuántas conservar por día, semana y mes. Las demás no se borran: van a la carpeta «_da_svuotare» de la copia de seguridad, nunca a la Papelera de reciclaje del sistema, y <strong>Vaciar…</strong> las elimina definitivamente solo después de una pregunta. La versión más reciente siempre se queda, y la limpieza solo ocurre después de una ejecución correcta: una versión vacía o a medias (disco de origen desconectado, carpeta vaciada) no se lleva las buenas.",
+     "<strong>Restaurar…</strong> recupera una versión, o solo una de sus subcarpetas, siempre en una carpeta nueva que eliges tú: los originales no se tocan. <strong>Programar…</strong> ejecuta la copia de seguridad cada día a la hora elegida, a través de la sección Programar. Desde la línea de comandos: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Limpieza",
     [
      "Encuentra archivos y carpetas que quitar. Tres modos:",
@@ -767,7 +822,7 @@
      ],
      "Para no llenar la memoria, de cada carpeta solo los 24 archivos más grandes quedan como elementos aparte; los demás se convierten en un solo elemento, «N archivos más pequeños», en gris. Los tamaños de las carpetas siempre lo cuentan todo.",
      "Con el elemento elegido: <strong>Abrir la carpeta</strong> la abre en el gestor de archivos (para un archivo, la carpeta que lo contiene); <strong>Enviar a la Papelera</strong> envía a la Papelera el archivo o la carpeta entera, tras una pregunta que dice cuánto pesa, y se recupera desde el Registro; <strong>Eliminar para siempre</strong> vale solo para los archivos. La raíz de un disco, la carpeta del usuario y las del sistema (Windows, Archivos de programa, /usr y similares) no se borran desde aquí. Tras un borrado los tamaños se actualizan sin volver a leer el disco.",
-     "No se entra en los accesos directos ni en las uniones, que harían contar dos veces el mismo espacio; en Linux y en el Mac tampoco en otros discos montados dentro de la carpeta. Las carpetas que no se pueden leer por los permisos se cuentan y se indican al final."
+     "El peso es el espacio que el archivo ocupa de verdad en el disco (por bloques, menos si está comprimido), no su longitud: por eso puede ser un poco mayor que la suma de los archivos. Un archivo con varios nombres (enlace físico) se cuenta una sola vez. El mapa es de «cojines»: cada carpeta anidada levanta una cresta y la luz deja ver los bordes. Si analizas un disco entero aparecen dos bloques más: <strong>Espacio libre</strong> y <strong>Espacio ocupado, no leído</strong> (archivos del sistema y cosas que la lectura no ve); no se pueden borrar. No se entra en los accesos directos ni en las uniones, que harían contar dos veces el mismo espacio; en Linux y en el Mac tampoco en otros discos montados dentro de la carpeta. Las carpetas que no se pueden leer por los permisos se cuentan y se indican al final."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Remoto y aplicación Android",
+    [
+     "Con la aplicación Organizer para Android, el teléfono controla Master Organizer en este PC. En la sección <strong>Remoto</strong> elige las <strong>Carpetas compartidas con el teléfono</strong> (el teléfono solo ve esas), la <strong>Vía</strong> y después de cuántos minutos se apaga solo; luego <strong>Encender</strong> y <strong>Vincular un teléfono</strong>, y escanea el código QR con la aplicación. El código QR vale unos minutos y para un solo teléfono; un teléfono habilitado se quita con <strong>Revocar</strong>. El acceso remoto sigue apagado hasta que lo enciendas.",
+     "Las vías:",
+     [
+      "<strong>red de casa</strong>: el PC escucha solo en las direcciones privadas de la red local;",
+      "<strong>Tailscale</strong>, si está instalado: también fuera de casa, solo en la red privada de Tailscale;",
+      "<strong>relé</strong>: un relé que alojas tú mismo (el programa organizer-relay, en el código fuente). El PC y el teléfono se conectan los dos hacia fuera a él, y solo pasa bytes cifrados. El proyecto no tiene un relé propio."
+     ],
+     "En <strong>Automático</strong> se prueban en este orden. Nunca puertos abiertos a internet, nunca UPnP. El canal está cifrado de extremo a extremo (Noise) con las claves intercambiadas a través del código QR: ni siquiera el relé puede leer lo que pasa. El PC responde solo a una lista cerrada de peticiones: nada de terminal, nada de escritorio remoto, nada de archivos fuera de las carpetas compartidas.",
+     "Desde el teléfono: carpetas y archivos (también hacia y desde el PC, con la huella comprobada al final de la transferencia), espacio, duplicados, Papelera de reciclaje con deshacer, salud de los discos (también discos USB, con smartmontools), monitor, comprobación de archivos, archivos temporales, programas que bloquean un archivo, automatizaciones (ejecutar, encender, apagar), programas instalados (actualizar y desinstalar solo los que se quitan sin ventanas en el PC), navegadores, sincronizaciones y copias de seguridad ya creadas en el PC. Los archivos quitados de las carpetas compartidas van a la Papelera de reciclaje del PC; la carpeta «_da_svuotare» de las copias de seguridad no se vacía desde el teléfono.",
+     "La aplicación necesita Android 8 o posterior. Es un APK firmado que se descarga de este sitio (página de descarga, con la huella del certificado) o de GitHub; no está en Play Store. Tiene sus propios números de versión. Desde la línea de comandos del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Salud de los discos",
     [
      "<strong>Revisión rápida</strong> pregunta a los discos si están bien. <strong>Revisión completa</strong> añade temperatura, desgaste, horas y errores, y por eso el sistema pide el permiso del administrador. Si un disco está en peligro, copia ya a otro sitio los archivos importantes.",
@@ -1002,6 +1072,15 @@
     "Temporales y cachés",
     [
      "<strong>Iniciar búsqueda</strong> pesa los archivos temporales, las cachés de los navegadores y las del sistema, y de cada una dice qué pasa al quitarla. <strong>Limpiar los marcados</strong> los borra para siempre, sin pasar por la Papelera de reciclaje. Los archivos recientes y los que están en uso se quedan; documentos, contraseñas, historial y favoritos no se tocan."
+    ]
+   ],
+   [
+    "Navegadores",
+    [
+     "Encuentra los perfiles de Chrome, Edge, Brave, Opera, Vivaldi y Firefox y, para cada uno, cuánto espacio ocupan caché, cookies, historial, marcadores y extensiones: pulsa <strong>Iniciar búsqueda</strong>. De cookies, contraseñas, historial y sesiones solo se mira el tamaño: nunca se abren ni se tocan.",
+     "<strong>Limpiar la caché de los marcados</strong> quita solo los archivos de las carpetas de caché, que el navegador reconstruye solo: de forma definitiva, sin pasar por la Papelera de reciclaje. Con el navegador abierto se libera menos (en Linux y en el Mac su perfil se omite por completo): ciérralo antes. Para cookies e historial, <strong>Abrir ajustes de datos</strong> abre la página del propio navegador que los borra.",
+     "Elige un perfil con un clic en su fila: <strong>Exportar marcadores</strong> los escribe en un archivo HTML en una carpeta nueva, para importarlo en cualquier navegador; <strong>Extensiones</strong> muestra la lista, solo lectura. Los marcadores de Firefox se exportan desde el propio Firefox (Marcadores, Administrar marcadores, Exportar marcadores a HTML).",
+     "<strong>Copia cifrada de los marcadores</strong> guarda los marcadores, la lista de extensiones y algunos ajustes inofensivos en un archivo .orgsegnalibri protegido con una contraseña de al menos 10 caracteres (Argon2id y XChaCha20-Poly1305). Nunca contraseñas, cookies ni historial. La contraseña no se guarda: si la olvidas, nadie puede volver a abrir el archivo. <strong>Abrir una copia cifrada</strong> escribe en una carpeta nueva el archivo HTML para importar en el navegador y un leggimi.txt; Organizer nunca escribe dentro de los perfiles. Desde la línea de comandos: <code>organizer browser elenco</code>."
     ]
    ],
    [

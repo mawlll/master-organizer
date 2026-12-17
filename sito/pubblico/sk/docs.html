@@ -202,7 +202,7 @@
       <ul><li><strong>Priečinky</strong>: strom od najťažšieho priečinka, s podielom na priečinku nad ním, veľkosťou a počtom súborov. Trojuholník otvára a zatvára, dvojklik ukáže priečinok v mape;</li><li><strong>Prípony</strong>: koľko zaberá každý typ súboru, rovnakou farbou ako v mape;</li><li><strong>Najväčšie súbory</strong>: 1000 najväčších súborov celej analýzy.</li></ul>
       <p>Aby sa nezaplnila pamäť, z každého priečinka zostáva ako samostatné položky len 24 najväčších súborov; ostatné sa stanú jedinou sivou položkou „Menšie súbory: N“. Veľkosti priečinkov vždy počítajú všetko.</p>
       <p>S vybranou položkou: <strong>Otvoriť priečinok</strong> ho otvorí v správcovi súborov (pri súbore priečinok, ktorý ho obsahuje); <strong>Poslať do Koša</strong> pošle súbor alebo celý priečinok do Koša po otázke, ktorá povie jeho veľkosť, a dá sa obnoviť z Denníka; <strong>Zmazať navždy</strong> platí len pre súbory. Koreň disku, používateľský priečinok a systémové priečinky (Windows, Program Files, /usr a podobné) sa odtiaľto zmazať nedajú. Po zmazaní sa veľkosti aktualizujú bez nového čítania disku.</p>
-      <p>Do odkazov a spojení (junction) sa nevstupuje, pretože by rovnaké miesto započítali dvakrát; v Linuxe a na Macu ani do iných diskov pripojených vnútri priečinka. Priečinky, ktoré sa nedajú prečítať pre oprávnenia, sa spočítajú a uvedú na konci.</p>
+      <p>Veľkosť je miesto, ktoré súbor na disku naozaj zaberá (v blokoch, menej ak je komprimovaný), nie jeho dĺžka: preto môže byť o niečo väčšia ako súčet súborov. Súbor s viacerými názvami (pevný odkaz) sa počíta len raz. Mapa má tieňovanie „vankúšov“: každý vnorený priečinok vytvorí hrebeň a svetlo ukazuje hranice. Ak analyzujete celý disk, objavia sa dva bloky navyše: <strong>Voľné miesto</strong> a <strong>Obsadené miesto, neprečítané</strong> (systémové súbory a veci, ktoré čítanie nevidí); nedajú sa vymazať. Do odkazov a spojení (junction) sa nevstupuje, pretože by rovnaké miesto započítali dvakrát; v Linuxe a na Macu ani do iných diskov pripojených vnútri priečinka. Priečinky, ktoré sa nedajú prečítať pre oprávnenia, sa spočítajú a uvedú na konci.</p>
       <h2 id="s15">Analýza</h2>
       <p>Ukazuje, čo zaberá miesto v priečinku: pre každú príponu, koľko je súborov a koľko vážia, od najťažších, a potom 50 najväčších súborov. Stlačte <strong>Spustiť hľadanie</strong>. Iba číta: nedotkne sa žiadneho súboru.</p>
       <p><strong>Exportovať CSV</strong> uloží výsledok do súboru CSV (navrhovaný názov analysis_YYYYMMDD.csv), ktorý otvoríte v tabuľkovom procesore.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
+  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
     <p>Slobodný softvér poskytovaný „tak, ako je“, bez záruky. Nemá žiadnu súvislosť so spoločnosťou Microsoft, distribúciami Linuxu ani uvedenými zdrojmi dát; ochranné známky patria ich majiteľom.</p>
     <p><a href="/sk/docs.html">Dokumentácia</a> · <a href="/sk/privacy.html">Súkromie a cookies</a> · <a href="/sk/legal.html">Právne upozornenie</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

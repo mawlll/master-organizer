@@ -3,10 +3,10 @@
 #   organizer       il programma: senza argomenti apre la finestra, con argomenti e' la riga di comando
 [workspace]
 resolver = "3"
-members = ["crates/organizer-core", "crates/organizer", "crates/organizer-sito", "xtask"]
+members = ["crates/organizer-core", "crates/organizer", "crates/organizer-sito", "crates/organizer-relay", "crates/organizer-android", "xtask"]
 
 [workspace.package]
-version = "0.21.0"
+version = "0.22.0"
 edition = "2024"
 rust-version = "1.90"
 license = "GPL-3.0-or-later"

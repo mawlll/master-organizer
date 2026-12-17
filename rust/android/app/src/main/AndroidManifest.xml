@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Il Remoto parla col PC: sulla rete di casa, su Tailscale o dal relay scelto dall'utente. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Analisi e doppioni sulle cartelle del telefono, file ricevuti in Download: accesso a tutti i file. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <!-- La fotocamera solo per leggere il QR del PC. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/niente_copie"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/icona"
+        android:label="@string/nome_app"
+        android:supportsRtl="true"
+        android:theme="@style/Tema"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name=".Principale"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

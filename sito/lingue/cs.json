@@ -12,6 +12,9 @@
   "intro": "Master Organizer nainstaluje aplikace, které pořád používáte, najednou a v jednom okně shromáždí nástroje na přejmenování, hledání duplikátů, třídění a úklid složek.",
   "scarica": "Stáhnout Master Organizer {v}",
   "nota": "Windows 10 a 11, 64bitové · {p} · jediný soubor, bez instalace",
+  "nota_linux": "64bitový Linux · {p} · AppImage, jediný soubor",
+  "nota_mac": "macOS 12 nebo novější · Apple Silicon a Intel",
+  "anche": "Také pro",
   "fin_titolo": "Přejmenovat",
   "fin_schede": [
    "Programy",
@@ -43,6 +46,14 @@
    [
     "Přesun a třídění",
     "Shromáždí všechna PDF (nebo epub, nebo archivy) rozeseté po podsložkách, roztřídí do složek od A do Z, podle typu souboru nebo podle data pořízení fotografie."
+   ],
+   [
+    "Synchronizace",
+    "Udržuje složku stejnou jako jinou v jednom směru, v režimech Kopie a Zrcadlo, s náhledem a konflikty, o kterých rozhodnete vy. Staré verze a odebrané soubory jdou do Koše."
+   ],
+   [
+    "Záloha s verzemi",
+    "Datované verze více složek: stejné soubory nezabírají místo navíc, ověření kontrolními součty, verze po dnech, týdnech a měsících, obnovení do nové složky."
    ],
    [
     "Úklid",
@@ -121,6 +132,10 @@
     "Kolik právě stahuješ a odesíláš, s grafem. Síťové karty, router, DNS, připojené programy a test rychlosti."
    ],
    [
+    "Vzdálený přístup a aplikace pro Android",
+    "Telefon ovládá Master Organizer na PC: soubory, místo, duplicity, disky, automatizace, zálohy. Šifrovaný kanál, spárování QR kódem, žádné porty otevřené do internetu."
+   ],
+   [
     "Zdraví disků",
     "Teplota, opotřebení, hodiny provozu a chyby každého disku, s hodnocením jednoduchými slovy dřív, než se porouchá."
    ],
@@ -131,6 +146,10 @@
    [
     "Dočasné soubory a mezipaměť",
     "Kolik místa zabírají dočasné soubory a mezipaměť prohlížečů a vyčištění těch, které vybereš."
+   ],
+   [
+    "Prohlížeče",
+    "Kolik místa zabírají profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox, čištění jen mezipaměti, záložky do HTML nebo do šifrované kopie. Hesel a cookies se nic nedotkne."
    ],
    [
     "Programy při spuštění",
@@ -187,10 +206,6 @@
   "sezioni": "Sekce stránky",
   "d_h2": "Stažení",
   "d_sotto": "Pro Windows jsou dvě podoby: přenosná, jen soubor .exe, který otevřete klidně i z USB flash disku, nebo instalátor.",
-  "d_per": {
-   "exe": "Přenosná verze: jen soubor .exe, nic se neinstaluje.",
-   "setup": "Instalátor: nabídka Start, odebrání v aplikacích Windows, bez práv správce."
-  },
   "d_col": [
    "Verze",
    "Datum",
@@ -207,6 +222,18 @@
    "Velikost",
    "SHA-256"
   ],
+  "m_sotto": "Stejné okno na Macu. Karta Programy instaluje přes Homebrew.",
+  "m_per": {
+   "arm": "Macy s čipem Apple (M1 a novější)",
+   "intel": "Macy s procesorem Intel"
+  },
+  "m_req": "Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Master Organizer do složky Aplikace.",
+  "m_avv_t": "Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.",
+  "m_avv": "Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 {f}</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“.",
+  "d_per": {
+   "exe": "Přenosná verze: jen soubor .exe, nic se neinstaluje.",
+   "setup": "Instalátor: nabídka Start, odebrání v aplikacích Windows, bez práv správce."
+  },
   "l_per": {
    "appimage": "AppImage: téměř každá distribuce, i starší",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Data karty Média: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Tento produkt využívá API služby TMDB, ale není jí schválen ani certifikován."
   ],
   "l_vecchia": "Linux je zatím ve verzi {v}: karta Média dorazí později.",
-  "nota_linux": "64bitový Linux · {p} · AppImage, jediný soubor",
-  "nota_mac": "macOS 12 nebo novější · Apple Silicon a Intel",
-  "anche": "Také pro",
-  "m_sotto": "Stejné okno na Macu. Karta Programy instaluje přes Homebrew.",
-  "m_per": {
-   "arm": "Macy s čipem Apple (M1 a novější)",
-   "intel": "Macy s procesorem Intel"
-  },
-  "m_req": "Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Master Organizer do složky Aplikace.",
-  "m_avv_t": "Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.",
-  "m_avv": "Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 {f}</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“.",
   "d_github": "Nebo stáhnout z GitHubu",
   "d_conto": "stažení celkem, všechny verze (počítáme jen číslo, nic o tom, kdo stahuje)",
   "cap": [
@@ -259,7 +275,7 @@
    "Co dělá každý oddíl: přejmenování, duplicity, úklid, média a další.",
    "Pravidla, která chrání vaše soubory.",
    "Skutečné okno ve všech vzhledech.",
-   "Windows, Linux a macOS: vyberte soubor.",
+   "Windows, Linux, macOS a Android: vyberte si svůj soubor.",
    "Jak připravit čerstvě nainstalovaný počítač.",
    "Co se mění v každé verzi.",
    "Veřejný kód a licence.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer je zdarma a bez reklam. Pokud je vám užitečný, můžete ho podpořit darem v kryptoměně.",
   "don_avv": "Posílejte jen uvedenou minci po uvedené síti: chybný převod je ztracen. Před potvrzením zkontrolujte adresu.",
   "don_copia": "Kopírovat",
-  "don_copiato": "Zkopírováno"
+  "don_copiato": "Zkopírováno",
+  "a_sotto": "Aplikace pro telefon, která ovládá Master Organizer na PC. Má vlastní čísla verzí, jiná než program.",
+  "a_per": "Podepsaný APK, pro Android 8 nebo novější.",
+  "a_req": "APK se stahuje jen z tohoto webu a z GitHub: v Play Store není. Když soubor otevřete, Android požádá o povolení instalace z neznámých zdrojů pro aplikaci, kterou ho otevíráte (prohlížeč nebo správce souborů): pro tuto instalaci ho povolte. Potom v Master Organizer na PC zapněte <strong>Vzdálený přístup</strong> a naskenujte QR kód aplikací.",
+  "a_avv_t": "Před instalací zkontrolujte podpis.",
+  "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.22.0": [
+   "Prohlížeče: profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox s tím, kolik místa zabírají; čištění jen mezipaměti (cookies, hesla a historie se nikdy nečtou ani nemění); export záložek do HTML nebo do kopie šifrované heslem; seznam rozšíření.",
+   "Synchronizace: páry složek udržované stejné v jednom směru, v režimech Kopie a Zrcadlo, s náhledem a volbou u konfliktů. Nic se nepřepíše bez cesty zpět: staré verze a odebrané soubory jdou do Koše. Zrcadlo se zastaví, když je zdroj prázdný, když by odebralo příliš mnoho souborů nebo když Koš není dost velký.",
+   "Záloha: datované verze jedné nebo více složek, stejné soubory bez místa navíc (pevné odkazy), ověření kontrolními součty, verze k ponechání po dnech, týdnech a měsících, obnovení vždy do nové složky a plánování. Staré verze jdou do „_da_svuotare“, která se vyprázdní jen po vašem potvrzení.",
+   "Vzdálený přístup a aplikace pro Android: telefon ovládá Master Organizer na PC, v domácí síti, přes Tailscale nebo přes relay, který si hostujete sami, šifrovaným kanálem spárovaným QR kódem. Složky a soubory, místo, duplicity, Koš, stav disků (i USB, se smartmontools), monitor, kontroly souborů, dočasné soubory, programy, které zamykají soubor, automatizace, nainstalované programy, prohlížeče, synchronizace a zálohy. APK se stahuje z tohoto webu a z GitHub.",
+   "Opravy: odpověď winget „již aktuální“ už není chyba; odinstalace programu se teď opravdu kontroluje."
+  ],
+  "0.21.0": [
+   "Disk: mapa má nyní stínování „polštářů“ jako ve WinDirStat, počítá místo, které soubory na disku opravdu zabírají, soubory s více názvy počítá jen jednou a na celém disku ukazuje volné a nepřečtené místo.",
+   "Stav disků: bez zaškrtávacích tlačítek, která nebyla potřeba; opotřebení zůstane prázdné, když ho disk neuvádí, a upozornění říká, že kontroluje všechny disky.",
+   "Vrácení přesunu složky a souborů v ní, provedených společně, se nyní podaří najednou; dvě kopie programu už neprocházejí termíny ve stejnou chvíli."
+  ],
   "0.20.0": [
    "Naplánovat: s přesnými duplikáty umí naložit sama (koš, přesun do složky nebo trvalé smazání) po potvrzení při vytvoření kontroly.",
    "Sledovat: při zapnutí se zeptá, co se soubory, které už ve složce jsou."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchronizace",
+    [
+     "Udržuje složku stejnou jako jinou, jen v jednom směru: z pole <strong>Zdroj</strong> do pole <strong>Cíl</strong>. Zvolte dvě složky, název a <strong>Režim</strong>, potom <strong>Přidat pár</strong>: páry zůstanou uložené a lze je spustit znovu, kdykoli chcete.",
+     [
+      "<strong>Kopie</strong> přidává nové soubory a aktualizuje změněné; co je jen v cíli, zůstává;",
+      "<strong>Zrcadlo</strong> navíc odebere z cíle soubory, které už ve zdroji nejsou: jdou do systémového Koše."
+     ],
+     "<strong>Porovnat</strong> ukáže u každého souboru, co by se stalo: nový, změněný, stejný, jen v cíli nebo v konfliktu. Konflikt je soubor v cíli, který je novější než ten ve zdroji: u každého zvolte, zda ho přeskočit, ponechat oba (kopie ze zdroje se uloží vedle, pod jiným názvem) nebo použít ten ze zdroje (ten z cíle jde do Koše). Ty bez volby se přeskočí. <strong>Synchronizovat</strong> požádá o potvrzení se souhrnem.",
+     "Nic se nepřepíše bez cesty zpět: stará verze aktualizovaného souboru jde do Koše a každá kopie prochází dočasným souborem, který dostane skutečný název až po dokončení kopie. Zrcadlo se samo zastaví a nic neodebere, když je zdroj prázdný (například odpojený disk), když by z cíle odebralo příliš mnoho souborů bez výslovného ano nebo když v Koši není místo. Soubory jen v cloudu a odkazy se přeskočí a započítají.",
+     "Z příkazového řádku: <code>organizer sincronizza elenco</code> a <code>organizer sincronizza esegui</code> (bez <code>--si</code> ukáže jen náhled; konflikty se přeskočí)."
+    ]
+   ],
+   [
+    "Záloha",
+    [
+     "Kopíruje jednu nebo více složek (<strong>Přidat zdroj</strong>) do pole <strong>Cíl</strong>, pokaždé jako novou verzi: složku pojmenovanou datem a časem. Verze jsou běžné složky, které se otevřou i bez Master Organizer. Soubor stejný jako v předchozí verzi se znovu nekopíruje: stane se pevným odkazem (hard link) a nezabírá místo navíc. Pokud je cílový disk vytvořit neumí (FAT, exFAT, některé síťové jednotky), je každá verze úplná kopie a sekce to řekne předem.",
+     "<strong>Provést teď</strong> vytvoří novou verzi; přerušená verze se nikdy nepočítá. Po kopii kontrola znovu přečte vzorek souborů a porovná ho s kontrolními součty získanými ze zdroje; <strong>Úplné ověření</strong> přečte znovu všechny. Kontrolka každé zálohy je zelená, pokud je nejnovější verze mladší než 2 dny. <strong>Spočítat místo</strong> řekne, kolik verze zabírají a kolik je volného místa v cíli.",
+     "<strong>Ponechat verzí</strong>: kolik ponechat po dnech, týdnech a měsících. Ostatní se nemažou: jdou do složky „_da_svuotare“ zálohy, nikdy do systémového Koše, a <strong>Vyprázdnit…</strong> je trvale smaže až po dotazu. Nejnovější verze zůstává vždy a protřídění proběhne jen po úspěšném běhu: prázdná nebo poloviční verze (odpojený zdrojový disk, vyprázdněná složka) neodnese ty dobré.",
+     "<strong>Obnovit…</strong> vrátí verzi, nebo jen jednu z jejích podsložek, vždy do nové složky, kterou zvolíte: originálů se nic nedotkne. <strong>Naplánovat…</strong> spouští zálohu každý den ve zvolený čas, přes sekci Naplánovat. Z příkazového řádku: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Úklid",
     [
      "Najde soubory a složky k odebrání. Tři režimy:",
@@ -767,7 +822,7 @@
      ],
      "Aby se nezaplnila paměť, z každé složky zůstává jako samostatné položky jen 24 největších souborů; ostatní se stanou jedinou šedou položkou „Menší soubory: N“. Velikosti složek vždy počítají všechno.",
      "S vybranou položkou: <strong>Otevřít složku</strong> ji otevře ve správci souborů (u souboru složku, která ho obsahuje); <strong>Poslat do Koše</strong> pošle soubor nebo celou složku do Koše po otázce, která řekne její velikost, a lze ji obnovit z Protokolu; <strong>Smazat navždy</strong> platí jen pro soubory. Kořen disku, uživatelskou složku a systémové složky (Windows, Program Files, /usr a podobné) odsud smazat nelze. Po smazání se velikosti aktualizují bez nového čtení disku.",
-     "Do odkazů a spojení (junction) se nevstupuje, protože by stejné místo započítaly dvakrát; v Linuxu a na Macu ani do jiných disků připojených uvnitř složky. Složky, které nelze přečíst kvůli oprávněním, se spočítají a uvedou na konci."
+     "Velikost je místo, které soubor na disku opravdu zabírá (v blocích, méně pokud je komprimovaný), ne jeho délka: proto může být o něco větší než součet souborů. Soubor s více názvy (pevný odkaz) se počítá jen jednou. Mapa má stínování „polštářů“: každá vnořená složka vytvoří hřbet a světlo ukazuje hranice. Pokud analyzujete celý disk, objeví se dva bloky navíc: <strong>Volné místo</strong> a <strong>Obsazené místo, nepřečtené</strong> (systémové soubory a věci, které čtení nevidí); nelze je smazat. Do odkazů a spojení (junction) se nevstupuje, protože by stejné místo započítaly dvakrát; v Linuxu a na Macu ani do jiných disků připojených uvnitř složky. Složky, které nelze přečíst kvůli oprávněním, se spočítají a uvedou na konci."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Vzdálený přístup a aplikace pro Android",
+    [
+     "S aplikací Organizer pro Android telefon ovládá Master Organizer na tomto PC. V sekci <strong>Vzdálený přístup</strong> zvolte <strong>Složky sdílené s telefonem</strong> (telefon vidí jen ty), pole <strong>Cesta</strong> a po kolika minutách se sám vypne; potom <strong>Zapnout</strong> a <strong>Spárovat telefon</strong> a naskenujte QR kód aplikací. QR kód platí několik minut a jen pro jeden telefon; povolený telefon se odebere tlačítkem <strong>Odvolat</strong>. Vzdálený přístup zůstává vypnutý, dokud ho nezapnete.",
+     "Cesty:",
+     [
+      "<strong>domácí síť</strong>: PC naslouchá jen na soukromých adresách místní sítě;",
+      "<strong>Tailscale</strong>, pokud je nainstalovaný: i mimo domov, jen v soukromé síti Tailscale;",
+      "<strong>relay</strong>: relay, který si hostujete sami (program organizer-relay, ve zdrojovém kódu). PC i telefon se k němu připojují směrem ven a on předává jen šifrované bajty. Projekt nemá žádný vlastní relay."
+     ],
+     "V režimu <strong>Automaticky</strong> se zkoušejí v tomto pořadí. Nikdy porty otevřené do internetu, nikdy UPnP. Kanál je šifrovaný mezi koncovými body (Noise) s klíči vyměněnými přes QR kód: ani relay nemůže přečíst, co jím prochází. PC odpovídá jen na uzavřený seznam požadavků: žádný terminál, žádná vzdálená plocha, žádné soubory mimo sdílené složky.",
+     "Z telefonu: složky a soubory (i do PC a z PC, s kontrolním součtem ověřeným na konci přenosu), místo, duplicity, Koš s vrácením zpět, stav disků (i USB, se smartmontools), monitor, kontroly souborů, dočasné soubory, programy, které zamykají soubor, automatizace (spustit, zapnout, vypnout), nainstalované programy (aktualizace a odinstalace jen těch, které se odebírají bez oken na PC), prohlížeče, synchronizace a zálohy už vytvořené na PC. Soubory odebrané ze sdílených složek jdou do Koše na PC; složka „_da_svuotare“ záloh se z telefonu nevyprazdňuje.",
+     "Aplikace potřebuje Android 8 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Zdraví disků",
     [
      "<strong>Rychlá kontrola</strong> se disků zeptá, jestli jsou v pořádku. <strong>Úplná kontrola</strong> přidá teplotu, opotřebení, hodiny provozu a chyby, a proto systém žádá o oprávnění správce. Pokud je disk v ohrožení, hned zkopíruj důležité soubory jinam.",
@@ -1002,6 +1072,15 @@
     "Dočasné soubory a mezipaměť",
     [
      "<strong>Spustit hledání</strong> zváží dočasné soubory, mezipaměť prohlížečů a systému a u každé řekne, co se stane po jejím odstranění. <strong>Vyčistit zaškrtnuté</strong> je smaže navždy, bez průchodu Košem. Čerstvé soubory a ty, které se používají, zůstanou; dokumenty, hesla, historie a oblíbené se nemění."
+    ]
+   ],
+   [
+    "Prohlížeče",
+    [
+     "Najde profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox a u každého, kolik místa zabírají mezipaměť, cookies, historie, záložky a rozšíření: stiskněte <strong>Spustit hledání</strong>. U cookies, hesel, historie a relací se zjišťuje jen velikost: nikdy se neotevírají a nic se jich nedotkne.",
+     "<strong>Vyčistit mezipaměť zaškrtnutých</strong> odebere jen soubory ve složkách mezipaměti, které si prohlížeč sám znovu vytvoří: trvale, bez Koše. S otevřeným prohlížečem se uvolní méně (na Linuxu a na Macu se jeho profil úplně přeskočí): nejdřív ho zavřete. Pro cookies a historii <strong>Otevřít nastavení dat</strong> otevře vlastní stránku prohlížeče, která je maže.",
+     "Zvolte profil kliknutím na jeho řádek: <strong>Exportovat záložky</strong> je zapíše do souboru HTML v nové složce, k importu do libovolného prohlížeče; <strong>Přípony</strong> ukáže seznam rozšíření, jen pro čtení. Záložky Firefox se exportují přímo z Firefox (Záložky, Spravovat záložky, Exportovat záložky do HTML).",
+     "<strong>Šifrovaná kopie záložek</strong> uloží záložky, seznam rozšíření a pár neškodných nastavení do souboru .orgsegnalibri zamčeného heslem o délce alespoň 10 znaků (Argon2id a XChaCha20-Poly1305). Nikdy hesla, cookies ani historii. Heslo se neukládá: když ho zapomenete, soubor už nikdo neotevře. <strong>Otevřít šifrovanou kopii</strong> zapíše do nové složky soubor HTML k importu do prohlížeče a leggimi.txt; Organizer nikdy nezapisuje do profilů. Z příkazového řádku: <code>organizer browser elenco</code>."
     ]
    ],
    [

@@ -12,6 +12,9 @@
   "intro": "Master Organizer vienā piegājienā instalē lietotnes, ko izmantojat vienmēr, un vienā logā apvieno rīkus, ar kuriem pārdēvēt, atrast dublikātus, kārtot un tīrīt mapes.",
   "scarica": "Lejupielādēt Master Organizer {v}",
   "nota": "Windows 10 un 11, 64 bitu · {p} · viens fails, bez instalēšanas",
+  "nota_linux": "64 bitu Linux · {p} · AppImage, viens fails",
+  "nota_mac": "macOS 12 vai jaunāka · Apple Silicon un Intel",
+  "anche": "Arī",
   "fin_titolo": "Pārdēvēt",
   "fin_schede": [
    "Programmas",
@@ -43,6 +46,14 @@
    [
     "Pārvietošana un kārtošana",
     "Savāc visus PDF (vai epub, vai arhīvus), kas izmētāti pa apakšmapēm, sakārto mapēs no A līdz Z, pēc faila veida vai pēc fotogrāfijas uzņemšanas datuma."
+   ],
+   [
+    "Sinhronizēt",
+    "Uztur mapi tādu pašu kā citu vienā virzienā, Kopēšanas un Spoguļa režīmā, ar priekšskatījumu un konfliktiem, par kuriem lemjat jūs. Vecās versijas un noņemtie faili nonāk Atkritnē."
+   ],
+   [
+    "Dublējums ar versijām",
+    "Vairāku mapju datētas versijas: vienādi faili neaizņem papildu vietu, pārbaude ar kontrolsummām, versijas pa dienām, nedēļām un mēnešiem, atjaunošana jaunā mapē."
    ],
    [
     "Tīrīšana",
@@ -121,6 +132,10 @@
     "Cik pašlaik lejupielādējat un augšupielādējat, ar grafiku. Tīkla kartes, maršrutētājs, DNS, pieslēgtās programmas un ātruma tests."
    ],
    [
+    "Attālā piekļuve un Android lietotne",
+    "Tālrunis vada Master Organizer datorā: failus, vietu, dublikātus, diskus, automatizācijas, dublējumus. Šifrēts kanāls, savienošana pārī ar QR kodu, neviens ports nav atvērts internetam."
+   ],
+   [
     "Disku stāvoklis",
     "Katra diska temperatūra, nolietojums, stundas un kļūdas, ar vērtējumu vienkāršiem vārdiem, pirms tas sabojājas."
    ],
@@ -131,6 +146,10 @@
    [
     "Pagaidu faili un kešatmiņa",
     "Cik vietas aizņem pagaidu faili un pārlūku kešatmiņas, un jūsu izvēlēto notīrīšana."
+   ],
+   [
+    "Pārlūkprogrammas",
+    "Cik vietas aizņem Chrome, Edge, Brave, Opera, Vivaldi un Firefox profili, tikai kešatmiņas tīrīšana, grāmatzīmes uz HTML vai šifrētā kopijā. Paroles un sīkfaili netiek aiztikti."
    ],
    [
     "Startēšanas programmas",
@@ -187,10 +206,6 @@
   "sezioni": "Lapas sadaļas",
   "d_h2": "Lejupielāde",
   "d_sotto": "Windows ir divi veidi: pārnēsājamā versija, tikai .exe fails, ko var atvērt pat no USB zibatmiņas, vai instalētājs.",
-  "d_per": {
-   "exe": "Pārnēsājamā: tikai .exe fails, nekas nav jāinstalē.",
-   "setup": "Instalētājs: izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām."
-  },
   "d_col": [
    "Versija",
    "Datums",
@@ -207,6 +222,18 @@
    "Izmērs",
    "SHA-256"
   ],
+  "m_sotto": "Tas pats logs Mac datorā. Cilne Programmas instalē ar Homebrew.",
+  "m_per": {
+   "arm": "Mac ar Apple mikroshēmu (M1 un jaunāki)",
+   "intel": "Mac ar Intel procesoru"
+  },
+  "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Master Organizer mapē Lietotnes.",
+  "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
+  "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”.",
+  "d_per": {
+   "exe": "Pārnēsājamā: tikai .exe fails, nekas nav jāinstalē.",
+   "setup": "Instalētājs: izvēlne Sākt, noņemams Windows lietotņu sarakstā, bez administratora tiesībām."
+  },
   "l_per": {
    "appimage": "AppImage: gandrīz jebkuram izplatījumam, arī vecākam",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Cilnes Mediji dati: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Šis produkts izmanto TMDB API, taču TMDB to neapstiprina un nesertificē."
   ],
   "l_vecchia": "Linux pašlaik ir versijā {v}: cilne Mediji sekos.",
-  "nota_linux": "64 bitu Linux · {p} · AppImage, viens fails",
-  "nota_mac": "macOS 12 vai jaunāka · Apple Silicon un Intel",
-  "anche": "Arī",
-  "m_sotto": "Tas pats logs Mac datorā. Cilne Programmas instalē ar Homebrew.",
-  "m_per": {
-   "arm": "Mac ar Apple mikroshēmu (M1 un jaunāki)",
-   "intel": "Mac ar Intel procesoru"
-  },
-  "m_req": "Nepieciešama macOS 12 Monterey vai jaunāka. Atveriet .dmg failu un ievelciet Master Organizer mapē Lietotnes.",
-  "m_avv_t": "Pirmajā palaišanas reizē macOS var paziņot, ka nevar pārbaudīt izstrādātāju.",
-  "m_avv": "Tā notiek ar lietotnēm, kuras nav parakstījis Apple. Pārbaudiet, vai SHA-256 pirkstu nospiedums sakrīt ar augstāk norādīto (Terminālī: <code>shasum -a 256 {f}</code>), tad atveriet Sistēmas iestatījumi, Privātums un drošība, un izvēlieties „Tomēr atvērt”.",
   "d_github": "Vai arī lejupielādēt no GitHub",
   "d_conto": "lejupielādes kopā, visas versijas (skaitām tikai skaitu, neko par lejupielādētāju)",
   "cap": [
@@ -259,7 +275,7 @@
    "Ko dara katra sadaļa: pārdēvēšana, dublikāti, tīrīšana, multivide un citas.",
    "Noteikumi, kas sargā jūsu failus.",
    "Īstais logs visos izskatos.",
-   "Windows, Linux un macOS: izvēlieties failu.",
+   "Windows, Linux, macOS un Android: izvēlieties savu failu.",
    "Kā sagatavot tikko instalētu datoru.",
    "Kas mainās katrā versijā.",
    "Publisks kods un licence.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer ir bezmaksas un bez reklāmām. Ja tas jums noder, varat to atbalstīt ar ziedojumu kriptovalūtā.",
   "don_avv": "Sūtiet tikai norādīto monētu norādītajā tīklā: kļūdains pārskaitījums tiek zaudēts. Pirms apstiprināšanas pārbaudiet adresi.",
   "don_copia": "Kopēt",
-  "don_copiato": "Nokopēts"
+  "don_copiato": "Nokopēts",
+  "a_sotto": "Tālruņa lietotne, kas vada Master Organizer datorā. Tai ir savi versiju numuri, citi nekā programmai.",
+  "a_per": "Parakstīts APK, Android 8 vai jaunākai versijai.",
+  "a_req": "APK lejupielādē tikai no šīs vietnes un no GitHub: tā nav Play Store. Kad atverat failu, Android lūdz atļaut instalēšanu no nezināmiem avotiem lietotnei, ar kuru to atverat (pārlūkprogrammai vai failu pārvaldniekam): atļaujiet to šai instalēšanai. Pēc tam datorā, Master Organizer, ieslēdziet <strong>Attālā piekļuve</strong> un ar lietotni noskenējiet QR kodu.",
+  "a_avv_t": "Pirms instalēšanas pārbaudiet parakstu.",
+  "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.22.0": [
+   "Pārlūkprogrammas: Chrome, Edge, Brave, Opera, Vivaldi un Firefox profili un cik vietas tie aizņem; tikai kešatmiņas tīrīšana (sīkfaili, paroles un vēsture nekad netiek lasīti vai aiztikti); grāmatzīmju eksports uz HTML vai ar paroli šifrētā kopijā; paplašinājumu saraksts.",
+   "Sinhronizēšana: mapju pāri, kas tiek uzturēti vienādi vienā virzienā, Kopēšanas un Spoguļa režīmā, ar priekšskatījumu un izvēli konfliktos. Nekas netiek pārrakstīts bez ceļa atpakaļ: vecās versijas un noņemtie faili nonāk Atkritnē. Spogulis apstājas, ja avots ir tukšs, ja tas noņemtu pārāk daudz failu vai ja Atkritne nav pietiekami liela.",
+   "Dublējums: vienas vai vairāku mapju datētas versijas, vienādi faili neaizņem papildu vietu (hard link), pārbaude ar kontrolsummām, glabājamās versijas pa dienām, nedēļām un mēnešiem, atjaunošana vienmēr jaunā mapē, plānošana. Vecās versijas nonāk „_da_svuotare”, ko iztukšo tikai pēc jūsu apstiprinājuma.",
+   "Attālā piekļuve un Android lietotne: tālrunis vada Master Organizer datorā mājas tīklā, caur Tailscale vai caur jūsu paša uzturētu retranslatoru, pa šifrētu kanālu, kas savienots pārī ar QR kodu. Mapes un faili, vieta, dublikāti, Atkritne, disku veselība (arī USB diskiem, ar smartmontools), monitors, failu pārbaudes, pagaidu faili, programmas, kas bloķē failu, automatizācijas, instalētās programmas, pārlūkprogrammas, sinhronizācijas un dublējumi. APK lejupielādē no šīs vietnes un no GitHub.",
+   "Labojumi: winget atbilde „jau atjaunināts” vairs nav kļūda; programmas atinstalēšana tagad tiek patiešām pārbaudīta."
+  ],
+  "0.21.0": [
+   "Disks: karte tagad ir ēnota ar spilveniem kā WinDirStat, skaita vietu, ko faili diskā aizņem patiesībā, failus ar vairākiem nosaukumiem skaita tikai vienreiz un, analizējot visu disku, rāda brīvo vietu un nenolasīto vietu.",
+   "Disku veselība: bez atzīmēšanas pogām, kas nebija vajadzīgas, nolietojums paliek tukšs, ja disks to nesniedz, un brīdinājums saka, ka tas pārbauda visus diskus.",
+   "Mapes un tajā esošo failu pārvietošanas atsaukšana, ja tie pārvietoti kopā, tagad izdodas vienā reizē; divas programmas kopijas vairs neveic termiņu pārbaudi vienlaikus."
+  ],
   "0.20.0": [
    "Plānot: var pati rīkoties ar precīziem dublikātiem (atkritne, pārvietošana uz mapi vai neatgriezeniska dzēšana) pēc apstiprinājuma, ko dodat izveidošanas brīdī.",
    "Vērot: ieslēdzot jautā, ko darīt ar jau esošajiem failiem."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sinhronizēt",
+    [
+     "Uztur mapi tādu pašu kā citu, tikai vienā virzienā: no <strong>Avots</strong> uz <strong>Galamērķis</strong>. Izvēlieties abas mapes, nosaukumu un <strong>Režīms</strong>, tad <strong>Pievienot pāri</strong>: pāri paliek saglabāti, un tos var izpildīt atkal, kad vien vēlaties.",
+     [
+      "<strong>Kopēt</strong> pievieno jaunus failus un atjaunina mainītos; tas, kas ir tikai galamērķī, paliek;",
+      "<strong>Spogulis</strong> arī noņem no galamērķa failus, kuru vairs nav avotā: tie nonāk sistēmas Atkritnē."
+     ],
+     "<strong>Salīdzināt</strong> katram failam parāda, kas notiktu: jauns, mainīts, vienāds, tikai galamērķī vai konfliktā. Konflikts ir galamērķa fails, kas ir jaunāks par avotā esošo: katram izvēlieties, vai to izlaist, paturēt abus (avota kopija tiek novietota blakus ar citu nosaukumu) vai ņemt avota failu (galamērķa fails nonāk Atkritnē). Faili bez izvēles tiek izlaisti. <strong>Sinhronizēt</strong> prasa apstiprinājumu ar kopsavilkumu.",
+     "Nekas netiek pārrakstīts bez ceļa atpakaļ: atjaunināta faila vecā versija nonāk Atkritnē, un katra kopija iet caur pagaidu failu, kas saņem īsto nosaukumu tikai tad, kad kopēšana ir pabeigta. Spogulis apstājas pats, neko nenoņemot, ja avots ir tukšs (piemēram, atvienots disks), ja tas bez skaidras piekrišanas noņemtu pārāk daudz failu no galamērķa vai ja Atkritnē nav vietas. Tikai mākonī esoši faili un saites tiek izlaisti un saskaitīti.",
+     "No komandrindas: <code>organizer sincronizza elenco</code> un <code>organizer sincronizza esegui</code> (bez <code>--si</code> rāda tikai priekšskatījumu; konflikti tiek izlaisti)."
+    ]
+   ],
+   [
+    "Dublējums",
+    [
+     "Kopē vienu vai vairākas mapes (<strong>Pievienot avotu</strong>) uz <strong>Galamērķis</strong>, katru reizi kā jaunu versiju: mapi, kas nosaukta ar datumu un laiku. Versijas ir parastas mapes, kas atveras arī bez Master Organizer. Fails, kas ir vienāds ar iepriekšējās versijas failu, netiek kopēts vēlreiz: tas kļūst par hard link un neaizņem papildu vietu. Ja galamērķa disks tos nevar izveidot (FAT, exFAT, daži tīkla diski), katra versija ir pilna kopija, un sadaļa to pasaka iepriekš.",
+     "<strong>Izpildīt tagad</strong> izveido jaunu versiju; pārtraukta versija nekad netiek ieskaitīta. Pēc kopēšanas pārbaude nolasa daļu failu un salīdzina tos ar kontrolsummām, kas ņemtas no avota; <strong>Pilna pārbaude</strong> nolasa tos visus. Katra dublējuma indikators ir zaļš, ja jaunākā versija ir jaunāka par 2 dienām. <strong>Aprēķināt vietu</strong> parāda, cik aizņem versijas un cik brīvas vietas ir galamērķī.",
+     "<strong>Glabājamās versijas</strong>: cik glabāt pa dienām, nedēļām un mēnešiem. Pārējās netiek dzēstas: tās nonāk dublējuma mapē „_da_svuotare”, nekad sistēmas Atkritnē, un <strong>Iztukšot…</strong> tās neatgriezeniski dzēš tikai pēc jautājuma. Jaunākā versija vienmēr paliek, un tīrīšana notiek tikai pēc veiksmīgas izpildes: tukša vai uz pusi mazāka versija (atvienots avota disks, iztukšota mape) neatņem labās.",
+     "<strong>Atjaunot…</strong> atgriež versiju vai tikai vienu tās apakšmapi, vienmēr jaunā mapē, ko izvēlaties: oriģināli netiek aiztikti. <strong>Plānot…</strong> izpilda dublējumu katru dienu izvēlētajā laikā, caur sadaļu Plānot. No komandrindas: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Tīrīšana",
     [
      "Atrod noņemamus failus un mapes. Trīs režīmi:",
@@ -767,7 +822,7 @@
      ],
      "Lai nepiepildītu atmiņu, no katras mapes kā atsevišķi vienumi paliek tikai 24 lielākie faili; pārējie kļūst par vienu pelēku vienumu „Mazāki faili: N”. Mapju izmēri vienmēr ietver visu.",
      "Ar izvēlēto vienumu: <strong>Atvērt mapi</strong> to atver failu pārvaldniekā (failam – mapi, kurā tas atrodas); <strong>Sūtīt uz Atkritni</strong> nosūta failu vai visu mapi uz Atkritni pēc jautājuma, kas pasaka tās izmēru, un to var atgūt no Žurnāla; <strong>Dzēst uz visiem laikiem</strong> darbojas tikai failiem. Diska sakni, lietotāja mapi un sistēmas mapes (Windows, Program Files, /usr un līdzīgas) no šejienes izdzēst nevar. Pēc dzēšanas izmēri tiek atjaunināti, disku nenolasot no jauna.",
-     "Saitēs un savienojumos (junction) neieiet, jo tie to pašu vietu saskaitītu divreiz; Linux un Mac datorā arī ne citos diskos, kas pievienoti mapes iekšienē. Mapes, kuras nevar nolasīt atļauju dēļ, tiek saskaitītas un paziņotas beigās."
+     "Svars ir vieta, ko fails diskā aizņem patiesībā (blokos, mazāk, ja tas ir saspiests), nevis tā garums, tāpēc tas var būt nedaudz lielāks par failu summu. Fails ar vairākiem nosaukumiem (cietā saite) tiek skaitīts tikai vienreiz. Karte ir ēnota ar spilveniem: katra ligzdotā mape paceļ izciļņu, un gaisma parāda robežas. Ja analizējat visu disku, parādās vēl divi bloki: <strong>Brīvā vieta</strong> un <strong>Aizņemtā vieta, nav nolasīta</strong> (sistēmas faili un lietas, ko nolasīšana neredz); tos nevar izdzēst. Saitēs un savienojumos (junction) neieiet, jo tie to pašu vietu saskaitītu divreiz; Linux un Mac datorā arī ne citos diskos, kas pievienoti mapes iekšienē. Mapes, kuras nevar nolasīt atļauju dēļ, tiek saskaitītas un paziņotas beigās."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Attālā piekļuve un Android lietotne",
+    [
+     "Ar Organizer lietotni Android ierīcei tālrunis vada Master Organizer šajā datorā. Sadaļā <strong>Attālā piekļuve</strong> izvēlieties <strong>Ar tālruni koplietotās mapes</strong> (tālrunis redz tikai tās), <strong>Ceļš</strong> un pēc cik minūtēm tā izslēdzas pati; tad <strong>Ieslēgt</strong> un <strong>Savienot pārī tālruni</strong>, un ar lietotni noskenējiet QR kodu. QR kods ir derīgs dažas minūtes un tikai vienam tālrunim; atļautu tālruni noņem ar <strong>Atsaukt</strong>. Attālā piekļuve paliek izslēgta, līdz jūs to ieslēdzat.",
+     "Ceļi:",
+     [
+      "<strong>mājas tīkls</strong>: dators klausās tikai vietējā tīkla privātajās adresēs;",
+      "<strong>Tailscale</strong>, ja instalēts: arī ārpus mājām, tikai privātajā Tailscale tīklā;",
+      "<strong>retranslators</strong>: jūsu paša uzturēts retranslators (programma organizer-relay, pirmkodā). Dators un tālrunis abi pieslēdzas tam, un tas pārsūta tikai šifrētus baitus. Projektam nav sava retranslatora."
+     ],
+     "Režīmā <strong>Automātiski</strong> tos mēģina šādā secībā. Nekad nav portu, kas atvērti internetam, nekad UPnP. Kanāls ir šifrēts no gala līdz galam (Noise) ar atslēgām, kas apmainītas caur QR kodu: pat retranslators nevar nolasīt, kas tiek pārsūtīts. Dators atbild tikai uz slēgtu pieprasījumu sarakstu: nav termināļa, nav attālās darbvirsmas, nav failu ārpus koplietotajām mapēm.",
+     "No tālruņa: mapes un faili (arī uz datoru un no tā, pārsūtīšanas beigās pārbaudot kontrolsummu), vieta, dublikāti, Atkritne ar atsaukšanu, disku veselība (arī USB diskiem, ar smartmontools), monitors, failu pārbaudes, pagaidu faili, programmas, kas bloķē failu, automatizācijas (izpildīt, ieslēgt, izslēgt), instalētās programmas (atjaunināt un atinstalēt tikai tās, kuras noņem bez logiem datorā), pārlūkprogrammas, sinhronizācijas un datorā jau izveidotie dublējumi. No koplietotajām mapēm noņemtie faili nonāk datora Atkritnē; dublējumu mapi „_da_svuotare” no tālruņa neiztukšo.",
+     "Lietotnei vajag Android 8 vai jaunāku. Tas ir parakstīts APK, ko lejupielādē no šīs vietnes (lejupielādes lapa, ar sertifikāta pirkstu nospiedumu) vai no GitHub; tā nav Play Store. Tai ir savi versiju numuri. No datora komandrindas: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Disku stāvoklis",
     [
      "<strong>Ātra pārbaude</strong> pajautā diskiem, vai tie ir veseli. <strong>Pilna pārbaude</strong> pievieno temperatūru, nolietojumu, stundas un kļūdas, un tāpēc sistēma prasa administratora atļauju. Ja diskam draud briesmas, nekavējoties nokopējiet svarīgos failus citur.",
@@ -1002,6 +1072,15 @@
     "Pagaidu faili un kešatmiņa",
     [
      "<strong>Sākt meklēšanu</strong> nosver pagaidu failus, pārlūku un sistēmas kešatmiņas un katrai pasaka, kas notiek, to noņemot. <strong>Notīrīt atzīmētos</strong> dzēš tos uz visiem laikiem, neejot caur Atkritni. Jaunie un lietošanā esošie faili paliek; dokumenti, paroles, vēsture un grāmatzīmes netiek aiztikti."
+    ]
+   ],
+   [
+    "Pārlūkprogrammas",
+    [
+     "Atrod Chrome, Edge, Brave, Opera, Vivaldi un Firefox profilus un katram, cik vietas aizņem kešatmiņa, sīkfaili, vēsture, grāmatzīmes un paplašinājumi: nospiediet <strong>Sākt meklēšanu</strong>. No sīkfailiem, parolēm, vēstures un sesijām skatās tikai izmēru: tie nekad netiek atvērti un nekad aiztikti.",
+     "<strong>Iztīrīt atzīmēto kešatmiņu</strong> noņem tikai kešatmiņas mapju failus, ko pārlūkprogramma atjauno pati: neatgriezeniski, neejot caur Atkritni. Ja pārlūkprogramma ir atvērta, atbrīvojas mazāk (Linux un Mac tās profils tiek izlaists pavisam): vispirms aizveriet to. Sīkfailiem un vēsturei <strong>Atvērt datu iestatījumus</strong> atver pašas pārlūkprogrammas lapu, kas tos dzēš.",
+     "Izvēlieties profilu, noklikšķinot uz tā rindas: <strong>Eksportēt grāmatzīmes</strong> ieraksta tās HTML failā jaunā mapē, ko var importēt jebkurā pārlūkprogrammā; <strong>Paplašinājumi</strong> rāda sarakstu, tikai lasīšanai. Firefox grāmatzīmes eksportē pašā Firefox (Grāmatzīmes, Pārvaldīt grāmatzīmes, Eksportēt uz HTML).",
+     "<strong>Grāmatzīmju šifrēta kopija</strong> saglabā grāmatzīmes, paplašinājumu sarakstu un dažus nekaitīgus iestatījumus .orgsegnalibri failā, kas aizslēgts ar vismaz 10 rakstzīmju paroli (Argon2id un XChaCha20-Poly1305). Nekad paroles, sīkfailus vai vēsturi. Parole netiek saglabāta: ja to aizmirsīsiet, neviens failu vairs nevarēs atvērt. <strong>Atvērt šifrētu kopiju</strong> ieraksta jaunā mapē HTML failu importēšanai pārlūkprogrammā un leggimi.txt; Organizer nekad neraksta profilos. No komandrindas: <code>organizer browser elenco</code>."
     ]
    ],
    [

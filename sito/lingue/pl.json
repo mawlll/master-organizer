@@ -12,6 +12,9 @@
   "intro": "Master Organizer instaluje od razu programy, których zawsze używasz, i zbiera w jednym oknie narzędzia do zmiany nazw, szukania duplikatów, sortowania i czyszczenia folderów.",
   "scarica": "Pobierz Master Organizer {v}",
   "nota": "Windows 10 i 11, 64-bitowy · {p} · jeden plik, bez instalacji",
+  "nota_linux": "Linux 64-bitowy · {p} · AppImage, jeden plik",
+  "nota_mac": "macOS 12 lub nowszy · Apple Silicon i Intel",
+  "anche": "Także dla",
   "fin_titolo": "Zmień nazwy",
   "fin_schede": [
    "Programy",
@@ -43,6 +46,14 @@
    [
     "Przenieś i sortuj",
     "Zbierz wszystkie PDF-y (albo epuby, albo archiwa) rozsiane po podfolderach, posortuj do folderów od A do Z, według typu pliku lub daty wykonania zdjęcia."
+   ],
+   [
+    "Synchronizacja",
+    "Utrzymuje folder taki sam jak inny w jednym kierunku, w trybach Kopia i Kopia lustrzana, z podglądem i konfliktami do Twojej decyzji. Stare wersje i usunięte pliki trafiają do Kosza."
+   ],
+   [
+    "Kopia zapasowa z wersjami",
+    "Datowane wersje kilku folderów: identyczne pliki nie zajmują dodatkowego miejsca, weryfikacja sumami kontrolnymi, wersje dzienne, tygodniowe i miesięczne, przywracanie do nowego folderu."
    ],
    [
     "Czyszczenie",
@@ -121,6 +132,10 @@
     "Ile teraz pobierasz i wysyłasz, z wykresem. Karty sieciowe, router, DNS, połączone programy i test szybkości."
    ],
    [
+    "Zdalny dostęp i aplikacja Android",
+    "Telefon steruje programem Master Organizer na PC: pliki, miejsce, duplikaty, dyski, automatyzacje, kopie zapasowe. Szyfrowany kanał, parowanie kodem QR, żadnych portów otwartych do internetu."
+   ],
+   [
     "Stan dysków",
     "Temperatura, zużycie, godziny pracy i błędy każdego dysku, z oceną prostymi słowami, zanim się zepsuje."
    ],
@@ -131,6 +146,10 @@
    [
     "Tymczasowe i pamięć podręczna",
     "Ile miejsca zajmują pliki tymczasowe i pamięć podręczna przeglądarek oraz czyszczenie wybranych."
+   ],
+   [
+    "Przeglądarki",
+    "Ile miejsca zajmują profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox, czyszczenie tylko pamięci podręcznej, zakładki do HTML lub do zaszyfrowanej kopii. Hasła i pliki cookie nie są ruszane."
    ],
    [
     "Programy przy uruchomieniu",
@@ -187,10 +206,6 @@
   "sezioni": "Sekcje strony",
   "d_h2": "Pobierz",
   "d_sotto": "Dla Windows są dwie wersje: przenośna, sam plik .exe do otwarcia, nawet z pendrive'a, albo instalator.",
-  "d_per": {
-   "exe": "Przenośna: sam plik .exe, nic do instalowania.",
-   "setup": "Instalator: menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora."
-  },
   "d_col": [
    "Wersja",
    "Data",
@@ -207,6 +222,18 @@
    "Rozmiar",
    "SHA-256"
   ],
+  "m_sotto": "To samo okno na Macu. Karta Programy instaluje przez Homebrew.",
+  "m_per": {
+   "arm": "Maki z czipem Apple (M1 i nowsze)",
+   "intel": "Maki z procesorem Intel"
+  },
+  "m_req": "Wymaga macOS 12 Monterey lub nowszego. Otwórz plik .dmg i przeciągnij Master Organizer do folderu Aplikacje.",
+  "m_avv_t": "Przy pierwszym uruchomieniu macOS może napisać, że nie może zweryfikować dewelopera.",
+  "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.",
+  "d_per": {
+   "exe": "Przenośna: sam plik .exe, nic do instalowania.",
+   "setup": "Instalator: menu Start, odinstalowanie z aplikacji Windows, bez uprawnień administratora."
+  },
   "l_per": {
    "appimage": "AppImage: prawie każda dystrybucja, także starsza",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Dane karty Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ten produkt korzysta z API TMDB, ale nie jest przez TMDB popierany ani certyfikowany."
   ],
   "l_vecchia": "Linux jest obecnie w wersji {v}: karta Media pojawi się później.",
-  "nota_linux": "Linux 64-bitowy · {p} · AppImage, jeden plik",
-  "nota_mac": "macOS 12 lub nowszy · Apple Silicon i Intel",
-  "anche": "Także dla",
-  "m_sotto": "To samo okno na Macu. Karta Programy instaluje przez Homebrew.",
-  "m_per": {
-   "arm": "Maki z czipem Apple (M1 i nowsze)",
-   "intel": "Maki z procesorem Intel"
-  },
-  "m_req": "Wymaga macOS 12 Monterey lub nowszego. Otwórz plik .dmg i przeciągnij Master Organizer do folderu Aplikacje.",
-  "m_avv_t": "Przy pierwszym uruchomieniu macOS może napisać, że nie może zweryfikować dewelopera.",
-  "m_avv": "Tak bywa z aplikacjami niepodpisanymi przez Apple. Sprawdź, czy odcisk SHA-256 zgadza się z podanym powyżej (w Terminalu: <code>shasum -a 256 {f}</code>), a potem otwórz Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.",
   "d_github": "Lub: pobierz z GitHuba",
   "d_conto": "pobrań łącznie, wszystkie wersje (liczymy tylko liczbę, nic o tym, kto pobiera)",
   "cap": [
@@ -259,7 +275,7 @@
    "Co robi każda sekcja: zmiana nazw, duplikaty, porządki, multimedia i więcej.",
    "Zasady chroniące twoje pliki.",
    "Prawdziwe okno we wszystkich wyglądach.",
-   "Windows, Linux i macOS: wybierz plik.",
+   "Windows, Linux, macOS i Android: wybierz swój plik.",
    "Jak przygotować świeżo zainstalowany komputer.",
    "Co zmienia się w każdej wersji.",
    "Publiczny kod i licencja.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer jest darmowy i bez reklam. Jeśli ci się przydaje, możesz go wesprzeć darowizną w kryptowalucie.",
   "don_avv": "Wysyłaj tylko podaną monetę, podaną siecią: błędny przelew przepada. Sprawdź adres przed potwierdzeniem.",
   "don_copia": "Kopiuj",
-  "don_copiato": "Skopiowano"
+  "don_copiato": "Skopiowano",
+  "a_sotto": "Aplikacja na telefon, która steruje programem Master Organizer na PC. Ma własne numery wersji, inne niż program.",
+  "a_per": "Podpisany APK, dla Androida 8 lub nowszego.",
+  "a_req": "APK pobiera się tylko z tej strony i z GitHub: nie ma go w Play Store. Po otwarciu pliku Android poprosi o zgodę na instalację z nieznanych źródeł dla aplikacji, którą go otwierasz (przeglądarki lub menedżera plików): zezwól na tę instalację. Potem w Master Organizer na PC włącz <strong>Zdalny dostęp</strong> i zeskanuj kod QR aplikacją.",
+  "a_avv_t": "Przed instalacją sprawdź podpis.",
+  "a_avv": "Odcisk SHA-256 certyfikatu, którym podpisano APK, to <code class=\"impronta\">{c}</code>. Narzędziami Androida: <code>apksigner verify --print-certs {f}</code>. Aktualizacje aplikacji mają zawsze ten sam certyfikat: Android odmówi zainstalowania na niej APK podpisanego przez kogoś innego."
  },
  "novita": {
+  "0.22.0": [
+   "Przeglądarki: profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox z zajmowanym miejscem; czyszczenie tylko pamięci podręcznej (pliki cookie, hasła i historia nigdy nie są czytane ani ruszane); eksport zakładek do HTML lub do kopii zaszyfrowanej hasłem; lista rozszerzeń.",
+   "Synchronizacja: pary folderów utrzymywane takie same w jednym kierunku, w trybach Kopia i Kopia lustrzana, z podglądem i wyborem przy konfliktach. Nic nie jest nadpisywane bez drogi powrotu: stare wersje i usunięte pliki trafiają do Kosza. Kopia lustrzana zatrzymuje się, jeśli źródło jest puste, jeśli usunęłaby za dużo plików lub jeśli Kosz jest za mały.",
+   "Kopia zapasowa: datowane wersje jednego lub kilku folderów, identyczne pliki bez dodatkowego miejsca (hard linki), weryfikacja sumami kontrolnymi, wersje do zachowania dzienne, tygodniowe i miesięczne, przywracanie zawsze do nowego folderu oraz planowanie. Stare wersje trafiają do „_da_svuotare”, który jest opróżniany tylko po Twoim potwierdzeniu.",
+   "Zdalny dostęp i aplikacja Android: telefon steruje programem Master Organizer na PC, w sieci domowej, przez Tailscale lub przez własny przekaźnik, szyfrowanym kanałem sparowanym kodem QR. Foldery i pliki, miejsce, duplikaty, Kosz, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje, zainstalowane programy, przeglądarki, synchronizacje i kopie zapasowe. APK pobiera się z tej strony i z GitHub.",
+   "Poprawki: odpowiedź winget „już aktualny” nie jest już błędem; odinstalowanie programu jest teraz naprawdę sprawdzane."
+  ],
+  "0.21.0": [
+   "Dysk: mapa jest teraz cieniowana „poduszkami” jak w WinDirStat, liczy miejsce, które pliki naprawdę zajmują na dysku, liczy raz pliki o kilku nazwach i na całym dysku pokazuje wolne miejsce oraz miejsce nieodczytane.",
+   "Stan dysków: bez niepotrzebnych przycisków zaznaczania; zużycie zostaje puste, gdy dysk go nie podaje, a powiadomienie mówi, że sprawdza wszystkie dyski.",
+   "Cofnięcie przeniesienia folderu i plików w środku, zrobionego razem, teraz udaje się za jednym razem; dwie kopie programu nie sprawdzają już terminów w tym samym momencie."
+  ],
   "0.20.0": [
    "Zaplanuj: może samo zajmować się dokładnymi duplikatami (kosz, przeniesienie do folderu lub trwałe usunięcie), po potwierdzeniu udzielonym przy tworzeniu.",
    "Obserwuj: po włączeniu pyta, co zrobić z plikami, które już tam są."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Synchronizacja",
+    [
+     "Utrzymuje folder taki sam jak inny, tylko w jednym kierunku: z pola <strong>Źródło</strong> do pola <strong>Cel</strong>. Wybierz dwa foldery, nazwę i <strong>Tryb</strong>, potem <strong>Dodaj parę</strong>: pary zostają zapisane i można je uruchomić ponownie, kiedy chcesz.",
+     [
+      "<strong>Kopia</strong> dodaje nowe pliki i aktualizuje zmienione; to, co jest tylko w celu, zostaje;",
+      "<strong>Kopia lustrzana</strong> usuwa też z celu pliki, których nie ma już w źródle: trafiają do systemowego Kosza."
+     ],
+     "<strong>Porównaj</strong> pokazuje dla każdego pliku, co by się stało: nowy, zmieniony, identyczny, tylko w celu lub w konflikcie. Konflikt to plik w celu nowszy niż ten w źródle: dla każdego wybierz, czy go pominąć, zachować oba (kopia ze źródła trafia obok, pod inną nazwą), czy użyć tego ze źródła (ten z celu trafia do Kosza). Te bez wyboru są pomijane. <strong>Synchronizuj</strong> prosi o potwierdzenie z podsumowaniem.",
+     "Nic nie jest nadpisywane bez drogi powrotu: stara wersja zaktualizowanego pliku trafia do Kosza, a każda kopia przechodzi przez plik tymczasowy, który dostaje prawdziwą nazwę dopiero po zakończeniu kopiowania. Kopia lustrzana zatrzymuje się sama, niczego nie usuwając, jeśli źródło jest puste (na przykład odłączony dysk), jeśli usunęłaby z celu za dużo plików bez wyraźnego tak lub jeśli w Koszu brakuje miejsca. Pliki tylko w chmurze i linki są pomijane i liczone.",
+     "Z wiersza poleceń: <code>organizer sincronizza elenco</code> i <code>organizer sincronizza esegui</code> (bez <code>--si</code> pokazuje tylko podgląd; konflikty są pomijane)."
+    ]
+   ],
+   [
+    "Kopia zapasowa",
+    [
+     "Kopiuje jeden lub więcej folderów (<strong>Dodaj źródło</strong>) do folderu <strong>Cel</strong>, za każdym razem jako nową wersję: folder nazwany datą i godziną. Wersje to zwykłe foldery, które otwierają się nawet bez Master Organizer. Plik identyczny z tym w poprzedniej wersji nie jest kopiowany ponownie: staje się hard linkiem i nie zajmuje dodatkowego miejsca. Jeśli dysk docelowy ich nie obsługuje (FAT, exFAT, niektóre dyski sieciowe), każda wersja jest pełną kopią, a sekcja mówi o tym wcześniej.",
+     "<strong>Wykonaj teraz</strong> tworzy nową wersję; przerwana wersja nigdy się nie liczy. Po kopiowaniu kontrola odczytuje ponownie próbkę plików i porównuje ją z sumami kontrolnymi pobranymi ze źródła; <strong>Pełna weryfikacja</strong> odczytuje wszystkie. Lampka każdej kopii zapasowej jest zielona, jeśli najnowsza wersja ma mniej niż 2 dni. <strong>Oblicz miejsce</strong> mówi, ile zajmują wersje i ile jest wolnego miejsca w celu.",
+     "<strong>Wersje do zachowania</strong>: ile zachować dziennych, tygodniowych i miesięcznych. Pozostałe nie są usuwane: trafiają do folderu „_da_svuotare” kopii zapasowej, nigdy do systemowego Kosza, a <strong>Opróżnij…</strong> usuwa je trwale dopiero po pytaniu. Najnowsza wersja zostaje zawsze, a porządkowanie następuje tylko po udanym wykonaniu: pusta lub o połowę mniejsza wersja (odłączony dysk źródłowy, opróżniony folder) nie zabiera tych dobrych.",
+     "<strong>Przywróć…</strong> przywraca wersję lub tylko jeden z jej podfolderów, zawsze do nowego wybranego folderu: oryginały nie są ruszane. <strong>Zaplanuj…</strong> uruchamia kopię zapasową codziennie o wybranej godzinie, przez sekcję Zaplanuj. Z wiersza poleceń: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Czyszczenie",
     [
      "Znajduje pliki i foldery do usunięcia. Trzy tryby:",
@@ -767,7 +822,7 @@
      ],
      "Aby nie zapełniać pamięci, z każdego folderu jako osobne pozycje zostaje tylko 24 największych plików; pozostałe stają się jedną szarą pozycją „Mniejsze pliki: N”. Rozmiary folderów zawsze liczą wszystko.",
      "Z wybraną pozycją: <strong>Otwórz folder</strong> otwiera go w menedżerze plików (dla pliku folder, który go zawiera); <strong>Wyślij do Kosza</strong> wysyła plik lub cały folder do Kosza po pytaniu, które podaje jego rozmiar, i można go odzyskać z Dziennika; <strong>Usuń na zawsze</strong> działa tylko dla plików. Katalogu głównego dysku, folderu użytkownika i folderów systemowych (Windows, Program Files, /usr i podobnych) nie można stąd usunąć. Po usunięciu rozmiary aktualizują się bez ponownego odczytu dysku.",
-     "Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu."
+     "Rozmiar to miejsce, które plik naprawdę zajmuje na dysku (w blokach, mniej jeśli jest skompresowany), a nie jego długość: dlatego może być trochę większy niż suma plików. Plik o kilku nazwach (dowiązanie twarde) liczy się tylko raz. Mapa jest cieniowana „poduszkami”: każdy zagnieżdżony folder tworzy grzbiet, a światło pokazuje granice. Jeśli analizujesz cały dysk, pojawiają się dwa dodatkowe bloki: <strong>Wolne miejsce</strong> i <strong>Zajęte miejsce, nieodczytane</strong> (pliki systemowe i rzeczy, których odczyt nie widzi); nie można ich usunąć. Nie wchodzi się w dowiązania i połączenia (junction), które policzyłyby to samo miejsce dwa razy; w Linuksie i na Macu także w inne dyski zamontowane wewnątrz folderu. Foldery, których nie można odczytać z powodu uprawnień, są liczone i podawane na końcu."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Zdalny dostęp i aplikacja Android",
+    [
+     "Z aplikacją Organizer dla Androida telefon steruje programem Master Organizer na tym PC. W sekcji <strong>Zdalny dostęp</strong> wybierz <strong>Foldery udostępnione telefonowi</strong> (telefon widzi tylko je), pole <strong>Trasa</strong> oraz po ilu minutach wyłącza się sam; potem <strong>Włącz</strong> i <strong>Sparuj telefon</strong>, i zeskanuj kod QR aplikacją. Kod QR jest ważny przez kilka minut i tylko dla jednego telefonu; włączony telefon usuwa się przyciskiem <strong>Odwołaj</strong>. Zdalny dostęp pozostaje wyłączony, dopóki go nie włączysz.",
+     "Trasy:",
+     [
+      "<strong>sieć domowa</strong>: PC nasłuchuje tylko na prywatnych adresach sieci lokalnej;",
+      "<strong>Tailscale</strong>, jeśli jest zainstalowany: także poza domem, tylko w prywatnej sieci Tailscale;",
+      "<strong>przekaźnik</strong>: przekaźnik, który hostujesz sam (program organizer-relay, w kodzie źródłowym). PC i telefon łączą się z nim od siebie, a on przekazuje tylko zaszyfrowane bajty. Projekt nie ma własnego przekaźnika."
+     ],
+     "W trybie <strong>Automatycznie</strong> są próbowane w tej kolejności. Nigdy porty otwarte do internetu, nigdy UPnP. Kanał jest szyfrowany od końca do końca (Noise) kluczami wymienionymi przez kod QR: nawet przekaźnik nie może odczytać tego, co przez niego przechodzi. PC odpowiada tylko na zamkniętą listę żądań: bez terminala, bez zdalnego pulpitu, bez plików spoza udostępnionych folderów.",
+     "Z telefonu: foldery i pliki (także do PC i z PC, z sumą kontrolną sprawdzaną na końcu przesyłania), miejsce, duplikaty, Kosz z cofaniem, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje (uruchom, włącz, wyłącz), zainstalowane programy (aktualizacja i odinstalowanie tylko tych, które usuwają się bez okien na PC), przeglądarki, synchronizacje i kopie zapasowe już utworzone na PC. Pliki usunięte z udostępnionych folderów trafiają do Kosza na PC; folder „_da_svuotare” kopii zapasowych nie jest opróżniany z telefonu.",
+     "Aplikacja wymaga Androida 8 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Stan dysków",
     [
      "<strong>Szybka kontrola</strong> pyta dyski, czy są w dobrym stanie. <strong>Pełna kontrola</strong> dodaje temperaturę, zużycie, godziny pracy i błędy, i dlatego system prosi o zgodę administratora. Jeśli dysk jest zagrożony, skopiuj od razu ważne pliki w inne miejsce.",
@@ -1002,6 +1072,15 @@
     "Tymczasowe i pamięć podręczna",
     [
      "<strong>Rozpocznij wyszukiwanie</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza."
+    ]
+   ],
+   [
+    "Przeglądarki",
+    [
+     "Znajduje profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox i dla każdego pokazuje, ile miejsca zajmują pamięć podręczna, pliki cookie, historia, zakładki i rozszerzenia: naciśnij <strong>Rozpocznij wyszukiwanie</strong>. Z plików cookie, haseł, historii i sesji sprawdzany jest tylko rozmiar: nigdy nie są otwierane ani ruszane.",
+     "<strong>Wyczyść pamięć podręczną zaznaczonych</strong> usuwa tylko pliki z folderów pamięci podręcznej, które przeglądarka sama odbudowuje: trwale, bez przechodzenia przez Kosz. Przy otwartej przeglądarce zwalnia się mniej (na Linuksie i na Macu jej profil jest całkiem pomijany): najpierw ją zamknij. Dla plików cookie i historii <strong>Otwórz ustawienia danych</strong> otwiera stronę samej przeglądarki, która je usuwa.",
+     "Wybierz profil kliknięciem w jego wiersz: <strong>Eksportuj zakładki</strong> zapisuje je do pliku HTML w nowym folderze, do zaimportowania w dowolnej przeglądarce; <strong>Rozszerzenia</strong> pokazuje listę, tylko do odczytu. Zakładki Firefox eksportuje się z samego Firefox (Zakładki, Zarządzaj zakładkami, Eksportuj zakładki do pliku HTML).",
+     "<strong>Zaszyfrowana kopia zakładek</strong> zapisuje zakładki, listę rozszerzeń i kilka nieszkodliwych ustawień do pliku .orgsegnalibri zabezpieczonego hasłem o długości co najmniej 10 znaków (Argon2id i XChaCha20-Poly1305). Nigdy hasła, pliki cookie ani historia. Hasło nie jest zapisywane: jeśli je zapomnisz, nikt już nie otworzy pliku. <strong>Otwórz zaszyfrowaną kopię</strong> zapisuje w nowym folderze plik HTML do zaimportowania w przeglądarce oraz leggimi.txt; Organizer nigdy nie zapisuje niczego w profilach. Z wiersza poleceń: <code>organizer browser elenco</code>."
     ]
    ],
    [

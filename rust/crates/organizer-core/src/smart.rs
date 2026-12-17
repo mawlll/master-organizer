@@ -12,6 +12,7 @@
 
 use std::time::Duration;
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::base::{Errore, Esito};
@@ -86,7 +87,7 @@ pub fn peggiorati(dischi: &[Disco], memoria: &std::path::Path, avvisa: impl FnOn
 }
 
 /// Un disco fisico.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Disco {
     pub nome: String,
     /// SSD, HDD o vuoto
@@ -138,6 +139,11 @@ pub fn manca_smartctl() -> bool {
     !ambiente::windows() && smartctl().is_none()
 }
 
+/// Su Windows i dischi USB si leggono solo con `smartctl` (e il permesso): manca? Lo si consiglia.
+pub fn consigliato_smartctl() -> bool {
+    ambiente::windows() && smartctl_windows().is_none()
+}
+
 pub fn smartctl() -> Option<std::path::PathBuf> {
     processo::trova_o_sistema("smartctl")
 }
@@ -148,7 +154,67 @@ pub fn leggi(amministratore: bool) -> Esito<Vec<Disco>> {
     if let Some(finti) = crate::innesto!("smart.leggi", Vec<Disco>) {
         return Ok(finti);
     }
-    if ambiente::windows() { windows(amministratore) } else { unix(amministratore) }
+    let dischi = if ambiente::windows() { windows(amministratore) } else { unix(amministratore) }?;
+    if amministratore {
+        salva_ultima_lettura(&dischi);
+    }
+    Ok(dischi)
+}
+
+// --- l'ultima lettura completa ---------------------------------------------------------------------
+
+/// L'ultima lettura fatta con il permesso di amministratore: il telefono (che quel permesso non ce
+/// l'ha) la mostra con la sua data per i dischi che da soli non dicono tutto, come quelli USB.
+#[derive(Serialize, Deserialize)]
+struct UltimaLettura {
+    /// secondi dal 1970
+    quando: u64,
+    dischi: Vec<Disco>,
+}
+
+fn file_ultima_lettura() -> std::path::PathBuf {
+    ambiente::cartella_dati().join("dischi_completi.json")
+}
+
+fn salva_ultima_lettura(dischi: &[Disco]) {
+    if dischi.is_empty() {
+        return;
+    }
+    let quando = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    let Ok(testo) = serde_json::to_vec(&UltimaLettura { quando, dischi: dischi.to_vec() }) else { return };
+    let file = file_ultima_lettura();
+    if let Some(cartella) = file.parent() {
+        let _ = std::fs::create_dir_all(cartella);
+    }
+    let tmp = file.with_extension("tmp");
+    if std::fs::write(&tmp, testo).is_ok() {
+        let _ = std::fs::rename(&tmp, &file);
+    }
+}
+
+/// Ai dischi letti senza permessi toglie i buchi con l'ultima lettura completa (stesso nome e stessa
+/// dimensione). Per ognuno dice anche da quando e' il dato preso di la' (`None` = letto adesso).
+pub fn con_ultima_lettura(dischi: Vec<Disco>) -> Vec<(Disco, Option<u64>)> {
+    let ultima: Option<UltimaLettura> =
+        std::fs::read(file_ultima_lettura()).ok().and_then(|b| serde_json::from_slice(&b).ok());
+    dischi
+        .into_iter()
+        .map(|mut d| {
+            let Some(u) = &ultima else { return (d, None) };
+            let Some(vecchio) = u.dischi.iter().find(|x| x.nome == d.nome && x.byte == d.byte) else { return (d, None) };
+            let prima = d.clone();
+            d.gradi = d.gradi.or(vecchio.gradi);
+            d.usura = d.usura.or(vecchio.usura);
+            d.ore = d.ore.or(vecchio.ore);
+            d.errori = d.errori.or(vecchio.errori);
+            d.sano = d.sano.or(vecchio.sano);
+            if d.tipo.is_empty() {
+                d.tipo = vecchio.tipo.clone();
+            }
+            let preso = d != prima;
+            (d, preso.then_some(u.quando))
+        })
+        .collect()
 }
 
 // --- Windows -------------------------------------------------------------------------------------
@@ -159,11 +225,39 @@ $d=@(Get-PhysicalDisk | ForEach-Object { $c=$_ | Get-StorageReliabilityCounter; 
 [pscustomobject]@{numero=$_.DeviceId; nome=$_.FriendlyName; tipo=[string]$_.MediaType; byte=[uint64]$_.Size; stato=[string]$_.HealthStatus; \
 gradi=$c.Temperature; usura=$c.Wear; ore=$c.PowerOnHours; errori=$c.ReadErrorsUncorrected} }); ConvertTo-Json -InputObject $d -Compress";
 
+/// `smartctl` per Windows, da far girare come amministratore: solo quello nella cartella dei
+/// programmi (scrivibile solo da un amministratore), mai uno trovato nel PATH.
+pub fn smartctl_windows() -> Option<std::path::PathBuf> {
+    if let Some(finto) = crate::innesto!("smart.windows", String) {
+        return Some(std::path::PathBuf::from(finto));
+    }
+    ["ProgramFiles", "ProgramW6432"]
+        .iter()
+        .filter_map(|v| ambiente::variabile_piena(v))
+        .map(|c| std::path::PathBuf::from(c).join("smartmontools").join("bin").join("smartctl.exe"))
+        .find(|p| p.is_file())
+}
+
+/// Come `COMANDO`, e in piu' chiede a `smartctl` di ogni disco (anche dietro un ponte USB): e' l'unico
+/// modo di sapere temperatura e salute dei dischi esterni, e solo l'amministratore puo'.
+fn comando_con_smartctl(smartctl: &std::path::Path) -> String {
+    let s = smartctl.display().to_string().replace('\'', "''");
+    format!(
+        "$ErrorActionPreference='SilentlyContinue'; $s='{s}'; \
+$d=@(Get-PhysicalDisk | ForEach-Object {{ $c=$_ | Get-StorageReliabilityCounter; \
+$t=& $s --json=c -i -H -A -d auto \"/dev/pd$($_.DeviceId)\" | Out-String; $j=$null; try {{ $j=$t | ConvertFrom-Json }} catch {{}}; \
+[pscustomobject]@{{numero=$_.DeviceId; nome=$_.FriendlyName; tipo=[string]$_.MediaType; byte=[uint64]$_.Size; stato=[string]$_.HealthStatus; \
+gradi=$c.Temperature; usura=$c.Wear; ore=$c.PowerOnHours; errori=$c.ReadErrorsUncorrected; smartctl=$j}} }}); \
+ConvertTo-Json -Depth 10 -InputObject $d -Compress"
+    )
+}
+
 fn windows(amministratore: bool) -> Esito<Vec<Disco>> {
     let attesa = Some(Duration::from_secs(if amministratore { 120 } else { 45 }));
     let prologo = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; ";
     let u = if amministratore {
-        let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &con_permesso("RunAs")], attesa)?;
+        let comando = smartctl_windows().map_or_else(|| COMANDO.to_string(), |p| comando_con_smartctl(&p));
+        let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &con_permesso("RunAs", &comando)], attesa)?;
         if u.out.trim().is_empty() {
             return Err(Errore::valore(t("permesso di amministratore non dato")));
         }
@@ -184,6 +278,35 @@ fn completa(v: &mut Value) {
         altro => vec![altro],
     };
     for d in voci {
+        // quello che dice smartctl (solo con il permesso), anche per i dischi dietro un ponte USB
+        if let Some(smart) = d.get("smartctl").and_then(analizza_smartctl)
+            && let Some(o) = d.as_object_mut()
+        {
+            let vuoto = |o: &serde_json::Map<String, Value>, k: &str| o.get(k).is_none_or(Value::is_null) || o.get(k).and_then(Value::as_i64) == Some(0);
+            for (chiave, valore) in [
+                ("gradi", smart.gradi),
+                ("usura", smart.usura),
+                ("ore", smart.ore.and_then(|n| i64::try_from(n).ok())),
+                ("errori", smart.errori.and_then(|n| i64::try_from(n).ok())),
+            ] {
+                if let Some(n) = valore.filter(|_| vuoto(o, chiave)) {
+                    o.insert(chiave.into(), Value::from(n));
+                }
+            }
+            if !matches!(o.get("stato").and_then(Value::as_str), Some("Healthy" | "Warning" | "Unhealthy"))
+                && let Some(ok) = smart.sano
+            {
+                o.insert("stato".into(), Value::from(if ok { "Healthy" } else { "Unhealthy" }));
+            }
+            if matches!(o.get("tipo").and_then(Value::as_str), None | Some("Unspecified" | "")) && !smart.tipo.is_empty() {
+                o.insert("tipo".into(), Value::from(smart.tipo.clone()));
+            }
+            if !smart.byte.eq(&0) && o.get("byte").and_then(Value::as_u64).is_none_or(|b| b == 0) {
+                o.insert("byte".into(), Value::from(smart.byte));
+            }
+            // il disco vero dietro il ponte (il nome di Windows e' quello del ponte)
+            o.insert("modello".into(), Value::from(smart.nome));
+        }
         let numero = d.get("numero").and_then(|n| n.as_u64().or_else(|| n.as_str()?.parse().ok()));
         let Some(fisico) = numero.and_then(|n| u32::try_from(n).ok()).and_then(ioctl::leggi) else { continue };
         let Some(d) = d.as_object_mut() else { continue };
@@ -209,10 +332,10 @@ fn completa(v: &mut Value) {
 /// L'uscita di quel processo non si puo' leggere: la manda su un canale (named pipe) aperto da qui.
 /// Un file provvisorio no: un altro programma potrebbe metterci un collegamento e far scrivere
 /// l'amministratore dove vuole lui.
-fn con_permesso(verbo: &str) -> String {
+fn con_permesso(verbo: &str, comando: &str) -> String {
     let nome = format!("organizer-dischi-{}-{}", std::process::id(), caso());
     let dentro = format!(
-        "$j=& {{ {COMANDO} }}; $c=New-Object IO.Pipes.NamedPipeClientStream('.','{nome}','Out'); $c.Connect(20000); \
+        "$j=& {{ {comando} }}; $c=New-Object IO.Pipes.NamedPipeClientStream('.','{nome}','Out'); $c.Connect(20000); \
          $b=[Text.Encoding]::UTF8.GetBytes([string]$j); $c.Write($b,0,$b.Length); $c.WaitForPipeDrain(); $c.Dispose()"
     );
     format!(
@@ -257,8 +380,9 @@ fn analizza_windows(v: &Value) -> Vec<Disco> {
             let numero = |k: &str| d.get(k).and_then(Value::as_i64);
             let tipo = testo("tipo");
             let ssd = tipo == "SSD";
+            let modello = testo("modello");
             Disco {
-                nome: testo("nome"),
+                nome: if modello.is_empty() || modello == testo("nome") { testo("nome") } else { format!("{} · {modello}", testo("nome")) },
                 tipo: if tipo == "SSD" || tipo == "HDD" { tipo } else { String::new() },
                 byte: d.get("byte").and_then(Value::as_u64).unwrap_or(0),
                 sano: match testo("stato").as_str() {
@@ -441,10 +565,55 @@ mod prove {
         let v = leggi(false).unwrap();
         assert!(v.iter().all(|d| !d.nome.is_empty()));
         // il canale, senza chiedere il permesso: stessa risposta
-        let comando = con_permesso("Open");
+        let comando = con_permesso("Open", COMANDO);
         let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &comando], Some(Duration::from_secs(60)));
         let letti: Value = serde_json::from_str(u.unwrap().out.trim()).unwrap();
         assert_eq!(analizza_windows(&letti).len(), v.len());
+    }
+
+    #[test]
+    fn i_dischi_usb_si_completano_con_smartctl() {
+        let sat = json!({"device":{"type":"sat"},"model_name":"ST24000NM000C","user_capacity":{"bytes":24_000_000_000_000u64},
+            "rotation_rate":7200,"smart_status":{"passed":true},"temperature":{"current":38},"power_on_time":{"hours":4000},
+            "ata_smart_attributes":{"table":[{"id":5,"value":100,"raw":{"value":0}}]}});
+        let mut v = json!([
+            {"numero":4,"nome":"ASMT 2235","tipo":"Unspecified","byte":0,"stato":"Unspecified","gradi":null,"usura":null,"ore":null,"errori":null,"smartctl":sat},
+            {"numero":7,"nome":"Mass Storage Device","tipo":"Unspecified","byte":125829120u64,"stato":"Unspecified","smartctl":null}
+        ]);
+        completa(&mut v);
+        let d = analizza_windows(&v);
+        assert_eq!(d[0].nome, "ASMT 2235 · ST24000NM000C");
+        assert_eq!((d[0].tipo.as_str(), d[0].gradi, d[0].ore, d[0].errori, d[0].sano), ("HDD", Some(38), Some(4000), Some(0), Some(true)));
+        assert_eq!(d[0].byte, 24_000_000_000_000);
+        assert_eq!(d[0].giudizio().0, Giudizio::Buono);
+        // senza risposta di smartctl (una chiavetta) il disco resta com'era: non si sa
+        assert_eq!((d[1].nome.as_str(), d[1].gradi, d[1].sano), ("Mass Storage Device", None, None));
+    }
+
+    #[test]
+    fn lo_script_con_permesso_usa_solo_il_percorso_dato_e_non_legge_numeri_di_serie() {
+        let c = comando_con_smartctl(std::path::Path::new(r"C:\Program Files\smart'mon\bin\smartctl.exe"));
+        assert!(c.contains(r"$s='C:\Program Files\smart''mon\bin\smartctl.exe'"), "{c}");
+        assert!(c.contains("--json=c -i -H -A -d auto"));
+        assert!(!c.to_lowercase().contains("serial"));
+        assert!(c.contains("ConvertTo-Json -Depth 10"));
+    }
+
+    #[test]
+    fn l_ultima_lettura_completa_riempie_i_buchi_con_la_data() {
+        let p = Prova::nuova();
+        let _ = &p;
+        let usb = |gradi: Option<i64>| Disco { nome: "ASMT 2235 · X".into(), byte: 5, sano: gradi.map(|_| true), gradi, ..Disco::default() };
+        // niente lettura salvata: resta com'e'
+        assert_eq!(con_ultima_lettura(vec![usb(None)]), vec![(usb(None), None)]);
+        salva_ultima_lettura(&[usb(Some(36)), Disco { nome: "altro".into(), byte: 9, gradi: Some(1), ..Disco::default() }]);
+        let v = con_ultima_lettura(vec![usb(None), Disco { nome: "ASMT 2235 · X".into(), byte: 6, ..Disco::default() }]);
+        assert_eq!(v[0].0.gradi, Some(36));
+        assert!(v[0].1.is_some());
+        // stesso nome ma dimensione diversa: un altro disco, niente dati presi in prestito
+        assert_eq!((v[1].0.gradi, v[1].1), (None, None));
+        // un dato letto adesso non si sovrascrive e non porta la data
+        assert_eq!(con_ultima_lettura(vec![usb(Some(40))])[0], (usb(Some(40)), None));
     }
 
     #[test]

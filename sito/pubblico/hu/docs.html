@@ -202,7 +202,7 @@
       <ul><li><strong>Mappák</strong>: fa a legnagyobb mappától kezdve, a fölötte lévő mappán belüli részesedéssel, a mérettel és a fájlok számával. A háromszög nyit és zár, dupla kattintás megmutatja a mappát a térképen;</li><li><strong>Kiterjesztések</strong>: mennyi helyet foglal egy-egy fájltípus, ugyanazzal a színnel, mint a térképen;</li><li><strong>Legnagyobb fájlok</strong>: az egész elemzés 1000 legnagyobb fájlja.</li></ul>
       <p>Hogy ne teljen meg a memória, minden mappából csak a 24 legnagyobb fájl marad külön elem; a többi egyetlen szürke elemmé válik: „N kisebb fájl”. A mappák mérete mindig mindent beszámít.</p>
       <p>A kiválasztott elemmel: a <strong>Mappa megnyitása</strong> megnyitja a fájlkezelőben (fájl esetén az azt tartalmazó mappát); a <strong>Lomtárba küldés</strong> a Lomtárba küldi a fájlt vagy az egész mappát egy kérdés után, amely megmondja a méretét, és a Naplóból visszaállítható; a <strong>Végleges törlés</strong> csak fájlokra működik. A lemez gyökere, a felhasználói mappa és a rendszermappák (Windows, Program Files, /usr és hasonlók) innen nem törölhetők. Törlés után a méretek a lemez újraolvasása nélkül frissülnek.</p>
-      <p>A hivatkozásokba és csatlakozási pontokba (junction) nem lép be, mert ugyanazt a helyet kétszer számolnák; Linuxon és Macen a mappán belül csatolt más lemezekbe sem. A jogosultságok miatt nem olvasható mappákat megszámolja, és a végén jelzi.</p>
+      <p>A méret az a hely, amelyet a fájl valóban elfoglal a lemezen (blokkokban, kevesebb, ha tömörített), nem a hossza: ezért kicsit nagyobb lehet a fájlok összegénél. A több névvel rendelkező fájl (hard link) csak egyszer számít. A térkép „párnás” árnyékolású: minden beágyazott mappa egy gerincet emel, és a fény mutatja a határokat. Ha egy teljes lemezt elemzel, két további blokk jelenik meg: <strong>Szabad hely</strong> és <strong>Foglalt hely, nem beolvasott</strong> (rendszerfájlok és dolgok, amelyeket a beolvasás nem lát); ezek nem törölhetők. A hivatkozásokba és csatlakozási pontokba (junction) nem lép be, mert ugyanazt a helyet kétszer számolnák; Linuxon és Macen a mappán belül csatolt más lemezekbe sem. A jogosultságok miatt nem olvasható mappákat megszámolja, és a végén jelzi.</p>
       <h2 id="s15">Elemzés</h2>
       <p>Megmutatja, mi foglalja a helyet egy mappában: kiterjesztésenként hány fájl van és mennyit nyomnak, a legnehezebbtől kezdve, majd az 50 legnagyobb fájlt. Nyomd meg az <strong>Keresés indítása</strong> gombot. Csak olvas: egyetlen fájlhoz sem nyúl.</p>
       <p>A <strong>CSV exportálása</strong> CSV fájlba menti az eredményt (javasolt név: analisi_ÉÉÉÉHHNN.csv), amely táblázatkezelővel nyitható meg.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.21.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

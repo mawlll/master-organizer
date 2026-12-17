@@ -202,7 +202,7 @@
       <ul><li><strong>Dosare</strong>: arborele de la dosarul cel mai mare, cu partea din dosarul de deasupra, dimensiunea și numărul de fișiere. Triunghiul deschide și închide, dublu clic arată dosarul pe hartă;</li><li><strong>Extensii</strong>: cât ocupă fiecare tip de fișier, cu aceeași culoare ca pe hartă;</li><li><strong>Cele mai mari fișiere</strong>: cele 1000 de fișiere cele mai mari din toată analiza.</li></ul>
       <p>Ca să nu se umple memoria, din fiecare dosar rămân elemente separate doar cele mai mari 24 de fișiere; celelalte devin un singur element gri, „N fișiere mai mici”. Dimensiunile dosarelor socotesc mereu tot.</p>
       <p>Cu elementul ales: <strong>Deschide dosarul</strong> îl deschide în managerul de fișiere (pentru un fișier, dosarul care îl conține); <strong>Trimite în Coșul de reciclare</strong> trimite fișierul sau tot dosarul în Coșul de reciclare, după o întrebare care spune cât ocupă, și se poate recupera din Jurnal; <strong>Șterge definitiv</strong> merge doar pentru fișiere. Rădăcina unui disc, dosarul utilizatorului și dosarele sistemului (Windows, Program Files, /usr și altele asemenea) nu se pot șterge de aici. După o ștergere dimensiunile se actualizează fără a reciti discul.</p>
-      <p>Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final.</p>
+      <p>Mărimea este spațiul pe care fișierul îl ocupă cu adevărat pe disc (în blocuri, mai puțin dacă este comprimat), nu lungimea lui: de aceea poate fi puțin mai mare decât suma fișierelor. Un fișier cu mai multe nume (legătură fizică) se numără o singură dată. Harta are umbrire în „perne”: fiecare dosar imbricat ridică o creastă, iar lumina arată marginile. Dacă analizezi un disc întreg apar două blocuri în plus: <strong>Spațiu liber</strong> și <strong>Spațiu ocupat, necitit</strong> (fișiere de sistem și lucruri pe care citirea nu le vede); nu pot fi șterse. Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final.</p>
       <h2 id="s15">Analiză</h2>
       <p>Arată ce ocupă spațiu într-un dosar: pentru fiecare extensie câte fișiere sunt și cât cântăresc, de la cea mai grea, apoi cele mai mari 50 de fișiere. Apasă <strong>Pornește căutarea</strong>. Este doar citire: nu atinge niciun fișier.</p>
       <p><strong>Exportă CSV</strong> salvează rezultatul într-un fișier CSV (nume propus analysis_YYYYMMDD.csv), de deschis cu un program de calcul tabelar.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -100,12 +100,20 @@ impl Esterno {
         let u = processo::esegui_a_righe(&comando, &|| ferma.richiesto(), &mut |_| {}).map_err(|e| {
             if e.kind() == io::ErrorKind::Interrupted { t("fermato dall'utente") } else { e.to_string() }
         })?;
-        if u.riuscito() || (!aggiorna && trova().is_some()) {
+        if u.riuscito() || (!aggiorna && trova().is_some()) || u.codice.is_some_and(|c| gia_a_posto(c, aggiorna)) {
             return Ok(());
         }
         // winget scrive i suoi errori sull'uscita normale, non su quella degli errori
         Err(motivo(if u.err.trim().is_empty() { &u.out } else { &u.err }, &comando))
     }
+}
+
+/// Codici di winget che non sono errori: «nessun aggiornamento disponibile» (aggiornando) e
+/// «pacchetto gia' installato» (installando). Il programma e' gia' come lo si voleva.
+pub fn gia_a_posto(codice: i32, aggiorna: bool) -> bool {
+    const NESSUN_AGGIORNAMENTO: i32 = -1_978_335_189; // 0x8A15002B
+    const GIA_INSTALLATO: i32 = -1_978_335_135; // 0x8A150061
+    codice == if aggiorna { NESSUN_AGGIORNAMENTO } else { GIA_INSTALLATO }
 }
 
 /// Perche' un'installazione non e' riuscita: l'ultima riga d'errore del gestore di pacchetti
@@ -132,6 +140,14 @@ mod prove {
         assert_eq!(&c[..5], ["winget", "install", "-e", "--id", "ArtifexSoftware.GhostScript"]);
         assert!(c.contains(&"--disable-interactivity".to_string()));
         assert_eq!(SETTE_ZIP.comando(true).unwrap()[1], "upgrade");
+    }
+
+    #[test]
+    fn winget_gia_a_posto_non_e_un_errore() {
+        assert!(gia_a_posto(0x8A15002Bu32.cast_signed(), true));
+        assert!(!gia_a_posto(0x8A15002Bu32.cast_signed(), false));
+        assert!(gia_a_posto(0x8A150061u32.cast_signed(), false));
+        assert!(!gia_a_posto(1, true) && !gia_a_posto(-1, false));
     }
 
     #[test]

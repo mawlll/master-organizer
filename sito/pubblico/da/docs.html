@@ -202,7 +202,7 @@
       <ul><li><strong>Mapper</strong>: træet fra den tungeste mappe, med andelen af mappen ovenover, størrelsen og antallet af filer. Trekanten åbner og lukker, dobbeltklik viser mappen i kortet;</li><li><strong>Filendelser</strong>: hvor meget hver filtype fylder, med samme farve som i kortet;</li><li><strong>Største filer</strong>: de 1000 største filer i hele analysen.</li></ul>
       <p>For ikke at fylde hukommelsen forbliver kun de 24 største filer i hver mappe selvstændige elementer; de andre bliver ét element, »N mindre filer«, i gråt. Mappernes størrelser tæller altid det hele.</p>
       <p>Med det valgte element: <strong>Åbn mappen</strong> åbner den i filhåndteringen (for en fil den mappe, der indeholder den); <strong>Send til Papirkurven</strong> sender filen eller hele mappen til Papirkurven efter et spørgsmål, der siger, hvor meget den fylder, og den kan gendannes fra Loggen; <strong>Slet permanent</strong> gælder kun filer. Roden af en disk, brugermappen og systemets mapper (Windows, Programmer, /usr og lignende) kan ikke slettes herfra. Efter en sletning opdateres størrelserne uden at læse disken igen.</p>
-      <p>Genveje og junctions følges ikke, da de ville tælle den samme plads to gange; på Linux og på Mac heller ikke andre diske, der er monteret inde i mappen. Mapper, der ikke kan læses på grund af rettigheder, tælles og nævnes til sidst.</p>
+      <p>Størrelsen er den plads, filen virkelig fylder på disken (i blokke, mindre hvis den er komprimeret), ikke dens længde: derfor kan den være lidt større end summen af filerne. En fil med flere navne (hård link) tælles kun én gang. Kortet er skygget som »puder«: hver indlejret mappe hæver en kam, og lyset viser grænserne. Hvis du analyserer en hel disk, vises to blokke mere: <strong>Ledig plads</strong> og <strong>Brugt plads, ikke læst</strong> (systemfiler og ting, som læsningen ikke ser); de kan ikke slettes. Genveje og junctions følges ikke, da de ville tælle den samme plads to gange; på Linux og på Mac heller ikke andre diske, der er monteret inde i mappen. Mapper, der ikke kan læses på grund af rettigheder, tælles og nævnes til sidst.</p>
       <h2 id="s15">Analyse</h2>
       <p>Viser, hvad der fylder i en mappe: for hver filendelse hvor mange filer der er, og hvor meget de vejer, fra den tungeste, og derefter de 50 største filer. Tryk på <strong>Start søgning</strong>. Den læser kun: den rører ingen filer.</p>
       <p><strong>Eksportér CSV</strong> gemmer resultatet i en CSV-fil (foreslået navn analysis_YYYYMMDD.csv), der kan åbnes med et regneark.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · open source (GPL-3.0) · lavet med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · lavet med Claude fra Anthropic
     <p>Fri software leveret »som den er«, uden garanti. Ingen tilknytning til Microsoft, Linux-distributioner eller de nævnte datakilder; varemærker tilhører deres ejere.</p>
     <p><a href="/da/docs.html">Dokumentation</a> · <a href="/da/privacy.html">Privatliv og cookies</a> · <a href="/da/legal.html">Juridiske oplysninger</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

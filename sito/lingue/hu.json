@@ -12,6 +12,9 @@
   "intro": "Az Master Organizer egyszerre telepíti a mindig használt alkalmazásokat, és egyetlen ablakban gyűjti össze az átnevezés, a duplikátumok keresése, a rendezés és a mappák takarításának eszközeit.",
   "scarica": "Master Organizer {v} letöltése",
   "nota": "Windows 10 és 11, 64 bites · {p} · egyetlen fájl, telepítés nélkül",
+  "nota_linux": "64 bites Linux · {p} · AppImage, egyetlen fájl",
+  "nota_mac": "macOS 12 vagy újabb · Apple Silicon és Intel",
+  "anche": "Ezekre is",
   "fin_titolo": "Átnevezés",
   "fin_schede": [
    "Programok",
@@ -43,6 +46,14 @@
    [
     "Áthelyezés és rendezés",
     "Összegyűjti az almappákban szétszórt PDF-eket (vagy epubokat, vagy archívumokat), mappákba rendezi A-tól Z-ig, fájltípus szerint vagy a fénykép készítési dátuma szerint."
+   ],
+   [
+    "Szinkronizálás",
+    "Egy mappát egy másikkal azonosan tart egy irányban, Másolás és Tükör módban, előnézettel és ütközésekkel, amelyekről te döntesz. A régi verziók és az eltávolított fájlok a Lomtárba kerülnek."
+   ],
+   [
+    "Mentés verziókkal",
+    "Több mappa dátumozott verziói: az azonos fájlok nem foglalnak külön helyet, ellenőrzés ellenőrzőösszegekkel, napi, heti és havi verziók, visszaállítás új mappába."
    ],
    [
     "Takarítás",
@@ -121,6 +132,10 @@
     "Mennyit töltesz le és fel most, grafikonnal. Hálózati kártyák, router, DNS, csatlakozó programok és sebességteszt."
    ],
    [
+    "Távoli elérés és Android alkalmazás",
+    "A telefon vezérli a számítógépen futó Master Organizert: fájlok, hely, ismétlődések, lemezek, automatizálások, mentések. Titkosított csatorna, párosítás QR-kóddal, nincs internet felé nyitott port."
+   ],
+   [
     "Lemezek állapota",
     "Minden lemez hőmérséklete, kopása, üzemórái és hibái, egyszerű szavakkal megfogalmazott értékeléssel, mielőtt tönkremenne."
    ],
@@ -131,6 +146,10 @@
    [
     "Ideiglenes fájlok és gyorsítótár",
     "Mennyit foglalnak az ideiglenes fájlok és a böngészők gyorsítótárai, és a kiválasztottak takarítása."
+   ],
+   [
+    "Böngészők",
+    "Mennyi helyet foglalnak a Chrome, Edge, Brave, Opera, Vivaldi és Firefox profilok, csak a gyorsítótár ürítése, könyvjelzők HTML-be vagy titkosított másolatba. A jelszavakhoz és sütikhez nem nyúl."
    ],
    [
     "Indítási programok",
@@ -187,10 +206,6 @@
   "sezioni": "Az oldal szakaszai",
   "d_h2": "Letöltés",
   "d_sotto": "Windowsra két formában: hordozható, csak az .exe fájl, ami akár pendrive-ról is megnyitható, vagy telepítővel.",
-  "d_per": {
-   "exe": "Hordozható: csak az .exe fájl, nincs mit telepíteni.",
-   "setup": "Telepítő: Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell."
-  },
   "d_col": [
    "Verzió",
    "Dátum",
@@ -207,6 +222,18 @@
    "Méret",
    "SHA-256"
   ],
+  "m_sotto": "Ugyanaz az ablak Macen. A Programok lap Homebrew-val telepít.",
+  "m_per": {
+   "arm": "Apple chipes Macek (M1 és újabb)",
+   "intel": "Intel processzoros Macek"
+  },
+  "m_req": "macOS 12 Monterey vagy újabb szükséges. Nyisd meg a .dmg fájlt, és húzd az Master Organizert az Alkalmazások mappába.",
+  "m_avv_t": "Az első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt.",
+  "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.",
+  "d_per": {
+   "exe": "Hordozható: csak az .exe fájl, nincs mit telepíteni.",
+   "setup": "Telepítő: Start menü, a Windows alkalmazásai között távolítható el, rendszergazdai jog nem kell."
+  },
   "l_per": {
    "appimage": "AppImage: szinte bármely disztribúció, régebbi is",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "A Média lap adatai: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem hitelesítette."
   ],
   "l_vecchia": "A Linux jelenleg a(z) {v} verziónál tart: a Média lap később érkezik.",
-  "nota_linux": "64 bites Linux · {p} · AppImage, egyetlen fájl",
-  "nota_mac": "macOS 12 vagy újabb · Apple Silicon és Intel",
-  "anche": "Ezekre is",
-  "m_sotto": "Ugyanaz az ablak Macen. A Programok lap Homebrew-val telepít.",
-  "m_per": {
-   "arm": "Apple chipes Macek (M1 és újabb)",
-   "intel": "Intel processzoros Macek"
-  },
-  "m_req": "macOS 12 Monterey vagy újabb szükséges. Nyisd meg a .dmg fájlt, és húzd az Master Organizert az Alkalmazások mappába.",
-  "m_avv_t": "Az első indításkor a macOS jelezheti, hogy nem tudja ellenőrizni a fejlesztőt.",
-  "m_avv": "Ez az Apple által nem aláírt appoknál fordul elő. Ellenőrizd, hogy az SHA-256 ujjlenyomat egyezik a fentivel (a Terminálban: <code>shasum -a 256 {f}</code>), majd nyisd meg a Rendszerbeállítások, Adatvédelem és biztonság részt, és válaszd a „Megnyitás mindenképp” lehetőséget.",
   "d_github": "Vagy: letöltés a GitHubról",
   "d_conto": "letöltés összesen, minden verzió (csak a számot számoljuk, a letöltőről semmit)",
   "cap": [
@@ -259,7 +275,7 @@
    "Mit csinál az egyes rész: átnevezés, ismétlődések, takarítás, média és más.",
    "A fájljaidat védő szabályok.",
    "A valódi ablak minden megjelenéssel.",
-   "Windows, Linux és macOS: válaszd ki a fájlt.",
+   "Windows, Linux, macOS és Android: válaszd ki a fájlodat.",
    "Frissen telepített számítógép előkészítése.",
    "Mi változik az egyes verziókban.",
    "Nyilvános kód és licenc.",
@@ -313,9 +329,26 @@
   "don_sotto": "A Master Organizer ingyenes és reklámmentes. Ha hasznosnak találod, kriptovaluta-adománnyal támogathatod.",
   "don_avv": "Csak a megadott érmét küldd, a megadott hálózaton: a hibás átutalás elvész. Jóváhagyás előtt ellenőrizd a címet.",
   "don_copia": "Másolás",
-  "don_copiato": "Kimásolva"
+  "don_copiato": "Kimásolva",
+  "a_sotto": "A telefonos alkalmazás, amely a számítógépen futó Master Organizert vezérli. Saját verziószámai vannak, eltérnek a programéitól.",
+  "a_per": "Aláírt APK, Android 8 vagy újabb rendszerhez.",
+  "a_req": "Az APK csak erről az oldalról és a GitHubról tölthető le: a Play Store-ban nincs fent. Amikor megnyitod a fájlt, az Android kéri, hogy engedélyezd az ismeretlen forrásból való telepítést annak az alkalmazásnak, amellyel megnyitod (a böngészőnek vagy a fájlkezelőnek): engedélyezd ehhez a telepítéshez. Ezután a számítógépen, a Master Organizerben kapcsold be a <strong>Távoli</strong> részt, és olvasd be a QR-kódot az alkalmazással.",
+  "a_avv_t": "Telepítés előtt ellenőrizd az aláírást.",
+  "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.22.0": [
+   "Böngészők: a Chrome, Edge, Brave, Opera, Vivaldi és Firefox profilok és az, hogy mennyi helyet foglalnak; csak a gyorsítótár ürítése (a sütiket, jelszavakat és előzményeket soha nem olvassa és nem módosítja); könyvjelzők exportálása HTML-be vagy jelszóval titkosított másolatba; a kiterjesztések listája.",
+   "Szinkronizálás: egy irányban azonosan tartott mappapárok, Másolás és Tükör módban, előnézettel és választással az ütközéseknél. Semmi sem íródik felül visszaút nélkül: a régi verziók és az eltávolított fájlok a Lomtárba kerülnek. A Tükör leáll, ha a forrás üres, ha túl sok fájlt távolítana el, vagy ha a Lomtár nem elég nagy.",
+   "Mentés: egy vagy több mappa dátumozott verziói, az azonos fájlok nem foglalnak külön helyet (hard link), ellenőrzés ellenőrzőösszegekkel, megtartandó verziók naponta, hetente és havonta, visszaállítás mindig új mappába, ütemezés. A régi verziók a „_da_svuotare” mappába kerülnek, amely csak a megerősítésedre ürül.",
+   "Távoli elérés és Android alkalmazás: a telefon vezérli a számítógépen futó Master Organizert az otthoni hálózaton, Tailscale-en vagy egy általad üzemeltetett továbbítón keresztül, QR-kóddal párosított titkosított csatornán. Mappák és fájlok, hely, ismétlődések, Lomtár, lemezállapot (USB-lemezeké is, smartmontools-szal), figyelő, fájlellenőrzések, ideiglenes fájlok, fájlt zároló programok, automatizálások, telepített programok, böngészők, szinkronizálások és mentések. Az APK erről az oldalról és a GitHubról tölthető le.",
+   "Javítások: ha a winget azt válaszolja, hogy „már naprakész”, az már nem hiba; egy program eltávolítását most tényleg ellenőrzi."
+  ],
+  "0.21.0": [
+   "Lemez: a térkép most „párnás” árnyékolású, mint a WinDirStatban, azt a helyet számolja, amelyet a fájlok valóban elfoglalnak a lemezen, a több névvel rendelkező fájlokat egyszer számolja, és teljes lemeznél megmutatja a szabad és a be nem olvasott helyet.",
+   "Lemezek állapota: a felesleges jelölőgombok nélkül; a kopás üres marad, ha a lemez nem adja meg, és a figyelmeztetés jelzi, hogy minden lemezt ellenőriz.",
+   "Egy mappa és a benne lévő fájlok együtt végzett áthelyezésének visszavonása most egyszerre sikerül; a program két példánya már nem nézi át a határidőket ugyanabban a pillanatban."
+  ],
   "0.20.0": [
    "Ütemezés: a pontos másolatokkal magától is bánhat (lomtár, áthelyezés mappába vagy végleges törlés), a létrehozáskor adott megerősítés után.",
    "Figyelés: bekapcsoláskor megkérdezi, mi legyen a már ott lévő fájlokkal."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Szinkronizálás",
+    [
+     "Egy mappát egy másikkal azonosan tart, csak egy irányban: a <strong>Forrás</strong> felől a <strong>Cél</strong> felé. Válaszd ki a két mappát, egy nevet és a <strong>Mód</strong> beállítást, majd <strong>Pár hozzáadása</strong>: a párok mentve maradnak, és bármikor újra futtathatók.",
+     [
+      "A <strong>Másolás</strong> hozzáadja az új fájlokat és frissíti a módosítottakat; ami csak a célban van, az marad;",
+      "A <strong>Tükör</strong> a célból azokat a fájlokat is eltávolítja, amelyek már nincsenek a forrásban: ezek a rendszer Lomtárába kerülnek."
+     ],
+     "Az <strong>Összehasonlítás</strong> minden fájlnál megmutatja, mi történne: új, módosított, azonos, csak a célban van vagy ütközik. Ütközés az a célbeli fájl, amely újabb, mint a forrásbeli: mindegyiknél válaszd ki, hogy kihagyod, mindkettőt megtartod (a forrás példánya mellé kerül, más néven), vagy a forrásét használod (a célbeli a Lomtárba kerül). A választás nélküliek kimaradnak. A <strong>Szinkronizálás</strong> összefoglalóval kér megerősítést.",
+     "Semmi sem íródik felül visszaút nélkül: egy frissített fájl régi verziója a Lomtárba kerül, és minden másolás egy ideiglenes fájlon át megy, amely csak a másolás végén kapja meg a valódi nevét. A Tükör magától leáll, semmit sem távolítva el, ha a forrás üres (például leválasztott lemez), ha kifejezett igen nélkül túl sok fájlt távolítana el a célból, vagy ha a Lomtárban nincs hely. A csak felhőben lévő fájlokat és a hivatkozásokat kihagyja és megszámolja.",
+     "Parancssorból: <code>organizer sincronizza elenco</code> és <code>organizer sincronizza esegui</code> (<code>--si</code> nélkül csak az előnézetet mutatja; az ütközéseket kihagyja)."
+    ]
+   ],
+   [
+    "Mentés",
+    [
+     "Egy vagy több mappát (<strong>Forrás hozzáadása</strong>) másol a <strong>Cél</strong> helyre, minden alkalommal új verzióként: dátummal és idővel elnevezett mappába. A verziók közönséges mappák, amelyek Master Organizer nélkül is megnyílnak. Az előző verzióbelivel azonos fájlt nem másolja újra: hard link lesz belőle, és nem foglal külön helyet. Ha a céllemez ezt nem tudja (FAT, exFAT, egyes hálózati meghajtók), minden verzió teljes másolat, és a rész ezt előre jelzi.",
+     "A <strong>Végrehajtás most</strong> új verziót készít; egy megszakított verzió soha nem számít. A másolás után egy ellenőrzés visszaolvassa a fájlok egy mintáját, és összeveti a forrásból vett ellenőrzőösszegekkel; a <strong>Teljes ellenőrzés</strong> mindet visszaolvassa. Minden mentés jelzőfénye zöld, ha a legújabb verzió 2 napnál fiatalabb. A <strong>Hely kiszámítása</strong> megmondja, mennyit foglalnak a verziók és mennyi a szabad hely a célon.",
+     "<strong>Megtartandó verziók</strong>: hányat tartson meg naponta, hetente és havonta. A többit nem törli: a mentés „_da_svuotare” mappájába kerülnek, soha nem a rendszer Lomtárába, és az <strong>Ürítés…</strong> csak egy kérdés után törli őket végleg. A legújabb verzió mindig megmarad, és a ritkítás csak sikeres futás után történik: egy üres vagy megfeleződött verzió (leválasztott forráslemez, kiürített mappa) nem viszi el a jókat.",
+     "A <strong>Visszaállítás…</strong> visszahoz egy verziót, vagy csak annak egy almappáját, mindig egy általad választott új mappába: az eredetikhez nem nyúl. Az <strong>Ütemezés…</strong> minden nap a választott időpontban futtatja a mentést, az Ütemezés részen keresztül. Parancssorból: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Takarítás",
     [
      "Eltávolítandó fájlokat és mappákat keres. Három mód van:",
@@ -767,7 +822,7 @@
      ],
      "Hogy ne teljen meg a memória, minden mappából csak a 24 legnagyobb fájl marad külön elem; a többi egyetlen szürke elemmé válik: „N kisebb fájl”. A mappák mérete mindig mindent beszámít.",
      "A kiválasztott elemmel: a <strong>Mappa megnyitása</strong> megnyitja a fájlkezelőben (fájl esetén az azt tartalmazó mappát); a <strong>Lomtárba küldés</strong> a Lomtárba küldi a fájlt vagy az egész mappát egy kérdés után, amely megmondja a méretét, és a Naplóból visszaállítható; a <strong>Végleges törlés</strong> csak fájlokra működik. A lemez gyökere, a felhasználói mappa és a rendszermappák (Windows, Program Files, /usr és hasonlók) innen nem törölhetők. Törlés után a méretek a lemez újraolvasása nélkül frissülnek.",
-     "A hivatkozásokba és csatlakozási pontokba (junction) nem lép be, mert ugyanazt a helyet kétszer számolnák; Linuxon és Macen a mappán belül csatolt más lemezekbe sem. A jogosultságok miatt nem olvasható mappákat megszámolja, és a végén jelzi."
+     "A méret az a hely, amelyet a fájl valóban elfoglal a lemezen (blokkokban, kevesebb, ha tömörített), nem a hossza: ezért kicsit nagyobb lehet a fájlok összegénél. A több névvel rendelkező fájl (hard link) csak egyszer számít. A térkép „párnás” árnyékolású: minden beágyazott mappa egy gerincet emel, és a fény mutatja a határokat. Ha egy teljes lemezt elemzel, két további blokk jelenik meg: <strong>Szabad hely</strong> és <strong>Foglalt hely, nem beolvasott</strong> (rendszerfájlok és dolgok, amelyeket a beolvasás nem lát); ezek nem törölhetők. A hivatkozásokba és csatlakozási pontokba (junction) nem lép be, mert ugyanazt a helyet kétszer számolnák; Linuxon és Macen a mappán belül csatolt más lemezekbe sem. A jogosultságok miatt nem olvasható mappákat megszámolja, és a végén jelzi."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Távoli elérés és Android alkalmazás",
+    [
+     "Az Androidra készült Organizer alkalmazással a telefon vezérli a Master Organizert ezen a számítógépen. A <strong>Távoli</strong> részben válaszd ki ezeket: <strong>A telefonnal megosztott mappák</strong> (a telefon csak ezeket látja), <strong>Útvonal</strong>, és hogy hány perc után kapcsoljon ki magától; aztán <strong>Bekapcsolás</strong> és <strong>Telefon párosítása</strong>, majd olvasd be a QR-kódot az alkalmazással. A QR-kód néhány percig és csak egy telefonra érvényes; egy engedélyezett telefont a <strong>Visszavonás</strong> gombbal lehet eltávolítani. A Távoli elérés kikapcsolva marad, amíg be nem kapcsolod.",
+     "Az útvonalak:",
+     [
+      "<strong>otthoni hálózat</strong>: a számítógép csak a helyi hálózat privát címein figyel;",
+      "<strong>Tailscale</strong>, ha telepítve van: otthonon kívül is, csak a privát Tailscale-hálózaton;",
+      "<strong>továbbító</strong>: egy általad üzemeltetett továbbító (az organizer-relay program, a forráskódban). A számítógép és a telefon is kifelé kapcsolódik hozzá, és az csak titkosított bájtokat ad tovább. A projektnek nincs saját továbbítója."
+     ],
+     "<strong>Automatikus</strong> módban ebben a sorrendben próbálja őket. Soha nincs internet felé nyitott port, soha nincs UPnP. A csatorna végponttól végpontig titkosított (Noise), a kulcsokat a QR-kód cseréli ki: még a továbbító sem tudja elolvasni, mi halad át rajta. A számítógép csak a kérések zárt listájára válaszol: nincs terminál, nincs távoli asztal, nincsenek fájlok a megosztott mappákon kívül.",
+     "A telefonról: mappák és fájlok (a számítógépre és onnan is, az átvitel végén ellenőrzött ellenőrzőösszeggel), hely, ismétlődések, Lomtár visszavonással, lemezállapot (USB-lemezeké is, smartmontools-szal), figyelő, fájlellenőrzések, ideiglenes fájlok, fájlt zároló programok, automatizálások (futtatás, be- és kikapcsolás), telepített programok (frissíteni és eltávolítani csak azokat, amelyek ablakok nélkül távolíthatók el a számítógépen), böngészők, és a számítógépen már létrehozott szinkronizálások és mentések. A megosztott mappákból eltávolított fájlok a számítógép Lomtárába kerülnek; a mentések „_da_svuotare” mappáját a telefonról nem lehet üríteni.",
+     "Az alkalmazáshoz Android 8 vagy újabb kell. Aláírt APK, erről az oldalról (letöltési oldal, a tanúsítvány ujjlenyomatával) vagy a GitHubról tölthető le; a Play Store-ban nincs fent. Saját verziószámai vannak. A számítógép parancssorából: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Lemezek állapota",
     [
      "A <strong>Gyors ellenőrzés</strong> megkérdezi a lemezeket, jól vannak-e. A <strong>Teljes ellenőrzés</strong> hozzáadja a hőmérsékletet, kopást, üzemórákat és hibákat, ehhez a rendszer rendszergazdai engedélyt kér. Ha egy lemez veszélyben van, másold át azonnal máshová a fontos fájlokat.",
@@ -1002,6 +1072,15 @@
     "Ideiglenes fájlok és gyorsítótár",
     [
      "A <strong>Keresés indítása</strong> megméri az ideiglenes fájlokat, a böngészők és a rendszer gyorsítótárait, és mindegyiknél megmondja, mi történik az eltávolításakor. A <strong>Bejelöltek takarítása</strong> véglegesen törli őket, a Lomtár érintése nélkül. A friss és a használatban lévő fájlok megmaradnak; a dokumentumokhoz, jelszavakhoz, előzményekhez és könyvjelzőkhöz nem nyúl."
+    ]
+   ],
+   [
+    "Böngészők",
+    [
+     "Megkeresi a Chrome, Edge, Brave, Opera, Vivaldi és Firefox profilokat, és mindegyiknél azt, hogy mennyi helyet foglal a gyorsítótár, a sütik, az előzmények, a könyvjelzők és a kiterjesztések: nyomd meg a <strong>Keresés indítása</strong> gombot. A sütiknél, jelszavaknál, előzményeknél és munkameneteknél csak a méretet nézi: ezeket soha nem nyitja meg és soha nem módosítja.",
+     "<strong>A bejelöltek gyorsítótárának ürítése</strong> csak a gyorsítótár-mappák fájljait távolítja el, amelyeket a böngésző magától újraépít: véglegesen, a Lomtár megkerülésével. Nyitott böngészőnél kevesebb szabadul fel (Linuxon és Macen a profilját teljesen kihagyja): előbb zárd be. A sütikhez és az előzményekhez az <strong>Adatbeállítások megnyitása</strong> a böngésző saját oldalát nyitja meg, amely törli őket.",
+     "Válassz egy profilt a sorára kattintva: a <strong>Könyvjelzők exportálása</strong> egy új mappában lévő HTML-fájlba írja őket, amelyet bármelyik böngészőbe importálhatsz; a <strong>Kiterjesztések</strong> csak olvasható listát mutat. A Firefox könyvjelzőit magában a Firefoxban kell exportálni (Könyvjelzők, Könyvjelzők kezelése, Exportálás HTML-be).",
+     "<strong>A könyvjelzők titkosított másolata</strong> a könyvjelzőket, a kiterjesztések listáját és néhány ártalmatlan beállítást egy .orgsegnalibri fájlba menti, amelyet legalább 10 karakteres jelszó zár le (Argon2id és XChaCha20-Poly1305). Soha nem jelszavakat, sütiket vagy előzményeket. A jelszót nem menti: ha elfelejted, senki sem tudja többé megnyitni a fájlt. A <strong>Titkosított másolat megnyitása</strong> egy új mappába írja a böngészőbe importálandó HTML-fájlt és egy leggimi.txt fájlt; az Organizer soha nem ír a profilokba. Parancssorból: <code>organizer browser elenco</code>."
     ]
    ],
    [

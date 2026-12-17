@@ -134,17 +134,23 @@ pub fn esegui(o: &Opzioni, out: &mut dyn std::io::Write) -> i32 {
             i32::from(male > 0)
         }
         _ => {
+            // Una lingua saltata = sito monco: le sue pagine restano quelle
+            // vecchie, con i download della versione prima (404 dopo il rilascio
+            // 0.21.0). Niente si scrive finche' tutte le lingue non passano.
+            if !sito.saltate.is_empty() {
+                for (codice, motivo) in &sito.saltate {
+                    let _ = writeln!(out, "LINGUA SALTATA {codice}: {motivo}");
+                }
+                let _ = writeln!(
+                    out,
+                    "errore: {} lingue saltate, sito non generato (organizer-sito controlla per i dettagli)",
+                    sito.saltate.len()
+                );
+                return 1;
+            }
             let uscita = o.uscita.clone().unwrap_or(pubblico);
-            let mut primo = true;
             let mut stampa = |p: &Path| {
                 let _ = writeln!(out, "scritto {}", relativo(p, &o.sorgente));
-                // dopo versione.json, le lingue saltate (come genera.py)
-                if primo {
-                    primo = false;
-                    for (codice, motivo) in &sito.saltate {
-                        let _ = writeln!(out, "LINGUA SALTATA {codice}: {motivo}");
-                    }
-                }
             };
             match sito.genera(&uscita, &mut stampa) {
                 Ok(_) => 0,

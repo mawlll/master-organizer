@@ -48,6 +48,14 @@
     "Raccogli tutti i PDF (o gli epub, o gli archivi) sparsi nelle sottocartelle, smista in cartelle dalla A alla Z, per tipo di file o per data di scatto delle foto."
    ],
    [
+    "Sincronizza",
+    "Tiene una cartella uguale a un'altra in una direzione, nei modi Copia e Specchio, con anteprima e conflitti da scegliere. Le versioni vecchie e i file tolti vanno nel Cestino."
+   ],
+   [
+    "Backup con versioni",
+    "Versioni datate di più cartelle: i file uguali non occupano altro spazio, verifica con le impronte, versioni per giorni, settimane e mesi, ripristino in una cartella nuova."
+   ],
+   [
     "Pulizia",
     "Tieni solo certi tipi di file, togli quelli di un certo periodo, elimina le cartelle rimaste vuote."
    ],
@@ -124,6 +132,10 @@
     "Quanto scarichi e carichi adesso, col grafico. Schede di rete, router, DNS, programmi collegati e prova della velocità."
    ],
    [
+    "Remoto e app Android",
+    "Il telefono comanda Master Organizer sul PC: file, spazio, doppioni, dischi, automazioni, backup. Canale cifrato, abbinamento con un QR, niente porte aperte su internet."
+   ],
+   [
     "Salute dei dischi",
     "Temperatura, usura, ore ed errori di ogni disco, con un giudizio in parole semplici prima che si rompa."
    ],
@@ -134,6 +146,10 @@
    [
     "Temporanei e cache",
     "Quanto occupano i file temporanei e le cache dei browser, e la pulizia di quelli che scegli."
+   ],
+   [
+    "Browser",
+    "Quanto occupano i profili di Chrome, Edge, Brave, Opera, Vivaldi e Firefox, pulizia della sola cache, segnalibri in HTML o in una copia cifrata. Password e cookie non si toccano."
    ],
    [
     "Programmi all'avvio",
@@ -259,7 +275,7 @@
    "Cosa fa ogni sezione: rinomina, duplicati, pulizia, media e altro.",
    "Le regole che proteggono i tuoi file.",
    "La finestra vera, in tutti gli aspetti.",
-   "Windows, Linux e macOS: scegli il file.",
+   "Windows, Linux, macOS e Android: scegli il file.",
    "Come preparare un PC appena installato.",
    "Cosa cambia in ogni versione.",
    "Codice pubblico e licenza.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.",
   "don_avv": "Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.",
   "don_copia": "Copia",
-  "don_copiato": "Copiato"
+  "don_copiato": "Copiato",
+  "a_sotto": "L'app per il telefono che comanda Master Organizer sul PC. Ha numeri di versione suoi, diversi da quelli del programma.",
+  "a_per": "APK firmato, per Android 8 o successivo.",
+  "a_req": "L'APK si scarica solo da questo sito e da GitHub: non c'è nel Play Store. Quando apri il file, Android chiede di consentire l'installazione da origini sconosciute all'app con cui lo apri (il browser o il gestore dei file): consentila per questa installazione. Poi, in Master Organizer sul PC, accendi il <strong>Remoto</strong> e inquadra il QR con l'app.",
+  "a_avv_t": "Prima di installare, controlla la firma.",
+  "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
  },
  "novita": {
+  "0.22.0": [
+   "Browser: i profili di Chrome, Edge, Brave, Opera, Vivaldi e Firefox con quanto occupano; pulizia della sola cache (cookie, password e cronologia non si leggono e non si toccano); segnalibri esportati in HTML o in una copia cifrata con password; elenco delle estensioni.",
+   "Sincronizza: coppie di cartelle tenute uguali in una direzione, nei modi Copia e Specchio, con anteprima e scelta sui conflitti. Niente si sovrascrive senza ritorno: le versioni vecchie e i file tolti vanno nel Cestino. Lo Specchio si ferma se l'origine è vuota, se toglierebbe troppi file o se il Cestino non basta.",
+   "Backup: versioni datate di una o più cartelle, con i file uguali che non occupano altro spazio (hard link), verifica con le impronte, versioni da tenere per giorni, settimane e mesi, ripristino sempre in una cartella nuova e pianificazione. Le versioni vecchie vanno in «_da_svuotare», che si svuota solo quando lo confermi.",
+   "Remoto e app Android: il telefono comanda Master Organizer sul PC, nella rete di casa, con Tailscale o con un relay ospitato da te, su un canale cifrato abbinato con un QR. Cartelle e file, spazio, doppioni, Cestino, salute dei dischi (anche USB, con smartmontools), monitor, controlli dei file, temporanei, programmi che bloccano un file, automazioni, programmi installati, browser, sincronizzazioni e backup. L'APK si scarica da questo sito e da GitHub.",
+   "Correzioni: winget che risponde «già aggiornato» non è più un errore; la disinstallazione di un programma ora si controlla davvero."
+  ],
+  "0.21.0": [
+   "Disco: la mappa ora è a cuscini come in WinDirStat, conta lo spazio che i file occupano davvero sul disco, conta una volta sola i file con più nomi e, su un disco intero, mostra lo spazio libero e quello non letto.",
+   "Salute dei dischi: senza i pulsanti di spunta che non servivano, l’usura resta vuota quando il disco non la dà e l’avviso dice che controlla tutti i dischi.",
+   "Annullare uno spostamento di una cartella e dei file dentro, fatti insieme, ora riesce in un colpo; due copie del programma non fanno più il giro delle scadenze nello stesso momento."
+  ],
   "0.20.0": [
    "Pianifica: sui doppioni esatti può agire da sola (Cestino, spostamento in una cartella o eliminazione definitiva), dopo la conferma che dai quando crei la pianificazione.",
    "Osserva: all’accensione chiede cosa fare dei file già presenti."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sincronizza",
+    [
+     "Tiene una cartella uguale a un'altra, in una sola direzione: dall'<strong>Origine</strong> alla <strong>Destinazione</strong>. Scegli le due cartelle, un nome e il <strong>Modo</strong>, poi <strong>Aggiungi la coppia</strong>: le coppie restano salvate e si rifanno quando vuoi.",
+     [
+      "<strong>Copia</strong> aggiunge i file nuovi e aggiorna quelli cambiati; quello che c'è solo nella destinazione resta;",
+      "<strong>Specchio</strong> toglie anche dalla destinazione i file che nell'origine non ci sono più: vanno nel Cestino del sistema."
+     ],
+     "<strong>Confronta</strong> mostra per ogni file cosa succederebbe: nuovo, cambiato, uguale, solo nella destinazione o in conflitto. Un conflitto è un file della destinazione più nuovo di quello dell'origine: per ognuno scegli se saltarlo, tenere tutti e due (la copia dell'origine va accanto, con un altro nome) o usare quello dell'origine (quello della destinazione va nel Cestino). Quelli senza scelta si saltano. <strong>Sincronizza</strong> chiede conferma con il riassunto.",
+     "Niente si sovrascrive senza ritorno: la versione vecchia di un file aggiornato va nel Cestino, e ogni copia passa da un file provvisorio che prende il nome vero solo a copia finita. Lo Specchio si ferma da solo, senza togliere niente, se l'origine è vuota (per esempio un disco staccato), se toglierebbe troppi file della destinazione senza un sì esplicito o se il Cestino non ha posto. File solo nel cloud e collegamenti si saltano e si contano.",
+     "Dalla riga di comando: <code>organizer sincronizza elenco</code> e <code>organizer sincronizza esegui</code> (senza <code>--si</code> mostra solo l'anteprima; i conflitti si saltano)."
+    ]
+   ],
+   [
+    "Backup",
+    [
+     "Copia una o più cartelle (<strong>Aggiungi l'origine</strong>) in una <strong>Destinazione</strong>, ogni volta in una versione nuova: una cartella con data e ora. Le versioni sono cartelle normali, che si aprono anche senza Master Organizer. Un file uguale a quello della versione prima non si ricopia: diventa un hard link e non occupa altro spazio. Se il disco della destinazione non li sa fare (FAT, exFAT, certe unità di rete) ogni versione è una copia piena, e la sezione lo dice prima.",
+     "<strong>Esegui ora</strong> fa una versione nuova; una versione interrotta non conta mai. Dopo la copia una verifica rilegge un campione dei file e lo confronta con le impronte prese dall'origine; <strong>Verifica completa</strong> li rilegge tutti. Il semaforo di ogni backup è verde se l'ultima versione ha meno di 2 giorni. <strong>Calcola lo spazio</strong> dice quanto occupano le versioni e quanto è libero nella destinazione.",
+     "<strong>Versioni da tenere</strong>: quante tenerne per giorni, settimane e mesi. Le altre non si cancellano: vanno nella cartella «_da_svuotare» del backup, mai nel Cestino del sistema, e <strong>Svuota…</strong> le cancella per sempre solo dopo una domanda. La versione più recente resta sempre, e si pota solo dopo un giro riuscito: una versione vuota o dimezzata (disco dell'origine staccato, cartella svuotata) non porta via quelle buone.",
+     "<strong>Ripristina…</strong> rimette una versione, o solo una sua sottocartella, sempre in una cartella nuova che scegli tu: gli originali non si toccano. <strong>Pianifica…</strong> fa girare il backup ogni giorno all'ora scelta, con la sezione Pianifica. Dalla riga di comando: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Pulizia",
     [
      "Trova file e cartelle da togliere. Tre modi:",
@@ -767,7 +822,7 @@
      ],
      "Per non riempire la memoria, di ogni cartella restano voci a sé solo i 24 file più grandi; gli altri diventano una voce sola, «N file più piccoli», in grigio. I pesi delle cartelle contano sempre tutto.",
      "Con la voce scelta: <strong>Apri la cartella</strong> la apre nel gestore dei file (per un file, la cartella che lo contiene); <strong>Manda al Cestino</strong> manda al Cestino il file o la cartella intera, dopo una domanda che dice quanto pesa, e si recupera dal Registro; <strong>Elimina per sempre</strong> vale solo per i file. La radice di un disco, la cartella utente e quelle del sistema (Windows, Programmi, /usr e simili) da qui non si cancellano. Dopo una cancellazione i pesi si aggiornano senza rileggere il disco.",
-     "Non si entra nei collegamenti e nelle giunzioni, che farebbero contare due volte lo stesso spazio; su Linux e sul Mac nemmeno negli altri dischi montati dentro la cartella. Le cartelle che non si possono leggere per i permessi si contano e si dicono alla fine."
+     "Il peso è lo spazio che il file occupa davvero sul disco (a blocchi, meno se è compresso), non la sua lunghezza: per questo può essere un po’ più grande della somma dei file. Un file con più nomi (collegamento fisico) si conta una volta sola. La mappa è a «cuscini»: ogni cartella annidata alza una cresta e la luce fa vedere i confini. Se analizzi un disco intero compaiono due blocchi in più: <strong>Spazio libero</strong> e <strong>Spazio occupato, non letto</strong> (file di sistema e cose che la lettura non vede); non si possono cancellare. Non si entra nei collegamenti e nelle giunzioni, che farebbero contare due volte lo stesso spazio; su Linux e sul Mac nemmeno negli altri dischi montati dentro la cartella. Le cartelle che non si possono leggere per i permessi si contano e si dicono alla fine."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Remoto e app Android",
+    [
+     "Con l'app Organizer per Android il telefono comanda Master Organizer su questo PC. Nella sezione <strong>Remoto</strong> scegli le <strong>Cartelle condivise con il telefono</strong> (il telefono vede solo quelle), la <strong>Strada</strong> e dopo quanti minuti si spegne da solo; poi <strong>Accendi</strong> e <strong>Abbina un telefono</strong>, e inquadra il QR con l'app. Il QR vale pochi minuti e per un solo telefono; un telefono abilitato si toglie con <strong>Revoca</strong>. Il Remoto resta spento finché non lo accendi.",
+     "Le strade:",
+     [
+      "<strong>rete di casa</strong>: il PC ascolta solo sugli indirizzi privati della rete locale;",
+      "<strong>Tailscale</strong>, se è installato: anche fuori casa, solo sulla rete privata di Tailscale;",
+      "<strong>relay</strong>: un relay che ospiti tu (il programma organizer-relay, nel codice sorgente). PC e telefono si collegano a lui in uscita e lui passa solo byte cifrati. Il progetto non ha un relay suo."
+     ],
+     "In <strong>Automatico</strong> si provano in quest'ordine. Mai porte aperte su internet, mai UPnP. Il canale è cifrato da capo a capo (Noise) con le chiavi scambiate dal QR: nemmeno il relay legge quello che passa. Il PC risponde solo a un elenco chiuso di richieste: niente terminale, niente desktop remoto, niente file fuori dalle cartelle condivise.",
+     "Dal telefono: cartelle e file (anche da e verso il PC, con l'impronta controllata a fine trasferimento), spazio, doppioni, Cestino con annulla, salute dei dischi (anche USB, con smartmontools), monitor, controlli dei file, temporanei, programmi che bloccano un file, automazioni (avvia, accendi, spegni), programmi installati (aggiorna e disinstalla solo quelli che si tolgono senza finestre sul PC), browser, sincronizzazioni e backup già creati sul PC. I file tolti dalle cartelle condivise vanno nel Cestino del PC; «_da_svuotare» dei backup non si svuota dal telefono.",
+     "L'app chiede Android 8 o successivo. È un APK firmato che si scarica da questo sito (pagina dei download, con l'impronta del certificato) o da GitHub; non c'è nel Play Store. Ha numeri di versione suoi. Dalla riga di comando del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Salute dei dischi",
     [
      "<strong>Controllo veloce</strong> chiede ai dischi se stanno bene. <strong>Controllo completo</strong> aggiunge temperatura, usura, ore ed errori, e per questo il sistema chiede il permesso dell'amministratore. Se un disco è in pericolo copia subito altrove i file importanti.",
@@ -1002,6 +1072,15 @@
     "Temporanei e cache",
     [
      "<strong>Avvia ricerca</strong> pesa i file temporanei, le cache dei browser e quelle del sistema, e per ognuna dice cosa succede a toglierla. <strong>Pulisci gli spuntati</strong> le cancella per sempre, senza passare dal Cestino. I file recenti e quelli in uso restano; documenti, password, cronologia e preferiti non si toccano."
+    ]
+   ],
+   [
+    "Browser",
+    [
+     "Trova i profili di Chrome, Edge, Brave, Opera, Vivaldi e Firefox e, per ognuno, quanto occupano cache, cookie, cronologia, segnalibri ed estensioni: premi <strong>Avvia ricerca</strong>. Di cookie, password, cronologia e sessioni si guarda solo quanto pesano: non si aprono mai e non si toccano.",
+     "<strong>Pulisci la cache degli spuntati</strong> toglie solo i file delle cartelle di cache, che il browser rifà da solo: per sempre, senza passare dal Cestino. Con il browser aperto si libera meno (su Linux e sul Mac il suo profilo si salta del tutto): chiudilo prima. Per cookie e cronologia, <strong>Apri impostazioni dati</strong> apre la pagina del browser stesso che li cancella.",
+     "Scegli un profilo con un clic sulla riga: <strong>Esporta segnalibri</strong> li scrive in un file HTML in una cartella nuova, da importare in qualunque browser; <strong>Estensioni</strong> mostra l'elenco, in sola lettura. I segnalibri di Firefox si esportano da Firefox stesso (Segnalibri, Gestisci segnalibri, Esporta in HTML).",
+     "<strong>Copia cifrata dei segnalibri</strong> salva segnalibri, elenco delle estensioni e poche impostazioni innocue in un file .orgsegnalibri chiuso con una password di almeno 10 caratteri (Argon2id e XChaCha20-Poly1305). Mai password, cookie o cronologia. La password non si salva: se la dimentichi nessuno può riaprire il file. <strong>Apri una copia cifrata</strong> scrive in una cartella nuova il file HTML da importare nel browser e un leggimi.txt; Organizer non scrive mai dentro i profili. Dalla riga di comando: <code>organizer browser elenco</code>."
     ]
    ],
    [

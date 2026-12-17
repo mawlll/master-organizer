@@ -65,6 +65,9 @@ pub struct Job {
     /// cosa fare dei doppioni trovati; senza, solo anteprima
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub azione: Option<Azione>,
+    /// spenta: resta nell'elenco ma il sistema non la lancia (si riaccende con [`accendi`])
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spenta: bool,
 }
 
 /// L'azione automatica sui doppioni esatti: di ogni gruppo resta sempre il file piu' vecchio.
@@ -74,6 +77,27 @@ pub enum Azione {
     Cestino,
     Elimina,
     Sposta { cartella: String },
+    /// un backup salvato (`organizer backup esegui <id>`): scrive solo una versione nuova nella
+    /// sua destinazione, le versioni in piu' vanno nel Cestino
+    Backup { id: String },
+}
+
+/// Il comando di un backup pianificato.
+pub fn comando_backup(id: &str) -> Vec<String> {
+    vec!["backup".to_string(), "esegui".to_string(), id.to_string()]
+}
+
+/// Controlla comando e azione insieme: il backup ha il suo comando (non di sola lettura), tutto
+/// il resto passa dai controlli dei comandi di sola lettura.
+pub fn controlla_job<S: AsRef<str>>(cmd: &[S], azione: Option<&Azione>) -> Esito<()> {
+    if let Some(a @ Azione::Backup { .. }) = azione {
+        return controlla_azione(cmd, a);
+    }
+    controlla_comando(cmd)?;
+    if let Some(a) = azione {
+        controlla_azione(cmd, a)?;
+    }
+    Ok(())
 }
 
 /// Le cartelle di sistema: niente azioni ne' dentro ne' sopra di loro.
@@ -138,6 +162,17 @@ fn adatta(cartella: &Path) -> bool {
 /// Errore se l'azione non si puo' fare con questo comando e queste cartelle.
 pub fn controlla_azione<S: AsRef<str>>(cmd: &[S], azione: &Azione) -> Esito<()> {
     let pezzi: Vec<&str> = cmd.iter().map(AsRef::as_ref).collect();
+    if let Azione::Backup { id } = azione {
+        let buono = !id.is_empty() && id.len() <= 32 && id.chars().all(|c| c.is_ascii_hexdigit());
+        if !buono || pezzi != comando_backup(id) {
+            return Err(Errore::valore(t("comando del backup non valido")));
+        }
+        #[cfg(feature = "backup")]
+        if crate::backup::trova(id).is_none() {
+            return Err(Errore::valore(tf("Nessun backup con questo id: {0}", &[id])));
+        }
+        return Ok(());
+    }
     let ["duplicati", "contenuto", cartella] = pezzi.as_slice() else {
         return Err(Errore::valore(t("l'azione automatica vale solo per i doppioni per contenuto")));
     };
@@ -180,6 +215,8 @@ fn agisci(cmd: &[String], azione: &Azione) -> Esito<(Value, i32)> {
         Azione::Sposta { cartella } => {
             ("sposta", duplicati::sposta_doppi(&gruppi, Path::new(cartella), None, None))
         }
+        // il backup gira dalla riga di comando (vedi `giro`): qui non arriva mai
+        Azione::Backup { .. } => return Err(Errore::valore(t("comando del backup non valido"))),
     };
     // solo i file tolti davvero, e una riga ciascuno nel diario (in sola aggiunta)
     let tolti: Vec<(PathBuf, &Gruppo)> = gruppi
@@ -525,17 +562,14 @@ pub fn aggiungi<S: AsRef<str>>(nome: &str, ora: &str, cmd: &[S]) -> Esito<Job> {
 
 /// Come [`aggiungi`], con un'azione sui doppioni (solo dalla finestra, dopo la conferma).
 pub fn aggiungi_con<S: AsRef<str>>(nome: &str, ora: &str, cmd: &[S], azione: Option<Azione>) -> Esito<Job> {
-    controlla_comando(cmd)?;
-    if let Some(a) = &azione {
-        controlla_azione(cmd, a)?;
-    }
+    controlla_job(cmd, azione.as_ref())?;
     if !ora_buona(ora) {
         return Err(Errore::valore(t("l'ora è nella forma HH:MM (24 ore)")));
     }
     let cmd: Vec<String> = cmd.iter().map(|s| s.as_ref().to_string()).collect();
     let nome = if nome.is_empty() { cmd.join(" ") } else { nome.to_string() };
     let nome: String = nome.chars().take(80).collect::<String>().trim().to_string();
-    let job = Job { id: nuovo_id(), nome, ora: ora.to_string(), comando: cmd, azione };
+    let job = Job { id: nuovo_id(), nome, ora: ora.to_string(), comando: cmd, azione, spenta: false };
     sistema_crea(&job)?; // prima il sistema: se fallisce, niente a meta'
     let mut jobs = carica();
     jobs.push(job.clone());
@@ -553,6 +587,38 @@ pub fn togli(job_id: &str) -> Esito<bool> {
     salva(&resto)?;
     let _ = fs::remove_file(anteprime().join(format!("{job_id}.json")));
     Ok(resto.len() != jobs.len())
+}
+
+/// Accende o spegne una pianificazione: spenta resta nell'elenco, ma il sistema non la lancia piu'.
+/// Il comando salvato si ricontrolla prima di ridarlo al sistema. `Ok(false)` se non c'e'.
+pub fn accendi(job_id: &str, accesa: bool) -> Esito<bool> {
+    accendi_se(job_id, accesa, &|_| Ok(()))
+}
+
+/// Come [`accendi`], ma per accendere il job riletto dal disco deve passare anche `ammesso`
+/// (spegnere si puo' sempre).
+pub fn accendi_se(job_id: &str, accesa: bool, ammesso: &dyn Fn(&Job) -> Esito<()>) -> Esito<bool> {
+    if !id_buono(job_id) {
+        return Err(Errore::valore(t("identificativo non valido")));
+    }
+    let mut jobs = carica();
+    let Some(job) = jobs.iter_mut().find(|j| j.id == job_id) else { return Ok(false) };
+    if accesa {
+        ammesso(job)?;
+    }
+    if job.spenta == !accesa {
+        return Ok(true);
+    }
+    if accesa {
+        controlla_job(&job.comando, job.azione.as_ref())?;
+        job.spenta = false;
+        sistema_crea(job)?; // prima il sistema: se fallisce, resta spenta
+    } else {
+        sistema_togli(job_id);
+        job.spenta = true;
+    }
+    salva(&jobs)?;
+    Ok(true)
 }
 
 fn anteprime() -> PathBuf {
@@ -588,11 +654,20 @@ fn coda(testo: &str, n: usize) -> String {
 
 /// Esegue UNA volta il comando salvato, solo in anteprima, e ne salva il risultato.
 pub fn giro(job_id: &str, esegui: &EseguiCli) -> Esito<Map<String, Value>> {
+    giro_se(job_id, esegui, &|_| Ok(()))
+}
+
+/// Come [`giro`], ma il job riletto dal disco deve passare anche `ammesso` (il Remoto rifiuta qui,
+/// sulla stessa lettura che poi gira, quelli che eliminano per sempre).
+pub fn giro_se(job_id: &str, esegui: &EseguiCli, ammesso: &dyn Fn(&Job) -> Esito<()>) -> Esito<Map<String, Value>> {
     let Some(job) = carica().into_iter().find(|j| j.id == job_id) else {
         return Err(Errore::valore(tf("pianificazione sconosciuta: {0}", &[&job_id])));
     };
-    controlla_comando(&job.comando)?; // riletto dal disco: ricontrollato
-    let (risultato, codice, err) = if let Some(azione) = &job.azione {
+    ammesso(&job)?;
+    controlla_job(&job.comando, job.azione.as_ref())?; // riletto dal disco: ricontrollato
+    // il backup gira come un comando qualsiasi (la sua uscita JSON e' il risultato)
+    let sui_doppioni = job.azione.as_ref().filter(|a| !matches!(a, Azione::Backup { .. }));
+    let (risultato, codice, err) = if let Some(azione) = sui_doppioni {
         // un rifiuto (cartella sparita, non piu' adatta) si scrive: se no resta l'ultimo successo
         match agisci(&job.comando, azione) {
             Ok((risultato, codice)) => (risultato, codice, String::new()),
@@ -601,6 +676,7 @@ pub fn giro(job_id: &str, esegui: &EseguiCli) -> Esito<Map<String, Value>> {
                     Azione::Cestino => "cestino",
                     Azione::Elimina => "elimina",
                     Azione::Sposta { .. } => "sposta",
+                    Azione::Backup { .. } => "backup",
                 };
                 let testo = e.to_string();
                 (json!({"azione": tipo, "fatti": 0, "errori": [testo.clone()]}), 1, testo)

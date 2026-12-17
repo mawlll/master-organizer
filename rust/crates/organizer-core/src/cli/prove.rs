@@ -405,3 +405,219 @@ fn rapporto_scadenze_e_dischi() {
     assert_eq!(codice, 1);
     assert!(out.contains("Finto"), "{out}");
 }
+
+#[cfg(feature = "sincronizza")]
+#[test]
+fn sincronizza_elenco_confronta_ed_esegui() {
+    use crate::sincronizza::{self as sinc, Coppia, Modo};
+    let p = Prova::nuova();
+    p.innesta("browser.radici", Vec::<crate::browser::Radice>::new());
+    let (o, d) = (p.d.join("O"), p.d.join("D"));
+    p.file("O/nuovo [1].txt", "nuovo");
+    let extra = p.file("D/extra.txt", "solo qui");
+    let (codice, out, _) = esegui(&["sincronizza", "elenco"]);
+    assert_eq!(codice, 0);
+    assert!(out.contains(&t("Nessuna coppia salvata.")), "{out}");
+    // senza coppia salvata: --da / --a
+    let (codice, out, err) = esegui(&["sincronizza", "confronta", "--da", &s(&o), "--a", &s(&d), "--json"]);
+    assert_eq!(codice, 0, "{out}{err}");
+    let j = json_di(&out);
+    let voci = j["piano"]["voci"].as_array().unwrap();
+    assert_eq!(voci.len(), 2);
+    assert!(voci.iter().any(|v| v["categoria"] == "nuovo" && v["rel"] == "nuovo [1].txt"));
+    assert!(voci.iter().any(|v| v["categoria"] == "solo_destinazione"));
+    let k = sinc::metti(Coppia::nuova("cli", &o, &d, Modo::Copia)).unwrap();
+    let (_, out, _) = esegui(&["--json", "sincronizza", "elenco"]);
+    assert_eq!(json_di(&out)["coppie"][0]["id"], k.id.as_str());
+    let (codice, _, err) = esegui(&["sincronizza", "esegui", "inventato", "--si"]);
+    assert_eq!(codice, 2, "{err}");
+    // senza --si: solo anteprima
+    let (codice, out, _) = esegui(&["sincronizza", "esegui", &k.id, "--specchio"]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(out.contains("--si") && !d.join("nuovo [1].txt").exists() && extra.exists(), "{out}");
+    // l'unico file della destinazione andrebbe via: senza --consenti-molte-rimozioni no
+    let (codice, out, err) = esegui(&["sincronizza", "esegui", &k.id, "--specchio", "--si"]);
+    assert_ne!(codice, 0, "{out}{err}");
+    assert!(out.contains("--consenti-molte-rimozioni") && extra.exists() && !d.join("nuovo [1].txt").exists(), "{out}");
+    let (codice, out, _) = esegui(&["sincronizza", "esegui", &k.id, "--specchio", "--si", "--consenti-molte-rimozioni"]);
+    assert_eq!(codice, 0, "{out}");
+    assert_eq!(fs::read_to_string(d.join("nuovo [1].txt")).unwrap(), "nuovo");
+    assert!(!extra.exists() && p.cestino.join("extra.txt").is_file());
+    // la coppia salvata resta in modo Copia: --specchio vale per quella volta
+    assert_eq!(sinc::trova(&k.id).unwrap().modo, Modo::Copia);
+}
+
+/// `backup svuota`: senza --si dice solo cosa c'e', con --si cancella `_da_svuotare`.
+#[cfg(feature = "backup")]
+#[test]
+fn backup_svuota_solo_col_si() {
+    use crate::backup::{self, Conserva, Processo};
+    let p = Prova::nuova();
+    p.innesta("browser.radici", Vec::<crate::browser::Radice>::new());
+    p.file("O/a.txt", "alfa");
+    fs::create_dir_all(p.d.join("D")).unwrap();
+    let mut k = Processo::nuovo("cli", &[p.d.join("O")], &p.d.join("D"));
+    k.conserva = Conserva { giornaliere: 1, settimanali: 0, mensili: 0 };
+    let k = backup::metti(k).unwrap();
+    backup::esegui(&k, backup::Opzioni::default(), None, None).unwrap();
+    backup::esegui(&k, backup::Opzioni::default(), None, None).unwrap();
+    assert_eq!(backup::da_svuotare(&k).versioni.len(), 1);
+    let (codice, out, _) = esegui(&["backup", "svuota", &k.id]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(out.contains("--si") && backup::da_svuotare(&k).versioni.len() == 1, "{out}");
+    let (codice, out, _) = esegui(&["backup", "svuota", &k.id, "--si"]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(backup::da_svuotare(&k).versioni.is_empty() && backup::versioni(&k).len() == 1);
+}
+
+#[cfg(feature = "backup")]
+#[test]
+fn backup_elenco_esegui_versioni_ripristina_stato() {
+    use crate::backup::{self, Processo};
+    let p = Prova::nuova();
+    p.innesta("browser.radici", Vec::<crate::browser::Radice>::new());
+    p.file("O/a [1].txt", "alfa");
+    fs::create_dir_all(p.d.join("D")).unwrap();
+    let (codice, out, _) = esegui(&["backup", "elenco"]);
+    assert_eq!(codice, 0);
+    assert!(out.contains(&t("Nessun backup salvato.")), "{out}");
+    let k = backup::metti(Processo::nuovo("cli", &[p.d.join("O")], &p.d.join("D"))).unwrap();
+    let (_, out, _) = esegui(&["--json", "backup", "elenco"]);
+    assert_eq!(json_di(&out)["backup"][0]["id"], k.id.as_str());
+    let (codice, _, err) = esegui(&["backup", "esegui", "inventato"]);
+    assert_eq!(codice, 2, "{err}");
+    let (codice, out, err) = esegui(&["--json", "backup", "esegui", &k.id, "--verifica-completa"]);
+    assert_eq!(codice, 0, "{out}{err}");
+    let j = json_di(&out);
+    assert_eq!(j["rapporto"]["copiati"], 1);
+    assert_eq!(j["rapporto"]["verifica"]["completa"], true);
+    let versione = j["rapporto"]["versione"].as_str().unwrap().to_string();
+    let (codice, out, _) = esegui(&["backup", "versioni", &k.id]);
+    assert_eq!(codice, 0);
+    assert!(out.contains(&versione), "{out}");
+    // ripristino: senza --si solo anteprima; una cartella non vuota e' rifiutata
+    let dove = p.t.join("rimessi");
+    let (codice, out, _) = esegui(&["backup", "ripristina", &k.id, &versione, "--in", &s(&dove)]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(out.contains("--si") && !dove.exists(), "{out}");
+    let (codice, out, _) = esegui(&["backup", "ripristina", &k.id, &versione, "--in", &s(&dove), "--si"]);
+    assert_eq!(codice, 0, "{out}");
+    assert_eq!(fs::read_to_string(dove.join("O/a [1].txt")).unwrap(), "alfa");
+    let (codice, _, err) = esegui(&["backup", "ripristina", &k.id, &versione, "--in", &s(&dove), "--si"]);
+    assert_eq!(codice, 2, "{err}");
+    let (codice, out, _) = esegui(&["--json", "backup", "stato"]);
+    assert_eq!(codice, 0);
+    let j = json_di(&out);
+    assert_eq!(j["stato"][0]["versioni"], 1);
+    assert_eq!(j["stato"][0]["ultimo"]["fine"], "riuscito");
+}
+
+#[test]
+fn browser_elenco_pulizia_con_si_e_segnalibri() {
+    use crate::browser::Radice;
+    let p = Prova::nuova();
+    let ud = p.d.join("ud");
+    p.file("ud/Default/Preferences", "{}");
+    let cache = p.file("ud/Default/Cache/Cache_Data/f", "1234567890");
+    let cookie = p.file("ud/Default/Cookies", "segreto");
+    p.file("ud/Default/Bookmarks", r#"{"roots":{"bookmark_bar":{"type":"folder","children":[{"type":"url","name":"A","url":"https://a.example/"}]}}}"#);
+    let radice = Radice { browser: "Chrome".into(), tipo: "chrome".into(), chiave: "chrome".into(), dati: ud, ..Radice::default() };
+    p.innesta("browser.radici", vec![radice]);
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
+    let (codice, out, _) = esegui(&["browser", "elenco", "--json"]);
+    assert_eq!(codice, 0, "{out}");
+    let d = json_di(&out);
+    assert_eq!(d["profili"][0]["id"], "chrome/Default");
+    assert_eq!(d["profili"][0]["cache"], 10);
+    // senza --si solo anteprima
+    let (codice, out, _) = esegui(&["browser", "pulisci-cache", "--profilo", "chrome/Default"]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(out.contains("--si") && cache.is_file(), "{out}");
+    let (codice, _, err) = esegui(&["browser", "pulisci-cache", "--profilo", "inventato", "--si"]);
+    assert_eq!(codice, 2, "{err}");
+    let (codice, out, _) = esegui(&["browser", "pulisci-cache", "--profilo", "chrome/Default", "--si"]);
+    assert_eq!(codice, 0, "{out}");
+    assert!(!cache.exists() && cookie.is_file());
+    let dest = p.t.join("esportati");
+    fs::create_dir_all(&dest).unwrap();
+    let (codice, out, err) = esegui(&["--json", "browser", "segnalibri", "--profilo", "chrome/Default", "--in", &s(&dest)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    let d = json_di(&out);
+    assert_eq!((d["segnalibri"].as_u64(), d["persi"].as_u64()), (Some(1), Some(0)));
+    assert!(Path::new(d["file"].as_str().unwrap()).is_file());
+}
+
+/// Il gestore di Ctrl+C rimette il modo della console salvato da `senza_eco` e lo dimentica.
+#[cfg(all(feature = "browser", windows))]
+#[test]
+fn eco_della_console_rimessa_dal_gestore_di_ctrl_c() {
+    use windows_sys::Win32::System::Console::{GetConsoleMode, GetStdHandle, STD_INPUT_HANDLE};
+    let mut modo = 0;
+    // SAFETY: legge il modo attuale (se l'ingresso e' una console) in una variabile locale.
+    unsafe {
+        GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), &mut modo);
+    }
+    // lo stesso modo di adesso: rimetterlo non cambia la console di chi lancia i collaudi
+    *eco_di_prima() = Some(modo);
+    rimetti_eco();
+    assert!(eco_di_prima().is_none());
+    rimetti_eco(); // la seconda volta niente
+}
+
+#[test]
+fn browser_copia_cifrata_e_apertura_con_la_password_fuori_dalla_riga_di_comando() {
+    use crate::browser::Radice;
+    use crate::browser::copia::Costo;
+    let p = Prova::nuova();
+    let ud = p.d.join("ud");
+    p.file("ud/Default/Preferences", r#"{"homepage":"https://casa.example/"}"#);
+    p.file("ud/Default/Cookies", "SENTINELLA_COOKIE");
+    p.file("ud/Default/Bookmarks", r#"{"roots":{"bookmark_bar":{"type":"folder","children":[{"type":"url","name":"A","url":"https://a.example/"}]}}}"#);
+    let radice = Radice { browser: "Chrome".into(), tipo: "chrome".into(), chiave: "chrome".into(), dati: ud.clone(), ..Radice::default() };
+    p.innesta("browser.radici", vec![radice]);
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
+    p.innesta("browser.costo", Costo { memoria_kib: 64, passi: 1, fili: 1 });
+    let dest = p.t.join("copie");
+    fs::create_dir_all(&dest).unwrap();
+    // profilo, cartella e file si controllano prima di chiedere la password (qui non c'e')
+    p.ambiente("ORGANIZER_PASSWORD", None);
+    let (codice, _, err) = esegui(&["browser", "copia-cifrata", "--profilo", "inventato", "--in", &s(&dest)]);
+    assert_eq!(codice, 2, "{err}");
+    assert!(err.contains("inventato") && !err.contains(&t("Scrivi la password.")), "{err}");
+    let (codice, _, err) = esegui(&["browser", "copia-cifrata", "--profilo", "chrome/Default", "--in", &s(&ud.join("Default"))]);
+    assert_eq!(codice, 2, "{err}");
+    assert!(!err.contains(&t("Scrivi la password.")), "{err}");
+    let (codice, _, err) = esegui(&["browser", "apri-copia", &s(&p.t.join("non_c_e.orgsegnalibri")), "--in", &s(&dest)]);
+    assert_ne!(codice, 0, "{err}");
+    assert!(!err.contains(&t("Scrivi la password.")), "{err}");
+    // password corta: rifiutata, niente scritto
+    p.ambiente("ORGANIZER_PASSWORD", Some("corta"));
+    let (codice, _, err) = esegui(&["browser", "copia-cifrata", "--profilo", "chrome/Default", "--in", &s(&dest)]);
+    assert_eq!(codice, 2, "{err}");
+    assert_eq!(fs::read_dir(&dest).unwrap().count(), 0);
+    p.ambiente("ORGANIZER_PASSWORD", Some("una password lunga"));
+    let (codice, out, err) = esegui(&["--json", "browser", "copia-cifrata", "--profilo", "chrome/Default", "--in", &s(&dest)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    assert!(!out.contains("una password lunga") && !err.contains("una password lunga"));
+    let d = json_di(&out);
+    let file = d["file"].as_str().unwrap().to_string();
+    assert_eq!(d["segnalibri"], 1);
+    // nella cartella del profilo: no
+    let (codice, _, _) = esegui(&["browser", "apri-copia", &file, "--in", &s(&ud.join("Default"))]);
+    assert_eq!(codice, 2);
+    let fuori = p.t.join("aperte");
+    fs::create_dir_all(&fuori).unwrap();
+    p.ambiente("ORGANIZER_PASSWORD", Some("una password sbagliata"));
+    let (codice, _, err) = esegui(&["browser", "apri-copia", &file, "--in", &s(&fuori)]);
+    assert_eq!(codice, 2, "{err}");
+    assert_eq!(fs::read_dir(&fuori).unwrap().count(), 0);
+    p.ambiente("ORGANIZER_PASSWORD", Some("una password lunga"));
+    let (codice, out, err) = esegui(&["--json", "browser", "apri-copia", &file, "--in", &s(&fuori)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    let nuova = PathBuf::from(json_di(&out)["cartella"].as_str().unwrap());
+    let leggimi = fs::read_to_string(nuova.join("leggimi.txt")).unwrap();
+    assert!(leggimi.contains("https://casa.example/") && !leggimi.contains("SENTINELLA"));
+    // la password non e' un argomento della riga di comando
+    let (codice, _, _) = esegui(&["browser", "apri-copia", &file, "--in", &s(&fuori), "--password", "una password lunga"]);
+    assert_eq!(codice, 2);
+}

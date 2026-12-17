@@ -9,7 +9,9 @@
 pub mod analisi;
 pub mod archivi;
 pub mod avvio_programmi;
+pub mod backup;
 pub mod bloccati;
+pub mod browser;
 pub mod confronto;
 pub mod disco;
 pub mod duplicati;
@@ -33,6 +35,7 @@ pub mod protetta;
 pub mod pulizia;
 pub mod rapporto;
 pub mod registro;
+pub mod remoto;
 pub mod monitor;
 pub mod rete;
 pub mod rinomina;
@@ -40,6 +43,7 @@ pub mod salute;
 pub mod scadenze;
 pub mod scheda_pc;
 pub mod segnaposto;
+pub mod sincronizza;
 pub mod spazio;
 pub mod sposta;
 pub mod uguali;
@@ -79,6 +83,8 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Rinomina", "Rinomina"),
         ("Duplicati", "Duplicati"),
         ("Sposta e smista", "Sposta"),
+        ("Sincronizza", "Sincronizza"),
+        ("Backup", "Backup"),
         ("Pulizia", "Pulizia"),
         ("Integrità", "Integrita"),
         ("Impronte", "Impronte"),
@@ -104,10 +110,12 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
         ("Rete", "Rete"),
+        ("Remoto", "Remoto"),
         ("Monitor hardware", "Monitor"),
         ("Salute dei dischi", "Salute"),
         ("Programmi all'avvio", "AvvioProgrammi"),
         ("Temporanei e cache", "Temporanei"),
+        ("Browser", "Browser"),
         ("File bloccati", "Bloccati"),
         ("Trasloco PC", "Trasloco"),
         ("Sposta programmi", "SpostaProgrammi"),
@@ -137,6 +145,8 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Impronte" => Box::new(impronte::Impronte::default()),
         "Archivi" => Box::new(archivi::Archivi::default()),
         "Sposta" => Box::new(sposta::Sposta::default()),
+        "Sincronizza" => Box::new(sincronizza::Sincronizza::default()),
+        "Backup" => Box::new(backup::Backup::default()),
         "Pulizia" => Box::new(pulizia::Pulizia::default()),
         "Immagini" => Box::new(immagini::Immagini::default()),
         "Nomi" => Box::new(nomi::Nomi::default()),
@@ -155,10 +165,12 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
         "Rete" => Box::new(rete::Rete::default()),
+        "Remoto" => Box::new(remoto::Remoto::default()),
         "Monitor" => Box::new(monitor::Monitor::default()),
         "Salute" => Box::new(salute::Salute::default()),
         "AvvioProgrammi" => Box::new(avvio_programmi::AvvioProgrammi::default()),
         "Temporanei" => Box::new(temporanei::Temporanei::default()),
+        "Browser" => Box::new(browser::Browser::default()),
         "Bloccati" => Box::new(bloccati::Bloccati::default()),
         "Trasloco" => Box::new(trasloco::Trasloco::default()),
         "SpostaProgrammi" => Box::new(sposta_programmi::SpostaProgrammi::default()),

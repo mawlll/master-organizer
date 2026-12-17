@@ -12,6 +12,9 @@
   "intro": "Master Organizer odjednom instalira programe koje uvijek koristite, a u jednom prozoru okuplja alate za preimenovanje, traženje duplikata, razvrstavanje i čišćenje vaših mapa.",
   "scarica": "Preuzmi Master Organizer {v}",
   "nota": "Windows 10 i 11, 64-bitni · {p} · jedna datoteka, bez instalacije",
+  "nota_linux": "64-bitni Linux · {p} · AppImage, jedna datoteka",
+  "nota_mac": "macOS 12 ili noviji · Apple Silicon i Intel",
+  "anche": "Također za",
   "fin_titolo": "Preimenuj",
   "fin_schede": [
    "Programi",
@@ -43,6 +46,14 @@
    [
     "Premještanje i razvrstavanje",
     "Skupi sve PDF-ove (ili epub, ili arhive) razasute po podmapama i razvrsta ih u mape od A do Ž, prema vrsti datoteke ili prema datumu snimanja fotografije."
+   ],
+   [
+    "Sinkronizacija",
+    "Održava mapu jednakom drugoj u jednom smjeru, u načinima Kopiranje i Zrcalo, s pregledom i sukobima o kojima odlučujete vi. Stare verzije i uklonjene datoteke idu u Koš za smeće."
+   ],
+   [
+    "Sigurnosna kopija s verzijama",
+    "Datirane verzije više mapa: jednake datoteke ne zauzimaju dodatni prostor, provjera kontrolnim zbrojevima, verzije po danu, tjednu i mjesecu, vraćanje u novu mapu."
    ],
    [
     "Čišćenje",
@@ -121,6 +132,10 @@
     "Koliko trenutno preuzimaš i šalješ, s grafikonom. Mrežne kartice, usmjerivač, DNS, povezani programi i test brzine."
    ],
    [
+    "Udaljeni pristup i aplikacija za Android",
+    "Telefon upravlja programom Master Organizer na računalu: datoteke, prostor, duplikati, diskovi, automatizacije, sigurnosne kopije. Šifrirani kanal, uparivanje QR kodom, nikakvi priključci otvoreni prema internetu."
+   ],
+   [
     "Zdravlje diskova",
     "Temperatura, istrošenost, sati rada i pogreške svakog diska, s ocjenom jednostavnim riječima prije nego se pokvari."
    ],
@@ -131,6 +146,10 @@
    [
     "Privremene datoteke i predmemorija",
     "Koliko prostora zauzimaju privremene datoteke i predmemorija preglednika te čišćenje onih koje odabereš."
+   ],
+   [
+    "Preglednici",
+    "Koliko prostora zauzimaju profili Chrome, Edge, Brave, Opera, Vivaldi i Firefox, čišćenje samo predmemorije, oznake u HTML ili u šifriranu kopiju. Lozinke i kolačići se ne diraju."
    ],
    [
     "Programi pri pokretanju",
@@ -187,10 +206,6 @@
   "sezioni": "Odjeljci stranice",
   "d_h2": "Preuzimanje",
   "d_sotto": "Za Windows postoje dva oblika: prijenosni, samo datoteka .exe koja se otvara čak i s USB stika, ili instalacijski program.",
-  "d_per": {
-   "exe": "Prijenosna verzija: samo datoteka .exe, ništa se ne instalira.",
-   "setup": "Instalacijski program: izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava."
-  },
   "d_col": [
    "Verzija",
    "Datum",
@@ -207,6 +222,18 @@
    "Veličina",
    "SHA-256"
   ],
+  "m_sotto": "Isti prozor na Macu. Kartica Programi instalira pomoću Homebrewa.",
+  "m_per": {
+   "arm": "Mac s Appleovim čipom (M1 i noviji)",
+   "intel": "Mac s Intelovim procesorom"
+  },
+  "m_req": "Potreban je macOS 12 Monterey ili noviji. Otvorite datoteku .dmg i povucite Master Organizer u mapu Aplikacije.",
+  "m_avv_t": "Pri prvom pokretanju macOS može javiti da ne može provjeriti razvojnog programera.",
+  "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.",
+  "d_per": {
+   "exe": "Prijenosna verzija: samo datoteka .exe, ništa se ne instalira.",
+   "setup": "Instalacijski program: izbornik Start, uklanja se u aplikacijama sustava Windows, bez administratorskih prava."
+  },
   "l_per": {
    "appimage": "AppImage: gotovo svaka distribucija, i starija",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Podaci kartice Mediji: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Ovaj proizvod koristi TMDB API, ali ga TMDB nije odobrio niti certificirao."
   ],
   "l_vecchia": "Linux je trenutno na verziji {v}: kartica Mediji slijedi.",
-  "nota_linux": "64-bitni Linux · {p} · AppImage, jedna datoteka",
-  "nota_mac": "macOS 12 ili noviji · Apple Silicon i Intel",
-  "anche": "Također za",
-  "m_sotto": "Isti prozor na Macu. Kartica Programi instalira pomoću Homebrewa.",
-  "m_per": {
-   "arm": "Mac s Appleovim čipom (M1 i noviji)",
-   "intel": "Mac s Intelovim procesorom"
-  },
-  "m_req": "Potreban je macOS 12 Monterey ili noviji. Otvorite datoteku .dmg i povucite Master Organizer u mapu Aplikacije.",
-  "m_avv_t": "Pri prvom pokretanju macOS može javiti da ne može provjeriti razvojnog programera.",
-  "m_avv": "To se događa s aplikacijama koje Apple nije potpisao. Provjerite da SHA-256 otisak odgovara gornjem (u Terminalu: <code>shasum -a 256 {f}</code>), zatim otvorite Postavke sustava, Privatnost i sigurnost, i odaberite „Ipak otvori”.",
   "d_github": "Ili: preuzmite s GitHuba",
   "d_conto": "preuzimanja ukupno, sve verzije (brojimo samo broj, ništa o tome tko preuzima)",
   "cap": [
@@ -259,7 +275,7 @@
    "Što radi svaki odjeljak: preimenovanje, duplikati, čišćenje, mediji i više.",
    "Pravila koja štite vaše datoteke.",
    "Pravi prozor u svim izgledima.",
-   "Windows, Linux i macOS: odaberite datoteku.",
+   "Windows, Linux, macOS i Android: odaberite svoju datoteku.",
    "Kako pripremiti tek instalirano računalo.",
    "Što se mijenja u svakoj verziji.",
    "Javni kod i licencija.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer je besplatan i bez oglasa. Ako vam koristi, možete ga podržati donacijom u kriptovaluti.",
   "don_avv": "Šaljite samo navedenu valutu, navedenom mrežom: pogrešna uplata je izgubljena. Provjerite adresu prije potvrde.",
   "don_copia": "Kopiraj",
-  "don_copiato": "Kopirano"
+  "don_copiato": "Kopirano",
+  "a_sotto": "Aplikacija za telefon koja upravlja programom Master Organizer na računalu. Ima vlastite brojeve verzija, različite od programa.",
+  "a_per": "Potpisani APK, za Android 8 ili noviji.",
+  "a_req": "APK se preuzima samo s ove stranice i s GitHub: nije u Play Store. Kad otvorite datoteku, Android traži dopuštenje za instalacije iz nepoznatih izvora za aplikaciju kojom je otvarate (preglednik ili upravitelj datoteka): dopustite ga za ovu instalaciju. Zatim u programu Master Organizer na računalu uključite <strong>Udaljeni pristup</strong> i aplikacijom skenirajte QR kod.",
+  "a_avv_t": "Prije instalacije provjerite potpis.",
+  "a_avv": "SHA-256 otisak certifikata kojim je APK potpisan je <code class=\"impronta\">{c}</code>. Alatima za Android: <code>apksigner verify --print-certs {f}</code>. Ažuriranja aplikacije uvijek imaju isti certifikat: Android odbija preko nje instalirati APK koji je potpisao netko drugi."
  },
  "novita": {
+  "0.22.0": [
+   "Preglednici: profili Chrome, Edge, Brave, Opera, Vivaldi i Firefox s prostorom koji zauzimaju; čišćenje samo predmemorije (kolačići, lozinke i povijest nikad se ne čitaju niti diraju); izvoz oznaka u HTML ili u kopiju šifriranu lozinkom; popis proširenja.",
+   "Sinkronizacija: parovi mapa održavani jednakima u jednom smjeru, u načinima Kopiranje i Zrcalo, s pregledom i izborom kod sukoba. Ništa se ne prepisuje bez puta natrag: stare verzije i uklonjene datoteke idu u Koš za smeće. Zrcalo se zaustavlja ako je izvor prazan, ako bi uklonilo previše datoteka ili ako Koš za smeće nije dovoljno velik.",
+   "Sigurnosna kopija: datirane verzije jedne ili više mapa, jednake datoteke bez dodatnog prostora (tvrde veze), provjera kontrolnim zbrojevima, verzije za čuvanje po danu, tjednu i mjesecu, vraćanje uvijek u novu mapu te planiranje. Stare verzije idu u „_da_svuotare”, koja se prazni samo kad potvrdite.",
+   "Udaljeni pristup i aplikacija za Android: telefon upravlja programom Master Organizer na računalu, u kućnoj mreži, preko Tailscale ili preko posrednika kojeg sami hostate, šifriranim kanalom uparenim QR kodom. Mape i datoteke, prostor, duplikati, Koš za smeće, zdravlje diskova (i USB, sa smartmontools), nadzor, provjere datoteka, privremene datoteke, programi koji zaključavaju datoteku, automatizacije, instalirani programi, preglednici, sinkronizacije i sigurnosne kopije. APK se preuzima s ove stranice i s GitHub.",
+   "Ispravci: odgovor winget „već ažurno” više nije greška; deinstalacija programa sada se stvarno provjerava."
+  ],
+  "0.21.0": [
+   "Disk: karta je sada s „jastucima” kao u WinDirStatu, broji prostor koji datoteke stvarno zauzimaju na disku, datoteke s više imena broji samo jednom i na cijelom disku prikazuje slobodan i nepročitan prostor.",
+   "Zdravlje diskova: bez nepotrebnih gumba za kvačicu, istrošenost ostaje prazna kad je disk ne daje, a upozorenje kaže da provjerava sve diskove.",
+   "Poništavanje premještanja mape i datoteka u njoj, napravljenih zajedno, sada uspijeva odjednom; dvije kopije programa više ne prolaze kroz rokove u isto vrijeme."
+  ],
   "0.20.0": [
    "Planiraj: može sam postupati s točnim duplikatima (koš, premještanje u mapu ili trajno brisanje), nakon potvrde koju date pri stvaranju zadatka.",
    "Prati: pri uključivanju pita što s datotekama koje su već tamo."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sinkronizacija",
+    [
+     "Održava mapu jednakom drugoj, samo u jednom smjeru: iz polja <strong>Izvor</strong> u polje <strong>Odredište</strong>. Odaberite dvije mape, naziv i <strong>Način</strong>, zatim <strong>Dodaj par</strong>: parovi ostaju spremljeni i mogu se ponovno pokrenuti kad god želite.",
+     [
+      "<strong>Kopiranje</strong> dodaje nove datoteke i ažurira promijenjene; ono što postoji samo na odredištu ostaje;",
+      "<strong>Zrcalo</strong> s odredišta uklanja i datoteke kojih više nema u izvoru: idu u sistemski Koš za smeće."
+     ],
+     "<strong>Usporedi</strong> za svaku datoteku pokazuje što bi se dogodilo: nova, promijenjena, jednaka, samo na odredištu ili u sukobu. Sukob je datoteka na odredištu novija od one u izvoru: za svaku odaberite hoćete li je preskočiti, zadržati obje (kopija iz izvora ide pokraj nje, pod drugim imenom) ili koristiti onu iz izvora (ona s odredišta ide u Koš za smeće). One bez izbora se preskaču. <strong>Sinkroniziraj</strong> traži potvrdu sa sažetkom.",
+     "Ništa se ne prepisuje bez puta natrag: stara verzija ažurirane datoteke ide u Koš za smeće, a svaka kopija prolazi kroz privremenu datoteku koja dobiva pravo ime tek kad je kopiranje dovršeno. Zrcalo se samo zaustavlja, ne uklanjajući ništa, ako je izvor prazan (na primjer odspojen disk), ako bi s odredišta uklonilo previše datoteka bez izričitog da ili ako u Košu za smeće nema mjesta. Datoteke samo u oblaku i veze se preskaču i broje.",
+     "Iz naredbenog retka: <code>organizer sincronizza elenco</code> i <code>organizer sincronizza esegui</code> (bez <code>--si</code> pokazuje samo pregled; sukobi se preskaču)."
+    ]
+   ],
+   [
+    "Sigurnosna kopija",
+    [
+     "Kopira jednu ili više mapa (<strong>Dodaj izvor</strong>) u polje <strong>Odredište</strong>, svaki put kao novu verziju: mapu nazvanu datumom i vremenom. Verzije su obične mape koje se otvaraju i bez programa Master Organizer. Datoteka jednaka onoj u prethodnoj verziji ne kopira se ponovno: postaje tvrda veza (hard link) i ne zauzima dodatni prostor. Ako ih odredišni disk ne može napraviti (FAT, exFAT, neki mrežni pogoni), svaka verzija je potpuna kopija, a odjeljak to kaže unaprijed.",
+     "<strong>Izvrši sada</strong> stvara novu verziju; prekinuta verzija nikad se ne računa. Nakon kopiranja provjera ponovno čita uzorak datoteka i uspoređuje ga s kontrolnim zbrojevima uzetima iz izvora; <strong>Potpuna provjera</strong> ponovno čita sve. Lampica svake sigurnosne kopije je zelena ako je najnovija verzija mlađa od 2 dana. <strong>Izračunaj prostor</strong> kaže koliko zauzimaju verzije i koliko je slobodno na odredištu.",
+     "<strong>Verzija za čuvanje</strong>: koliko ih zadržati po danu, tjednu i mjesecu. Ostale se ne brišu: idu u mapu „_da_svuotare” sigurnosne kopije, nikad u sistemski Koš za smeće, a <strong>Isprazni…</strong> ih trajno briše tek nakon pitanja. Najnovija verzija uvijek ostaje, a prorjeđivanje se događa samo nakon uspješnog pokretanja: prazna ili prepolovljena verzija (odspojen izvorni disk, ispražnjena mapa) ne odnosi dobre.",
+     "<strong>Vrati…</strong> vraća verziju, ili samo jednu od njezinih podmapa, uvijek u novu mapu koju odaberete: izvornici se ne diraju. <strong>Planiraj…</strong> pokreće sigurnosnu kopiju svaki dan u odabrano vrijeme, preko odjeljka Planiraj. Iz naredbenog retka: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Čišćenje",
     [
      "Pronalazi datoteke i mape za uklanjanje. Tri načina:",
@@ -767,7 +822,7 @@
      ],
      "Da se memorija ne bi napunila, od svake mape kao zasebne stavke ostaju samo 24 najveće datoteke; ostale postaju jedna stavka, „Manje datoteke: N”, u sivoj boji. Veličine mapa uvijek obuhvaćaju sve.",
      "S odabranom stavkom: <strong>Otvori mapu</strong> otvara je u upravitelju datoteka (za datoteku, mapu u kojoj se nalazi); <strong>Pošalji u Koš za smeće</strong> šalje u Koš za smeće datoteku ili cijelu mapu, nakon pitanja koje kaže koliko teži, i vraća se iz Dnevnika; <strong>Izbriši zauvijek</strong> vrijedi samo za datoteke. Korijen diska, korisnička mapa i sustavske mape (Windows, Program Files, /usr i slično) odavde se ne brišu. Nakon brisanja veličine se ažuriraju bez ponovnog čitanja diska.",
-     "Ne ulazi se u simboličke veze i spojnice (junctions), koje bi isti prostor brojale dvaput; na Linuxu i na Macu ni u druge diskove montirane unutar mape. Mape koje se ne mogu pročitati zbog dozvola broje se i navode na kraju."
+     "Veličina je prostor koji datoteka stvarno zauzima na disku (u blokovima, manje ako je sažeta), a ne njezina duljina: zato može biti malo veća od zbroja datoteka. Datoteka s više imena (čvrsta poveznica) broji se samo jednom. Karta je s „jastucima”: svaka ugniježđena mapa podiže greben, a svjetlo pokazuje granice. Ako analiziraš cijeli disk, pojavljuju se još dva bloka: <strong>Slobodan prostor</strong> i <strong>Zauzet prostor, nepročitan</strong> (sistemske datoteke i ono što čitanje ne vidi); ne mogu se obrisati. Ne ulazi se u simboličke veze i spojnice (junctions), koje bi isti prostor brojale dvaput; na Linuxu i na Macu ni u druge diskove montirane unutar mape. Mape koje se ne mogu pročitati zbog dozvola broje se i navode na kraju."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "Udaljeni pristup i aplikacija za Android",
+    [
+     "S aplikacijom Organizer za Android telefon upravlja programom Master Organizer na ovom računalu. U odjeljku <strong>Udaljeni pristup</strong> odaberite <strong>Mape dijeljene s telefonom</strong> (telefon vidi samo njih), polje <strong>Put</strong> i nakon koliko se minuta sam isključuje; zatim <strong>Uključi</strong> i <strong>Upari telefon</strong>, i aplikacijom skenirajte QR kod. QR kod vrijedi nekoliko minuta i samo za jedan telefon; omogućeni telefon uklanja se gumbom <strong>Opozovi</strong>. Udaljeni pristup ostaje isključen dok ga ne uključite.",
+     "Putevi:",
+     [
+      "<strong>kućna mreža</strong>: računalo sluša samo na privatnim adresama lokalne mreže;",
+      "<strong>Tailscale</strong>, ako je instaliran: i izvan kuće, samo na privatnoj mreži Tailscale;",
+      "<strong>posrednik</strong>: posrednik (relay) kojeg sami hostate (program organizer-relay, u izvornom kodu). Računalo i telefon oboje se spajaju prema van do njega, a on prenosi samo šifrirane bajtove. Projekt nema vlastitog posrednika."
+     ],
+     "U načinu <strong>Automatski</strong> isprobavaju se ovim redom. Nikad priključci otvoreni prema internetu, nikad UPnP. Kanal je šifriran s kraja na kraj (Noise) s ključevima razmijenjenima preko QR koda: ni posrednik ne može pročitati što prolazi. Računalo odgovara samo na zatvoreni popis zahtjeva: nema terminala, nema udaljene radne površine, nema datoteka izvan dijeljenih mapa.",
+     "S telefona: mape i datoteke (i prema računalu i s njega, s kontrolnim zbrojem provjerenim na kraju prijenosa), prostor, duplikati, Koš za smeće s poništavanjem, zdravlje diskova (i USB, sa smartmontools), nadzor, provjere datoteka, privremene datoteke, programi koji zaključavaju datoteku, automatizacije (pokreni, uključi, isključi), instalirani programi (ažuriranje i deinstalacija samo onih koji se uklanjaju bez prozora na računalu), preglednici, sinkronizacije i sigurnosne kopije već stvorene na računalu. Datoteke uklonjene iz dijeljenih mapa idu u Koš za smeće na računalu; mapa „_da_svuotare” sigurnosnih kopija ne prazni se s telefona.",
+     "Aplikacija treba Android 8 ili noviji. To je potpisani APK preuzet s ove stranice (stranica za preuzimanje, s otiskom certifikata) ili s GitHub; nije u Play Store. Ima vlastite brojeve verzija. Iz naredbenog retka na računalu: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Zdravlje diskova",
     [
      "<strong>Brza provjera</strong> pita diskove jesu li u redu. <strong>Potpuna provjera</strong> dodaje temperaturu, istrošenost, sate rada i pogreške, pa sustav traži dopuštenje administratora. Ako je disk u opasnosti, odmah kopiraj važne datoteke drugamo.",
@@ -1002,6 +1072,15 @@
     "Privremene datoteke i predmemorija",
     [
      "<strong>Pokreni pretragu</strong> važe privremene datoteke, predmemoriju preglednika i sustava i za svaku kaže što se događa ako se ukloni. <strong>Očisti označene</strong> ih briše zauvijek, mimo koša za smeće. Svježe datoteke i one u upotrebi ostaju; dokumenti, lozinke, povijest i favoriti se ne diraju."
+    ]
+   ],
+   [
+    "Preglednici",
+    [
+     "Pronalazi profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox i za svaki koliko prostora zauzimaju predmemorija, kolačići, povijest, oznake i proširenja: pritisnite <strong>Pokreni pretragu</strong>. Kod kolačića, lozinki, povijesti i sesija gleda se samo veličina: nikad se ne otvaraju i nikad ne diraju.",
+     "<strong>Očisti predmemoriju označenih</strong> uklanja samo datoteke u mapama predmemorije, koje preglednik sam ponovno izgrađuje: trajno, bez Koša za smeće. S otvorenim preglednikom oslobađa se manje (na Linuxu i na Macu njegov se profil potpuno preskače): najprije ga zatvorite. Za kolačiće i povijest <strong>Otvori postavke podataka</strong> otvara stranicu samog preglednika koja ih briše.",
+     "Odaberite profil klikom na njegov redak: <strong>Izvezi oznake</strong> zapisuje ih u HTML datoteku u novoj mapi, za uvoz u bilo koji preglednik; <strong>Ekstenzije</strong> pokazuje popis, samo za čitanje. Oznake iz Firefox izvoze se iz samog Firefox (Zabilješke, Upravljaj zabilješkama, Izvezi zabilješke u HTML).",
+     "<strong>Šifrirana kopija oznaka</strong> sprema oznake, popis proširenja i nekoliko bezopasnih postavki u datoteku .orgsegnalibri zaključanu lozinkom od najmanje 10 znakova (Argon2id i XChaCha20-Poly1305). Nikad lozinke, kolačiće ni povijest. Lozinka se ne sprema: ako je zaboravite, nitko više ne može otvoriti datoteku. <strong>Otvori šifriranu kopiju</strong> zapisuje u novu mapu HTML datoteku za uvoz u preglednik i leggimi.txt; Organizer nikad ne piše unutar profila. Iz naredbenog retka: <code>organizer browser elenco</code>."
     ]
    ],
    [

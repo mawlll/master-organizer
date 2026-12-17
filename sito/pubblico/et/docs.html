@@ -202,7 +202,7 @@
       <ul><li><strong>Kaustad</strong>: puu kõige raskemast kaustast alates, osakaaluga ülemisest kaustast, suuruse ja failide arvuga. Kolmnurk avab ja sulgeb, topeltklõps näitab kausta kaardil;</li><li><strong>Laiendid</strong>: kui palju iga failitüüp ruumi võtab, sama värviga kui kaardil;</li><li><strong>Suurimad failid</strong>: kogu analüüsi 1000 suurimat faili.</li></ul>
       <p>Mälu säästmiseks jäävad igast kaustast eraldi kirjeteks ainult 24 suurimat faili; ülejäänud saavad üheks halliks kirjeks „N väiksemat faili“. Kaustade suurused arvestavad alati kõike.</p>
       <p>Valitud kirjega: <strong>Ava kaust</strong> avab selle failihalduris (faili puhul kausta, kus see asub); <strong>Saada Prügikasti</strong> saadab faili või terve kausta Prügikasti pärast küsimust, mis ütleb selle suuruse, ja selle saab taastada Logist; <strong>Kustuta jäädavalt</strong> toimib ainult failidele. Ketta juurt, kasutaja kausta ja süsteemi kaustu (Windows, Program Files, /usr jms) siit kustutada ei saa. Pärast kustutamist suurused uuenevad ketast uuesti lugemata.</p>
-      <p>Linkidesse ja ühenduskohtadesse (junction) ei minda, sest need loeksid sama ruumi kaks korda; Linuxis ja Macis ka mitte teistesse kausta sisse ühendatud ketastesse. Kaustad, mida õiguste tõttu lugeda ei saa, loetakse kokku ja öeldakse lõpus.</p>
+      <p>Kaal on ruum, mida fail kettal tegelikult võtab (plokkidena, vähem, kui see on tihendatud), mitte selle pikkus, seepärast võib see olla failide summast veidi suurem. Mitme nimega faili (kõvalink) loetakse ainult üks kord. Kaart on padjavarjutusega: iga pesastatud kaust tõstab harja ja valgus näitab piire. Kui analüüsid tervet ketast, ilmub kaks plokki juurde: <strong>Vaba ruum</strong> ja <strong>Kasutatud ruum, lugemata</strong> (süsteemifailid ja asjad, mida lugemine ei näe); neid ei saa kustutada. Linkidesse ja ühenduskohtadesse (junction) ei minda, sest need loeksid sama ruumi kaks korda; Linuxis ja Macis ka mitte teistesse kausta sisse ühendatud ketastesse. Kaustad, mida õiguste tõttu lugeda ei saa, loetakse kokku ja öeldakse lõpus.</p>
       <h2 id="s15">Analüüs</h2>
       <p>Näitab, mis kaustas ruumi võtab: iga laiendi kohta, mitu faili on ja kui palju need kaaluvad, alates raskeimast, ning seejärel 50 suurimat faili. Vajuta <strong>Alusta otsingut</strong>. See ainult loeb: ühtegi faili ei puudutata.</p>
       <p><strong>Ekspordi CSV</strong> salvestab tulemuse CSV-faili (soovitatud nimi analysis_YYYYMMDD.csv), mida saab avada tabelarvutusprogrammiga.</p>
@@ -351,7 +351,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.20.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
+  <div class="giro">Master Organizer 0.21.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
     <p>Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.</p>
     <p><a href="/et/docs.html">Dokumentatsioon</a> · <a href="/et/privacy.html">Privaatsus ja küpsised</a> · <a href="/et/legal.html">Õiguslik teave</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

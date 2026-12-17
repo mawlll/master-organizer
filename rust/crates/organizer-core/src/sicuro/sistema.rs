@@ -146,6 +146,29 @@ pub(crate) fn valori_bitbucket(guid: &str) -> Option<std::collections::HashMap<S
     Some(valori)
 }
 
+/// La grandezza del volume di questa radice e quanto occupa adesso il suo Cestino
+/// (`GetDiskFreeSpaceExW`, `SHQueryRecycleBinW`), solo lettura; None se Windows non lo sa dire.
+#[cfg(windows)]
+pub(crate) fn volume_e_cestino(radice: &[u16]) -> Option<(u64, u64)> {
+    use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+    use windows_sys::Win32::UI::Shell::{SHQUERYRBINFO, SHQueryRecycleBinW};
+    let (mut a_me, mut totale, mut liberi) = (0u64, 0u64, 0u64);
+    // SAFETY: `radice` e' terminata da zero; i tre numeri sono nostri.
+    let ok = unsafe { GetDiskFreeSpaceExW(radice.as_ptr(), &mut a_me, &mut totale, &mut liberi) };
+    if ok == 0 || totale == 0 {
+        return None;
+    }
+    // SAFETY: struttura di soli numeri, tutti zeri e' un valore valido.
+    let mut info: SHQUERYRBINFO = unsafe { std::mem::zeroed() };
+    info.cbSize = u32::try_from(size_of::<SHQUERYRBINFO>()).unwrap_or(24);
+    // SAFETY: `radice` terminata da zero; `info` e' nostra e dichiara la sua grandezza.
+    let r = unsafe { SHQueryRecycleBinW(radice.as_ptr(), &mut info) };
+    if r != 0 {
+        return None;
+    }
+    Some((totale, u64::try_from(info.i64Size).unwrap_or(0)))
+}
+
 /// Il nome corto (8.3) di un percorso lungo, o None.
 #[cfg(windows)]
 pub(crate) fn nome_corto(lungo: &str) -> Option<String> {
@@ -160,7 +183,10 @@ pub(crate) fn nome_corto(lungo: &str) -> Option<String> {
 
 /// Manda al Cestino di Windows con `SHFileOperationW` (stessi flag della versione Python):
 /// ALLOWUNDO|NOCONFIRMATION|SILENT|NOERRORUI|WANTNUKEWARNING. L'ultimo fa chiedere a Windows se
-/// il file finirebbe cancellato per sempre (Cestino spento, file troppo grande).
+/// il file finirebbe cancellato per sempre (Cestino spento, file troppo grande): toglierlo
+/// vorrebbe dire cancellare in silenzio. I giri senza nessuno davanti (Specchio, aggiornamenti)
+/// controllano prima che tutto ci stia (`cestino::ci_sta_nel_cestino`), cosi' la domanda non
+/// arriva mai.
 #[cfg(windows)]
 pub(crate) fn sh_cestino(percorso: &str) -> Result<(), i32> {
     use windows_sys::Win32::UI::Shell::{
@@ -187,7 +213,8 @@ pub(crate) fn sh_cestino(percorso: &str) -> Result<(), i32> {
 
 // --- Linux e macOS ----------------------------------------------------------------------------
 
-#[cfg(unix)]
+// solo dove serve (Linux e macOS): su Android il ripiego non lo usa
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn c_percorso(p: &Path) -> io::Result<std::ffi::CString> {
     use std::os::unix::ffi::OsStrExt;
     std::ffi::CString::new(p.as_os_str().as_bytes()).map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e))

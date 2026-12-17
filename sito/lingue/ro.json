@@ -12,6 +12,9 @@
   "intro": "Master Organizer instalează dintr-o dată aplicațiile pe care le folosești mereu și strânge într-o singură fereastră uneltele pentru redenumire, duplicate, sortare și curățarea dosarelor.",
   "scarica": "Descarcă Master Organizer {v}",
   "nota": "Windows 10 și 11, pe 64 de biți · {p} · un singur fișier, fără instalare",
+  "nota_linux": "Linux pe 64 de biți · {p} · AppImage, un singur fișier",
+  "nota_mac": "macOS 12 sau mai nou · Apple Silicon și Intel",
+  "anche": "Și pentru",
   "fin_titolo": "Redenumește",
   "fin_schede": [
    "Programe",
@@ -43,6 +46,14 @@
    [
     "Mutare și sortare",
     "Strânge toate PDF-urile (sau epub-urile, sau arhivele) risipite prin subdosare, sortează în dosare de la A la Z, după tipul fișierului sau după data la care a fost făcută o fotografie."
+   ],
+   [
+    "Sincronizează",
+    "Păstrează un dosar la fel ca altul într-o singură direcție, în modurile Copiere și Oglindă, cu previzualizare și conflicte pe care le decizi tu. Versiunile vechi și fișierele eliminate ajung în Coșul de reciclare."
+   ],
+   [
+    "Backup cu versiuni",
+    "Versiuni datate ale mai multor dosare: fișierele identice nu ocupă spațiu în plus, verificare cu sume de control, versiuni pe zi, săptămână și lună, restaurare într-un dosar nou."
    ],
    [
     "Curățare",
@@ -121,6 +132,10 @@
     "Cât descarci și încarci acum, cu grafic. Plăci de rețea, router, DNS, programe conectate și test de viteză."
    ],
    [
+    "La distanță și aplicația Android",
+    "Telefonul controlează Master Organizer de pe PC: fișiere, spațiu, duplicate, discuri, automatizări, backupuri. Canal criptat, asociere cu un cod QR, niciun port deschis spre internet."
+   ],
+   [
     "Starea discurilor",
     "Temperatura, uzura, orele și erorile fiecărui disc, cu un verdict în cuvinte simple înainte să se defecteze."
    ],
@@ -131,6 +146,10 @@
    [
     "Temporare și cache",
     "Cât ocupă fișierele temporare și cache-urile browserelor și curățarea celor pe care le alegi."
+   ],
+   [
+    "Browsere",
+    "Cât spațiu ocupă profilurile Chrome, Edge, Brave, Opera, Vivaldi și Firefox, curățarea doar a cache-ului, marcaje în HTML sau într-o copie criptată. Parolele și cookie-urile nu sunt atinse."
    ],
    [
     "Programe la pornire",
@@ -187,10 +206,6 @@
   "sezioni": "Secțiunile paginii",
   "d_h2": "Descărcare",
   "d_sotto": "Două forme pentru Windows: cea portabilă, doar fișierul .exe pe care îl deschizi, chiar și de pe un stick USB, sau programul de instalare.",
-  "d_per": {
-   "exe": "Portabilă: doar fișierul .exe, nimic de instalat.",
-   "setup": "Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator."
-  },
   "d_col": [
    "Versiune",
    "Data",
@@ -207,6 +222,18 @@
    "Dimensiune",
    "SHA-256"
   ],
+  "m_sotto": "Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.",
+  "m_per": {
+   "arm": "Mac cu cip Apple (M1 și mai noi)",
+   "intel": "Mac cu procesor Intel"
+  },
+  "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.",
+  "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
+  "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.",
+  "d_per": {
+   "exe": "Portabilă: doar fișierul .exe, nimic de instalat.",
+   "setup": "Program de instalare: meniul Start, se dezinstalează din aplicațiile Windows, fără drepturi de administrator."
+  },
   "l_per": {
    "appimage": "AppImage: aproape orice distribuție, chiar și mai veche",
    "deb": "Ubuntu, Debian, Mint",
@@ -237,17 +264,6 @@
    "Date pentru fila Media: TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList. Acest produs folosește API-ul TMDB, dar nu este susținut și nici certificat de TMDB."
   ],
   "l_vecchia": "Linux este momentan la versiunea {v}: fila Media va urma.",
-  "nota_linux": "Linux pe 64 de biți · {p} · AppImage, un singur fișier",
-  "nota_mac": "macOS 12 sau mai nou · Apple Silicon și Intel",
-  "anche": "Și pentru",
-  "m_sotto": "Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.",
-  "m_per": {
-   "arm": "Mac cu cip Apple (M1 și mai noi)",
-   "intel": "Mac cu procesor Intel"
-  },
-  "m_req": "Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.",
-  "m_avv_t": "La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.",
-  "m_avv": "Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 {f}</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.",
   "d_github": "Sau: descarcă de pe GitHub",
   "d_conto": "descărcări în total, toate versiunile (numărăm doar numărul, nimic despre cine descarcă)",
   "cap": [
@@ -259,7 +275,7 @@
    "Ce face fiecare secțiune: redenumire, duplicate, curățare, media și altele.",
    "Regulile care vă protejează fișierele.",
    "Fereastra reală, în toate aspectele.",
-   "Windows, Linux și macOS: alegeți fișierul.",
+   "Windows, Linux, macOS și Android: alege-ți fișierul.",
    "Cum pregătiți un PC proaspăt instalat.",
    "Ce se schimbă în fiecare versiune.",
    "Cod public și licență.",
@@ -313,9 +329,26 @@
   "don_sotto": "Master Organizer este gratuit și fără reclame. Dacă îți este util, îl poți susține cu o donație în criptomonedă.",
   "don_avv": "Trimite doar moneda indicată, pe rețeaua indicată: un transfer greșit se pierde. Verifică adresa înainte de a confirma.",
   "don_copia": "Copiază",
-  "don_copiato": "Copiată"
+  "don_copiato": "Copiată",
+  "a_sotto": "Aplicația de telefon care controlează Master Organizer de pe PC. Are propriile numere de versiune, diferite de cele ale programului.",
+  "a_per": "APK semnat, pentru Android 8 sau mai nou.",
+  "a_req": "APK-ul se descarcă doar de pe acest site și de pe GitHub: nu este în Play Store. Când deschizi fișierul, Android îți cere să permiți instalarea din surse necunoscute pentru aplicația cu care îl deschizi (browserul sau managerul de fișiere): permite-o pentru această instalare. Apoi, în Master Organizer pe PC, pornește <strong>La distanță</strong> și scanează codul QR cu aplicația.",
+  "a_avv_t": "Înainte de instalare, verifică semnătura.",
+  "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.22.0": [
+   "Browsere: profilurile Chrome, Edge, Brave, Opera, Vivaldi și Firefox și cât spațiu ocupă; curățarea doar a cache-ului (cookie-urile, parolele și istoricul nu sunt niciodată citite sau atinse); marcaje exportate în HTML sau într-o copie criptată cu parolă; lista extensiilor.",
+   "Sincronizare: perechi de dosare păstrate la fel într-o singură direcție, în modurile Copiere și Oglindă, cu previzualizare și alegere la conflicte. Nimic nu este suprascris fără cale de întoarcere: versiunile vechi și fișierele eliminate ajung în Coșul de reciclare. Oglinda se oprește dacă sursa e goală, dacă ar elimina prea multe fișiere sau dacă Coșul de reciclare nu e destul de mare.",
+   "Backup: versiuni datate ale unuia sau mai multor dosare, fișierele identice nu ocupă spațiu în plus (hard link), verificare cu sume de control, versiuni de păstrat pe zi, săptămână și lună, restaurare mereu într-un dosar nou și programare. Versiunile vechi ajung în „_da_svuotare”, care se golește doar când confirmi.",
+   "La distanță și aplicația Android: telefonul controlează Master Organizer de pe PC, în rețeaua de acasă, prin Tailscale sau printr-un releu găzduit chiar de tine, pe un canal criptat asociat cu un cod QR. Dosare și fișiere, spațiu, duplicate, Coș de reciclare, sănătatea discurilor (și a discurilor USB, cu smartmontools), monitor, verificări de fișiere, fișiere temporare, programe care blochează un fișier, automatizări, programe instalate, browsere, sincronizări și backupuri. APK-ul se descarcă de pe acest site și de pe GitHub.",
+   "Remedieri: răspunsul winget „deja actualizat” nu mai este o eroare; dezinstalarea unui program este acum verificată cu adevărat."
+  ],
+  "0.21.0": [
+   "Disc: harta are acum umbrire în „perne”, ca în WinDirStat, numără spațiul pe care fișierele îl ocupă cu adevărat pe disc, numără o singură dată fișierele cu mai multe nume și, pe un disc întreg, arată spațiul liber și pe cel necitit.",
+   "Sănătatea discurilor: fără butoanele de bifare care nu erau necesare; uzura rămâne goală când discul nu o raportează, iar alerta spune că verifică toate discurile.",
+   "Anularea mutării unui dosar și a fișierelor din el, făcute împreună, reușește acum dintr-o dată; două copii ale programului nu mai verifică termenele în același moment."
+  ],
   "0.20.0": [
    "Programează: poate acționa singură asupra dublurilor exacte (coș, mutare într-un dosar sau ștergere definitivă), după confirmarea dată la creare.",
    "Urmărire: la pornire întreabă ce să facă cu fișierele deja prezente."
@@ -664,6 +697,28 @@
     ]
    ],
    [
+    "Sincronizează",
+    [
+     "Păstrează un dosar la fel ca altul, doar într-o singură direcție: de la <strong>Sursă</strong> la <strong>Destinație</strong>. Alege cele două dosare, un nume și <strong>Mod</strong>, apoi <strong>Adaugă perechea</strong>: perechile rămân salvate și pot fi rulate din nou oricând vrei.",
+     [
+      "<strong>Copiere</strong> adaugă fișierele noi și le actualizează pe cele modificate; ce există doar în destinație rămâne;",
+      "<strong>Oglindă</strong> elimină și din destinație fișierele care nu mai sunt în sursă: ajung în Coșul de reciclare al sistemului."
+     ],
+     "<strong>Compară</strong> arată pentru fiecare fișier ce s-ar întâmpla: nou, modificat, identic, doar în destinație sau în conflict. Un conflict este un fișier din destinație mai nou decât cel din sursă: pentru fiecare alege dacă îl sari, păstrezi ambele (copia din sursă se pune alături, cu alt nume) sau folosești sursa (cel din destinație ajunge în Coșul de reciclare). Cele fără alegere sunt sărite. <strong>Sincronizează</strong> cere confirmare cu un rezumat.",
+     "Nimic nu este suprascris fără cale de întoarcere: versiunea veche a unui fișier actualizat ajunge în Coșul de reciclare, iar fiecare copiere trece printr-un fișier temporar care primește numele real doar după ce copierea s-a terminat. Oglinda se oprește singură, fără să elimine nimic, dacă sursa e goală (de exemplu un disc deconectat), dacă ar elimina prea multe fișiere din destinație fără un da explicit sau dacă în Coșul de reciclare nu e loc. Fișierele aflate doar în cloud și legăturile sunt sărite și numărate.",
+     "Din linia de comandă: <code>organizer sincronizza elenco</code> și <code>organizer sincronizza esegui</code> (fără <code>--si</code> arată doar previzualizarea; conflictele sunt sărite)."
+    ]
+   ],
+   [
+    "Backup",
+    [
+     "Copiază unul sau mai multe dosare (<strong>Adaugă sursa</strong>) într-o <strong>Destinație</strong>, de fiecare dată ca versiune nouă: un dosar numit cu data și ora. Versiunile sunt dosare obișnuite, care se deschid și fără Master Organizer. Un fișier identic cu cel din versiunea anterioară nu se copiază din nou: devine un hard link și nu ocupă spațiu în plus. Dacă discul destinație nu le poate face (FAT, exFAT, unele unități de rețea), fiecare versiune este o copie completă, iar secțiunea spune asta dinainte.",
+     "<strong>Execută acum</strong> face o versiune nouă; o versiune întreruptă nu contează niciodată. După copiere, o verificare recitește o parte din fișiere și o compară cu sumele de control luate din sursă; <strong>Verificare completă</strong> le recitește pe toate. Lumina fiecărui backup e verde dacă ultima versiune are mai puțin de 2 zile. <strong>Calculează spațiul</strong> spune cât ocupă versiunile și cât spațiu e liber în destinație.",
+     "<strong>Versiuni de păstrat</strong>: câte să păstreze pe zi, săptămână și lună. Celelalte nu sunt șterse: ajung în dosarul „_da_svuotare” al backupului, niciodată în Coșul de reciclare al sistemului, iar <strong>Golește…</strong> le șterge definitiv doar după o întrebare. Cea mai recentă versiune rămâne mereu, iar curățarea are loc doar după o rulare reușită: o versiune goală sau înjumătățită (disc sursă deconectat, dosar golit) nu le ia pe cele bune.",
+     "<strong>Restaurează…</strong> readuce o versiune, sau doar unul dintre subdosarele ei, mereu într-un dosar nou pe care îl alegi: originalele nu sunt atinse. <strong>Programează…</strong> rulează backupul în fiecare zi la ora aleasă, prin secțiunea Programează. Din linia de comandă: <code>organizer backup elenco</code>, <code>organizer backup esegui</code>, <code>organizer backup versioni</code>."
+    ]
+   ],
+   [
     "Curățare",
     [
      "Găsește fișiere și dosare de eliminat. Trei moduri:",
@@ -767,7 +822,7 @@
      ],
      "Ca să nu se umple memoria, din fiecare dosar rămân elemente separate doar cele mai mari 24 de fișiere; celelalte devin un singur element gri, „N fișiere mai mici”. Dimensiunile dosarelor socotesc mereu tot.",
      "Cu elementul ales: <strong>Deschide dosarul</strong> îl deschide în managerul de fișiere (pentru un fișier, dosarul care îl conține); <strong>Trimite în Coșul de reciclare</strong> trimite fișierul sau tot dosarul în Coșul de reciclare, după o întrebare care spune cât ocupă, și se poate recupera din Jurnal; <strong>Șterge definitiv</strong> merge doar pentru fișiere. Rădăcina unui disc, dosarul utilizatorului și dosarele sistemului (Windows, Program Files, /usr și altele asemenea) nu se pot șterge de aici. După o ștergere dimensiunile se actualizează fără a reciti discul.",
-     "Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final."
+     "Mărimea este spațiul pe care fișierul îl ocupă cu adevărat pe disc (în blocuri, mai puțin dacă este comprimat), nu lungimea lui: de aceea poate fi puțin mai mare decât suma fișierelor. Un fișier cu mai multe nume (legătură fizică) se numără o singură dată. Harta are umbrire în „perne”: fiecare dosar imbricat ridică o creastă, iar lumina arată marginile. Dacă analizezi un disc întreg apar două blocuri în plus: <strong>Spațiu liber</strong> și <strong>Spațiu ocupat, necitit</strong> (fișiere de sistem și lucruri pe care citirea nu le vede); nu pot fi șterse. Nu se intră în legături și joncțiuni (junction), care ar număra de două ori același spațiu; pe Linux și pe Mac nici în alte discuri montate în interiorul dosarului. Dosarele care nu pot fi citite din cauza permisiunilor sunt numărate și semnalate la final."
     ]
    ],
    [
@@ -983,6 +1038,21 @@
     ]
    ],
    [
+    "La distanță și aplicația Android",
+    [
+     "Cu aplicația Organizer pentru Android, telefonul controlează Master Organizer de pe acest PC. În secțiunea <strong>La distanță</strong> alege <strong>Dosare partajate cu telefonul</strong> (telefonul le vede doar pe acestea), <strong>Rută</strong> și după câte minute se oprește singură; apoi <strong>Pornește</strong> și <strong>Asociază un telefon</strong>, și scanează codul QR cu aplicația. Codul QR este valabil câteva minute și pentru un singur telefon; un telefon autorizat se elimină cu <strong>Revocă</strong>. Accesul la distanță rămâne oprit până îl pornești tu.",
+     "Rutele:",
+     [
+      "<strong>rețeaua de acasă</strong>: PC-ul ascultă doar pe adresele private ale rețelei locale;",
+      "<strong>Tailscale</strong>, dacă e instalat: și departe de casă, doar în rețeaua privată Tailscale;",
+      "<strong>releu</strong>: un releu găzduit chiar de tine (programul organizer-relay, în codul sursă). PC-ul și telefonul se conectează amândouă la el, iar el transmite doar octeți criptați. Proiectul nu are un releu propriu."
+     ],
+     "În modul <strong>Automat</strong> sunt încercate în această ordine. Niciodată porturi deschise spre internet, niciodată UPnP. Canalul este criptat de la un capăt la altul (Noise), cu cheile schimbate prin codul QR: nici măcar releul nu poate citi ce trece. PC-ul răspunde doar la o listă închisă de cereri: niciun terminal, niciun desktop la distanță, niciun fișier din afara dosarelor partajate.",
+     "De pe telefon: dosare și fișiere (și spre și dinspre PC, cu suma de control verificată la sfârșitul transferului), spațiu, duplicate, Coș de reciclare cu anulare, sănătatea discurilor (și a discurilor USB, cu smartmontools), monitor, verificări de fișiere, fișiere temporare, programe care blochează un fișier, automatizări (rulare, pornire, oprire), programe instalate (actualizare și dezinstalare doar pentru cele care se elimină fără ferestre pe PC), browsere, sincronizări și backupuri deja create pe PC. Fișierele eliminate din dosarele partajate ajung în Coșul de reciclare al PC-ului; dosarul „_da_svuotare” al backupurilor nu se golește de pe telefon.",
+     "Aplicația are nevoie de Android 8 sau mai nou. Este un APK semnat, descărcat de pe acest site (pagina de descărcare, cu amprenta certificatului) sau de pe GitHub; nu este în Play Store. Are propriile numere de versiune. Din linia de comandă a PC-ului: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+    ]
+   ],
+   [
     "Starea discurilor",
     [
      "<strong>Verificare rapidă</strong> întreabă discurile dacă sunt în regulă. <strong>Verificare completă</strong> adaugă temperatura, uzura, orele și erorile, iar pentru asta sistemul cere permisiunea administratorului. Dacă un disc este în pericol, copiază imediat în altă parte fișierele importante.",
@@ -1002,6 +1072,15 @@
     "Temporare și cache",
     [
      "<strong>Pornește căutarea</strong> măsoară fișierele temporare, cache-urile browserelor și cele ale sistemului și pentru fiecare spune ce se întâmplă dacă o ștergi. <strong>Curăță cele bifate</strong> le șterge definitiv, fără să treacă prin Coșul de reciclare. Fișierele recente și cele în uz rămân; documentele, parolele, istoricul și favoritele nu se ating."
+    ]
+   ],
+   [
+    "Browsere",
+    [
+     "Găsește profilurile Chrome, Edge, Brave, Opera, Vivaldi și Firefox și, pentru fiecare, cât spațiu ocupă cache-ul, cookie-urile, istoricul, marcajele și extensiile: apasă <strong>Pornește căutarea</strong>. La cookie-uri, parole, istoric și sesiuni se uită doar la dimensiune: nu sunt niciodată deschise și niciodată atinse.",
+     "<strong>Curăță cache-ul celor bifate</strong> elimină doar fișierele din dosarele cache, pe care browserul le reface singur: definitiv, fără să treacă prin Coșul de reciclare. Cu browserul deschis se eliberează mai puțin (pe Linux și pe Mac profilul lui este sărit cu totul): închide-l întâi. Pentru cookie-uri și istoric, <strong>Deschide setările datelor</strong> deschide pagina browserului care le șterge.",
+     "Alege un profil cu un clic pe rândul lui: <strong>Exportă marcajele</strong> le scrie într-un fișier HTML într-un dosar nou, de importat în orice browser; <strong>Extensii</strong> arată lista, doar pentru citire. Marcajele Firefox se exportă din Firefox însuși (Marcaje, Gestionează marcajele, Exportă în HTML).",
+     "<strong>Copie criptată a marcajelor</strong> salvează marcajele, lista extensiilor și câteva setări inofensive într-un fișier .orgsegnalibri încuiat cu o parolă de cel puțin 10 caractere (Argon2id și XChaCha20-Poly1305). Niciodată parole, cookie-uri sau istoric. Parola nu este salvată: dacă o uiți, nimeni nu mai poate deschide fișierul. <strong>Deschide o copie criptată</strong> scrie într-un dosar nou fișierul HTML de importat în browser și un leggimi.txt; Organizer nu scrie niciodată în profiluri. Din linia de comandă: <code>organizer browser elenco</code>."
     ]
    ],
    [
