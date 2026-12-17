@@ -29,6 +29,9 @@ fn cerca_spunta_e_pulisce_solo_la_cache_degli_spuntati() {
     );
     p.innesta("browser.processi", vec![("chrome.exe".to_string(), String::new())]);
     let mut h = banco::apri("Browser");
+    // il comportamento di Windows (i profili aperti si puliscono, i file in uso restano) su ogni
+    // sistema: su Linux e Mac il profilo aperto si salterebbe; forzato dopo la finestra
+    p.sistema(organizer_core::ambiente::Sistema::Windows);
     premi(&mut h, &t("Avvia ricerca"));
     aspetta(&mut h);
     let s = banco::sezione::<Browser>(&mut h);
