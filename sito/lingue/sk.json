@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Vymyslené, aby sa nič nestratilo",
-  "s_sotto": "Práca s tisíckami súborov naraz je pohodlná, kým sa niečo nepokazí. Preto na každej karte platia štyri pravidlá.",
+  "s_sotto": "Práca s tisíckami súborov naraz je pohodlná, kým sa niečo nepokazí. Preto na každej karte platí päť pravidiel.",
   "regole": [
    [
     "Najprv náhľad",
@@ -198,6 +198,10 @@
    [
     "Všetko sa dá vrátiť",
     "Premenovania a presuny sa dajú vrátiť z karty Denník."
+   ],
+   [
+    "Telefón len na pozvanie",
+    "Vzdialený prístup sa zapína len na PC. Telefón sa pripojí QR kódom, ktorý platí len raz, šifrovaným kanálom; môže posielať len príkazy z uzavretého zoznamu, nikdy nevyberá cesty (používa len položky, ktoré mu PC ukázalo), a z PC ho odoberiete, kedykoľvek chcete."
    ]
   ],
   "v_h2": "Skutočné okno",
@@ -543,6 +547,7 @@
      [
       "oznámenie novej verzie: pri každom spustení program načíta z tohto webu malý súbor (<code>versione.json</code>), aby zistil, či vyšla novšia verzia. Neodosiela žiadne údaje ani identifikátory: web dostane len IP adresu a číslo verzie programu, ako pri akejkoľvek návšteve, za podmienok uvedených vyššie. Dá sa vypnúť v Nastaveniach programu; novú verziu stiahne a nainštaluje, len ak odpoviete „Áno“, z toho istého webu a len ak digitálny podpis sedí;",
       "sekcia Aplikácie: winget (Microsoft) alebo apt/dnf/zypper/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
+      "Vzdialený prístup a aplikácia pre Android, len ak ich zapnete: telefón ovláda program šifrovaným kanálom (Noise) spárovaným QR kódom, ktorý platí len raz; údaje idú z PC do telefónu a zostávajú tam, k prevádzkovateľovi sa nič nedostane. Spojenie vedie cez vašu domácu sieť, cez Tailscale (Tailscale Inc., ktorá spracúva IP adresy zariadení podľa vlastných zásad ochrany súkromia) alebo cez relay, ktorý si hostujete sami a ktorý vidí len IP adresy, časy a objem prenosu. Aplikácia pre Android nemá účet, reklamy ani telemetriu; fotoaparát používa len na čítanie QR kódu a prístup k súborom len pre funkcie v telefóne. Každý spárovaný telefón sa dá z PC odvolať;",
       "sekcia Sieť, test rýchlosti, keď ho spustíš: vymieňa testovacie dáta so speed.cloudflare.com (Cloudflare, Inc.), ktorý dostane tvoju IP adresu;",
       "sekcia Prehľadávateľné PDF, keď prvýkrát použiješ jazyk: súbor jazyka sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane tvoju IP adresu. Dokumenty sa čítajú v tvojom počítači a nikam sa neposielajú;",
       "sekcia Hudobná knižnica, ak necháš zaškrtnuté „hľadať rok a obal na internete“: interpret a album spolu s tvojou IP adresou sa dostanú k MusicBrainz a Cover Art Archive (Internet Archive);",

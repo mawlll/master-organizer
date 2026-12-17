@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "So gebaut, dass nichts verloren geht",
-  "s_sotto": "Tausende Dateien auf einmal zu bearbeiten ist praktisch, bis etwas schiefgeht. Deshalb gelten auf jedem Reiter vier Regeln.",
+  "s_sotto": "Tausende Dateien auf einmal zu bearbeiten ist praktisch, bis etwas schiefgeht. Deshalb gelten auf jedem Reiter fünf Regeln.",
   "regole": [
    [
     "Erst die Vorschau",
@@ -198,6 +198,10 @@
    [
     "Alles lässt sich rückgängig machen",
     "Umbenennungen und Verschiebungen können im Reiter Verlauf zurückgenommen werden."
+   ],
+   [
+    "Das Handy nur auf Einladung",
+    "Remote lässt sich nur am PC einschalten. Ein Handy kommt mit einem QR-Code hinein, der nur einmal gilt, über einen verschlüsselten Kanal; es kann nur Befehle aus einer geschlossenen Liste senden, wählt nie Pfade (es nutzt nur die Einträge, die der PC ihm gezeigt hat), und du entfernst es am PC, wann immer du willst."
    ]
   ],
   "v_h2": "Das echte Fenster",
@@ -543,6 +547,7 @@
      [
       "Hinweis auf eine neue Version: bei jedem Start liest das Programm eine kleine Datei dieser Website (<code>versione.json</code>), um zu erfahren, ob eine neuere Version erschienen ist. Es sendet keine Daten und keine Kennungen: Die Website erhält nur die IP-Adresse und die Versionsnummer des Programms, wie bei jedem Besuch, zu den oben beschriebenen Bedingungen. Der Hinweis lässt sich in den Einstellungen des Programms abschalten; die neue Version wird nur heruntergeladen und installiert, wenn Sie „Ja“ antworten, von derselben Website und nur, wenn die digitale Signatur stimmt;",
       "Bereich Programme: winget (Microsoft) oder apt/dnf/zypper/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
+      "Remote und Android-App, nur wenn du sie einschaltest: Das Handy steuert das Programm über einen verschlüsselten Kanal (Noise), gekoppelt per QR-Code, der nur einmal gilt; die Daten gehen vom PC zum Handy und bleiben dort, beim Verantwortlichen kommt nichts an. Die Verbindung läuft über dein Heimnetz, über Tailscale (Tailscale Inc., die die IP-Adressen der Geräte nach ihrer eigenen Datenschutzerklärung verarbeitet) oder über ein Relay, das du selbst betreibst und das nur IP-Adressen, Uhrzeiten und Datenmenge sieht. Die Android-App hat kein Konto, keine Werbung und keine Telemetrie; sie nutzt die Kamera nur zum Lesen des QR-Codes und den Dateizugriff nur für die Funktionen auf dem Handy. Jedes gekoppelte Handy kann am PC widerrufen werden;",
       "Bereich Netzwerk, Geschwindigkeitstest, wenn du ihn startest: Er tauscht Testdaten mit speed.cloudflare.com (Cloudflare, Inc.) aus, das deine IP-Adresse erhält;",
       "Bereich Durchsuchbare PDFs, beim ersten Mal, wenn du eine Sprache nutzt: Die Sprachdatei wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse erhält. Die Dokumente werden auf deinem Computer gelesen und nirgendwohin gesendet;",
       "Bereich Musikbibliothek, wenn du das Häkchen bei „Jahr und Cover im Netz suchen“ lässt: Interpret und Album gelangen zusammen mit deiner IP-Adresse an MusicBrainz und Cover Art Archive (Internet Archive);",

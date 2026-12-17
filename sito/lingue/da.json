@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Bygget, så du intet mister",
-  "s_sotto": "Det er praktisk at arbejde med tusindvis af filer på én gang, indtil noget går galt. Derfor gælder fire regler i hver fane.",
+  "s_sotto": "Det er praktisk at arbejde med tusindvis af filer på én gang, indtil noget går galt. Derfor gælder fem regler i hver fane.",
   "regole": [
    [
     "Forhåndsvis først",
@@ -198,6 +198,10 @@
    [
     "Alt kan fortrydes",
     "Omdøbninger og flytninger kan rulles tilbage fra fanen Log."
+   ],
+   [
+    "Telefonen kun efter invitation",
+    "Fjernstyring slås kun til fra pc'en. En telefon kommer ind med en QR-kode, der kun virker én gang, over en krypteret kanal; den kan kun sende kommandoer fra en lukket liste, vælger aldrig stier (den bruger kun de punkter, pc'en har vist den), og du fjerner den fra pc'en, når du vil."
    ]
   ],
   "v_h2": "Det rigtige vindue",
@@ -543,6 +547,7 @@
      [
       "besked om ny version: ved hver start læser programmet en lille fil fra dette websted (<code>versione.json</code>) for at finde ud af, om der er en nyere version. Det sender ingen data og ingen identifikatorer: webstedet modtager kun IP-adressen og programmets versionsnummer, som ved ethvert besøg, på de vilkår, der er skrevet ovenfor. Det kan slås fra i programmets Indstillinger; det downloader og installerer kun den nye version, hvis du svarer »Ja«, fra samme websted, og kun hvis den digitale signatur stemmer;",
       "afsnittet Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman downloader de programmer, du har valgt, og søger efter opdateringer, når du beder om det;",
+      "Fjernstyring og Android-app, kun hvis du slår dem til: telefonen styrer programmet over en krypteret kanal (Noise) parret med en QR-kode, der kun virker én gang; data går fra pc'en til telefonen og bliver der, intet når den dataansvarlige. Forbindelsen går via dit hjemmenetværk, via Tailscale (Tailscale Inc., som behandler enhedernes IP-adresser efter sin egen privatlivspolitik) eller via et relay, du selv hoster, som kun ser IP-adresser, tidspunkter og mængden af trafik. Android-appen har ingen konto, ingen reklamer og ingen telemetri; den bruger kun kameraet til at læse QR-koden og kun filadgangen til funktionerne på telefonen. Hver parret telefon kan tilbagekaldes fra pc'en;",
       "afsnittet Netværk, hastighedstest, når du starter den: udveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som modtager din IP-adresse;",
       "afsnittet Søgbare PDF'er, første gang du bruger et sprog: sprogfilen hentes fra GitHub (GitHub, Inc.), som modtager din IP-adresse. Dokumenterne læses på din computer og sendes ikke nogen steder hen;",
       "afsnittet Musikbibliotek, hvis du lader „søg år og omslag på nettet” være afkrydset: kunstner og album når sammen med din IP-adresse til MusicBrainz og Cover Art Archive (Internet Archive);",

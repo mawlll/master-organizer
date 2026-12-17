@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Sukurta, kad nieko nepraradote",
-  "s_sotto": "Dirbti su tūkstančiais failų iš karto patogu, kol kas nors nenueina klaidingai. Todėl kiekviename skirtuke galioja keturios taisyklės.",
+  "s_sotto": "Dirbti su tūkstančiais failų iš karto patogu, kol kas nors nenueina klaidingai. Todėl kiekviename skirtuke galioja penkios taisyklės.",
   "regole": [
    [
     "Pirmiausia peržiūra",
@@ -198,6 +198,10 @@
    [
     "Viską galima atšaukti",
     "Pervadinimus ir perkėlimus galima atšaukti skirtuke Istorija."
+   ],
+   [
+    "Telefonas tik su kvietimu",
+    "Nuotolinė prieiga įjungiama tik kompiuteryje. Telefonas prisijungia QR kodu, kuris galioja tik vieną kartą, šifruotu kanalu; jis gali siųsti tik komandas iš uždaro sąrašo, niekada nepasirenka kelių (naudoja tik tuos elementus, kuriuos jam parodė kompiuteris), o jūs jį pašalinate iš kompiuterio, kada tik norite."
    ]
   ],
   "v_h2": "Tikras langas",
@@ -543,6 +547,7 @@
      [
       "pranešimas apie naują versiją: kiekvieno paleidimo metu programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
+      "Nuotolinė prieiga ir Android programėlė, tik jei jas įjungiate: telefonas valdo programą šifruotu kanalu (Noise), susietu QR kodu, kuris galioja tik vieną kartą; duomenys keliauja iš kompiuterio į telefoną ir ten lieka, valdytojui nepatenka nieko. Ryšys eina per jūsų namų tinklą, per Tailscale (Tailscale Inc., kuri tvarko įrenginių IP adresus pagal savo privatumo politiką) arba per jūsų pačių laikomą retransliatorių, kuris mato tik IP adresus, laiką ir srauto kiekį. Android programėlė neturi paskyros, reklamų ar telemetrijos; kamerą naudoja tik QR kodui nuskaityti, o prieigą prie failų tik funkcijoms telefone. Kiekvieną susietą telefoną galima atšaukti iš kompiuterio;",
       "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
       "skyrius Muzikos biblioteka, jei paliekate varnelę „ieškoti metų ir viršelio tinkle“: atlikėjas ir albumas kartu su jūsų IP adresu pasiekia MusicBrainz ir Cover Art Archive (Internet Archive);",

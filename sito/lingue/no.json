@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Bygget slik at du ikke mister noe",
-  "s_sotto": "Det er praktisk å jobbe med tusenvis av filer på én gang, helt til noe går galt. Derfor gjelder fire regler i hver fane.",
+  "s_sotto": "Det er praktisk å jobbe med tusenvis av filer på én gang, helt til noe går galt. Derfor gjelder fem regler i hver fane.",
   "regole": [
    [
     "Forhåndsvis først",
@@ -198,6 +198,10 @@
    [
     "Alt kan angres",
     "Navnebytter og flyttinger kan rulles tilbake fra fanen Logg."
+   ],
+   [
+    "Telefonen bare etter invitasjon",
+    "Fjernstyring slås bare på fra PC-en. En telefon kommer inn med en QR-kode som bare virker én gang, over en kryptert kanal; den kan bare sende kommandoer fra en lukket liste, velger aldri stier (den bruker bare elementene PC-en har vist den), og du fjerner den fra PC-en når du vil."
    ]
   ],
   "v_h2": "Det virkelige vinduet",
@@ -543,6 +547,7 @@
      [
       "varsel om ny versjon: ved hver oppstart leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
       "delen Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
+      "Fjernstyring og Android-app, bare hvis du slår dem på: telefonen styrer programmet over en kryptert kanal (Noise) sammenkoblet med en QR-kode som bare virker én gang; dataene går fra PC-en til telefonen og blir der, ingenting når den behandlingsansvarlige. Tilkoblingen går gjennom hjemmenettet ditt, gjennom Tailscale (Tailscale Inc., som behandler enhetenes IP-adresser etter sin egen personvernerklæring) eller gjennom et relé du drifter selv, som bare ser IP-adresser, tidspunkter og trafikkmengde. Android-appen har ingen konto, ingen reklame og ingen telemetri; den bruker kameraet bare til å lese QR-koden og filtilgangen bare til funksjonene på telefonen. Hver sammenkoblet telefon kan tilbakekalles fra PC-en;",
       "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din;",
       "delen Søkbare PDF-er, første gang du bruker et språk: språkfilen lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din. Dokumentene leses på datamaskinen din og sendes ingen steder;",
       "delen Musikkbibliotek, hvis du lar «søk år og omslag på nettet» stå avmerket: artist og album kommer, sammen med IP-adressen din, til MusicBrainz og Cover Art Archive (Internet Archive);",

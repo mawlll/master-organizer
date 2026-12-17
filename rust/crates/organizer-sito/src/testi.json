@@ -638,7 +638,7 @@
      ]
     ],
     "s_h2": "Fatto per non perdere niente",
-    "s_sotto": "Lavorare su migliaia di file in un colpo è comodo finché qualcosa va storto. Per questo ci sono quattro regole che valgono in ogni scheda.",
+    "s_sotto": "Lavorare su migliaia di file in un colpo è comodo finché qualcosa va storto. Per questo ci sono cinque regole che valgono in ogni scheda.",
     "regole": [
      [
       "Prima l'anteprima",
@@ -655,6 +655,10 @@
      [
       "Tutto si annulla",
       "Rinomine, spostamenti e tag si riportano indietro dalla scheda Registro."
+     ],
+     [
+      "Il telefono solo su invito",
+      "Il Remoto si accende solo dal PC. Un telefono entra con un QR che vale una volta sola, su un canale cifrato; può dare solo i comandi di una lista chiusa, non sceglie percorsi (usa solo le voci che il PC gli ha mostrato) e lo togli dal PC quando vuoi."
      ]
     ],
     "v_h2": "La finestra vera",
@@ -841,6 +845,7 @@
        [
         "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
         "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
+        "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
         "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
         "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
         "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",
@@ -1715,7 +1720,7 @@
      ]
     ],
     "s_h2": "Built so you lose nothing",
-    "s_sotto": "Working on thousands of files at once is handy until something goes wrong. That is why four rules apply on every tab.",
+    "s_sotto": "Working on thousands of files at once is handy until something goes wrong. That is why five rules apply on every tab.",
     "regole": [
      [
       "Preview first",
@@ -1732,6 +1737,10 @@
      [
       "Everything can be undone",
       "Renames and moves can be rolled back from the History tab."
+     ],
+     [
+      "The phone by invitation only",
+      "Remote is turned on only from the PC. A phone joins with a QR code that works once, over an encrypted channel; it can only send commands from a closed list, never picks paths (it only uses the items the PC has shown it), and you remove it from the PC whenever you want."
      ]
     ],
     "v_h2": "The real window",
@@ -1918,6 +1927,7 @@
        [
         "new-version notice: every time it starts the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
         "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
+        "Remote and Android app, only if you turn them on: the phone controls the program over an encrypted channel (Noise) paired with a QR code that works once; data goes from the PC to the phone and stays there, nothing reaches the controller. The connection runs over your home network, through Tailscale (Tailscale Inc., which processes the devices' IP addresses under its own privacy policy) or through a relay you host yourself, which only sees IP addresses, times and amount of traffic. The Android app has no account, ads or telemetry; it uses the camera only to read the QR code and file access only for the features on the phone. Every paired phone can be revoked from the PC;",
         "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
         "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
         "Music library section, if you leave “find year and cover online” ticked: artist and album, together with your IP address, reach MusicBrainz and Cover Art Archive (Internet Archive);",

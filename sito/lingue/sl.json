@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Narejen, da ne izgubite ničesar",
-  "s_sotto": "Delo s tisoči datotek naenkrat je priročno, dokler ne gre kaj narobe. Zato na vsakem zavihku veljajo štiri pravila.",
+  "s_sotto": "Delo s tisoči datotek naenkrat je priročno, dokler ne gre kaj narobe. Zato na vsakem zavihku velja pet pravil.",
   "regole": [
    [
     "Najprej predogled",
@@ -198,6 +198,10 @@
    [
     "Vse je mogoče razveljaviti",
     "Preimenovanja in premike lahko vrnete na zavihku Zgodovina."
+   ],
+   [
+    "Telefon samo na povabilo",
+    "Oddaljeni dostop se vklopi samo na računalniku. Telefon vstopi s kodo QR, ki velja samo enkrat, po šifriranem kanalu; pošilja lahko samo ukaze z zaprtega seznama, nikoli ne izbira poti (uporablja samo elemente, ki mu jih je pokazal računalnik), in ga odstranite z računalnika, kadar želite."
    ]
   ],
   "v_h2": "Pravo okno",
@@ -543,6 +547,7 @@
      [
       "obvestilo o novi različici: ob vsakem zagonu program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
       "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
+      "Oddaljeni dostop in aplikacija za Android, samo če ju vklopite: telefon upravlja program po šifriranem kanalu (Noise), seznanjenem s kodo QR, ki velja samo enkrat; podatki gredo z računalnika na telefon in ostanejo tam, do upravljavca ne pride nič. Povezava poteka prek vašega domačega omrežja, prek Tailscale (Tailscale Inc., ki obdeluje naslove IP naprav v skladu s svojim pravilnikom o zasebnosti) ali prek posrednika, ki ga gostite sami in ki vidi samo naslove IP, čase in količino prometa. Aplikacija za Android nima računa, oglasov ali telemetrije; kamero uporablja samo za branje kode QR, dostop do datotek pa samo za funkcije na telefonu. Vsak seznanjeni telefon lahko prekličete z računalnika;",
       "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP;",
       "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
       "razdelek Glasbena knjižnica, če pustiš kljukico pri „poišči leto in naslovnico v omrežju“: izvajalec in album skupaj z tvojim naslovom IP prideta do MusicBrainz in Cover Art Archive (Internet Archive);",

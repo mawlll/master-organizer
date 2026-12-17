@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Veidots tā, lai nekas nepazustu",
-  "s_sotto": "Strādāt ar tūkstošiem failu reizē ir ērti, līdz kaut kas noiet greizi. Tāpēc katrā cilnē darbojas četri noteikumi.",
+  "s_sotto": "Strādāt ar tūkstošiem failu reizē ir ērti, līdz kaut kas noiet greizi. Tāpēc katrā cilnē darbojas pieci noteikumi.",
   "regole": [
    [
     "Vispirms priekšskatījums",
@@ -198,6 +198,10 @@
    [
     "Visu var atsaukt",
     "Pārdēvēšanu un pārvietošanu var atsaukt no cilnes Žurnāls."
+   ],
+   [
+    "Tālrunis tikai ar ielūgumu",
+    "Attālo piekļuvi var ieslēgt tikai datorā. Tālrunis pievienojas ar QR kodu, kas derīgs tikai vienu reizi, pa šifrētu kanālu; tas var sūtīt tikai komandas no slēgta saraksta, nekad neizvēlas ceļus (izmanto tikai tos vienumus, ko dators tam ir parādījis), un jūs to noņemat no datora, kad vien vēlaties."
    ]
   ],
   "v_h2": "Īstais logs",
@@ -543,6 +547,7 @@
      [
       "paziņojums par jaunu versiju: katrā palaišanas reizē programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
+      "Attālā piekļuve un Android lietotne, tikai ja tās ieslēdzat: tālrunis vada programmu pa šifrētu kanālu (Noise), kas savienots pārī ar QR kodu, kurš derīgs tikai vienu reizi; dati iet no datora uz tālruni un paliek tur, pārzinim nenonāk nekas. Savienojums iet caur jūsu mājas tīklu, caur Tailscale (Tailscale Inc., kas apstrādā ierīču IP adreses saskaņā ar savu privātuma politiku) vai caur jūsu paša uzturētu retranslatoru, kas redz tikai IP adreses, laikus un datplūsmas apjomu. Android lietotnei nav konta, reklāmu vai telemetrijas; tā izmanto kameru tikai QR koda nolasīšanai un piekļuvi failiem tikai funkcijām tālrunī. Katru pārī savienotu tālruni var atsaukt no datora;",
       "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
       "sadaļa Mūzikas bibliotēka, ja atstājat ķeksi «meklēt gadu un vāciņu tīklā»: izpildītājs un albums kopā ar jūsu IP adresi nonāk pie MusicBrainz un Cover Art Archive (Internet Archive);",

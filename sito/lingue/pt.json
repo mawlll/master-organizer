@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Feito para não perder nada",
-  "s_sotto": "Trabalhar com milhares de ficheiros de uma vez é cómodo até algo correr mal. Por isso aplicam-se quatro regras em cada separador.",
+  "s_sotto": "Trabalhar com milhares de ficheiros de uma vez é cómodo até algo correr mal. Por isso aplicam-se cinco regras em cada separador.",
   "regole": [
    [
     "Primeiro a pré-visualização",
@@ -198,6 +198,10 @@
    [
     "Tudo se pode anular",
     "As mudanças de nome e os movimentos podem ser revertidos no separador Histórico."
+   ],
+   [
+    "O telemóvel só por convite",
+    "O Remoto só se ativa a partir do PC. Um telemóvel entra com um código QR que vale uma única vez, por um canal cifrado; só pode enviar comandos de uma lista fechada, nunca escolhe caminhos (usa apenas os itens que o PC lhe mostrou) e pode removê-lo a partir do PC quando quiser."
    ]
   ],
   "v_h2": "A janela real",
@@ -543,6 +547,7 @@
      [
       "aviso de versão nova: a cada arranque o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
+      "Remoto e aplicação Android, só se os ativar: o telemóvel controla o programa por um canal cifrado (Noise) emparelhado com um código QR que vale uma única vez; os dados vão do PC para o telemóvel e ficam lá, nada chega ao responsável. A ligação passa pela sua rede de casa, pelo Tailscale (Tailscale Inc., que trata os endereços IP dos dispositivos segundo a sua própria política de privacidade) ou por um retransmissor alojado por si, que só vê endereços IP, horas e quantidade de tráfego. A aplicação Android não tem conta, publicidade nem telemetria; usa a câmara só para ler o código QR e o acesso aos ficheiros só para as funções no telemóvel. Cada telemóvel emparelhado pode ser revogado a partir do PC;",
       "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP;",
       "secção PDF pesquisáveis, à primeira vez que usa um idioma: o ficheiro do idioma transfere-se do GitHub (GitHub, Inc.), que recebe o seu endereço IP. Os documentos leem-se no seu computador e não são enviados para lado nenhum;",
       "secção Biblioteca de música, se deixar a marca «procurar ano e capa na rede»: artista e álbum, juntamente com o seu endereço IP, chegam ao MusicBrainz e ao Cover Art Archive (Internet Archive);",

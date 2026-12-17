@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Napravljen da ništa ne izgubite",
-  "s_sotto": "Rad na tisućama datoteka odjednom zgodan je dok nešto ne pođe po zlu. Zato na svakoj kartici vrijede četiri pravila.",
+  "s_sotto": "Rad na tisućama datoteka odjednom zgodan je dok nešto ne pođe po zlu. Zato na svakoj kartici vrijedi pet pravila.",
   "regole": [
    [
     "Prvo pregled",
@@ -198,6 +198,10 @@
    [
     "Sve se može poništiti",
     "Preimenovanja i premještanja mogu se vratiti na kartici Povijest."
+   ],
+   [
+    "Telefon samo uz pozivnicu",
+    "Udaljeni pristup uključuje se samo na računalu. Telefon ulazi QR kodom koji vrijedi samo jednom, šifriranim kanalom; može slati samo naredbe s zatvorenog popisa, nikad ne bira putanje (koristi samo stavke koje mu je računalo pokazalo), a uklanjate ga s računala kad god želite."
    ]
   ],
   "v_h2": "Pravi prozor",
@@ -543,6 +547,7 @@
      [
       "obavijest o novoj verziji: pri svakom pokretanju program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
       "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
+      "Udaljeni pristup i aplikacija za Android, samo ako ih uključite: telefon upravlja programom šifriranim kanalom (Noise) uparenim QR kodom koji vrijedi samo jednom; podaci idu s računala na telefon i ondje ostaju, voditelju obrade ne stiže ništa. Veza ide preko vaše kućne mreže, preko Tailscale (Tailscale Inc., koji obrađuje IP adrese uređaja prema vlastitim pravilima o privatnosti) ili preko posrednika kojeg sami hostate, koji vidi samo IP adrese, vremena i količinu prometa. Aplikacija za Android nema račun, oglase ni telemetriju; kameru koristi samo za čitanje QR koda, a pristup datotekama samo za funkcije na telefonu. Svaki upareni telefon može se opozvati s računala;",
       "odjeljak Mreža, test brzine, kad ga pokreneš: razmjenjuje probne podatke sa speed.cloudflare.com (Cloudflare, Inc.), koji prima tvoju IP adresu;",
       "odjeljak Pretraživi PDF-ovi, prvi put kad koristiš neki jezik: datoteka jezika preuzima se s GitHuba (GitHub, Inc.), koji prima tvoju IP adresu. Dokumenti se čitaju na tvom računalu i nikamo se ne šalju;",
       "odjeljak Glazbena biblioteka, ako ostaviš kvačicu na „traži godinu i naslovnicu na mreži“: izvođač i album, zajedno s tvojom IP adresom, stižu do MusicBrainza i Cover Art Archivea (Internet Archive);",

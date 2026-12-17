@@ -2,7 +2,7 @@ name: organizer
 services:
   sito:
     build: ./sito
-    image: organizer_sito:0.1.36
+    image: organizer_sito:0.1.37
     container_name: organizer_sito
     ports:
       - "127.0.0.1:7011:8080"

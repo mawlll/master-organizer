@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Făcut ca să nu pierzi nimic",
-  "s_sotto": "Lucrul pe mii de fișiere deodată e comod până se strică ceva. De aceea pe fiecare filă se aplică patru reguli.",
+  "s_sotto": "Lucrul pe mii de fișiere deodată e comod până se strică ceva. De aceea pe fiecare filă se aplică cinci reguli.",
   "regole": [
    [
     "Mai întâi previzualizarea",
@@ -198,6 +198,10 @@
    [
     "Totul poate fi anulat",
     "Redenumirile și mutările pot fi anulate din fila Jurnal."
+   ],
+   [
+    "Telefonul doar pe bază de invitație",
+    "Funcția La distanță se pornește doar de pe PC. Un telefon intră cu un cod QR valabil o singură dată, pe un canal criptat; poate trimite doar comenzi dintr-o listă închisă, nu alege niciodată căi (folosește doar elementele pe care i le-a arătat PC-ul) și îl scoți de pe PC oricând vrei."
    ]
   ],
   "v_h2": "Fereastra adevărată",
@@ -543,6 +547,7 @@
      [
       "notificarea unei versiuni noi: la fiecare pornire programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
+      "La distanță și aplicația Android, doar dacă le pornești: telefonul controlează programul pe un canal criptat (Noise) asociat cu un cod QR valabil o singură dată; datele merg de pe PC pe telefon și rămân acolo, la operator nu ajunge nimic. Conexiunea trece prin rețeaua ta de acasă, prin Tailscale (Tailscale Inc., care prelucrează adresele IP ale dispozitivelor conform propriei politici de confidențialitate) sau printr-un releu găzduit chiar de tine, care vede doar adrese IP, ore și cantitatea de trafic. Aplicația Android nu are cont, reclame sau telemetrie; folosește camera doar pentru a citi codul QR și accesul la fișiere doar pentru funcțiile de pe telefon. Orice telefon asociat poate fi revocat de pe PC;",
       "secțiunea Rețea, test de viteză, când îl pornești: schimbă date de test cu speed.cloudflare.com (Cloudflare, Inc.), care primește adresa ta IP;",
       "secțiunea PDF-uri căutabile, prima dată când folosești o limbă: fișierul limbii se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP. Documentele se citesc pe computerul tău și nu sunt trimise nicăieri;",
       "secțiunea Bibliotecă muzicală, dacă lași bifa «caută anul și coperta în rețea»: artistul și albumul, împreună cu adresa ta IP, ajung la MusicBrainz și Cover Art Archive (Internet Archive);",

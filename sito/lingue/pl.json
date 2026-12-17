@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Zbudowany tak, żebyś niczego nie stracił",
-  "s_sotto": "Praca na tysiącach plików naraz jest wygodna, dopóki coś nie pójdzie nie tak. Dlatego na każdej karcie obowiązują cztery zasady.",
+  "s_sotto": "Praca na tysiącach plików naraz jest wygodna, dopóki coś nie pójdzie nie tak. Dlatego na każdej karcie obowiązuje pięć zasad.",
   "regole": [
    [
     "Najpierw podgląd",
@@ -198,6 +198,10 @@
    [
     "Wszystko można cofnąć",
     "Zmiany nazw i przeniesienia można wycofać z karty Dziennik."
+   ],
+   [
+    "Telefon tylko na zaproszenie",
+    "Zdalny dostęp włącza się tylko na PC. Telefon dołącza za pomocą kodu QR ważnego jeden raz, szyfrowanym kanałem; może wysyłać tylko polecenia z zamkniętej listy, nigdy nie wybiera ścieżek (używa tylko pozycji, które pokazał mu PC), a usuwasz go z PC, kiedy chcesz."
    ]
   ],
   "v_h2": "Prawdziwe okno",
@@ -543,6 +547,7 @@
      [
       "powiadomienie o nowej wersji: przy każdym uruchomieniu program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; nową wersję pobiera i instaluje tylko wtedy, gdy odpowiesz „Tak”, z tej samej strony, i tylko jeśli podpis cyfrowy się zgadza;",
       "sekcja Programy: winget (Microsoft) lub apt/dnf/zypper/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
+      "Zdalny dostęp i aplikacja Android, tylko jeśli je włączysz: telefon steruje programem szyfrowanym kanałem (Noise) sparowanym kodem QR ważnym jeden raz; dane trafiają z PC na telefon i tam zostają, nic nie trafia do administratora. Połączenie przechodzi przez Twoją sieć domową, przez Tailscale (Tailscale Inc., która przetwarza adresy IP urządzeń zgodnie z własną polityką prywatności) lub przez przekaźnik, który hostujesz sam i który widzi tylko adresy IP, godziny i ilość ruchu. Aplikacja Android nie ma konta, reklam ani telemetrii; używa aparatu tylko do odczytania kodu QR, a dostępu do plików tylko do funkcji na telefonie. Każdy sparowany telefon można odwołać z PC;",
       "sekcja Sieć, test szybkości, gdy go uruchamiasz: wymienia dane testowe z speed.cloudflare.com (Cloudflare, Inc.), który otrzymuje Twój adres IP;",
       "sekcja Przeszukiwalne pliki PDF, za pierwszym razem, gdy używasz języka: plik języka jest pobierany z GitHub (GitHub, Inc.), który otrzymuje Twój adres IP. Dokumenty są odczytywane na Twoim komputerze i nigdzie nie są wysyłane;",
       "sekcja Biblioteka muzyczna, jeśli zostawisz zaznaczone „szukaj roku i okładki w sieci”: wykonawca i album, razem z Twoim adresem IP, trafiają do MusicBrainz i Cover Art Archive (Internet Archive);",

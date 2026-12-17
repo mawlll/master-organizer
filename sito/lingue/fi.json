@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Tehty niin, ettet menetä mitään",
-  "s_sotto": "Tuhansien tiedostojen käsittely kerralla on kätevää, kunnes jokin menee pieleen. Siksi jokaisella välilehdellä pätee neljä sääntöä.",
+  "s_sotto": "Tuhansien tiedostojen käsittely kerralla on kätevää, kunnes jokin menee pieleen. Siksi jokaisella välilehdellä pätee viisi sääntöä.",
   "regole": [
    [
     "Esikatselu ensin",
@@ -198,6 +198,10 @@
    [
     "Kaiken voi kumota",
     "Uudelleennimeämiset ja siirrot voi perua Loki-välilehdeltä."
+   ],
+   [
+    "Puhelin vain kutsusta",
+    "Etäkäytön voi kytkeä päälle vain tietokoneelta. Puhelin liittyy kerran toimivalla QR-koodilla salattua kanavaa pitkin; se voi lähettää vain suljetun luettelon komentoja, ei koskaan valitse polkuja (se käyttää vain kohteita, jotka tietokone on sille näyttänyt), ja poistat sen tietokoneelta milloin haluat."
    ]
   ],
   "v_h2": "Oikea ikkuna",
@@ -543,6 +547,7 @@
      [
       "ilmoitus uudesta versiosta: jokaisella käynnistyskerralla ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
+      "Etäkäyttö ja Android-sovellus, vain jos otat ne käyttöön: puhelin ohjaa ohjelmaa salattua kanavaa (Noise) pitkin, joka yhdistetään kerran toimivalla QR-koodilla; tiedot kulkevat tietokoneelta puhelimeen ja jäävät sinne, rekisterinpitäjälle ei tule mitään. Yhteys kulkee kotiverkkosi kautta, Tailscalen kautta (Tailscale Inc., joka käsittelee laitteiden IP-osoitteita oman tietosuojakäytäntönsä mukaisesti) tai itse ylläpitämäsi välityspalvelimen kautta, joka näkee vain IP-osoitteet, ajat ja liikenteen määrän. Android-sovelluksessa ei ole tiliä, mainoksia eikä telemetriaa; se käyttää kameraa vain QR-koodin lukemiseen ja tiedostojen käyttöoikeutta vain puhelimen toimintoihin. Jokaisen yhdistetyn puhelimen voi perua tietokoneelta;",
       "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
       "Musiikkikirjasto-osio, jos jätät valinnan ”hae vuosi ja kansikuva verkosta” päälle: artisti ja albumi päätyvät IP-osoitteesi kanssa MusicBrainziin ja Cover Art Archiveen (Internet Archive);",

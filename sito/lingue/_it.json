@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Fatto per non perdere niente",
-  "s_sotto": "Lavorare su migliaia di file in un colpo è comodo finché qualcosa va storto. Per questo ci sono quattro regole che valgono in ogni scheda.",
+  "s_sotto": "Lavorare su migliaia di file in un colpo è comodo finché qualcosa va storto. Per questo ci sono cinque regole che valgono in ogni scheda.",
   "regole": [
    [
     "Prima l'anteprima",
@@ -198,6 +198,10 @@
    [
     "Tutto si annulla",
     "Rinomine, spostamenti e tag si riportano indietro dalla scheda Registro."
+   ],
+   [
+    "Il telefono solo su invito",
+    "Il Remoto si accende solo dal PC. Un telefono entra con un QR che vale una volta sola, su un canale cifrato; può dare solo i comandi di una lista chiusa, non sceglie percorsi (usa solo le voci che il PC gli ha mostrato) e lo togli dal PC quando vuoi."
    ]
   ],
   "v_h2": "La finestra vera",
@@ -543,6 +547,7 @@
      [
       "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
       "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
+      "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
       "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
       "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
       "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",

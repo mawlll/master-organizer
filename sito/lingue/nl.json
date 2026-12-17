@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Gebouwd zodat je niets kwijtraakt",
-  "s_sotto": "Duizenden bestanden tegelijk bewerken is handig tot er iets misgaat. Daarom gelden op elk tabblad vier regels.",
+  "s_sotto": "Duizenden bestanden tegelijk bewerken is handig tot er iets misgaat. Daarom gelden op elk tabblad vijf regels.",
   "regole": [
    [
     "Eerst de voorvertoning",
@@ -198,6 +198,10 @@
    [
     "Alles is ongedaan te maken",
     "Hernoemingen en verplaatsingen kunnen worden teruggedraaid via het tabblad Geschiedenis."
+   ],
+   [
+    "De telefoon alleen op uitnodiging",
+    "Op afstand gaat alleen aan vanaf de pc. Een telefoon komt binnen met een QR-code die één keer werkt, over een versleuteld kanaal; hij kan alleen opdrachten uit een gesloten lijst geven, kiest nooit paden (hij gebruikt alleen de items die de pc hem heeft getoond) en je verwijdert hem vanaf de pc wanneer je wilt."
    ]
   ],
   "v_h2": "Het echte venster",
@@ -543,6 +547,7 @@
      [
       "melding van een nieuwe versie: bij elke start leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
       "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
+      "Op afstand en Android-app, alleen als je ze aanzet: de telefoon bestuurt het programma over een versleuteld kanaal (Noise) dat is gekoppeld met een QR-code die één keer werkt; de gegevens gaan van de pc naar de telefoon en blijven daar, er komt niets bij de verwerkingsverantwoordelijke. De verbinding loopt via je thuisnetwerk, via Tailscale (Tailscale Inc., die de IP-adressen van de apparaten verwerkt volgens haar eigen privacyverklaring) of via een relay die je zelf host, die alleen IP-adressen, tijdstippen en de hoeveelheid verkeer ziet. De Android-app heeft geen account, advertenties of telemetrie; hij gebruikt de camera alleen om de QR-code te lezen en de toegang tot bestanden alleen voor de functies op de telefoon. Elke gekoppelde telefoon kan vanaf de pc worden ingetrokken;",
       "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt;",
       "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
       "sectie Muziekbibliotheek, als je „zoek jaar en cover op internet” aangevinkt laat: artiest en album komen, samen met je IP-adres, bij MusicBrainz en Cover Art Archive (Internet Archive) terecht;",

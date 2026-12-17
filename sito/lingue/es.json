@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Hecho para que no pierdas nada",
-  "s_sotto": "Trabajar con miles de archivos a la vez es cómodo hasta que algo sale mal. Por eso en cada pestaña se aplican cuatro reglas.",
+  "s_sotto": "Trabajar con miles de archivos a la vez es cómodo hasta que algo sale mal. Por eso en cada pestaña se aplican cinco reglas.",
   "regole": [
    [
     "Primero la vista previa",
@@ -198,6 +198,10 @@
    [
     "Todo se puede deshacer",
     "Los cambios de nombre y los movimientos se pueden revertir desde la pestaña Historial."
+   ],
+   [
+    "El teléfono, solo por invitación",
+    "Remoto solo se activa desde el PC. Un teléfono entra con un código QR que vale una sola vez, por un canal cifrado; solo puede enviar órdenes de una lista cerrada, nunca elige rutas (solo usa los elementos que el PC le ha mostrado) y lo quitas desde el PC cuando quieras."
    ]
   ],
   "v_h2": "La ventana real",
@@ -543,6 +547,7 @@
      [
       "aviso de versión nueva: en cada inicio el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; descarga e instala la versión nueva solo si respondes «Sí», desde el mismo sitio, y solo si la firma digital cuadra;",
       "sección Programas: winget (Microsoft) o apt/dnf/zypper/pacman descargan las aplicaciones que has elegido y buscan actualizaciones, cuando lo pides;",
+      "Remoto y aplicación Android, solo si los activas: el teléfono controla el programa por un canal cifrado (Noise) vinculado con un código QR que vale una sola vez; los datos van del PC al teléfono y se quedan allí, al responsable no le llega nada. La conexión pasa por la red de tu casa, por Tailscale (Tailscale Inc., que trata las direcciones IP de los dispositivos según su propia política de privacidad) o por un relé que alojas tú mismo, que solo ve direcciones IP, horas y cantidad de tráfico. La aplicación Android no tiene cuenta, publicidad ni telemetría; usa la cámara solo para leer el código QR y el acceso a los archivos solo para las funciones del teléfono. Cada teléfono vinculado se puede revocar desde el PC;",
       "sección Red, prueba de velocidad, cuando la inicias: intercambia datos de prueba con speed.cloudflare.com (Cloudflare, Inc.), que recibe tu dirección IP;",
       "sección PDF con búsqueda, la primera vez que usas un idioma: el archivo del idioma se descarga de GitHub (GitHub, Inc.), que recibe tu dirección IP. Los documentos se leen en tu ordenador y no se envían a ninguna parte;",
       "sección Biblioteca musical, si dejas la marca «buscar año y portada en la red»: artista y álbum, junto con tu dirección IP, llegan a MusicBrainz y Cover Art Archive (Internet Archive);",

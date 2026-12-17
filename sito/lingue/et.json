@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Tehtud nii, et sa midagi ei kaota",
-  "s_sotto": "Tuhandete failidega korraga töötamine on mugav seni, kuni midagi untsu läheb. Seepärast kehtib igal vahekaardil neli reeglit.",
+  "s_sotto": "Tuhandete failidega korraga töötamine on mugav seni, kuni midagi untsu läheb. Seepärast kehtib igal vahekaardil viis reeglit.",
   "regole": [
    [
     "Kõigepealt eelvaade",
@@ -198,6 +198,10 @@
    [
     "Kõik saab tagasi võtta",
     "Ümbernimetamisi ja teisaldamisi saab tagasi võtta vahekaardilt Logi."
+   ],
+   [
+    "Telefon ainult kutsega",
+    "Kaugjuhtimise saab sisse lülitada ainult arvutist. Telefon liitub QR-koodiga, mis kehtib ainult üks kord, krüpteeritud kanalis; see saab saata ainult suletud loendi käske, ei vali kunagi teid (kasutab ainult neid kirjeid, mida arvuti on talle näidanud), ja sa eemaldad selle arvutist, millal iganes soovid."
    ]
   ],
   "v_h2": "Päris aken",
@@ -543,6 +547,7 @@
      [
       "teade uuest versioonist: igal käivitamisel loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
+      "Kaugjuhtimine ja Androidi rakendus, ainult kui need sisse lülitad: telefon juhib programmi krüpteeritud kanalis (Noise), mis seotakse ainult üks kord kehtiva QR-koodiga; andmed liiguvad arvutist telefoni ja jäävad sinna, vastutavale töötlejale ei jõua midagi. Ühendus käib sinu koduvõrgu kaudu, Tailscale'i kaudu (Tailscale Inc., mis töötleb seadmete IP-aadresse oma privaatsuspoliitika järgi) või ise majutatud releeserveri kaudu, mis näeb ainult IP-aadresse, kellaaegu ja liikluse mahtu. Androidi rakendusel pole kontot, reklaame ega telemeetriat; see kasutab kaamerat ainult QR-koodi lugemiseks ja failidele juurdepääsu ainult telefonis olevate funktsioonide jaoks. Iga seotud telefoni saab arvutist tühistada;",
       "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
       "jaotis Muusikaraamatukogu, kui jätad linnukese «otsi aastat ja kaanepilti võrgust»: esitaja ja album koos sinu IP-aadressiga jõuavad MusicBrainzi ja Cover Art Archive'i (Internet Archive);",

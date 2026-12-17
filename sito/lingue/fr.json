@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Conçu pour que vous ne perdiez rien",
-  "s_sotto": "Travailler sur des milliers de fichiers à la fois est pratique, jusqu'à ce que quelque chose tourne mal. C'est pourquoi quatre règles valent sur chaque onglet.",
+  "s_sotto": "Travailler sur des milliers de fichiers à la fois est pratique, jusqu'à ce que quelque chose tourne mal. C'est pourquoi cinq règles valent sur chaque onglet.",
   "regole": [
    [
     "D'abord l'aperçu",
@@ -198,6 +198,10 @@
    [
     "Tout s'annule",
     "Les renommages et les déplacements peuvent être annulés depuis l'onglet Historique."
+   ],
+   [
+    "Le téléphone sur invitation seulement",
+    "La fonction À distance ne s'active que depuis le PC. Un téléphone entre avec un code QR valable une seule fois, sur un canal chiffré ; il ne peut envoyer que les commandes d'une liste fermée, ne choisit jamais de chemins (il utilise seulement les éléments que le PC lui a montrés) et vous le retirez depuis le PC quand vous voulez."
    ]
   ],
   "v_h2": "La vraie fenêtre",
@@ -543,6 +547,7 @@
      [
       "avis de nouvelle version : à chaque démarrage, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
       "section Applications : winget (Microsoft) ou apt/dnf/zypper/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
+      "À distance et application Android, seulement si vous les activez : le téléphone pilote le programme par un canal chiffré (Noise) associé avec un code QR valable une seule fois ; les données vont du PC au téléphone et y restent, rien n'arrive au responsable du traitement. La connexion passe par votre réseau domestique, par Tailscale (Tailscale Inc., qui traite les adresses IP des appareils selon sa propre politique de confidentialité) ou par un relais que vous hébergez vous-même, qui ne voit que les adresses IP, les horaires et la quantité de trafic. L'application Android n'a ni compte, ni publicité, ni télémétrie ; elle utilise l'appareil photo uniquement pour lire le code QR et l'accès aux fichiers uniquement pour les fonctions sur le téléphone. Chaque téléphone associé peut être révoqué depuis le PC ;",
       "section Réseau, test de débit, quand vous le lancez : il échange des données de test avec speed.cloudflare.com (Cloudflare, Inc.), qui reçoit votre adresse IP ;",
       "section PDF recherchables, la première fois que vous utilisez une langue : le fichier de la langue est téléchargé depuis GitHub (GitHub, Inc.), qui reçoit votre adresse IP. Les documents sont lus sur votre ordinateur et ne sont envoyés nulle part ;",
       "section Bibliothèque musicale, si vous laissez la case « chercher l'année et la pochette en ligne » cochée : l'artiste et l'album, avec votre adresse IP, parviennent à MusicBrainz et Cover Art Archive (Internet Archive) ;",

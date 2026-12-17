@@ -181,7 +181,7 @@
    ]
   ],
   "s_h2": "Úgy készült, hogy semmit se veszíts el",
-  "s_sotto": "Több ezer fájllal egyszerre dolgozni kényelmes, amíg el nem romlik valami. Ezért minden lapon négy szabály érvényes.",
+  "s_sotto": "Több ezer fájllal egyszerre dolgozni kényelmes, amíg el nem romlik valami. Ezért minden lapon öt szabály érvényes.",
   "regole": [
    [
     "Előbb az előnézet",
@@ -198,6 +198,10 @@
    [
     "Minden visszavonható",
     "Az átnevezések és áthelyezések a Napló lapról visszavonhatók."
+   ],
+   [
+    "A telefon csak meghívással",
+    "A Távoli elérés csak a számítógépről kapcsolható be. Egy telefon egyszer használható QR-kóddal csatlakozik, titkosított csatornán; csak egy zárt lista parancsait küldheti, soha nem választ elérési utat (csak azokat az elemeket használja, amelyeket a számítógép megmutatott neki), és bármikor eltávolíthatod a számítógépről."
    ]
   ],
   "v_h2": "Az igazi ablak",
@@ -543,6 +547,7 @@
      [
       "új verzió értesítése: minden indításkor a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
+      "Távoli elérés és Android alkalmazás, csak ha bekapcsolod őket: a telefon egy csak egyszer használható QR-kóddal párosított titkosított csatornán (Noise) vezérli a programot; az adatok a számítógépről a telefonra mennek és ott maradnak, az adatkezelőhöz semmi nem jut el. A kapcsolat az otthoni hálózatodon, a Tailscale-en (Tailscale Inc., amely az eszközök IP-címeit a saját adatvédelmi tájékoztatója szerint kezeli) vagy egy általad üzemeltetett továbbítón keresztül megy, amely csak IP-címeket, időpontokat és a forgalom mennyiségét látja. Az Android alkalmazásnak nincs fiókja, hirdetése és telemetriája; a kamerát csak a QR-kód beolvasására, a fájlhozzáférést csak a telefonon futó funkciókhoz használja. Minden párosított telefon visszavonható a számítógépről;",
       "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet;",
       "Kereshető PDF-ek rész, amikor először használsz egy nyelvet: a nyelvi fájl a GitHubról (GitHub, Inc.) töltődik le, amely megkapja az IP-címedet. A dokumentumokat a számítógéped olvassa be, és nem küldi el sehová;",
       "Zenei gyűjtemény rész, ha bejelölve hagyod az «év és borító keresése a hálózaton» opciót: az előadó és az album az IP-címeddel együtt eljut a MusicBrainzhez és a Cover Art Archive-hoz (Internet Archive);",
