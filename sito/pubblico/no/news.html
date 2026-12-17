@@ -98,7 +98,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nytt</h2>
-      <details class="ver" open><summary><h3>0.21.0 · 2026-12-15</h3></summary>
+      <details class="ver" open><summary><h3>0.22.0 · 2026-12-17</h3></summary>
+      <ul>
+        <li>Nettleser: profilene i Chrome, Edge, Brave, Opera, Vivaldi og Firefox og hvor mye plass de tar; tømming av bare hurtigminnet (informasjonskapsler, passord og historikk blir aldri lest eller rørt); bokmerker eksportert til HTML eller til en kopi kryptert med passord; liste over utvidelser.</li>
+        <li>Synkroniser: par av mapper som holdes like i én retning, i modusene Kopier og Speil, med forhåndsvisning og valg ved konflikter. Ingenting overskrives uten en vei tilbake: gamle versjoner og fjernede filer havner i Papirkurven. Speil stopper hvis kilden er tom, hvis den ville fjerne for mange filer, eller hvis Papirkurven ikke er stor nok.</li>
+        <li>Sikkerhetskopi: daterte versjoner av én eller flere mapper, der identiske filer ikke tar ekstra plass (harde lenker), verifisering med kontrollsummer, versjoner å beholde per dag, uke og måned, gjenoppretting alltid til en ny mappe, og planlegging. Gamle versjoner havner i «_da_svuotare», som bare tømmes når du bekrefter.</li>
+        <li>Fjernstyring og Android-app: telefonen styrer Master Organizer på PC-en, på hjemmenettet, gjennom Tailscale eller gjennom et relé du drifter selv, over en kryptert kanal sammenkoblet med en QR-kode. Mapper og filer, plass, duplikater, Papirkurv, diskhelse (også USB-disker, med smartmontools), overvåking, filkontroll, midlertidige filer, programmer som låser en fil, automatiseringer, installerte programmer, nettlesere, synkroniseringer og sikkerhetskopier. APK-en lastes ned fra dette nettstedet og fra GitHub.</li>
+        <li>Rettelser: når winget svarer «allerede oppdatert», er det ikke lenger en feil; avinstallering av et program blir nå virkelig kontrollert.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.21.0 · 2026-12-15</h3></summary>
       <ul>
         <li>Disk: kartet er nå skyggelagt som puter, som i WinDirStat, teller plassen filene faktisk tar på disken, teller filer med flere navn bare én gang og viser, på en hel disk, ledig plass og ulest plass.</li>
         <li>Diskhelse: uten avkrysningsknappene som ikke trengtes, forblir slitasjen tom når disken ikke oppgir den, og varselet sier at den sjekker alle disker.</li>
@@ -280,7 +288,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.21.0 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.22.0 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
     <p>Fri programvare levert «som den er», uten garanti. Ingen tilknytning til Microsoft, Linux-distribusjoner eller de nevnte datakildene; varemerker tilhører sine eiere.</p>
     <p><a href="/no/docs.html">Dokumentasjon</a> · <a href="/no/privacy.html">Personvern og informasjonskapsler</a> · <a href="/no/legal.html">Juridisk informasjon</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

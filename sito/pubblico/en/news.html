@@ -98,7 +98,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.21.0 · 15 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.22.0 · 17 December 2026</h3></summary>
+      <ul>
+        <li>Browser: the profiles of Chrome, Edge, Brave, Opera, Vivaldi and Firefox with how much space they take; cleaning of the cache only (cookies, passwords and history are never read or touched); bookmarks exported to HTML or to a password-encrypted copy; list of extensions.</li>
+        <li>Sync: pairs of folders kept the same in one direction, in Copy and Mirror modes, with a preview and a choice on conflicts. Nothing is overwritten without a way back: old versions and removed files go to the Recycle Bin. Mirror stops if the source is empty, if it would remove too many files or if the Recycle Bin is not big enough.</li>
+        <li>Backup: dated versions of one or more folders, with identical files taking no extra space (hard links), verification with checksums, versions to keep by day, week and month, restore always into a new folder, and scheduling. Old versions go to “_da_svuotare”, which is emptied only when you confirm.</li>
+        <li>Remote and Android app: the phone controls Master Organizer on the PC, on the home network, through Tailscale or through a relay you host yourself, over an encrypted channel paired with a QR code. Folders and files, space, duplicates, Recycle Bin, disk health (USB disks too, with smartmontools), monitor, file checks, temporary files, programs that lock a file, automations, installed programs, browsers, syncs and backups. The APK is downloaded from this site and from GitHub.</li>
+        <li>Fixes: winget answering “already up to date” is no longer an error; uninstalling a program is now really checked.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.21.0 · 15 December 2026</h3></summary>
       <ul>
         <li>Disk: the map is now cushion-shaded like WinDirStat, counts the space files really take on the disk, counts files with several names once and, on a whole disk, shows free space and unread space.</li>
         <li>Disk health: without the tick buttons that were not needed, wear stays empty when the disk does not report it, and the alert says it checks every disk.</li>
@@ -280,7 +288,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.22.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

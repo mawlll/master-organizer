@@ -98,7 +98,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Co nowego</h2>
-      <details class="ver" open><summary><h3>0.21.0 · 2026-12-15</h3></summary>
+      <details class="ver" open><summary><h3>0.22.0 · 2026-12-17</h3></summary>
+      <ul>
+        <li>Przeglądarki: profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox z zajmowanym miejscem; czyszczenie tylko pamięci podręcznej (pliki cookie, hasła i historia nigdy nie są czytane ani ruszane); eksport zakładek do HTML lub do kopii zaszyfrowanej hasłem; lista rozszerzeń.</li>
+        <li>Synchronizacja: pary folderów utrzymywane takie same w jednym kierunku, w trybach Kopia i Kopia lustrzana, z podglądem i wyborem przy konfliktach. Nic nie jest nadpisywane bez drogi powrotu: stare wersje i usunięte pliki trafiają do Kosza. Kopia lustrzana zatrzymuje się, jeśli źródło jest puste, jeśli usunęłaby za dużo plików lub jeśli Kosz jest za mały.</li>
+        <li>Kopia zapasowa: datowane wersje jednego lub kilku folderów, identyczne pliki bez dodatkowego miejsca (hard linki), weryfikacja sumami kontrolnymi, wersje do zachowania dzienne, tygodniowe i miesięczne, przywracanie zawsze do nowego folderu oraz planowanie. Stare wersje trafiają do „_da_svuotare”, który jest opróżniany tylko po Twoim potwierdzeniu.</li>
+        <li>Zdalny dostęp i aplikacja Android: telefon steruje programem Master Organizer na PC, w sieci domowej, przez Tailscale lub przez własny przekaźnik, szyfrowanym kanałem sparowanym kodem QR. Foldery i pliki, miejsce, duplikaty, Kosz, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje, zainstalowane programy, przeglądarki, synchronizacje i kopie zapasowe. APK pobiera się z tej strony i z GitHub.</li>
+        <li>Poprawki: odpowiedź winget „już aktualny” nie jest już błędem; odinstalowanie programu jest teraz naprawdę sprawdzane.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.21.0 · 2026-12-15</h3></summary>
       <ul>
         <li>Dysk: mapa jest teraz cieniowana „poduszkami” jak w WinDirStat, liczy miejsce, które pliki naprawdę zajmują na dysku, liczy raz pliki o kilku nazwach i na całym dysku pokazuje wolne miejsce oraz miejsce nieodczytane.</li>
         <li>Stan dysków: bez niepotrzebnych przycisków zaznaczania; zużycie zostaje puste, gdy dysk go nie podaje, a powiadomienie mówi, że sprawdza wszystkie dyski.</li>
@@ -280,7 +288,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.21.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.22.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

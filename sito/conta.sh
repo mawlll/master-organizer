@@ -11,7 +11,7 @@ da_github() {
         /"name" *:/ { nome = $4 }
         /"download_count" *:/ {
             split($0, p, ":")
-            if (nome ~ /\.(exe|zip|dmg|AppImage|deb|rpm|gz)$/) somma += p[2] + 0
+            if (nome ~ /\.(exe|zip|dmg|AppImage|deb|rpm|gz|apk)$/) somma += p[2] + 0
         }
         END { if (NR > 1) print somma + 0 }'
 }

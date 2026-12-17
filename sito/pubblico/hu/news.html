@@ -98,7 +98,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
-      <details class="ver" open><summary><h3>0.21.0 · 2026-12-15</h3></summary>
+      <details class="ver" open><summary><h3>0.22.0 · 2026-12-17</h3></summary>
+      <ul>
+        <li>Böngészők: a Chrome, Edge, Brave, Opera, Vivaldi és Firefox profilok és az, hogy mennyi helyet foglalnak; csak a gyorsítótár ürítése (a sütiket, jelszavakat és előzményeket soha nem olvassa és nem módosítja); könyvjelzők exportálása HTML-be vagy jelszóval titkosított másolatba; a kiterjesztések listája.</li>
+        <li>Szinkronizálás: egy irányban azonosan tartott mappapárok, Másolás és Tükör módban, előnézettel és választással az ütközéseknél. Semmi sem íródik felül visszaút nélkül: a régi verziók és az eltávolított fájlok a Lomtárba kerülnek. A Tükör leáll, ha a forrás üres, ha túl sok fájlt távolítana el, vagy ha a Lomtár nem elég nagy.</li>
+        <li>Mentés: egy vagy több mappa dátumozott verziói, az azonos fájlok nem foglalnak külön helyet (hard link), ellenőrzés ellenőrzőösszegekkel, megtartandó verziók naponta, hetente és havonta, visszaállítás mindig új mappába, ütemezés. A régi verziók a „_da_svuotare” mappába kerülnek, amely csak a megerősítésedre ürül.</li>
+        <li>Távoli elérés és Android alkalmazás: a telefon vezérli a számítógépen futó Master Organizert az otthoni hálózaton, Tailscale-en vagy egy általad üzemeltetett továbbítón keresztül, QR-kóddal párosított titkosított csatornán. Mappák és fájlok, hely, ismétlődések, Lomtár, lemezállapot (USB-lemezeké is, smartmontools-szal), figyelő, fájlellenőrzések, ideiglenes fájlok, fájlt zároló programok, automatizálások, telepített programok, böngészők, szinkronizálások és mentések. Az APK erről az oldalról és a GitHubról tölthető le.</li>
+        <li>Javítások: ha a winget azt válaszolja, hogy „már naprakész”, az már nem hiba; egy program eltávolítását most tényleg ellenőrzi.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.21.0 · 2026-12-15</h3></summary>
       <ul>
         <li>Lemez: a térkép most „párnás” árnyékolású, mint a WinDirStatban, azt a helyet számolja, amelyet a fájlok valóban elfoglalnak a lemezen, a több névvel rendelkező fájlokat egyszer számolja, és teljes lemeznél megmutatja a szabad és a be nem olvasott helyet.</li>
         <li>Lemezek állapota: a felesleges jelölőgombok nélkül; a kopás üres marad, ha a lemez nem adja meg, és a figyelmeztetés jelzi, hogy minden lemezt ellenőriz.</li>
@@ -280,7 +288,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.21.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.22.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

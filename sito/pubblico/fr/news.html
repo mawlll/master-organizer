@@ -98,7 +98,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nouveautés</h2>
-      <details class="ver" open><summary><h3>0.21.0 · 2026-12-15</h3></summary>
+      <details class="ver" open><summary><h3>0.22.0 · 2026-12-17</h3></summary>
+      <ul>
+        <li>Navigateurs : les profils de Chrome, Edge, Brave, Opera, Vivaldi et Firefox avec la place qu&#x27;ils prennent ; nettoyage du cache uniquement (cookies, mots de passe et historique ne sont jamais lus ni touchés) ; favoris exportés en HTML ou en copie chiffrée par mot de passe ; liste des extensions.</li>
+        <li>Synchroniser : des paires de dossiers gardées identiques dans un seul sens, en modes Copie et Miroir, avec un aperçu et un choix sur les conflits. Rien n&#x27;est écrasé sans retour possible : les anciennes versions et les fichiers retirés vont dans la Corbeille. Miroir s&#x27;arrête si la source est vide, s&#x27;il retirerait trop de fichiers ou si la Corbeille n&#x27;est pas assez grande.</li>
+        <li>Sauvegarde : versions datées d&#x27;un ou plusieurs dossiers, les fichiers identiques ne prenant pas de place en plus (liens physiques), vérification par empreintes, versions à garder par jour, semaine et mois, restauration toujours dans un nouveau dossier, et planification. Les anciennes versions vont dans « _da_svuotare », qui n&#x27;est vidé que quand vous confirmez.</li>
+        <li>À distance et application Android : le téléphone pilote Master Organizer sur le PC, sur le réseau de la maison, via Tailscale ou via un relais que vous hébergez vous-même, par un canal chiffré associé avec un code QR. Dossiers et fichiers, espace, doublons, Corbeille, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations, programmes installés, navigateurs, synchronisations et sauvegardes. L&#x27;APK se télécharge sur ce site et sur GitHub.</li>
+        <li>Corrections : winget qui répond « déjà à jour » n&#x27;est plus une erreur ; la désinstallation d&#x27;un programme est maintenant vraiment vérifiée.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.21.0 · 2026-12-15</h3></summary>
       <ul>
         <li>Disque : la carte est maintenant en coussins comme dans WinDirStat, compte l’espace que les fichiers occupent vraiment sur le disque, compte une seule fois les fichiers à plusieurs noms et, sur un disque entier, montre l’espace libre et l’espace non lu.</li>
         <li>Santé des disques : sans les cases à cocher qui ne servaient à rien, l’usure reste vide quand le disque ne la donne pas, et l’alerte indique qu’elle contrôle tous les disques.</li>
@@ -280,7 +288,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.21.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
+  <div class="giro">Master Organizer 0.22.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
     <p>Logiciel libre fourni « en l'état », sans garantie. Sans lien avec Microsoft, les distributions Linux ou les sources de données citées ; les marques appartiennent à leurs propriétaires.</p>
     <p><a href="/fr/docs.html">Documentation</a> · <a href="/fr/privacy.html">Confidentialité et cookies</a> · <a href="/fr/legal.html">Mentions légales</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
