@@ -127,6 +127,8 @@ fn rileva_i_profili_con_nomi_pesi_e_browser_aperti() {
 fn la_pulizia_toglie_solo_la_cache_dei_profili_scelti() {
     let p = Prova::nuova();
     browser_finti(&p);
+    // Chrome chiuso: la pulizia deve toccarlo su ogni sistema
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
     let scelti = ["chrome/Default".to_string(), "firefox/Profiles/abc.default".to_string(), "inventato".to_string()];
     let r = pulisci_cache(&scelti, &Ferma::nuovo(), None);
     assert_eq!(r, Pulito { byte: 125 + 108, file: 6, saltati: 0, aperti: 0 });
@@ -168,6 +170,8 @@ fn i_collegamenti_nella_cache_non_si_seguono() {
         }
         return;
     }
+    // Chrome chiuso: la pulizia deve toccarlo su ogni sistema
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
     let profili = rileva(&Ferma::nuovo(), None).unwrap();
     let cartelle = cartelle_cache(&profili[0]);
     assert!(!cartelle.iter().any(|c| c.ends_with("Code Cache") || c.ends_with("CacheStorage")), "{cartelle:?}");
@@ -338,6 +342,9 @@ fn su_linux_e_mac_il_profilo_di_un_browser_aperto_si_salta() {
     p.sistema(crate::ambiente::Sistema::Linux);
     assert!(salta_gli_aperti());
     // Chrome e' aperto (browser_finti), Firefox no
+    // su Linux e Mac il suo profilo si salta
+    p.sistema(crate::ambiente::Sistema::Linux);
+    p.innesta("browser.processi", vec![("chrome.exe".to_string(), String::new())]);
     let r = pulisci_cache(&["chrome/Default".to_string(), "firefox/Profiles/abc.default".to_string()], &Ferma::nuovo(), None);
     assert_eq!(r, Pulito { byte: 108, file: 3, saltati: 0, aperti: 1 });
     assert!(p.d.join("chrome/User Data/Default/Cache/Cache_Data/f_0001").is_file());
@@ -369,6 +376,8 @@ fn pesi_e_pulizia_non_scendono_oltre_64_livelli() {
     let fondo: String = (0..PROFONDITA_MASSIMA + 2).map(|_| "a/").collect();
     let profondo = p.file(&format!("{base}/{fondo}f"), "123");
     let vicino = p.file(&format!("{base}/a/a/g"), "4567");
+    // Chrome chiuso: la pulizia deve toccarlo su ogni sistema
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
     let (byte, file) = peso(&p.d.join(base), &Ferma::nuovo());
     assert_eq!((byte, file), (5 + 4, 2)); // data_0 e il vicino, non il profondo
     pulisci_cache(&["chrome/Default".to_string()], &Ferma::nuovo(), None);

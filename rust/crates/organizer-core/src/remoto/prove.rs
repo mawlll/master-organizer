@@ -91,6 +91,8 @@ fn il_testo_del_qr_si_legge_e_i_testi_strani_no() {
 
 #[test]
 fn l_invito_vale_una_volta_sola() {
+    // l'invito e' uno solo per processo: il lucchetto della prova evita gare con gli altri test
+    let _p = Prova::nuova();
     invito::annulla();
     assert!(!invito::aperto());
     let codice = invito::crea().unwrap();
@@ -104,6 +106,8 @@ fn l_invito_vale_una_volta_sola() {
 
 #[test]
 fn un_invito_nuovo_ammazza_il_vecchio() {
+    // l'invito e' uno solo per processo: il lucchetto della prova evita gare con gli altri test
+    let _p = Prova::nuova();
     let vecchio = invito::crea().unwrap();
     let nuovo = invito::crea().unwrap();
     assert!(!invito::consuma(&vecchio));
@@ -1366,6 +1370,8 @@ fn i_profili_dei_browser_si_vedono_senza_percorsi_e_si_pulisce_solo_la_cache() {
     let r = chiedi(&mut c, &Richiesta::Browser { id: 9999 });
     assert_eq!(codice(&r), "non_trovato");
     // la pulizia vera: via la cache del profilo scelto, cookie e password restano
+    // Chrome intanto si e' chiuso: su Linux e Mac un profilo aperto si salterebbe
+    p.innesta("browser.processi", Vec::<(String, String)>::new());
     let Risposta::Avviato { id: lavoro } = chiedi(&mut c, &Richiesta::PulisciCacheBrowser { id, profili: vec![scelto] }) else { panic!() };
     let info = aspetta(&mut c, lavoro);
     assert_eq!(info.fase, Fase::Finito, "{info:?}");
