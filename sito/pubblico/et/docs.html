@@ -103,26 +103,27 @@
         <li><a href="#s28">Teisenda heli</a></li>
         <li><a href="#s29">PDF ja koomiksid</a></li>
         <li><a href="#s30">Otsitavad PDF-id</a></li>
-        <li><a href="#s31">Programmid</a></li>
-        <li><a href="#s32">Paigaldatud programmid</a></li>
-        <li><a href="#s33">Võrk</a></li>
-        <li><a href="#s34">Kaugjuhtimine ja Androidi rakendus</a></li>
-        <li><a href="#s35">Ketaste seisukord</a></li>
-        <li><a href="#s36">Riistvara jälgimine</a></li>
-        <li><a href="#s37">Ajutised failid ja vahemälu</a></li>
-        <li><a href="#s38">Brauserid</a></li>
-        <li><a href="#s39">Käivitusprogrammid</a></li>
-        <li><a href="#s40">Lukustatud failid</a></li>
-        <li><a href="#s41">Arvuti kolimine</a></li>
-        <li><a href="#s42">Teisalda programme</a></li>
-        <li><a href="#s43">Arvuti kaart</a></li>
-        <li><a href="#s44">Logi</a></li>
-        <li><a href="#s45">Seaded</a></li>
-        <li><a href="#s46">Turvalisus ja andmed</a></li>
-        <li><a href="#s47">Käsurida ja kiirklahvid</a></li>
-        <li><a href="#s48">Välised programmid</a></li>
-        <li><a href="#s49">Sagedased probleemid</a></li>
-        <li><a href="#s50">Teata probleemist</a></li>
+        <li><a href="#s31">Eksport</a></li>
+        <li><a href="#s32">Programmid</a></li>
+        <li><a href="#s33">Paigaldatud programmid</a></li>
+        <li><a href="#s34">Võrk</a></li>
+        <li><a href="#s35">Kaugjuhtimine ja Androidi rakendus</a></li>
+        <li><a href="#s36">Ketaste seisukord</a></li>
+        <li><a href="#s37">Riistvara jälgimine</a></li>
+        <li><a href="#s38">Ajutised failid ja vahemälu</a></li>
+        <li><a href="#s39">Brauserid</a></li>
+        <li><a href="#s40">Käivitusprogrammid</a></li>
+        <li><a href="#s41">Lukustatud failid</a></li>
+        <li><a href="#s42">Arvuti kolimine</a></li>
+        <li><a href="#s43">Teisalda programme</a></li>
+        <li><a href="#s44">Arvuti kaart</a></li>
+        <li><a href="#s45">Logi</a></li>
+        <li><a href="#s46">Seaded</a></li>
+        <li><a href="#s47">Turvalisus ja andmed</a></li>
+        <li><a href="#s48">Käsurida ja kiirklahvid</a></li>
+        <li><a href="#s49">Välised programmid</a></li>
+        <li><a href="#s50">Sagedased probleemid</a></li>
+        <li><a href="#s51">Teata probleemist</a></li>
         </ol>
       </nav>
       <h2 id="s1">Paigaldamine ja esimene käivitus</h2>
@@ -292,61 +293,66 @@
       <h2 id="s30">Otsitavad PDF-id</h2>
       <p>Muudab skaneeringud PDF-ideks, milles saab teksti otsida ja kopeerida. <strong>Eelvaade</strong> ütleb, mitmel leheküljel pole teksti; <strong>Tee märgitud otsitavaks</strong> loob kõrvale uue faili, mis lõpeb «_ocr». Lehtede välimus ei muutu ja originaalid jäävad. Valikuga <strong>ka fotod (JPG, PNG, TIFF)</strong> saab iga dokumendifotost PDF.</p>
       <p>Teksti loeb Tesseract sinu arvutis: dokumendid ei lähe internetti. Vaja on Tesseracti ja PDF-ide jaoks Ghostscripti: kui need puuduvad, paigaldab jaotis need. Vali <strong>Dokumentide keel</strong>; esimesel korral laaditakse selle fail alla GitHubist.</p>
-      <h2 id="s31">Programmid</h2>
+      <h2 id="s31">Eksport</h2>
+      <p>Rühm <strong>Eksport</strong> salvestab arvutisse CSV-failidena, mis avanevad igas tabelarvutusprogrammis, selle, mis sul muusika- ja videoteenustes on: esitusloendid, lemmikud, vaadatu, ajaloo. Need on ainult lugemiseks mõeldud koopiad: teenuses ei muutu midagi. Need lähevad kausta <strong>Koopiate kaust</strong>, iga konto jaoks oma alamkaust, viimane koopia kaustas „ultimo“ ja ajalugu kuupäevaga zip-failides. Paroole ei salvestata; tokenid ja küpsised jäävad krüpteeritult sellesse arvutisse.</p>
+      <p><strong>Spotify</strong>: vaja on sinu enda tasuta Spotify rakendust (<strong>Juhend Spotify</strong> loob selle samm-sammult, piisab Client ID-st). Kuni 10 profiili. <strong>Tee koopia kohe</strong> salvestab esitusloendid, lemmiklood ja -albumid, taskuhäälingud, audioraamatud, jälgitavad esitajad ja kuulamisajaloo; <strong>Ajasta…</strong> teeb seda uuesti iga päev, kord nädalas või iga paari päeva tagant. <strong>Impordi koopia…</strong> paneb selle tagasi profiilile, ka uuele kontole: saad olemasoleva alles jätta või asendada, ja enne kui midagi puudutatakse, näed kokkuvõtet sellest, mis lisatakse ja mis eemaldatakse.</p>
+      <p><strong>Allalaaditud failid</strong>: ühendab CSV-ks failid, mida teenused lasevad sul alla laadida: Netflixi vaatamisajalugu, sinu Netflixi või Spotify andmepakett, YouTube'i Google Takeout. Vali kaust või zip; duplikaadid eemaldatakse. Iga juhend ütleb, kust faili küsida.</p>
+      <p><strong>API-ga teenused</strong>: Jellyfin, Emby ja Plex (vaadatu ja lemmikud), Trakt, Tidal ja YouTube, iga teenuse ametliku juurdepääsuga ja igaühe jaoks oma juhendiga. <strong>Muud teenused</strong> koondab need, millel pole avatud ametlikku API-t: Deezer (avalik profiil, sisselogimiseta), YouTube Music (brauseri küpsistega, mis on sama väärt kui parool) ja Tidal Link (koodiga, rakendust loomata). Need võivad töötamast lakata ja olla teenuse tingimustega vastuolus: iga teenuse juhend ütleb, millega riskid.</p>
+      <h2 id="s32">Programmid</h2>
       <p>Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Alusta otsingut</strong> loeb selle uuesti. Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.</p>
       <ul><li>Windows: kasutatakse wingetit. Loend asub programmi kõrval ja iga kirje vajab wingeti id-d, mille leiad käsuga winget search ja selle järel nimi. Windows küsib administraatoriõigusi ainult ühe korra. Kui winget puudub, proovib programm selle Microsoftist paigaldada. Juba paigaldatud programmid jäetakse vahele;</li><li>Linux: apt (Ubuntu, Debian ja nende tuletised), dnf (Fedora), zypper (openSUSE) või pacman (Arch ja selle tuletised). Parooli küsitakse pkexec-iga, mis peab olema paigaldatud;</li><li>macOS: Homebrew, mis peab olema paigaldatud (brew.sh). See ei küsi parooli.</li></ul>
       <p><strong>Proov (ei paigalda)</strong> näitab, mida see teeks, midagi paigaldamata. <strong>Paigalda märgitud</strong> paigaldab. <strong>Otsi uuendusi</strong> ja <strong>Uuenda märgitud</strong> uuendavad loendis olevaid programme. Archis hõlmab uuendamine alati kogu süsteemi korraga ja programm hoiatab selle eest.</p>
-      <h2 id="s32">Paigaldatud programmid</h2>
+      <h2 id="s33">Paigaldatud programmid</h2>
       <p>Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Loendi lugemiseks vajutage <strong>Alusta otsingut</strong>. Punane: oluline uuendus (turvalisus või uus põhiversioon). Oranž: pole uuendatud üle 6 kuu.</p>
       <p><strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. wingeti ja Homebrew'ga käib uuendamine eraldi aknata, igal real on edenemisriba. «Peata» katkestab allalaadimise kohe; alanud paigaldus viiakse lõpule ja ülejäänud jäetakse vahele. Lõpus loetakse loend uuesti.</p>
       <p><strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.</p>
       <p>Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>.</p>
-      <h2 id="s33">Võrk</h2>
+      <h2 id="s34">Võrk</h2>
       <p>Üleval on näha, kui palju praegu alla ja üles laed, viimase kahe minuti graafikuga. Allpool iga võrgukaardi kohta: aadressid, ruuter, DNS ja liiklus arvuti sisselülitamisest saadik. <strong>Ühendatud programmid</strong> loetleb, millistel programmidel on internetti avatud ühendused ja kellega.</p>
       <p><strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist aadressiga speed.cloudflare.com. Käivitub ainult siis, kui ütled jah, ja võib kulutada kuni 500 MB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata.</p>
-      <h2 id="s34">Kaugjuhtimine ja Androidi rakendus</h2>
+      <h2 id="s35">Kaugjuhtimine ja Androidi rakendus</h2>
       <p>Androidi Organizeri rakendusega juhib telefon selles arvutis olevat Master Organizerit. Vali jaotises <strong>Kaugjuhtimine</strong> <strong>Telefoniga jagatud kaustad</strong> (telefon näeb ainult neid), <strong>Tee</strong> ja mitme minuti pärast see ise välja lülitub; seejärel <strong>Lülita sisse</strong> ja <strong>Seo telefon</strong> ning skanni QR-kood rakendusega. QR-kood kehtib mõne minuti ja ainult ühe telefoni jaoks; lubatud telefon eemaldatakse nupuga <strong>Tühista</strong>. Kaugjuhtimine on välja lülitatud, kuni selle sisse lülitad.</p>
       <p>Teed:</p>
       <ul><li><strong>koduvõrk</strong>: arvuti kuulab ainult kohtvõrgu privaatsetel aadressidel;</li><li><strong>Tailscale</strong>, kui see on paigaldatud: ka kodust eemal, ainult privaatses Tailscale'i võrgus;</li><li><strong>relee</strong>: ise majutatud releeserver (programm organizer-relay, lähtekoodis). Arvuti ja telefon ühenduvad mõlemad selle külge ja see edastab ainult krüpteeritud baite. Projektil ei ole oma releed.</li></ul>
       <p>Režiimis <strong>Automaatne</strong> proovitakse neid selles järjekorras. Mitte kunagi internetti avatud porte, mitte kunagi UPnP-d. Kanal on otspunktkrüpteeritud (Noise) ja võtmed vahetatakse QR-koodi kaudu: isegi relee ei saa lugeda, mis läbi läheb. Arvuti vastab ainult suletud päringute loendile: ei terminali, ei kaugtöölauda, ei faile väljaspool jagatud kaustu.</p>
       <p>Telefonist: kaustad ja failid (ka arvutisse ja arvutist, kontrollsumma kontrollitakse ülekande lõpus), ruum, duplikaadid, Prügikast koos tagasivõtmisega, ketaste tervis (ka USB-kettad, smartmontoolsiga), jälgimine, failide kontroll, ajutised failid, faili lukustavad programmid, automaatika (käivita, lülita sisse, lülita välja), paigaldatud programmid (uuenda ja eemalda ainult neid, mis eemalduvad arvutis ilma akendeta), brauserid, sünkroonimised ja arvutis juba loodud varukoopiad. Jagatud kaustadest eemaldatud failid lähevad arvuti Prügikasti; varukoopiate kausta „_da_svuotare“ telefonist ei tühjendata.</p>
       <p>Rakendus vajab Android 8 või uuemat. See on allkirjastatud APK, mis laaditakse alla sellelt saidilt (allalaadimisleht, kus on sertifikaadi sõrmejälg) või GitHubist; seda ei ole Play Store'is. Sellel on oma versiooninumbrid. Arvuti käsurealt: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
-      <h2 id="s35">Ketaste seisukord</h2>
+      <h2 id="s36">Ketaste seisukord</h2>
       <p><strong>Kiire kontroll</strong> küsib ketaste käest, kas nad on terved. <strong>Täielik kontroll</strong> lisab temperatuuri, kulumise, töötunnid ja vead, ja selle jaoks küsib süsteem administraatori luba. Kui ketas on ohus, kopeeri olulised failid kohe mujale.</p>
       <p>Temperatuuri, töötunde ja vigu loetakse ka ilma administraatoriõigusteta, kui ketas need annab.</p>
       <p>Linuxis ja macOS-is on vaja smartmontoolsi, mille jaotis paigaldab. Mõni USB-ketas ei ütle enda kohta midagi. Käsureal: <code>organizer dischi</code>.</p>
-      <h2 id="s36">Riistvara jälgimine</h2>
+      <h2 id="s37">Riistvara jälgimine</h2>
       <p>Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas. Vajutage „Käivita jälgimine“, et näha andmeid reaalajas.</p>
       <p>Vidin töölaual: lohistage, kuhu soovite; sulgege selle ×-st.</p>
       <p>Protsessori temperatuuri ei saa siin ilma süsteemidraiverita lugeda.</p>
-      <h2 id="s37">Ajutised failid ja vahemälu</h2>
+      <h2 id="s38">Ajutised failid ja vahemälu</h2>
       <p><strong>Alusta otsingut</strong> kaalub ajutisi faile, brauserite ja süsteemi vahemälusid ning ütleb igaühe kohta, mis juhtub, kui selle eemaldad. <strong>Puhasta märgitud</strong> kustutab need jäädavalt, Prügikasti kaudu käimata. Värsked ja kasutuses olevad failid jäävad; dokumente, paroole, ajalugu ja järjehoidjaid ei puututa.</p>
-      <h2 id="s38">Brauserid</h2>
+      <h2 id="s39">Brauserid</h2>
       <p>Leiab Chrome'i, Edge'i, Brave'i, Opera, Vivaldi ja Firefoxi profiilid ning igaühe kohta, kui palju ruumi võtavad vahemälu, küpsised, ajalugu, järjehoidjad ja laiendid: vajuta <strong>Alusta otsingut</strong>. Küpsistest, paroolidest, ajaloost ja seanssidest vaadatakse ainult suurust: neid ei avata ega puudutata kunagi.</p>
       <p><strong>Puhasta märgitute vahemälu</strong> eemaldab ainult vahemälukaustade failid, mille brauser ise uuesti loob: jäädavalt, Prügikastist mööda minnes. Kui brauser on avatud, vabaneb vähem (Linuxis ja Macis jäetakse selle profiil täiesti vahele): sulge see enne. Küpsiste ja ajaloo jaoks avab <strong>Ava andmete seaded</strong> brauseri enda lehe, mis need kustutab.</p>
       <p>Vali profiil, klõpsates selle real: <strong>Ekspordi järjehoidjad</strong> kirjutab need HTML-faili uues kaustas, mida saab importida igasse brauserisse; <strong>Laiendid</strong> näitab loendit, ainult lugemiseks. Firefoxi järjehoidjad eksporditakse Firefoxist endast (Järjehoidjad, Halda järjehoidjaid, Ekspordi järjehoidjad HTML-faili).</p>
       <p><strong>Järjehoidjate krüpteeritud koopia</strong> salvestab järjehoidjad, laiendite loendi ja mõned ohutud seaded .orgsegnalibri-faili, mis on lukustatud vähemalt 10-märgilise parooliga (Argon2id ja XChaCha20-Poly1305). Mitte kunagi paroole, küpsiseid ega ajalugu. Parooli ei salvestata: kui selle unustad, ei saa keegi faili enam avada. <strong>Ava krüpteeritud koopia</strong> kirjutab uude kausta brauserisse imporditava HTML-faili ja faili leggimi.txt; Organizer ei kirjuta kunagi profiilide sisse. Käsurealt: <code>organizer browser elenco</code>.</p>
-      <h2 id="s39">Käivitusprogrammid</h2>
+      <h2 id="s40">Käivitusprogrammid</h2>
       <p>Loetleb, mis käivitub arvuti sisselülitamisel ise ja kust. <strong>Lülita märgitud välja</strong> peatab selle, <strong>Lülita märgitud sisse</strong> toob tagasi: kirje jääb, midagi ei eemaldata. Kõigi kasutajate kirjeid saab muuta ainult administraator, süsteemiseadetest.</p>
-      <h2 id="s40">Lukustatud failid</h2>
+      <h2 id="s41">Lukustatud failid</h2>
       <p>Kui süsteem ütleb, et fail on kasutuses, vali fail või kaust ja vajuta <strong>Kes seda kasutab?</strong>: näed programme, mis seda avatuna hoiavad. <strong>Palu sulguda</strong> sulgeb need jõudu kasutamata. Windowsis küsivad nad salvestamata töö korral ise; Linuxis ja macOS-is sulguvad need kohe: salvesta esmalt. Süsteemi programme ei puututa.</p>
-      <h2 id="s41">Arvuti kolimine</h2>
+      <h2 id="s42">Arvuti kolimine</h2>
       <p><strong>Alusta otsingut</strong> näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.</p>
       <p>Vanas arvutis vajuta <strong>Salvesta programmide loend...</strong> ja kopeeri fail mälupulgale. Uues vajuta <strong>Ava loend...</strong>: puuduvad programmid on märgitud, <strong>Paigalda märgitud</strong> paigaldab need kõik wingeti, Homebrew või Linuxi paketihalduriga.</p>
       <p>Käsitsi paigaldatud programmid, mida paketihaldur ei tunne, loetletakse eraldi. Loend sobib samasuguse paketihalduriga arvutite vahel; see sisaldab ainult nimesid ja versioone, mitte programmide andmeid.</p>
-      <h2 id="s42">Teisalda programme</h2>
+      <h2 id="s43">Teisalda programme</h2>
       <p>Viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba, ja paneb tagasi.</p>
       <p>Vajutage <strong>Alusta otsingut</strong>, märkige programmid, valige ketas väljal <strong>Teisalda kettale</strong> ja vajutage <strong>Teisalda märgitud</strong>. <strong>Pane tagasi</strong> toob need tagasi. Sulgege programm enne ja proovige seda enne prügikasti tühjendamist.</p>
       <p>Ainult teie kasutajale installitud programmid ilma teenuste ja draiveriteta. Välja jäetud on viirusetõrje, VPN, pettusevastane tarkvara, pilvesünkroonimine ja Windowsi osad. Pärast uuendust võib programm naasta eelmisele kettale. Välja jäävad ka brauserid, paroolihaldurid ja oma uuendajaga programmid.</p>
-      <h2 id="s43">Arvuti kaart</h2>
+      <h2 id="s44">Arvuti kaart</h2>
       <p>Näitab süsteemi, protsessorit, mälu, emaplaati, videokaarti ja kettaid. <strong>Kopeeri kõik</strong> paneb selle lõikelauale, valmis kleepimiseks, kui abi küsid. Arvuti nimi, seerianumbrid ja aadressid jäetakse välja.</p>
-      <h2 id="s44">Logi</h2>
+      <h2 id="s45">Logi</h2>
       <p>Siin on loend sellest, mida Master Organizer sinu failidega on teinud, uusimad eespool: ümbernimetamised, teisaldamised, sildid, Prügikasti saadetud failid. Kopeerimised, jäädavad kustutamised, loodud või lahti pakitud arhiivid ja teisendatud failid pole kaasas: neid ei saa siit tagasi võtta.</p>
       <ul><li><strong>Võta valitud tagasi</strong> paneb rea failid tagasi endiseks: ümbernimetamised ja teisaldamised pööratakse ümber, ka vahetused ja nimede ahelad, kunagi ühegi faili peale kirjutamata. Kui fail on kadunud või selle koht on võetud, jäetakse see vahele ja saad hiljem uuesti proovida; rida muutub „tagasi võetud” olekusse alles siis, kui kõik on tagasi oma kohal;</li><li><strong>Käivituse failid Prügikastis...</strong> avab loendi failidest, mille töö Prügikasti saatis; <strong>Pane valitud tagasi, kus nad olid</strong> viib need tagasi oma kohale, ka ainult osa neist, kunagi mitte olemasoleva faili peale;</li><li><strong>Värskenda</strong> loeb loendi uuesti, <strong>Ava logi kaust</strong> avab kausta, kuhu see on salvestatud.</li></ul>
-      <h2 id="s45">Seaded</h2>
+      <h2 id="s46">Seaded</h2>
       <ul><li><strong>Keel</strong>: automaatne (süsteemi keel) või üks 27 keelest. Jõustub järgmisest käivitusest;</li><li><strong>Välimus</strong>: Vedel klaas (vaikimisi), Klassikaline, Ookean, Päikeseloojang, Mets, Lavendel, Kõrge kontrast. Kõrge kontrast kasutab puhast musta ja valget ning tugevaid ääriseid, nõrgema nägemisega inimestele. Heledat või tumedat vahetatakse all paremal oleva nupuga; alguses järgitakse süsteemi teemat;</li><li><strong>Suurus</strong>: suurem või väiksem tekst ja nupud, 80%-st 175%-ni;</li><li><strong>Käivitamisel</strong>: <strong>jäta meelde iga jaotise viimased väärtused</strong> (vaikimisi sees) paneb väljad tagasi nii, nagu need olid sulgemisel; <strong>Unusta meelde jäetud väärtused</strong> kustutab need, jättes alles eelseadistused ja profiilid;</li><li><strong>Teavitused</strong>: <strong>teavita, kui pikk töö on lõppenud (kui aken on taustal)</strong>, vaikimisi väljas;</li><li><strong>Pilv</strong>: <strong>ära loe ainult pilves olevaid faile (OneDrive, iCloud...): lugemine laadib need alla</strong>, vaikimisi sees (vt allpool);</li><li><strong>Versioon</strong>: <strong>teavitab, kui ilmub uus versioon</strong> ja <strong>Otsi uuendust</strong>;</li><li><strong>Failihaldur</strong>, ainult Windowsis: kirje „Ava Master Organizeriga” kausta menüüs (paremklõps);</li><li><strong>Profiilid</strong>: <strong>Salvesta kõik jaotised profiilina...</strong> jätab kõigi jaotiste väljad koos ühe nime all meelde; <strong>Laadi</strong> paneb need tagasi, <strong>Kustuta</strong> kustutab valitud profiili.</li></ul>
       <p>Ainult pilves olevad failid: OneDrive'i (Failid nõudmisel), iCloud Drive'i ja sarnaste teenuste puhul on kettal ainult faili nimi ning selle sisu lugemine laadib selle alla, mõnikord gigabaite. Kui valik on sees, jätavad sisu lugevad jaotised (kontrollsummad, terviklikkus, duplikaadid, sildid, pildid, arhiivid, eelvaated) need failid vahele ja ütlevad, mitu nad vahele jätsid. Nimeta ümber, Teisalda, Puhastus, Ruum ja Analüüs sisu ei loe ja käsitlevad neid nagu teisi. Tuvastamine töötab Windowsis ja Macis; Linuxis pole ühist viisi nende tuvastamiseks.</p>
-      <h2 id="s46">Turvalisus ja andmed</h2>
+      <h2 id="s47">Turvalisus ja andmed</h2>
       <p>Reeglid, mis kehtivad igas jaotises:</p>
       <ul><li>kõigepealt eelvaade: midagi ei puudutata enne, kui vajutad käivitavat nuppu ja kinnitad;</li><li>kunagi ei kirjutata üle: kui nimi on juba võetud, saab failist „nimi (2)”;</li><li>eemaldatud failid lähevad tavaliselt süsteemi Prügikasti (Macis Finderi prügikasti, Linuxis töölaua prügikasti), kust faili saab taastada ka Logi kaudu. Kus on nupp <strong>Kustuta märgitud jäädavalt</strong>, ei lähe fail läbi Prügikasti ja seda ei saa taastada, isegi mitte Logist;</li><li>ümbernimetamisi, teisaldamisi ja silte saab Logist tagasi võtta.</li></ul>
       <p>Kus programmi andmeid hoitakse (seaded, eelseadistused, profiilid, TMDB võti failis settings.json; Logi kaustas history; ajastuste tulemused):</p>
@@ -355,21 +361,21 @@
       <p>Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.</p>
       <p>Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.</p>
       <p>Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata.</p>
-      <h2 id="s47">Käsurida ja kiirklahvid</h2>
+      <h2 id="s48">Käsurida ja kiirklahvid</h2>
       <p>Kiirklahvid:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (Macis <kbd>Cmd</kbd>+<kbd>K</kbd>): otsi jaotist; <kbd>Enter</kbd> avab esimese leitud, <kbd>Esc</kbd> sulgeb;</li><li>vasakpoolses menüüs liiguvad üles- ja allanooled järgmisele kirjele, <kbd>Enter</kbd> või <kbd>Space</kbd> avab selle; <kbd>Tab</kbd> liigub ühelt juhtelemendilt järgmisele.</li></ul>
       <p>Argumentidega käivitatuna töötab Master Organizer ilma aknata, samade funktsioonidega. Ilma valikuta --applica näitab see ainult eelvaadet ja ei puuduta midagi; eemaldatu läheb alati Prügikasti; <kbd>Ctrl</kbd>+<kbd>C</kbd> peatab töö ja säilitab osalise tulemuse. --help loetleb käsud, --version näitab versiooni, --json annab väljundi JSON-is. Väljumiskoodid: 0 kõik korras, 1 vead töö ajal, 2 vale käsk.</p>
       <p>Käsud: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Igal käsul on oma --help. Käsk apri, millele järgneb kaust, avab hoopis akna, kohe selle kaustaga.</p>
       <p>Muud käsud: <code>rapporto</code> ja kaust (kui palju kaalub ja mis on kasvanud), <code>scadenze</code> (sinu reeglite järgi aegunud failid; koos --applica lähevad need Prügikasti), <code>dischi</code> (ketaste seisukord).</p>
       <p>Windowsis kirjutab programm terminali, kust see käivitati.</p>
-      <h2 id="s48">Välised programmid</h2>
+      <h2 id="s49">Välised programmid</h2>
       <p>Mõned tööd kasutavad teiste autorite programme. Need ei kuulu Master Organizeri koosseisu: see leiab need, kui need on arvutis juba olemas, või paigaldab need, kui palud, seda kasutava jaotise nupust. Enne paigaldamist näitab programm, mida see teeb, ja küsib kinnitust. Nupud <strong>Eemalda</strong> eemaldavad ainult Master Organizeri paigaldatud koopiad.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): teisendab videot ja heli. Windowsis ja Linuxis laadib <strong>Paigalda FFmpeg</strong> GitHubist alla BtbN/FFmpeg-Buildsi GPL-versiooni, kontrollib selle SHA-256 kontrollsummat ja paneb selle programmi andmetesse; Macis kasutab see Homebrew'd. Töötab ka süsteemis juba olemas olev FFmpeg. <strong>Kontrolli uuendusi ise kord päevas</strong> kehtib Master Organizeri paigaldatud versiooni kohta;</li><li>ab-av1 (MIT): automaatne kvaliteet VMAF-iga ja maksimaalse suuruse otsing. Windowsis ja Linuxis (64-bitine Intel/AMD) laaditakse see GitHubist alla SHA-256 kontrolliga; Macis ja ARM-arvutites paigaldatakse see Homebrew'ga;</li><li>MKVToolNix (GPL-2.0): mkvmerge valiku „MKV ilma ümberkodeerimiseta” jaoks. Windowsis winget, Macis Homebrew, Linuxis apt, dnf, zypper või pacman. Nupp ilmub selle vorminguga;</li><li>7-Zip (LGPL-2.1 + unRAR): avab jaotises Arhiivid 7z- ja rar-faile. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) või pacman (p7zip);</li><li>WinRAR / UnRAR (omanduslik): avab rar-faile, kui 7-Zip puudub. Windowsis winget, Macis Homebrew; Linuxis mitte;</li><li>Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt, dnf, zypper või pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): kasutatakse ketaste ja audio-CD-de jaoks.</li></ul>
       <p>Otsitavad PDF-id kasutab Tesseracti (Apache 2.0 litsents); Ketaste seisukord Linuxis ja macOS-is kasutab smartmontoolsi (GPL). Need paigaldatakse oma jaotistest, ainult kui seda palud.</p>
       <p>macOS-is on Homebrew vajalik: kui see puudub, ütleb programm seda (see paigaldatakse saidilt brew.sh). Linuxis küsib paigaldamine parooli pkexec-iga. Litsentsidega loend on ka jaotises <strong>Teave ja litsents</strong>, osas <strong>Kolmanda osapoole programmid ja litsentsid</strong>.</p>
-      <h2 id="s49">Sagedased probleemid</h2>
+      <h2 id="s50">Sagedased probleemid</h2>
       <ul><li>Jaotis ütleb, et jättis vahele mõned ainult pilves olevad failid: need on OneDrive'i, iCloudi või sarnased failid, mida pole veel alla laaditud. Laadi need kõigepealt alla või lülita valik Seadetes välja, teades, et nende lugemine laadib need alla.</li><li>Keel ei muutu: see jõustub programmi järgmisest käivitusest.</li><li>Arhiiv on kirjas kui „rikutud või parooliga”: parooliga kaitstud arhiivid ei avane. 7z ja rar vajavad 7-Zipi (või rar-i jaoks WinRARi).</li><li>Teisenda videod peatub AV1 puhul veaga: kasutataval FFmpegil pole SVT-AV1 kodeerijat. Paigalda FFmpeg jaotise nupust.</li><li>„Maksimaalne suurus on selle faili jaoks liiga väike”: vali suurem protsent või rohkem GB-d. Maksimaalne suurus vajab ka, et FFmpeg suudaks lugeda faili kestust.</li><li>Fail ei lähe Windowsis Prügikasti, sest asukoht on liiga pikk: lühenda kaustade nimesid (jaotis Probleemsed nimed leiab need).</li><li>HEIC-pildid ei ilmu jaotises Pildid: seda vormingut praegu lugeda ei saa.</li><li>Linuxis ütleb Programmid, et pkexec puudub: paigalda pakett polkit (pkexec). Linuxis ilma systemd-ta ei saa Ajasta kontrolli registreerida: kasuta cron-i koos soovitatud käsuga.</li><li>Macis ütleb paigaldusnupp „Vaja on Homebrew'd”: paigalda Homebrew saidilt brew.sh ja proovi uuesti.</li><li>Jaotis näitab oma sisu asemel „viga”: vali see uuesti menüüst, et uuesti proovida, ja kui probleem püsib, teata sellest.</li></ul>
-      <h2 id="s50">Teata probleemist</h2>
+      <h2 id="s51">Teata probleemist</h2>
       <p>Jaotises <strong>Teave ja litsents</strong> (all paremal) on <strong>Kopeeri teave aruande jaoks</strong> ja link <strong>Teata probleemist</strong>, mis avab projekti probleemide lehe GitHubis. Programm ei saada ise midagi: sina kopeerid teksti ja kleebid selle aruandesse.</p>
       <p>Kopeeritud tekst sisaldab:</p>
       <ul><li>Master Organizeri versioon, süsteem ja arhitektuur;</li><li>keel, välimus ja teema;</li><li>kas tegemist on kaasaskantava või paigaldatud versiooniga;</li><li>kas FFmpeg, Ghostscript ja 7-Zip leiti (Macis ka Homebrew);</li><li>jaotiste vead selles seansis.</li></ul>
@@ -378,7 +384,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.22.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
+  <div class="giro">Master Organizer 0.23.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
     <p>Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.</p>
     <p><a href="/et/docs.html">Dokumentatsioon</a> · <a href="/et/privacy.html">Privaatsus ja küpsised</a> · <a href="/et/legal.html">Õiguslik teave</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

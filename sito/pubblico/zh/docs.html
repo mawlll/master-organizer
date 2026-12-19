@@ -103,26 +103,27 @@
         <li><a href="#s28">转换音频</a></li>
         <li><a href="#s29">PDF 和漫画</a></li>
         <li><a href="#s30">可搜索 PDF</a></li>
-        <li><a href="#s31">程序</a></li>
-        <li><a href="#s32">已安装的程序</a></li>
-        <li><a href="#s33">网络</a></li>
-        <li><a href="#s34">远程和 Android 应用</a></li>
-        <li><a href="#s35">磁盘健康</a></li>
-        <li><a href="#s36">硬件监控</a></li>
-        <li><a href="#s37">临时文件和缓存</a></li>
-        <li><a href="#s38">浏览器</a></li>
-        <li><a href="#s39">启动项程序</a></li>
-        <li><a href="#s40">被占用的文件</a></li>
-        <li><a href="#s41">换新电脑</a></li>
-        <li><a href="#s42">移动程序</a></li>
-        <li><a href="#s43">电脑配置</a></li>
-        <li><a href="#s44">日志</a></li>
-        <li><a href="#s45">设置</a></li>
-        <li><a href="#s46">安全与数据</a></li>
-        <li><a href="#s47">命令行与快捷键</a></li>
-        <li><a href="#s48">外部程序</a></li>
-        <li><a href="#s49">常见问题</a></li>
-        <li><a href="#s50">报告问题</a></li>
+        <li><a href="#s31">导出</a></li>
+        <li><a href="#s32">程序</a></li>
+        <li><a href="#s33">已安装的程序</a></li>
+        <li><a href="#s34">网络</a></li>
+        <li><a href="#s35">远程和 Android 应用</a></li>
+        <li><a href="#s36">磁盘健康</a></li>
+        <li><a href="#s37">硬件监控</a></li>
+        <li><a href="#s38">临时文件和缓存</a></li>
+        <li><a href="#s39">浏览器</a></li>
+        <li><a href="#s40">启动项程序</a></li>
+        <li><a href="#s41">被占用的文件</a></li>
+        <li><a href="#s42">换新电脑</a></li>
+        <li><a href="#s43">移动程序</a></li>
+        <li><a href="#s44">电脑配置</a></li>
+        <li><a href="#s45">日志</a></li>
+        <li><a href="#s46">设置</a></li>
+        <li><a href="#s47">安全与数据</a></li>
+        <li><a href="#s48">命令行与快捷键</a></li>
+        <li><a href="#s49">外部程序</a></li>
+        <li><a href="#s50">常见问题</a></li>
+        <li><a href="#s51">报告问题</a></li>
         </ol>
       </nav>
       <h2 id="s1">安装与首次启动</h2>
@@ -292,61 +293,66 @@
       <h2 id="s30">可搜索 PDF</h2>
       <p>把扫描件变成可以搜索和复制文字的 PDF。<strong>预览</strong>会告诉你有多少页没有文字；<strong>将已勾选项转为可搜索</strong>会在每个文件旁创建一个以「_ocr」结尾的新文件。页面外观不变，原文件保留。勾选<strong>也包括照片（JPG、PNG、TIFF）</strong>后，每张文档照片都会变成 PDF。</p>
       <p>文字由 Tesseract 在你的电脑上读取：文档不会上网。需要 Tesseract，处理 PDF 还需要 Ghostscript：缺少时本部分会自动安装。选择<strong>文档语言</strong>；首次使用时会从 GitHub 下载其语言包。</p>
-      <h2 id="s31">程序</h2>
+      <h2 id="s31">导出</h2>
+      <p><strong>导出</strong>分组把你在音乐和视频服务中的内容保存到电脑上，格式为任何电子表格都能打开的 CSV 文件：播放列表、收藏、已观看的内容、历史记录。这些是只读备份：服务中的内容不会有任何改动。它们存放在<strong>备份文件夹</strong>中，每个账户一个子文件夹，最新的备份在“ultimo”中，历史保存在带日期的 zip 文件里。密码不会保存；token 和 Cookie 加密保存在这台电脑上。</p>
+      <p><strong>Spotify</strong>：需要一个你自己的免费 Spotify 应用（<strong>Spotify 教程</strong>会一步一步带你创建，只需要 Client ID）。最多 10 个个人资料。<strong>立即备份</strong>会保存播放列表、收藏的歌曲和专辑、播客、有声书、关注的艺人和收听历史；<strong>计划…</strong>会每天、每周一次或每隔若干天重做一次。<strong>导入备份…</strong>会把备份放回某个个人资料，也可以是新账户：你可以保留已有内容或将其替换，在改动任何东西之前，你会看到将添加和将移除的数量。</p>
+      <p><strong>已下载的文件</strong>：把各服务允许你下载的文件合并为 CSV：Netflix 观看历史、你的 Netflix 或 Spotify 数据包、YouTube 的 Google Takeout。选择文件夹或 zip；重复项会被去除。每份教程都会说明到哪里申请文件。</p>
+      <p><strong>带 API 的服务</strong>：Jellyfin、Emby 和 Plex（已观看和收藏）、Trakt、Tidal 和 YouTube，使用各服务的官方授权，并各有一份教程。<strong>其他服务</strong>收录没有开放官方 API 的服务：Deezer（公开个人资料，无需登录）、YouTube Music（使用浏览器的 Cookie，其效力等同于密码）和 Tidal Link（使用一个代码，无需创建应用）。它们可能会失效，也可能违反服务条款：各自的教程会说明你要承担的风险。</p>
+      <h2 id="s32">程序</h2>
       <p>一次安装你使用的程序，例如在刚装好的电脑上。列表只需写一次：<strong>打开列表</strong>打开列表文件（不存在时会创建），<strong>开始搜索</strong>重新读取它。起初列表中有约二十个常用程序，均未勾选；<strong>添加本机的程序</strong>可把本机已安装的程序加进去。</p>
       <ul><li>Windows：使用 winget。列表位于程序旁边，每个条目需要 winget id，可用 winget search 加名称的命令找到。Windows 只会请求一次管理员权限。如果缺少 winget，程序会尝试从 Microsoft 安装它。已安装的程序会被跳过；</li><li>Linux：apt（Ubuntu、Debian 及其衍生版）、dnf（Fedora）、zypper（openSUSE）或 pacman（Arch 及其衍生版）。密码通过 pkexec 请求，必须已安装 pkexec；</li><li>macOS：Homebrew，必须已安装（brew.sh）。它不会请求密码。</li></ul>
       <p><strong>试运行（不安装）</strong>显示将要做什么，但不安装任何东西。<strong>安装已勾选项</strong>进行安装。<strong>检查更新</strong>和<strong>更新已勾选项</strong>更新列表中的程序。在 Arch 上，更新总是一次涵盖整个系统，程序会对此发出提醒。</p>
-      <h2 id="s32">已安装的程序</h2>
+      <h2 id="s33">已安装的程序</h2>
       <p>显示电脑上已安装的程序及其当前版本和可用版本：Windows 上用 winget，Linux 上用 apt、dnf、zypper 或 pacman（apt 只列出手动安装的软件包），Mac 上用 Homebrew。按<strong>开始搜索</strong>读取列表。红色：重要更新（安全更新或新的主版本）。 橙色：超过 6 个月未更新。</p>
       <p><strong>搜索</strong>按名称或 id 筛选，<strong>仅显示有更新的</strong>隐藏其他程序。<strong>更新已勾选项</strong>更新所选的程序；<strong>全部更新</strong>更新所有有新版本的程序。使用 winget 和 Homebrew 更新时不再弹出单独窗口，每一行显示进度条。“停止”会立即取消下载；已开始的安装会完成当前程序，其余跳过。结束时会重新读取列表。</p>
       <p><strong>卸载已勾选项</strong>会在显示列表并询问后，从电脑中移除已勾选的程序，包括没有更新的程序。在 Windows 上，卸载在单独的窗口中打开，有些程序会提出自己的问题。在 Linux 上使用 apt 时会先进行试运行，询问中还会说明哪些其他软件包因依赖已勾选的程序而会被一并移除；如果有其他程序需要它，pacman 和 Homebrew 会自行拒绝。</p>
       <p>有新版本但 id 不确定的行（winget 有时会截短 id）无法勾选：它只能通过<strong>全部更新</strong>来更新。</p>
-      <h2 id="s33">网络</h2>
+      <h2 id="s34">网络</h2>
       <p>顶部显示当前的下载和上传速度，以及最近两分钟的图表。下方是每块网卡的地址、路由器、DNS，以及电脑开机以来的流量。<strong>已联网的程序</strong>会列出哪些程序有通往互联网的打开连接，以及连向谁。</p>
       <p><strong>测试速度</strong>通过 speed.cloudflare.com 测量延迟、下载和上传。只有你同意才会开始，最多可能消耗 500 MB：使用手机流量时请注意。其余内容都从电脑读取，不会上网。</p>
-      <h2 id="s34">远程和 Android 应用</h2>
+      <h2 id="s35">远程和 Android 应用</h2>
       <p>用 Android 版 Organizer 应用，手机可以控制这台电脑上的 Master Organizer。在<strong>远程</strong>栏目中选择<strong>与手机共享的文件夹</strong>（手机只能看到这些）、<strong>线路</strong>以及多少分钟后自动关闭；然后点<strong>开启</strong>和<strong>配对手机</strong>，用应用扫描二维码。二维码在几分钟内有效，且只能用于一部手机；已授权的手机可用<strong>撤销授权</strong>移除。在你开启之前，远程一直处于关闭状态。</p>
       <p>线路：</p>
       <ul><li><strong>家庭网络</strong>：电脑只在本地网络的私有地址上监听；</li><li><strong>Tailscale</strong>（如已安装）：在外也能用，只在 Tailscale 私有网络上；</li><li><strong>中继</strong>：你自己托管的中继（organizer-relay 程序，在源代码中）。电脑和手机都向外连接到它，它只转发加密的字节。本项目没有自己的中继。</li></ul>
       <p>在<strong>自动</strong>模式下按此顺序尝试。从不向互联网开放端口，从不使用 UPnP。通道采用端到端加密（Noise），密钥通过二维码交换：连中继也无法读取传输的内容。电脑只回应一份封闭的请求列表：没有终端，没有远程桌面，不能访问共享文件夹以外的文件。</p>
       <p>在手机上可以使用：文件夹和文件（也可在手机与电脑之间传输，传输结束时核对校验值）、空间、重复文件、可撤销的回收站、磁盘健康（包括 USB 磁盘，需 smartmontools）、监视器、文件检查、临时文件、锁定文件的程序、自动化（执行、开启、关闭）、已安装程序（只能更新和卸载那些在电脑上无需窗口即可移除的程序）、浏览器，以及电脑上已创建的同步和备份。从共享文件夹中移除的文件进入电脑的回收站；备份的“_da_svuotare”文件夹不能从手机清空。</p>
       <p>应用需要 Android 8 或更高版本。它是已签名的 APK，从本网站（下载页面，附证书指纹）或 GitHub 下载；Play Store 上没有。它有自己的版本号。电脑命令行：<code>organizer remoto avvia</code>、<code>organizer remoto dispositivi</code>、<code>organizer remoto revoca</code>。</p>
-      <h2 id="s35">磁盘健康</h2>
+      <h2 id="s36">磁盘健康</h2>
       <p><strong>快速检查</strong>询问磁盘状态是否良好。<strong>完整检查</strong>还会加上温度、磨损、使用时长和错误，因此系统会请求管理员权限。如果磁盘处于危险中，请立即把重要文件复制到别处。</p>
       <p>硬盘提供数据时，即使没有管理员权限也能读取温度、通电时间和错误。</p>
       <p>在 Linux 和 macOS 上需要 smartmontools，本部分会自动安装。有些 USB 磁盘不提供任何自身信息。命令行：<code>organizer dischi</code>。</p>
-      <h2 id="s36">硬件监控</h2>
+      <h2 id="s37">硬件监控</h2>
       <p>实时显示处理器、内存、显卡、磁盘和网络，也可放在桌面小组件中。点击“启动监控”查看实时数据。</p>
       <p>小组件已在桌面：可拖到任意位置；点击它的 × 关闭。</p>
       <p>此处没有系统驱动程序无法读取处理器温度。</p>
-      <h2 id="s37">临时文件和缓存</h2>
+      <h2 id="s38">临时文件和缓存</h2>
       <p><strong>开始搜索</strong>会称量临时文件、浏览器缓存和系统缓存，并说明每一项移除后会怎样。<strong>清理已勾选项</strong>会将其永久删除，不经过回收站。最近的文件和正在使用的文件保留；文档、密码、历史记录和书签不会被触碰。</p>
-      <h2 id="s38">浏览器</h2>
+      <h2 id="s39">浏览器</h2>
       <p>找出 Chrome、Edge、Brave、Opera、Vivaldi 和 Firefox 的配置文件，并显示每个配置文件中缓存、Cookie、历史记录、书签和扩展各占多少空间：点<strong>开始搜索</strong>。对于 Cookie、密码、历史记录和会话，只查看大小：从不打开，也从不改动。</p>
       <p><strong>清理已勾选项的缓存</strong>只移除缓存文件夹中的文件，浏览器会自行重建：永久删除，不经过回收站。浏览器开着时释放得更少（在 Linux 和 Mac 上会完全跳过它的配置文件）：请先关闭浏览器。要清除 Cookie 和历史记录，<strong>打开数据设置</strong>会打开浏览器自己的删除页面。</p>
       <p>点击某个配置文件所在的行来选择它：<strong>导出书签</strong>把书签写入新文件夹中的 HTML 文件，可导入任何浏览器；<strong>扩展名</strong>显示扩展列表，只读。Firefox 的书签要在 Firefox 中自行导出（书签、管理书签、导出为 HTML）。</p>
       <p><strong>书签加密副本</strong>把书签、扩展列表和少量无害设置保存到一个 .orgsegnalibri 文件中，用至少 10 个字符的密码锁定（Argon2id 和 XChaCha20-Poly1305）。从不包含密码、Cookie 或历史记录。密码不会保存：如果忘记，任何人都无法再打开该文件。<strong>打开加密副本</strong>会在新文件夹中写入可导入浏览器的 HTML 文件和一个 leggimi.txt；Organizer 从不写入配置文件。命令行：<code>organizer browser elenco</code>。</p>
-      <h2 id="s39">启动项程序</h2>
+      <h2 id="s40">启动项程序</h2>
       <p>列出开机时自动启动的内容及其启动位置。<strong>关闭已勾选项</strong>会停止它，<strong>开启已勾选项</strong>会恢复：条目仍然保留，不会卸载任何东西。所有用户的条目只有管理员才能在系统设置中更改。</p>
-      <h2 id="s40">被占用的文件</h2>
+      <h2 id="s41">被占用的文件</h2>
       <p>当系统提示文件正在使用时，选择该文件或文件夹并点击<strong>谁在使用？</strong>：你会看到占用它的程序。<strong>请求关闭</strong>会不强制地关闭它们。在 Windows 上，如果有未保存的工作，它们会自己询问你；在 Linux 和 macOS 上会立即关闭：请先保存。系统程序不会被触碰。</p>
-      <h2 id="s41">换新电脑</h2>
+      <h2 id="s42">换新电脑</h2>
       <p><strong>开始搜索</strong>显示本机的程序：只有保持勾选的才会写入文件。</p>
       <p>在旧电脑上点击<strong>保存程序列表...</strong>，把文件复制到 U 盘。在新电脑上点击<strong>打开列表...</strong>：缺少的程序会被勾选，<strong>安装已勾选项</strong>会用 winget、Homebrew 或 Linux 的包管理器全部装上。</p>
       <p>手动安装、包管理器不认识的程序会单独列出。该列表适用于使用相同包管理器的电脑之间；只包含名称和版本，不含程序的数据。</p>
-      <h2 id="s42">移动程序</h2>
+      <h2 id="s43">移动程序</h2>
       <p>无需重装即可把程序移到另一块磁盘（仅限无风险的情况），并可移回原处。</p>
       <p>按<strong>开始搜索</strong>，勾选程序，在<strong>移动到</strong>中选择磁盘，然后按<strong>移动已勾选项</strong>。<strong>移回原处</strong>可把它们移回。请先关闭程序，清空回收站前先试用。</p>
       <p>仅限为当前用户安装、且没有服务和驱动的程序。不包括杀毒软件、VPN、反作弊、云同步和 Windows 组件。更新后，程序可能会回到原来的磁盘。浏览器、密码管理器和带有自身更新程序的软件也不在范围内。</p>
-      <h2 id="s43">电脑配置</h2>
+      <h2 id="s44">电脑配置</h2>
       <p>显示系统、处理器、内存、主板、显卡和磁盘。<strong>全部复制</strong>会把内容放进剪贴板，求助时可直接粘贴。电脑名称、序列号和地址不包含在内。</p>
-      <h2 id="s44">日志</h2>
+      <h2 id="s45">日志</h2>
       <p>这里列出 Master Organizer 对你的文件做过的操作，最新的在前：重命名、移动、标签、移入回收站的文件。不包括复制、永久删除、创建或解压的压缩包以及转换的文件：这些无法在这里撤销。</p>
       <ul><li><strong>撤销所选项</strong>把一行中的文件恢复原样：重命名和移动会被反转，包括名称互换和名称链，而且绝不覆盖任何文件。如果某个文件已消失或其位置已被占用，它会被跳过，你可以稍后再试；只有一切都恢复到位后，该行才会变为“已撤销”；</li><li><strong>本次运行移入回收站的文件...</strong>打开某个任务移入回收站的文件列表；<strong>将所选项放回原处</strong>把它们放回原位，也可以只放回其中一部分，绝不覆盖已有文件；</li><li><strong>刷新</strong>重新读取列表，<strong>打开日志文件夹</strong>打开保存日志的文件夹。</li></ul>
-      <h2 id="s45">设置</h2>
+      <h2 id="s46">设置</h2>
       <ul><li><strong>语言</strong>：自动（系统语言）或 27 种语言之一。下次启动时生效；</li><li><strong>外观</strong>：液态玻璃（默认）、经典、海洋、日落、森林、薰衣草、高对比度。高对比度使用纯黑和纯白以及醒目的边框，适合视力较弱的人。浅色或深色通过右下角的按钮切换；一开始跟随系统主题；</li><li><strong>大小</strong>：放大或缩小文字和按钮，从 80% 到 175%；</li><li><strong>启动时</strong>：<strong>记住每个分区的最近值</strong>（默认开启）会让字段恢复到关闭时的样子；<strong>忘记已记住的值</strong>会删除它们，但保留预设和配置文件；</li><li><strong>通知</strong>：<strong>长时间任务完成时提醒（窗口在后台时）</strong>，默认关闭；</li><li><strong>云端</strong>：<strong>不读取仅云端文件（OneDrive、iCloud...）：读取会将其下载</strong>，默认开启（见下文）；</li><li><strong>版本</strong>：<strong>有新版本发布时提醒</strong>和<strong>检查更新</strong>；</li><li><strong>文件资源管理器</strong>，仅限 Windows：文件夹菜单（右键）中的“用 Master Organizer 打开”条目；</li><li><strong>配置文件</strong>：<strong>将所有分区保存为配置文件...</strong>以一个名称同时记住所有分区的字段；<strong>加载</strong>恢复它们，<strong>删除</strong>删除所选的配置文件。</li></ul>
       <p>仅云端文件：使用 OneDrive（按需文件）、iCloud Drive 及类似服务时，磁盘上只有文件名，读取其内容会将其下载，有时达到数 GB。开启该选项后，读取内容的分区（校验值、完整性、重复项、标签、图片、压缩包、预览）会跳过这些文件，并说明跳过了多少个。重命名、移动、清理、空间和分析不读取内容，会像对待其他文件一样处理它们。检测在 Windows 和 Mac 上有效；在 Linux 上没有通用的检测方法。</p>
-      <h2 id="s46">安全与数据</h2>
+      <h2 id="s47">安全与数据</h2>
       <p>适用于每个分区的规则：</p>
       <ul><li>先预览：在你按下执行按钮并确认之前，不会改动任何东西；</li><li>绝不覆盖：如果名称已被占用，文件会变成“名称 (2)”；</li><li>移除的文件通常会进入系统回收站（Mac 上为访达的废纸篓，Linux 上为桌面环境的回收站），也可以通过日志从中恢复文件。有<strong>永久删除已勾选项</strong>按钮的地方，文件不经过回收站，无法恢复，即使从日志中也不行；</li><li>重命名、移动和标签可以在日志中撤销。</li></ul>
       <p>程序数据的存放位置（设置、预设、配置文件、TMDB 密钥保存在 settings.json 文件中；日志在 history 文件夹中；还有计划的结果）：</p>
@@ -355,21 +361,21 @@
       <p>速度测试（speed.cloudflare.com）、「可搜索 PDF」的语言包（GitHub）以及「音乐库」中年份和封面的查找（MusicBrainz 和 Cover Art Archive）也始终只在你要求时才联网：它们会收到你的 IP 地址。</p>
       <p>有新版本发布时，底部栏会出现“版本 … 可用”按钮。如果当前安装能够自行更新（Windows 安装程序或单文件、AppImage、Linux 单文件、.deb、Arch 或 .rpm 软件包、Mac 应用），程序会询问“现在下载并安装吗？”：选择“是”后，它会从本站下载文件，检查 SHA-256 校验值和数字签名（Ed25519，使用内置于程序中的公钥），如有任何一项不符，就会删除文件且不会打开。随后进行安装：Windows 安装程序会自行关闭并重新打开，单文件和 AppImage 会被替换，Linux 软件包会向系统请求密码（pkexec），Mac 应用会在“应用程序”中被替换。Docker 内没有更新功能：请拉取新的镜像。在不支持的情况下，它会显示 SHA-256 校验值并打开下载页面。</p>
       <p>Master Organizer 是自由软件（GPL-3.0-or-later），按原样提供，不提供任何担保。请备份重要文件，检查预览，并只对你有权管理的文件使用它。</p>
-      <h2 id="s47">命令行与快捷键</h2>
+      <h2 id="s48">命令行与快捷键</h2>
       <p>键盘快捷键：</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd>（在 Mac 上为 <kbd>Cmd</kbd>+<kbd>K</kbd>）：搜索分区；<kbd>Enter</kbd> 打开找到的第一个，<kbd>Esc</kbd> 关闭；</li><li>在左侧菜单中，上下方向键移到下一个条目，<kbd>Enter</kbd> 或 <kbd>Space</kbd> 打开它；<kbd>Tab</kbd> 从一个控件移到下一个。</li></ul>
       <p>带参数启动时，Master Organizer 不打开窗口工作，功能相同。不加 --applica 时只显示预览，不改动任何东西；移除的内容总是进入回收站；<kbd>Ctrl</kbd>+<kbd>C</kbd> 停止任务并保留部分结果。--help 列出命令，--version 显示版本，--json 以 JSON 格式输出。退出码：0 一切正常，1 任务中出现错误，2 命令错误。</p>
       <p>命令：duplicati (contenuto, nome, ebook, foto, confronto, cartelle)、integrita、pulizia (tieni, data, vuote)、sposta、impronte (crea, verifica)、archivi、immagini、nomi、analisi、confronta、spazio、osserva、storico、annulla、pianifica (elenco, aggiungi, togli, ultimo)。每个命令都有自己的 --help。apri 命令后跟一个文件夹时，会改为打开窗口，并直接定位到该文件夹。</p>
       <p>其他命令：<code>rapporto</code> 加文件夹（占用多少、增长了什么）、<code>scadenze</code>（按你的规则已到期的文件；加 --applica 会移入回收站）、<code>dischi</code>（磁盘健康）。</p>
       <p>在 Windows 上，程序会输出到启动它的终端。</p>
-      <h2 id="s48">外部程序</h2>
+      <h2 id="s49">外部程序</h2>
       <p>部分任务使用其他作者的程序。它们不包含在 Master Organizer 中：如果电脑上已有，程序会找到它们；或者在你要求时，通过使用它们的分区中的按钮安装。安装之前，程序会显示将要做什么并请求确认。<strong>移除</strong>按钮只移除由 Master Organizer 安装的副本。</p>
       <ul><li>FFmpeg（LGPL-2.1+ / GPL-2.0+）：转换视频和音频。在 Windows 和 Linux 上，<strong>安装 FFmpeg</strong>从 GitHub 下载 BtbN/FFmpeg-Builds 的 GPL 版本，检查其 SHA-256 校验值，并放入程序数据中；在 Mac 上使用 Homebrew。系统中已有的 FFmpeg 也可以使用。<strong>每天自动检查一次更新</strong>适用于由 Master Organizer 安装的那一份；</li><li>ab-av1（MIT）：使用 VMAF 的自动画质以及最大大小的搜索。在 Windows 和 Linux（64 位 Intel/AMD）上从 GitHub 下载并进行 SHA-256 校验；在 Mac 和 ARM 电脑上用 Homebrew 安装；</li><li>MKVToolNix（GPL-2.0）：mkvmerge，用于“MKV 不重新编码”。Windows 上用 winget，Mac 上用 Homebrew，Linux 上用 apt、dnf、zypper 或 pacman。选择该格式时会出现按钮；</li><li>7-Zip（LGPL-2.1 + unRAR）：在“压缩包”中打开 7z 和 rar。winget、Homebrew、apt（p7zip-full）、dnf/zypper（7zip）或 pacman（p7zip）；</li><li>WinRAR / UnRAR（专有软件）：在缺少 7-Zip 时打开 rar 文件。Windows 上用 winget，Mac 上用 Homebrew；Linux 上没有；</li><li>Ghostscript（AGPL-3.0）：压缩 PDF。winget、Homebrew、apt、dnf、zypper 或 pacman；</li><li>tsMuxeR（Apache-2.0）、cyanrip（LGPL-2.1）、FLAC（BSD-3-Clause / GPL-2.0）、MediaInfo（BSD-2-Clause）：用于光盘和音频 CD。</li></ul>
       <p>「可搜索 PDF」使用 Tesseract（Apache 2.0 许可）；「磁盘健康」在 Linux 和 macOS 上使用 smartmontools（GPL）。它们只在你要求时才会从各自的部分安装。</p>
       <p>在 macOS 上必须有 Homebrew：如果缺少，程序会说明（从 brew.sh 安装）。在 Linux 上，安装时通过 pkexec 请求密码。带许可证的列表也在<strong>信息与许可证</strong>中的<strong>第三方程序和许可证</strong>下。</p>
-      <h2 id="s49">常见问题</h2>
+      <h2 id="s50">常见问题</h2>
       <ul><li>某个分区说跳过了一些仅云端文件：这些是尚未下载的 OneDrive、iCloud 或类似服务的文件。请先下载它们，或在“设置”中关闭该选项，但要知道读取它们会将其下载。</li><li>语言没有改变：它在程序下次启动时生效。</li><li>某个压缩包显示为“已损坏或有密码保护”：有密码保护的压缩包无法打开。7z 和 rar 需要 7-Zip（rar 也可用 WinRAR）。</li><li>“转换视频”在 AV1 上出错停止：正在使用的 FFmpeg 没有 SVT-AV1 编码器。请通过该分区中的按钮安装 FFmpeg。</li><li>“最大大小对此文件过小”：请选择更高的百分比或更多 GB。最大大小还要求 FFmpeg 能够读取文件时长。</li><li>在 Windows 上某个文件因路径过长而无法移入回收站：请缩短文件夹名称（“问题名称”分区可以找出它们）。</li><li>HEIC 图片没有出现在“图片”中：目前无法读取这种格式。</li><li>在 Linux 上，“程序”提示缺少 pkexec：请安装 polkit 软件包（pkexec）。在没有 systemd 的 Linux 上，“计划”无法注册检查：请用它建议的命令配合 cron 使用。</li><li>在 Mac 上某个安装按钮提示“需要 Homebrew”：请从 brew.sh 安装 Homebrew 后重试。</li><li>某个分区显示“错误”而不是其内容：从菜单中再次选择它以重试，如果问题仍然存在，请报告。</li></ul>
-      <h2 id="s50">报告问题</h2>
+      <h2 id="s51">报告问题</h2>
       <p>在<strong>信息与许可证</strong>（右下角）中有<strong>复制信息用于反馈</strong>和<strong>报告问题</strong>链接，后者会打开 GitHub 上该项目的问题页面。程序不会自行发送任何东西：由你复制文本并粘贴到报告中。</p>
       <p>复制的文本包含：</p>
       <ul><li>Master Organizer 版本、系统和架构；</li><li>语言、外观和主题；</li><li>是便携版还是安装版；</li><li>是否找到了 FFmpeg、Ghostscript 和 7-Zip（在 Mac 上还有 Homebrew）；</li><li>本次会话中各分区的错误。</li></ul>
@@ -378,7 +384,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.22.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.23.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

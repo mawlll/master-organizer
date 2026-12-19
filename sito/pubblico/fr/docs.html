@@ -103,26 +103,27 @@
         <li><a href="#s28">Convertir l'audio</a></li>
         <li><a href="#s29">PDF et bandes dessinées</a></li>
         <li><a href="#s30">PDF recherchables</a></li>
-        <li><a href="#s31">Programmes</a></li>
-        <li><a href="#s32">Programmes installés</a></li>
-        <li><a href="#s33">Réseau</a></li>
-        <li><a href="#s34">À distance et application Android</a></li>
-        <li><a href="#s35">Santé des disques</a></li>
-        <li><a href="#s36">Moniteur matériel</a></li>
-        <li><a href="#s37">Temporaires et caches</a></li>
-        <li><a href="#s38">Navigateurs</a></li>
-        <li><a href="#s39">Programmes au démarrage</a></li>
-        <li><a href="#s40">Fichiers verrouillés</a></li>
-        <li><a href="#s41">Déménagement du PC</a></li>
-        <li><a href="#s42">Déplacer des programmes</a></li>
-        <li><a href="#s43">Fiche du PC</a></li>
-        <li><a href="#s44">Journal</a></li>
-        <li><a href="#s45">Paramètres</a></li>
-        <li><a href="#s46">Sécurité et données</a></li>
-        <li><a href="#s47">Ligne de commande et raccourcis</a></li>
-        <li><a href="#s48">Programmes externes</a></li>
-        <li><a href="#s49">Problèmes fréquents</a></li>
-        <li><a href="#s50">Signaler un problème</a></li>
+        <li><a href="#s31">Export</a></li>
+        <li><a href="#s32">Programmes</a></li>
+        <li><a href="#s33">Programmes installés</a></li>
+        <li><a href="#s34">Réseau</a></li>
+        <li><a href="#s35">À distance et application Android</a></li>
+        <li><a href="#s36">Santé des disques</a></li>
+        <li><a href="#s37">Moniteur matériel</a></li>
+        <li><a href="#s38">Temporaires et caches</a></li>
+        <li><a href="#s39">Navigateurs</a></li>
+        <li><a href="#s40">Programmes au démarrage</a></li>
+        <li><a href="#s41">Fichiers verrouillés</a></li>
+        <li><a href="#s42">Déménagement du PC</a></li>
+        <li><a href="#s43">Déplacer des programmes</a></li>
+        <li><a href="#s44">Fiche du PC</a></li>
+        <li><a href="#s45">Journal</a></li>
+        <li><a href="#s46">Paramètres</a></li>
+        <li><a href="#s47">Sécurité et données</a></li>
+        <li><a href="#s48">Ligne de commande et raccourcis</a></li>
+        <li><a href="#s49">Programmes externes</a></li>
+        <li><a href="#s50">Problèmes fréquents</a></li>
+        <li><a href="#s51">Signaler un problème</a></li>
         </ol>
       </nav>
       <h2 id="s1">Installation et premier démarrage</h2>
@@ -292,61 +293,66 @@
       <h2 id="s30">PDF recherchables</h2>
       <p>Transforme les numérisations en PDF dont on peut chercher et copier le texte. <strong>Aperçu</strong> dit combien de pages n'ont pas de texte ; <strong>Rendre les cochés recherchables</strong> crée à côté un nouveau fichier qui se termine par « _ocr ». L'aspect des pages ne change pas et les originaux restent. Avec <strong>aussi les photos (JPG, PNG, TIFF)</strong>, chaque photo de document devient un PDF.</p>
       <p>Le texte est lu par Tesseract sur votre ordinateur : les documents ne vont pas sur le réseau. Il faut Tesseract et, pour les PDF, Ghostscript : s'ils manquent, la section les installe. Choisissez la <strong>Langue des documents</strong> ; la première fois, son fichier est téléchargé depuis GitHub.</p>
-      <h2 id="s31">Programmes</h2>
+      <h2 id="s31">Export</h2>
+      <p>Le groupe <strong>Export</strong> enregistre sur l'ordinateur, dans des fichiers CSV qui s'ouvrent avec n'importe quel tableur, ce que vous avez dans les services de musique et de vidéo : playlists, favoris, contenus vus, historique. Ce sont des copies en lecture seule : rien ne change dans le service. Elles vont dans le <strong>Dossier des copies</strong>, un sous-dossier par compte, avec la dernière copie dans « ultimo » et l'historique dans des zip datés. Les mots de passe ne sont pas enregistrés ; les tokens et les cookies restent chiffrés sur cet ordinateur.</p>
+      <p><strong>Spotify</strong> : il faut une application Spotify gratuite à vous (le <strong>Tutoriel Spotify</strong> la crée pas à pas, le Client ID suffit). Jusqu'à 10 profils. <strong>Lancer la copie</strong> enregistre les playlists, les titres et albums favoris, les podcasts, les livres audio, les artistes suivis et les écoutes ; <strong>Planifier…</strong> la refait chaque jour, une fois par semaine ou tous les quelques jours. <strong>Importer une copie…</strong> la remet sur un profil, même un compte neuf : vous pouvez garder ce qui s'y trouve ou le remplacer, et avant de toucher à quoi que ce soit vous voyez le décompte de ce qui s'ajoute et de ce qui s'enlève.</p>
+      <p><strong>Fichiers téléchargés</strong> : réunit en CSV les fichiers que les services vous font télécharger : l'historique de Netflix, le paquet de vos données de Netflix ou de Spotify, Google Takeout de YouTube. Choisissez le dossier ou le zip ; les doublons sont retirés. Chaque tutoriel indique où demander le fichier.</p>
+      <p><strong>Services avec API</strong> : Jellyfin, Emby et Plex (contenus vus et favoris), Trakt, Tidal et YouTube, avec l'accès officiel de chaque service et un tutoriel pour chacun. <strong>Autres services</strong> regroupe ceux qui n'ont pas d'API officielle ouverte : Deezer (profil public, sans connexion), YouTube Music (avec les cookies du navigateur, qui valent le mot de passe) et Tidal Link (avec un code, sans créer d'application). Ils peuvent cesser de fonctionner et peuvent être contraires aux conditions du service : le tutoriel de chacun dit ce que vous risquez.</p>
+      <h2 id="s32">Programmes</h2>
       <p>Installe d'un coup les programmes que vous utilisez, par exemple sur un ordinateur fraîchement préparé. Vous écrivez la liste une seule fois : <strong>Ouvrir la liste</strong> ouvre le fichier de la liste (et le crée s'il manque), <strong>Lancer la recherche</strong> le relit. Au départ elle contient une vingtaine de programmes courants, aucun coché ; <strong>Ajouter ceux de ce PC</strong> y ajoute ceux installés sur l'ordinateur.</p>
       <ul><li>Windows : on utilise winget. La liste se trouve à côté du programme et chaque entrée demande l'id winget, que vous trouvez avec la commande winget search suivie du nom. Windows ne demande les droits d'administrateur qu'une fois. Si winget manque, le programme essaie de l'installer depuis Microsoft. Les programmes déjà installés sont sautés ;</li><li>Linux : apt (Ubuntu, Debian et dérivées), dnf (Fedora), zypper (openSUSE) ou pacman (Arch et dérivées). Le mot de passe est demandé avec pkexec, qui doit être installé ;</li><li>macOS : Homebrew, qui doit être installé (brew.sh). Il ne demande pas le mot de passe.</li></ul>
       <p><strong>Test (n'installe pas)</strong> montre ce qu'il ferait sans rien installer. <strong>Installer les cochés</strong> installe. <strong>Rechercher des mises à jour</strong> et <strong>Mettre à jour les cochés</strong> mettent à jour les programmes de la liste. Sous Arch, la mise à jour couvre toujours tout le système d'un coup, et le programme en avertit.</p>
-      <h2 id="s32">Programmes installés</h2>
+      <h2 id="s33">Programmes installés</h2>
       <p>Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt, dnf, zypper ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Appuyez sur <strong>Lancer la recherche</strong> pour lire la liste. Rouge : mise à jour importante (sécurité ou nouvelle version majeure). Orange : pas mis à jour depuis plus de 6 mois.</p>
       <p><strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Avec winget et Homebrew la mise à jour se fait sans fenêtre à part, avec une barre de progression sur chaque ligne. « Arrêter » annule tout de suite le téléchargement ; une installation commencée se termine et les autres sont ignorées. À la fin, la liste est relue.</p>
       <p><strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.</p>
       <p>Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>.</p>
-      <h2 id="s33">Réseau</h2>
+      <h2 id="s34">Réseau</h2>
       <p>En haut, ce que vous téléchargez et envoyez en ce moment, avec le graphique des deux dernières minutes. En dessous, pour chaque carte réseau : adresses, routeur, DNS et trafic depuis l'allumage de l'ordinateur. <strong>Programmes connectés</strong> liste les programmes qui ont des connexions ouvertes vers internet, et avec qui.</p>
       <p><strong>Tester le débit</strong> mesure le délai, le téléchargement et l'envoi avec speed.cloudflare.com. Il ne démarre que si vous dites oui et peut consommer jusqu'à 500 Mo : attention aux données mobiles. Tout le reste est lu depuis l'ordinateur, sans aller sur le réseau.</p>
-      <h2 id="s34">À distance et application Android</h2>
+      <h2 id="s35">À distance et application Android</h2>
       <p>Avec l'application Organizer pour Android, le téléphone pilote Master Organizer sur ce PC. Dans la section <strong>À distance</strong>, choisissez les <strong>Dossiers partagés avec le téléphone</strong> (le téléphone ne voit que ceux-là), la <strong>Voie</strong> et après combien de minutes il s'éteint tout seul ; puis <strong>Activer</strong> et <strong>Associer un téléphone</strong>, et scannez le code QR avec l'application. Le code QR est valable quelques minutes et pour un seul téléphone ; un téléphone autorisé se retire avec <strong>Révoquer</strong>. L'accès à distance reste éteint tant que vous ne l'activez pas.</p>
       <p>Les voies :</p>
       <ul><li><strong>réseau de la maison</strong> : le PC n'écoute que sur les adresses privées du réseau local ;</li><li><strong>Tailscale</strong>, s'il est installé : aussi hors de la maison, seulement sur le réseau privé Tailscale ;</li><li><strong>relais</strong> : un relais que vous hébergez vous-même (le programme organizer-relay, dans le code source). Le PC et le téléphone s'y connectent tous deux vers l'extérieur et il ne fait passer que des octets chiffrés. Le projet n'a pas de relais à lui.</li></ul>
       <p>En <strong>Automatique</strong>, elles sont essayées dans cet ordre. Jamais de ports ouverts vers internet, jamais d'UPnP. Le canal est chiffré de bout en bout (Noise) avec les clés échangées par le code QR : même le relais ne peut pas lire ce qui passe. Le PC ne répond qu'à une liste fermée de demandes : pas de terminal, pas de bureau à distance, pas de fichiers hors des dossiers partagés.</p>
       <p>Depuis le téléphone : dossiers et fichiers (aussi vers et depuis le PC, avec l'empreinte vérifiée à la fin du transfert), espace, doublons, Corbeille avec annulation, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations (lancer, activer, désactiver), programmes installés (mise à jour et désinstallation seulement de ceux qui se retirent sans fenêtres sur le PC), navigateurs, synchronisations et sauvegardes déjà créées sur le PC. Les fichiers retirés des dossiers partagés vont dans la Corbeille du PC ; le dossier « _da_svuotare » des sauvegardes ne se vide pas depuis le téléphone.</p>
       <p>L'application demande Android 8 ou plus récent. C'est un APK signé téléchargé sur ce site (page de téléchargement, avec l'empreinte du certificat) ou sur GitHub ; il n'est pas sur le Play Store. Elle a ses propres numéros de version. En ligne de commande sur le PC : <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
-      <h2 id="s35">Santé des disques</h2>
+      <h2 id="s36">Santé des disques</h2>
       <p><strong>Contrôle rapide</strong> demande aux disques s'ils vont bien. <strong>Contrôle complet</strong> ajoute température, usure, heures et erreurs, et pour cela le système demande l'autorisation de l'administrateur. Si un disque est en danger, copiez tout de suite ailleurs les fichiers importants.</p>
       <p>La température, les heures et les erreurs se lisent même sans droits d'administrateur, quand le disque les fournit.</p>
       <p>Sous Linux et macOS, il faut smartmontools, que la section installe. Certains disques USB ne disent rien d'eux-mêmes. En ligne de commande : <code>organizer dischi</code>.</p>
-      <h2 id="s36">Moniteur matériel</h2>
+      <h2 id="s37">Moniteur matériel</h2>
       <p>Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau. Appuyez sur « Démarrer le moniteur » pour voir les données en direct.</p>
       <p>Widget sur le bureau : déplacez-le où vous voulez ; il se ferme avec sa croix ×.</p>
       <p>La température du processeur ne peut pas être lue ici sans pilote système.</p>
-      <h2 id="s37">Temporaires et caches</h2>
+      <h2 id="s38">Temporaires et caches</h2>
       <p><strong>Lancer la recherche</strong> pèse les fichiers temporaires, les caches des navigateurs et ceux du système, et dit pour chacun ce qui se passe si on le retire. <strong>Nettoyer les cochés</strong> les supprime définitivement, sans passer par la Corbeille. Les fichiers récents et ceux en cours d'utilisation restent ; documents, mots de passe, historique et favoris ne sont pas touchés.</p>
-      <h2 id="s38">Navigateurs</h2>
+      <h2 id="s39">Navigateurs</h2>
       <p>Trouve les profils de Chrome, Edge, Brave, Opera, Vivaldi et Firefox et, pour chacun, la place que prennent cache, cookies, historique, favoris et extensions : appuyez sur <strong>Lancer la recherche</strong>. Des cookies, mots de passe, historique et sessions, seule la taille est regardée : ils ne sont jamais ouverts ni touchés.</p>
       <p><strong>Vider le cache des éléments cochés</strong> retire seulement les fichiers des dossiers de cache, que le navigateur reconstruit tout seul : définitivement, sans passer par la Corbeille. Avec le navigateur ouvert, on libère moins (sous Linux et sur le Mac son profil est entièrement ignoré) : fermez-le avant. Pour les cookies et l'historique, <strong>Ouvrir les paramètres des données</strong> ouvre la page du navigateur lui-même qui les efface.</p>
       <p>Choisissez un profil d'un clic sur sa ligne : <strong>Exporter les favoris</strong> les écrit dans un fichier HTML dans un nouveau dossier, à importer dans n'importe quel navigateur ; <strong>Extensions</strong> montre la liste, en lecture seule. Les marque-pages de Firefox s'exportent depuis Firefox lui-même (Marque-pages, Gérer les marque-pages, Exporter des marque-pages au format HTML).</p>
       <p><strong>Copie chiffrée des favoris</strong> enregistre les favoris, la liste des extensions et quelques réglages sans risque dans un fichier .orgsegnalibri verrouillé par un mot de passe d'au moins 10 caractères (Argon2id et XChaCha20-Poly1305). Jamais de mots de passe, de cookies ni d'historique. Le mot de passe n'est pas enregistré : si vous l'oubliez, personne ne peut plus ouvrir le fichier. <strong>Ouvrir une copie chiffrée</strong> écrit dans un nouveau dossier le fichier HTML à importer dans le navigateur et un leggimi.txt ; Organizer n'écrit jamais dans les profils. En ligne de commande : <code>organizer browser elenco</code>.</p>
-      <h2 id="s39">Programmes au démarrage</h2>
+      <h2 id="s40">Programmes au démarrage</h2>
       <p>Liste ce qui démarre tout seul quand vous allumez l'ordinateur, et d'où cela démarre. <strong>Désactiver les cochés</strong> l'arrête, <strong>Activer les cochés</strong> le remet : l'entrée reste, rien n'est désinstallé. Les entrées de tous les utilisateurs ne peuvent être modifiées que par l'administrateur, depuis les paramètres du système.</p>
-      <h2 id="s40">Fichiers verrouillés</h2>
+      <h2 id="s41">Fichiers verrouillés</h2>
       <p>Quand le système dit qu'un fichier est utilisé, choisissez le fichier ou le dossier et cliquez sur <strong>Qui l'utilise ?</strong> : vous voyez les programmes qui le gardent ouvert. <strong>Demander de se fermer</strong> les ferme sans forcer. Sous Windows, s'ils ont du travail non enregistré, ils vous le demandent eux-mêmes ; sous Linux et macOS ils se ferment tout de suite : enregistrez d'abord. Les programmes du système ne sont pas touchés.</p>
-      <h2 id="s41">Déménagement du PC</h2>
+      <h2 id="s42">Déménagement du PC</h2>
       <p><strong>Lancer la recherche</strong> affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.</p>
       <p>Sur l'ancien ordinateur, cliquez sur <strong>Enregistrer la liste des programmes...</strong> et copiez le fichier sur une clé USB. Sur le nouveau, cliquez sur <strong>Ouvrir une liste...</strong> : les programmes manquants sont cochés, <strong>Installer les cochés</strong> les installe tous avec winget, Homebrew ou le gestionnaire de paquets de Linux.</p>
       <p>Les programmes installés à la main, que le gestionnaire ne connaît pas, sont listés à part. La liste vaut entre ordinateurs ayant le même gestionnaire ; elle ne contient que des noms et des versions, pas les données des programmes.</p>
-      <h2 id="s42">Déplacer des programmes</h2>
+      <h2 id="s43">Déplacer des programmes</h2>
       <p>Déplace un programme vers un autre disque sans le réinstaller, seulement si c'est sans risque, et le remet en place.</p>
       <p>Appuyez sur <strong>Lancer la recherche</strong>, cochez les programmes, choisissez le disque dans <strong>Déplacer vers</strong> puis <strong>Déplacer les cochés</strong>. <strong>Remettre en place</strong> les ramène. Fermez d'abord le programme et essayez-le avant de vider la Corbeille.</p>
       <p>Uniquement les programmes installés pour votre utilisateur, sans services ni pilotes. Antivirus, VPN, anti-triche, synchronisation cloud et composants de Windows sont exclus. Après une mise à jour, un programme peut revenir sur le disque précédent. Les navigateurs, les gestionnaires de mots de passe et les programmes avec leur propre outil de mise à jour sont aussi exclus.</p>
-      <h2 id="s43">Fiche du PC</h2>
+      <h2 id="s44">Fiche du PC</h2>
       <p>Affiche système, processeur, mémoire, carte mère, carte graphique et disques. <strong>Tout copier</strong> la place dans le presse-papiers, prête à coller quand vous demandez de l'aide. Le nom de l'ordinateur, les numéros de série et les adresses restent de côté.</p>
-      <h2 id="s44">Journal</h2>
+      <h2 id="s45">Journal</h2>
       <p>Voici la liste de ce que Master Organizer a fait à vos fichiers, du plus récent au plus ancien : renommages, déplacements, balises, fichiers envoyés dans la Corbeille. Les copies, les suppressions définitives, les archives créées ou extraites et les fichiers convertis n'y figurent pas : ils ne s'annulent pas d'ici.</p>
       <ul><li><strong>Annuler la sélection</strong> remet les fichiers d'une ligne comme avant : renommages et déplacements sont inversés, y compris les échanges et les chaînes de noms, sans jamais écrire par-dessus un fichier. Si un fichier a disparu ou si sa place est prise, il est sauté et vous pouvez réessayer plus tard ; la ligne devient « annulé » seulement quand tout est revenu en place ;</li><li><strong>Fichiers de l'exécution dans la Corbeille...</strong> ouvre la liste des fichiers qu'une tâche a envoyés dans la Corbeille ; <strong>Remettre la sélection où elle était</strong> les ramène à leur place, même seulement certains, jamais par-dessus un fichier existant ;</li><li><strong>Actualiser</strong> relit la liste, <strong>Ouvrir le dossier du journal</strong> ouvre le dossier où il est enregistré.</li></ul>
-      <h2 id="s45">Paramètres</h2>
+      <h2 id="s46">Paramètres</h2>
       <ul><li><strong>Langue</strong> : automatique (langue du système) ou l'une des 27 langues. Prend effet au prochain démarrage ;</li><li><strong>Apparence</strong> : Verre liquide (celle de départ), Classique, Océan, Coucher de soleil, Forêt, Lavande, Contraste élevé. Contraste élevé utilise du noir et blanc pleins et des bords marqués, pour les personnes qui voient mal. Clair ou sombre se change avec le bouton en bas à droite ; au départ, le thème du système est suivi ;</li><li><strong>Taille</strong> : texte et boutons plus grands ou plus petits, de 80% à 175% ;</li><li><strong>Au démarrage</strong> : <strong>mémorise les dernières valeurs de chaque section</strong> (activé au départ) remet les champs comme ils étaient à la fermeture ; <strong>Oublier les valeurs mémorisées</strong> les efface, en gardant préréglages et profils ;</li><li><strong>Notifications</strong> : <strong>prévenir quand une longue tâche se termine (fenêtre en arrière-plan)</strong>, désactivé au départ ;</li><li><strong>Cloud</strong> : <strong>ne pas lire les fichiers uniquement dans le cloud (OneDrive, iCloud...) : les lire les télécharge</strong>, activé au départ (voir plus bas) ;</li><li><strong>Version</strong> : <strong>avertit quand une nouvelle version sort</strong> et <strong>Rechercher une mise à jour</strong> ;</li><li><strong>Explorateur de fichiers</strong>, sous Windows seulement : l'entrée « Ouvrir avec Master Organizer » dans le menu des dossiers (clic droit) ;</li><li><strong>Profils</strong> : <strong>Enregistrer toutes les sections comme profil...</strong> mémorise les champs de toutes les sections ensemble sous un nom ; <strong>Charger</strong> les remet, <strong>Supprimer</strong> supprime le profil choisi.</li></ul>
       <p>Fichiers uniquement dans le cloud : avec OneDrive (fichiers à la demande), iCloud Drive et services semblables, seul le nom du fichier est sur le disque, et lire son contenu le télécharge, parfois des gigaoctets. Avec l'option activée, les sections qui lisent le contenu (empreintes, intégrité, doublons, balises, images, archives, aperçus) sautent ces fichiers et disent combien elles en ont sauté. Renommer, Déplacer, Nettoyage, Espace et Analyse ne lisent pas le contenu et les traitent comme les autres. La détection fonctionne sous Windows et sur Mac ; sous Linux, il n'existe pas de moyen commun de les repérer.</p>
-      <h2 id="s46">Sécurité et données</h2>
+      <h2 id="s47">Sécurité et données</h2>
       <p>Règles qui valent dans chaque section :</p>
       <ul><li>d'abord l'aperçu : rien n'est touché tant que vous n'appuyez pas sur le bouton qui exécute et ne confirmez pas ;</li><li>jamais écraser : si un nom est déjà pris, le fichier devient « nom (2) » ;</li><li>les fichiers retirés vont en général dans la Corbeille du système (sur Mac celle du Finder, sous Linux celle du bureau), d'où un fichier se récupère aussi par le Journal. Là où il y a le bouton <strong>Supprimer définitivement les cochés</strong>, le fichier ne passe pas par la Corbeille et ne se récupère pas, pas même depuis le Journal ;</li><li>renommages, déplacements et balises s'annulent depuis le Journal.</li></ul>
       <p>Où sont gardées les données du programme (réglages, préréglages, profils, clé TMDB dans le fichier settings.json ; le Journal dans le dossier history ; les résultats des planifications) :</p>
@@ -355,21 +361,21 @@
       <p>Toujours et seulement à votre demande, vont aussi sur le réseau le test de débit (speed.cloudflare.com), les fichiers de langue des PDF recherchables (GitHub) et la recherche d'année et de pochette de la Bibliothèque musicale (MusicBrainz et Cover Art Archive) : ils reçoivent votre adresse IP.</p>
       <p>Quand une nouvelle version sort, un bouton « Version … disponible » apparaît dans la barre du bas. Si cette installation sait se mettre à jour toute seule (installateur ou fichier unique de Windows, AppImage, fichier unique de Linux, paquet .deb, Arch ou .rpm, application du Mac), le programme demande « La télécharger et l'installer maintenant ? » : avec « Oui », il télécharge le fichier depuis ce site, vérifie son empreinte SHA-256 et sa signature numérique (Ed25519, avec la clé publique intégrée au programme) et, si l'une ne correspond pas, il le supprime et ne l'ouvre jamais. Ensuite il installe : l'installateur de Windows se ferme et se rouvre tout seul, le fichier unique et l'AppImage sont remplacés, les paquets Linux demandent le mot de passe au système (pkexec), l'application du Mac est remplacée dans Applications. Dans Docker il n'y a pas de mise à jour : on télécharge la nouvelle image. Là où ce n'est pas prévu, il montre l'empreinte SHA-256 et ouvre la page de téléchargement.</p>
       <p>Master Organizer est un logiciel libre (GPL-3.0-or-later), fourni tel quel et sans garantie. Gardez une sauvegarde des fichiers importants, vérifiez l'aperçu et utilisez-le seulement sur des fichiers que vous avez le droit de gérer.</p>
-      <h2 id="s47">Ligne de commande et raccourcis</h2>
+      <h2 id="s48">Ligne de commande et raccourcis</h2>
       <p>Raccourcis clavier :</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (sur Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) : chercher une section ; <kbd>Entrée</kbd> ouvre la première trouvée, <kbd>Échap</kbd> ferme ;</li><li>dans le menu de gauche, les flèches haut et bas passent à l'entrée suivante, <kbd>Entrée</kbd> ou <kbd>Espace</kbd> l'ouvre ; <kbd>Tab</kbd> passe d'une commande à la suivante.</li></ul>
       <p>Lancé avec des arguments, Master Organizer travaille sans fenêtre, avec les mêmes fonctions. Sans --applica, il ne montre que l'aperçu et ne touche à rien ; ce qui est retiré va toujours dans la Corbeille ; <kbd>Ctrl</kbd>+<kbd>C</kbd> arrête la tâche et garde le résultat partiel. --help liste les commandes, --version affiche la version, --json donne la sortie en JSON. Codes de sortie : 0 tout va bien, 1 erreurs pendant la tâche, 2 commande erronée.</p>
       <p>Commandes : duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Chaque commande a son propre --help. La commande apri suivie d'un dossier ouvre au contraire la fenêtre, directement sur ce dossier.</p>
       <p>Autres commandes : <code>rapporto</code> suivi d'un dossier (combien il pèse et ce qui a grossi), <code>scadenze</code> (les fichiers expirés selon vos règles ; avec --applica ils vont à la Corbeille), <code>dischi</code> (santé des disques).</p>
       <p>Sous Windows, le programme écrit dans le terminal depuis lequel vous l'avez lancé.</p>
-      <h2 id="s48">Programmes externes</h2>
+      <h2 id="s49">Programmes externes</h2>
       <p>Certaines tâches utilisent des programmes d'autres auteurs. Ils ne sont pas inclus dans Master Organizer : il les trouve s'ils sont déjà sur l'ordinateur, ou les installe quand vous le demandez, depuis le bouton de la section qui les utilise. Avant d'installer, le programme montre ce qu'il va faire et demande une confirmation. Les boutons <strong>Retirer</strong> ne retirent que les copies installées par Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+) : convertit vidéo et audio. Sous Windows et Linux, <strong>Installer FFmpeg</strong> télécharge la version GPL de BtbN/FFmpeg-Builds depuis GitHub, vérifie son empreinte SHA-256 et la met dans les données du programme ; sur Mac, il utilise Homebrew. Un FFmpeg déjà présent sur le système fonctionne aussi. <strong>Vérifier seul les mises à jour une fois par jour</strong> vaut pour celui installé par Master Organizer ;</li><li>ab-av1 (MIT) : qualité automatique avec VMAF et recherche de la taille maximale. Sous Windows et Linux (64 bits Intel/AMD), il est téléchargé depuis GitHub avec un contrôle SHA-256 ; sur Mac et sur les ordinateurs ARM, il est installé avec Homebrew ;</li><li>MKVToolNix (GPL-2.0) : mkvmerge pour « MKV sans réencodage ». winget sous Windows, Homebrew sur Mac, apt, dnf, zypper ou pacman sous Linux. Le bouton apparaît avec ce format ;</li><li>7-Zip (LGPL-2.1 + unRAR) : ouvre 7z et rar dans Archives. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ou pacman (p7zip) ;</li><li>WinRAR / UnRAR (propriétaire) : ouvre les fichiers rar quand 7-Zip manque. winget sous Windows, Homebrew sur Mac ; pas sous Linux ;</li><li>Ghostscript (AGPL-3.0) : compresse les PDF. winget, Homebrew, apt, dnf, zypper ou pacman ;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause) : utilisés pour les disques et les CD audio.</li></ul>
       <p>PDF recherchables utilise Tesseract (licence Apache 2.0) ; Santé des disques, sous Linux et macOS, utilise smartmontools (GPL). Ils s'installent depuis leurs sections, seulement si vous le demandez.</p>
       <p>Sous macOS, Homebrew est nécessaire : s'il manque, le programme le dit (il s'installe depuis brew.sh). Sous Linux, l'installation demande le mot de passe avec pkexec. La liste avec les licences se trouve aussi dans <strong>Informations et licence</strong>, sous <strong>Programmes tiers et licences</strong>.</p>
-      <h2 id="s49">Problèmes fréquents</h2>
+      <h2 id="s50">Problèmes fréquents</h2>
       <ul><li>Une section dit avoir sauté des fichiers uniquement dans le cloud : ce sont des fichiers OneDrive, iCloud ou semblables pas encore téléchargés. Téléchargez-les d'abord, ou désactivez l'option dans les Paramètres, en sachant que les lire les télécharge.</li><li>La langue ne change pas : elle prend effet au prochain démarrage du programme.</li><li>Une archive apparaît comme « abîmé ou avec mot de passe » : les archives protégées par mot de passe ne s'ouvrent pas. 7z et rar demandent 7-Zip (ou WinRAR pour rar).</li><li>Convertir des vidéos s'arrête avec une erreur sur l'AV1 : le FFmpeg utilisé n'a pas l'encodeur SVT-AV1. Installez FFmpeg depuis le bouton de la section.</li><li>« Taille maximale trop petite pour ce fichier » : choisissez un pourcentage plus élevé ou plus de Go. La taille maximale demande aussi que FFmpeg puisse lire la durée du fichier.</li><li>Un fichier ne va pas dans la Corbeille sous Windows parce que le chemin est trop long : raccourcissez les noms des dossiers (la section Noms problématiques les trouve).</li><li>Les images HEIC n'apparaissent pas dans Images : ce format ne se lit pas pour l'instant.</li><li>Sous Linux, Programmes dit que pkexec manque : installez le paquet polkit (pkexec). Sous Linux sans systemd, Planifier ne peut pas enregistrer le contrôle : utilisez cron avec la commande proposée.</li><li>Sur Mac, un bouton d'installation dit « Homebrew est nécessaire » : installez Homebrew depuis brew.sh et réessayez.</li><li>Une section affiche « erreur » au lieu de son contenu : choisissez-la de nouveau dans le menu pour réessayer, et si le problème persiste, signalez-le.</li></ul>
-      <h2 id="s50">Signaler un problème</h2>
+      <h2 id="s51">Signaler un problème</h2>
       <p>Dans <strong>Informations et licence</strong> (en bas à droite) se trouvent <strong>Copier les informations pour le signalement</strong> et le lien <strong>Signaler un problème</strong>, qui ouvre la page des signalements du projet sur GitHub. Le programme n'envoie rien de lui-même : vous copiez le texte et le collez dans le signalement.</p>
       <p>Le texte copié contient :</p>
       <ul><li>version de Master Organizer, système et architecture ;</li><li>langue, apparence et thème ;</li><li>s'il s'agit de la version portable ou installée ;</li><li>si FFmpeg, Ghostscript et 7-Zip ont été trouvés (sur Mac, Homebrew aussi) ;</li><li>les erreurs des sections pendant cette session.</li></ul>
@@ -378,7 +384,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.22.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
+  <div class="giro">Master Organizer 0.23.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
     <p>Logiciel libre fourni « en l'état », sans garantie. Sans lien avec Microsoft, les distributions Linux ou les sources de données citées ; les marques appartiennent à leurs propriétaires.</p>
     <p><a href="/fr/docs.html">Documentation</a> · <a href="/fr/privacy.html">Confidentialité et cookies</a> · <a href="/fr/legal.html">Mentions légales</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

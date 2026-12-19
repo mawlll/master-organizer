@@ -103,26 +103,27 @@
         <li><a href="#s28">Convert audio</a></li>
         <li><a href="#s29">PDF and comics</a></li>
         <li><a href="#s30">Searchable PDFs</a></li>
-        <li><a href="#s31">Programs</a></li>
-        <li><a href="#s32">Installed programs</a></li>
-        <li><a href="#s33">Network</a></li>
-        <li><a href="#s34">Remote and Android app</a></li>
-        <li><a href="#s35">Disk health</a></li>
-        <li><a href="#s36">Hardware monitor</a></li>
-        <li><a href="#s37">Temporary files and caches</a></li>
-        <li><a href="#s38">Browsers</a></li>
-        <li><a href="#s39">Startup programs</a></li>
-        <li><a href="#s40">Locked files</a></li>
-        <li><a href="#s41">Move to a new PC</a></li>
-        <li><a href="#s42">Move programs</a></li>
-        <li><a href="#s43">PC specs</a></li>
-        <li><a href="#s44">Log</a></li>
-        <li><a href="#s45">Settings</a></li>
-        <li><a href="#s46">Safety and data</a></li>
-        <li><a href="#s47">Command line and shortcuts</a></li>
-        <li><a href="#s48">External programs</a></li>
-        <li><a href="#s49">Common problems</a></li>
-        <li><a href="#s50">Report a problem</a></li>
+        <li><a href="#s31">Export</a></li>
+        <li><a href="#s32">Programs</a></li>
+        <li><a href="#s33">Installed programs</a></li>
+        <li><a href="#s34">Network</a></li>
+        <li><a href="#s35">Remote and Android app</a></li>
+        <li><a href="#s36">Disk health</a></li>
+        <li><a href="#s37">Hardware monitor</a></li>
+        <li><a href="#s38">Temporary files and caches</a></li>
+        <li><a href="#s39">Browsers</a></li>
+        <li><a href="#s40">Startup programs</a></li>
+        <li><a href="#s41">Locked files</a></li>
+        <li><a href="#s42">Move to a new PC</a></li>
+        <li><a href="#s43">Move programs</a></li>
+        <li><a href="#s44">PC specs</a></li>
+        <li><a href="#s45">Log</a></li>
+        <li><a href="#s46">Settings</a></li>
+        <li><a href="#s47">Safety and data</a></li>
+        <li><a href="#s48">Command line and shortcuts</a></li>
+        <li><a href="#s49">External programs</a></li>
+        <li><a href="#s50">Common problems</a></li>
+        <li><a href="#s51">Report a problem</a></li>
         </ol>
       </nav>
       <h2 id="s1">Installation and first start</h2>
@@ -292,61 +293,66 @@
       <h2 id="s30">Searchable PDFs</h2>
       <p>Turns scans into PDFs whose text can be searched and copied. <strong>Preview</strong> says how many pages have no text; <strong>Make checked searchable</strong> creates a new file next to each, ending in “_ocr”. The pages look the same and the originals stay. With <strong>photos too (JPG, PNG, TIFF)</strong>, each photo of a document becomes a PDF.</p>
       <p>The text is read by Tesseract on your computer: the documents never go online. It needs Tesseract and, for PDFs, Ghostscript: if they are missing the section installs them. Choose the <strong>Document language</strong>; the first time, its file is downloaded from GitHub.</p>
-      <h2 id="s31">Programs</h2>
+      <h2 id="s31">Export</h2>
+      <p>The <strong>Export</strong> group saves to your computer, as CSV files that open in any spreadsheet, what you have in music and video services: playlists, favourites, watched items, history. They are read-only copies: nothing changes in the service. They go into the <strong>Backup folder</strong>, one subfolder per account, with the latest copy in “ultimo” and the history in dated zips. Passwords are not saved; tokens and cookies stay encrypted on this computer.</p>
+      <p><strong>Spotify</strong>: it needs your own free Spotify app (the <strong>Spotify tutorial</strong> creates it step by step, only the Client ID is needed). Up to 10 profiles. <strong>Back up now</strong> saves playlists, liked songs and albums, podcasts, audiobooks, followed artists and listening history; <strong>Schedule…</strong> repeats it every day, once a week or every few days. <strong>Import a backup…</strong> puts it back into a profile, even a new account: you can keep what is there or replace it, and before anything is touched you see the count of what gets added and removed.</p>
+      <p><strong>Downloaded files</strong>: merges into CSV the files the services let you download: Netflix history, your Netflix or Spotify data package, YouTube's Google Takeout. Pick the folder or the zip; duplicates are removed. Each tutorial says where to request the file.</p>
+      <p><strong>Services with API</strong>: Jellyfin, Emby and Plex (watched and favourites), Trakt, Tidal and YouTube, through each service's official access and with a tutorial for each. <strong>Other services</strong> gathers the ones without an open official API: Deezer (public profile, no login), YouTube Music (with the browser cookies, which are worth as much as the password) and Tidal Link (with a code, without creating an app). They may stop working and may be against the service's terms: each tutorial states what you risk.</p>
+      <h2 id="s32">Programs</h2>
       <p>Installs the programs you use in one go, for example on a freshly set up computer. You write the list once: <strong>Open list</strong> opens the list file (and creates it if missing), <strong>Start search</strong> reads it again. At first it holds about twenty common programs, none ticked; <strong>Add the ones on this PC</strong> adds the ones installed on the computer.</p>
       <ul><li>Windows: winget is used. The list sits next to the program and each entry needs the winget id, which you find with the command winget search followed by the name. Windows asks for administrator rights only once. If winget is missing, the program tries to install it from Microsoft. Programs already installed are skipped;</li><li>Linux: apt (Ubuntu, Debian and derivatives), dnf (Fedora), zypper (openSUSE) or pacman (Arch and derivatives). The password is asked with pkexec, which must be installed;</li><li>macOS: Homebrew, which must be installed (brew.sh). It does not ask for the password.</li></ul>
       <p><strong>Test (does not install)</strong> shows what it would do without installing anything. <strong>Install checked</strong> installs. <strong>Check for updates</strong> and <strong>Update checked</strong> update the programs in the list. On Arch updating always covers the whole system at once, and the program warns about it.</p>
-      <h2 id="s32">Installed programs</h2>
+      <h2 id="s33">Installed programs</h2>
       <p>Shows the programs installed on the computer with the current version and the available one: with winget on Windows, apt, dnf, zypper or pacman on Linux (with apt only manually installed packages), Homebrew on the Mac. Press <strong>Start search</strong> to read the list. Red: important update (security or new major version). Orange: not updated for more than 6 months.</p>
       <p><strong>Search</strong> filters by name or id, <strong>Only with updates</strong> hides the others. <strong>Update checked</strong> updates the chosen ones; <strong>Update all</strong> updates everything that has a new version. With winget and Homebrew the update runs without a separate window, with a progress bar on every row. «Stop» cancels a download right away; once an installation has started, that program is finished and the others are skipped. At the end the list is read again.</p>
       <p><strong>Uninstall checked</strong> removes the checked programs from the computer, also those without updates, after a question with the list. On Windows the uninstall opens in the separate window and some programs ask their own questions. On Linux with apt there is a dry run first, and the question also says which other packages would go because they need the checked ones; pacman and Homebrew refuse by themselves if another program needs it.</p>
       <p>A row with a new version but an uncertain id (winget sometimes shortens it) cannot be checked: it is only updated with <strong>Update all</strong>.</p>
-      <h2 id="s33">Network</h2>
+      <h2 id="s34">Network</h2>
       <p>At the top, how much you are downloading and uploading right now, with a chart of the last two minutes. Below, for each network adapter: addresses, router, DNS and traffic since the computer was turned on. <strong>Connected programs</strong> lists which programs have open connections to the internet, and to whom.</p>
       <p><strong>Test the speed</strong> measures latency, download and upload with speed.cloudflare.com. It only starts if you say yes and can use up to 500 MB: careful with mobile data. Everything else is read from the computer, without going online.</p>
-      <h2 id="s34">Remote and Android app</h2>
+      <h2 id="s35">Remote and Android app</h2>
       <p>With the Organizer app for Android the phone controls Master Organizer on this PC. In the <strong>Remote</strong> section choose the <strong>Folders shared with the phone</strong> (the phone sees only those), the <strong>Route</strong> and after how many minutes it turns off by itself; then <strong>Turn on</strong> and <strong>Pair a phone</strong>, and scan the QR code with the app. The QR code is valid for a few minutes and for one phone only; an enabled phone is removed with <strong>Revoke</strong>. Remote stays off until you turn it on.</p>
       <p>The routes:</p>
       <ul><li><strong>home network</strong>: the PC listens only on the private addresses of the local network;</li><li><strong>Tailscale</strong>, if installed: also away from home, only on the private Tailscale network;</li><li><strong>relay</strong>: a relay you host yourself (the organizer-relay program, in the source code). PC and phone both connect out to it and it passes only encrypted bytes. The project has no relay of its own.</li></ul>
       <p>In <strong>Automatic</strong> they are tried in this order. Never ports open to the internet, never UPnP. The channel is end-to-end encrypted (Noise) with the keys exchanged through the QR code: not even the relay can read what passes. The PC answers only a closed list of requests: no terminal, no remote desktop, no files outside the shared folders.</p>
       <p>From the phone: folders and files (also to and from the PC, with the checksum checked at the end of the transfer), space, duplicates, Recycle Bin with undo, disk health (USB disks too, with smartmontools), monitor, file checks, temporary files, programs that lock a file, automations (run, turn on, turn off), installed programs (update and uninstall only those that are removed without windows on the PC), browsers, syncs and backups already created on the PC. Files removed from the shared folders go to the PC's Recycle Bin; the backups' “_da_svuotare” folder is not emptied from the phone.</p>
       <p>The app needs Android 8 or later. It is a signed APK downloaded from this site (download page, with the certificate fingerprint) or from GitHub; it is not on the Play Store. It has its own version numbers. From the PC command line: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
-      <h2 id="s35">Disk health</h2>
+      <h2 id="s36">Disk health</h2>
       <p><strong>Quick check</strong> asks the disks whether they are well. <strong>Full check</strong> adds temperature, wear, hours and errors, and for this the system asks for administrator permission. If a disk is in danger, copy your important files elsewhere at once.</p>
       <p>Temperature, hours and errors are read even without administrator rights, when the drive provides them.</p>
       <p>Linux and macOS need smartmontools, which the section installs. Some USB disks say nothing about themselves. From the command line: <code>organizer dischi</code>.</p>
-      <h2 id="s36">Hardware monitor</h2>
+      <h2 id="s37">Hardware monitor</h2>
       <p>Processor, memory, graphics card, disks and network live, also in a desktop widget. Press “Start monitor” to see live data.</p>
       <p>Widget on the desktop: drag it wherever you like; close it with its ×.</p>
       <p>The processor temperature cannot be read here without a system driver.</p>
-      <h2 id="s37">Temporary files and caches</h2>
+      <h2 id="s38">Temporary files and caches</h2>
       <p><strong>Start search</strong> weighs the temporary files, the browser caches and the system ones, and for each says what happens if you remove it. <strong>Clean checked</strong> deletes them for good, without going through the Recycle Bin. Recent files and those in use stay; documents, passwords, history and bookmarks are not touched.</p>
-      <h2 id="s38">Browsers</h2>
+      <h2 id="s39">Browsers</h2>
       <p>Finds the profiles of Chrome, Edge, Brave, Opera, Vivaldi and Firefox and, for each one, how much space cache, cookies, history, bookmarks and extensions take: press <strong>Start search</strong>. Of cookies, passwords, history and sessions only the size is looked at: they are never opened and never touched.</p>
       <p><strong>Clean the cache of the checked ones</strong> removes only the files in the cache folders, which the browser rebuilds by itself: permanently, without going through the Recycle Bin. With the browser open less is freed (on Linux and on the Mac its profile is skipped entirely): close it first. For cookies and history, <strong>Open data settings</strong> opens the browser's own page that deletes them.</p>
       <p>Choose a profile with a click on its row: <strong>Export bookmarks</strong> writes them to an HTML file in a new folder, to import into any browser; <strong>Extensions</strong> shows the list, read-only. Firefox bookmarks are exported from Firefox itself (Bookmarks, Manage bookmarks, Export to HTML).</p>
       <p><strong>Encrypted copy of the bookmarks</strong> saves bookmarks, the list of extensions and a few harmless settings into an .orgsegnalibri file locked with a password of at least 10 characters (Argon2id and XChaCha20-Poly1305). Never passwords, cookies or history. The password is not saved: if you forget it nobody can open the file again. <strong>Open an encrypted copy</strong> writes into a new folder the HTML file to import into the browser and a leggimi.txt; Organizer never writes inside the profiles. From the command line: <code>organizer browser elenco</code>.</p>
-      <h2 id="s39">Startup programs</h2>
+      <h2 id="s40">Startup programs</h2>
       <p>Lists what starts by itself when you turn on the computer, and where it starts from. <strong>Turn off checked</strong> stops it, <strong>Turn on checked</strong> brings it back: the entry stays, nothing is uninstalled. Entries for all users can only be changed by the administrator, from the system settings.</p>
-      <h2 id="s40">Locked files</h2>
+      <h2 id="s41">Locked files</h2>
       <p>When the system says a file is in use, choose the file or folder and press <strong>Who is using it?</strong>: you see the programs holding it open. <strong>Ask to close</strong> closes them without forcing. On Windows, if they have unsaved work, they ask you; on Linux and macOS they close right away: save first. System programs are left alone.</p>
-      <h2 id="s41">Move to a new PC</h2>
+      <h2 id="s42">Move to a new PC</h2>
       <p><strong>Start search</strong> shows the programs on this computer: only the ones you leave ticked go into the file.</p>
       <p>On the old computer press <strong>Save the list of programs...</strong> and copy the file to a USB stick. On the new one press <strong>Open a list...</strong>: the missing programs are ticked, <strong>Install checked</strong> installs them all with winget, Homebrew or the Linux package manager.</p>
       <p>Programs installed by hand, unknown to the package manager, are listed separately. The list works between computers with the same package manager; it contains only names and versions, not the programs' data.</p>
-      <h2 id="s42">Move programs</h2>
+      <h2 id="s43">Move programs</h2>
       <p>Moves a program to another drive without reinstalling it, only when it can be done without risk, and puts it back.</p>
       <p>Press <strong>Start search</strong>, tick the programs, choose the drive in <strong>Move to</strong> and press <strong>Move checked</strong>. <strong>Put back</strong> brings them back. Close the program first and try it before emptying the Recycle Bin.</p>
       <p>Only programs installed for your user, with no services or drivers. Antivirus, VPN, anti-cheat, cloud sync and Windows components are excluded. After an update a program may go back to the previous drive. Browsers, password managers and programs with their own updater are left out too.</p>
-      <h2 id="s43">PC specs</h2>
+      <h2 id="s44">PC specs</h2>
       <p>Shows system, processor, memory, motherboard, graphics card and disks. <strong>Copy everything</strong> puts it on the clipboard, ready to paste when you ask for help. The computer's name, serial numbers and addresses are left out.</p>
-      <h2 id="s44">Log</h2>
+      <h2 id="s45">Log</h2>
       <p>Here is the list of what Master Organizer has done to your files, newest first: renames, moves, tags, files sent to the Recycle Bin. Copies, permanent deletions, archives created or extracted and converted files are not included: those cannot be undone from here.</p>
       <ul><li><strong>Undo selected</strong> puts the files of a row back as they were: renames and moves are reversed, including swaps and chains of names, without ever writing over a file. If a file has disappeared or its place is taken, it is skipped and you can try again later; the row becomes “undone” only when everything is back in place;</li><li><strong>Files of the run in the Recycle Bin...</strong> opens the list of files a job sent to the Recycle Bin; <strong>Put the selected ones back where they were</strong> returns them to their place, even just some of them, never on top of an existing file;</li><li><strong>Refresh</strong> reads the list again, <strong>Open Log folder</strong> opens the folder where it is saved.</li></ul>
-      <h2 id="s45">Settings</h2>
+      <h2 id="s46">Settings</h2>
       <ul><li><strong>Language</strong>: automatic (system language) or one of the 27 languages. Takes effect from the next start;</li><li><strong>Appearance</strong>: Liquid glass (the default), Classic, Ocean, Sunset, Forest, Lavender, High contrast. High contrast uses solid black and white and strong borders, for people with low vision. Light or dark is changed with the button at the bottom right; at first the system theme is followed;</li><li><strong>Size</strong>: larger or smaller text and buttons, from 80% to 175%;</li><li><strong>At startup</strong>: <strong>remember the last values of each section</strong> (on by default) puts the fields back as they were when you closed; <strong>Forget remembered values</strong> deletes them, keeping presets and profiles;</li><li><strong>Notifications</strong>: <strong>notify when a long job finishes (with the window in the background)</strong>, off by default;</li><li><strong>Cloud</strong>: <strong>don't read cloud-only files (OneDrive, iCloud...): reading them downloads them</strong>, on by default (see below);</li><li><strong>Version</strong>: <strong>alert when a new version comes out</strong> and <strong>Check for update</strong>;</li><li><strong>File Explorer</strong>, Windows only: the “Open with Master Organizer” entry in the folder menu (right-click);</li><li><strong>Profiles</strong>: <strong>Save all sections as a profile...</strong> remembers the fields of all sections together under a name; <strong>Load</strong> puts them back, <strong>Delete</strong> deletes the chosen profile.</li></ul>
       <p>Cloud-only files: with OneDrive (Files On-Demand), iCloud Drive and similar services, only the file name is on the disk, and reading its content downloads it, sometimes gigabytes. With the option on, the sections that read content (checksums, integrity, duplicates, tags, images, archives, previews) skip these files and say how many they skipped. Rename, Move, Cleanup, Space and Analysis do not read content and treat them like the others. Detection works on Windows and on the Mac; on Linux there is no common way to detect them.</p>
-      <h2 id="s46">Safety and data</h2>
+      <h2 id="s47">Safety and data</h2>
       <p>Rules that apply in every section:</p>
       <ul><li>preview first: nothing is touched until you press the button that runs and confirm;</li><li>never overwrite: if a name is already taken the file becomes “name (2)”;</li><li>removed files usually go to the system Recycle Bin (on the Mac the Finder Trash, on Linux the desktop Trash), from which a file can also be recovered through the Log. Where there is the <strong>Delete checked permanently</strong> button the file does not go through the Recycle Bin and cannot be recovered, not even from the Log;</li><li>renames, moves and tags can be undone from the Log.</li></ul>
       <p>Where the program's data is kept (settings, presets, profiles, TMDB key in the settings.json file; the Log in the history folder; schedule results):</p>
@@ -355,21 +361,21 @@
       <p>Always and only at your request, these also go online: the speed test (speed.cloudflare.com), the language files for Searchable PDFs (GitHub) and the year and cover search in Music library (MusicBrainz and Cover Art Archive): they receive your IP address.</p>
       <p>When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.</p>
       <p>Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage.</p>
-      <h2 id="s47">Command line and shortcuts</h2>
+      <h2 id="s48">Command line and shortcuts</h2>
       <p>Keyboard shortcuts:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (on the Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): search for a section; <kbd>Enter</kbd> opens the first one found, <kbd>Esc</kbd> closes;</li><li>in the menu on the left the up and down arrows move to the next entry, <kbd>Enter</kbd> or <kbd>Space</kbd> opens it; <kbd>Tab</kbd> moves from one control to the next.</li></ul>
       <p>Started with arguments, Master Organizer works without a window, with the same features. Without --applica it only shows the preview and touches nothing; what is removed always goes to the Recycle Bin; <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the job and keeps the partial result. --help lists the commands, --version shows the version, --json gives the output in JSON. Exit codes: 0 all good, 1 errors during the job, 2 wrong command.</p>
       <p>Commands: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Each command has its own --help. The apri command followed by a folder opens the window instead, already on that folder.</p>
       <p>More commands: <code>rapporto</code> followed by a folder (how much it weighs and what has grown), <code>scadenze</code> (the files expired by your rules; with --applica they go to the Recycle Bin), <code>dischi</code> (disk health).</p>
       <p>On Windows the program writes to the terminal you started it from.</p>
-      <h2 id="s48">External programs</h2>
+      <h2 id="s49">External programs</h2>
       <p>Some jobs use programs by other authors. They are not included in Master Organizer: it finds them if they are already on the computer, or installs them when you ask, from the button in the section that uses them. Before installing, the program shows what it will do and asks for confirmation. The <strong>Remove</strong> buttons only remove copies installed by Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): converts video and audio. On Windows and Linux <strong>Install FFmpeg</strong> downloads the GPL build of BtbN/FFmpeg-Builds from GitHub, checks its SHA-256 checksum and puts it in the program's data; on the Mac it uses Homebrew. An FFmpeg already on the system works too. <strong>Check for updates by itself once a day</strong> applies to the one installed by Master Organizer;</li><li>ab-av1 (MIT): automatic quality with VMAF and the search for the maximum size. On Windows and Linux (64-bit Intel/AMD) it is downloaded from GitHub with a SHA-256 check; on the Mac and on ARM computers it is installed with Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge for “MKV without re-encoding”. winget on Windows, Homebrew on the Mac, apt, dnf, zypper or pacman on Linux. The button appears with that format;</li><li>7-Zip (LGPL-2.1 + unRAR): opens 7z and rar in Archives. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) or pacman (p7zip);</li><li>WinRAR / UnRAR (proprietary): opens rar files when 7-Zip is missing. winget on Windows, Homebrew on the Mac; not on Linux;</li><li>Ghostscript (AGPL-3.0): compresses PDFs. winget, Homebrew, apt, dnf, zypper or pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): used for discs and audio CDs.</li></ul>
       <p>Searchable PDFs uses Tesseract (Apache 2.0 license); Disk health, on Linux and macOS, uses smartmontools (GPL). They are installed from their sections, only if you ask.</p>
       <p>On macOS Homebrew is required: if it is missing, the program says so (it is installed from brew.sh). On Linux installation asks for the password with pkexec. The list with the licenses is also in <strong>About and license</strong>, under <strong>Third-party programs and licenses</strong>.</p>
-      <h2 id="s49">Common problems</h2>
+      <h2 id="s50">Common problems</h2>
       <ul><li>A section says it skipped some cloud-only files: they are OneDrive, iCloud or similar files not downloaded yet. Download them first, or turn off the option in Settings, knowing that reading them downloads them.</li><li>The language does not change: it takes effect from the next start of the program.</li><li>An archive shows as “damaged or password-protected”: password-protected archives do not open. 7z and rar need 7-Zip (or WinRAR for rar).</li><li>Convert videos stops with an error on AV1: the FFmpeg in use does not have the SVT-AV1 encoder. Install FFmpeg from the button in the section.</li><li>“Maximum size too small for this file”: choose a higher percentage or more GB. The maximum size also needs FFmpeg to be able to read the file's duration.</li><li>A file does not go to the Recycle Bin on Windows because the path is too long: shorten the folder names (the Problem names section finds them).</li><li>HEIC images do not appear in Images: this format cannot be read for now.</li><li>On Linux, Programs says pkexec is missing: install the polkit package (pkexec). On Linux without systemd, Schedule cannot register the check: use cron with the command it suggests.</li><li>On the Mac an install button says “Homebrew is required”: install Homebrew from brew.sh and try again.</li><li>A section shows “error” instead of its content: choose it again from the menu to retry, and if the problem persists report it.</li></ul>
-      <h2 id="s50">Report a problem</h2>
+      <h2 id="s51">Report a problem</h2>
       <p>In <strong>About and license</strong> (bottom right) there are <strong>Copy information for the report</strong> and the <strong>Report a problem</strong> link, which opens the project's issue page on GitHub. The program does not send anything by itself: you copy the text and paste it into the report.</p>
       <p>The copied text contains:</p>
       <ul><li>Master Organizer version, system and architecture;</li><li>language, appearance and theme;</li><li>whether it is the portable or the installed version;</li><li>whether FFmpeg, Ghostscript and 7-Zip were found (on the Mac, Homebrew too);</li><li>the section errors in this session.</li></ul>
@@ -378,7 +384,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.22.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.23.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
