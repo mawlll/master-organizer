@@ -28,10 +28,25 @@ use crate::tema::{Palette, Tema};
 pub type Firma = Vec<(String, String)>;
 
 /// Una sezione della finestra. Il minimo: `titolo`, `sezione`, `disegna`.
+/// La sezione come tipo `S`: lei stessa, oppure quella che tiene dentro (`Scheda::interna`).
+/// Cosi' i richiami scritti per una sezione valgono anche per chi la riusa con un altro titolo.
+fn come<S: Scheda>(s: &mut dyn Scheda) -> Option<&mut S> {
+    if (&*s as &dyn Any).is::<S>() {
+        return (s as &mut dyn Any).downcast_mut::<S>();
+    }
+    (s.interna()? as &mut dyn Any).downcast_mut::<S>()
+}
+
 pub trait Scheda: Any {
     /// Il titolo italiano, com'e' in Python («Rinomina», «Sposta e smista»): e' la chiave del
     /// catalogo delle lingue e del menu (`GRUPPI_MENU`), si traduce solo a video.
     fn titolo(&self) -> &'static str;
+
+    /// La sezione vera, quando questa e' solo un'altra faccia della stessa (titolo diverso,
+    /// stesso lavoro): i richiami di dialoghi e lavori in fondo arrivano a lei.
+    fn interna(&mut self) -> Option<&mut dyn Scheda> {
+        None
+    }
 
     /// Il nome con cui si salvano i valori della sezione (`App._sezione` di Python: nome della
     /// classe senza «Scheda», es. «Sposta»): non cambia con la lingua.
@@ -169,11 +184,26 @@ pub struct Dialogo {
     /// I pulsanti dei dialoghi `Scelta`, e cosa fare con quello premuto.
     pub scelte: Vec<String>,
     si_scelta: Option<RichiamoScelta>,
+    /// Dialogo `Testo` per una password o un segreto: il campo mostra pallini.
+    pub segreto: bool,
+}
+
+/// Cosa fare quando finisce il lavoro in corso (scelto nella barra di stato).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AllaFine {
+    /// un suono, anche se il lavoro e' finito con un errore
+    Suona,
+    /// chiude il programma, come la X della finestra
+    Chiudi,
+    /// sospende o spegne il computer
+    Computer(Azione),
 }
 
 /// Messaggi del filo del lavoro alla finestra.
 enum Messaggio {
     Av { fatto: usize, totale: usize, unita: String },
+    /// Una riga da mostrare nella barra di stato (es. il codice da scrivere su un sito).
+    Testo(String),
     Fine(Result<Box<dyn Any + Send>, Problema>),
 }
 
@@ -193,6 +223,18 @@ impl Avanza {
     /// Come [`av`](Self::av), con l'unita' da scrivere dopo i numeri («12/40 file»).
     pub fn con_unita(&self, fatto: usize, totale: usize, unita: &str) {
         let _ = self.manda.send(Messaggio::Av { fatto, totale, unita: unita.to_string() });
+        self.ctx.request_repaint();
+    }
+
+    /// Mette un testo negli appunti (es. il codice da incollare su un sito) mentre il lavoro continua.
+    pub fn copia(&self, testo: &str) {
+        self.ctx.copy_text(testo.to_string());
+        self.ctx.request_repaint();
+    }
+
+    /// Scrive una riga nella barra di stato mentre il lavoro continua.
+    pub fn testo(&self, riga: impl Into<String>) {
+        let _ = self.manda.send(Messaggio::Testo(riga.into()));
         self.ctx.request_repaint();
     }
 
@@ -230,6 +272,8 @@ pub struct Finestra {
     lavoro: Option<Lavoro>,
     ferma: Ferma,
     fermabile: bool,
+    /// Fermato da un'altra azione (non da chi preme «Ferma»): niente avviso «Fermato.».
+    ferma_muto: bool,
     barra: Barra,
     dialoghi: VecDeque<Dialogo>,
     /// Si e' risposto «si'» alla domanda di chiusura a lavoro in corso.
@@ -241,10 +285,10 @@ pub struct Finestra {
     richieste: Vec<Richiesta>,
     /// com'e' andato l'ultimo «Cerca aggiornamento» del programma (lo mostrano le Impostazioni)
     pub esito_versione: Option<String>,
-    /// scelto a lavoro in corso: alla fine sospendere o spegnere (vale per quel lavoro solo)
-    pub alla_fine: Option<Azione>,
+    /// scelto a lavoro in corso: cosa fare alla fine (vale per quel lavoro solo)
+    pub alla_fine: Option<AllaFine>,
     /// lavoro finito bene con `alla_fine`: cosa fare, e da quando conta il conto alla rovescia
-    pub in_uscita: Option<(Azione, std::time::Instant)>,
+    pub in_uscita: Option<(AllaFine, std::time::Instant)>,
     /// il lavoro appena chiuso non ha fatto niente: il computer resta acceso
     pub resta_acceso: bool,
 }
@@ -263,6 +307,7 @@ impl Finestra {
             lavoro: None,
             ferma: Ferma::nuovo(),
             fermabile: false,
+            ferma_muto: false,
             barra: Barra::Ferma,
             dialoghi: VecDeque::new(),
             chiudi_appena_libero: false,
@@ -286,6 +331,15 @@ impl Finestra {
 
     pub fn ctx(&self) -> &egui::Context {
         &self.ctx
+    }
+
+    /// Riporta la finestra davanti (dopo un passaggio nel browser, come il consenso di
+    /// Spotify). Se il sistema non lascia prendere il fuoco, almeno la finestra lampeggia.
+    pub fn in_primo_piano(&self) {
+        self.ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
+        self.ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        self.ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        self.ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Informational));
     }
 
     pub fn tema(&self) -> Tema {
@@ -357,6 +411,18 @@ impl Finestra {
         self.ferma.ferma();
     }
 
+    /// Come [`ferma`](Self::ferma), ma senza l'avviso «Fermato.»: serve quando a fermarlo e' un'altra
+    /// azione che parte subito dopo (es. un collegamento ancora in attesa e se ne chiede un altro).
+    pub fn ferma_in_silenzio(&mut self) {
+        self.ferma_muto = true;
+        self.ferma.ferma();
+    }
+
+    /// Il nome del lavoro in corso, se ce n'e' uno.
+    pub fn nome_lavoro(&self) -> Option<&str> {
+        self.lavoro.as_ref().map(|l| l.nome.as_str())
+    }
+
     /// Avvia `lavoro(ferma, avanza)` in un filo a parte; quando finisce, `fine(sezione, risultato,
     /// finestra)` gira nella finestra (`app.in_fondo` di Python). La sezione e' quella che sta
     /// disegnando. Un errore del lavoro diventa un messaggio; un panic pure: mai «occupato» per
@@ -379,6 +445,7 @@ impl Finestra {
         let (manda, ricevi) = mpsc::channel();
         let avanza = Avanza { manda: manda.clone(), ctx: self.ctx.clone() };
         self.ferma.azzera();
+        self.ferma_muto = false;
         self.alla_fine = None;
         self.in_uscita = None;
         let ferma = self.ferma.clone();
@@ -399,8 +466,7 @@ impl Finestra {
         }
         self.generazione = self.generazione.wrapping_add(1);
         let fine: Fine = Box::new(move |s: &mut dyn Scheda, r: Box<dyn Any + Send>, f: &mut Finestra| {
-            let s: &mut dyn Any = s;
-            if let (Some(s), Ok(r)) = (s.downcast_mut::<S>(), r.downcast::<R>()) {
+            if let (Some(s), Ok(r)) = (come::<S>(s), r.downcast::<R>()) {
                 fine(s, *r, f);
             }
         });
@@ -477,12 +543,17 @@ impl Finestra {
                         self.stato(tf("{0} file letti...", &[&fatto]));
                     }
                 }
+                Messaggio::Testo(riga) => self.stato(riga),
                 Messaggio::Fine(esito) => {
                     let Some(mut lavoro) = self.lavoro.take() else { return };
                     self.barra = Barra::Ferma;
                     self.fermabile = false;
-                    // fermato o fallito: il computer resta acceso
-                    let poi = self.alla_fine.take().filter(|_| esito.is_ok() && !self.ferma.richiesto());
+                    // fermato o fallito: il programma e il computer restano accesi; il suono invece
+                    // avvisa anche di un errore, ma non se il lavoro l'ha fermato chi lo usa
+                    let poi = self
+                        .alla_fine
+                        .take()
+                        .filter(|a| !self.ferma.richiesto() && (esito.is_ok() || *a == AllaFine::Suona));
                     self.resta_acceso = false;
                     match esito {
                         Ok(r) => {
@@ -509,16 +580,19 @@ impl Finestra {
                         }
                         Err(p) => {
                             // fermato da chi lo usa: non e' un errore
-                            if matches!(p, Problema::Errore(Errore::Annullato)) {
+                            let annullato = matches!(p, Problema::Errore(Errore::Annullato));
+                            if annullato {
                                 self.stato(t("Fermato."));
                             } else {
                                 self.stato(tf("{0}: errore", &[&lavoro.nome]));
                             }
-                            self.mostra_errore(&lavoro.nome, p);
+                            if !(annullato && self.ferma_muto) {
+                                self.mostra_errore(&lavoro.nome, p);
+                            }
                         }
                     }
                     self.avviso_di_fine(&lavoro.nome, lavoro.inizio.elapsed());
-                    let poi = poi.filter(|_| !self.resta_acceso);
+                    let poi = poi.filter(|a| !self.resta_acceso || *a == AllaFine::Suona);
                     // `fine` puo' aver avviato il seguito del lavoro: la scelta passa a lui
                     if self.lavoro.is_some() {
                         self.alla_fine = poi;
@@ -554,6 +628,7 @@ impl Finestra {
             si_testo: None,
             scelte: Vec::new(),
             si_scelta: None,
+            segreto: false,
         });
         self.ctx.request_repaint();
     }
@@ -597,6 +672,7 @@ impl Finestra {
             si_testo: Some(Box::new(ok)),
             scelte: Vec::new(),
             si_scelta: None,
+            segreto: false,
         });
         self.ctx.request_repaint();
     }
@@ -611,11 +687,19 @@ impl Finestra {
     ) {
         let scheda = self.attiva;
         self.chiedi_testo_per(scheda, titolo, testo, iniziale, move |s: &mut dyn Scheda, r, f| {
-            let s: &mut dyn Any = s;
-            if let Some(s) = s.downcast_mut::<S>() {
+            if let Some(s) = come::<S>(s) {
                 ok(s, r, f);
             }
         });
+    }
+
+    /// Come [`Finestra::chiedi_testo`] per una password o un segreto: il campo mostra pallini e
+    /// il testo non passa da nessun registro.
+    pub fn chiedi_segreto<S: Scheda>(&mut self, titolo: &str, testo: impl Into<String>, ok: impl FnOnce(&mut S, String, &mut Finestra) + 'static) {
+        self.chiedi_testo::<S>(titolo, testo, "", ok);
+        if let Some(d) = self.dialoghi.back_mut() {
+            d.segreto = true;
+        }
     }
 
     /// Il testo scritto nel dialogo in cima (dialoghi `Testo`).
@@ -647,8 +731,7 @@ impl Finestra {
         si: impl FnOnce(&mut S, &mut Finestra) + 'static,
     ) {
         let richiamo: Richiamo = Box::new(move |s: &mut dyn Scheda, f: &mut Finestra| {
-            let s: &mut dyn Any = s;
-            if let Some(s) = s.downcast_mut::<S>() {
+            if let Some(s) = come::<S>(s) {
                 si(s, f);
             }
         });
@@ -668,8 +751,7 @@ impl Finestra {
         if let Some(d) = self.dialoghi.back_mut() {
             d.scelte = scelte;
             d.si_scelta = Some(Box::new(move |s: &mut dyn Scheda, i, f: &mut Finestra| {
-                let s: &mut dyn Any = s;
-                if let Some(s) = s.downcast_mut::<S>() {
+                if let Some(s) = come::<S>(s) {
                     fatto(s, i, f);
                 }
             }));

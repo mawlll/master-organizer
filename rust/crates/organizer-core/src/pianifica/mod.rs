@@ -80,6 +80,14 @@ pub enum Azione {
     /// un backup salvato (`organizer backup esegui <id>`): scrive solo una versione nuova nella
     /// sua destinazione, le versioni in piu' vanno nel Cestino
     Backup { id: String },
+    /// la copia di un profilo Spotify (`organizer spotify esegui <impronta> --pianificato`): il
+    /// giro parte ogni giorno, la copia si fa solo quando tocca secondo la cadenza scelta
+    Spotify { id: String },
+}
+
+/// Il comando di una copia Spotify pianificata (l'id e' l'impronta del profilo: 24 cifre esadecimali).
+pub fn comando_spotify(id: &str) -> Vec<String> {
+    vec!["spotify".to_string(), "esegui".to_string(), id.to_string(), "--pianificato".to_string()]
 }
 
 /// Il comando di un backup pianificato.
@@ -90,7 +98,7 @@ pub fn comando_backup(id: &str) -> Vec<String> {
 /// Controlla comando e azione insieme: il backup ha il suo comando (non di sola lettura), tutto
 /// il resto passa dai controlli dei comandi di sola lettura.
 pub fn controlla_job<S: AsRef<str>>(cmd: &[S], azione: Option<&Azione>) -> Esito<()> {
-    if let Some(a @ Azione::Backup { .. }) = azione {
+    if let Some(a @ (Azione::Backup { .. } | Azione::Spotify { .. })) = azione {
         return controlla_azione(cmd, a);
     }
     controlla_comando(cmd)?;
@@ -162,6 +170,17 @@ fn adatta(cartella: &Path) -> bool {
 /// Errore se l'azione non si puo' fare con questo comando e queste cartelle.
 pub fn controlla_azione<S: AsRef<str>>(cmd: &[S], azione: &Azione) -> Esito<()> {
     let pezzi: Vec<&str> = cmd.iter().map(AsRef::as_ref).collect();
+    if let Azione::Spotify { id } = azione {
+        let buono = id.len() == 24 && id.chars().all(|c| matches!(c, '0'..='9' | 'a'..='f'));
+        if !buono || pezzi != comando_spotify(id) {
+            return Err(Errore::valore(t("comando della copia Spotify non valido")));
+        }
+        #[cfg(feature = "spotify")]
+        if crate::spotify::per_impronta(id).is_none() {
+            return Err(Errore::valore(t("Nessun profilo Spotify con questo id.")));
+        }
+        return Ok(());
+    }
     if let Azione::Backup { id } = azione {
         let buono = !id.is_empty() && id.len() <= 32 && id.chars().all(|c| c.is_ascii_hexdigit());
         if !buono || pezzi != comando_backup(id) {
@@ -216,7 +235,9 @@ fn agisci(cmd: &[String], azione: &Azione) -> Esito<(Value, i32)> {
             ("sposta", duplicati::sposta_doppi(&gruppi, Path::new(cartella), None, None))
         }
         // il backup gira dalla riga di comando (vedi `giro`): qui non arriva mai
-        Azione::Backup { .. } => return Err(Errore::valore(t("comando del backup non valido"))),
+        Azione::Backup { .. } | Azione::Spotify { .. } => {
+            return Err(Errore::valore(t("comando del backup non valido")));
+        }
     };
     // solo i file tolti davvero, e una riga ciascuno nel diario (in sola aggiunta)
     let tolti: Vec<(PathBuf, &Gruppo)> = gruppi
@@ -665,8 +686,8 @@ pub fn giro_se(job_id: &str, esegui: &EseguiCli, ammesso: &dyn Fn(&Job) -> Esito
     };
     ammesso(&job)?;
     controlla_job(&job.comando, job.azione.as_ref())?; // riletto dal disco: ricontrollato
-    // il backup gira come un comando qualsiasi (la sua uscita JSON e' il risultato)
-    let sui_doppioni = job.azione.as_ref().filter(|a| !matches!(a, Azione::Backup { .. }));
+    // il backup e la copia Spotify girano come un comando qualsiasi (la sua uscita JSON e' il risultato)
+    let sui_doppioni = job.azione.as_ref().filter(|a| !matches!(a, Azione::Backup { .. } | Azione::Spotify { .. }));
     let (risultato, codice, err) = if let Some(azione) = sui_doppioni {
         // un rifiuto (cartella sparita, non piu' adatta) si scrive: se no resta l'ultimo successo
         match agisci(&job.comando, azione) {
@@ -677,6 +698,7 @@ pub fn giro_se(job_id: &str, esegui: &EseguiCli, ammesso: &dyn Fn(&Job) -> Esito
                     Azione::Elimina => "elimina",
                     Azione::Sposta { .. } => "sposta",
                     Azione::Backup { .. } => "backup",
+                    Azione::Spotify { .. } => "spotify",
                 };
                 let testo = e.to_string();
                 (json!({"azione": tipo, "fatti": 0, "errori": [testo.clone()]}), 1, testo)

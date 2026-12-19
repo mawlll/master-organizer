@@ -58,7 +58,12 @@ PRIVACY = {
     "scheda Programmi: winget (Microsoft) oppure apt/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
     "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, "
     "MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la "
-    "propria informativa; alcuni sono fuori dall'Unione europea."]]),
+    "propria informativa; alcuni sono fuori dall'Unione europea.",
+    "sezione Spotify, solo se colleghi un profilo: il programma parla con Spotify (accounts.spotify.com e "
+    "api.spotify.com) con la tua app e il tuo Client ID, per leggere le tue playlist e la tua libreria e, solo quando "
+    "chiedi un import, per scriverle sul profilo scelto. Il login resta cifrato sul tuo computer e le copie in CSV "
+    "nella cartella che scegli; al titolare non arriva niente. Il permesso si toglie da spotify.com/account/apps. "
+    "Vale l'informativa di Spotify; alcuni dati possono essere trattati fuori dall'Unione europea."]]),
   ("I tuoi diritti", ["Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al "
    "trattamento (articoli 15-22 del GDPR) scrivendo al contatto sopra. Puoi presentare reclamo al "
    "<a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Garante per la protezione dei dati personali</a> "
@@ -98,7 +103,12 @@ PRIVACY = {
     "Apps section: winget (Microsoft) or apt/pacman download the apps you picked and look for updates, when you ask;",
     "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, "
     "Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy "
-    "notice; some are outside the European Union."]]),
+    "notice; some are outside the European Union.",
+    "Spotify section, only if you link a profile: the program talks to Spotify (accounts.spotify.com and "
+    "api.spotify.com) with your own app and Client ID, to read your playlists and library and, only when you ask "
+    "for an import, to write them to the chosen profile. The login stays encrypted on your computer and the CSV "
+    "copies in the folder you choose; nothing reaches the controller. The permission is removed at "
+    "spotify.com/account/apps. Spotify's privacy notice applies; some data may be processed outside the European Union."]]),
   ("Your rights", ["You may ask for access, rectification, erasure, restriction, portability and object to "
    "processing (Articles 15-22 GDPR) by writing to the contact above. You may lodge a complaint with the "
    "<a href=\"https://www.garanteprivacy.it/\" rel=\"noreferrer\">Italian Data Protection Authority</a> or the "

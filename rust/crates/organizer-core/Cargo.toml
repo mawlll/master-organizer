@@ -30,7 +30,7 @@ tutto = [
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
     "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
     "filigrana", "scadenze", "musica", "rapporto", "sensori", "remoto", "browser",
-    "sincronizza", "backup",
+    "sincronizza", "backup", "spotify", "servizi",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -103,6 +103,10 @@ relay = ["dep:sha2"]                      # solo il relay (il programma organize
 browser = ["sicuro", "spazio", "dep:sysinfo", "dep:argon2", "dep:chacha20poly1305", "dep:getrandom", "dep:zeroize"]
 # --- sincronizza: una cartella tenuta uguale in un'altra (una via, Cestino per cio' che esce) ---
 sincronizza = ["sicuro", "impostazioni", "analisi", "spazio", "archivi", "duplicati", "confronto", "browser"]
+# --- spotify: copia di playlist e preferiti in CSV (solo lettura), a frequenza scelta ---
+spotify = ["rete", "impostazioni", "pianifica", "backup", "sicuro", "x_zip", "x_hash", "dep:getrandom", "dep:zeroize"]
+# --- servizi: gruppo Export oltre a Spotify (file scaricati, server media, Trakt, Tidal, YouTube) ---
+servizi = ["spotify", "esporta"]
 # --- backup: versioni datate con hard link per i file invariati, rotazione nel Cestino, ripristino in una cartella nuova ---
 backup = ["sincronizza", "pianifica", "dep:sysinfo"]
 
@@ -156,8 +160,8 @@ windows-sys = { version = "0.101", features = [
     "Win32_System_Time", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
     "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
-    "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
-    "Win32_System_Performance", "Wdk_Graphics_Direct3D",
+    "Win32_Media_Audio", "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
+    "Win32_System_Performance", "Wdk_Graphics_Direct3D", "Win32_Security_Cryptography",
 ] }
 
 [target.'cfg(unix)'.dependencies]

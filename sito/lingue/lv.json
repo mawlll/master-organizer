@@ -341,6 +341,14 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.23.0": [
+   "Eksports, jauna grupa: CSV kopijas tam, kas jums ir mūzikas un video pakalpojumos, saglabātas jūsu datorā un tikai lasāmas. Spotify: līdz 10 profilu atskaņošanas saraksti, izlase, podkāsti, izpildītāji un klausīšanās vēsture, ar roku vai pēc plāna, ar vēsturi; kopiju var importēt citā kontā.",
+   "Pakalpojumi ar API: Jellyfin, Emby, Plex, Trakt, Tidal un YouTube, katram sava pamācība soli pa solim. Lejupielādētie faili: Netflix skatīšanās vēsture, Netflix un Spotify datu pakotnes un YouTube Google Takeout, apvienoti CSV.",
+   "Citi pakalpojumi, neoficiāli un pēc jūsu izvēles: Deezer no publiskā profila, YouTube Music ar pārlūkprogrammas sīkdatnēm, Tidal ar kodu. Tie var pārstāt darboties; katra pamācībā ir norādīti riski.",
+   "Izvēlnes grupas, kas atveras un aizveras. Darba beigās programma var atskaņot skaņu vai aizvērties, kā arī iemidzināt vai izslēgt datoru.",
+   "Instalētās programmas: neizdevies atjauninājums vārdiem pasaka, kāpēc, un „Mēģināt vēlreiz kā administratoram” ar vienu piekrišanu atkārto tos, kam tas vajadzīgs. Paziņojums par jaunu versiju parāda jaunumus.",
+   "Android lietotne 0.2.2: Spotify profila kopija, ko palaiž no tālruņa, „Dzēst visus dublikātus” un vairāk mēģinājumu, ja PC neatbild uzreiz."
+  ],
   "0.22.0": [
    "Pārlūkprogrammas: Chrome, Edge, Brave, Opera, Vivaldi un Firefox profili un cik vietas tie aizņem; tikai kešatmiņas tīrīšana (sīkfaili, paroles un vēsture nekad netiek lasīti vai aiztikti); grāmatzīmju eksports uz HTML vai ar paroli šifrētā kopijā; paplašinājumu saraksts.",
    "Sinhronizēšana: mapju pāri, kas tiek uzturēti vienādi vienā virzienā, Kopēšanas un Spoguļa režīmā, ar priekšskatījumu un izvēli konfliktos. Nekas netiek pārrakstīts bez ceļa atpakaļ: vecās versijas un noņemtie faili nonāk Atkritnē. Spogulis apstājas, ja avots ir tukšs, ja tas noņemtu pārāk daudz failu vai ja Atkritne nav pietiekami liela.",
@@ -547,6 +555,7 @@
      [
       "paziņojums par jaunu versiju: katrā palaišanas reizē programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
+      "grupa Eksports, tikai tad, ja piesaistāt kontu: programma tieši sazinās ar jūsu izvēlēto pakalpojumu (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vai jūsu pašu Jellyfin vai Emby serveri), lai nolasītu jūsu datus un saglabātu tos CSV formātā jūsu datorā; ar Spotify funkciju „Importēt” arī tādēļ, lai ierakstītu tos jūsu norādītajā kontā. Piekļuves tokeni un sīkdatnes paliek šifrēti jūsu datorā, paroles netiek saglabātas, un pārzinis nesaņem neko. Katrs pakalpojums apstrādā pieprasījumu saskaņā ar savu privātuma paziņojumu. „Citi pakalpojumi” izmanto neoficiālus ceļus, kas var būt pretrunā ar pakalpojuma noteikumiem: programma to pasaka pirms piesaistīšanas;",
       "Attālā piekļuve un Android lietotne, tikai ja tās ieslēdzat: tālrunis vada programmu pa šifrētu kanālu (Noise), kas savienots pārī ar QR kodu, kurš derīgs tikai vienu reizi; dati iet no datora uz tālruni un paliek tur, pārzinim nenonāk nekas. Savienojums iet caur jūsu mājas tīklu, caur Tailscale (Tailscale Inc., kas apstrādā ierīču IP adreses saskaņā ar savu privātuma politiku) vai caur jūsu paša uzturētu retranslatoru, kas redz tikai IP adreses, laikus un datplūsmas apjomu. Android lietotnei nav konta, reklāmu vai telemetrijas; tā izmanto kameru tikai QR koda nolasīšanai un piekļuvi failiem tikai funkcijām tālrunī. Katru pārī savienotu tālruni var atsaukt no datora;",
       "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
@@ -1012,6 +1021,15 @@
     [
      "Pārvērš skenējumus par PDF, kuros tekstu var meklēt un kopēt. <strong>Priekšskatījums</strong> pasaka, cik lapu nav teksta; <strong>Padarīt atzīmētos meklējamus</strong> blakus izveido jaunu failu, kura nosaukums beidzas ar «_ocr». Lapu izskats nemainās, oriģināli paliek. Ar <strong>arī fotoattēli (JPG, PNG, TIFF)</strong> katrs dokumenta fotoattēls kļūst par PDF.",
      "Tekstu nolasa Tesseract jūsu datorā: dokumenti netiek sūtīti uz internetu. Vajag Tesseract un, PDF gadījumā, Ghostscript: ja to nav, sadaļa tos instalē. Izvēlieties <strong>Dokumentu valoda</strong>; pirmoreiz tās fails tiek lejupielādēts no GitHub."
+    ]
+   ],
+   [
+    "Eksports",
+    [
+     "Grupa <strong>Eksports</strong> saglabā datorā CSV failos, kas atveras jebkurā izklājlapu programmā, to, kas jums ir mūzikas un video pakalpojumos: atskaņošanas sarakstus, izlasi, skatīto, vēsturi. Tās ir tikai lasāmas kopijas: pakalpojumā nekas nemainās. Tās nonāk mapē <strong>Kopiju mape</strong>, katram kontam sava apakšmape, ar pēdējo kopiju mapē „ultimo” un vēsturi datētos zip failos. Paroles netiek saglabātas; tokeni un sīkdatnes paliek šifrēti šajā datorā.",
+     "<strong>Spotify</strong>: vajadzīga jūsu pašu bezmaksas Spotify lietotne (<strong>Pamācība Spotify</strong> to izveido soli pa solim, pietiek ar Client ID). Līdz 10 profiliem. <strong>Veidot kopiju tagad</strong> saglabā atskaņošanas sarakstus, iecienītās dziesmas un albumus, podkāstus, audiogrāmatas, izpildītājus, kuriem sekojat, un klausīšanās vēsturi; <strong>Plānot…</strong> to atkārto katru dienu, reizi nedēļā vai ik pēc noteikta dienu skaita. <strong>Importēt kopiju…</strong> ieliek to atpakaļ profilā, arī jaunā kontā: varat paturēt to, kas tur jau ir, vai aizstāt, un, pirms kaut kas tiek aiztikts, redzat, cik daudz tiks pievienots un cik noņemts.",
+     "<strong>Lejupielādētie faili</strong>: apvieno CSV failus, ko pakalpojumi ļauj jums lejupielādēt: Netflix skatīšanās vēsturi, jūsu Netflix vai Spotify datu pakotni, YouTube Google Takeout. Izvēlieties mapi vai zip; dublikāti tiek noņemti. Katrā pamācībā ir norādīts, kur pieprasīt failu.",
+     "<strong>Pakalpojumi ar API</strong>: Jellyfin, Emby un Plex (skatītais un izlase), Trakt, Tidal un YouTube, ar katra pakalpojuma oficiālo piekļuvi un pamācību katram. <strong>Citi pakalpojumi</strong> apkopo tos, kam nav atvērta oficiāla API: Deezer (publiskais profils, bez pieteikšanās), YouTube Music (ar pārlūkprogrammas sīkdatnēm, kas ir tikpat vērtīgas kā parole) un Tidal Link (ar kodu, neveidojot lietotni). Tie var pārstāt darboties un var būt pretrunā ar pakalpojuma noteikumiem: katra pamācībā ir norādīts, ar ko riskējat."
     ]
    ],
    [

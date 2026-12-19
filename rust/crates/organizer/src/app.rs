@@ -20,7 +20,7 @@ use crate::caratteri;
 use crate::guide::guida_di;
 use crate::navigazione::{self, Navigazione, Voce};
 use crate::pulsanti::{Pulsante, Stile};
-use crate::scheda::{Barra, Finestra, Richiesta, Scheda, TipoDialogo, testo_panico};
+use crate::scheda::{AllaFine, Barra, Finestra, Richiesta, Scheda, TipoDialogo, testo_panico};
 use crate::tema::{self, Tema};
 use crate::vassoio::{self, Vassoio};
 
@@ -50,6 +50,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
     ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana"), ("Rapporto mensile", "rep")]),
     ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Pianifica", "clk")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
+    ("Export", &[("Spotify", "mus"), ("File scaricati", "rep"), ("Servizi con API", "med"), ("Altri servizi", "mus")]),
     (
         "Computer",
         &[
@@ -70,13 +71,14 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
 ];
 
 // i testi qui sopra si traducono a video: segnati per chi controlla i cataloghi
-const _GRUPPI: [&str; 8] = [
+const _GRUPPI: [&str; 9] = [
     organizer_core::lingua::segna("Panoramica"),
     organizer_core::lingua::segna("Inizio"),
     organizer_core::lingua::segna("Strumenti file"),
     organizer_core::lingua::segna("Controllo"),
     organizer_core::lingua::segna("Automatico"),
     organizer_core::lingua::segna("Media"),
+    organizer_core::lingua::segna("Export"),
     organizer_core::lingua::segna("Computer"),
     organizer_core::lingua::segna("Sistema"),
 ];
@@ -118,8 +120,14 @@ pub fn titolo_finestra() -> String {
 /// Un controllo di versione: nuova, nessuna, oppure sito non letto.
 pub type Esito = Result<Option<Risposta>, ()>;
 
-/// Il tempo per annullare prima di sospendere o spegnere.
-const ATTESA_USCITA: std::time::Duration = std::time::Duration::from_secs(60);
+/// Il tempo per annullare prima di sospendere, spegnere o chiudere il programma.
+fn attesa_uscita(a: AllaFine) -> std::time::Duration {
+    std::time::Duration::from_secs(match a {
+        AllaFine::Suona => 0,
+        AllaFine::Chiudi => 10,
+        AllaFine::Computer(_) => 60,
+    })
+}
 
 pub struct App {
     pub schede: Vec<Box<dyn Scheda>>,
@@ -174,6 +182,27 @@ fn in_lista(m: Map<String, Value>) -> Vec<(String, impostazioni::Valori)> {
 }
 
 /// I collaudi senza cartella dati di prova non leggono ne' scrivono le impostazioni vere.
+/// Le prime novita' della versione nuova per l'avviso (owner 19/12/2026); se sono di piu',
+/// il link alla pagina della versione su GitHub. Vuoto se il sito non le manda.
+pub fn testo_novita(r: &Risposta) -> String {
+    let Some(n) = r.novita_per(organizer_core::lingua::attuale()) else { return String::new() };
+    let mut testo = t("Novità:");
+    testo.push('\n');
+    for voce in &n.voci {
+        testo.push_str("• ");
+        testo.push_str(voce);
+        testo.push('\n');
+    }
+    if n.totale > n.voci.len()
+        && let Some(pagina) = versione::pagina_versione(&r.versione)
+    {
+        testo.push_str(&tf("…e altre {0}. Tutte le novità:\n{1}", &[&(n.totale - n.voci.len()), &pagina]));
+        testo.push('\n');
+    }
+    testo.push('\n');
+    testo
+}
+
 fn impostazioni_vere() -> bool {
     !cfg!(test) || ambiente::variabile_piena("ORGANIZER_DATI").is_some()
 }
@@ -187,7 +216,8 @@ impl App {
         let tema = tema::leggi_scelta(&ambiente::cartella_dati());
         tema::applica(ctx, tema);
         let finestra = Finestra::new(ctx.clone(), tema);
-        let menu = Navigazione::new("Master Organizer", gruppi(&schede));
+        let mut menu = Navigazione::new("Master Organizer", gruppi(&schede));
+        menu.metti_chiusi(&tema::leggi_valore(&ambiente::cartella_dati(), "menu_chiusi"));
         let guasti = vec![None; schede.len()];
         let mut app = App {
             schede,
@@ -583,6 +613,7 @@ impl App {
         self.da_chiedere = false; // chiesta adesso (anche dal pulsante): mai una seconda volta
         let Some(r) = &self.nuova else { return };
         let mut testo = tf("È uscita la versione {0} (hai la {1}).\n\n", &[&r.versione, &VERSIONE]);
+        testo.push_str(&testo_novita(r));
         if let Some(tipo) = aggiorna::previsto(r) {
             // questa installazione sa aggiornarsi da sola: si chiede, e il file e' controllato con la firma
             testo.push_str(&t("Scaricarla e installarla adesso?\nPrima di aprirla controllo la firma del file: se non torna, lo cancello."));
@@ -762,23 +793,30 @@ impl App {
         self.giro_uscita(ctx);
     }
 
-    /// Lavoro finito con «sospendi» o «spegni»: un minuto per ripensarci, poi il comando.
+    /// Lavoro finito con una scelta «alla fine»: il suono subito, il resto dopo il tempo per ripensarci.
     fn giro_uscita(&mut self, ctx: &egui::Context) {
         let Some((azione, da)) = self.finestra.in_uscita else { return };
-        if da.elapsed() < ATTESA_USCITA {
+        if da.elapsed() < attesa_uscita(azione) {
             ctx.request_repaint_after(std::time::Duration::from_secs(1));
             return;
         }
         self.finestra.in_uscita = None;
-        if let Err(e) = energia::esegui(azione) {
-            self.finestra.stato(tf("Non riesco a spegnere o sospendere il computer: {0}", &[&e]));
+        match azione {
+            AllaFine::Suona => organizer_core::suono::fine_lavoro(),
+            // come la X: con un'automazione accesa va nell'area di notifica e continua
+            AllaFine::Chiudi => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+            AllaFine::Computer(a) => {
+                if let Err(e) = energia::esegui(a) {
+                    self.finestra.stato(tf("Non riesco a spegnere o sospendere il computer: {0}", &[&e]));
+                }
+            }
         }
     }
 
     /// La finestrella del conto alla rovescia, con «Annulla».
     fn disegna_uscita(&mut self, ctx: &egui::Context) {
         let Some((azione, da)) = self.finestra.in_uscita else { return };
-        let secondi = ATTESA_USCITA.saturating_sub(da.elapsed()).as_secs();
+        let secondi = attesa_uscita(azione).saturating_sub(da.elapsed()).as_secs();
         let p = self.finestra.palette();
         egui::Window::new("Master Organizer")
             .collapsible(false)
@@ -786,8 +824,10 @@ impl App {
             .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
             .show(ctx, |ui| {
                 ui.label(match azione {
-                    Azione::Sospendi => tf("Il computer si sospende tra {0} secondi.", &[&secondi]),
-                    Azione::Spegni => tf("Il computer si spegne tra {0} secondi.", &[&secondi]),
+                    AllaFine::Suona => String::new(),
+                    AllaFine::Chiudi => tf("Master Organizer si chiude tra {0} secondi.", &[&secondi]),
+                    AllaFine::Computer(Azione::Sospendi) => tf("Il computer si sospende tra {0} secondi.", &[&secondi]),
+                    AllaFine::Computer(Azione::Spegni) => tf("Il computer si spegne tra {0} secondi.", &[&secondi]),
                 });
                 if ui.add(Pulsante::new(t("Annulla"), p).stile(Stile::Accento)).clicked() {
                     self.finestra.in_uscita = None;
@@ -820,8 +860,13 @@ impl App {
             .resizable(false)
             .frame(Frame::NONE.fill(p.carta))
             .show(ui, |ui| {
+                let prima = self.menu.chiusi.clone();
                 if let Some(scelta) = self.menu.disegna(ui, p) {
                     self.scegli(scelta);
+                }
+                if self.menu.chiusi != prima {
+                    // non salvato (file occupato): il menu resta com'e' fino alla chiusura, niente di piu'
+                    let _ = tema::salva_valore(&ambiente::cartella_dati(), "menu_chiusi", &self.menu.chiusi_in_testo());
                 }
             });
 
@@ -978,13 +1023,16 @@ impl App {
                 self.finestra.ferma();
             }
             if self.finestra.occupato() {
-                let nome = |a: Option<Azione>| match a {
+                let nome = |a: Option<AllaFine>| match a {
                     None => t("alla fine: niente"),
-                    Some(Azione::Sospendi) => t("alla fine: sospendi"),
-                    Some(Azione::Spegni) => t("alla fine: spegni"),
+                    Some(AllaFine::Suona) => t("alla fine: emetti un suono"),
+                    Some(AllaFine::Chiudi) => t("alla fine: chiudi il programma"),
+                    Some(AllaFine::Computer(Azione::Sospendi)) => t("alla fine: sospendi"),
+                    Some(AllaFine::Computer(Azione::Spegni)) => t("alla fine: spegni"),
                 };
                 egui::ComboBox::from_id_salt("organizer.alla_fine").selected_text(nome(self.finestra.alla_fine)).show_ui(ui, |ui| {
-                    for a in [None, Some(Azione::Sospendi), Some(Azione::Spegni)] {
+                    let scelte = [AllaFine::Suona, AllaFine::Chiudi, AllaFine::Computer(Azione::Sospendi), AllaFine::Computer(Azione::Spegni)];
+                    for a in std::iter::once(None).chain(scelte.map(Some)) {
                         ui.selectable_value(&mut self.finestra.alla_fine, a, nome(a));
                     }
                 });
@@ -1095,7 +1143,7 @@ impl App {
 
     fn dialogo(&mut self, ctx: &egui::Context) {
         let Some(d) = self.finestra.dialogo() else { return };
-        let (tipo, titolo, testo, irreversibile) = (d.tipo, d.titolo.clone(), d.testo.clone(), d.irreversibile);
+        let (tipo, titolo, testo, irreversibile, segreto) = (d.tipo, d.titolo.clone(), d.testo.clone(), d.irreversibile, d.segreto);
         let scelte = d.scelte.clone();
         let p = self.finestra.palette();
         let mut risposta = None;
@@ -1114,7 +1162,7 @@ impl App {
                 && let Some(r) = self.finestra.risposta_mut()
             {
                 ui.add_space(6.0);
-                let campo = ui.add(egui::TextEdit::singleline(r).desired_width(360.0)).labelled_by(etichetta.id);
+                let campo = ui.add(egui::TextEdit::singleline(r).password(segreto).desired_width(360.0)).labelled_by(etichetta.id);
                 if !ui.memory(|m| m.focused().is_some()) {
                     campo.request_focus();
                 }

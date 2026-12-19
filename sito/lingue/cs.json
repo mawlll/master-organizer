@@ -341,6 +341,14 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.23.0": [
+   "Export, nová skupina: kopie v CSV toho, co máte ve službách s hudbou a videem, uložené ve vašem počítači a jen pro čtení. Spotify: playlisty, oblíbené, podcasty, interpreti a historie poslechu až 10 profilů, ručně nebo podle plánu, s archivem; kopii lze importovat do jiného účtu.",
+   "Služby s API: Jellyfin, Emby, Plex, Trakt, Tidal a YouTube, každá s vlastním návodem krok za krokem. Stažené soubory: historie Netflix, balíčky dat Netflix a Spotify a Google Takeout z YouTube sloučené do CSV.",
+   "Další služby, neoficiální a podle vaší volby: Deezer z veřejného profilu, YouTube Music s cookies prohlížeče, Tidal pomocí kódu. Mohou přestat fungovat; návod ke každé z nich uvádí rizika.",
+   "Nabídka se skupinami, které se rozbalují a sbalují. Po dokončení práce může program přehrát zvuk nebo se zavřít, kromě uspání nebo vypnutí počítače.",
+   "Nainstalované programy: neúspěšná aktualizace řekne slovy proč a „Zkusit znovu jako správce“ zopakuje s jediným souhlasem ty, které to vyžadují. Upozornění na novou verzi ukazuje novinky.",
+   "Aplikace pro Android 0.2.2: kopie profilu Spotify spuštěná z telefonu, „Odstranit všechny duplicity“ a více pokusů, když PC neodpoví hned."
+  ],
   "0.22.0": [
    "Prohlížeče: profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox s tím, kolik místa zabírají; čištění jen mezipaměti (cookies, hesla a historie se nikdy nečtou ani nemění); export záložek do HTML nebo do kopie šifrované heslem; seznam rozšíření.",
    "Synchronizace: páry složek udržované stejné v jednom směru, v režimech Kopie a Zrcadlo, s náhledem a volbou u konfliktů. Nic se nepřepíše bez cesty zpět: staré verze a odebrané soubory jdou do Koše. Zrcadlo se zastaví, když je zdroj prázdný, když by odebralo příliš mnoho souborů nebo když Koš není dost velký.",
@@ -547,6 +555,7 @@
      [
       "oznámení nové verze: při každém spuštění program načte z tohoto webu malý soubor (<code>versione.json</code>), aby zjistil, zda vyšla novější verze. Neodesílá žádné údaje ani identifikátory: web dostane jen IP adresu a číslo verze programu, jako při jakékoli návštěvě, za podmínek uvedených výše. Lze vypnout v Nastavení programu; novou verzi stáhne a nainstaluje jen tehdy, když odpovíte „Ano“, ze stejného webu a jen pokud digitální podpis sedí;",
       "sekce Aplikace: winget (Microsoft) nebo apt/dnf/zypper/pacman stahují aplikace, které jste vybrali, a hledají aktualizace, když o to požádáte;",
+      "skupina Export, jen pokud připojíte účet: program komunikuje přímo se službou, kterou si zvolíte (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music nebo váš server Jellyfin či Emby), aby přečetl vaše data a uložil je v CSV do vašeho počítače; při volbě „Importovat“ u Spotify také proto, aby je zapsal do účtu, který určíte. Přístupové tokeny a cookies zůstávají zašifrované ve vašem počítači, hesla se neukládají a správce nedostává nic. Každá služba zpracovává požadavek podle vlastních zásad. „Další služby“ používá neoficiální cesty, které mohou být v rozporu s podmínkami služby: program to řekne před připojením;",
       "Vzdálený přístup a aplikace pro Android, jen pokud je zapnete: telefon ovládá program šifrovaným kanálem (Noise) spárovaným QR kódem, který platí jen jednou; data jdou z PC do telefonu a zůstávají tam, ke správci se nic nedostane. Spojení vede přes vaši domácí síť, přes Tailscale (Tailscale Inc., která zpracovává IP adresy zařízení podle svých vlastních zásad ochrany osobních údajů) nebo přes relay, který si hostujete sami a který vidí jen IP adresy, časy a objem provozu. Aplikace pro Android nemá účet, reklamy ani telemetrii; fotoaparát používá jen ke čtení QR kódu a přístup k souborům jen pro funkce v telefonu. Každý spárovaný telefon lze z PC odvolat;",
       "sekce Síť, test rychlosti, když ho spustíš: vyměňuje testovací data se speed.cloudflare.com (Cloudflare, Inc.), který dostane tvou IP adresu;",
       "sekce Prohledávatelná PDF, když poprvé použiješ jazyk: soubor jazyka se stáhne z GitHubu (GitHub, Inc.), který dostane tvou IP adresu. Dokumenty se čtou v tvém počítači a nikam se neposílají;",
@@ -1012,6 +1021,15 @@
     [
      "Promění skeny v PDF, ve kterých lze hledat a kopírovat text. <strong>Náhled</strong> řekne, kolik stran nemá text; <strong>Zpřístupnit hledání v zaškrtnutých</strong> vytvoří vedle každého nový soubor s koncovkou „_ocr“. Vzhled stran se nemění a originály zůstanou. S volbou <strong>i fotky (JPG, PNG, TIFF)</strong> se každá fotka dokumentu stane PDF.",
      "Text čte Tesseract v tvém počítači: dokumenty nejdou na internet. Je potřeba Tesseract a pro PDF Ghostscript: když chybí, sekce je nainstaluje. Vyber <strong>Jazyk dokumentů</strong>; poprvé se jeho soubor stáhne z GitHubu."
+    ]
+   ],
+   [
+    "Export",
+    [
+     "Skupina <strong>Export</strong> ukládá do počítače, v souborech CSV, které otevřete v jakémkoli tabulkovém procesoru, to, co máte ve službách s hudbou a videem: playlisty, oblíbené, zhlédnuté, historii. Jsou to kopie jen pro čtení: ve službě se nic nemění. Ukládají se tam, kam ukazuje <strong>Složka kopií</strong>, do jedné podsložky pro každý účet, s poslední kopií v „ultimo“ a archivem v datovaných souborech zip. Hesla se neukládají; tokeny a cookies zůstávají zašifrované v tomto počítači.",
+     "<strong>Spotify</strong>: potřebujete vlastní bezplatnou aplikaci Spotify (<strong>Návod Spotify</strong> ji vytvoří krok za krokem, stačí Client ID). Až 10 profilů. <strong>Vytvořit kopii teď</strong> uloží playlisty, oblíbené skladby a alba, podcasty, audioknihy, sledované interprety a historii poslechu; <strong>Naplánovat…</strong> ji opakuje každý den, jednou týdně nebo po zvoleném počtu dní. <strong>Importovat kopii…</strong> ji vrátí do profilu, i do nového účtu: můžete ponechat to, co tam je, nebo to nahradit, a než se čehokoli dotkne, uvidíte přehled toho, co se přidá a co odebere.",
+     "<strong>Stažené soubory</strong>: sloučí do CSV soubory, které vám služby umožňují stáhnout: historii Netflix, balíček vašich dat z Netflix nebo Spotify, Google Takeout z YouTube. Zvolte složku nebo zip; duplicity se odstraní. Každý návod říká, kde o soubor požádat.",
+     "<strong>Služby s API</strong>: Jellyfin, Emby a Plex (zhlédnuté a oblíbené), Trakt, Tidal a YouTube, s oficiálním přístupem každé služby a s návodem ke každé z nich. <strong>Další služby</strong> sdružuje ty bez otevřeného oficiálního API: Deezer (veřejný profil, bez přihlášení), YouTube Music (s cookies prohlížeče, které mají stejnou váhu jako heslo) a Tidal Link (pomocí kódu, bez vytváření aplikace). Mohou přestat fungovat a mohou být v rozporu s podmínkami služby: návod ke každé z nich říká, co riskujete."
     ]
    ],
    [

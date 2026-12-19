@@ -1539,6 +1539,38 @@ fn i_backup_si_vedono_col_semaforo_e_partono_solo_se_salvati() {
     assert_eq!(processi[0].semaforo, Semaforo::NonSiSa);
 }
 
+#[cfg(feature = "spotify")]
+#[test]
+fn i_profili_spotify_si_vedono_e_la_copia_parte_solo_se_collegati() {
+    use crate::spotify::{self as sp, Profilo};
+    let p = Prova::nuova();
+    let (_s, mut c, _) = con_telefono(&p);
+    let dest = p.d.join("Copie").display().to_string();
+    sp::modifica(|a| {
+        a.client_id = "0123456789abcdef0123456789abcdef".into();
+        a.destinazione = dest;
+        a.profili.push(Profilo { id: "utente:1".into(), nome: "Prova Uno".into(), cartella: "prova".into(), accesso: sp::adesso(), ..Profilo::default() });
+        Ok(())
+    })
+    .unwrap();
+    let r = chiedi(&mut c, &Richiesta::Spotify);
+    senza_percorso(&r, &p.d);
+    let Risposta::Spotify { profili } = r else { panic!() };
+    let imp = sp::impronta("utente:1");
+    assert_eq!((profili.len(), profili[0].id.as_str(), profili[0].nome.as_str(), profili[0].ore), (1, imp.as_str(), "Prova Uno", None));
+    // al telefono l'id corto, non quello di Spotify
+    assert!(!serde_json::to_string(&profili).unwrap().contains("utente:1"));
+    assert_eq!(codice(&chiedi(&mut c, &Richiesta::AvviaSpotify { profilo: "utente:1".into() })), "non_trovato");
+    // login mai salvato: il lavoro fallisce con il motivo, senza percorsi
+    let Risposta::Avviato { id } = chiedi(&mut c, &Richiesta::AvviaSpotify { profilo: imp.clone() }) else { panic!() };
+    let info = aspetta(&mut c, id);
+    assert_eq!(info.fase, Fase::Fallito, "{info:?}");
+    assert!(info.messaggio.contains("Spotify"), "{info:?}");
+    senza_percorso(&info, &p.d);
+    let Risposta::Spotify { profili } = chiedi(&mut c, &Richiesta::Spotify) else { panic!() };
+    assert!(profili[0].guarda, "{profili:?}");
+}
+
 /// Una destinazione di rete (anche spenta) non si tocca per il semaforo: la risposta arriva subito.
 #[cfg(all(feature = "backup", windows))]
 #[test]
@@ -1589,7 +1621,7 @@ fn gli_errori_dei_lavori_perdono_i_percorsi_delle_radici_e_del_lavoro() {
     assert!(s.contains("condivisa") && s.contains("x.txt") && s.contains("Altrove"), "{s}");
 }
 
-#[cfg(not(all(feature = "browser", feature = "sincronizza", feature = "backup")))]
+#[cfg(not(all(feature = "browser", feature = "sincronizza", feature = "backup", feature = "spotify")))]
 #[test]
 fn senza_le_sezioni_il_pc_dice_non_disponibile() {
     let p = Prova::nuova();
@@ -1604,6 +1636,8 @@ fn senza_le_sezioni_il_pc_dice_non_disponibile() {
         (Richiesta::AvviaSincronizzazione { id_confronto: 1 }, cfg!(feature = "sincronizza")),
         (Richiesta::Backup, cfg!(feature = "backup")),
         (Richiesta::AvviaBackup { processo: "x".into() }, cfg!(feature = "backup")),
+        (Richiesta::Spotify, cfg!(feature = "spotify")),
+        (Richiesta::AvviaSpotify { profilo: "x".into() }, cfg!(feature = "spotify")),
     ] {
         if !accesa {
             assert_eq!(codice(&chiedi(&mut c, &r)), "non_disponibile", "{r:?}");

@@ -60,7 +60,13 @@ fn barra_passo(ui: &mut Ui, p: &Palette, passo: Passo) {
             ui.add(egui::Label::new(RichText::new(t("Fatto")).color(p.ok)).truncate());
         }
         Passo::Fallito(codice) => {
-            ui.add(egui::Label::new(RichText::new(tf("Non riuscito ({0})", &[&codice])).color(p.errore)).truncate());
+            // la causa in parole; il numero resta nel riquadro che compare col puntatore
+            let esadecimale = format!("0x{:08X}", codice.cast_unsigned());
+            let (testo, aiuto) = match organizer_core::aggiorna::coda::motivo(codice) {
+                Some((breve, cosa)) => (tf("Non riuscito: {0}", &[&t(breve)]), tf("{0}\nCodice {1}.", &[&t(cosa), &esadecimale])),
+                None => (tf("Non riuscito ({0})", &[&esadecimale]), tf("Codice {0}: cercalo con «winget error {0}».", &[&esadecimale])),
+            };
+            ui.add(egui::Label::new(RichText::new(testo).color(p.errore)).truncate()).on_hover_text(aiuto);
         }
         Passo::Fermato => {
             ui.add(egui::Label::new(RichText::new(t("Fermato")).color(p.muto)).truncate());

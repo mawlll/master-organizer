@@ -341,6 +341,14 @@
   "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
  },
  "novita": {
+  "0.23.0": [
+   "Export, a new group: CSV copies of what you have in music and video services, saved on your computer and read-only. Spotify: playlists, favourites, podcasts, artists and listening history of up to 10 profiles, by hand or scheduled, with history; a copy can be imported into another account.",
+   "Services with API: Jellyfin, Emby, Plex, Trakt, Tidal and YouTube, each with its own step-by-step tutorial. Downloaded files: Netflix history, the Netflix and Spotify data packages and YouTube's Google Takeout merged into CSV.",
+   "Other services, unofficial and your choice: Deezer from the public profile, YouTube Music with the browser cookies, Tidal with a code. They may stop working; each tutorial states the risks.",
+   "Menu groups that open and close. When a job ends the program can play a sound or close itself, besides suspending or shutting down the computer.",
+   "Installed apps: a failed update says why in plain words, and “Retry as administrator” redoes the ones that need it with a single consent. The new-version notice shows what is new.",
+   "Android app 0.2.2: a Spotify profile copy started from the phone, “Delete all duplicates” and more retries when the PC does not answer right away."
+  ],
   "0.22.0": [
    "Browser: the profiles of Chrome, Edge, Brave, Opera, Vivaldi and Firefox with how much space they take; cleaning of the cache only (cookies, passwords and history are never read or touched); bookmarks exported to HTML or to a password-encrypted copy; list of extensions.",
    "Sync: pairs of folders kept the same in one direction, in Copy and Mirror modes, with a preview and a choice on conflicts. Nothing is overwritten without a way back: old versions and removed files go to the Recycle Bin. Mirror stops if the source is empty, if it would remove too many files or if the Recycle Bin is not big enough.",
@@ -547,6 +555,7 @@
      [
       "new-version notice: every time it starts the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
       "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
+      "Export group, only if you link an account: the program talks directly to the service you choose (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, or your own Jellyfin or Emby server) to read your data and save it as CSV on your computer; with Spotify's “Import”, also to write it into the account you pick. Access tokens and cookies stay encrypted on your computer, passwords are not saved and the controller receives nothing. Each service handles the request under its own privacy policy. “Other services” uses unofficial routes, which may be against the service's terms: it tells you before linking;",
       "Remote and Android app, only if you turn them on: the phone controls the program over an encrypted channel (Noise) paired with a QR code that works once; data goes from the PC to the phone and stays there, nothing reaches the controller. The connection runs over your home network, through Tailscale (Tailscale Inc., which processes the devices' IP addresses under its own privacy policy) or through a relay you host yourself, which only sees IP addresses, times and amount of traffic. The Android app has no account, ads or telemetry; it uses the camera only to read the QR code and file access only for the features on the phone. Every paired phone can be revoked from the PC;",
       "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
       "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
@@ -1012,6 +1021,15 @@
     [
      "Turns scans into PDFs whose text can be searched and copied. <strong>Preview</strong> says how many pages have no text; <strong>Make checked searchable</strong> creates a new file next to each, ending in “_ocr”. The pages look the same and the originals stay. With <strong>photos too (JPG, PNG, TIFF)</strong>, each photo of a document becomes a PDF.",
      "The text is read by Tesseract on your computer: the documents never go online. It needs Tesseract and, for PDFs, Ghostscript: if they are missing the section installs them. Choose the <strong>Document language</strong>; the first time, its file is downloaded from GitHub."
+    ]
+   ],
+   [
+    "Export",
+    [
+     "The <strong>Export</strong> group saves to your computer, as CSV files that open in any spreadsheet, what you have in music and video services: playlists, favourites, watched items, history. They are read-only copies: nothing changes in the service. They go into the <strong>Backup folder</strong>, one subfolder per account, with the latest copy in “ultimo” and the history in dated zips. Passwords are not saved; tokens and cookies stay encrypted on this computer.",
+     "<strong>Spotify</strong>: it needs your own free Spotify app (the <strong>Spotify tutorial</strong> creates it step by step, only the Client ID is needed). Up to 10 profiles. <strong>Back up now</strong> saves playlists, liked songs and albums, podcasts, audiobooks, followed artists and listening history; <strong>Schedule…</strong> repeats it every day, once a week or every few days. <strong>Import a backup…</strong> puts it back into a profile, even a new account: you can keep what is there or replace it, and before anything is touched you see the count of what gets added and removed.",
+     "<strong>Downloaded files</strong>: merges into CSV the files the services let you download: Netflix history, your Netflix or Spotify data package, YouTube's Google Takeout. Pick the folder or the zip; duplicates are removed. Each tutorial says where to request the file.",
+     "<strong>Services with API</strong>: Jellyfin, Emby and Plex (watched and favourites), Trakt, Tidal and YouTube, through each service's official access and with a tutorial for each. <strong>Other services</strong> gathers the ones without an open official API: Deezer (public profile, no login), YouTube Music (with the browser cookies, which are worth as much as the password) and Tidal Link (with a code, without creating an app). They may stop working and may be against the service's terms: each tutorial states what you risk."
     ]
    ],
    [

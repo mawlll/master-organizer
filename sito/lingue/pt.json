@@ -341,6 +341,14 @@
   "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
  },
  "novita": {
+  "0.23.0": [
+   "Exportar, grupo novo: cópias em CSV do que tem nos serviços de música e vídeo, guardadas no seu computador e só de leitura. Spotify: playlists, favoritos, podcasts, artistas e reproduções de até 10 perfis, à mão ou agendadas, com o histórico; uma cópia pode ser importada para outra conta.",
+   "Serviços com API: Jellyfin, Emby, Plex, Trakt, Tidal e YouTube, cada um com o seu tutorial passo a passo. Ficheiros transferidos: o histórico da Netflix, os pacotes de dados da Netflix e do Spotify e o Google Takeout do YouTube, reunidos em CSV.",
+   "Outros serviços, não oficiais e à sua escolha: Deezer a partir do perfil público, YouTube Music com os cookies do navegador, Tidal com um código. Podem deixar de funcionar; o tutorial de cada um indica os riscos.",
+   "Menu em grupos que se abrem e se fecham. No fim de um trabalho o programa pode emitir um som ou fechar-se, além de suspender ou desligar o computador.",
+   "Programas instalados: uma atualização falhada diz o porquê por palavras, e «Tentar de novo como administrador» repete com um único consentimento as que o pedem. O aviso de versão nova mostra as novidades.",
+   "Aplicação Android 0.2.2: cópia de um perfil do Spotify iniciada a partir do telemóvel, «Eliminar todos os duplicados» e mais tentativas quando o PC não responde logo."
+  ],
   "0.22.0": [
    "Navegadores: os perfis do Chrome, Edge, Brave, Opera, Vivaldi e Firefox com o espaço que ocupam; limpeza só da cache (cookies, palavras-passe e histórico nunca são lidos nem tocados); marcadores exportados para HTML ou para uma cópia cifrada com palavra-passe; lista das extensões.",
    "Sincronizar: pares de pastas mantidas iguais num só sentido, nos modos Cópia e Espelho, com pré-visualização e escolha nos conflitos. Nada é substituído sem volta atrás: as versões antigas e os ficheiros removidos vão para a Reciclagem. O Espelho para se a origem estiver vazia, se fosse remover demasiados ficheiros ou se a Reciclagem não for grande o suficiente.",
@@ -547,6 +555,7 @@
      [
       "aviso de versão nova: a cada arranque o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
+      "grupo Exportar, só se ligar uma conta: o programa fala diretamente com o serviço que escolher (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou o seu servidor Jellyfin ou Emby) para ler os seus dados e guardá-los em CSV no seu computador; com «Importar» do Spotify, também para os escrever na conta que indicar. Os tokens de acesso e os cookies ficam cifrados no seu computador, as palavras-passe não são guardadas e o responsável pelo tratamento não recebe nada. Cada serviço trata o pedido segundo a sua própria política de privacidade. «Outros serviços» usa vias não oficiais, que podem ser contrárias às condições do serviço: o programa avisa antes de ligar;",
       "Remoto e aplicação Android, só se os ativar: o telemóvel controla o programa por um canal cifrado (Noise) emparelhado com um código QR que vale uma única vez; os dados vão do PC para o telemóvel e ficam lá, nada chega ao responsável. A ligação passa pela sua rede de casa, pelo Tailscale (Tailscale Inc., que trata os endereços IP dos dispositivos segundo a sua própria política de privacidade) ou por um retransmissor alojado por si, que só vê endereços IP, horas e quantidade de tráfego. A aplicação Android não tem conta, publicidade nem telemetria; usa a câmara só para ler o código QR e o acesso aos ficheiros só para as funções no telemóvel. Cada telemóvel emparelhado pode ser revogado a partir do PC;",
       "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP;",
       "secção PDF pesquisáveis, à primeira vez que usa um idioma: o ficheiro do idioma transfere-se do GitHub (GitHub, Inc.), que recebe o seu endereço IP. Os documentos leem-se no seu computador e não são enviados para lado nenhum;",
@@ -1012,6 +1021,15 @@
     [
      "Transforma as digitalizações em PDF onde se pode pesquisar e copiar o texto. <strong>Pré-visualização</strong> diz quantas páginas não têm texto; <strong>Tornar pesquisáveis os assinalados</strong> cria ao lado um ficheiro novo que termina em «_ocr». O aspeto das páginas não muda e os originais ficam. Com <strong>também as fotografias (JPG, PNG, TIFF)</strong> cada fotografia de um documento passa a ser um PDF.",
      "O texto é lido pelo Tesseract no seu computador: os documentos não vão para a rede. São precisos o Tesseract e, para os PDF, o Ghostscript: se faltarem, a secção instala-os. Escolha o <strong>Idioma dos documentos</strong>; à primeira vez o seu ficheiro transfere-se do GitHub."
+    ]
+   ],
+   [
+    "Exportar",
+    [
+     "O grupo <strong>Exportar</strong> guarda no computador, em ficheiros CSV que se abrem com qualquer folha de cálculo, o que tem nos serviços de música e vídeo: playlists, favoritos, vistos, histórico. São cópias só de leitura: no serviço nada muda. Vão para a <strong>Pasta das cópias</strong>, uma subpasta por conta, com a última cópia em “ultimo” e o histórico em zip datados. As palavras-passe não são guardadas; os tokens e os cookies ficam cifrados neste computador.",
+     "<strong>Spotify</strong>: é precisa uma aplicação gratuita do Spotify sua (o <strong>Tutorial Spotify</strong> cria-a passo a passo, basta o Client ID). Até 10 perfis. <strong>Copiar agora</strong> guarda playlists, músicas e álbuns favoritos, podcasts, audiolivros, artistas seguidos e reproduções; <strong>Agendar…</strong> repete-a todos os dias, uma vez por semana ou de tantos em tantos dias. <strong>Importar uma cópia…</strong> volta a pô-la num perfil, mesmo numa conta nova: pode manter o que lá está ou substituí-lo, e antes de tocar em alguma coisa vê a contagem do que é acrescentado e do que é retirado.",
+     "<strong>Ficheiros transferidos</strong>: reúne em CSV os ficheiros que os serviços lhe deixam transferir: o histórico da Netflix, o pacote dos seus dados da Netflix ou do Spotify, o Google Takeout do YouTube. Escolha a pasta ou o zip; os duplicados são retirados. Cada tutorial diz onde pedir o ficheiro.",
+     "<strong>Serviços com API</strong>: Jellyfin, Emby e Plex (vistos e favoritos), Trakt, Tidal e YouTube, com o acesso oficial de cada serviço e um tutorial para cada um. <strong>Outros serviços</strong> reúne os que não têm uma API oficial aberta: Deezer (perfil público, sem iniciar sessão), YouTube Music (com os cookies do navegador, que valem tanto como a palavra-passe) e Tidal Link (com um código, sem criar uma aplicação). Podem deixar de funcionar e podem ser contrários às condições do serviço: o tutorial de cada um diz o que arrisca."
     ]
    ],
    [

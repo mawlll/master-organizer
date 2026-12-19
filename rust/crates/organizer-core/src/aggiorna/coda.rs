@@ -251,6 +251,8 @@ pub fn esegui(
         }
         let passo = match esito {
             Ok(0) => Passo::Fatto,
+            // «nessun aggiornamento applicabile»: il programma e' gia' alla versione nuova
+            Ok(c) if c == GIA_AGGIORNATO => Passo::Fatto,
             Ok(c) => Passo::Fallito(c),
             Err(x) if x.kind() == io::ErrorKind::Interrupted => Passo::Fermato,
             Err(x) => Passo::Fallito(x.raw_os_error().unwrap_or(127)),
@@ -260,6 +262,102 @@ pub fn esegui(
         cambiato();
     }
     (!errori.is_empty()).then(|| (ultimo_codice, errori.trim_end().to_string()))
+}
+
+/// winget: «non e' stato trovato alcun aggiornamento applicabile» (0x8A15002B).
+pub const GIA_AGGIORNATO: i32 = 0x8A15_002Bu32.cast_signed();
+
+/// Perche' un aggiornamento non e' riuscito, in parole: (in breve, cosa fare). `None` = codice
+/// che non conosciamo. I codici sono quelli di winget (`winget error <codice>`) e di Windows.
+pub fn motivo(codice: i32) -> Option<(&'static str, &'static str)> {
+    use crate::lingua::segna;
+    let c = codice.cast_unsigned();
+    Some(match c {
+        0x8A15_0019 | 0x8007_3D28 | 0x8007_0005 => (
+            segna("servono i permessi"),
+            segna("Servono i permessi di amministratore: premi «Riprova come amministratore»."),
+        ),
+        0x8A15_0030 => (
+            segna("versione vecchia non tolta"),
+            segna("Non si è riusciti a togliere la versione vecchia. Di solito servono i permessi di amministratore: premi «Riprova come amministratore»."),
+        ),
+        0x8A15_0006 => (
+            segna("installazione interrotta"),
+            segna("Il programma di installazione si è fermato. Di solito il programma è aperto o in uso: chiudilo (anche i terminali che lo usano) e riprova."),
+        ),
+        0x8A15_0101 | 0x8A15_0103 | 0x8A15_0111 => (segna("programma aperto"), segna("Il programma è aperto o in uso: chiudilo e riprova.")),
+        0x8A15_0102 => (segna("altra installazione in corso"), segna("Un'altra installazione è già in corso: aspetta che finisca e riprova.")),
+        0x8A15_0105 => (segna("disco pieno"), segna("Non c'è più spazio sul disco: libera spazio e riprova.")),
+        0x8A15_0008 | 0x8A15_0107 => (segna("scaricamento non riuscito"), segna("Il file non si è scaricato: controlla la connessione e riprova.")),
+        0x8A15_0109 => (segna("riavvia il PC"), segna("L'installazione finisce al prossimo riavvio del computer.")),
+        0x8A15_010A => (segna("riavvia il PC"), segna("Serve riavviare il computer prima di installare: riavvia e riprova.")),
+        0x8A15_010C => (segna("annullato"), segna("L'installazione è stata annullata.")),
+        0x8A15_010F => (segna("bloccato dai criteri"), segna("I criteri di questo computer impediscono l'installazione.")),
+        0x8A15_0011 => (
+            segna("file non integro"),
+            segna("Il file scaricato non è quello dichiarato dal catalogo: non è stato installato. Riprova più tardi."),
+        ),
+        0x8A15_0010 => (segna("non adatto a questo PC"), segna("Nessuna versione di questo programma va bene per questo computer.")),
+        0x8A15_0014 => (segna("non trovato"), segna("Il catalogo non trova più questo programma.")),
+        0x8A15_0056 => (
+            segna("non va da amministratore"),
+            segna("Questo programma non si installa con i permessi di amministratore: riprova dal pulsante «Aggiorna gli spuntati»."),
+        ),
+        _ if caduto(codice) => (
+            segna("winget si è chiuso da solo"),
+            segna("Il programma di Windows che aggiorna (winget) si è chiuso per un suo errore. L'aggiornamento può essere riuscito lo stesso: «Avvia ricerca» lo dice."),
+        ),
+        _ => return None,
+    })
+}
+
+/// Il gestore si e' chiuso per un suo errore (codici NTSTATUS, come la violazione di accesso
+/// 0xC0000005): non dice niente su com'e' andata l'installazione.
+pub fn caduto(codice: i32) -> bool {
+    (0xC000_0000..0xD000_0000).contains(&codice.cast_unsigned())
+}
+
+/// Con i permessi di amministratore puo' andare? (non per «programma aperto», «disco pieno»...)
+pub fn da_riprovare_con_permesso(codice: i32) -> bool {
+    matches!(codice.cast_unsigned(), 0x8A15_0019 | 0x8007_3D28 | 0x8007_0005 | 0x8A15_0030) || (motivo(codice).is_none() && codice != 0)
+}
+
+/// Un id che si puo' scrivere in un comando: lettere, cifre e `. - _ +`.
+pub fn id_sicuro(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 200 && id.chars().all(|c| c.is_ascii_alphanumeric() || ".-_+".contains(c))
+}
+
+/// La risposta finta dei collaudi a [`con_permesso`]: gli id -> le righe «id=codice».
+pub type FintoPermesso = Arc<dyn Fn(&[String]) -> String + Send + Sync>;
+
+/// winget con i permessi di amministratore (Windows chiede il consenso una volta sola), un
+/// programma alla volta, senza finestre. Restituisce il codice di ognuno; vuoto = consenso non dato.
+/// Gli id che non sono [`id_sicuro`] si saltano.
+pub fn con_permesso(ids: &[String]) -> io::Result<HashMap<String, i32>> {
+    let ids: Vec<String> = ids.iter().filter(|i| id_sicuro(i)).cloned().collect();
+    if ids.is_empty() {
+        return Ok(HashMap::new());
+    }
+    let testo = if let Some(finto) = crate::innesto!("aggiorna.permesso", FintoPermesso) {
+        finto(&ids)
+    } else {
+        let elenco: Vec<String> = ids.iter().map(|i| format!("'{i}'")).collect();
+        let dentro = format!(
+            "$r=@(); foreach($i in @({})){{ $LASTEXITCODE=$null; & winget upgrade --id $i --exact --silent --accept-package-agreements              --accept-source-agreements --disable-interactivity | Out-Null; $r+=\"$i=$(if($null -eq $LASTEXITCODE){{127}}else{{$LASTEXITCODE}})\" }}; $r -join ';'",
+            elenco.join(",")
+        );
+        let comando = ["powershell", "-NoProfile", "-NonInteractive", "-Command", &processo::con_permesso("RunAs", &dentro)].map(String::from);
+        // un'ora in tutto: un installatore fermo non blocca la finestra per sempre
+        let opzioni = processo::Opzioni { attesa: Some(std::time::Duration::from_secs(3600)), ..Default::default() };
+        processo::esegui_con(&comando, &opzioni)?.out
+    };
+    Ok(testo
+        .split([';', '\n'])
+        .filter_map(|r| {
+            let (id, codice) = r.trim().trim_start_matches('\u{feff}').rsplit_once('=')?;
+            Some((ids.iter().find(|i| i.as_str() == id)?.clone(), codice.trim().parse().ok()?))
+        })
+        .collect())
 }
 
 /// Quanti programmi risultano aggiornati e quanti ce ne sono in tutto.

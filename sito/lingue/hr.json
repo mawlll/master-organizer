@@ -341,6 +341,14 @@
   "a_avv": "SHA-256 otisak certifikata kojim je APK potpisan je <code class=\"impronta\">{c}</code>. Alatima za Android: <code>apksigner verify --print-certs {f}</code>. Ažuriranja aplikacije uvijek imaju isti certifikat: Android odbija preko nje instalirati APK koji je potpisao netko drugi."
  },
  "novita": {
+  "0.23.0": [
+   "Izvoz, nova grupa: kopije u CSV-u onoga što imate u glazbenim i video uslugama, spremljene na vašem računalu i samo za čitanje. Spotify: popisi za reprodukciju, favoriti, podcasti, izvođači i povijest slušanja za do 10 profila, ručno ili prema planu, s arhivom; kopija se može uvesti u drugi račun.",
+   "Usluge s API-jem: Jellyfin, Emby, Plex, Trakt, Tidal i YouTube, svaka sa svojim vodičem korak po korak. Preuzete datoteke: povijest Netflix, paketi podataka Netflix i Spotify te Google Takeout za YouTube spojeni u CSV.",
+   "Ostale usluge, neslužbene i po vašem izboru: Deezer s javnog profila, YouTube Music s kolačićima preglednika, Tidal s kodom. Mogu prestati raditi; vodič svake od njih navodi rizike.",
+   "Izbornik s grupama koje se otvaraju i zatvaraju. Na kraju posla program može reproducirati zvuk ili se zatvoriti, osim što može staviti računalo u stanje mirovanja ili ga isključiti.",
+   "Instalirani programi: neuspjelo ažuriranje riječima kaže zašto, a „Pokušaj ponovno kao administrator” uz jedan pristanak ponavlja ona koja to traže. Obavijest o novoj verziji prikazuje novosti.",
+   "Aplikacija za Android 0.2.2: kopija Spotify profila pokrenuta s telefona, „Izbriši sve duplikate” i više pokušaja kad PC ne odgovori odmah."
+  ],
   "0.22.0": [
    "Preglednici: profili Chrome, Edge, Brave, Opera, Vivaldi i Firefox s prostorom koji zauzimaju; čišćenje samo predmemorije (kolačići, lozinke i povijest nikad se ne čitaju niti diraju); izvoz oznaka u HTML ili u kopiju šifriranu lozinkom; popis proširenja.",
    "Sinkronizacija: parovi mapa održavani jednakima u jednom smjeru, u načinima Kopiranje i Zrcalo, s pregledom i izborom kod sukoba. Ništa se ne prepisuje bez puta natrag: stare verzije i uklonjene datoteke idu u Koš za smeće. Zrcalo se zaustavlja ako je izvor prazan, ako bi uklonilo previše datoteka ili ako Koš za smeće nije dovoljno velik.",
@@ -547,6 +555,7 @@
      [
       "obavijest o novoj verziji: pri svakom pokretanju program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
       "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
+      "grupa Izvoz, samo ako povežete račun: program komunicira izravno s uslugom koju odaberete (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music ili vaš poslužitelj Jellyfin ili Emby) kako bi pročitao vaše podatke i spremio ih u CSV na vašem računalu; uz „Uvezi” za Spotify i kako bi ih upisao u račun koji navedete. Pristupni tokeni i kolačići ostaju šifrirani na vašem računalu, lozinke se ne spremaju, a voditelj obrade ne prima ništa. Svaka usluga obrađuje zahtjev prema vlastitim pravilima privatnosti. „Ostale usluge” koristi neslužbene putove, koji mogu biti protivni uvjetima usluge: program to kaže prije povezivanja;",
       "Udaljeni pristup i aplikacija za Android, samo ako ih uključite: telefon upravlja programom šifriranim kanalom (Noise) uparenim QR kodom koji vrijedi samo jednom; podaci idu s računala na telefon i ondje ostaju, voditelju obrade ne stiže ništa. Veza ide preko vaše kućne mreže, preko Tailscale (Tailscale Inc., koji obrađuje IP adrese uređaja prema vlastitim pravilima o privatnosti) ili preko posrednika kojeg sami hostate, koji vidi samo IP adrese, vremena i količinu prometa. Aplikacija za Android nema račun, oglase ni telemetriju; kameru koristi samo za čitanje QR koda, a pristup datotekama samo za funkcije na telefonu. Svaki upareni telefon može se opozvati s računala;",
       "odjeljak Mreža, test brzine, kad ga pokreneš: razmjenjuje probne podatke sa speed.cloudflare.com (Cloudflare, Inc.), koji prima tvoju IP adresu;",
       "odjeljak Pretraživi PDF-ovi, prvi put kad koristiš neki jezik: datoteka jezika preuzima se s GitHuba (GitHub, Inc.), koji prima tvoju IP adresu. Dokumenti se čitaju na tvom računalu i nikamo se ne šalju;",
@@ -1012,6 +1021,15 @@
     [
      "Pretvara skenove u PDF-ove u kojima se tekst može tražiti i kopirati. <strong>Pregled</strong> kaže koliko stranica nema teksta; <strong>Učini označene pretraživima</strong> uz svaku stvara novu datoteku s nastavkom „_ocr“. Izgled stranica se ne mijenja, a izvornici ostaju. S opcijom <strong>i fotografije (JPG, PNG, TIFF)</strong> svaka fotografija dokumenta postaje PDF.",
      "Tekst čita Tesseract na tvom računalu: dokumenti ne idu na mrežu. Trebaju Tesseract i, za PDF-ove, Ghostscript: ako nedostaju, odjeljak ih instalira. Odaberi <strong>Jezik dokumenata</strong>; prvi put se njegova datoteka preuzima s GitHuba."
+    ]
+   ],
+   [
+    "Izvoz",
+    [
+     "Grupa <strong>Izvoz</strong> sprema na računalo, u CSV datoteke koje se otvaraju u bilo kojem programu za proračunske tablice, ono što imate u glazbenim i video uslugama: popise za reprodukciju, favorite, pogledano, povijest. To su kopije samo za čitanje: u usluzi se ništa ne mijenja. Spremaju se tamo kamo pokazuje <strong>Mapa kopija</strong>, u jednu podmapu po računu, s posljednjom kopijom u „ultimo” i arhivom u datiranim zip datotekama. Lozinke se ne spremaju; tokeni i kolačići ostaju šifrirani na ovom računalu.",
+     "<strong>Spotify</strong>: potrebna je vaša vlastita besplatna Spotify aplikacija (<strong>Vodič Spotify</strong> stvara je korak po korak, dovoljan je Client ID). Do 10 profila. <strong>Napravi kopiju</strong> sprema popise za reprodukciju, omiljene pjesme i albume, podcaste, audioknjige, izvođače koje pratite i povijest slušanja; <strong>Planiraj…</strong> ponavlja je svaki dan, jednom tjedno ili svakih određeni broj dana. <strong>Uvezi kopiju…</strong> vraća je na profil, čak i na novi račun: možete zadržati ono što je već tamo ili to zamijeniti, a prije nego što se išta dira vidite pregled onoga što se dodaje i što se uklanja.",
+     "<strong>Preuzete datoteke</strong>: spaja u CSV datoteke koje vam usluge omogućuju preuzeti: povijest Netflix, paket vaših podataka iz Netflix ili Spotify, Google Takeout za YouTube. Odaberite mapu ili zip; duplikati se uklanjaju. Svaki vodič kaže gdje zatražiti datoteku.",
+     "<strong>Usluge s API-jem</strong>: Jellyfin, Emby i Plex (pogledano i favoriti), Trakt, Tidal i YouTube, sa službenim pristupom svake usluge i vodičem za svaku. <strong>Ostale usluge</strong> okuplja one bez otvorenog službenog API-ja: Deezer (javni profil, bez prijave), YouTube Music (s kolačićima preglednika, koji vrijede kao lozinka) i Tidal Link (s kodom, bez stvaranja aplikacije). Mogu prestati raditi i mogu biti protivne uvjetima usluge: vodič svake od njih kaže što riskirate."
     ]
    ],
    [

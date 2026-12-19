@@ -341,6 +341,14 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.23.0": [
+   "Export, grup nou: copii în CSV ale lucrurilor pe care le ai în serviciile de muzică și video, salvate pe computerul tău și doar pentru citire. Spotify: playlisturi, favorite, podcasturi, artiști și ascultări pentru până la 10 profiluri, manual sau programate, cu istoric; o copie poate fi importată în alt cont.",
+   "Servicii cu API: Jellyfin, Emby, Plex, Trakt, Tidal și YouTube, fiecare cu ghidul său pas cu pas. Fișiere descărcate: istoricul Netflix, pachetele de date de la Netflix și Spotify și Google Takeout pentru YouTube, reunite în CSV.",
+   "Alte servicii, neoficiale și la alegerea ta: Deezer din profilul public, YouTube Music cu cookie-urile browserului, Tidal cu un cod. Pot înceta să funcționeze; ghidul fiecăruia spune care sunt riscurile.",
+   "Meniu cu grupuri care se deschid și se închid. La sfârșitul unei lucrări programul poate emite un sunet sau se poate închide, pe lângă suspendarea sau oprirea computerului.",
+   "Programe instalate: o actualizare nereușită spune în cuvinte de ce, iar „Reîncearcă ca administrator” le reface cu un singur consimțământ pe cele care îl cer. Anunțul de versiune nouă arată noutățile.",
+   "Aplicația Android 0.2.2: copia unui profil Spotify pornită de pe telefon, „Șterge toate duplicatele” și mai multe încercări când PC-ul nu răspunde imediat."
+  ],
   "0.22.0": [
    "Browsere: profilurile Chrome, Edge, Brave, Opera, Vivaldi și Firefox și cât spațiu ocupă; curățarea doar a cache-ului (cookie-urile, parolele și istoricul nu sunt niciodată citite sau atinse); marcaje exportate în HTML sau într-o copie criptată cu parolă; lista extensiilor.",
    "Sincronizare: perechi de dosare păstrate la fel într-o singură direcție, în modurile Copiere și Oglindă, cu previzualizare și alegere la conflicte. Nimic nu este suprascris fără cale de întoarcere: versiunile vechi și fișierele eliminate ajung în Coșul de reciclare. Oglinda se oprește dacă sursa e goală, dacă ar elimina prea multe fișiere sau dacă Coșul de reciclare nu e destul de mare.",
@@ -547,6 +555,7 @@
      [
       "notificarea unei versiuni noi: la fiecare pornire programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
+      "grupul Export, doar dacă conectezi un cont: programul comunică direct cu serviciul pe care îl alegi (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music sau serverul tău Jellyfin ori Emby) pentru a-ți citi datele și a le salva în CSV pe computerul tău; cu „Importă” de la Spotify, și pentru a le scrie în contul pe care îl indici. Tokenurile de acces și cookie-urile rămân criptate pe computerul tău, parolele nu se salvează, iar operatorul nu primește nimic. Fiecare serviciu prelucrează cererea conform propriei politici de confidențialitate. „Alte servicii” folosește căi neoficiale, care pot încălca condițiile serviciului: programul îți spune asta înainte de conectare;",
       "La distanță și aplicația Android, doar dacă le pornești: telefonul controlează programul pe un canal criptat (Noise) asociat cu un cod QR valabil o singură dată; datele merg de pe PC pe telefon și rămân acolo, la operator nu ajunge nimic. Conexiunea trece prin rețeaua ta de acasă, prin Tailscale (Tailscale Inc., care prelucrează adresele IP ale dispozitivelor conform propriei politici de confidențialitate) sau printr-un releu găzduit chiar de tine, care vede doar adrese IP, ore și cantitatea de trafic. Aplicația Android nu are cont, reclame sau telemetrie; folosește camera doar pentru a citi codul QR și accesul la fișiere doar pentru funcțiile de pe telefon. Orice telefon asociat poate fi revocat de pe PC;",
       "secțiunea Rețea, test de viteză, când îl pornești: schimbă date de test cu speed.cloudflare.com (Cloudflare, Inc.), care primește adresa ta IP;",
       "secțiunea PDF-uri căutabile, prima dată când folosești o limbă: fișierul limbii se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP. Documentele se citesc pe computerul tău și nu sunt trimise nicăieri;",
@@ -1012,6 +1021,15 @@
     [
      "Transformă scanările în PDF-uri în care textul poate fi căutat și copiat. <strong>Previzualizare</strong> spune câte pagini nu au text; <strong>Fă căutabile cele bifate</strong> creează alături un fișier nou care se termină cu «_ocr». Aspectul paginilor nu se schimbă, iar originalele rămân. Cu <strong>și fotografiile (JPG, PNG, TIFF)</strong>, fiecare fotografie a unui document devine un PDF.",
      "Textul îl citește Tesseract pe computerul tău: documentele nu merg pe internet. Sunt necesare Tesseract și, pentru PDF-uri, Ghostscript: dacă lipsesc, secțiunea le instalează. Alege <strong>Limba documentelor</strong>; prima dată fișierul ei se descarcă de pe GitHub."
+    ]
+   ],
+   [
+    "Export",
+    [
+     "Grupul <strong>Export</strong> salvează pe computer, în fișiere CSV care se deschid cu orice program de calcul tabelar, ce ai în serviciile de muzică și video: playlisturi, favorite, vizionate, istoric. Sunt copii doar pentru citire: în serviciu nu se schimbă nimic. Ajung în <strong>Dosarul copiilor</strong>, câte un subdosar pentru fiecare cont, cu ultima copie în „ultimo” și istoricul în arhive zip datate. Parolele nu se salvează; tokenurile și cookie-urile rămân criptate pe acest computer.",
+     "<strong>Spotify</strong>: ai nevoie de o aplicație Spotify gratuită a ta (<strong>Ghid Spotify</strong> o creează pas cu pas, e de ajuns Client ID-ul). Până la 10 profiluri. <strong>Fă copia acum</strong> salvează playlisturi, piese și albume favorite, podcasturi, cărți audio, artiști urmăriți și ascultări; <strong>Programează…</strong> o reface în fiecare zi, o dată pe săptămână sau la un anumit număr de zile. <strong>Importă o copie…</strong> o pune înapoi într-un profil, chiar și într-un cont nou: poți păstra ce există sau îl poți înlocui, iar înainte de a atinge ceva vezi numărătoarea a ce se adaugă și ce se elimină.",
+     "<strong>Fișiere descărcate</strong>: reunește în CSV fișierele pe care serviciile te lasă să le descarci: istoricul Netflix, pachetul cu datele tale de la Netflix sau Spotify, Google Takeout pentru YouTube. Alege dosarul sau arhiva zip; duplicatele sunt eliminate. Fiecare ghid spune de unde se cere fișierul.",
+     "<strong>Servicii cu API</strong>: Jellyfin, Emby și Plex (vizionate și favorite), Trakt, Tidal și YouTube, prin accesul oficial al fiecărui serviciu și cu un ghid pentru fiecare. <strong>Alte servicii</strong> le adună pe cele fără un API oficial deschis: Deezer (profil public, fără autentificare), YouTube Music (cu cookie-urile browserului, care valorează cât parola) și Tidal Link (cu un cod, fără a crea o aplicație). Pot înceta să funcționeze și pot încălca condițiile serviciului: ghidul fiecăruia spune ce riști."
     ]
    ],
    [

@@ -341,6 +341,14 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.23.0": [
+   "Eksport, uus rühm: CSV-koopiad sellest, mis sul muusika- ja videoteenustes on, salvestatud sinu arvutisse ja ainult lugemiseks. Spotify: kuni 10 profiili esitusloendid, lemmikud, taskuhäälingud, esitajad ja kuulamisajalugu, käsitsi või ajastatult, koos ajalooga; koopia saab importida teisele kontole.",
+   "API-ga teenused: Jellyfin, Emby, Plex, Trakt, Tidal ja YouTube, igaühel oma samm-sammuline juhend. Allalaaditud failid: Netflixi vaatamisajalugu, Netflixi ja Spotify andmepaketid ning YouTube'i Google Takeout CSV-ks ühendatuna.",
+   "Muud teenused, mitteametlikud ja sinu valikul: Deezer avalikust profiilist, YouTube Music brauseri küpsistega, Tidal koodiga. Need võivad töötamast lakata; iga teenuse juhend ütleb riskid.",
+   "Menüü rühmad avanevad ja sulguvad. Töö lõppedes saab programm anda helisignaali või sulguda, lisaks arvuti unerežiimi panemisele või väljalülitamisele.",
+   "Paigaldatud programmid: ebaõnnestunud uuendus ütleb põhjuse sõnadega ja „Proovi uuesti administraatorina“ teeb ühe nõusolekuga uuesti need, mis seda nõuavad. Uue versiooni teade näitab uuendusi.",
+   "Androidi rakendus 0.2.2: Spotify profiili koopia käivitamine telefonist, „Kustuta kõik duplikaadid“ ja rohkem katseid, kui PC kohe ei vasta."
+  ],
   "0.22.0": [
    "Brauser: Chrome'i, Edge'i, Brave'i, Opera, Vivaldi ja Firefoxi profiilid ning kui palju ruumi need võtavad; ainult vahemälu puhastamine (küpsiseid, paroole ja ajalugu ei loeta ega puudutata kunagi); järjehoidjate eksport HTML-faili või parooliga krüpteeritud koopiasse; laiendite loend.",
    "Sünkroonimine: kaustapaarid, mida hoitakse ühes suunas ühesugusena, režiimides Kopeeri ja Peegel, eelvaate ja valikuga konfliktide korral. Midagi ei kirjutata üle ilma tagasiteeta: vanad versioonid ja eemaldatud failid lähevad Prügikasti. Peegel peatub, kui allikas on tühi, kui see eemaldaks liiga palju faile või kui Prügikast pole piisavalt suur.",
@@ -547,6 +555,7 @@
      [
       "teade uuest versioonist: igal käivitamisel loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
+      "rühm Eksport, ainult siis, kui ühendad konto: programm suhtleb otse sinu valitud teenusega (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music või sinu enda Jellyfini või Emby server), et lugeda sinu andmeid ja salvestada need CSV-na sinu arvutisse; Spotify käsuga „Impordi“ ka selleks, et kirjutada need sinu näidatud kontole. Juurdepääsutokenid ja küpsised jäävad krüpteeritult sinu arvutisse, paroole ei salvestata ja vastutav töötleja ei saa midagi. Iga teenus töötleb päringut oma privaatsusteate järgi. „Muud teenused“ kasutab mitteametlikke teid, mis võivad olla teenuse tingimustega vastuolus: programm ütleb seda enne ühendamist;",
       "Kaugjuhtimine ja Androidi rakendus, ainult kui need sisse lülitad: telefon juhib programmi krüpteeritud kanalis (Noise), mis seotakse ainult üks kord kehtiva QR-koodiga; andmed liiguvad arvutist telefoni ja jäävad sinna, vastutavale töötlejale ei jõua midagi. Ühendus käib sinu koduvõrgu kaudu, Tailscale'i kaudu (Tailscale Inc., mis töötleb seadmete IP-aadresse oma privaatsuspoliitika järgi) või ise majutatud releeserveri kaudu, mis näeb ainult IP-aadresse, kellaaegu ja liikluse mahtu. Androidi rakendusel pole kontot, reklaame ega telemeetriat; see kasutab kaamerat ainult QR-koodi lugemiseks ja failidele juurdepääsu ainult telefonis olevate funktsioonide jaoks. Iga seotud telefoni saab arvutist tühistada;",
       "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
@@ -1012,6 +1021,15 @@
     [
      "Muudab skaneeringud PDF-ideks, milles saab teksti otsida ja kopeerida. <strong>Eelvaade</strong> ütleb, mitmel leheküljel pole teksti; <strong>Tee märgitud otsitavaks</strong> loob kõrvale uue faili, mis lõpeb «_ocr». Lehtede välimus ei muutu ja originaalid jäävad. Valikuga <strong>ka fotod (JPG, PNG, TIFF)</strong> saab iga dokumendifotost PDF.",
      "Teksti loeb Tesseract sinu arvutis: dokumendid ei lähe internetti. Vaja on Tesseracti ja PDF-ide jaoks Ghostscripti: kui need puuduvad, paigaldab jaotis need. Vali <strong>Dokumentide keel</strong>; esimesel korral laaditakse selle fail alla GitHubist."
+    ]
+   ],
+   [
+    "Eksport",
+    [
+     "Rühm <strong>Eksport</strong> salvestab arvutisse CSV-failidena, mis avanevad igas tabelarvutusprogrammis, selle, mis sul muusika- ja videoteenustes on: esitusloendid, lemmikud, vaadatu, ajaloo. Need on ainult lugemiseks mõeldud koopiad: teenuses ei muutu midagi. Need lähevad kausta <strong>Koopiate kaust</strong>, iga konto jaoks oma alamkaust, viimane koopia kaustas „ultimo“ ja ajalugu kuupäevaga zip-failides. Paroole ei salvestata; tokenid ja küpsised jäävad krüpteeritult sellesse arvutisse.",
+     "<strong>Spotify</strong>: vaja on sinu enda tasuta Spotify rakendust (<strong>Juhend Spotify</strong> loob selle samm-sammult, piisab Client ID-st). Kuni 10 profiili. <strong>Tee koopia kohe</strong> salvestab esitusloendid, lemmiklood ja -albumid, taskuhäälingud, audioraamatud, jälgitavad esitajad ja kuulamisajaloo; <strong>Ajasta…</strong> teeb seda uuesti iga päev, kord nädalas või iga paari päeva tagant. <strong>Impordi koopia…</strong> paneb selle tagasi profiilile, ka uuele kontole: saad olemasoleva alles jätta või asendada, ja enne kui midagi puudutatakse, näed kokkuvõtet sellest, mis lisatakse ja mis eemaldatakse.",
+     "<strong>Allalaaditud failid</strong>: ühendab CSV-ks failid, mida teenused lasevad sul alla laadida: Netflixi vaatamisajalugu, sinu Netflixi või Spotify andmepakett, YouTube'i Google Takeout. Vali kaust või zip; duplikaadid eemaldatakse. Iga juhend ütleb, kust faili küsida.",
+     "<strong>API-ga teenused</strong>: Jellyfin, Emby ja Plex (vaadatu ja lemmikud), Trakt, Tidal ja YouTube, iga teenuse ametliku juurdepääsuga ja igaühe jaoks oma juhendiga. <strong>Muud teenused</strong> koondab need, millel pole avatud ametlikku API-t: Deezer (avalik profiil, sisselogimiseta), YouTube Music (brauseri küpsistega, mis on sama väärt kui parool) ja Tidal Link (koodiga, rakendust loomata). Need võivad töötamast lakata ja olla teenuse tingimustega vastuolus: iga teenuse juhend ütleb, millega riskid."
     ]
    ],
    [

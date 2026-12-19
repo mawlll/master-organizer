@@ -14,6 +14,7 @@ pub mod nuvola;
 pub mod processo;
 pub mod notifica;
 pub mod energia;
+pub mod suono;
 #[cfg(any(test, feature = "prova"))]
 pub mod prova;
 
@@ -134,6 +135,10 @@ pub mod browser;
 pub mod sincronizza;
 #[cfg(feature = "backup")]
 pub mod backup;
+#[cfg(feature = "spotify")]
+pub mod spotify;
+#[cfg(feature = "servizi")]
+pub mod servizi;
 #[cfg(feature = "filigrana")]
 pub mod filigrana;
 #[cfg(feature = "musica")]

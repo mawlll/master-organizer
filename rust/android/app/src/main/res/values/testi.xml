@@ -47,6 +47,9 @@
     <string name="usa_questa">Usa questa cartella</string>
     <string name="invia_domanda">Mandare %1$s a %2$s?</string>
     <string name="invia">Invia</string>
+    <string name="elimina_tutti_doppi">Elimina tutti i doppioni</string>
+    <string name="doppi_tutti_domanda">Mandare nel Cestino %1$d file, tenendone uno per ogni gruppo di doppioni? Dal Cestino si possono rimettere.</string>
+    <string name="doppi_tutti_fatto">%1$d file nel Cestino.</string>
     <string name="fatto">Fatto.</string>
     <string name="cartelle_file">Cartelle e file</string>
     <string name="cartelle_file_sotto">Sfoglia, scarica e invia file, spazio e doppioni</string>
@@ -148,4 +151,10 @@
     <string name="giorni_fa">ultima versione %1$d giorni fa</string>
     <string name="backup_domanda">Fare adesso una versione nuova di «%1$s» sul PC?</string>
     <string name="backup_nota">La pianificazione si accende e si spegne in Automazioni. Ripristino e modifiche solo dal PC.</string>
+    <string name="spotify">Spotify</string>
+    <string name="spotify_sotto">Copie dei profili Spotify del PC, e una copia subito</string>
+    <string name="nessun_profilo_spotify">Nessun profilo Spotify collegato sul PC.</string>
+    <string name="copia_ora">Copia adesso</string>
+    <string name="spotify_domanda">Fare adesso la copia di «%1$s» sul PC?</string>
+    <string name="spotify_nota">Collegare un profilo, pianificare e importare si fanno solo dal PC. Il login di Spotify resta sul PC.</string>
 </resources>

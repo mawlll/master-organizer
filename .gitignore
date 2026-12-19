@@ -31,3 +31,6 @@ rust/android/app/build/
 rust/android/.gradle/
 rust/android/app/src/main/jniLibs/
 rust/android/uscita/
+rust/android/build/
+rust/lingue/_chiavi.json
+sito/lingue/_nuovo_*.json

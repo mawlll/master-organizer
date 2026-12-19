@@ -426,6 +426,24 @@ impl Gestore for GestoreBase {
                     rispondi(f, &non_disponibile())
                 }
             }
+            Richiesta::Spotify => {
+                #[cfg(feature = "spotify")]
+                return rispondi(f, &profili_spotify());
+                #[cfg(not(feature = "spotify"))]
+                rispondi(f, &non_disponibile())
+            }
+            Richiesta::AvviaSpotify { profilo } => {
+                #[cfg(feature = "spotify")]
+                return match crate::spotify::per_impronta(&profilo) {
+                    Some(p) => avviato(f, lavori::avvia_spotify(p)),
+                    None => rispondi(f, &non_trovato()),
+                };
+                #[cfg(not(feature = "spotify"))]
+                {
+                    let _ = profilo;
+                    rispondi(f, &non_disponibile())
+                }
+            }
             Richiesta::AccendiAutomazione { id, accesa } => {
                 #[cfg(feature = "pianifica")]
                 return rispondi(f, &accendi_automazione(&id, accesa));
@@ -581,6 +599,7 @@ fn automazioni() -> Risposta {
                 Some(Azione::Sposta { .. }) => "sposta",
                 Some(Azione::Elimina) => "elimina",
                 Some(Azione::Backup { .. }) => "backup",
+                Some(Azione::Spotify { .. }) => "spotify",
             };
             // al telefono niente percorsi completi: dei pezzi che lo sono resta l'ultimo nome
             let mut percorsi = radici.clone();
@@ -739,6 +758,30 @@ fn riassunto_confronto(p: &crate::sincronizza::Piano) -> Risposta {
     esempi.truncate(quante(peso(&Risposta::Confronto(r.clone())), &esempi));
     r.esempi = esempi;
     Risposta::Confronto(r)
+}
+
+/// I profili Spotify collegati: id corto, nome e stato in una riga (niente percorsi, niente token).
+#[cfg(feature = "spotify")]
+fn profili_spotify() -> Risposta {
+    use super::protocollo::ProfiloSpotify;
+    let a = crate::spotify::carica().unwrap_or_default();
+    let mut profili: Vec<ProfiloSpotify> = a
+        .profili
+        .iter()
+        .take(PAGINA as usize)
+        .map(|p| {
+            let (stato, guarda) = crate::spotify::stato_profilo(p);
+            ProfiloSpotify {
+                id: crate::spotify::impronta(&p.id),
+                nome: p.nome.chars().take(200).collect(),
+                stato: lavori::senza_percorsi(&stato, &[a.cartella_copie()]),
+                guarda,
+                ore: crate::spotify::ore_dall_ultima(p).and_then(|h| u64::try_from(h).ok()),
+            }
+        })
+        .collect();
+    profili.truncate(quante(peso(&Risposta::Spotify { profili: Vec::new() }), &profili));
+    Risposta::Spotify { profili }
 }
 
 /// I backup salvati con il semaforo: niente percorsi, niente spazio misurato (sarebbe lento).

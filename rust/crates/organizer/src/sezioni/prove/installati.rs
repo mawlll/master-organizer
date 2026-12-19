@@ -154,6 +154,54 @@ fn winget_elenco_filtro_e_aggiornamenti_in_un_clic() {
     assert!(nere.is_empty(), "nessuna finestra nera: {nere:?}");
 }
 
+/// Un aggiornamento non riuscito dice il perche'; chi chiede i permessi si riprova da
+/// amministratore; winget caduto a installazione fatta risulta «Fatto» dopo la rilettura.
+#[test]
+fn winget_non_riuscito_spiegato_e_riprovato_con_permesso() {
+    use organizer_core::aggiorna::coda;
+    let p = Prova::nuova();
+    let _nere = console(&p);
+    let _ = comandi(&p, winget_finto);
+    let mut h = apri(Some("winget"));
+    // Git: servono i permessi; 7-Zip: winget cade, ma l'elenco riletto lo propone ancora
+    let finto: coda::Finto = Arc::new(|cmd, _| Ok(if cmd[3] == "Git.Git" { 0x8007_3D28u32.cast_signed() } else { 0xC000_0005u32.cast_signed() }));
+    p.innesta("aggiorna.coda", finto);
+    premi(&mut h, &t("Aggiorna tutto"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    assert!(banco::stato(&mut h).contains(&tf("{0} non riusciti: il perché è nella colonna «disponibile».", &[&2])), "{}", banco::stato(&mut h));
+    assert_eq!(banco::sezione::<Installati>(&mut h).da_riprovare(), ["Git.Git"], "solo chi chiede i permessi");
+    let chiesti: Arc<Mutex<Vec<String>>> = Arc::default();
+    let c = chiesti.clone();
+    let permesso: coda::FintoPermesso = Arc::new(move |ids| {
+        c.lock().unwrap().extend(ids.iter().cloned());
+        "Git.Git=0".to_string()
+    });
+    p.innesta("aggiorna.permesso", permesso);
+    premi(&mut h, &tf("Riprova come amministratore ({0})", &[&1]));
+    assert!(banco::messaggio(&mut h).unwrap().contains("Git"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    assert_eq!(*chiesti.lock().unwrap(), ["Git.Git"]);
+    let s = banco::sezione::<Installati>(&mut h);
+    let passo = |s: &Installati, id: &str| s.stati.lock().unwrap().get(id).copied();
+    assert_eq!(passo(s, "Git.Git"), Some(Passo::Fatto));
+    assert!(matches!(passo(s, "7zip.7zip"), Some(Passo::Fallito(_))), "ancora da aggiornare: resta non riuscito");
+    assert!(s.da_riprovare().is_empty());
+    // consenso non dato: resta tutto com'era, con l'avviso
+    s.stati.lock().unwrap().insert("Git.Git".into(), Passo::Fallito(0x8007_3D28u32.cast_signed()));
+    let niente: coda::FintoPermesso = Arc::new(|_| String::new());
+    p.innesta("aggiorna.permesso", niente);
+    h.run_ok();
+    premi(&mut h, &tf("Riprova come amministratore ({0})", &[&1]));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    assert_eq!(banco::messaggio(&mut h).unwrap(), t("Permesso di amministratore non dato: niente aggiornato."));
+    banco::ok(&mut h);
+}
+
 fn apt_finto(c: &[String]) -> (i32, String) {
     match c.first().map(String::as_str) {
         Some("apt-mark") => (0, "vlc\ngit\n".into()),

@@ -177,3 +177,37 @@ fn indirizzo_di_prova_solo_su_questo_computer() {
     }
     assert!(indirizzo_locale("http://localhost:6090"));
 }
+
+#[test]
+fn novita_lette_pulite_e_tagliate() {
+    let lunga = "a".repeat(NOVITA_CARATTERI + 50);
+    let dati = json!({
+        "versione": "1.2.3",
+        "novita": {
+            "it": {"voci": ["Prima\n✅ tutto a posto", "Seconda\u{202e}rovescia", lunga, "Quarta", 7], "totale": 12},
+            "en": {"voci": ["  ", 5], "totale": 2},
+            "fr": {"voci": ["Non letta"], "totale": 1}
+        }
+    });
+    let r = leggi_risposta(dati.to_string().as_bytes()).unwrap();
+    let it = &r.novita["it"];
+    // a-capo e caratteri di direzione diventano spazi: nessuna riga inventata nell'avviso
+    assert_eq!(it.voci[0], "Prima ✅ tutto a posto");
+    assert_eq!(it.voci[1], "Seconda rovescia");
+    assert_eq!(it.voci[2].chars().count(), NOVITA_CARATTERI);
+    assert!(it.voci[2].ends_with('…'));
+    assert_eq!((it.voci.len(), it.totale), (NOVITA_VOCI, 12));
+    // senza voci vere la lingua non c'e'; le lingue diverse da it/en si scartano
+    assert_eq!(r.novita.keys().collect::<Vec<_>>(), ["it"]);
+    assert_eq!(r.novita_per("de").unwrap(), it, "manca l'inglese: si ripiega sull'italiano");
+    // totale piu' piccolo delle voci o assurdo: mai meno delle voci, mai oltre 999
+    let r = leggi_risposta(json!({"versione": "1.2.3", "novita": {"en": {"voci": ["A", "B"], "totale": 1}}}).to_string().as_bytes()).unwrap();
+    assert_eq!(r.novita["en"].totale, 2);
+    let r = leggi_risposta(json!({"versione": "1.2.3", "novita": {"en": {"voci": ["A"], "totale": 1u64 << 40}}}).to_string().as_bytes()).unwrap();
+    assert_eq!(r.novita["en"].totale, 999);
+    // forma sbagliata: niente novita', la versione resta buona
+    let r = leggi_risposta(json!({"versione": "1.2.3", "novita": "testo"}).to_string().as_bytes()).unwrap();
+    assert!(r.novita.is_empty());
+    assert_eq!(pagina_versione("1.2.3").unwrap(), "https://github.com/mawlll/master-organizer/releases/tag/v1.2.3");
+    assert_eq!(pagina_versione("1.2.3/../x"), None);
+}

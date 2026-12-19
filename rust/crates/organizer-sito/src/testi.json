@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-14",
+ "aggiornato_iso": "2026-12-20",
  "mesi": {
   "it": [
    "gennaio",
@@ -33,6 +33,26 @@
   ]
  },
  "versioni": [
+  {
+   "versione": "0.23.0",
+   "data": "2026-12-20",
+   "it": [
+    "Export, gruppo nuovo: copie in CSV di quello che hai nei servizi di musica e video, salvate sul tuo computer e in sola lettura. Spotify: playlist, preferiti, podcast, artisti e ascolti di fino a 10 profili, a mano o pianificate, con lo storico; una copia si può importare su un altro account.",
+    "Servizi con API: Jellyfin, Emby, Plex, Trakt, Tidal e YouTube, ognuno col suo tutorial passo passo. File scaricati: cronologia di Netflix, pacchetti dei dati di Netflix e Spotify e Google Takeout di YouTube uniti in CSV.",
+    "Altri servizi, non ufficiali e a tua scelta: Deezer dal profilo pubblico, YouTube Music coi cookie del browser, Tidal con un codice. Possono smettere di funzionare; il tutorial di ognuno dice i rischi.",
+    "Menu a gruppi che si aprono e si chiudono. Alla fine di un lavoro il programma può emettere un suono o chiudersi, oltre a sospendere o spegnere il computer.",
+    "Programmi installati: un aggiornamento non riuscito dice il perché in parole, e «Riprova come amministratore» rifà con un solo consenso quelli che lo chiedono. L'avviso di versione nuova mostra le novità.",
+    "App Android 0.2.2: copia di un profilo Spotify avviata dal telefono, «Elimina tutti i doppioni» e più tentativi quando il PC non risponde subito."
+   ],
+   "en": [
+    "Export, a new group: CSV copies of what you have in music and video services, saved on your computer and read-only. Spotify: playlists, favourites, podcasts, artists and listening history of up to 10 profiles, by hand or scheduled, with history; a copy can be imported into another account.",
+    "Services with API: Jellyfin, Emby, Plex, Trakt, Tidal and YouTube, each with its own step-by-step tutorial. Downloaded files: Netflix history, the Netflix and Spotify data packages and YouTube's Google Takeout merged into CSV.",
+    "Other services, unofficial and your choice: Deezer from the public profile, YouTube Music with the browser cookies, Tidal with a code. They may stop working; each tutorial states the risks.",
+    "Menu groups that open and close. When a job ends the program can play a sound or close itself, besides suspending or shutting down the computer.",
+    "Installed apps: a failed update says why in plain words, and “Retry as administrator” redoes the ones that need it with a single consent. The new-version notice shows what is new.",
+    "Android app 0.2.2: a Spotify profile copy started from the phone, “Delete all duplicates” and more retries when the PC does not answer right away."
+   ]
+  },
   {
    "versione": "0.22.0",
    "data": "2026-12-17",
@@ -845,6 +865,7 @@
        [
         "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
         "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
+        "gruppo Export, solo se colleghi un account: il programma parla direttamente con il servizio che scegli (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, oppure il tuo server Jellyfin o Emby) per leggere i tuoi dati e salvarli in CSV sul tuo computer; con «Importa» di Spotify, anche per scriverli nell'account che indichi. Token di accesso e cookie restano cifrati sul tuo computer, le password non si salvano e il titolare non riceve niente. Ogni servizio tratta la richiesta secondo la propria informativa. «Altri servizi» usa strade non ufficiali, che possono essere contro le condizioni del servizio: te lo dice prima di collegare;",
         "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
         "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
         "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
@@ -1310,6 +1331,15 @@
       [
        "Trasforma le scansioni in PDF in cui si può cercare e copiare il testo. <strong>Anteprima</strong> dice quante pagine non hanno testo; <strong>Rendi ricercabili gli spuntati</strong> crea accanto un file nuovo che finisce con «_ocr». L'aspetto delle pagine non cambia e gli originali restano. Con <strong>anche le foto (JPG, PNG, TIFF)</strong> ogni foto di un documento diventa un PDF.",
        "Il testo lo legge Tesseract sul tuo computer: i documenti non vanno in rete. Servono Tesseract e, per i PDF, Ghostscript: se mancano la sezione li installa. Scegli la <strong>Lingua dei documenti</strong>; la prima volta il suo file si scarica da GitHub."
+      ]
+     ],
+     [
+      "Export",
+      [
+       "Il gruppo <strong>Export</strong> salva sul computer, in file CSV che si aprono con qualunque foglio di calcolo, quello che hai nei servizi di musica e video: playlist, preferiti, visti, cronologia. Sono copie in sola lettura: nel servizio non cambia niente. Vanno nella <strong>Cartella delle copie</strong>, una sottocartella per account, con l'ultima copia in «ultimo» e lo storico in zip datati. Le password non si salvano; token e cookie restano cifrati su questo computer.",
+       "<strong>Spotify</strong>: serve una tua app gratuita di Spotify (il <strong>Tutorial Spotify</strong> la crea passo passo, basta il Client ID). Fino a 10 profili. <strong>Copia adesso</strong> salva playlist, brani e album preferiti, podcast, audiolibri, artisti seguiti e ascolti; <strong>Pianifica…</strong> la rifà ogni giorno, una volta a settimana o ogni tot giorni. <strong>Importa una copia…</strong> la rimette su un profilo, anche un account nuovo: puoi mantenere quello che c'è o sostituirlo, e prima di toccare qualcosa vedi il conto di cosa si aggiunge e cosa si toglie.",
+       "<strong>File scaricati</strong>: unisce in CSV i file che i servizi ti fanno scaricare: la cronologia di Netflix, il pacchetto dei tuoi dati di Netflix o di Spotify, Google Takeout di YouTube. Scegli la cartella o lo zip; i doppioni si tolgono. Ogni tutorial dice dove chiedere il file.",
+       "<strong>Servizi con API</strong>: Jellyfin, Emby e Plex (visti e preferiti), Trakt, Tidal e YouTube, con l'accesso ufficiale di ogni servizio e un tutorial per ognuno. <strong>Altri servizi</strong> raccoglie quelli senza un'API ufficiale aperta: Deezer (profilo pubblico, senza login), YouTube Music (coi cookie del browser, che valgono come la password) e Tidal Link (con un codice, senza creare un'app). Possono smettere di funzionare e possono essere contro le condizioni del servizio: il tutorial di ognuno dice cosa rischi."
       ]
      ],
      [
@@ -1927,6 +1957,7 @@
        [
         "new-version notice: every time it starts the program reads a small file from this site (<code>versione.json</code>) to learn whether a newer version is out. It sends no data and no identifiers: the site only receives the IP address and the program's version number, as for any visit, under the terms written above. It can be turned off in the program's Settings; it downloads and installs the new version only if you answer “Yes”, from the same site, and only if the digital signature matches;",
         "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
+        "Export group, only if you link an account: the program talks directly to the service you choose (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, or your own Jellyfin or Emby server) to read your data and save it as CSV on your computer; with Spotify's “Import”, also to write it into the account you pick. Access tokens and cookies stay encrypted on your computer, passwords are not saved and the controller receives nothing. Each service handles the request under its own privacy policy. “Other services” uses unofficial routes, which may be against the service's terms: it tells you before linking;",
         "Remote and Android app, only if you turn them on: the phone controls the program over an encrypted channel (Noise) paired with a QR code that works once; data goes from the PC to the phone and stays there, nothing reaches the controller. The connection runs over your home network, through Tailscale (Tailscale Inc., which processes the devices' IP addresses under its own privacy policy) or through a relay you host yourself, which only sees IP addresses, times and amount of traffic. The Android app has no account, ads or telemetry; it uses the camera only to read the QR code and file access only for the features on the phone. Every paired phone can be revoked from the PC;",
         "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
         "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
@@ -2392,6 +2423,15 @@
       [
        "Turns scans into PDFs whose text can be searched and copied. <strong>Preview</strong> says how many pages have no text; <strong>Make checked searchable</strong> creates a new file next to each, ending in “_ocr”. The pages look the same and the originals stay. With <strong>photos too (JPG, PNG, TIFF)</strong>, each photo of a document becomes a PDF.",
        "The text is read by Tesseract on your computer: the documents never go online. It needs Tesseract and, for PDFs, Ghostscript: if they are missing the section installs them. Choose the <strong>Document language</strong>; the first time, its file is downloaded from GitHub."
+      ]
+     ],
+     [
+      "Export",
+      [
+       "The <strong>Export</strong> group saves to your computer, as CSV files that open in any spreadsheet, what you have in music and video services: playlists, favourites, watched items, history. They are read-only copies: nothing changes in the service. They go into the <strong>Backup folder</strong>, one subfolder per account, with the latest copy in “ultimo” and the history in dated zips. Passwords are not saved; tokens and cookies stay encrypted on this computer.",
+       "<strong>Spotify</strong>: it needs your own free Spotify app (the <strong>Spotify tutorial</strong> creates it step by step, only the Client ID is needed). Up to 10 profiles. <strong>Back up now</strong> saves playlists, liked songs and albums, podcasts, audiobooks, followed artists and listening history; <strong>Schedule…</strong> repeats it every day, once a week or every few days. <strong>Import a backup…</strong> puts it back into a profile, even a new account: you can keep what is there or replace it, and before anything is touched you see the count of what gets added and removed.",
+       "<strong>Downloaded files</strong>: merges into CSV the files the services let you download: Netflix history, your Netflix or Spotify data package, YouTube's Google Takeout. Pick the folder or the zip; duplicates are removed. Each tutorial says where to request the file.",
+       "<strong>Services with API</strong>: Jellyfin, Emby and Plex (watched and favourites), Trakt, Tidal and YouTube, through each service's official access and with a tutorial for each. <strong>Other services</strong> gathers the ones without an open official API: Deezer (public profile, no login), YouTube Music (with the browser cookies, which are worth as much as the password) and Tidal Link (with a code, without creating an app). They may stop working and may be against the service's terms: each tutorial states what you risk."
       ]
      ],
      [

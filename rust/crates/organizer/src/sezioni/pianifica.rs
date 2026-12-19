@@ -82,6 +82,7 @@ fn regola(azione: &Azione, ora: &str, dove: &str) -> String {
             "Ogni giorno alle {0} parte da solo il backup {1}: una versione nuova nella destinazione, quelle in più vanno nel Cestino. Confermi?",
             &[&ora, id],
         ),
+        Azione::Spotify { .. } => tf("Ogni giorno alle {0} si controlla se tocca la copia Spotify. Confermi?", &[&ora]),
     }
 }
 
@@ -96,10 +97,12 @@ impl Pianifica {
                 Some(Azione::Sposta { .. }) => 2,
                 Some(Azione::Elimina) => 3,
                 Some(Azione::Backup { .. }) => AZIONI.len(),
+                Some(Azione::Spotify { .. }) => AZIONI.len() + 1,
             };
             let azione = match AZIONI.get(quale) {
                 Some(a) => t(a),
-                None => t("Backup"),
+                None if quale == AZIONI.len() => t("Backup"),
+                None => t("Spotify"),
             };
             // spenta dal telefono (Remoto): resta in elenco, il sistema non la lancia
             let ora = if j.spenta { tf("{0} (spenta)", &[&j.ora]) } else { j.ora.clone() };

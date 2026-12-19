@@ -103,6 +103,10 @@ pub enum Richiesta {
     Backup,
     /// Fa subito una versione nuova di un backup salvato: un lavoro.
     AvviaBackup { processo: String },
+    /// I profili Spotify collegati sul PC, con lo stato in una riga.
+    Spotify,
+    /// Fa subito la copia di un profilo Spotify (`profilo` = l'id corto del PC): un lavoro.
+    AvviaSpotify { profilo: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -138,6 +142,7 @@ pub enum Risposta {
     Sincronizzazioni { coppie: Vec<CoppiaSincronizza> },
     Confronto(RiassuntoConfronto),
     Backup { processi: Vec<ProcessoBackup> },
+    Spotify { profili: Vec<ProfiloSpotify> },
     /// `codice` e' per il programma del telefono (non si traduce); `messaggio` e' per chi legge.
     Errore { codice: String, messaggio: String },
 }
@@ -409,6 +414,20 @@ pub enum Semaforo {
     Rosso,
     /// la destinazione non si raggiunge (disco staccato): le versioni non si leggono
     NonSiSa,
+}
+
+/// Un profilo Spotify collegato sul PC: niente percorsi, niente token.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProfiloSpotify {
+    /// l'id corto (impronta), lo stesso della riga di comando
+    pub id: String,
+    pub nome: String,
+    /// lo stato in una riga, nella lingua del PC
+    pub stato: String,
+    /// qualcosa da guardare (login che scade, errore, copia in ritardo)
+    pub guarda: bool,
+    /// ore dall'ultima copia riuscita
+    pub ore: Option<u64>,
 }
 
 /// Un backup salvato sul PC: niente percorsi.

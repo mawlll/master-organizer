@@ -33,6 +33,69 @@ pub struct Risposta {
     pub versione: String,
     pub sha256: BTreeMap<String, String>,
     pub firme: BTreeMap<String, Vec<u8>>,
+    /// Le prime novita' della versione per lingua («it», «en») e quante sono in tutto.
+    pub novita: BTreeMap<String, Novita>,
+}
+
+/// Una parte delle novita' di una versione: le voci mostrate e il numero di tutte le voci.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Novita {
+    pub voci: Vec<String>,
+    pub totale: usize,
+}
+
+/// Le novita' si mostrano al massimo in queste voci, ognuna di al massimo tanti caratteri.
+pub const NOVITA_VOCI: usize = 3;
+pub const NOVITA_CARATTERI: usize = 300;
+
+/// La pagina della versione su GitHub, con tutte le novita': costruita qui, mai presa dal file.
+pub fn pagina_versione(versione: &str) -> Option<String> {
+    VERSIONE_OK.is_match(versione).then(|| format!("https://github.com/mawlll/master-organizer/releases/tag/v{versione}"))
+}
+
+/// Una voce di novita' pulita per la finestra: niente a-capo, caratteri di controllo o di
+/// direzione (il testo arriva da fuori), spazi riuniti, taglio a [`NOVITA_CARATTERI`].
+fn voce_pulita(testo: &str) -> Option<String> {
+    let bidi = |c: char| matches!(c, '\u{061c}' | '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{feff}');
+    let pulito: String = testo.chars().map(|c| if c.is_control() || bidi(c) { ' ' } else { c }).collect();
+    let unito = pulito.split_whitespace().collect::<Vec<_>>().join(" ");
+    if unito.is_empty() {
+        return None;
+    }
+    if unito.chars().count() <= NOVITA_CARATTERI {
+        return Some(unito);
+    }
+    let mut corto: String = unito.chars().take(NOVITA_CARATTERI - 1).collect();
+    corto.truncate(corto.trim_end().len());
+    corto.push('…');
+    Some(corto)
+}
+
+/// {"it": {"voci": [...], "totale": n}, ...}: solo «it» ed «en», voci di testo, il resto si scarta.
+fn leggi_novita(v: Option<&Value>) -> BTreeMap<String, Novita> {
+    let mut fuori = BTreeMap::new();
+    let Some(Value::Object(per_lingua)) = v else { return fuori };
+    for codice in ["it", "en"] {
+        let Some(Value::Object(parte)) = per_lingua.get(codice) else { continue };
+        let voci: Vec<String> = match parte.get("voci") {
+            Some(Value::Array(a)) => a.iter().filter_map(Value::as_str).filter_map(voce_pulita).take(NOVITA_VOCI).collect(),
+            _ => Vec::new(),
+        };
+        if voci.is_empty() {
+            continue;
+        }
+        let totale = parte.get("totale").and_then(Value::as_u64).and_then(|n| usize::try_from(n).ok()).unwrap_or(0).clamp(voci.len(), 999);
+        fuori.insert(codice.to_string(), Novita { voci, totale });
+    }
+    fuori
+}
+
+impl Risposta {
+    /// Le novita' nella lingua del programma: italiano se e' l'italiano, senno' inglese.
+    pub fn novita_per(&self, lingua: &str) -> Option<&Novita> {
+        let (prima, poi) = if lingua == "it" { ("it", "en") } else { ("en", "it") };
+        self.novita.get(prima).or_else(|| self.novita.get(poi))
+    }
 }
 
 /// La funzione finta dei collaudi al posto di [`scarica`] (`mock.patch.object(versione, "scarica")`).
@@ -122,7 +185,7 @@ pub fn leggi_risposta(dati: &[u8]) -> Option<Risposta> {
             }
         }
     }
-    Some(Risposta { versione: versione.to_string(), sha256, firme })
+    Some(Risposta { versione: versione.to_string(), sha256, firme, novita: leggi_novita(d.get("novita")) })
 }
 
 /// Legge il file dal sito. None se non raggiungibile o non valido: mai un errore a video.

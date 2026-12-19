@@ -132,3 +132,40 @@ fn console_finta_vera() {
     assert_eq!(e.kind(), std::io::ErrorKind::Interrupted);
     assert!(inizio.elapsed().as_secs() < 15);
 }
+
+#[test]
+fn motivi_in_parole_e_codici_particolari() {
+    let c = |x: u32| x.cast_signed();
+    assert!(motivo(c(0x8007_3D28)).unwrap().1.contains("amministratore"));
+    assert!(motivo(c(0x8A15_0030)).unwrap().1.contains("versione vecchia"));
+    assert!(motivo(c(0x8A15_0006)).unwrap().1.contains("chiudilo"));
+    assert!(motivo(c(0xC000_0005)).unwrap().0.contains("winget"));
+    assert_eq!(motivo(5), None);
+    assert!(caduto(c(0xC000_0005)) && !caduto(c(0x8A15_0006)) && !caduto(1));
+    // con i permessi si riprova chi li chiede e i codici sconosciuti, non «programma aperto»
+    assert!(da_riprovare_con_permesso(c(0x8007_3D28)) && da_riprovare_con_permesso(c(0x8A15_0030)) && da_riprovare_con_permesso(5));
+    assert!(!da_riprovare_con_permesso(c(0x8A15_0006)) && !da_riprovare_con_permesso(c(0xC000_0005)) && !da_riprovare_con_permesso(0));
+    // «nessun aggiornamento applicabile» = gia' aggiornato
+    let p = Prova::nuova();
+    let finto: Finto = Arc::new(|_, _| Ok(GIA_AGGIORNATO));
+    p.innesta("aggiorna.coda", finto);
+    let stati = Stati::default();
+    esegui(&[el("A.a")], &stati, &|| false, &|_, _| {}, &|| {});
+    assert_eq!(stato(&stati, "A.a"), Passo::Fatto);
+}
+
+#[test]
+fn con_permesso_legge_i_codici_e_salta_gli_id_strani() {
+    let p = Prova::nuova();
+    let visti: Arc<Mutex<Vec<String>>> = Arc::default();
+    let v = visti.clone();
+    let finto: FintoPermesso = Arc::new(move |ids| {
+        v.lock().unwrap().extend(ids.iter().cloned());
+        "\u{feff}A.a=0;B.b=-2147009240;Altro=7;rotto".to_string()
+    });
+    p.innesta("aggiorna.permesso", finto);
+    let r = con_permesso(&["A.a".into(), "B.b".into(), "x'; calc; '".into()]).unwrap();
+    assert_eq!(*visti.lock().unwrap(), ["A.a", "B.b"], "un id con apici non arriva al comando");
+    assert_eq!((r.get("A.a"), r.get("B.b"), r.len()), (Some(&0), Some(&0x8007_3D28u32.cast_signed()), 2));
+    assert!(con_permesso(&["a b".into()]).unwrap().is_empty());
+}

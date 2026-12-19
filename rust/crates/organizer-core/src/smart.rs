@@ -18,6 +18,7 @@ use serde_json::Value;
 use crate::base::{Errore, Esito};
 use crate::esterni::Esterno;
 use crate::lingua::{t, tf};
+use crate::processo::con_permesso;
 use crate::{ambiente, processo};
 
 /// smartmontools: `smartctl`, serve su Linux e Mac.
@@ -328,49 +329,6 @@ fn completa(v: &mut Value) {
     }
 }
 
-/// Il comando che fa girare `COMANDO` con il permesso di amministratore e ne scrive la risposta.
-/// L'uscita di quel processo non si puo' leggere: la manda su un canale (named pipe) aperto da qui.
-/// Un file provvisorio no: un altro programma potrebbe metterci un collegamento e far scrivere
-/// l'amministratore dove vuole lui.
-fn con_permesso(verbo: &str, comando: &str) -> String {
-    let nome = format!("organizer-dischi-{}-{}", std::process::id(), caso());
-    let dentro = format!(
-        "$j=& {{ {comando} }}; $c=New-Object IO.Pipes.NamedPipeClientStream('.','{nome}','Out'); $c.Connect(20000); \
-         $b=[Text.Encoding]::UTF8.GetBytes([string]$j); $c.Write($b,0,$b.Length); $c.WaitForPipeDrain(); $c.Dispose()"
-    );
-    format!(
-        "[Console]::OutputEncoding=[Text.Encoding]::UTF8; \
-         $p=New-Object IO.Pipes.NamedPipeServerStream('{nome}','In',1,'Byte','Asynchronous'); if(-not $p){{exit 5}}; \
-         $x=Start-Process powershell -Verb {verbo} -WindowStyle Hidden -PassThru \
-         -ArgumentList '-NoProfile','-NonInteractive','-EncodedCommand','{}'; if(-not $x){{exit 5}}; \
-         $a=$p.BeginWaitForConnection($null,$null); \
-         while(-not $a.AsyncWaitHandle.WaitOne(300)){{ if($x.HasExited -and -not $a.IsCompleted){{exit 5}} }}; \
-         $p.EndWaitForConnection($a); $r=New-Object IO.StreamReader($p,[Text.Encoding]::UTF8); \
-         [Console]::Out.Write($r.ReadToEnd())",
-        base64_utf16(&dentro)
-    )
-}
-
-/// Un numero che non si ripete, per il nome del canale.
-fn caso() -> u128 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos())
-}
-
-/// `-EncodedCommand` di PowerShell: base64 del testo in UTF-16. Cosi' niente virgolette da proteggere.
-fn base64_utf16(s: &str) -> String {
-    const CIFRE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let byte: Vec<u8> = s.encode_utf16().flat_map(u16::to_le_bytes).collect();
-    let mut out = String::new();
-    for tre in byte.chunks(3) {
-        let n = tre.iter().enumerate().fold(0u32, |n, (i, b)| n | u32::from(*b) << (16 - 8 * i));
-        for i in 0..4 {
-            let cifra = CIFRE.get((n >> (18 - 6 * i) & 63) as usize).copied().unwrap_or(b'A');
-            out.push(if i <= tre.len() { char::from(cifra) } else { '=' });
-        }
-    }
-    out
-}
-
 fn analizza_windows(v: &Value) -> Vec<Disco> {
     let voci: Vec<&Value> = v.as_array().map_or_else(|| vec![v], |a| a.iter().collect());
     voci.into_iter()
@@ -553,9 +511,9 @@ mod prove {
         assert_eq!(strani.iter().map(|d| d.usura).collect::<Vec<_>>(), [None, None, Some(0), Some(51), Some(12)]);
         assert_eq!(analizza_windows(&uno).len(), 1); // un disco solo puo' non essere in una lista
         assert!(!COMANDO.to_lowercase().contains("serial"));
-        assert_eq!(base64_utf16("ab"), "YQBiAA==");
-        assert_eq!(base64_utf16("abc"), "YQBiAGMA");
-        assert_eq!(base64_utf16("a"), "YQA=");
+        assert_eq!(processo::base64_utf16("ab"), "YQBiAA==");
+        assert_eq!(processo::base64_utf16("abc"), "YQBiAGMA");
+        assert_eq!(processo::base64_utf16("a"), "YQA=");
     }
 
     #[cfg(windows)]

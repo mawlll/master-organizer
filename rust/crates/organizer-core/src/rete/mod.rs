@@ -104,6 +104,9 @@ pub struct Richiesta {
     /// Byte massimi della risposta (gia' decodificata); oltre = [`ErroreRete::TroppoGrande`].
     pub tetto: usize,
     pub rimandi: Rimandi,
+    /// `Some("PUT")` o `Some("DELETE")`; `None` = GET o POST secondo il corpo. Con un metodo
+    /// esplicito i rimandi non si seguono mai (un PUT rimandato non deve cambiare in GET).
+    pub metodo: Option<&'static str>,
 }
 
 impl Richiesta {
@@ -116,12 +119,23 @@ impl Richiesta {
             tempo_massimo: TEMPO_MASSIMO,
             tetto: TETTO,
             rimandi: Rimandi::Tutti,
+            metodo: None,
         }
     }
 
     /// POST con questo corpo e gli stessi valori di partenza di [`get`](Self::get).
     pub fn post(url: &str, corpo: Vec<u8>) -> Self {
         Richiesta { corpo: Some(corpo), ..Richiesta::get(url) }
+    }
+
+    /// PUT con questo corpo (vuoto = nessun corpo), senza rimandi.
+    pub fn put(url: &str, corpo: Vec<u8>) -> Self {
+        Richiesta { corpo: Some(corpo), metodo: Some("PUT"), rimandi: Rimandi::Nessuno, ..Richiesta::get(url) }
+    }
+
+    /// DELETE senza corpo (i valori nella query), senza rimandi.
+    pub fn delete(url: &str) -> Self {
+        Richiesta { metodo: Some("DELETE"), rimandi: Rimandi::Nessuno, ..Richiesta::get(url) }
     }
 
     /// Aggiunge un'intestazione.
@@ -187,6 +201,49 @@ impl fmt::Display for ErroreRete {
 }
 
 impl std::error::Error for ErroreRete {}
+
+/// Una risposta intera, anche quando il codice non e' 2xx ([`scarica_completa`]).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Completa {
+    pub codice: u16,
+    /// `Retry-After` in secondi, se il server l'ha messo come numero
+    pub riprova_dopo: Option<u64>,
+    /// il corpo (al massimo `richiesta.tetto` byte), anche quello di un errore
+    pub corpo: Vec<u8>,
+}
+
+/// La funzione finta dei collaudi per [`scarica_completa`] (`p.innesta("rete.completa", finto)`).
+pub type CompletaFinta = Arc<dyn Fn(&Richiesta) -> Result<Completa, ErroreRete> + Send + Sync>;
+
+/// Come [`scarica`], ma un codice HTTP che non e' 2xx non e' un errore: arriva col suo corpo e il
+/// suo `Retry-After` (le API che spiegano l'errore nel corpo, come Spotify). Gli errori restano
+/// solo per la rete, i rimandi rifiutati ([`ErroreRete::Http`] col codice del rimando) e il tetto.
+pub fn scarica_completa(richiesta: &Richiesta) -> Result<Completa, ErroreRete> {
+    if let Some(finto) = crate::innesto!("rete.completa", CompletaFinta) {
+        let c = finto(richiesta)?;
+        return if c.corpo.len() > richiesta.tetto { Err(ErroreRete::TroppoGrande) } else { Ok(c) };
+    }
+    if ambiente::senza_rete() {
+        return Err(ErroreRete::SenzaRete);
+    }
+    if schema(&richiesta.url).is_none() {
+        return Err(ErroreRete::IndirizzoNonValido);
+    }
+    let risposta = risposta_con(richiesta, true)?;
+    let codice = risposta.status().as_u16();
+    let riprova_dopo = risposta
+        .headers()
+        .get("retry-after")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.trim().parse::<u64>().ok());
+    let tetto = u64::try_from(richiesta.tetto).unwrap_or(u64::MAX).saturating_add(1);
+    let mut corpo = Vec::new();
+    risposta.into_body().into_reader().take(tetto).read_to_end(&mut corpo).map_err(|_| ErroreRete::NonRaggiungibile)?;
+    if corpo.len() > richiesta.tetto {
+        return Err(ErroreRete::TroppoGrande);
+    }
+    Ok(Completa { codice, riprova_dopo, corpo })
+}
 
 /// Scarica `richiesta.url` e restituisce i byte della risposta (al massimo `richiesta.tetto`).
 pub fn scarica(richiesta: &Richiesta) -> Result<Vec<u8>, ErroreRete> {
@@ -364,14 +421,22 @@ pub fn scarica_su(
 
 /// Segue i rimandi e restituisce la risposta 2xx (`urlopen` di Python).
 fn risposta_finale(richiesta: &Richiesta) -> Result<ureq::http::Response<ureq::Body>, ErroreRete> {
+    risposta_con(richiesta, false)
+}
+
+/// La risposta dopo i rimandi; `ogni_codice` = anche quelle che non sono 2xx (non un errore).
+fn risposta_con(richiesta: &Richiesta, ogni_codice: bool) -> Result<ureq::http::Response<ureq::Body>, ErroreRete> {
     let agente = agente(richiesta.tempo_massimo);
     let mut url = richiesta.url.clone();
     let mut intestazioni = richiesta.intestazioni.clone();
     let mut corpo = richiesta.corpo.clone();
     let mut rimandi = 0usize;
     loop {
-        let risposta = invia(&agente, &url, &intestazioni, corpo.as_deref())?;
+        let risposta = invia(&agente, richiesta.metodo, &url, &intestazioni, corpo.as_deref())?;
         let codice = risposta.status().as_u16();
+        if CODICI_RIMANDO.contains(&codice) && richiesta.metodo.is_some() {
+            return Err(ErroreRete::Http(codice));
+        }
         if CODICI_RIMANDO.contains(&codice) {
             let nuovo = rimando(richiesta, &url, &risposta, codice, corpo.is_some(), rimandi)?;
             rimandi = rimandi.saturating_add(1);
@@ -389,7 +454,7 @@ fn risposta_finale(richiesta: &Richiesta) -> Result<ureq::http::Response<ureq::B
             url = nuovo;
             continue;
         }
-        if !(200..300).contains(&codice) {
+        if !ogni_codice && !(200..300).contains(&codice) {
             return Err(ErroreRete::Http(codice));
         }
         return Ok(risposta);
@@ -398,19 +463,35 @@ fn risposta_finale(richiesta: &Richiesta) -> Result<ureq::http::Response<ureq::B
 
 fn invia(
     agente: &ureq::Agent,
+    metodo: Option<&str>,
     url: &str,
     intestazioni: &[(String, String)],
     corpo: Option<&[u8]>,
 ) -> Result<ureq::http::Response<ureq::Body>, ErroreRete> {
-    let esito = match corpo {
-        Some(corpo) => {
+    let esito = match (metodo, corpo) {
+        (Some("PUT"), corpo) => {
+            let mut r = agente.put(url);
+            for (n, v) in intestazioni {
+                r = r.header(n.as_str(), v.as_str());
+            }
+            r.send(corpo.unwrap_or_default())
+        }
+        (Some("DELETE"), _) => {
+            let mut r = agente.delete(url);
+            for (n, v) in intestazioni {
+                r = r.header(n.as_str(), v.as_str());
+            }
+            r.call()
+        }
+        (Some(_), _) => return Err(ErroreRete::NonRaggiungibile),
+        (None, Some(corpo)) => {
             let mut r = agente.post(url);
             for (n, v) in intestazioni {
                 r = r.header(n.as_str(), v.as_str());
             }
             r.send(corpo)
         }
-        None => {
+        (None, None) => {
             let mut r = agente.get(url);
             for (n, v) in intestazioni {
                 r = r.header(n.as_str(), v.as_str());

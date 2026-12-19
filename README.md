@@ -135,7 +135,7 @@ Windows releases are to be signed through the free code signing program for open
 - Committers and reviewers: the members of this repository ([mawlll](https://github.com/mawlll)).
 - Approvers: the owner of this repository ([mawlll](https://github.com/mawlll)).
 
-Privacy: Master Organizer does not send any information to other networked systems unless you ask it to, for example when you install programs, download a tool or look up details in an online database. The only automatic connection is the new-version check: at most once a day it reads a small file from the website (`versione.json`), sends no data or identifier, and can be turned off in Settings. The website's privacy policy is at https://master-organizer.multiutility.space/privacy.html.
+Privacy: Master Organizer does not send any information to other networked systems unless you ask it to, for example when you install programs, download a tool or look up details in an online database. The only automatic connection is the new-version check: at most once a day it reads a small file from the website (`versione.json`), sends no data or identifier, and can be turned off in Settings. The Spotify section connects to Spotify only after you link a profile with your own app and Client ID: the login stays encrypted on your PC, copies are CSV files in the folder you choose, and writing to an account happens only when you ask for an import. The website's privacy policy is at https://master-organizer.multiutility.space/privacy.html.
 
 ## Third-party software
 

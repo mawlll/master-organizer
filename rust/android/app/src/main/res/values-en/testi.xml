@@ -46,6 +46,9 @@
     <string name="usa_questa">Use this folder</string>
     <string name="invia_domanda">Send %1$s to %2$s?</string>
     <string name="invia">Send</string>
+    <string name="elimina_tutti_doppi">Delete all duplicates</string>
+    <string name="doppi_tutti_domanda">Move %1$d files to the Trash, keeping one per group of duplicates? They can be restored from the Trash.</string>
+    <string name="doppi_tutti_fatto">%1$d files moved to the Trash.</string>
     <string name="fatto">Done.</string>
     <string name="cartelle_file">Folders and files</string>
     <string name="cartelle_file_sotto">Browse, download and send files, space and duplicates</string>
@@ -147,4 +150,10 @@
     <string name="giorni_fa">last version %1$d days ago</string>
     <string name="backup_domanda">Make a new version of «%1$s» on the PC now?</string>
     <string name="backup_nota">The schedule is turned on and off in Automations. Restore and changes only from the PC.</string>
+    <string name="spotify">Spotify</string>
+    <string name="spotify_sotto">Copies of the PC\'s Spotify profiles, and a copy right now</string>
+    <string name="nessun_profilo_spotify">No Spotify profile linked on the PC.</string>
+    <string name="copia_ora">Copy now</string>
+    <string name="spotify_domanda">Make the copy of «%1$s» on the PC now?</string>
+    <string name="spotify_nota">Linking a profile, scheduling and importing are done only from the PC. The Spotify login stays on the PC.</string>
 </resources>

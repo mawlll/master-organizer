@@ -45,6 +45,8 @@ pub mod scheda_pc;
 pub mod segnaposto;
 pub mod sincronizza;
 pub mod spazio;
+pub mod servizi;
+pub mod spotify;
 pub mod sposta;
 pub mod uguali;
 pub mod sposta_programmi;
@@ -106,6 +108,10 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("PDF ricercabili", "Ocr"),
         ("Filigrana", "Filigrana"),
         ("Libreria musicale", "Musica"),
+        ("Spotify", "Spotify"),
+        ("File scaricati", "FileScaricati"),
+        ("Servizi con API", "ServiziApi"),
+        ("Altri servizi", "AltriServizi"),
         ("Scadenze", "Scadenze"),
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
@@ -161,6 +167,10 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Ocr" => Box::new(ocr::Ocr::default()),
         "Filigrana" => Box::new(filigrana::Filigrana::default()),
         "Musica" => Box::new(musica::Musica::default()),
+        "Spotify" => Box::new(spotify::Spotify::default()),
+        "FileScaricati" => Box::new(servizi::FileScaricati::default()),
+        "ServiziApi" => Box::new(servizi::ServiziApi::default()),
+        "AltriServizi" => Box::new(servizi::AltriServizi::default()),
         "Scadenze" => Box::new(scadenze::Scadenze::default()),
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),

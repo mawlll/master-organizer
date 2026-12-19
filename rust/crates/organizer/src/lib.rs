@@ -23,6 +23,7 @@ pub mod terzi;
 pub mod sezioni;
 pub mod tabella;
 pub mod tema;
+pub mod tutorial;
 pub mod vassoio;
 pub mod widget;
 

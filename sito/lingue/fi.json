@@ -341,6 +341,14 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.23.0": [
+   "Vienti, uusi ryhmä: CSV-kopiot siitä, mitä sinulla on musiikki- ja videopalveluissa, tallennettuna omalle tietokoneellesi ja vain luku -tilassa. Spotify: enintään 10 profiilin soittolistat, suosikit, podcastit, esittäjät ja kuunteluhistoria, käsin tai ajastettuna, historian kera; kopion voi tuoda toiselle tilille.",
+   "Palvelut, joilla on API: Jellyfin, Emby, Plex, Trakt, Tidal ja YouTube, jokaisella oma vaiheittainen oppaansa. Ladatut tiedostot: Netflixin katseluhistoria, Netflixin ja Spotifyn tietopaketit sekä YouTuben Google Takeout yhdistettyinä CSV-tiedostoiksi.",
+   "Muut palvelut, epäviralliset ja oman valintasi mukaan: Deezer julkisesta profiilista, YouTube Music selaimen evästeillä, Tidal koodilla. Ne voivat lakata toimimasta; kunkin opas kertoo riskit.",
+   "Valikon ryhmät avautuvat ja sulkeutuvat. Työn päätyttyä ohjelma voi antaa äänimerkin tai sulkeutua, sen lisäksi että se voi asettaa tietokoneen lepotilaan tai sammuttaa sen.",
+   "Asennetut ohjelmat: epäonnistunut päivitys kertoo syyn sanoin, ja ”Yritä uudelleen järjestelmänvalvojana” tekee yhdellä suostumuksella uudelleen ne, jotka sitä vaativat. Uuden version ilmoitus näyttää uutuudet.",
+   "Android-sovellus 0.2.2: Spotify-profiilin kopio käynnistettynä puhelimesta, ”Poista kaikki kaksoiskappaleet” ja useampi yritys, kun PC ei vastaa heti."
+  ],
   "0.22.0": [
    "Selain: Chromen, Edgen, Braven, Operan, Vivaldin ja Firefoxin profiilit ja kuinka paljon tilaa ne vievät; pelkän välimuistin tyhjennys (evästeitä, salasanoja ja historiaa ei koskaan lueta eikä niihin kosketa); kirjanmerkkien vienti HTML-tiedostoon tai salasanalla salattuun kopioon; luettelo laajennuksista.",
    "Synkronoi: kansiopareja, jotka pidetään samanlaisina yhteen suuntaan, Kopioi- ja Peili-tilassa, esikatselun ja ristiriitojen valinnan kera. Mitään ei korvata ilman paluutietä: vanhat versiot ja poistetut tiedostot menevät Roskakoriin. Peili pysähtyy, jos lähde on tyhjä, jos se poistaisi liian monta tiedostoa tai jos Roskakori ei ole tarpeeksi suuri.",
@@ -547,6 +555,7 @@
      [
       "ilmoitus uudesta versiosta: jokaisella käynnistyskerralla ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
+      "Vienti-ryhmä, vain jos yhdistät tilin: ohjelma on suoraan yhteydessä valitsemaasi palveluun (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music tai oma Jellyfin- tai Emby-palvelimesi) lukeakseen tietosi ja tallentaakseen ne CSV-muodossa tietokoneellesi; Spotifyn ”Tuo”-toiminnolla myös kirjoittaakseen ne osoittamallesi tilille. Käyttöoikeustokenit ja evästeet pysyvät salattuina tietokoneellasi, salasanoja ei tallenneta eikä rekisterinpitäjä saa mitään. Kukin palvelu käsittelee pyynnön oman tietosuojaselosteensa mukaisesti. ”Muut palvelut” käyttää epävirallisia reittejä, jotka voivat olla palvelun ehtojen vastaisia: ohjelma kertoo sen ennen yhdistämistä;",
       "Etäkäyttö ja Android-sovellus, vain jos otat ne käyttöön: puhelin ohjaa ohjelmaa salattua kanavaa (Noise) pitkin, joka yhdistetään kerran toimivalla QR-koodilla; tiedot kulkevat tietokoneelta puhelimeen ja jäävät sinne, rekisterinpitäjälle ei tule mitään. Yhteys kulkee kotiverkkosi kautta, Tailscalen kautta (Tailscale Inc., joka käsittelee laitteiden IP-osoitteita oman tietosuojakäytäntönsä mukaisesti) tai itse ylläpitämäsi välityspalvelimen kautta, joka näkee vain IP-osoitteet, ajat ja liikenteen määrän. Android-sovelluksessa ei ole tiliä, mainoksia eikä telemetriaa; se käyttää kameraa vain QR-koodin lukemiseen ja tiedostojen käyttöoikeutta vain puhelimen toimintoihin. Jokaisen yhdistetyn puhelimen voi perua tietokoneelta;",
       "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
@@ -1012,6 +1021,15 @@
     [
      "Muuttaa skannaukset PDF-tiedostoiksi, joista tekstiä voi hakea ja kopioida. <strong>Esikatselu</strong> kertoo, kuinka monella sivulla ei ole tekstiä; <strong>Tee valituista haettavia</strong> luo jokaisen viereen uuden tiedoston, jonka nimi päättyy ”_ocr”. Sivujen ulkoasu ei muutu ja alkuperäiset säilyvät. Valinnalla <strong>myös valokuvat (JPG, PNG, TIFF)</strong> jokaisesta asiakirjan valokuvasta tulee PDF.",
      "Tekstin lukee Tesseract tietokoneellasi: asiakirjat eivät lähde verkkoon. Tarvitaan Tesseract ja PDF-tiedostoille Ghostscript: jos ne puuttuvat, osio asentaa ne. Valitse <strong>Asiakirjojen kieli</strong>; ensimmäisellä kerralla sen tiedosto ladataan GitHubista."
+    ]
+   ],
+   [
+    "Vienti",
+    [
+     "<strong>Vienti</strong>-ryhmä tallentaa tietokoneelle CSV-tiedostoina, jotka aukeavat missä tahansa taulukkolaskentaohjelmassa, sen, mitä sinulla on musiikki- ja videopalveluissa: soittolistat, suosikit, katsotut, historian. Ne ovat vain luku -kopioita: palvelussa ei muutu mikään. Ne menevät kansioon <strong>Kopioiden kansio</strong>, oma alikansio kullekin tilille, viimeisin kopio kansiossa ”ultimo” ja historia päivätyissä zip-tiedostoissa. Salasanoja ei tallenneta; tokenit ja evästeet pysyvät salattuina tällä tietokoneella.",
+     "<strong>Spotify</strong>: tarvitset oman ilmaisen Spotify-sovelluksen (<strong>Opas Spotify</strong> luo sen vaihe vaiheelta, pelkkä Client ID riittää). Enintään 10 profiilia. <strong>Tee kopio nyt</strong> tallentaa soittolistat, suosikkikappaleet ja -albumit, podcastit, äänikirjat, seuratut esittäjät ja kuunteluhistorian; <strong>Ajasta…</strong> tekee sen uudelleen joka päivä, kerran viikossa tai muutaman päivän välein. <strong>Tuo kopio…</strong> palauttaa sen profiiliin, myös uudelle tilille: voit säilyttää sen, mitä siellä on, tai korvata sen, ja ennen kuin mihinkään kosketaan, näet, kuinka paljon lisätään ja kuinka paljon poistetaan.",
+     "<strong>Ladatut tiedostot</strong>: yhdistää CSV-tiedostoiksi tiedostot, jotka palvelut antavat sinun ladata: Netflixin katseluhistorian, Netflixin tai Spotifyn tietopakettisi, YouTuben Google Takeoutin. Valitse kansio tai zip; kaksoiskappaleet poistetaan. Jokainen opas kertoo, mistä tiedostoa pyydetään.",
+     "<strong>Palvelut, joilla on API</strong>: Jellyfin, Emby ja Plex (katsotut ja suosikit), Trakt, Tidal ja YouTube, kunkin palvelun virallisella käyttöoikeudella ja omalla oppaallaan. <strong>Muut palvelut</strong> kokoaa ne, joilla ei ole avointa virallista API:a: Deezer (julkinen profiili, ilman kirjautumista), YouTube Music (selaimen evästeillä, jotka vastaavat salasanaa) ja Tidal Link (koodilla, ilman sovelluksen luomista). Ne voivat lakata toimimasta ja voivat olla palvelun ehtojen vastaisia: kunkin opas kertoo, mitä riskeeraat."
     ]
    ],
    [

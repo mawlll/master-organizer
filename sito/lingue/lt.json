@@ -341,6 +341,14 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.23.0": [
+   "Eksportas, nauja grupė: CSV kopijos to, ką turite muzikos ir vaizdo paslaugose, išsaugotos jūsų kompiuteryje ir tik skaitomos. Spotify: iki 10 profilių grojaraščiai, mėgstami, tinklalaidės, atlikėjai ir perklausų istorija, rankiniu būdu arba pagal planą, su istorija; kopiją galima importuoti į kitą paskyrą.",
+   "Paslaugos su API: Jellyfin, Emby, Plex, Trakt, Tidal ir YouTube, kiekviena su savo vadovu žingsnis po žingsnio. Atsisiųsti failai: Netflix peržiūrų istorija, Netflix ir Spotify duomenų paketai ir YouTube Google Takeout, sujungti į CSV.",
+   "Kitos paslaugos, neoficialios ir jūsų pasirinkimu: Deezer iš viešo profilio, YouTube Music su naršyklės slapukais, Tidal su kodu. Jos gali nustoti veikti; kiekvienos vadove nurodyta rizika.",
+   "Meniu grupės, kurios išskleidžiamos ir suskleidžiamos. Baigusi darbą programa gali paleisti garsą arba užsidaryti, taip pat užmigdyti arba išjungti kompiuterį.",
+   "Įdiegtos programos: nepavykęs naujinimas žodžiais pasako kodėl, o „Kartoti kaip administratorius“ vienu sutikimu pakartoja tuos, kuriems to reikia. Pranešimas apie naują versiją rodo naujienas.",
+   "Android programėlė 0.2.2: Spotify profilio kopija, paleidžiama iš telefono, „Ištrinti visus dublikatus“ ir daugiau bandymų, kai PC neatsako iš karto."
+  ],
   "0.22.0": [
    "Naršyklės: Chrome, Edge, Brave, Opera, Vivaldi ir Firefox profiliai ir kiek vietos jie užima; tik podėlio valymas (slapukai, slaptažodžiai ir istorija niekada neskaitomi ir neliečiami); žymelių eksportas į HTML arba į slaptažodžiu šifruotą kopiją; plėtinių sąrašas.",
    "Sinchronizavimas: aplankų poros, palaikomos vienodos viena kryptimi, Kopijavimo ir Veidrodžio režimais, su peržiūra ir pasirinkimu konfliktuose. Niekas neperrašoma be kelio atgal: senos versijos ir pašalinti failai keliauja į Šiukšlinę. Veidrodis sustoja, jei šaltinis tuščias, jei pašalintų per daug failų arba jei Šiukšlinė per maža.",
@@ -547,6 +555,7 @@
      [
       "pranešimas apie naują versiją: kiekvieno paleidimo metu programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
+      "grupė Eksportas, tik jei susiejate paskyrą: programa tiesiogiai bendrauja su jūsų pasirinkta paslauga (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music arba jūsų pačių Jellyfin ar Emby serveriu), kad perskaitytų jūsų duomenis ir išsaugotų juos CSV formatu jūsų kompiuteryje; naudojant Spotify „Importuoti“, taip pat kad įrašytų juos į jūsų nurodytą paskyrą. Prieigos tokenai ir slapukai lieka užšifruoti jūsų kompiuteryje, slaptažodžiai neišsaugomi, o duomenų valdytojas nieko negauna. Kiekviena paslauga užklausą tvarko pagal savo privatumo pranešimą. „Kitos paslaugos“ naudoja neoficialius kelius, kurie gali prieštarauti paslaugos sąlygoms: programa tai pasako prieš susiejant;",
       "Nuotolinė prieiga ir Android programėlė, tik jei jas įjungiate: telefonas valdo programą šifruotu kanalu (Noise), susietu QR kodu, kuris galioja tik vieną kartą; duomenys keliauja iš kompiuterio į telefoną ir ten lieka, valdytojui nepatenka nieko. Ryšys eina per jūsų namų tinklą, per Tailscale (Tailscale Inc., kuri tvarko įrenginių IP adresus pagal savo privatumo politiką) arba per jūsų pačių laikomą retransliatorių, kuris mato tik IP adresus, laiką ir srauto kiekį. Android programėlė neturi paskyros, reklamų ar telemetrijos; kamerą naudoja tik QR kodui nuskaityti, o prieigą prie failų tik funkcijoms telefone. Kiekvieną susietą telefoną galima atšaukti iš kompiuterio;",
       "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
@@ -1012,6 +1021,15 @@
     [
      "Paverčia skenavimus PDF, kuriuose tekstą galima ieškoti ir kopijuoti. <strong>Peržiūra</strong> pasako, kiek puslapių neturi teksto; <strong>Padaryti pažymėtus ieškomus</strong> šalia sukuria naują failą, kurio pavadinimas baigiasi „_ocr“. Puslapių išvaizda nesikeičia, originalai lieka. Su <strong>taip pat nuotraukos (JPG, PNG, TIFF)</strong> kiekviena dokumento nuotrauka tampa PDF.",
      "Tekstą skaito Tesseract jūsų kompiuteryje: dokumentai nesiunčiami į internetą. Reikia Tesseract ir, PDF atveju, Ghostscript: jei jų trūksta, skyrius juos įdiegia. Pasirinkite <strong>Dokumentų kalba</strong>; pirmą kartą jos failas parsisiunčiamas iš GitHub."
+    ]
+   ],
+   [
+    "Eksportas",
+    [
+     "Grupė <strong>Eksportas</strong> išsaugo kompiuteryje CSV failais, kurie atsidaro bet kurioje skaičiuoklėje, tai, ką turite muzikos ir vaizdo paslaugose: grojaraščius, mėgstamus, peržiūrėtus, istoriją. Tai tik skaitomos kopijos: paslaugoje niekas nesikeičia. Jos keliauja į <strong>Kopijų aplankas</strong>, kiekvienai paskyrai atskiras poaplankis, naujausia kopija aplanke „ultimo“, o istorija zip failuose su data. Slaptažodžiai neišsaugomi; tokenai ir slapukai lieka užšifruoti šiame kompiuteryje.",
+     "<strong>Spotify</strong>: reikia jūsų pačių nemokamos Spotify programėlės (<strong>Spotify vadovas</strong> ją sukuria žingsnis po žingsnio, užtenka Client ID). Iki 10 profilių. <strong>Kopijuoti dabar</strong> išsaugo grojaraščius, mėgstamus kūrinius ir albumus, tinklalaides, audioknygas, sekamus atlikėjus ir perklausų istoriją; <strong>Planuoti…</strong> tai kartoja kasdien, kartą per savaitę arba kas tam tikrą dienų skaičių. <strong>Importuoti kopiją…</strong> grąžina ją į profilį, taip pat ir į naują paskyrą: galite palikti tai, kas jau yra, arba pakeisti, o prieš ką nors paliečiant matote, kiek bus pridėta ir kiek pašalinta.",
+     "<strong>Atsisiųsti failai</strong>: sujungia į CSV failus, kuriuos paslaugos leidžia jums atsisiųsti: Netflix peržiūrų istoriją, jūsų Netflix arba Spotify duomenų paketą, YouTube Google Takeout. Pasirinkite aplanką arba zip; dublikatai pašalinami. Kiekviename vadove nurodyta, kur prašyti failo.",
+     "<strong>Paslaugos su API</strong>: Jellyfin, Emby ir Plex (peržiūrėti ir mėgstami), Trakt, Tidal ir YouTube, su oficialia kiekvienos paslaugos prieiga ir vadovu kiekvienai. <strong>Kitos paslaugos</strong> surenka tas, kurios neturi atviros oficialios API: Deezer (viešas profilis, be prisijungimo), YouTube Music (su naršyklės slapukais, kurie prilygsta slaptažodžiui) ir Tidal Link (su kodu, nekuriant programėlės). Jos gali nustoti veikti ir gali prieštarauti paslaugos sąlygoms: kiekvienos vadove nurodyta, kuo rizikuojate."
     ]
    ],
    [

@@ -1,0 +1,237 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Login nel browser dell'utente (OAuth con PKCE e ritorno su 127.0.0.1, come Spotify) e chiamate
+//! con rinnovo del token, per i servizi con API ufficiale (Tidal, YouTube; Trakt ha il suo login a
+//! codice ma usa la stessa sessione).
+//!
+//! - Il Client ID e' quello dell'app dell'utente; un eventuale «client secret» (YouTube desktop,
+//!   Trakt) sta cifrato fra le chiavi, mai in chiaro nelle impostazioni.
+//! - Il token di rinnovo sta cifrato; quello d'accesso vive solo in memoria.
+
+use std::net::TcpListener;
+use std::time::Duration;
+
+use serde_json::Value;
+use zeroize::Zeroizing;
+
+use super::{Servizio, chiama};
+use crate::base::{Errore, Esito, Ferma};
+use crate::lingua::{t, tf};
+use crate::rete::{self, Richiesta, Rimandi};
+use crate::spotify::accesso::{aspetta_codice, casuale, sfida};
+
+const TEMPO: Duration = Duration::from_secs(30);
+const TETTO: usize = 16 * 1024 * 1024;
+
+/// Come si entra in un servizio.
+#[derive(Debug, Clone, Copy)]
+pub struct Fornitore {
+    pub servizio: Servizio,
+    pub autorizza: &'static str,
+    pub token: &'static str,
+    pub permessi: &'static str,
+    /// campi in piu' nella richiesta di consenso (es. `access_type=offline` di Google)
+    pub extra: &'static [(&'static str, &'static str)],
+    /// il servizio vuole anche il client secret (app desktop di Google, Trakt)
+    pub con_segreto: bool,
+    /// il server dei token vuole JSON invece del modulo urlencoded (Trakt)
+    pub corpo_json: bool,
+}
+
+/// Il nome del client secret fra le chiavi cifrate.
+fn chiave_segreto(s: Servizio) -> String {
+    format!("servizi|segreto|{}", s.nome().to_lowercase())
+}
+
+/// Salva (o toglie, se vuoto) il client secret di un servizio.
+pub fn metti_segreto(s: Servizio, segreto: &str) -> Esito<()> {
+    let segreto = segreto.trim();
+    if segreto.is_empty() {
+        return crate::spotify::chiavi::togli(&chiave_segreto(s));
+    }
+    if segreto.len() > 200 || segreto.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(Errore::valore(t("Client secret non valido.")));
+    }
+    crate::spotify::chiavi::salva(&chiave_segreto(s), segreto)
+}
+
+/// Il client secret salvato, se c'e'.
+pub fn segreto(s: Servizio) -> Option<Zeroizing<String>> {
+    crate::spotify::chiavi::leggi(&chiave_segreto(s)).ok()
+}
+
+/// Il Client ID di un servizio dalle impostazioni (vuoto = da impostare).
+pub fn client_id(s: Servizio) -> Esito<String> {
+    let id = super::carica()?.client.get(s.nome()).cloned().unwrap_or_default();
+    if id.is_empty() {
+        return Err(Errore::valore(tf("Manca il Client ID della tua app {0}: impostalo prima.", &[&s.nome()])));
+    }
+    Ok(id)
+}
+
+/// Salva il Client ID di un servizio (lettere, cifre, `-_.`; vuoto = toglie).
+pub fn metti_client_id(s: Servizio, id: &str) -> Esito<()> {
+    let id = id.trim();
+    if id.len() > 200 || !id.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c)) {
+        return Err(Errore::valore(t("Client ID non valido.")));
+    }
+    super::modifica(|i| {
+        if id.is_empty() {
+            i.client.remove(s.nome());
+        } else {
+            i.client.insert(s.nome().to_string(), id.to_string());
+        }
+        Ok(())
+    })
+}
+
+/// I token ricevuti.
+pub struct Token {
+    pub accesso: Zeroizing<String>,
+    /// vuoto se il servizio non ne ha dato uno nuovo (si tiene quello di prima)
+    pub rinnovo: Zeroizing<String>,
+}
+
+/// Un POST al server dei token (form urlencoded): risposta JSON o errore leggibile.
+pub(crate) fn chiedi_token(f: &Fornitore, campi: &[(&str, &str)], ferma: &Ferma) -> Esito<Token> {
+    let (corpo, tipo) = if f.corpo_json {
+        let m: serde_json::Map<String, Value> = campi.iter().map(|(k, v)| ((*k).to_string(), Value::String((*v).to_string()))).collect();
+        (Zeroizing::new(Value::Object(m).to_string()), "application/json")
+    } else {
+        (Zeroizing::new(rete::codifica_query(campi)), "application/x-www-form-urlencoded")
+    };
+    let r = Richiesta::post(f.token, corpo.as_bytes().to_vec())
+        .intestazione("Content-Type", tipo)
+        .intestazione("Accept", "application/json")
+        .tempo(TEMPO)
+        .tetto(TETTO)
+        .rimandi(Rimandi::Nessuno);
+    match chiama(&r, f.servizio.nome(), ferma)? {
+        (200, v) => {
+            let preso = |k: &str| Zeroizing::new(v.get(k).and_then(Value::as_str).unwrap_or_default().to_string());
+            let (accesso, rinnovo) = (preso("access_token"), preso("refresh_token"));
+            if accesso.is_empty() {
+                return Err(Errore::valore(tf("{0} non ha dato il token d'accesso.", &[&f.servizio.nome()])));
+            }
+            Ok(Token { accesso, rinnovo })
+        }
+        (400 | 401, _) => Err(Errore::valore(tf("{0} ha rifiutato l'accesso: collega di nuovo l'account.", &[&f.servizio.nome()]))),
+        (c, _) => Err(Errore::valore(tf("{0} ha risposto {1} alla richiesta del token.", &[&f.servizio.nome(), &c]))),
+    }
+}
+
+/// Login nel browser: apre il consenso, aspetta il ritorno su 127.0.0.1 e scambia il codice.
+pub fn login(f: &Fornitore, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Token> {
+    let cid = client_id(f.servizio)?;
+    let sec = if f.con_segreto {
+        Some(segreto(f.servizio).ok_or_else(|| Errore::valore(tf("Manca il client secret della tua app {0}.", &[&f.servizio.nome()])))?)
+    } else {
+        None
+    };
+    let ascolto = TcpListener::bind(("127.0.0.1", 0))?;
+    let porta = ascolto.local_addr()?.port();
+    ascolto.set_nonblocking(true)?;
+    let stato = Zeroizing::new(casuale(24)?);
+    let verifica = Zeroizing::new(casuale(64)?);
+    let ritorno = format!("http://127.0.0.1:{porta}/");
+    let sfida = sfida(&verifica);
+    let mut campi = vec![
+        ("response_type", "code"),
+        ("client_id", cid.as_str()),
+        ("scope", f.permessi),
+        ("code_challenge_method", "S256"),
+        ("code_challenge", sfida.as_str()),
+        ("redirect_uri", ritorno.as_str()),
+        ("state", stato.as_str()),
+    ];
+    campi.extend_from_slice(f.extra);
+    apri(&format!("{}?{}", f.autorizza, rete::codifica_query(&campi)))?;
+    let codice = aspetta_codice(&ascolto, porta, &stato, ferma, crate::spotify::accesso::ATTESA)?;
+    drop(ascolto);
+    let mut scambio = vec![
+        ("grant_type", "authorization_code"),
+        ("code", codice.as_str()),
+        ("redirect_uri", ritorno.as_str()),
+        ("client_id", cid.as_str()),
+        ("code_verifier", verifica.as_str()),
+    ];
+    if let Some(s) = &sec {
+        scambio.push(("client_secret", s.as_str()));
+    }
+    chiedi_token(f, &scambio, ferma)
+}
+
+/// Le chiamate di una copia: token d'accesso in memoria, un rinnovo quando scade.
+pub struct Sessione {
+    f: Fornitore,
+    id: String,
+    accesso: Zeroizing<String>,
+    /// intestazioni fisse in piu' (Trakt: versione e chiave dell'API)
+    pub intestazioni: Vec<(String, String)>,
+    pub accept: &'static str,
+}
+
+impl std::fmt::Debug for Sessione {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Sessione").field("id", &self.id).finish_non_exhaustive()
+    }
+}
+
+impl Sessione {
+    /// Apre la sessione di un account: rinnova subito il token d'accesso.
+    pub fn apri(f: Fornitore, id: &str, ferma: &Ferma) -> Esito<Sessione> {
+        let mut s = Sessione { f, id: id.to_string(), accesso: Zeroizing::new(String::new()), intestazioni: Vec::new(), accept: "application/json" };
+        s.rinnova(ferma)?;
+        Ok(s)
+    }
+
+    fn rinnova(&mut self, ferma: &Ferma) -> Esito<()> {
+        let rinnovo = super::token(&self.id)?;
+        let cid = client_id(self.f.servizio)?;
+        // il secret si manda se c'e' (obbligatorio per chi lo chiede, facoltativo per Trakt: app vecchie)
+        let sec = segreto(self.f.servizio);
+        let mut campi = vec![("grant_type", "refresh_token"), ("refresh_token", rinnovo.as_str()), ("client_id", cid.as_str())];
+        if let Some(s) = &sec {
+            campi.push(("client_secret", s.as_str()));
+        }
+        let tk = chiedi_token(&self.f, &campi, ferma)?;
+        if !tk.rinnovo.is_empty() && tk.rinnovo.as_str() != rinnovo.as_str() {
+            // alcuni servizi danno un rinnovo nuovo a ogni giro: si salva subito
+            crate::spotify::chiavi::salva(&super::chiave(&self.id), &tk.rinnovo)?;
+        }
+        self.accesso = tk.accesso;
+        Ok(())
+    }
+
+    /// Un GET: `Ok` = codice e JSON; un 401 rinnova il token una volta e riprova.
+    pub fn get(&mut self, url: &str, ferma: &Ferma) -> Esito<(u16, Value)> {
+        let mut rinnovato = false;
+        loop {
+            let mut r = Richiesta::get(url)
+                .intestazione("Authorization", &format!("Bearer {}", self.accesso.as_str()))
+                .intestazione("Accept", self.accept)
+                .tempo(TEMPO)
+                .tetto(TETTO)
+                .rimandi(Rimandi::Nessuno);
+            for (k, v) in &self.intestazioni {
+                r = r.intestazione(k, v);
+            }
+            match chiama(&r, self.f.servizio.nome(), ferma)? {
+                (401, _) if !rinnovato => {
+                    rinnovato = true;
+                    self.rinnova(ferma)?;
+                }
+                (401, _) => return Err(Errore::valore(tf("Accesso a {0} scaduto o revocato: collega di nuovo l'account.", &[&self.f.servizio.nome()]))),
+                altro => return Ok(altro),
+            }
+        }
+    }
+
+    /// Un GET che deve andare (2xx), con un errore leggibile per il resto.
+    pub fn json(&mut self, url: &str, ferma: &Ferma) -> Esito<Value> {
+        match self.get(url, ferma)? {
+            (c, v) if (200..300).contains(&c) => Ok(v),
+            (c, _) => Err(Errore::valore(tf("{0} ha risposto {1}.", &[&self.f.servizio.nome(), &c]))),
+        }
+    }
+}

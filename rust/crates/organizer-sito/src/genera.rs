@@ -24,6 +24,8 @@ use crate::lingue_sito::{self, LINGUE, PUNTO_DECIMALE, SEGNA_CONTATTO, SEGNA_TIT
 pub const SITO: &str = "https://master-organizer.multiutility.space";
 /// Il codice sorgente, nel piede di ogni pagina.
 pub const REPO_GITHUB: &str = "https://github.com/mawlll/master-organizer";
+/// Quante novita' dell'ultima versione entrano in versione.json (il resto e' su GitHub).
+pub const NOVITA_NELL_AVVISO: usize = 3;
 
 /// I testi scritti nel programma: italiano, inglese, versioni, dati legali.
 const TESTI: &str = include_str!("testi.json");
@@ -1356,11 +1358,17 @@ impl Sito {
             sha.insert(chiave.into(), Value::String(s));
         }
         let firme = self.firme(v)?;
-        let dati = if firme.is_empty() {
+        let mut dati = if firme.is_empty() {
             json!({"versione": v, "sha256": sha})
         } else {
             json!({"versione": v, "sha256": sha, "firme": firme})
         };
+        // le prime novita' della versione (owner 19/12/2026): il programma le mostra nell'avviso,
+        // e se sono di piu' mette il link alla pagina della versione su GitHub
+        if let (Some(n), Some(d)) = (self.testi.versioni.first(), dati.as_object_mut()) {
+            let parte = |voci: &[String]| json!({"voci": voci.iter().take(NOVITA_NELL_AVVISO).collect::<Vec<_>>(), "totale": voci.len()});
+            d.insert("novita".into(), json!({"it": parte(&n.it), "en": parte(&n.en)}));
+        }
         // json.dumps(indent=1) con ensure_ascii: le impronte sono gia' ASCII (lette come tali)
         let testo = lingue_sito::json_python(&dati);
         Ok(testo.chars().map(|c| if c.is_ascii() { c.to_string() } else { format!("\\u{:04x}", c as u32) }).collect())

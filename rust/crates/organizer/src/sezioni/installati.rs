@@ -170,17 +170,34 @@ impl Installati {
     fn riepiloga(&mut self) {
         let Some(dubbi) = self.da_riepilogare.take() else { return };
         let (mut fatti, tutti) = coda::conta(&self.stati);
+        let mut falliti = 0usize;
         {
             let mut stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            // il gestore si e' chiuso da solo a installazione fatta (winget 1.30, 19/12/2026): se
+            // l'elenco riletto non propone piu' l'aggiornamento, il programma e' aggiornato
+            for (id, passo) in stati.iter_mut() {
+                let Passo::Fallito(c) = *passo else { continue };
+                if coda::caduto(c) && !self.voci.iter().any(|v| &v.id == id && v.nuova.is_some()) {
+                    *passo = Passo::Fatto;
+                    fatti += 1;
+                } else {
+                    falliti += 1;
+                }
+            }
             for id in dubbi {
                 let ancora = self.voci.iter().any(|v| v.id == id && v.nuova.is_some());
                 if ancora && stati.get(&id) == Some(&Passo::Fatto) {
                     stati.remove(&id);
-                    fatti -= 1;
+                    fatti = fatti.saturating_sub(1);
                 }
             }
         }
-        self.riepilogo = Some(tf("Aggiornati {0} su {1}.", &[&fatti, &tutti]));
+        let mut testo = tf("Aggiornati {0} su {1}.", &[&fatti, &tutti]);
+        if falliti > 0 {
+            testo.push(' ');
+            testo.push_str(&tf("{0} non riusciti: il perché è nella colonna «disponibile».", &[&falliti]));
+        }
+        self.riepilogo = Some(testo);
     }
 
     /// «Aggiorna gli spuntati».
@@ -235,6 +252,57 @@ impl Installati {
                         );
                     }
                     s.da_riepilogare = Some(dubbi);
+                    s.carica(f);
+                },
+            );
+        });
+    }
+
+    /// Gli id non riusciti che con i permessi di amministratore possono andare.
+    pub fn da_riprovare(&self) -> Vec<String> {
+        let stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut ids: Vec<String> = stati
+            .iter()
+            .filter(|(id, p)| matches!(p, Passo::Fallito(c) if coda::da_riprovare_con_permesso(*c)) && coda::id_sicuro(id) && self.voci.iter().any(|v| &v.id == *id && v.aggiornabile))
+            .map(|(id, _)| id.clone())
+            .collect();
+        ids.sort();
+        ids
+    }
+
+    /// «Riprova come amministratore»: Windows chiede il consenso una volta, poi winget aggiorna
+    /// con i permessi i programmi che senza non ci sono riusciti.
+    pub fn riprova_con_permesso(&mut self, f: &mut Finestra) {
+        let ids = self.da_riprovare();
+        if ids.is_empty() {
+            return;
+        }
+        let nomi: Vec<String> = ids.iter().map(|id| self.voci.iter().find(|v| &v.id == id).map_or_else(|| id.clone(), |v| v.nome.clone())).collect();
+        let domanda = tf("Riprovare {0} programmi con i permessi di amministratore? Windows chiede il consenso.", &[&ids.len()]) + "\n\n" + &elenco_breve(&nomi);
+        f.chiedi::<Installati>(&t("Programmi installati"), domanda, move |s, f| {
+            s.metti_stati(&ids, Passo::Aggiorno(None));
+            let chiesti = ids.clone();
+            f.in_fondo::<Installati, HashMap<String, i32>>(
+                &t("Aggiornamento"),
+                false,
+                move |_, _| Ok(coda::con_permesso(&chiesti)?),
+                move |s, codici, f| {
+                    if codici.is_empty() {
+                        // consenso non dato: tutto resta com'era
+                        s.metti_stati(&ids, Passo::Fallito(0x8A15_0019u32.cast_signed()));
+                        f.avviso(&t("Programmi installati"), t("Permesso di amministratore non dato: niente aggiornato."));
+                        return;
+                    }
+                    for id in &ids {
+                        let passo = match codici.get(id) {
+                            Some(0) => Passo::Fatto,
+                            Some(c) if *c == coda::GIA_AGGIORNATO => Passo::Fatto,
+                            Some(c) => Passo::Fallito(*c),
+                            None => Passo::Fallito(1),
+                        };
+                        s.metti_stati(std::slice::from_ref(id), passo);
+                    }
+                    s.da_riepilogare = Some(Vec::new());
                     s.carica(f);
                 },
             );
@@ -483,6 +551,14 @@ impl Scheda for Installati {
             Some(2) => self.aggiorna_tutto(f),
             Some(3) => self.disinstalla_spuntati(f),
             _ => {}
+        }
+        let da_riprovare = if self.fam == Some("winget") { self.da_riprovare().len() } else { 0 };
+        if da_riprovare > 0 {
+            ui.add_space(4.0);
+            let testo = tf("Riprova come amministratore ({0})", &[&da_riprovare]);
+            if ui.add(crate::pulsanti::Pulsante::new(testo, p).attivo(!f.occupato())).clicked() {
+                self.riprova_con_permesso(f);
+            }
         }
         {
             let stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);

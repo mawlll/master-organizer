@@ -145,6 +145,7 @@ private sealed interface Schermo {
     data class Sincronizza(val pc: SuPc) : Schermo
     data class Confronto(val pc: SuPc, val id: Int) : Schermo
     data class Backup(val pc: SuPc) : Schermo
+    data class Spotify(val pc: SuPc) : Schermo
     data class Disco(val dove: Dove, val id: Int, val nodo: Int) : Schermo
     data class Doppi(val dove: Dove, val id: Int) : Schermo
     data class Scegli(val scopo: Scopo, val cartella: File) : Schermo
@@ -155,7 +156,7 @@ private enum class Dopo {
     Disco, Doppi, Salute, Rovinati, Vuote, Temporanei, Bloccati, Programmi, Messaggio,
     Browser, Confronto,
     /** lavori che finiscono con una riga sola: restano sulla pagina d'attesa col loro titolo */
-    PuliziaBrowser, Sincronizzazione, Backup,
+    PuliziaBrowser, Sincronizzazione, Backup, Spotify,
 }
 
 private sealed interface Scopo {
@@ -225,6 +226,7 @@ private fun App() {
         is Schermo.Sincronizza -> Sincronizza(pila, s.pc)
         is Schermo.Confronto -> Confronto(pila, s)
         is Schermo.Backup -> Backup(pila, s.pc)
+        is Schermo.Spotify -> Spotify(pila, s.pc)
     }
 }
 
@@ -579,9 +581,20 @@ private fun Attesa(pila: Pila, s: Schermo.Attesa) {
     var errore by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(s.id) {
+        // un lavoro lungo puo' far sparire il PC per qualche secondo (un programma che si aggiorna
+        // riavvia servizi di rete): si riprova, e ci si arrende solo dopo molti errori di fila
+        var falliti = 0
         while (isActive) {
             val i = withContext(Dispatchers.IO) { runCatching { s.dove.cmd("lavoro", "id" to s.id) } }
-            i.onFailure { errore = it.message; return@LaunchedEffect }
+            if (i.isFailure) {
+                if (++falliti >= 15) {
+                    errore = i.exceptionOrNull()?.message
+                    return@LaunchedEffect
+                }
+                delay(2000)
+                continue
+            }
+            falliti = 0
             val v = i.getOrThrow()
             info = v
             when (v.optString("fase")) {
@@ -598,7 +611,7 @@ private fun Attesa(pila: Pila, s: Schermo.Attesa) {
                         Dopo.Programmi -> pc?.let { Schermo.Programmi(it, s.id) }
                         Dopo.Browser -> pc?.let { Schermo.Browser(it, s.id) }
                         Dopo.Confronto -> pc?.let { Schermo.Confronto(it, s.id) }
-                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup -> null
+                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup, Dopo.Spotify -> null
                     }
                     if (dopo != null) pila.sostituisci(dopo)
                     return@LaunchedEffect
@@ -716,6 +729,11 @@ private fun Doppi(pila: Pila, s: Schermo.Doppi) {
     var totale by remember { mutableIntStateOf(-1) }
     var letti by remember { mutableIntStateOf(0) }
     var dafare by remember { mutableStateOf<JSONObject?>(null) }
+    // tutti i file da mandare nel Cestino (uno per gruppo resta), in attesa del si'
+    var tutti by remember { mutableStateOf<List<String>?>(null) }
+    var occupato by remember { mutableStateOf(false) }
+    val nessuno = stringResource(R.string.nessun_doppione)
+    val finito = stringResource(R.string.doppi_tutti_fatto)
     fun carica(da: Int) {
         scope.nucleo({ errore = it; totale = 0 }) {
             val r = s.dove.cmd("duplicati_gruppi", "id" to s.id, "da" to da)
@@ -740,6 +758,40 @@ private fun Doppi(pila: Pila, s: Schermo.Doppi) {
         LazyColumn(contentPadding = p) {
             if (totale < 0) item { BarraNeon(null, Modifier.fillMaxWidth().padding(16.dp)) }
             if (totale == 0) item { Text(stringResource(R.string.nessun_doppione), Modifier.padding(16.dp)) }
+            if (totale > 0) {
+                item {
+                    Button(
+                        onClick = {
+                            occupato = true
+                            scope.nucleo({ errore = it; occupato = false }) {
+                                // si leggono tutti i gruppi, non solo quelli gia' mostrati
+                                val via = ArrayList<String>()
+                                var da = 0
+                                var tot = Int.MAX_VALUE
+                                while (da < tot) {
+                                    val r = s.dove.cmd("duplicati_gruppi", "id" to s.id, "da" to da)
+                                    val pagina = r.getJSONArray("gruppi").oggetti()
+                                    tot = r.getInt("totale_gruppi")
+                                    if (pagina.isEmpty()) break
+                                    for (g in pagina) {
+                                        val file = g.getJSONArray("file").oggetti()
+                                        // mai tutte le copie: un gruppo senza il file da tenere si salta
+                                        if (file.none { it.optBoolean("tieni") }) continue
+                                        file.filter { !it.optBoolean("tieni") }.forEach { via.add(it.getString("percorso")) }
+                                    }
+                                    da += pagina.size
+                                }
+                                scope.launch {
+                                    occupato = false
+                                    if (via.isEmpty()) avviso = nessuno else tutti = via
+                                }
+                            }
+                        },
+                        Modifier.padding(12.dp),
+                        enabled = !occupato,
+                    ) { Text(stringResource(R.string.elimina_tutti_doppi)) }
+                }
+            }
             items(gruppi) { g ->
                 Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -776,6 +828,32 @@ private fun Doppi(pila: Pila, s: Schermo.Doppi) {
                     val errori = r.getJSONArray("errori").testi()
                     scope.launch {
                         if (errori.isEmpty()) gruppi.remove(g) else errore = errori.joinToString("\n")
+                    }
+                }
+            }
+        }
+    }
+    tutti?.let { via ->
+        Conferma(stringResource(R.string.doppi_tutti_domanda, via.size), stringResource(R.string.cestino)) { si ->
+            tutti = null
+            if (si) {
+                occupato = true
+                scope.nucleo({ errore = it; occupato = false }) {
+                    var fatti = 0
+                    val errori = ArrayList<String>()
+                    // il PC ne accetta 500 alla volta
+                    for (blocco in via.chunked(500)) {
+                        val r = s.dove.cmd("cestina", "percorsi" to org.json.JSONArray(blocco))
+                        fatti += r.optInt("fatti")
+                        errori.addAll(r.getJSONArray("errori").testi())
+                    }
+                    scope.launch {
+                        occupato = false
+                        // l'elenco del lavoro e' vecchio: i gruppi fatti non si rileggono
+                        gruppi.clear()
+                        letti = 0
+                        totale = 0
+                        if (errori.isEmpty()) avviso = finito.format(fatti) else errore = errori.take(20).joinToString("\n")
                     }
                 }
             }
@@ -866,6 +944,7 @@ private fun titoloDi(d: Dopo): Int = when (d) {
     Dopo.Confronto -> R.string.confronto
     Dopo.Sincronizzazione -> R.string.sincronizza
     Dopo.Backup -> R.string.backup
+    Dopo.Spotify -> R.string.spotify
 }
 
 /** Avvia un lavoro sul PC e apre la pagina d'attesa. */
@@ -908,6 +987,8 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
                 Riga(stringResource(R.string.sincronizza), stringResource(R.string.sincronizza_sotto), { pila.vai(Schermo.Sincronizza(pc)) })
                 HorizontalDivider()
                 Riga(stringResource(R.string.backup), stringResource(R.string.backup_sotto), { pila.vai(Schermo.Backup(pc)) })
+                HorizontalDivider()
+                Riga(stringResource(R.string.spotify), stringResource(R.string.spotify_sotto), { pila.vai(Schermo.Spotify(pc)) })
                 HorizontalDivider()
             }
         }
@@ -1082,9 +1163,19 @@ private fun Monitor(pila: Pila, pc: SuPc) {
     var m by remember { mutableStateOf<JSONObject?>(null) }
     var errore by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(pc.id) {
+        // un attimo di rete persa non ferma il monitor: ci si arrende solo dopo molti errori di fila
+        var falliti = 0
         while (isActive) {
             val r = withContext(Dispatchers.IO) { runCatching { pc.cmd("monitor") } }
-            r.onFailure { errore = it.message; return@LaunchedEffect }
+            if (r.isFailure) {
+                if (++falliti >= 15) {
+                    errore = r.exceptionOrNull()?.message
+                    return@LaunchedEffect
+                }
+                delay(2000)
+                continue
+            }
+            falliti = 0
             m = r.getOrNull()
             delay(2000)
         }
@@ -1828,6 +1919,57 @@ private fun Backup(pila: Pila, pc: SuPc) {
         Conferma(stringResource(R.string.backup_domanda, x.optString("nome")), stringResource(R.string.esegui_ora)) { si ->
             daeseguire = null
             if (si) scope.lavoro(pila, pc, Dopo.Backup, { errore = it }) { pc.cmd("avvia_backup", "processo" to x.getString("id")) }
+        }
+    }
+    Messaggio(errore) { errore = null }
+}
+
+/** I profili Spotify collegati sul PC: stato e copia subito. Collegare, pianificare e importare solo dal PC. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Spotify(pila: Pila, pc: SuPc) {
+    val scope = rememberCoroutineScope()
+    var errore by remember { mutableStateOf<String?>(null) }
+    var profili by remember { mutableStateOf<List<JSONObject>?>(null) }
+    var giro by remember { mutableIntStateOf(0) }
+    var dacopiare by remember { mutableStateOf<JSONObject?>(null) }
+    LaunchedEffect(giro) {
+        scope.nucleo({ errore = it; profili = emptyList() }) { profili = pc.cmd("spotify").getJSONArray("profili").oggetti() }
+    }
+    // tornando dall'attesa di una copia si rilegge lo stato
+    LaunchedEffect(pila.schermi.size) { if (pila.cima is Schermo.Spotify) giro++ }
+    Pagina(stringResource(R.string.spotify), pila) { p ->
+        LazyColumn(contentPadding = p) {
+            val v = profili
+            if (v == null) item { BarraNeon(null, Modifier.fillMaxWidth().padding(16.dp)) }
+            if (v != null && v.isEmpty()) item { Text(stringResource(R.string.nessun_profilo_spotify), Modifier.padding(16.dp)) }
+            items(v ?: emptyList()) { x ->
+                val colore = if (x.optBoolean("guarda")) coloreSemaforo("arancio") else if (x.isNull("ore")) coloreSemaforo("non_si_sa") else coloreSemaforo("verde")
+                Card(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    Row(Modifier.height(IntrinsicSize.Min)) {
+                        Box(Modifier.width(6.dp).fillMaxHeight().background(colore))
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(x.optString("nome"), fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            if (!x.isNull("ore")) {
+                                val ore = x.optLong("ore")
+                                val testo = if (ore >= 48) stringResource(R.string.giorni_fa, (ore / 24).toInt()) else stringResource(R.string.ore_fa, ore.toInt())
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Pastiglia(testo, colore) }
+                            }
+                            Text(x.optString("stato"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            TextButton(onClick = { dacopiare = x }) { Text(stringResource(R.string.copia_ora)) }
+                        }
+                    }
+                }
+            }
+            item {
+                Text(stringResource(R.string.spotify_nota), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    dacopiare?.let { x ->
+        Conferma(stringResource(R.string.spotify_domanda, x.optString("nome")), stringResource(R.string.copia_ora)) { si ->
+            dacopiare = null
+            if (si) scope.lavoro(pila, pc, Dopo.Spotify, { errore = it }) { pc.cmd("avvia_spotify", "profilo" to x.getString("id")) }
         }
     }
     Messaggio(errore) { errore = null }

@@ -341,6 +341,14 @@
   "a_avv": "SHA-256-fingeravtrykket til sertifikatet APK-en er signert med, er <code class=\"impronta\">{c}</code>. Med Android-verktøyene: <code>apksigner verify --print-certs {f}</code>. Oppdateringer av appen har alltid samme sertifikat: Android nekter å installere en APK signert av noen andre over den."
  },
  "novita": {
+  "0.23.0": [
+   "Eksport, ny gruppe: kopier i CSV av det du har i musikk- og videotjenester, lagret på datamaskinen din og skrivebeskyttet. Spotify: spillelister, favoritter, podkaster, artister og lyttehistorikk for opptil 10 profiler, manuelt eller planlagt, med historikk; en kopi kan importeres til en annen konto.",
+   "Tjenester med API: Jellyfin, Emby, Plex, Trakt, Tidal og YouTube, hver med sin egen veiledning trinn for trinn. Nedlastede filer: Netflix-historikk, datapakkene fra Netflix og Spotify og Google Takeout fra YouTube slått sammen til CSV.",
+   "Andre tjenester, uoffisielle og etter eget valg: Deezer fra den offentlige profilen, YouTube Music med nettleserens informasjonskapsler, Tidal med en kode. De kan slutte å virke; veiledningen for hver av dem forteller om risikoene.",
+   "Meny med grupper som åpnes og lukkes. Når en jobb er ferdig, kan programmet spille av en lyd eller lukke seg selv, i tillegg til å sette datamaskinen i hvilemodus eller slå den av.",
+   "Installerte programmer: en mislykket oppdatering sier hvorfor med ord, og «Prøv igjen som administrator» gjør om dem som krever det, med ett enkelt samtykke. Varselet om ny versjon viser nyhetene.",
+   "Android-app 0.2.2: kopi av en Spotify-profil startet fra telefonen, «Slett alle duplikater» og flere forsøk når PC-en ikke svarer med en gang."
+  ],
   "0.22.0": [
    "Nettleser: profilene i Chrome, Edge, Brave, Opera, Vivaldi og Firefox og hvor mye plass de tar; tømming av bare hurtigminnet (informasjonskapsler, passord og historikk blir aldri lest eller rørt); bokmerker eksportert til HTML eller til en kopi kryptert med passord; liste over utvidelser.",
    "Synkroniser: par av mapper som holdes like i én retning, i modusene Kopier og Speil, med forhåndsvisning og valg ved konflikter. Ingenting overskrives uten en vei tilbake: gamle versjoner og fjernede filer havner i Papirkurven. Speil stopper hvis kilden er tom, hvis den ville fjerne for mange filer, eller hvis Papirkurven ikke er stor nok.",
@@ -547,6 +555,7 @@
      [
       "varsel om ny versjon: ved hver oppstart leser programmet en liten fil fra dette nettstedet (<code>versione.json</code>) for å få vite om en nyere versjon er ute. Det sender ingen data og ingen identifikatorer: nettstedet mottar bare IP-adressen og programmets versjonsnummer, som ved ethvert besøk, på vilkårene som er skrevet ovenfor. Det kan slås av i programmets Innstillinger; det laster ned og installerer den nye versjonen bare hvis du svarer «Ja», fra samme nettsted, og bare hvis den digitale signaturen stemmer;",
       "delen Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
+      "gruppen Eksport, bare hvis du kobler til en konto: programmet snakker direkte med tjenesten du velger (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music eller din egen Jellyfin- eller Emby-server) for å lese dataene dine og lagre dem som CSV på datamaskinen din; med «Importer» for Spotify også for å skrive dem til kontoen du angir. Tilgangstokener og informasjonskapsler blir liggende kryptert på datamaskinen din, passord lagres ikke, og den behandlingsansvarlige mottar ingenting. Hver tjeneste behandler forespørselen etter sin egen personvernerklæring. «Andre tjenester» bruker uoffisielle veier som kan være i strid med tjenestens vilkår: det får du vite før du kobler til;",
       "Fjernstyring og Android-app, bare hvis du slår dem på: telefonen styrer programmet over en kryptert kanal (Noise) sammenkoblet med en QR-kode som bare virker én gang; dataene går fra PC-en til telefonen og blir der, ingenting når den behandlingsansvarlige. Tilkoblingen går gjennom hjemmenettet ditt, gjennom Tailscale (Tailscale Inc., som behandler enhetenes IP-adresser etter sin egen personvernerklæring) eller gjennom et relé du drifter selv, som bare ser IP-adresser, tidspunkter og trafikkmengde. Android-appen har ingen konto, ingen reklame og ingen telemetri; den bruker kameraet bare til å lese QR-koden og filtilgangen bare til funksjonene på telefonen. Hver sammenkoblet telefon kan tilbakekalles fra PC-en;",
       "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din;",
       "delen Søkbare PDF-er, første gang du bruker et språk: språkfilen lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din. Dokumentene leses på datamaskinen din og sendes ingen steder;",
@@ -1012,6 +1021,15 @@
     [
      "Gjør skanninger om til PDF-er der teksten kan søkes og kopieres. <strong>Forhåndsvisning</strong> sier hvor mange sider som ikke har tekst; <strong>Gjør de avmerkede søkbare</strong> lager ved siden av hver en ny fil som slutter på «_ocr». Sidenes utseende endres ikke, og originalene blir. Med <strong>også bilder (JPG, PNG, TIFF)</strong> blir hvert bilde av et dokument til en PDF.",
      "Teksten leses av Tesseract på datamaskinen din: dokumentene går ikke ut på nettet. Tesseract og, for PDF-er, Ghostscript trengs: mangler de, installerer delen dem. Velg <strong>Dokumentenes språk</strong>; første gang lastes filen for språket ned fra GitHub."
+    ]
+   ],
+   [
+    "Eksport",
+    [
+     "Gruppen <strong>Eksport</strong> lagrer det du har i musikk- og videotjenester på datamaskinen, i CSV-filer som kan åpnes i et hvilket som helst regneark: spillelister, favoritter, sett, historikk. Det er skrivebeskyttede kopier: ingenting endres i tjenesten. De havner i <strong>Mappe for kopiene</strong>, én undermappe per konto, med den nyeste kopien i «ultimo» og historikken i daterte zip-filer. Passord lagres ikke; tokener og informasjonskapsler blir liggende kryptert på denne datamaskinen.",
+     "<strong>Spotify</strong>: du trenger din egen gratis Spotify-app (<strong>Veiledning Spotify</strong> oppretter den trinn for trinn, Client ID er nok). Opptil 10 profiler. <strong>Ta kopi nå</strong> lagrer spillelister, favorittlåter og -album, podkaster, lydbøker, artister du følger og lyttehistorikk; <strong>Planlegg…</strong> gjør det på nytt hver dag, én gang i uken eller med et visst antall dagers mellomrom. <strong>Importer en kopi…</strong> legger den tilbake i en profil, også en ny konto: du kan beholde det som er der eller erstatte det, og før noe røres, ser du opptellingen av hva som legges til og hva som fjernes.",
+     "<strong>Nedlastede filer</strong>: slår sammen til CSV filene som tjenestene lar deg laste ned: Netflix-historikken, pakken med dataene dine fra Netflix eller Spotify, Google Takeout fra YouTube. Velg mappen eller zip-filen; duplikater fjernes. Hver veiledning forteller hvor du ber om filen.",
+     "<strong>Tjenester med API</strong>: Jellyfin, Emby og Plex (sett og favoritter), Trakt, Tidal og YouTube, med den offisielle tilgangen til hver tjeneste og en veiledning for hver. <strong>Andre tjenester</strong> samler dem uten et åpent offisielt API: Deezer (offentlig profil, uten innlogging), YouTube Music (med nettleserens informasjonskapsler, som er like mye verdt som passordet) og Tidal Link (med en kode, uten å opprette en app). De kan slutte å virke og kan være i strid med tjenestens vilkår: veiledningen for hver av dem forteller hva du risikerer."
     ]
    ],
    [

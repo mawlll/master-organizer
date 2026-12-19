@@ -389,6 +389,10 @@ fn parser() -> Command {
     let p = p.subcommand(sincronizza());
     #[cfg(feature = "backup")]
     let p = p.subcommand(backup());
+    #[cfg(feature = "spotify")]
+    let p = p.subcommand(spotify());
+    #[cfg(feature = "servizi")]
+    let p = p.subcommand(servizi());
     let p = pianificazioni(p);
     p.subcommands([storico, annulla])
 }
@@ -485,6 +489,37 @@ pub(crate) fn rimetti_eco() {
 
 #[cfg(not(all(feature = "browser", any(windows, unix))))]
 pub(crate) fn rimetti_eco() {}
+
+/// Un segreto lungo incollato (i cookie): tutte le righe fino a una vuota o alla fine
+/// dell'ingresso, senza eco. Una riga sola non basta: quello che resta nel buffer della console
+/// lo leggerebbe la shell dopo, come un comando, e finirebbe a video e nella sua cronologia.
+#[cfg(feature = "browser")]
+fn leggi_incollato(domanda: &str) -> Esito<zeroize::Zeroizing<String>> {
+    #[cfg(any(test, feature = "prova"))]
+    if let Some(p) = crate::ambiente::variabile_piena("ORGANIZER_PASSWORD") {
+        return Ok(zeroize::Zeroizing::new(p));
+    }
+    const MASSIMO: usize = 64 * 1024;
+    let mut err = io::stderr();
+    let _ = write!(err, "{domanda} ");
+    let _ = err.flush();
+    let mut tutto = zeroize::Zeroizing::new(String::new());
+    senza_eco(|| {
+        loop {
+            let mut riga = zeroize::Zeroizing::new(String::new());
+            let letti = io::stdin().read_line(&mut riga)?;
+            if letti == 0 || riga.trim().is_empty() {
+                return Ok(());
+            }
+            // oltre il tetto si continua a leggere (il buffer va svuotato) ma non si tiene
+            if tutto.len() + riga.len() <= MASSIMO {
+                tutto.push_str(&riga);
+            }
+        }
+    })?;
+    let _ = writeln!(err);
+    Ok(tutto)
+}
 
 /// Esegue `leggi` con l'eco della console spenta (se l'ingresso e' una console), poi la riaccende.
 #[cfg(all(feature = "browser", windows))]
@@ -794,6 +829,487 @@ fn backup() -> Command {
                 .arg(id())
                 .arg(bandiera("si").help(t("cancella davvero, per sempre: senza, dice solo cosa c'è"))),
         )
+}
+
+/// `spotify`: i profili collegati, la copia in CSV, la pianificazione, il Client ID.
+#[cfg(feature = "spotify")]
+fn spotify() -> Command {
+    let id = || Arg::new("id").value_name("ID").required(true).help(t("l'id del profilo (vedi spotify profili)"));
+    let json = || bandiera("json").help(t("uscita in JSON"));
+    con_aiuto(comando("spotify"), "copia in CSV di playlist, preferiti e ascolti dei profili Spotify (sola lettura)")
+        .subcommand_required(true)
+        .subcommand(con_aiuto(comando("profili"), "i profili collegati, l'ultima copia e quando scade il login").arg(json()))
+        .subcommand(
+            con_aiuto(comando("collega"), "collega un profilo: si apre il browser per il consenso su Spotify")
+                .arg(Arg::new("profilo").long("profilo").value_name("ID").help(t("rifà il login di questo profilo"))),
+        )
+        .subcommand(
+            con_aiuto(comando("esegui"), "fa adesso la copia di un profilo")
+                .arg(id())
+                .arg(bandiera("pianificato").help(t("giro pianificato: copia solo se tocca secondo la cadenza"))),
+        )
+        .subcommand(
+            con_aiuto(comando("pianifica"), "copia automatica: ogni giorno, ogni settimana o ogni N giorni")
+                .arg(id())
+                .arg(Arg::new("ora").long("ora").value_name("HH:MM").required(true))
+                .arg(
+                    Arg::new("cadenza")
+                        .long("cadenza")
+                        .value_name("CADENZA")
+                        .default_value("giornaliera")
+                        .help(t("giornaliera, settimanale:1-7 (1 = lunedì) o ogni:2-30")),
+                ),
+        )
+        .subcommand(con_aiuto(comando("non-pianificare"), "toglie la copia automatica di un profilo").arg(id()))
+        .subcommand(
+            con_aiuto(comando("importa"), "rimette una copia su un profilo collegato (anche un account che ha già i suoi preferiti)")
+                .arg(Arg::new("da").value_name("COPIA").required(true).value_parser(percorso).help(t("la cartella «ultimo» o uno zip dello storico")))
+                .arg(Arg::new("in").long("in").value_name("ID").required(true).help(t("il profilo di destinazione (vedi spotify profili)")))
+                .arg(
+                    Arg::new("modo")
+                        .long("modo")
+                        .value_name("MODO")
+                        .required(true)
+                        .value_parser(["mantieni", "sostituisci"])
+                        .help(t("mantieni: aggiunge solo quello che manca; sostituisci: toglie quello che non c'è nella copia (prima copia il profilo)")),
+                )
+                .arg(bandiera("si").help(t("scrive davvero su Spotify: senza, solo anteprima"))),
+        )
+        .subcommand(
+            con_aiuto(comando("scollega"), "scollega un profilo: toglie il login dal PC, le copie restano")
+                .arg(id())
+                .arg(bandiera("si").help(t("scollega davvero: senza, dice solo cosa succede"))),
+        )
+        .subcommand(
+            con_aiuto(comando("client-id"), "il Client ID della tua app Spotify (mai il Client secret)")
+                .arg(Arg::new("valore").value_name("CLIENT_ID").required(true))
+                .arg(bandiera("secondo").help(t("il secondo Client ID, per i profili dal sesto al decimo"))),
+        )
+        .subcommand(
+            con_aiuto(comando("cartella"), "dove vanno le copie e quanti giorni di storico tenere")
+                .arg(Arg::new("percorso").value_name("CARTELLA").value_parser(percorso))
+                .arg(Arg::new("giorni").long("giorni").value_name("N").value_parser(clap::value_parser!(u32))),
+        )
+}
+
+/// `export`: file scaricati (Netflix, pacchetti GDPR, Takeout) e account dei servizi.
+#[cfg(feature = "servizi")]
+fn servizi() -> Command {
+    let id = || Arg::new("id").value_name("ID").required(true).help(t("l'id dell'account (vedi export account)"));
+    con_aiuto(comando("export"), "copie da file scaricati (Netflix, Spotify, Google Takeout) e dai server media di casa")
+        .subcommand_required(true)
+        .subcommand(
+            con_aiuto(comando("file"), "unisce in CSV i file scaricati: Netflix, pacchetto dei dati di Netflix o Spotify, Google Takeout")
+                .arg(Arg::new("da").value_name("FILE").required(true).num_args(1..).value_parser(percorso).help(t("file, cartelle o zip")))
+                .arg(Arg::new("in").long("in").value_name("CARTELLA").value_parser(percorso).help(t("dove scrivere (normale: «File scaricati» nella cartella delle copie)"))),
+        )
+        .subcommand(con_aiuto(comando("account"), "gli account collegati e l'ultima copia").arg(bandiera("json").help(t("uscita in JSON"))))
+        .subcommand(
+            con_aiuto(comando("collega-deezer"), "collega un profilo pubblico di Deezer (non ufficiale: senza login, solo quello che il profilo mostra a tutti)")
+                .arg(Arg::new("profilo").value_name("INDIRIZZO").required(true).help(t("l'indirizzo del profilo o il suo numero"))),
+        )
+        .subcommand(con_aiuto(
+            comando("collega-ytmusic"),
+            "collega YouTube Music coi cookie del browser (non ufficiale: i cookie si chiedono, valgono come la password e si salvano cifrati)",
+        ))
+        .subcommand(
+            con_aiuto(comando("collega-server"), "collega un utente di Jellyfin o Emby (la password si chiede e non si salva)")
+                .arg(Arg::new("indirizzo").long("indirizzo").value_name("URL").required(true).help(t("per esempio http://192.168.1.10:8096")))
+                .arg(Arg::new("utente").long("utente").value_name("NOME").required(true)),
+        )
+        .subcommand(
+            con_aiuto(comando("collega"), "collega un account di Tidal, YouTube, Trakt o Plex (login nel browser o con un codice); tidalapp = Tidal non ufficiale, senza app")
+                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["tidal", "youtube", "trakt", "plex", "tidalapp"])),
+        )
+        .subcommand(
+            con_aiuto(comando("client-id"), "il Client ID della tua app (Tidal, YouTube, Trakt)")
+                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["tidal", "youtube", "trakt"]))
+                .arg(Arg::new("valore").value_name("CLIENT_ID").required(true)),
+        )
+        .subcommand(
+            con_aiuto(comando("segreto"), "il client secret della tua app (YouTube desktop, Trakt): si chiede e si salva cifrato")
+                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["youtube", "trakt"])),
+        )
+        .subcommand(con_aiuto(comando("copia"), "fa adesso la copia di un account").arg(id()))
+        .subcommand(
+            con_aiuto(comando("scollega"), "scollega un account: toglie l'accesso dal PC, le copie restano")
+                .arg(id())
+                .arg(bandiera("si").help(t("scollega davvero: senza, dice solo cosa succede"))),
+        )
+        .subcommand(con_aiuto(comando("cartella"), "dove vanno le copie").arg(Arg::new("percorso").value_name("CARTELLA").value_parser(percorso)))
+}
+
+#[cfg(feature = "servizi")]
+fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::servizi as sv;
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    let data = |unix: i64| {
+        chrono::DateTime::from_timestamp(unix, 0)
+            .map(|d| d.with_timezone(&chrono::Local).format("%Y-%m-%d %H:%M").to_string())
+            .unwrap_or_default()
+    };
+    match modo {
+        "file" => {
+            let da: Vec<PathBuf> = s.get_many::<PathBuf>("da").map(|v| v.cloned().collect()).unwrap_or_default();
+            let verso = match s.get_one::<PathBuf>("in") {
+                Some(p) => p.clone(),
+                None => sv::carica()?.cartella_copie().join("File scaricati"),
+            };
+            let e = sv::file::importa(&da, &verso, &c.ferma)?;
+            for p in &e.parti {
+                u.riga(&tf("{0}: {1} righe nuove, {2} in tutto", &[&p.file, &p.nuove, &p.totale]));
+            }
+            for x in &e.saltati {
+                u.riga(&format!("  ! {x}"));
+            }
+            u.riga(&tf("Cartella: {0}", &[&e.cartella.display()]));
+            u.metti("esito", serde_json::to_value(&e).unwrap_or_default());
+            Ok(OK)
+        }
+        "account" => {
+            u.json |= s.get_flag("json");
+            let i = sv::carica()?;
+            let mut voci = Vec::new();
+            for a in &i.account {
+                let ultima = if a.ultima_ok > 0 { data(a.ultima_ok) } else { t("mai") };
+                u.riga(&format!("{}  {} {} ({}): {} {ultima}", crate::spotify::impronta(&a.id), a.servizio.nome(), a.nome, a.indirizzo, t("ultima copia")));
+                if !a.errore.is_empty() {
+                    u.riga(&format!("    ! {}", a.errore));
+                }
+                voci.push(json!({"id": crate::spotify::impronta(&a.id), "servizio": a.servizio.nome(), "nome": a.nome,
+                    "indirizzo": a.indirizzo, "ultima_copia": (a.ultima_ok > 0).then(|| data(a.ultima_ok)), "errore": a.errore}));
+            }
+            if i.account.is_empty() {
+                u.riga(&t("Nessun account collegato."));
+            }
+            u.metti("account", Value::Array(voci));
+            u.metti("cartella", json!(testo(&i.cartella_copie())));
+            Ok(OK)
+        }
+        "collega-deezer" => {
+            let a = sv::deezer::collega(testo_di(s, "profilo"), &c.ferma)?;
+            u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
+            Ok(OK)
+        }
+        #[cfg(feature = "browser")]
+        "collega-ytmusic" => {
+            let cookie = leggi_incollato(&t("Cookie di music.youtube.com (incolla, poi una riga vuota):"))?;
+            let a = sv::ytmusic::collega(&cookie, &c.ferma)?;
+            u.riga(&tf("Collegato: {0} (id {1}).", &[&a.servizio.nome(), &crate::spotify::impronta(&a.id)]));
+            Ok(OK)
+        }
+        #[cfg(feature = "browser")]
+        "collega-server" => {
+            // prima l'indirizzo e il server: la password si chiede solo se servira'
+            sv::server::riconosci(testo_di(s, "indirizzo"), &c.ferma)?;
+            let password = leggi_password(&t("Password del server:"))?;
+            let a = sv::server::collega(testo_di(s, "indirizzo"), testo_di(s, "utente"), &password, &c.ferma)?;
+            u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
+            Ok(OK)
+        }
+        "copia" => {
+            let riassunto = sv::copia_account(testo_di(s, "id"), &c.ferma, &|passo: &str| {
+                if c.avanzamento {
+                    eprint!("\r{:60}", passo.chars().take(60).collect::<String>());
+                }
+            })?;
+            c.fine_avanzamento();
+            u.riga(&riassunto);
+            u.metti("esito", json!(riassunto));
+            Ok(OK)
+        }
+        "collega" => {
+            let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
+            let apri = |url: &str| -> Esito<()> {
+                eprintln!("{}", t("Si apre il browser per il consenso. Se non si apre, copia questo indirizzo:"));
+                eprintln!("{url}");
+                let _ = crate::processo::apri_indirizzo(url);
+                Ok(())
+            };
+            let a = match servizio {
+                sv::Servizio::Tidal => sv::tidal::collega(&c.ferma, &apri)?,
+                sv::Servizio::Youtube => sv::youtube::collega(&c.ferma, &apri)?,
+                sv::Servizio::Plex => sv::plex::collega(&c.ferma, &apri)?,
+                sv::Servizio::Trakt => sv::trakt::collega(&c.ferma, &|url: &str, codice: &str| {
+                    eprintln!("{}", tf("Su {0} scrivi il codice: {1}", &[&url, &codice]));
+                    let _ = crate::processo::apri_indirizzo(url);
+                    Ok(())
+                })?,
+                sv::Servizio::TidalApp => sv::tidal_app::collega(&c.ferma, &|url: &str, codice: &str| {
+                    eprintln!("{}", tf("Su {0} scrivi il codice: {1}", &[&url, &codice]));
+                    let _ = crate::processo::apri_indirizzo(&format!("{url}/{codice}"));
+                    Ok(())
+                })?,
+                _ => return Err(Errore::valore(t("Per Jellyfin ed Emby: export collega-server."))),
+            };
+            u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
+            Ok(OK)
+        }
+        "client-id" => {
+            let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
+            sv::oauth::metti_client_id(servizio, testo_di(s, "valore"))?;
+            u.riga(&t("Client ID salvato."));
+            Ok(OK)
+        }
+        #[cfg(feature = "browser")]
+        "segreto" => {
+            let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
+            let segreto = leggi_password(&t("Client secret:"))?;
+            sv::oauth::metti_segreto(servizio, &segreto)?;
+            u.riga(&t("Client secret salvato, cifrato."));
+            Ok(OK)
+        }
+        "scollega" => {
+            let i = sv::carica()?;
+            let a = i.account(testo_di(s, "id")).cloned().ok_or_else(|| Errore::valore(t("Nessun account con questo id.")))?;
+            if !s.get_flag("si") {
+                u.riga(&tf("Con --si si scollega «{0}»: l'accesso viene tolto da questo PC, le copie restano.", &[&a.nome]));
+                return Ok(OK);
+            }
+            sv::scollega(&a.id)?;
+            u.riga(&tf("Scollegato: {0}.", &[&a.nome]));
+            Ok(OK)
+        }
+        "cartella" => {
+            if let Some(p) = s.get_one::<PathBuf>("percorso") {
+                if !p.is_absolute() {
+                    return Err(Errore::valore(t("Serve un percorso completo.")));
+                }
+                sv::modifica(|i| {
+                    i.destinazione = p.display().to_string();
+                    Ok(())
+                })?;
+            }
+            u.riga(&tf("Cartella delle copie: {0}", &[&sv::carica()?.cartella_copie().display()]));
+            Ok(OK)
+        }
+        _ => Ok(USO),
+    }
+}
+
+/// «giornaliera», «settimanale:N», «ogni:N».
+#[cfg(feature = "spotify")]
+fn cadenza_di(testo: &str) -> Esito<crate::spotify::Cadenza> {
+    use crate::spotify::Cadenza;
+    let testo = testo.trim().to_lowercase();
+    let numero = |n: &str| n.trim().parse::<u32>().ok();
+    let c = match testo.split_once(':') {
+        None if testo == "giornaliera" => Some(Cadenza::Giornaliera),
+        Some(("settimanale", n)) => numero(n).filter(|g| (1..=7).contains(g)).map(|g| Cadenza::Settimanale { giorno: g as u8 }),
+        Some(("ogni", n)) => {
+            numero(n).filter(|g| (2..=crate::spotify::GIORNI_MASSIMI).contains(g)).map(|giorni| Cadenza::OgniGiorni { giorni })
+        }
+        _ => None,
+    };
+    c.ok_or_else(|| Errore::valore(t("cadenza: giornaliera, settimanale:1-7 o ogni:2-30")))
+}
+
+#[cfg(feature = "spotify")]
+fn cmd_spotify(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::spotify::{self as sp, Profilo};
+    let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
+    let quale = |s: &ArgMatches| -> Esito<Profilo> {
+        sp::per_impronta(testo_di(s, "id")).ok_or_else(|| Errore::valore(t("Nessun profilo Spotify con questo id.")))
+    };
+    let data = |unix: i64| {
+        chrono::DateTime::from_timestamp(unix, 0)
+            .map(|d| d.with_timezone(&chrono::Local).format("%Y-%m-%d %H:%M").to_string())
+            .unwrap_or_default()
+    };
+    let breve = |p: &Profilo| {
+        let pian = sp::pianificazione(p);
+        json!({
+            "id": sp::impronta(&p.id), "nome": p.nome, "cartella": p.cartella,
+            "ultima_copia": (p.ultima_ok > 0).then(|| data(p.ultima_ok)), "playlist": p.numero,
+            "saltate": p.saltate, "errore": p.errore, "scaduto": p.scaduto, "login_scade": data(p.scade()),
+            "in_scadenza": p.in_scadenza(sp::adesso()), "in_ritardo": sp::in_ritardo(p),
+            "pianificata": pian.as_ref().map(|j| j.ora.clone()), "cadenza": p.cadenza,
+        })
+    };
+    match modo {
+        "profili" | "stato" => {
+            u.json |= s.get_flag("json");
+            let a = sp::carica()?;
+            let mut voci = Vec::new();
+            for p in &a.profili {
+                let ultima = if p.ultima_ok > 0 { data(p.ultima_ok) } else { t("mai") };
+                u.riga(&format!("{}  {}: {} {ultima}, {} playlist", sp::impronta(&p.id), p.nome, t("ultima copia"), p.numero));
+                if let Some(j) = sp::pianificazione(p) {
+                    u.riga(&format!("    {}", tf("copia automatica alle {0}", &[&j.ora])));
+                }
+                if p.scaduto {
+                    u.riga(&format!("    ! {}", t("login scaduto o revocato: spotify collega --profilo <id>")));
+                } else if p.in_scadenza(sp::adesso()) {
+                    u.riga(&format!("    ! {}", tf("il login scade il {0}: rifallo prima", &[&data(p.scade())])));
+                }
+                if sp::in_ritardo(p) {
+                    u.riga(&format!("    ! {}", t("copia automatica in ritardo: il PC era spento all'ora del giro?")));
+                }
+                if !p.errore.is_empty() {
+                    u.riga(&format!("    ! {}", p.errore));
+                }
+                if !p.saltate.is_empty() {
+                    u.riga(&format!("    {}: {}", t("non lette"), p.saltate.join(", ")));
+                }
+                voci.push(breve(p));
+            }
+            if a.profili.is_empty() {
+                u.riga(&t("Nessun profilo Spotify collegato."));
+            }
+            u.metti("profili", Value::Array(voci));
+            u.metti("cartella", json!(testo(&a.cartella_copie())));
+            Ok(OK)
+        }
+        "collega" => {
+            let profilo = s.try_get_one::<String>("profilo").ok().flatten().cloned();
+            let id = match profilo {
+                Some(imp) => Some(sp::per_impronta(&imp).ok_or_else(|| Errore::valore(t("Nessun profilo Spotify con questo id.")))?.id),
+                None => None,
+            };
+            let p = sp::collega(&c.ferma, id.as_deref(), &|url: &str| {
+                eprintln!("{}", t("Si apre il browser per il consenso su Spotify. Se non si apre, copia questo indirizzo:"));
+                eprintln!("{url}");
+                let _ = crate::processo::apri_indirizzo(url);
+                Ok(())
+            })?;
+            u.riga(&tf("Collegato: {0} (id {1}).", &[&p.nome, &sp::impronta(&p.id)]));
+            u.metti("profilo", breve(&p));
+            Ok(OK)
+        }
+        "esegui" => {
+            let p = quale(s)?;
+            if s.get_flag("pianificato") && !sp::tocca(&p) {
+                u.riga(&t("Oggi non tocca: nessuna copia."));
+                u.metti("copiato", json!(false));
+                return Ok(OK);
+            }
+            let e = sp::copia::esegui(&p.id, &c.ferma, &|passo: &str| {
+                if c.avanzamento {
+                    eprint!("\r{:60}", passo.chars().take(60).collect::<String>());
+                }
+            })?;
+            c.fine_avanzamento();
+            u.riga(&tf("Copia di «{0}»: {1} playlist in {2}.", &[&p.nome, &e.playlist, &e.zip.display()]));
+            if !e.saltate.is_empty() {
+                u.riga(&format!("{}: {}", t("non lette"), e.saltate.join(", ")));
+            }
+            if e.bloccati > 0 {
+                u.riga(&tf("{0} file di «ultimo» aperti in un altro programma: aggiornati alla prossima copia.", &[&e.bloccati]));
+            }
+            u.metti("copiato", json!(true));
+            u.metti("playlist", json!(e.playlist));
+            u.metti("saltate", json!(e.saltate));
+            u.metti("zip", json!(testo(&e.zip)));
+            Ok(OK)
+        }
+        "pianifica" => {
+            let p = quale(s)?;
+            let j = sp::pianifica(&p.id, testo_di(s, "ora"), cadenza_di(testo_di(s, "cadenza"))?)?;
+            u.riga(&tf("Pianificata: {0} alle {1}.", &[&j.nome, &j.ora]));
+            u.metti("pianificazione", serde_json::to_value(&j).unwrap_or_default());
+            Ok(OK)
+        }
+        "importa" => {
+            use crate::spotify::importa::{self, Modo};
+            let verso = sp::per_impronta(testo_di(s, "in")).ok_or_else(|| Errore::valore(t("Nessun profilo Spotify con questo id.")))?;
+            let modo = if testo_di(s, "modo") == "sostituisci" { Modo::Sostituisci } else { Modo::Mantieni };
+            let si = s.get_flag("si");
+            if modo == Modo::Sostituisci && !si {
+                u.riga(&t("Con «sostituisci» si toglie dalla libreria quello che non c'è nella copia. Prima si copia il profilo di destinazione; senza --si solo anteprima."));
+            }
+            let avanza = |passo: &str| {
+                if c.avanzamento {
+                    eprint!("\r{:60}", passo.chars().take(60).collect::<String>());
+                }
+            };
+            let prep = importa::prepara(&percorso_di(s, "da"), &verso.id, modo, &c.ferma, &|url: &str| {
+                eprintln!("{}", t("Si apre il browser per il consenso su Spotify. Se non si apre, copia questo indirizzo:"));
+                eprintln!("{url}");
+                let _ = crate::processo::apri_indirizzo(url);
+                Ok(())
+            }, &avanza)?;
+            c.fine_avanzamento();
+            let r = prep.piano.riassunto();
+            let elenco = |m: &std::collections::BTreeMap<String, usize>| {
+                m.iter().filter(|x| *x.1 > 0).map(|(k, v)| format!("{} {v}", t(k))).collect::<Vec<_>>().join(", ")
+            };
+            u.riga(&tf("Su «{0}»: da aggiungere {1}.", &[&prep.nome, &elenco(&r.aggiungi)]));
+            if !r.togli.is_empty() {
+                u.riga(&tf("Da togliere: {0}.", &[&elenco(&r.togli)]));
+            }
+            u.riga(&tf(
+                "Playlist: {0} nuove, {1} completate, {2} da seguire, {3} brani.",
+                &[&r.playlist_nuove, &r.playlist_completate, &r.playlist_seguite, &r.brani_in_playlist],
+            ));
+            if !r.playlist_non_piu_seguite.is_empty() {
+                u.riga(&tf("Playlist da non seguire più: {0}.", &[&r.playlist_non_piu_seguite.join(", ")]));
+            }
+            u.metti("anteprima", serde_json::to_value(&r).unwrap_or_default());
+            if prep.piano.vuoto() {
+                u.riga(&t("Niente da fare: il profilo ha già tutto."));
+                return Ok(OK);
+            }
+            if !si {
+                u.riga(&t("Aggiungi --si per scrivere davvero su Spotify."));
+                return Ok(OK);
+            }
+            let e = importa::applica(prep, &c.ferma, &avanza)?;
+            c.fine_avanzamento();
+            u.riga(&tf(
+                "Import fatto: {0} aggiunti, {1} tolti, {2} playlist create, {3} brani in playlist.",
+                &[&e.aggiunti, &e.tolti, &e.playlist_create, &e.brani_in_playlist],
+            ));
+            for x in &e.rifiutati {
+                u.riga(&format!("  ! {x}"));
+            }
+            u.metti("esito", serde_json::to_value(&e).unwrap_or_default());
+            Ok(if e.rifiutati.is_empty() { OK } else { ERRORI })
+        }
+        "non-pianificare" => {
+            let p = quale(s)?;
+            let tolta = sp::togli_pianificazione(&p.id)?;
+            u.riga(&if tolta { t("Copia automatica tolta.") } else { t("Nessuna copia automatica da togliere.") });
+            Ok(OK)
+        }
+        "scollega" => {
+            let p = quale(s)?;
+            if !s.get_flag("si") {
+                u.riga(&tf(
+                    "«{0}» sarà scollegato: login tolto dal PC e niente più copie. Le copie fatte restano. Aggiungi --si.",
+                    &[&p.nome],
+                ));
+                return Ok(OK);
+            }
+            sp::scollega(&p.id)?;
+            u.riga(&tf("Scollegato: {0}. Per togliere anche il consenso su Spotify: spotify.com/account/apps.", &[&p.nome]));
+            Ok(OK)
+        }
+        "client-id" => {
+            let n = if s.get_flag("secondo") { 2 } else { 1 };
+            sp::metti_client_id_n(n, testo_di(s, "valore"))?;
+            u.riga(&t("Client ID salvato."));
+            Ok(OK)
+        }
+        "cartella" => {
+            let dove = s.try_get_one::<PathBuf>("percorso").ok().flatten().cloned();
+            let giorni = s.try_get_one::<u32>("giorni").ok().flatten().copied();
+            if dove.as_ref().is_some_and(|d| !d.is_absolute()) {
+                return Err(Errore::valore(t("Serve un percorso completo.")));
+            }
+            let a = sp::modifica(|a| {
+                if let Some(d) = &dove {
+                    a.destinazione = testo(d);
+                }
+                if let Some(g) = giorni {
+                    a.giorni_storico = g.min(3650);
+                }
+                Ok(a.clone())
+            })?;
+            u.riga(&tf("Copie in {0}, storico di {1} giorni.", &[&a.cartella_copie().display(), &a.giorni_storico]));
+            Ok(OK)
+        }
+        _ => Ok(USO),
+    }
 }
 
 #[cfg(feature = "backup")]
@@ -1872,6 +2388,10 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "sincronizza" => cmd_sincronizza(u, c, s),
         #[cfg(feature = "backup")]
         "backup" => cmd_backup(u, c, s),
+        #[cfg(feature = "spotify")]
+        "spotify" => cmd_spotify(u, c, s),
+        #[cfg(feature = "servizi")]
+        "export" => cmd_servizi(u, c, s),
         _ => Ok(USO),
     }
 }
@@ -2012,6 +2532,7 @@ fn pianificazione(u: &mut Uscita, comando: &str, m: &ArgMatches) -> Esito<i32> {
                     }
                     Some(pianifica::Azione::Elimina) => format!("  {}", t("elimina per sempre")),
                     Some(pianifica::Azione::Backup { .. }) => format!("  {}", t("Backup")),
+                    Some(pianifica::Azione::Spotify { .. }) => format!("  {}", t("Spotify")),
                 };
                 let riga = tf("{0}  ogni giorno alle {1}  {2}  [{3}]", &[&j.id, &j.ora, &j.nome, &ultimo]);
                 u.riga(&(riga + &azione));

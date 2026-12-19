@@ -190,7 +190,10 @@ fn test_pagine_di_ogni_lingua() {
             }
         }
     }
-    let letto: Value = serde_json::from_str(&sito.versione_json().unwrap()).unwrap();
+    let vj = sito.versione_json().unwrap();
+    // con le novita' resta ben sotto il tetto (16384, versione::TETTO del programma) dei programmi gia' installati
+    assert!(vj.len() < 16384 / 2, "{}", vj.len());
+    let letto: Value = serde_json::from_str(&vj).unwrap();
     assert_eq!(letto["versione"], sito.versioni()[0].versione.as_str());
     assert!(letto["sha256"].get("windows").is_some());
 }
@@ -295,8 +298,10 @@ fn android_con_e_senza_apk() {
         assert!(pg.contains(&format!("<a href=\"{}download.html#android\">Android</a>", l.casa)), "{c}");
     }
     let vj = sito.versione_json().unwrap();
-    assert!(!vj.contains("apk") && !vj.contains("android") && !vj.contains("firme"), "{vj}");
     let letto: Value = serde_json::from_str(&vj).unwrap();
+    // l'APK mai fra i file che il programma per PC prende per se' (le novita' possono nominarlo)
+    let file = format!("{}{}", letto["sha256"], letto.get("firme").map(Value::to_string).unwrap_or_default());
+    assert!(!file.contains("apk") && !file.contains("android") && letto.get("firme").is_none(), "{vj}");
     assert_eq!(letto["versione"], v.as_str());
 }
 
@@ -310,15 +315,16 @@ fn linux_vecchio_e_niente_mac() {
     assert!(sc.contains("Per Linux è disponibile la versione 0.9.0: la scheda Media arriverà in seguito."));
     assert!(!sc.contains("id=\"macos\"") && !pg.contains("nota anche"));
     assert!(pg.contains("<span class=\"nota\" data-os=\"win\">Windows 10 e 11 a 64 bit · 61,4 MB ·"));
-    let vj = sito.versione_json().unwrap();
-    assert_eq!(
-        vj,
-        format!(
-            "{{\n \"versione\": \"{}\",\n \"sha256\": {{\n  \"windows\": \"{:064x}\"\n }}\n}}\n",
-            sito.versioni()[0].versione,
-            1
-        )
-    );
+    let mut vj: Value = serde_json::from_str(&sito.versione_json().unwrap()).unwrap();
+    let ultima = &sito.versioni()[0];
+    let novita = vj.as_object_mut().unwrap().remove("novita").unwrap();
+    assert_eq!(vj, serde_json::json!({"versione": ultima.versione, "sha256": {"windows": format!("{:064x}", 1)}}));
+    // le prime novita' nelle due lingue, e quante sono in tutto
+    for (codice, voci) in [("it", &ultima.it), ("en", &ultima.en)] {
+        let n = voci.len().min(crate::genera::NOVITA_NELL_AVVISO);
+        assert_eq!(novita[codice]["voci"], serde_json::json!(voci[..n]), "{codice}");
+        assert_eq!(novita[codice]["totale"], voci.len(), "{codice}");
+    }
 }
 
 /// Solo l'ultima versione in download/: la tabella ha una riga sola, le novita' restano tutte.

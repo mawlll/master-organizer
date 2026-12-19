@@ -71,6 +71,35 @@ pub fn apri(percorso: &Path) -> io::Result<()> {
     Ok(())
 }
 
+/// Apre un indirizzo web (solo `http`/`https`) nel browser predefinito. Su Windows non con
+/// `explorer`: con un indirizzo lungo pieno di `&` (il consenso di Spotify) explorer apre la
+/// cartella Documenti invece del browser. `rundll32 url.dll,FileProtocolHandler` passa
+/// l'indirizzo intero al browser predefinito.
+pub fn apri_indirizzo(url: &str) -> io::Result<()> {
+    let minuscolo = url.to_ascii_lowercase();
+    if !(minuscolo.starts_with("https://") || minuscolo.starts_with("http://"))
+        || url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '"')
+    {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "indirizzo non valido"));
+    }
+    if let Some(finto) = crate::innesto!("processo.apri", ApriFinto) {
+        return finto(Path::new(url));
+    }
+    let mut c = match ambiente::sistema() {
+        ambiente::Sistema::Windows => {
+            let mut c = Command::new("rundll32.exe");
+            c.arg("url.dll,FileProtocolHandler");
+            c
+        }
+        ambiente::Sistema::Mac => Command::new("open"),
+        _ => Command::new("xdg-open"),
+    };
+    c.arg(url).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    let mut figlio = c.spawn()?;
+    std::thread::spawn(move || figlio.wait());
+    Ok(())
+}
+
 /// Il lancio finto in una finestra nera dei collaudi: riceve il comando.
 pub type ConsoleFinto = Arc<dyn Fn(&[String]) -> io::Result<()> + Send + Sync>;
 
@@ -527,6 +556,52 @@ fn eseguibile(p: &Path) -> bool {
 #[cfg(not(unix))]
 fn eseguibile(p: &Path) -> bool {
     p.is_file()
+}
+
+/// Il comando che fa girare un comando di PowerShell con il permesso di amministratore e ne scrive la risposta.
+/// L'uscita di quel processo non si puo' leggere: la manda su un canale (named pipe) aperto da qui.
+/// Un file provvisorio no: un altro programma potrebbe metterci un collegamento e far scrivere
+/// l'amministratore dove vuole lui.
+#[cfg(any(feature = "smart", feature = "aggiorna"))]
+pub(crate) fn con_permesso(verbo: &str, comando: &str) -> String {
+    let nome = format!("organizer-dischi-{}-{}", std::process::id(), caso());
+    let dentro = format!(
+        "$j=& {{ {comando} }}; $c=New-Object IO.Pipes.NamedPipeClientStream('.','{nome}','Out'); $c.Connect(20000); \
+         $b=[Text.Encoding]::UTF8.GetBytes([string]$j); $c.Write($b,0,$b.Length); $c.WaitForPipeDrain(); $c.Dispose()"
+    );
+    format!(
+        "[Console]::OutputEncoding=[Text.Encoding]::UTF8; \
+         $p=New-Object IO.Pipes.NamedPipeServerStream('{nome}','In',1,'Byte','Asynchronous'); if(-not $p){{exit 5}}; \
+         $x=Start-Process powershell -Verb {verbo} -WindowStyle Hidden -PassThru \
+         -ArgumentList '-NoProfile','-NonInteractive','-EncodedCommand','{}'; if(-not $x){{exit 5}}; \
+         $a=$p.BeginWaitForConnection($null,$null); \
+         while(-not $a.AsyncWaitHandle.WaitOne(300)){{ if($x.HasExited -and -not $a.IsCompleted){{exit 5}} }}; \
+         $p.EndWaitForConnection($a); $r=New-Object IO.StreamReader($p,[Text.Encoding]::UTF8); \
+         [Console]::Out.Write($r.ReadToEnd())",
+        base64_utf16(&dentro)
+    )
+}
+
+/// Un numero che non si ripete, per il nome del canale.
+#[cfg(any(feature = "smart", feature = "aggiorna"))]
+fn caso() -> u128 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos())
+}
+
+/// `-EncodedCommand` di PowerShell: base64 del testo in UTF-16. Cosi' niente virgolette da proteggere.
+#[cfg(any(feature = "smart", feature = "aggiorna"))]
+pub(crate) fn base64_utf16(s: &str) -> String {
+    const CIFRE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let byte: Vec<u8> = s.encode_utf16().flat_map(u16::to_le_bytes).collect();
+    let mut out = String::new();
+    for tre in byte.chunks(3) {
+        let n = tre.iter().enumerate().fold(0u32, |n, (i, b)| n | u32::from(*b) << (16 - 8 * i));
+        for i in 0..4 {
+            let cifra = CIFRE.get((n >> (18 - 6 * i) & 63) as usize).copied().unwrap_or(b'A');
+            out.push(if i <= tre.len() { char::from(cifra) } else { '=' });
+        }
+    }
+    out
 }
 
 #[cfg(test)]

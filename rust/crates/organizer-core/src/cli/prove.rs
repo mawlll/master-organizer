@@ -621,3 +621,69 @@ fn browser_copia_cifrata_e_apertura_con_la_password_fuori_dalla_riga_di_comando(
     let (codice, _, _) = esegui(&["browser", "apri-copia", &file, "--in", &s(&fuori), "--password", "una password lunga"]);
     assert_eq!(codice, 2);
 }
+
+/// `spotify`: Client ID, cartella, profili, pianificazione, scollega solo col --si, giro
+/// pianificato che non tocca (nessuna rete).
+#[cfg(feature = "spotify")]
+#[test]
+fn spotify_dalla_riga_di_comando() {
+    use crate::spotify::{self as sp, Profilo};
+    let p = Prova::nuova();
+    let crea: crate::pianifica::CreaFinto = std::sync::Arc::new(|_| Ok(()));
+    p.innesta("pianifica.crea", crea);
+    let togli: crate::pianifica::TogliFinto = std::sync::Arc::new(|_| {});
+    p.innesta("pianifica.togli", togli);
+    let (codice, out, _) = esegui(&["spotify", "profili"]);
+    assert_eq!(codice, 0);
+    assert!(out.contains(&t("Nessun profilo Spotify collegato.")), "{out}");
+    // un Client secret o un testo a caso non si salva
+    let (codice, _, _) = esegui(&["spotify", "client-id", "spak_foKe5cMikdcsA3mMDu2h9tkQGjJnsGtc"]);
+    assert_ne!(codice, 0);
+    let (codice, _, err) = esegui(&["spotify", "client-id", "0123456789ABCDEF0123456789abcdef"]);
+    assert_eq!(codice, 0, "{err}");
+    let dove = p.d.join("Copie");
+    let (codice, _, err) = esegui(&["spotify", "cartella", dove.to_str().unwrap(), "--giorni", "30"]);
+    assert_eq!(codice, 0, "{err}");
+    let (codice, _, _) = esegui(&["spotify", "cartella", "relativa"]);
+    assert_ne!(codice, 0);
+    let a = sp::carica().unwrap();
+    assert_eq!((a.client_id.as_str(), a.cartella_copie(), a.giorni_storico), ("0123456789abcdef0123456789abcdef", dove, 30));
+    sp::modifica(|a| {
+        a.profili.push(Profilo { id: "utente:1".into(), nome: "Prova".into(), accesso: sp::adesso(), ultima_ok: sp::adesso(), ..Profilo::default() });
+        Ok(())
+    })
+    .unwrap();
+    let imp = sp::impronta("utente:1");
+    let (_, out, _) = esegui(&["--json", "spotify", "profili"]);
+    let j = json_di(&out);
+    assert_eq!(j["profili"][0]["id"], imp.as_str());
+    assert!(!out.contains("utente:1"), "l'id Spotify non serve fuori: {out}");
+    // cadenze sbagliate rifiutate, una buona pianificata
+    for sbagliata in ["settimanale:8", "ogni:1", "mensile"] {
+        let (codice, _, _) = esegui(&["spotify", "pianifica", &imp, "--ora", "03:00", "--cadenza", sbagliata]);
+        assert_ne!(codice, 0, "{sbagliata}");
+    }
+    let (codice, _, err) = esegui(&["spotify", "pianifica", &imp, "--ora", "03:00", "--cadenza", "settimanale:2"]);
+    assert_eq!(codice, 0, "{err}");
+    let q = sp::per_impronta(&imp).unwrap();
+    assert_eq!(q.cadenza, sp::Cadenza::Settimanale { giorno: 2 });
+    let job = sp::pianificazione(&q).unwrap();
+    assert_eq!(job.comando, crate::pianifica::comando_spotify(&imp));
+    crate::pianifica::controlla_job(&job.comando, job.azione.as_ref()).unwrap();
+    // il comando pianificato non si puo' storpiare
+    let storto = vec!["spotify".to_string(), "esegui".into(), imp.clone()];
+    assert!(crate::pianifica::controlla_job(&storto, job.azione.as_ref()).is_err());
+    // copia appena fatta: il giro pianificato non tocca e non chiama Spotify
+    let (codice, out, _) = esegui(&["--json", "spotify", "esegui", &imp, "--pianificato"]);
+    assert_eq!(codice, 0, "{out}");
+    assert_eq!(json_di(&out)["copiato"], false);
+    // scollega: senza --si non cambia niente
+    let (_, out, _) = esegui(&["spotify", "scollega", &imp]);
+    assert!(out.contains("--si") && sp::per_impronta(&imp).is_some(), "{out}");
+    let (codice, _, _) = esegui(&["spotify", "scollega", &imp, "--si"]);
+    assert_eq!(codice, 0);
+    assert!(sp::per_impronta(&imp).is_none());
+    assert!(crate::pianifica::carica().iter().all(|j| j.id != job.id));
+    let (codice, _, _) = esegui(&["spotify", "esegui", &imp]);
+    assert_ne!(codice, 0);
+}

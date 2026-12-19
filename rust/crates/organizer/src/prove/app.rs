@@ -117,6 +117,10 @@ fn test_finestra_e_schede() {
             "PDF ricercabili",
             "Filigrana",
             "Libreria musicale",
+            "Spotify",
+            "File scaricati",
+            "Servizi con API",
+            "Altri servizi",
             "Scadenze",
             "Rapporto mensile",
             "Scheda del PC",
@@ -146,9 +150,9 @@ fn test_finestra_e_schede() {
     );
     assert_eq!(
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
-        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Computer", "Sistema", "Prova"]
+        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Export", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 46);
+    assert_eq!(app.menu.chiavi().len(), 50);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
@@ -645,6 +649,27 @@ mod aggiornamento {
         (r, lanci, exe)
     }
 
+    #[test]
+    fn avviso_con_le_novita_e_il_link_se_sono_tante() {
+        let p = Prova::nuova();
+        let (mut r, _lanci, _exe) = prepara(&p, PROGRAMMA);
+        let voci = vec!["Prima cosa".to_string(), "Seconda cosa".to_string()];
+        r.novita.insert("it".into(), organizer_core::versione::Novita { voci: voci.clone(), totale: 2 });
+        let poche = crate::app::testo_novita(&r);
+        assert!(poche.contains("• Prima cosa\n• Seconda cosa\n") && !poche.contains("github"), "{poche}");
+        r.novita.insert("it".into(), organizer_core::versione::Novita { voci, totale: 7 });
+        let mut h = finestra(None);
+        h.state_mut().app().versione_trovata(Ok(Some(r)), true);
+        h.run_ok();
+        let d = testo_dialogo(&mut h);
+        assert!(d.contains("• Seconda cosa") && d.contains("altre 5"), "{d}");
+        assert!(d.contains("https://github.com/mawlll/master-organizer/releases/tag/v9.0.0"), "{d}");
+        assert!(d.contains("Scaricarla e installarla adesso?"), "{d}");
+        // senza novita' dal sito l'avviso resta quello di prima
+        let (r, _l, _e) = prepara(&p, PROGRAMMA);
+        assert_eq!(crate::app::testo_novita(&r), "");
+    }
+
     fn testo_dialogo(h: &mut Harness<'static, Banco>) -> String {
         h.state_mut().app().finestra.dialogo().map(|d| d.testo.clone()).unwrap_or_default()
     }
@@ -731,4 +756,53 @@ mod aggiornamento {
         h.run_ok();
         assert_eq!(aperti.lock().unwrap().len(), 1);
     }
+}
+
+/// «alla fine: suono» suona anche con un errore e mai se fermato; «chiudi» lascia il tempo di
+/// annullare e con un errore non chiude.
+#[test]
+fn alla_fine_suono_e_chiudi() {
+    use crate::banco;
+    use crate::sezioni::servizi::ServiziApi;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let p = Prova::nuova();
+    let suoni = Arc::new(AtomicUsize::new(0));
+    let s2 = suoni.clone();
+    let finto: organizer_core::suono::Finto = Arc::new(move || {
+        s2.fetch_add(1, Ordering::SeqCst);
+    });
+    p.innesta("suono.fine_lavoro", finto);
+    let mut h = banco::apri("ServiziApi");
+    let lavoro = |h: &mut _, scelta: AllaFine, male: bool, ferma: bool| {
+        banco::usa::<ServiziApi, _>(h, |_, f| {
+            f.in_fondo::<ServiziApi, ()>(
+                "Prova",
+                true,
+                move |_, _| {
+                    std::thread::sleep(Duration::from_millis(50));
+                    if male { Err(organizer_core::base::Errore::valore("rotto")) } else { Ok(()) }
+                },
+                |_, (), _| {},
+            );
+            f.alla_fine = Some(scelta);
+            if ferma {
+                f.ferma();
+            }
+        });
+        banco::aspetta(h);
+        h.step();
+        banco::usa::<ServiziApi, _>(h, |_, f| f.in_uscita.map(|(a, _)| a))
+    };
+    assert_eq!(lavoro(&mut h, AllaFine::Suona, false, false), None);
+    assert_eq!(suoni.load(Ordering::SeqCst), 1);
+    assert_eq!(lavoro(&mut h, AllaFine::Suona, false, true), None);
+    assert_eq!(suoni.load(Ordering::SeqCst), 1, "fermato: niente suono");
+    assert_eq!(lavoro(&mut h, AllaFine::Chiudi, false, false), Some(AllaFine::Chiudi), "prima il tempo per annullare");
+    banco::premi(&mut h, &t("Annulla"));
+    assert!(banco::usa::<ServiziApi, _>(&mut h, |_, f| f.in_uscita.is_none()));
+    assert_eq!(lavoro(&mut h, AllaFine::Suona, true, false), None);
+    assert_eq!(suoni.load(Ordering::SeqCst), 2, "suona anche con un errore");
+    banco::ok(&mut h);
+    assert_eq!(lavoro(&mut h, AllaFine::Chiudi, true, false), None, "con un errore resta aperto");
 }

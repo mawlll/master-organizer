@@ -43,6 +43,7 @@ pub enum Genere {
     Confronto,
     Sincronizzazione,
     Backup,
+    Spotify,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -241,7 +242,7 @@ pub fn senza_percorsi(testo: &str, percorsi: &[PathBuf]) -> String {
 }
 
 /// Un errore per il telefono: stesso tipo, testo senza i percorsi completi.
-#[cfg(any(feature = "sincronizza", feature = "backup"))]
+#[cfg(any(feature = "sincronizza", feature = "backup", feature = "spotify"))]
 fn senza_percorsi_errore(e: Errore, percorsi: &[PathBuf]) -> Errore {
     if matches!(e, Errore::Annullato) { e } else { Errore::valore(senza_percorsi(&e.to_string(), percorsi)) }
 }
@@ -811,6 +812,26 @@ pub fn avvia_backup(p: crate::backup::Processo) -> Esito<u32> {
         percorsi.push(p.destinazione.clone());
         let r = backup::esegui(&p, Opzioni::default(), Some(ferma), Some(&cb)).map_err(|e| senza_percorsi_errore(e, &percorsi))?;
         Ok(Risultato::Testo(senza_percorsi(&backup::in_breve(&r), &percorsi)))
+    })
+}
+
+/// Fa la copia di un profilo Spotify collegato (chi chiama l'ha gia' preso dall'elenco). Una copia
+/// dello stesso profilo in corso (anche dal PC o pianificata) = il blocco del modulo la rifiuta.
+/// Al telefono niente percorsi: solo quante playlist.
+#[cfg(feature = "spotify")]
+pub fn avvia_spotify(p: crate::spotify::Profilo) -> Esito<u32> {
+    let cartella = crate::spotify::carica().map(|a| a.cartella_copie()).unwrap_or_default();
+    avvia(Genere::Spotify, PathBuf::from(&p.nome), move |ferma, fatti, _| {
+        let e = crate::spotify::copia::esegui(&p.id, ferma, &|_| {
+            fatti.fetch_add(1, Ordering::Relaxed);
+        })
+        .map_err(|e| senza_percorsi_errore(e, std::slice::from_ref(&cartella)))?;
+        let mut testo = crate::lingua::tf("Copia di «{0}» fatta: {1} playlist.", &[&p.nome, &e.playlist]);
+        if !e.saltate.is_empty() {
+            testo.push(' ');
+            testo.push_str(&crate::lingua::tf("non lette: {0}", &[&e.saltate.join(", ")]));
+        }
+        Ok(Risultato::Testo(testo))
     })
 }
 

@@ -827,7 +827,7 @@ pub struct Opzioni {
 
 /// Il blocco: un giro alla volta per processo. Il file contiene il numero del programma e quando
 /// e' partito; un blocco di un programma che non c'e' piu' si toglie.
-struct Blocco(PathBuf);
+pub(crate) struct Blocco(PathBuf);
 
 /// Quando e' partito il programma con questo numero (None = non c'e').
 fn nato(pid: u32) -> Option<u64> {
@@ -855,7 +855,12 @@ impl Blocco {
     /// provvisorio e prende il nome vero con una rinomina che non sostituisce: chi lo legge lo
     /// trova sempre pieno.
     fn prendi(radice: &Path) -> Esito<Option<Blocco>> {
-        let f = radice.join(BLOCCO);
+        Self::prendi_nome(radice, BLOCCO)
+    }
+
+    /// Come [`prendi`](Self::prendi), con un nome di file scelto (altri moduli: Spotify).
+    pub(crate) fn prendi_nome(radice: &Path, nome: &str) -> Esito<Option<Blocco>> {
+        let f = radice.join(nome);
         let mio = std::process::id();
         let contenuto = format!("{mio} {}\n", nato(mio).unwrap_or(0));
         for _ in 0..3 {
