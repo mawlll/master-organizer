@@ -588,6 +588,20 @@ impl Sito {
         self.presenti(&[("apk", format!("Organizer-{}.apk", versione_apk()?))])
     }
 
+    /// `apk.json`: quello che l'app Android legge per aggiornarsi da sola (versione, codice intero,
+    /// impronta del file e del certificato di firma). Separato da versione.json: il PC non lo legge.
+    /// `None` se l'APK della versione non e' in download/.
+    pub fn apk_json(&self) -> Esito<Option<String>> {
+        let Some((_, nome, _, sha)) = self.file_android()?.into_iter().next() else { return Ok(None) };
+        let codice: u64 = VERSIONE_APK_PROPERTIES
+            .lines()
+            .filter_map(|r| r.trim().strip_prefix("codice="))
+            .find_map(|c| c.trim().parse().ok())
+            .ok_or_else(|| "rust/android/versione.properties: manca la riga codice=<numero>".to_string())?;
+        let dati = json!({"versione": versione_apk()?, "codice": codice, "file": nome, "sha256": sha, "certificato": IMPRONTA_CERTIFICATO_APK});
+        Ok(Some(serde_json::to_string_pretty(&dati).map_err(|e| e.to_string())? + "\n"))
+    }
+
     fn versione_attuale(&self) -> Esito<&str> {
         self.testi.versioni.first().map(|v| v.versione.as_str()).ok_or_else(|| "nessuna versione".to_string())
     }
@@ -1416,6 +1430,9 @@ impl Sito {
             Ok(())
         };
         metti(uscita.join("versione.json"), &self.versione_json()?, &mut fatti)?;
+        if let Some(apk) = self.apk_json()? {
+            metti(uscita.join("apk.json"), &apk, &mut fatti)?;
+        }
         for l in &self.lingue {
             let cartella =
                 if l.dir.is_empty() { uscita.to_path_buf() } else { uscita.join(l.dir.trim_end_matches('/')) };

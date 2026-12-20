@@ -327,6 +327,7 @@ private fun Casa(pila: Pila) {
     }
     Pagina(stringResource(R.string.nome_app), pila) { p ->
         LazyColumn(contentPadding = p) {
+            item { Aggiornamento() }
             item {
                 Card(Modifier.fillMaxWidth().padding(16.dp)) {
                     Riga(telefono, stringResource(R.string.telefono_sotto), { pila.vai(Schermo.Cartelle(SulTelefono(telefono))) })

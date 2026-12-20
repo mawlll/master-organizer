@@ -13,7 +13,7 @@
     <string name="pc_sotto">Files, disk health, monitor, checks and automations</string>
     <string name="togli">Remove</string>
     <string name="abbina_pc">Pair a PC</string>
-    <string name="privacy_breve">The connection to the PC is encrypted end to end. No account, no project server, no statistics.</string>
+    <string name="privacy_breve">The connection to the PC is encrypted end to end. No account, no statistics. The only contact with the project site is the check for a new version: it sends no data.</string>
     <string name="togli_pc_domanda">Remove %1$s? To use it again you will need a new QR.</string>
     <string name="inquadra_qr">Scan the PC\'s QR</string>
     <string name="abbina_spiega">On the PC: Organizer, Remote section. Turn Remote on and press Pair a phone: a QR valid for 5 minutes appears.</string>
@@ -156,4 +156,11 @@
     <string name="copia_ora">Copy now</string>
     <string name="spotify_domanda">Make the copy of «%1$s» on the PC now?</string>
     <string name="spotify_nota">Linking a profile, scheduling and importing are done only from the PC. The Spotify login stays on the PC.</string>
+    <string name="agg_titolo">Update %1$s available</string>
+    <string name="agg_testo">It is downloaded from the project site and its signature is checked before installing. Android asks for a confirmation.</string>
+    <string name="agg_bottone">Download and install</string>
+    <string name="agg_rete">Update failed: the file did not arrive whole. Try again later.</string>
+    <string name="agg_firma">Update failed: the signature or fingerprint of the file does not match. I deleted it.</string>
+    <string name="agg_permesso">Allow Organizer to install apps, then press again.</string>
+    <string name="agg_installa">Installation failed. Try again later.</string>
 </resources>

@@ -1,0 +1,235 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+package space.multiutility.organizer
+
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageInstaller
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+/**
+ * L'aggiornamento dell'app dal sito del progetto: legge `apk.json`, scarica l'APK, ne controlla
+ * l'impronta e il certificato di firma (deve essere lo STESSO dell'app gia' installata, non solo
+ * quello scritto nel file del sito) e lo passa all'installatore di Android, che chiede un tocco.
+ * Dagli aggiornamenti dopo il primo fatto da qui, da Android 12 il tocco puo' non servire.
+ * Non manda niente al sito: due GET, nessun dato, nessun identificativo.
+ */
+object Aggiorna {
+    private const val SITO = "https://master-organizer.multiutility.space"
+    private const val INDIRIZZO = "$SITO/apk.json"
+    private const val MASSIMO = 200L * 1024 * 1024
+    private val NOME_OK = Regex("^Organizer-[0-9]{1,3}(\\.[0-9]{1,3}){1,3}\\.apk$")
+    private val SHA_OK = Regex("^[0-9a-f]{64}$")
+
+    class Nuova(val versione: String, val codice: Long, val file: String, val sha256: String)
+
+    /** Perche' non e' andata: il testo e' per chi usa l'app. */
+    class Fallita(messaggio: String) : Exception(messaggio)
+
+    private fun aperta(url: String): HttpURLConnection {
+        require(url.startsWith("https://")) { "solo https" }
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.instanceFollowRedirects = false
+        c.connectTimeout = 10_000
+        c.readTimeout = 30_000
+        c.setRequestProperty("User-Agent", "Organizer-Android")
+        return c
+    }
+
+    private fun codiceInstallato(ctx: Context): Long =
+        ctx.packageManager.getPackageInfo(ctx.packageName, 0).longVersionCode
+
+    /** La versione nuova, o `null` se si ha gia' l'ultima o il sito non risponde (mai un errore a video). */
+    fun cerca(ctx: Context): Nuova? {
+        return try {
+            val c = aperta(INDIRIZZO)
+            try {
+                if (c.responseCode != 200 || c.contentLengthLong > 4096) return null
+                val j = JSONObject(c.inputStream.use { it.readBytes() }.toString(Charsets.UTF_8))
+                val n = Nuova(j.getString("versione"), j.getLong("codice"), j.getString("file"), j.getString("sha256"))
+                val bene = NOME_OK.matches(n.file) && SHA_OK.matches(n.sha256) && n.versione.length <= 16
+                if (bene && n.codice > codiceInstallato(ctx)) n else null
+            } finally {
+                c.disconnect()
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun impronteFirma(info: android.content.pm.PackageInfo?): Set<String> {
+        val firme = info?.signingInfo?.apkContentsSigners ?: return emptySet()
+        return firme.map { f -> MessageDigest.getInstance("SHA-256").digest(f.toByteArray()).joinToString("") { "%02x".format(it) } }.toSet()
+    }
+
+    /** Scarica nella cache dell'app e controlla tutto. Ritorna il file, o `Fallita`. */
+    fun scarica(ctx: Context, n: Nuova, avanzo: (Int) -> Unit): File {
+        val cartella = File(ctx.cacheDir, "aggiornamenti").apply { mkdirs() }
+        cartella.listFiles()?.forEach { it.delete() }
+        val file = File(cartella, n.file)
+        val sha = MessageDigest.getInstance("SHA-256")
+        try {
+            val c = aperta("$SITO/download/${n.file}")
+            try {
+                if (c.responseCode != 200) throw Fallita(ctx.getString(R.string.agg_rete))
+                val totale = c.contentLengthLong
+                if (totale > MASSIMO) throw Fallita(ctx.getString(R.string.agg_rete))
+                var letti = 0L
+                c.inputStream.use { dentro ->
+                    file.outputStream().use { fuori ->
+                        val b = ByteArray(64 * 1024)
+                        while (true) {
+                            val k = dentro.read(b)
+                            if (k < 0) break
+                            letti += k
+                            if (letti > MASSIMO) throw Fallita(ctx.getString(R.string.agg_rete))
+                            sha.update(b, 0, k)
+                            fuori.write(b, 0, k)
+                            if (totale > 0) avanzo((letti * 100 / totale).toInt())
+                        }
+                    }
+                }
+                if (totale > 0 && letti != totale) throw Fallita(ctx.getString(R.string.agg_rete))
+            } finally {
+                c.disconnect()
+            }
+        } catch (e: Fallita) {
+            file.delete()
+            throw e
+        } catch (_: Exception) {
+            file.delete()
+            throw Fallita(ctx.getString(R.string.agg_rete))
+        }
+        val impronta = sha.digest().joinToString("") { "%02x".format(it) }
+        if (impronta != n.sha256) {
+            file.delete()
+            throw Fallita(ctx.getString(R.string.agg_firma))
+        }
+        // stesso pacchetto, stessa firma dell'app che gira, codice piu' alto: altrimenti Android lo rifiuta comunque
+        val pm = ctx.packageManager
+        val flag = PackageManager.GET_SIGNING_CERTIFICATES
+        val nuovo = pm.getPackageArchiveInfo(file.path, flag)
+        val mio = pm.getPackageInfo(ctx.packageName, flag)
+        val firmeNuovo = impronteFirma(nuovo)
+        if (nuovo == null || nuovo.packageName != ctx.packageName || firmeNuovo.isEmpty() || firmeNuovo != impronteFirma(mio) ||
+            nuovo.longVersionCode <= codiceInstallato(ctx)
+        ) {
+            file.delete()
+            throw Fallita(ctx.getString(R.string.agg_firma))
+        }
+        return file
+    }
+
+    /** Serve il permesso «Installa app sconosciute» per Organizer: se manca apre la sua pagina e dice `false`. */
+    fun permesso(ctx: Context): Boolean {
+        if (ctx.packageManager.canRequestPackageInstalls()) return true
+        ctx.startActivity(
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+        return false
+    }
+
+    /** Consegna l'APK all'installatore di Android. L'esito arriva a [EsitoInstalla]. */
+    fun installa(ctx: Context, file: File) {
+        val inst = ctx.packageManager.packageInstaller
+        val p = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+        p.setAppPackageName(ctx.packageName)
+        if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        val id = inst.createSession(p)
+        inst.openSession(id).use { s ->
+            file.inputStream().use { dentro -> s.openWrite("organizer", 0, file.length()).use { fuori -> dentro.copyTo(fuori); s.fsync(fuori) } }
+            val intento = Intent(ctx, EsitoInstalla::class.java).setPackage(ctx.packageName)
+            val pi = PendingIntent.getBroadcast(ctx, id, intento, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+            s.commit(pi.intentSender)
+        }
+    }
+}
+
+/** Quello che l'installatore risponde: se serve il tocco dell'utente, lo mostra; il resto si ignora. */
+class EsitoInstalla : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, i: Intent) {
+        if (i.getIntExtra(PackageInstaller.EXTRA_STATUS, -1) == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            @Suppress("DEPRECATION")
+            val dentro = if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java) else i.getParcelableExtra(Intent.EXTRA_INTENT)
+            // la schermata di conferma la da' il sistema; il ricevitore non e' esportato, ci arriva solo lui
+            if (dentro != null) ctx.startActivity(dentro.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+    }
+}
+
+/** La scheda in cima alla Casa: compare solo se il sito ha una versione piu' nuova. */
+@Composable
+fun Aggiornamento() {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var nuova by remember { mutableStateOf<Aggiorna.Nuova?>(null) }
+    var percento by remember { mutableStateOf<Int?>(null) }
+    var stato by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { nuova = withContext(Dispatchers.IO) { Aggiorna.cerca(ctx) } }
+    val n = nuova ?: return
+    Card(Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(Modifier.padding(16.dp)) {
+            Text(stringResource(R.string.agg_titolo, n.versione), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.agg_testo), style = MaterialTheme.typography.bodySmall)
+            percento?.let { LinearProgressIndicator(progress = { it / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) }
+            stato?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
+            Button(
+                enabled = percento == null,
+                modifier = Modifier.padding(top = 8.dp),
+                onClick = {
+                    stato = null
+                    if (!Aggiorna.permesso(ctx)) {
+                        stato = ctx.getString(R.string.agg_permesso)
+                        return@Button
+                    }
+                    percento = 0
+                    scope.launch {
+                        try {
+                            withContext(Dispatchers.IO) {
+                                val f = Aggiorna.scarica(ctx, n) { percento = it }
+                                Aggiorna.installa(ctx, f)
+                            }
+                        } catch (e: Aggiorna.Fallita) {
+                            stato = e.message
+                        } catch (_: Exception) {
+                            stato = ctx.getString(R.string.agg_installa)
+                        }
+                        percento = null
+                    }
+                },
+            ) { Text(stringResource(R.string.agg_bottone)) }
+        }
+    }
+}

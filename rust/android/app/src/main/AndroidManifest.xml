@@ -8,6 +8,8 @@
     <!-- La fotocamera solo per leggere il QR del PC. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- L'aggiornamento dell'app: scarica l'APK dal sito del progetto e lo passa all'installatore di Android. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="false"
@@ -27,5 +29,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <receiver android:name=".EsitoInstalla" android:exported="false" />
     </application>
 </manifest>
