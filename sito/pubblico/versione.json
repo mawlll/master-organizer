@@ -1,38 +1,38 @@
 {
- "versione": "0.23.0",
+ "versione": "0.23.1",
  "sha256": {
-  "windows": "7e3abed3de33197d55a140d4cfbd70ddb305eff78950b3c984a02451a8014f99",
-  "linux": "f735d7a4df43fbc085251ff94d89918a3eefbe480bd8d1dfdbce4147d30ba559",
-  "mac-arm64": "4fd75f6e2a62879ad9571ca0701cb3365b022ed1ac41d9da4a4a46ac169af903",
-  "mac-x86_64": "f01f070ed9874682c0721b605efe606be626e5369ab4cf0205052b51b60403eb"
+  "windows": "246c846c81b6219d9a35dd6c8d2b832d390b45ed8ae49109d318a34ef36eb5e1",
+  "linux": "d97bfbedcc46eb5e3a9c1c63555218ce96813c86b2277bdf6941f8d5832592b8",
+  "mac-arm64": "af7f545efb3e0a477973fa44075d039c4e042e01dfb2b12b1a0a96d0e9375241",
+  "mac-x86_64": "93bb137462f7ba519261905f78101835dcdc511335872b915628072e0446dc78"
  },
  "firme": {
-  "windows-setup": "038c14d9c4200cf295bf4bad526dde72aef0242f6f4cf69946dba03696d264d5f8a239ed1e7c7e436409b4f54d739609475ba828c9f3b0398940c2812130dd0f",
-  "windows-portatile": "0e3cf79eb8706b4b26fc05f7e32f8f43c78b9e867f208af2b4e932e49b37c76638fea869cc613383736d514d59d663dcd95850b2279936ecdef9076d69799308",
-  "linux-appimage": "ea42f5b056d6a745ef4f2a1891b16fccfabac62bd7f9a79abcf27cedbbf8577ac887bf642d45dac5fcce3914844cd7f04e0ed2cc42bc14383322ec6a9aa1fa0d",
-  "linux-binario": "7564de405eefb9c5e4fca6d987b034de0a696f0cd5a95327a188fffeab8d6f4e025f036da8d17b3ed550176cd7448a9006e660aeab2674985c2c39a8a5f2c90a",
-  "linux-deb": "85e93b86ba28120581631cbf3e064cf3cd24047969e1b7e9b8ac3ffa8d4f5175b9daee8e4f55c1575a44f24a39d3ebf4a8c9fcae0dc9903ec59b83ed70398307",
-  "linux-arch": "f614ceb01f2803697f6c71d434bb50d0a183146c97101c5ef55f8bf66dca06c802cfd71eafcc14009e093eedc85b7e8d18cc68ec76b3ed830c0df75f6a0ad80c",
-  "linux-rpm": "72955db83e28a7b55e80d2502478492c391b2c196a24adf20f6e968a613ec693979aefb6a0bcf162fdfa2e31435a918977011291c416484a65c7ef62d678ab0a",
-  "mac-arm64": "d5f8436e5767e873c108bda06d5662a216d9338727fe28e940bb2289beee46aa08ef5b2caf52911ffd1c9671088afdd56e5a3dac88ebbedb2e6297609d31cf0a",
-  "mac-x86_64": "d499f57ca50b712c4ce8f7654c305708e0ec6004f78b6bf9989b9fa981e1897f2f34615792f0f64e202bb89e86e6e137dca7f170a067549a408cecd102448f0a"
+  "windows-setup": "fd02a452b79c9342849df7ed03bd581f56c693188bf3e4196a646f85e301213d365cca98bb1a0aca4d0b154bed293665d4a36a5bb531537a3226a1c05fcf800e",
+  "windows-portatile": "dfb774cb650fc55d33cfe1e758712ab3aeab06cc32b001056086a7473df6bc657d2e8cb24c3e56e09a55d612a37bf441fcdc77597ebbf1f8586fd9f1cfcc8501",
+  "linux-appimage": "6b93bbf4b1918120ac5093e0992b7976c9fe2b76d77a61d40539cd1e969ed0b9dcdd3fa7ab258e952b6feaee96eebca9b06cc6c6a5aa31c316eb4bf99662220a",
+  "linux-binario": "65c90f7460b3947f9e191706ac38195cafd0acad525e69b453b80ff245de3c65a49ee5f951193b84cabd4fe1b40a220271e1fab77f1c4bc8f090f39471925c07",
+  "linux-deb": "ca9421e036540c8e0f8341e2f3e74db2a7b0ad4f087f3d624dccb9adb392514e338d9660b97815a07cfcdf1b64bc15697466442ab4b219392a6dc223b5ca3805",
+  "linux-arch": "45d26732d3ac5932fbd2a834b16337e2ac428a1b17f9961886752ec982ab351d65b1abceb8e3fc48e33c68f6b22ce0f3a4f1d10a57eb6c45ac15e6ca48214b09",
+  "linux-rpm": "d4a10c5d32a64b640f9e818d45354199d3de40ea00d5c16da3b89d147b3d121a4900e71159b060d65054a1547ea8d1fc430fedfa3e14e1a3614930e72e204506",
+  "mac-arm64": "3104f0662d53d3fb8a45339113d049a60d12c3e829144b327882cac79dab4da92a4b5b2a26913494d3904b13cc79eddeda72b4d6081ee0554f97f605b5c4a90a",
+  "mac-x86_64": "3dee331e8f128ae10358a3e4971f9ce82344d01ef6491ba23b2d9d43bf0e8db2ec2c4f4d152f917faaea29b9482793608538d28cb09d2a669a0b81f36a034003"
  },
  "novita": {
   "it": {
    "voci": [
-    "Export, gruppo nuovo: copie in CSV di quello che hai nei servizi di musica e video, salvate sul tuo computer e in sola lettura. Spotify: playlist, preferiti, podcast, artisti e ascolti di fino a 10 profili, a mano o pianificate, con lo storico; una copia si pu\u00f2 importare su un altro account.",
-    "Servizi con API: Jellyfin, Emby, Plex, Trakt, Tidal e YouTube, ognuno col suo tutorial passo passo. File scaricati: cronologia di Netflix, pacchetti dei dati di Netflix e Spotify e Google Takeout di YouTube uniti in CSV.",
-    "Altri servizi, non ufficiali e a tua scelta: Deezer dal profilo pubblico, YouTube Music coi cookie del browser, Tidal con un codice. Possono smettere di funzionare; il tutorial di ognuno dice i rischi."
+    "App Android 0.2.4: nuova sezione Export con le piattaforme collegate sul PC (le altre sono grigie), copia subito di ogni account dal telefono, e aggiornamento dell'app direttamente dal sito.",
+    "La copia di un profilo Spotify dice tutto quello che ha copiato: playlist e brani, preferiti, album, artisti e ascolti.",
+    "Il Remoto ha due comandi nuovi per elencare e copiare gli account Export dal telefono: indirizzi dei server e id veri non lasciano mai il PC."
    ],
-   "totale": 6
+   "totale": 3
   },
   "en": {
    "voci": [
-    "Export, a new group: CSV copies of what you have in music and video services, saved on your computer and read-only. Spotify: playlists, favourites, podcasts, artists and listening history of up to 10 profiles, by hand or scheduled, with history; a copy can be imported into another account.",
-    "Services with API: Jellyfin, Emby, Plex, Trakt, Tidal and YouTube, each with its own step-by-step tutorial. Downloaded files: Netflix history, the Netflix and Spotify data packages and YouTube's Google Takeout merged into CSV.",
-    "Other services, unofficial and your choice: Deezer from the public profile, YouTube Music with the browser cookies, Tidal with a code. They may stop working; each tutorial states the risks."
+    "Android app 0.2.4: a new Export section with the platforms linked on the PC (the others are greyed out), an instant copy of any account from the phone, and updating the app straight from the site.",
+    "A Spotify profile copy now says everything it copied: playlists and tracks, favourites, albums, artists and listening history.",
+    "The Remote has two new commands to list and copy Export accounts from the phone: server addresses and real ids never leave the PC."
    ],
-   "totale": 6
+   "totale": 3
   }
  }
 }
