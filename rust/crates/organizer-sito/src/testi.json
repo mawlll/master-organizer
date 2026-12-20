@@ -34,6 +34,20 @@
  },
  "versioni": [
   {
+   "versione": "0.23.1",
+   "data": "2026-12-20",
+   "it": [
+    "App Android 0.2.4: nuova sezione Export con le piattaforme collegate sul PC (le altre sono grigie), copia subito di ogni account dal telefono, e aggiornamento dell'app direttamente dal sito.",
+    "La copia di un profilo Spotify dice tutto quello che ha copiato: playlist e brani, preferiti, album, artisti e ascolti.",
+    "Il Remoto ha due comandi nuovi per elencare e copiare gli account Export dal telefono: indirizzi dei server e id veri non lasciano mai il PC."
+   ],
+   "en": [
+    "Android app 0.2.4: a new Export section with the platforms linked on the PC (the others are greyed out), an instant copy of any account from the phone, and updating the app straight from the site.",
+    "A Spotify profile copy now says everything it copied: playlists and tracks, favourites, albums, artists and listening history.",
+    "The Remote has two new commands to list and copy Export accounts from the phone: server addresses and real ids never leave the PC."
+   ]
+  },
+  {
    "versione": "0.23.0",
    "data": "2026-12-20",
    "it": [

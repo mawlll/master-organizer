@@ -341,6 +341,11 @@
   "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
  },
  "novita": {
+  "0.23.1": [
+   "App Android 0.2.4: nueva sección Export con las plataformas vinculadas en el PC (las demás aparecen en gris), copia instantánea de cualquier cuenta desde el teléfono y actualización de la app directamente desde el sitio.",
+   "La copia de un perfil de Spotify ahora indica todo lo que ha copiado: listas y canciones, favoritos, álbumes, artistas e historial de reproducción.",
+   "El Remoto incluye dos comandos nuevos para listar y copiar cuentas de Export desde el teléfono: las direcciones de los servidores y los identificadores reales nunca salen del PC."
+  ],
   "0.23.0": [
    "Exportar, grupo nuevo: copias en CSV de lo que tienes en los servicios de música y vídeo, guardadas en tu ordenador y de solo lectura. Spotify: listas, favoritos, pódcast, artistas y reproducciones de hasta 10 perfiles, a mano o programadas, con el historial; una copia se puede importar a otra cuenta.",
    "Servicios con API: Jellyfin, Emby, Plex, Trakt, Tidal y YouTube, cada uno con su tutorial paso a paso. Archivos descargados: el historial de Netflix, los paquetes de datos de Netflix y Spotify y Google Takeout de YouTube, unidos en CSV.",

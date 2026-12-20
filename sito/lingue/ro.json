@@ -341,6 +341,11 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.23.1": [
+   "Aplicația Android 0.2.4: o secțiune nouă Export cu platformele conectate pe PC (celelalte sunt gri), copiere instantanee a oricărui cont de pe telefon și actualizarea aplicației direct de pe site.",
+   "Copia unui profil Spotify spune acum tot ce a copiat: playlisturi și melodii, favorite, albume, artiști și istoricul de ascultare.",
+   "Controlul de la distanță are două comenzi noi pentru a lista și a copia conturile Export de pe telefon: adresele serverelor și ID-urile reale nu părăsesc niciodată PC-ul."
+  ],
   "0.23.0": [
    "Export, grup nou: copii în CSV ale lucrurilor pe care le ai în serviciile de muzică și video, salvate pe computerul tău și doar pentru citire. Spotify: playlisturi, favorite, podcasturi, artiști și ascultări pentru până la 10 profiluri, manual sau programate, cu istoric; o copie poate fi importată în alt cont.",
    "Servicii cu API: Jellyfin, Emby, Plex, Trakt, Tidal și YouTube, fiecare cu ghidul său pas cu pas. Fișiere descărcate: istoricul Netflix, pachetele de date de la Netflix și Spotify și Google Takeout pentru YouTube, reunite în CSV.",

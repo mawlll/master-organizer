@@ -107,6 +107,10 @@ pub enum Richiesta {
     Spotify,
     /// Fa subito la copia di un profilo Spotify (`profilo` = l'id corto del PC): un lavoro.
     AvviaSpotify { profilo: String },
+    /// Gli account del gruppo Export oltre a Spotify (server media, Trakt, Tidal, YouTube, Deezer...).
+    Servizi,
+    /// Fa subito la copia di un account di `Servizi` (`account` = l'id corto del PC): un lavoro.
+    AvviaServizio { account: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -143,6 +147,7 @@ pub enum Risposta {
     Confronto(RiassuntoConfronto),
     Backup { processi: Vec<ProcessoBackup> },
     Spotify { profili: Vec<ProfiloSpotify> },
+    Servizi { account: Vec<AccountServizio> },
     /// `codice` e' per il programma del telefono (non si traduce); `messaggio` e' per chi legge.
     Errore { codice: String, messaggio: String },
 }
@@ -414,6 +419,22 @@ pub enum Semaforo {
     Rosso,
     /// la destinazione non si raggiunge (disco staccato): le versioni non si leggono
     NonSiSa,
+}
+
+/// Un account collegato a un servizio del gruppo Export: niente percorsi, niente token, niente indirizzi.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AccountServizio {
+    /// l'id corto (impronta)
+    pub id: String,
+    /// il servizio in minuscolo: jellyfin, emby, plex, trakt, tidal, youtube, deezer, ytmusic, tidalapp
+    pub servizio: String,
+    pub nome: String,
+    /// lo stato in una riga, nella lingua del PC
+    pub stato: String,
+    /// qualcosa da guardare (l'ultima copia e' fallita)
+    pub guarda: bool,
+    /// ore dall'ultima copia riuscita
+    pub ore: Option<u64>,
 }
 
 /// Un profilo Spotify collegato sul PC: niente percorsi, niente token.

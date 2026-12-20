@@ -341,6 +341,11 @@
   "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
  },
  "novita": {
+  "0.23.1": [
+   "Android app 0.2.4: a new Export section with the platforms linked on the PC (the others are greyed out), an instant copy of any account from the phone, and updating the app straight from the site.",
+   "A Spotify profile copy now says everything it copied: playlists and tracks, favourites, albums, artists and listening history.",
+   "The Remote has two new commands to list and copy Export accounts from the phone: server addresses and real ids never leave the PC."
+  ],
   "0.23.0": [
    "Export, a new group: CSV copies of what you have in music and video services, saved on your computer and read-only. Spotify: playlists, favourites, podcasts, artists and listening history of up to 10 profiles, by hand or scheduled, with history; a copy can be imported into another account.",
    "Services with API: Jellyfin, Emby, Plex, Trakt, Tidal and YouTube, each with its own step-by-step tutorial. Downloaded files: Netflix history, the Netflix and Spotify data packages and YouTube's Google Takeout merged into CSV.",

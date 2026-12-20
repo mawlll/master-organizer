@@ -341,6 +341,11 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.23.1": [
+   "Android programėlė 0.2.4: nauja Export skiltis su kompiuteryje susietomis platformomis (kitos pilkos), greitas bet kurios paskyros kopijavimas iš telefono ir programėlės atnaujinimas tiesiai iš svetainės.",
+   "Spotify profilio kopijavimas dabar parodo viską, kas nukopijuota: grojaraščius ir takelius, mėgstamiausius, albumus, atlikėjus ir klausymosi istoriją.",
+   "Nuotolinis valdymas turi dvi naujas komandas Export paskyroms rodyti ir kopijuoti iš telefono: serverių adresai ir tikri ID niekada nepalieka kompiuterio."
+  ],
   "0.23.0": [
    "Eksportas, nauja grupė: CSV kopijos to, ką turite muzikos ir vaizdo paslaugose, išsaugotos jūsų kompiuteryje ir tik skaitomos. Spotify: iki 10 profilių grojaraščiai, mėgstami, tinklalaidės, atlikėjai ir perklausų istorija, rankiniu būdu arba pagal planą, su istorija; kopiją galima importuoti į kitą paskyrą.",
    "Paslaugos su API: Jellyfin, Emby, Plex, Trakt, Tidal ir YouTube, kiekviena su savo vadovu žingsnis po žingsnio. Atsisiųsti failai: Netflix peržiūrų istorija, Netflix ir Spotify duomenų paketai ir YouTube Google Takeout, sujungti į CSV.",

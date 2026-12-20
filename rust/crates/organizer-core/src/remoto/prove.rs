@@ -1571,6 +1571,39 @@ fn i_profili_spotify_si_vedono_e_la_copia_parte_solo_se_collegati() {
     assert!(profili[0].guarda, "{profili:?}");
 }
 
+#[cfg(feature = "servizi")]
+#[test]
+fn gli_account_export_si_vedono_senza_indirizzi_e_la_copia_parte_solo_se_collegati() {
+    use crate::servizi::{self, Account, Servizio};
+    let p = Prova::nuova();
+    let (_s, mut c, _) = con_telefono(&p);
+    let dest = p.d.join("Copie").display().to_string();
+    servizi::modifica(|i| {
+        i.destinazione = dest;
+        i.account.push(Account {
+            id: "jellyfin|http://192.0.2.7:8096|u1".into(),
+            servizio: Servizio::Jellyfin,
+            nome: "Prova Uno".into(),
+            indirizzo: "http://192.0.2.7:8096".into(),
+            utente: "u1".into(),
+            ultima_ok: 0,
+            errore: "non risponde 192.0.2.7".into(),
+        });
+        Ok(())
+    })
+    .unwrap();
+    let Risposta::Servizi { account } = chiedi(&mut c, &Richiesta::Servizi) else { panic!() };
+    assert_eq!((account.len(), account[0].servizio.as_str(), account[0].nome.as_str(), account[0].guarda), (1, "jellyfin", "Prova Uno", true));
+    // al telefono ne' l'id vero ne' l'indirizzo del server
+    let giu = serde_json::to_string(&account).unwrap();
+    assert!(!giu.contains("192.0.2.7") && !giu.contains("u1|"), "{giu}");
+    assert_eq!(codice(&chiedi(&mut c, &Richiesta::AvviaServizio { account: "jellyfin|http://192.0.2.7:8096|u1".into() })), "non_trovato");
+    let Risposta::Avviato { id } = chiedi(&mut c, &Richiesta::AvviaServizio { account: account[0].id.clone() }) else { panic!() };
+    let info = aspetta(&mut c, id);
+    assert_eq!(info.fase, Fase::Fallito, "{info:?}");
+    assert!(!info.messaggio.contains("192.0.2.7"), "{info:?}");
+}
+
 /// Una destinazione di rete (anche spenta) non si tocca per il semaforo: la risposta arriva subito.
 #[cfg(all(feature = "backup", windows))]
 #[test]
@@ -1638,6 +1671,8 @@ fn senza_le_sezioni_il_pc_dice_non_disponibile() {
         (Richiesta::AvviaBackup { processo: "x".into() }, cfg!(feature = "backup")),
         (Richiesta::Spotify, cfg!(feature = "spotify")),
         (Richiesta::AvviaSpotify { profilo: "x".into() }, cfg!(feature = "spotify")),
+        (Richiesta::Servizi, cfg!(feature = "servizi")),
+        (Richiesta::AvviaServizio { account: "x".into() }, cfg!(feature = "servizi")),
     ] {
         if !accesa {
             assert_eq!(codice(&chiedi(&mut c, &r)), "non_disponibile", "{r:?}");

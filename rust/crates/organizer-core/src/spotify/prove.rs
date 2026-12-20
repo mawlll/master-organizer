@@ -332,6 +332,16 @@ fn copia_completa_nuova_forma_dell_api() {
         let d = std::fs::read(u.join(n)).unwrap();
         assert!(!String::from_utf8_lossy(&d).contains("segreto"), "{n}");
     }
+    // il messaggio dice tutto quello che e' stato copiato, con gli stessi numeri dei file
+    let righe = |n: &str| std::fs::read_to_string(u.join(n)).unwrap().lines().count() - 1;
+    let brani: usize = ["rock_pop.csv", "rock_pop (1).csv", "_con.csv"].iter().map(|n| righe(n)).sum();
+    assert_eq!(e.brani_in_playlist, brani);
+    let parte = |cosa: &str| e.parti.iter().find(|(c, _)| c == cosa).map(|(_, n)| *n);
+    assert_eq!(parte(&crate::lingua::t("brani preferiti")), Some(righe("liked.csv")));
+    assert_eq!(parte(&crate::lingua::t("artisti seguiti")), Some(righe("followed_artists.csv")));
+    assert_eq!(parte(&crate::lingua::t("ascolti recenti")), Some(righe("recently_played.csv")));
+    let testo = e.riepilogo();
+    assert!(testo.starts_with("3 ") && testo.contains(&format!("{brani} ")), "{testo}");
     assert!(!format!("{q:?} {e:?}").contains("segreto"));
     drop(f);
 }

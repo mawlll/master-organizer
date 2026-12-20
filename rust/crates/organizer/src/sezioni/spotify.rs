@@ -168,7 +168,7 @@ impl Spotify {
             },
             |s, e, f| {
                 s.ricarica();
-                f.stato(tf("Copia fatta: {0} playlist in {1}.", &[&e.playlist, &e.zip.display()]));
+                f.stato(format!("{} {}", tf("Copia fatta: {0} playlist in {1}.", &[&e.playlist, &e.zip.display()]), e.dopo_playlist()));
                 if !e.saltate.is_empty() {
                     f.attenzione(&t(TITOLO), tf("Spotify non ha dato queste parti (restano quelle della copia prima): {0}", &[&e.saltate.join(", ")]));
                 }

@@ -341,6 +341,11 @@
   "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.23.1": [
+   "Android alkalmazás 0.2.4: új Export szakasz a számítógépen összekapcsolt platformokkal (a többi szürke), bármely fiók azonnali másolása a telefonról, és az alkalmazás frissítése közvetlenül a webhelyről.",
+   "A Spotify-profil másolása mostantól pontosan megmondja, mit másolt: lejátszási listákat és számokat, kedvenceket, albumokat, előadókat és hallgatási előzményeket.",
+   "A Távirányító két új paranccsal listázza és másolja az Export fiókokat a telefonról: a szerverek címei és a valódi azonosítók soha nem hagyják el a számítógépet."
+  ],
   "0.23.0": [
    "Exportálás, új csoport: CSV-másolatok arról, ami a zenei és videós szolgáltatásokban van nálad, a saját számítógépedre mentve, csak olvasásra. Spotify: legfeljebb 10 profil lejátszási listái, kedvencei, podcastjai, előadói és hallgatási előzményei, kézzel vagy ütemezve, előzményekkel; egy másolat másik fiókba is importálható.",
    "API-val rendelkező szolgáltatások: Jellyfin, Emby, Plex, Trakt, Tidal és YouTube, mindegyikhez saját, lépésről lépésre vezető útmutatóval. Letöltött fájlok: a Netflix előzményei, a Netflix és a Spotify adatcsomagjai és a YouTube Google Takeout-csomagja CSV-be egyesítve.",

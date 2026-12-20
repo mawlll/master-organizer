@@ -341,6 +341,11 @@
   "a_avv": "APK 签名所用证书的 SHA-256 指纹是 <code class=\"impronta\">{c}</code>。用 Android 工具核对：<code>apksigner verify --print-certs {f}</code>。应用的更新始终使用同一证书：Android 会拒绝在其上安装由他人签名的 APK。"
  },
  "novita": {
+  "0.23.1": [
+   "Android 应用 0.2.4:新增 Export 板块,显示已在电脑上关联的平台(其余显示为灰色),可直接在手机上即时备份每个账号,并支持直接从网站更新应用。",
+   "Spotify 资料备份现在会列出所有已复制的内容:播放列表和歌曲、收藏、专辑、艺术家以及收听记录。",
+   "远程控制新增两个命令,可在手机上列出并复制 Export 账号:服务器地址和真实 ID 绝不会离开电脑。"
+  ],
   "0.23.0": [
    "导出，新的分组：把你在音乐和视频服务中的内容备份为 CSV，保存在你的电脑上，只读不改。Spotify：最多 10 个个人资料的播放列表、收藏、播客、艺人和收听历史，可手动或按计划备份，并保留历史；备份可以导入到另一个账户。",
    "带 API 的服务：Jellyfin、Emby、Plex、Trakt、Tidal 和 YouTube，各有一份分步教程。已下载的文件：Netflix 观看历史、Netflix 和 Spotify 的数据包以及 YouTube 的 Google Takeout，合并为 CSV。",

@@ -1190,6 +1190,7 @@ fn cmd_spotify(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             })?;
             c.fine_avanzamento();
             u.riga(&tf("Copia di «{0}»: {1} playlist in {2}.", &[&p.nome, &e.playlist, &e.zip.display()]));
+            u.riga(&format!("    {}", e.dopo_playlist()));
             if !e.saltate.is_empty() {
                 u.riga(&format!("{}: {}", t("non lette"), e.saltate.join(", ")));
             }

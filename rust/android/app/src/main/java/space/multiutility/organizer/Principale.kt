@@ -67,6 +67,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -146,6 +147,8 @@ private sealed interface Schermo {
     data class Confronto(val pc: SuPc, val id: Int) : Schermo
     data class Backup(val pc: SuPc) : Schermo
     data class Spotify(val pc: SuPc) : Schermo
+    data class Esporta(val pc: SuPc) : Schermo
+    data class Servizio(val pc: SuPc, val chiave: String, val nome: String) : Schermo
     data class Disco(val dove: Dove, val id: Int, val nodo: Int) : Schermo
     data class Doppi(val dove: Dove, val id: Int) : Schermo
     data class Scegli(val scopo: Scopo, val cartella: File) : Schermo
@@ -156,7 +159,7 @@ private enum class Dopo {
     Disco, Doppi, Salute, Rovinati, Vuote, Temporanei, Bloccati, Programmi, Messaggio,
     Browser, Confronto,
     /** lavori che finiscono con una riga sola: restano sulla pagina d'attesa col loro titolo */
-    PuliziaBrowser, Sincronizzazione, Backup, Spotify,
+    PuliziaBrowser, Sincronizzazione, Backup, Spotify, Servizio,
 }
 
 private sealed interface Scopo {
@@ -227,6 +230,8 @@ private fun App() {
         is Schermo.Confronto -> Confronto(pila, s)
         is Schermo.Backup -> Backup(pila, s.pc)
         is Schermo.Spotify -> Spotify(pila, s.pc)
+        is Schermo.Esporta -> Esporta(pila, s.pc)
+        is Schermo.Servizio -> Servizio(pila, s.pc, s.chiave, s.nome)
     }
 }
 
@@ -277,11 +282,13 @@ private fun Conferma(testo: String, si: String, fatto: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun Riga(titolo: String, sotto: String? = null, clic: (() -> Unit)? = null, fine: @Composable () -> Unit = {}) {
+private fun Riga(titolo: String, sotto: String? = null, clic: (() -> Unit)? = null, grigia: Boolean = false, fine: @Composable () -> Unit = {}) {
     Row(
         Modifier
             .fillMaxWidth()
-            .let { if (clic != null) it.clickable(onClick = clic) else it }
+            // una riga grigia non si tocca: niente da aprire
+            .let { if (clic != null && !grigia) it.clickable(onClick = clic) else it }
+            .let { if (grigia) it.alpha(0.38f) else it }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -612,7 +619,7 @@ private fun Attesa(pila: Pila, s: Schermo.Attesa) {
                         Dopo.Programmi -> pc?.let { Schermo.Programmi(it, s.id) }
                         Dopo.Browser -> pc?.let { Schermo.Browser(it, s.id) }
                         Dopo.Confronto -> pc?.let { Schermo.Confronto(it, s.id) }
-                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup, Dopo.Spotify -> null
+                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup, Dopo.Spotify, Dopo.Servizio -> null
                     }
                     if (dopo != null) pila.sostituisci(dopo)
                     return@LaunchedEffect
@@ -946,6 +953,7 @@ private fun titoloDi(d: Dopo): Int = when (d) {
     Dopo.Sincronizzazione -> R.string.sincronizza
     Dopo.Backup -> R.string.backup
     Dopo.Spotify -> R.string.spotify
+    Dopo.Servizio -> R.string.export_titolo
 }
 
 /** Avvia un lavoro sul PC e apre la pagina d'attesa. */
@@ -989,7 +997,7 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
                 HorizontalDivider()
                 Riga(stringResource(R.string.backup), stringResource(R.string.backup_sotto), { pila.vai(Schermo.Backup(pc)) })
                 HorizontalDivider()
-                Riga(stringResource(R.string.spotify), stringResource(R.string.spotify_sotto), { pila.vai(Schermo.Spotify(pc)) })
+                Riga(stringResource(R.string.export_titolo), stringResource(R.string.export_sotto), { pila.vai(Schermo.Esporta(pc)) })
                 HorizontalDivider()
             }
         }
@@ -1971,6 +1979,94 @@ private fun Spotify(pila: Pila, pc: SuPc) {
         Conferma(stringResource(R.string.spotify_domanda, x.optString("nome")), stringResource(R.string.copia_ora)) { si ->
             dacopiare = null
             if (si) scope.lavoro(pila, pc, Dopo.Spotify, { errore = it }) { pc.cmd("avvia_spotify", "profilo" to x.getString("id")) }
+        }
+    }
+    Messaggio(errore) { errore = null }
+}
+
+/** Le piattaforme del gruppo Export: la chiave e' quella del PC, il nome e' il marchio (non si traduce). */
+private val PIATTAFORME = listOf(
+    "spotify" to "Spotify", "jellyfin" to "Jellyfin", "emby" to "Emby", "plex" to "Plex", "trakt" to "Trakt",
+    "tidal" to "Tidal", "youtube" to "YouTube", "deezer" to "Deezer", "ytmusic" to "YouTube Music", "tidalapp" to "Tidal Link",
+)
+
+/** Le piattaforme dell'Export: quelle collegate sul PC si aprono, le altre sono grigie e non si toccano. */
+@Composable
+private fun Esporta(pila: Pila, pc: SuPc) {
+    val scope = rememberCoroutineScope()
+    var errore by remember { mutableStateOf<String?>(null) }
+    var profili by remember { mutableStateOf<Int?>(null) }
+    var account by remember { mutableStateOf<List<JSONObject>?>(null) }
+    var giro by remember { mutableIntStateOf(0) }
+    LaunchedEffect(giro) {
+        scope.nucleo({ profili = 0 }) { profili = pc.cmd("spotify").getJSONArray("profili").length() }
+        scope.nucleo({ errore = it; account = emptyList() }) { account = pc.cmd("servizi").getJSONArray("account").oggetti() }
+    }
+    LaunchedEffect(pila.schermi.size) { if (pila.cima is Schermo.Esporta) giro++ }
+    Pagina(stringResource(R.string.export_titolo), pila) { p ->
+        LazyColumn(contentPadding = p) {
+            items(PIATTAFORME) { (chiave, nome) ->
+                val quanti = if (chiave == "spotify") profili ?: 0 else account.orEmpty().count { it.optString("servizio") == chiave }
+                val collegato = quanti > 0
+                Riga(
+                    nome,
+                    if (collegato) stringResource(R.string.export_collegati, quanti) else stringResource(R.string.export_non_collegato),
+                    { pila.vai(if (chiave == "spotify") Schermo.Spotify(pc) else Schermo.Servizio(pc, chiave, nome)) },
+                    grigia = !collegato,
+                )
+                HorizontalDivider()
+            }
+            item { Text(stringResource(R.string.export_nota), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall) }
+        }
+    }
+    Messaggio(errore) { errore = null }
+}
+
+/** Gli account collegati di una piattaforma: stato e copia subito. Collegare e pianificare solo dal PC. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Servizio(pila: Pila, pc: SuPc, chiave: String, nome: String) {
+    val scope = rememberCoroutineScope()
+    var errore by remember { mutableStateOf<String?>(null) }
+    var account by remember { mutableStateOf<List<JSONObject>?>(null) }
+    var giro by remember { mutableIntStateOf(0) }
+    var dacopiare by remember { mutableStateOf<JSONObject?>(null) }
+    LaunchedEffect(giro) {
+        scope.nucleo({ errore = it; account = emptyList() }) {
+            account = pc.cmd("servizi").getJSONArray("account").oggetti().filter { it.optString("servizio") == chiave }
+        }
+    }
+    LaunchedEffect(pila.schermi.size) { if (pila.cima is Schermo.Servizio) giro++ }
+    Pagina(nome, pila) { p ->
+        LazyColumn(contentPadding = p) {
+            val v = account
+            if (v == null) item { BarraNeon(null, Modifier.fillMaxWidth().padding(16.dp)) }
+            if (v != null && v.isEmpty()) item { Text(stringResource(R.string.export_non_collegato), Modifier.padding(16.dp)) }
+            items(v ?: emptyList()) { x ->
+                val colore = if (x.optBoolean("guarda")) coloreSemaforo("arancio") else if (x.isNull("ore")) coloreSemaforo("non_si_sa") else coloreSemaforo("verde")
+                Card(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    Row(Modifier.height(IntrinsicSize.Min)) {
+                        Box(Modifier.width(6.dp).fillMaxHeight().background(colore))
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(x.optString("nome"), fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            if (!x.isNull("ore")) {
+                                val ore = x.optLong("ore")
+                                val testo = if (ore >= 48) stringResource(R.string.giorni_fa, (ore / 24).toInt()) else stringResource(R.string.ore_fa, ore.toInt())
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { Pastiglia(testo, colore) }
+                            }
+                            Text(x.optString("stato"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            TextButton(onClick = { dacopiare = x }) { Text(stringResource(R.string.copia_ora)) }
+                        }
+                    }
+                }
+            }
+            item { Text(stringResource(R.string.export_nota), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall) }
+        }
+    }
+    dacopiare?.let { x ->
+        Conferma(stringResource(R.string.spotify_domanda, x.optString("nome")), stringResource(R.string.copia_ora)) { si ->
+            dacopiare = null
+            if (si) scope.lavoro(pila, pc, Dopo.Servizio, { errore = it }) { pc.cmd("avvia_servizio", "account" to x.getString("id")) }
         }
     }
     Messaggio(errore) { errore = null }

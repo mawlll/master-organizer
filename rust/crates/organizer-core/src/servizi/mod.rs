@@ -347,6 +347,39 @@ pub struct EsitoCopia {
     pub saltate: Vec<String>,
 }
 
+/// Lo stato di un account in una riga e se c'e' qualcosa da guardare (per il telefono).
+pub fn stato_account(a: &Account) -> (String, bool) {
+    let mut pezzi = vec![if a.ultima_ok > 0 { tf("ultima copia {0}", &[&crate::spotify::data(a.ultima_ok)]) } else { t("mai copiato") }];
+    if !a.errore.is_empty() {
+        pezzi.push(a.errore.clone());
+    }
+    (pezzi.join(" · "), !a.errore.is_empty())
+}
+
+/// Toglie da un testo l'indirizzo di un server di casa (intero, con la porta o solo il nome): al
+/// telefono non deve arrivare nemmeno dentro un errore.
+pub fn senza_indirizzo(testo: &str, indirizzo: &str) -> String {
+    let i = indirizzo.trim();
+    if i.is_empty() {
+        return testo.to_string();
+    }
+    let senza_schema = i.split_once("://").map_or(i, |(_, r)| r).trim_end_matches('/');
+    let host_porta = senza_schema.split('/').next().unwrap_or("");
+    let host = host_porta.rsplit_once(':').filter(|(_, p)| p.bytes().all(|c| c.is_ascii_digit())).map_or(host_porta, |(h, _)| h);
+    let mut fuori = testo.to_string();
+    for pezzo in [i, senza_schema, host_porta, host] {
+        if pezzo.len() >= 3 {
+            fuori = fuori.replace(pezzo, "…");
+        }
+    }
+    fuori
+}
+
+/// L'account con questo id corto (l'impronta che va al telefono).
+pub fn per_impronta(imp: &str) -> Option<Account> {
+    carica().ok()?.account.into_iter().find(|a| crate::spotify::impronta(&a.id) == imp)
+}
+
 /// Fa la copia di un account di qualunque servizio; torna un riassunto per chi usa il programma.
 pub fn copia_account(id: &str, ferma: &crate::base::Ferma, avanza: &dyn Fn(&str)) -> Esito<String> {
     let a = carica()?.account(id).cloned().ok_or_else(|| Errore::valore(t("Nessun account con questo id.")))?;

@@ -341,6 +341,11 @@
   "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den."
  },
  "novita": {
+  "0.23.1": [
+   "Android-appen 0.2.4: ett nytt Export-avsnitt med plattformarna som är länkade på datorn (de andra är nedtonade), omedelbar kopiering av varje konto från telefonen och uppdatering av appen direkt från webbplatsen.",
+   "Kopiering av en Spotify-profil visar nu allt som kopierades: spellistor och låtar, favoriter, album, artister och lyssningshistorik.",
+   "Fjärrstyrningen har två nya kommandon för att lista och kopiera Export-konton från telefonen: serveradresser och riktiga ID:n lämnar aldrig datorn."
+  ],
   "0.23.0": [
    "Exportera, ny grupp: kopior i CSV av det du har i musik- och videotjänster, sparade på din dator och skrivskyddade. Spotify: spellistor, favoriter, poddar, artister och lyssningshistorik för upp till 10 profiler, manuellt eller schemalagt, med historik; en kopia kan importeras till ett annat konto.",
    "Tjänster med API: Jellyfin, Emby, Plex, Trakt, Tidal och YouTube, var och en med sin egen guide steg för steg. Nedladdade filer: Netflix-historik, datapaketen från Netflix och Spotify samt Google Takeout från YouTube, sammanslagna till CSV.",

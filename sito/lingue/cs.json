@@ -341,6 +341,11 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.23.1": [
+   "Aplikace Android 0.2.4: nová sekce Export s platformami propojenými na počítači (ostatní jsou zašedlé), okamžitá kopie libovolného účtu z telefonu a aktualizace aplikace přímo z webu.",
+   "Kopie profilu Spotify nyní uvádí vše, co zkopírovala: playlisty a skladby, oblíbené, alba, interprety a historii poslechu.",
+   "Dálkové ovládání má dva nové příkazy pro výpis a kopírování účtů Export z telefonu: adresy serverů a skutečná ID nikdy neopustí počítač."
+  ],
   "0.23.0": [
    "Export, nová skupina: kopie v CSV toho, co máte ve službách s hudbou a videem, uložené ve vašem počítači a jen pro čtení. Spotify: playlisty, oblíbené, podcasty, interpreti a historie poslechu až 10 profilů, ručně nebo podle plánu, s archivem; kopii lze importovat do jiného účtu.",
    "Služby s API: Jellyfin, Emby, Plex, Trakt, Tidal a YouTube, každá s vlastním návodem krok za krokem. Stažené soubory: historie Netflix, balíčky dat Netflix a Spotify a Google Takeout z YouTube sloučené do CSV.",

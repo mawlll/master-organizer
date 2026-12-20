@@ -351,6 +351,61 @@ pub struct EsitoCopia {
     /// CSV di `ultimo` non aggiornati (aperti in un altro programma)
     pub bloccati: usize,
     pub zip: PathBuf,
+    /// Brani scritti in tutte le playlist.
+    pub brani_in_playlist: usize,
+    /// (cosa, quanti) delle altre parti copiate; quelle vuote non ci sono.
+    pub parti: Vec<(String, usize)>,
+}
+
+impl EsitoCopia {
+    /// Tutto quello che e' stato copiato, in una riga: playlist e brani, poi le altre parti.
+    pub fn riepilogo(&self) -> String {
+        format!("{} {} {}", self.playlist, t("playlist"), self.dopo_playlist())
+    }
+
+    /// «(1234 tracce); brani preferiti: 800; ...»: quello che segue il numero delle playlist.
+    pub fn dopo_playlist(&self) -> String {
+        let mut testo = format!("({} {})", self.brani_in_playlist, t("Tracce").to_lowercase());
+        for (cosa, n) in &self.parti {
+            testo.push_str(&format!("; {cosa}: {n}"));
+        }
+        testo
+    }
+}
+
+/// Le righe di dati di un CSV di `fai_csv` (tutte le celle fra virgolette: un a-capo dentro una cella non conta).
+fn righe_csv(dati: &[u8]) -> usize {
+    let (mut dentro, mut righe) = (false, 0usize);
+    for &b in dati {
+        match b {
+            b'"' => dentro = !dentro,
+            b'\n' if !dentro => righe += 1,
+            _ => {}
+        }
+    }
+    righe.saturating_sub(1)
+}
+
+/// Quante voci ha ognuna delle altre parti della copia (playlist e brani a parte).
+fn conta_parti(file: &BTreeMap<String, Vec<u8>>) -> (usize, Vec<(String, usize)>) {
+    let n = |nome: &str| file.get(nome).map_or(0, |d| righe_csv(d));
+    let somma = |nomi: &[&str]| nomi.iter().map(|x| n(x)).sum::<usize>();
+    let brani = file.iter().filter(|(k, _)| k.ends_with(".csv") && !FISSI.contains(&k.as_str())).map(|(_, d)| righe_csv(d)).sum();
+    let parti = [
+        (t("brani preferiti"), n("liked.csv")),
+        (t("album salvati"), n("saved_albums.csv")),
+        (t("podcast salvati"), n("saved_shows.csv")),
+        (t("episodi salvati"), n("saved_episodes.csv")),
+        (t("audiolibri salvati"), n("saved_audiobooks.csv")),
+        (t("artisti seguiti"), n("followed_artists.csv")),
+        (t("brani piu' ascoltati"), somma(&["top_tracks_short_term.csv", "top_tracks_medium_term.csv", "top_tracks_long_term.csv"])),
+        (t("artisti piu' ascoltati"), somma(&["top_artists_short_term.csv", "top_artists_medium_term.csv", "top_artists_long_term.csv"])),
+        (t("ascolti recenti"), n("recently_played.csv")),
+    ]
+    .into_iter()
+    .filter(|(_, q)| *q > 0)
+    .collect();
+    (brani, parti)
 }
 
 /// Una parte in piu': letta, oppure negata da Spotify (si salta e si dice).
@@ -619,9 +674,10 @@ fn copia(a: &Archivio, p: &Profilo, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Res
         .into_bytes(),
     );
     avanza(&t("scrittura dei file"));
+    let (brani_in_playlist, parti) = conta_parti(&file);
     let zip = scrivi_zip(&storico, &file).map_err(|e| Problema::Altro(e.to_string()))?;
     let bloccati = aggiorna_ultimo(&ultimo, &file);
     pota(&storico, &zip, a.giorni_storico);
     let nome_zip = zip.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    Ok((EsitoCopia { playlist: quante, saltate, bloccati, zip }, nuove, nome_zip))
+    Ok((EsitoCopia { playlist: quante, saltate, bloccati, zip, brani_in_playlist, parti }, nuove, nome_zip))
 }

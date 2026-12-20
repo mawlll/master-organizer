@@ -432,6 +432,24 @@ impl Gestore for GestoreBase {
                 #[cfg(not(feature = "spotify"))]
                 rispondi(f, &non_disponibile())
             }
+            Richiesta::Servizi => {
+                #[cfg(feature = "servizi")]
+                return rispondi(f, &account_servizi());
+                #[cfg(not(feature = "servizi"))]
+                rispondi(f, &non_disponibile())
+            }
+            Richiesta::AvviaServizio { account } => {
+                #[cfg(feature = "servizi")]
+                return match crate::servizi::per_impronta(&account) {
+                    Some(a) => avviato(f, lavori::avvia_servizio(a)),
+                    None => rispondi(f, &non_trovato()),
+                };
+                #[cfg(not(feature = "servizi"))]
+                {
+                    let _ = account;
+                    rispondi(f, &non_disponibile())
+                }
+            }
             Richiesta::AvviaSpotify { profilo } => {
                 #[cfg(feature = "spotify")]
                 return match crate::spotify::per_impronta(&profilo) {
@@ -782,6 +800,32 @@ fn profili_spotify() -> Risposta {
         .collect();
     profili.truncate(quante(peso(&Risposta::Spotify { profili: Vec::new() }), &profili));
     Risposta::Spotify { profili }
+}
+
+/// Gli account Export oltre a Spotify: id corto, servizio, nome e stato in una riga (niente indirizzi, niente token).
+#[cfg(feature = "servizi")]
+fn account_servizi() -> Risposta {
+    use super::protocollo::AccountServizio;
+    let i = crate::servizi::carica().unwrap_or_default();
+    let mut account: Vec<AccountServizio> = i
+        .account
+        .iter()
+        .take(PAGINA as usize)
+        .map(|a| {
+            let (stato, guarda) = crate::servizi::stato_account(a);
+            let altri = vec![i.cartella_copie()];
+            AccountServizio {
+                id: crate::spotify::impronta(&a.id),
+                servizio: serde_json::to_value(a.servizio).ok().and_then(|v| v.as_str().map(str::to_string)).unwrap_or_default(),
+                nome: a.nome.chars().take(200).collect(),
+                stato: crate::servizi::senza_indirizzo(&lavori::senza_percorsi(&stato, &altri), &a.indirizzo),
+                guarda,
+                ore: (a.ultima_ok > 0).then(|| u64::try_from(crate::spotify::adesso().saturating_sub(a.ultima_ok) / 3600).unwrap_or(0)),
+            }
+        })
+        .collect();
+    account.truncate(quante(peso(&Risposta::Servizi { account: Vec::new() }), &account));
+    Risposta::Servizi { account }
 }
 
 /// I backup salvati con il semaforo: niente percorsi, niente spazio misurato (sarebbe lento).

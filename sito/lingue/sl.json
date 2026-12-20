@@ -341,6 +341,11 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.23.1": [
+   "Aplikacija Android 0.2.4: nov razdelek Export s platformami, povezanimi na računalniku (druge so zatemnjene), takojšnja kopija vsakega računa iz telefona in posodobitev aplikacije neposredno s spletnega mesta.",
+   "Kopija profila Spotify zdaj pove vse, kar je bilo kopirano: sezname predvajanja in skladbe, priljubljene, albume, izvajalce in zgodovino poslušanja.",
+   "Daljinec ima dva nova ukaza za prikaz in kopiranje računov Export iz telefona: naslovi strežnikov in pravi ID-ji nikoli ne zapustijo računalnika."
+  ],
   "0.23.0": [
    "Izvoz, nova skupina: kopije v CSV tega, kar imate v glasbenih in video storitvah, shranjene v vašem računalniku in samo za branje. Spotify: seznami predvajanja, priljubljeno, podkasti, izvajalci in zgodovina poslušanja za do 10 profilov, ročno ali po načrtu, z arhivom; kopijo je mogoče uvoziti v drug račun.",
    "Storitve z API: Jellyfin, Emby, Plex, Trakt, Tidal in YouTube, vsaka s svojim vodnikom po korakih. Prenesene datoteke: zgodovina Netflix, paketi podatkov Netflix in Spotify ter Google Takeout za YouTube, združeni v CSV.",

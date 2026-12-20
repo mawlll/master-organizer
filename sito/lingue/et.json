@@ -341,6 +341,11 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.23.1": [
+   "Androidi rakendus 0.2.4: uus Export-jaotis arvutiga ühendatud platvormidega (ülejäänud on hallid), iga konto kohene kopeerimine telefonist ja rakenduse värskendamine otse saidilt.",
+   "Spotify profiili kopeerimine näitab nüüd kõike kopeeritut: esitusloendid ja lood, lemmikud, albumid, esitajad ja kuulamisajalugu.",
+   "Kaugjuhtimisel on kaks uut käsku Exporti kontode loetlemiseks ja kopeerimiseks telefonist: serverite aadressid ja tegelikud ID-d ei lahku kunagi arvutist."
+  ],
   "0.23.0": [
    "Eksport, uus rühm: CSV-koopiad sellest, mis sul muusika- ja videoteenustes on, salvestatud sinu arvutisse ja ainult lugemiseks. Spotify: kuni 10 profiili esitusloendid, lemmikud, taskuhäälingud, esitajad ja kuulamisajalugu, käsitsi või ajastatult, koos ajalooga; koopia saab importida teisele kontole.",
    "API-ga teenused: Jellyfin, Emby, Plex, Trakt, Tidal ja YouTube, igaühel oma samm-sammuline juhend. Allalaaditud failid: Netflixi vaatamisajalugu, Netflixi ja Spotify andmepaketid ning YouTube'i Google Takeout CSV-ks ühendatuna.",

@@ -341,6 +341,11 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.23.1": [
+   "Android lietotne 0.2.4: jauna sadaļa Export ar datorā saistītajām platformām (pārējās ir pelēkas), tūlītēja jebkura konta kopēšana no tālruņa un lietotnes atjaunināšana tieši no vietnes.",
+   "Spotify profila kopēšana tagad parāda visu nokopēto: atskaņošanas sarakstus un dziesmas, favorītus, albumus, izpildītājus un klausīšanās vēsturi.",
+   "Tālvadībai ir divas jaunas komandas Export kontu saraksta skatīšanai un kopēšanai no tālruņa: serveru adreses un īstie ID nekad neizkļūst no datora."
+  ],
   "0.23.0": [
    "Eksports, jauna grupa: CSV kopijas tam, kas jums ir mūzikas un video pakalpojumos, saglabātas jūsu datorā un tikai lasāmas. Spotify: līdz 10 profilu atskaņošanas saraksti, izlase, podkāsti, izpildītāji un klausīšanās vēsture, ar roku vai pēc plāna, ar vēsturi; kopiju var importēt citā kontā.",
    "Pakalpojumi ar API: Jellyfin, Emby, Plex, Trakt, Tidal un YouTube, katram sava pamācība soli pa solim. Lejupielādētie faili: Netflix skatīšanās vēsture, Netflix un Spotify datu pakotnes un YouTube Google Takeout, apvienoti CSV.",

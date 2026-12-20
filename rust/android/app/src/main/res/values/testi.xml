@@ -164,4 +164,9 @@
     <string name="agg_firma">Aggiornamento non riuscito: la firma o l\'impronta del file non tornano. L\'ho cancellato.</string>
     <string name="agg_permesso">Consenti a Organizer di installare app, poi premi di nuovo.</string>
     <string name="agg_installa">Installazione non riuscita. Riprova più tardi.</string>
+    <string name="export_titolo">Export</string>
+    <string name="export_sotto">Copie di musica e video dalle piattaforme collegate sul PC</string>
+    <string name="export_collegati">Collegato sul PC: %1$d</string>
+    <string name="export_non_collegato">Non collegato sul PC</string>
+    <string name="export_nota">Collegare un account, pianificare e importare si fanno solo dal PC. I login restano sul PC.</string>
 </resources>

@@ -44,6 +44,8 @@ pub enum Genere {
     Sincronizzazione,
     Backup,
     Spotify,
+    /// la copia di un account del gruppo Export oltre a Spotify
+    Servizio,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -826,12 +828,31 @@ pub fn avvia_spotify(p: crate::spotify::Profilo) -> Esito<u32> {
             fatti.fetch_add(1, Ordering::Relaxed);
         })
         .map_err(|e| senza_percorsi_errore(e, std::slice::from_ref(&cartella)))?;
-        let mut testo = crate::lingua::tf("Copia di «{0}» fatta: {1} playlist.", &[&p.nome, &e.playlist]);
+        // niente percorsi al telefono: tutto quello che e' stato copiato, in numeri
+        let testa = crate::lingua::tf("Copia di «{0}» fatta: {1} playlist.", &[&p.nome, &e.playlist]);
+        let mut testo = format!("{} {}.", testa.trim_end_matches(['.', '。']), e.dopo_playlist());
         if !e.saltate.is_empty() {
             testo.push(' ');
             testo.push_str(&crate::lingua::tf("non lette: {0}", &[&e.saltate.join(", ")]));
         }
         Ok(Risultato::Testo(testo))
+    })
+}
+
+/// Fa la copia di un account Export (server media, Trakt, Tidal, YouTube, Deezer...) gia' preso
+/// dall'elenco. Al telefono niente percorsi, ne' indirizzi di server: solo il riassunto.
+#[cfg(feature = "servizi")]
+pub fn avvia_servizio(a: crate::servizi::Account) -> Esito<u32> {
+    let cartella = crate::servizi::carica().map(|i| i.cartella_copie()).unwrap_or_default();
+    avvia(Genere::Servizio, PathBuf::from(&a.nome), move |ferma, fatti, _| {
+        let testo = crate::servizi::copia_account(&a.id, ferma, &|_| {
+            fatti.fetch_add(1, Ordering::Relaxed);
+        })
+        .map_err(|e| {
+            let e = senza_percorsi_errore(e, std::slice::from_ref(&cartella));
+            if matches!(e, Errore::Annullato) { e } else { Errore::valore(crate::servizi::senza_indirizzo(&e.to_string(), &a.indirizzo)) }
+        })?;
+        Ok(Risultato::Testo(crate::servizi::senza_indirizzo(&senza_percorsi(&testo, std::slice::from_ref(&cartella)), &a.indirizzo)))
     })
 }
 

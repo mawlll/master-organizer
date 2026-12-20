@@ -163,4 +163,9 @@
     <string name="agg_firma">Update failed: the signature or fingerprint of the file does not match. I deleted it.</string>
     <string name="agg_permesso">Allow Organizer to install apps, then press again.</string>
     <string name="agg_installa">Installation failed. Try again later.</string>
+    <string name="export_titolo">Export</string>
+    <string name="export_sotto">Copies of music and video from the platforms linked on the PC</string>
+    <string name="export_collegati">Linked on the PC: %1$d</string>
+    <string name="export_non_collegato">Not linked on the PC</string>
+    <string name="export_nota">Linking an account, scheduling and importing are done on the PC only. Logins stay on the PC.</string>
 </resources>
