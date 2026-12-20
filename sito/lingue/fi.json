@@ -284,6 +284,7 @@
    "Mitä kussakin versiossa muuttuu.",
    "Julkinen koodi ja lisenssi.",
    "Master Organizer on ilmainen ja mainokseton. Jos siitä on sinulle hyötyä, voit tukea sitä kryptovaluuttalahjoituksella.",
+   "Mitä on oikeasti kokeiltu ja mitä on vielä kokeilematta.",
    "Jokaisen osion opas."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Lähetä vain ilmoitettua kolikkoa ilmoitetussa verkossa: väärä siirto menetetään. Tarkista osoite ennen vahvistamista.",
   "don_copia": "Kopioi",
   "don_copiato": "Kopioitu",
+  "tst_nav": "Testit",
+  "tst_sotto": "Mitä on oikeasti kokeiltu ja mitä ei, päivitetään jokaisen version yhteydessä. Tehty: kokeiltu oikeissa olosuhteissa. Osittain: kokeiltu vain osittain tai testitiedoilla. Tekemättä: ei vielä kokeiltu.",
+  "tst_fatto": "Tehty",
+  "tst_parziale": "Osittain",
+  "tst_da_fare": "Tekemättä",
+  "tst_agg": "Päivitetty",
+  "tst_lingue": "Luettelon kohdat ovat italiaksi ja englanniksi: tällä kielellä näytetään englanti.",
   "a_sotto": "Puhelinsovellus, joka ohjaa Master Organizeria tietokoneella. Sillä on omat versionumeronsa, eri kuin ohjelmalla.",
   "a_per": "Allekirjoitettu APK, Android 8:lle tai uudemmalle.",
   "a_req": "APK ladataan vain tältä sivustolta ja GitHubista: se ei ole Play Storessa. Kun avaat tiedoston, Android pyytää sallimaan asennukset tuntemattomista lähteistä sille sovellukselle, jolla avaat sen (selain tai tiedostonhallinta): salli se tätä asennusta varten. Käynnistä sitten tietokoneen Master Organizerissa <strong>Etäkäyttö</strong> ja skannaa QR-koodi sovelluksella.",

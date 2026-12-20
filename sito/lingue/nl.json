@@ -284,6 +284,7 @@
    "Wat er per versie verandert.",
    "Openbare code en licentie.",
    "Master Organizer is gratis en zonder reclame. Heb je er iets aan, dan kun je het steunen met een donatie in cryptovaluta.",
+   "Wat echt is uitgeprobeerd en wat nog moet.",
    "De handleiding per onderdeel."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Stuur alleen de vermelde munt, via het vermelde netwerk: een verkeerde overboeking is verloren. Controleer het adres voordat je bevestigt.",
   "don_copia": "Kopiëren",
   "don_copiato": "Gekopieerd",
+  "tst_nav": "Tests",
+  "tst_sotto": "Wat echt is uitgeprobeerd en wat niet, bij elke versie bijgewerkt. Gedaan: onder echte omstandigheden uitgeprobeerd. Gedeeltelijk: maar deels of met testgegevens uitgeprobeerd. Te doen: nog niet uitgeprobeerd.",
+  "tst_fatto": "Gedaan",
+  "tst_parziale": "Gedeeltelijk",
+  "tst_da_fare": "Te doen",
+  "tst_agg": "Bijgewerkt op",
+  "tst_lingue": "De regels van de lijst staan in het Italiaans en het Engels: in deze taal wordt het Engels getoond.",
   "a_sotto": "De telefoonapp die Master Organizer op de pc bestuurt. Hij heeft eigen versienummers, anders dan die van het programma.",
   "a_per": "Ondertekende APK, voor Android 8 of nieuwer.",
   "a_req": "De APK download je alleen van deze site en van GitHub: hij staat niet in de Play Store. Als je het bestand opent, vraagt Android of je installaties uit onbekende bronnen toestaat voor de app waarmee je het opent (de browser of de bestandsbeheerder): sta het toe voor deze installatie. Zet daarna in Master Organizer op de pc <strong>Op afstand</strong> aan en scan de QR-code met de app.",

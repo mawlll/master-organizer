@@ -1,0 +1,341 @@
+{
+ "aggiornato": "2026-12-20",
+ "gruppi": [
+  {
+   "titolo": {
+    "it": "Controlli automatici a ogni versione",
+    "en": "Automatic checks on every version"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Circa 1.200 collaudi automatici, verdi due volte di fila su ogni modifica",
+     "en": "About 1,200 automatic tests, green twice in a row on every change"
+    },
+    {
+     "s": "f",
+     "it": "Analisi del codice (Clippy): nessun avviso",
+     "en": "Code analysis (Clippy): no warnings"
+    },
+    {
+     "s": "f",
+     "it": "Dipendenze controllate con cargo audit e cargo deny: nessuna vulnerabilità",
+     "en": "Dependencies checked with cargo audit and cargo deny: no vulnerabilities"
+    },
+    {
+     "s": "f",
+     "it": "Segreti nel codice cercati con Gitleaks: nessuno",
+     "en": "Secrets in the code searched with Gitleaks: none"
+    },
+    {
+     "s": "f",
+     "it": "Programmi, pacchetti macOS, APK e immagine Docker scansionati con Trivy e Grype: nessuna vulnerabilità grave",
+     "en": "Programs, macOS packages, APK and Docker image scanned with Trivy and Grype: no serious vulnerabilities"
+    },
+    {
+     "s": "f",
+     "it": "Ogni file scaricabile firmato (Ed25519) e firma verificata dal programma",
+     "en": "Every downloadable file signed (Ed25519), signature checked by the program"
+    },
+    {
+     "s": "f",
+     "it": "Revisioni di sicurezza indipendenti sul Remoto, sul Browser, sui Backup e sull'azione automatica di Pianifica: tutti i reperti veri corretti e riprovati",
+     "en": "Independent security reviews of Remote, Browser, Backup and the automatic action of Schedule: every real finding fixed and retested"
+    },
+    {
+     "s": "f",
+     "it": "Tutte le 27 lingue del sito e dell'app controllate: stessi segnaposto, nessuna voce mancante",
+     "en": "All 27 languages of the site and the app checked: same placeholders, no missing entries"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Installazione e aggiornamento automatico",
+    "en": "Installation and automatic update"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Windows: aggiornamento del programma portatile dal sito vero, più versioni di fila",
+     "en": "Windows: update of the portable program from the real site, over several versions"
+    },
+    {
+     "s": "f",
+     "it": "Windows: installatore (cartella temporanea, voce di registro e collegamenti salvati e rimessi)",
+     "en": "Windows: installer (temporary folder, registry entry and shortcuts saved and restored)"
+    },
+    {
+     "s": "f",
+     "it": "Linux: aggiornamento dal sito vero di binario, AppImage, .deb e Arch",
+     "en": "Linux: update from the real site of binary, AppImage, .deb and Arch"
+    },
+    {
+     "s": "p",
+     "it": "Linux .rpm: aggiornamento provato con un sito finto, non con il sito vero",
+     "en": "Linux .rpm: update tried against a fake site, not the real one"
+    },
+    {
+     "s": "d",
+     "it": "macOS: aggiornamento automatico mai provato su un Mac vero",
+     "en": "macOS: automatic update never tried on a real Mac"
+    },
+    {
+     "s": "f",
+     "it": "I file scaricabili (programma, dmg, APK) rispondono dal sito pubblico dopo ogni rilascio",
+     "en": "The downloadable files (program, dmg, APK) answer from the public site after every release"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Piattaforme",
+    "en": "Platforms"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Windows: programma usato ogni giorno dal titolare",
+     "en": "Windows: program used every day by the holder"
+    },
+    {
+     "s": "f",
+     "it": "Linux: 13 distribuzioni provate in contenitori, pacchetti .deb, .rpm, Arch e AppImage",
+     "en": "Linux: 13 distributions tried in containers, .deb, .rpm, Arch and AppImage packages"
+    },
+    {
+     "s": "f",
+     "it": "macOS: collaudi e costruzione dei dmg (Apple Silicon e Intel) sulla CI di GitHub",
+     "en": "macOS: tests and build of the dmg (Apple Silicon and Intel) on GitHub CI"
+    },
+    {
+     "s": "d",
+     "it": "macOS: programma aperto e usato su un Mac vero",
+     "en": "macOS: program opened and used on a real Mac"
+    },
+    {
+     "s": "f",
+     "it": "Docker: immagine con noVNC provata, tutto verde a ogni rilascio",
+     "en": "Docker: image with noVNC tried, all green on every release"
+    },
+    {
+     "s": "f",
+     "it": "Android: app installata e avviata su un telefono vero senza errori",
+     "en": "Android: app installed and started on a real phone with no errors"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Funzioni del PC provate a mano",
+    "en": "PC features tried by hand"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Titoli dei dischi Blu-ray: film vero convertito, con capitoli, lingue e tracce",
+     "en": "Blu-ray disc titles: real film converted, with chapters, languages and tracks"
+    },
+    {
+     "s": "f",
+     "it": "Pianifica e Osserva a video su Linux; giro vero di un'attività pianificata con eliminazione",
+     "en": "Schedule and Watch on screen on Linux; real run of a scheduled task with deletion"
+    },
+    {
+     "s": "f",
+     "it": "Menu a gruppi comprimibili: chiusura, apertura e memoria dopo il riavvio",
+     "en": "Collapsible menu groups: closing, opening and memory after restart"
+    },
+    {
+     "s": "f",
+     "it": "Aggiornamenti dei programmi: cause dei fallimenti spiegate a parole, provate sugli errori veri di winget",
+     "en": "Program updates: failure causes explained in words, tried on real winget errors"
+    },
+    {
+     "s": "f",
+     "it": "Riconoscimento del testo nei PDF (OCR) provato su Linux",
+     "en": "Text recognition in PDFs (OCR) tried on Linux"
+    },
+    {
+     "s": "f",
+     "it": "Pulsanti «Copia» delle righe di comando del sito cliccati in un browser",
+     "en": "«Copy» buttons of the site's command lines clicked in a browser"
+    },
+    {
+     "s": "p",
+     "it": "Le altre funzioni del PC (Duplicati, Pulizia, Archivi, Backup, Sincronizza, Browser...) sono coperte dai collaudi automatici, non da una prova a mano una per una",
+     "en": "The other PC features (Duplicates, Cleanup, Archives, Backup, Sync, Browser...) are covered by the automatic tests, not by a hand trial one by one"
+    },
+    {
+     "s": "d",
+     "it": "Sposta programmi: prova su un programma vero non registrata",
+     "en": "Move programs: trial on a real program not recorded"
+    },
+    {
+     "s": "d",
+     "it": "Browser: prova a mano con Brave ed Edge non registrata",
+     "en": "Browser: hand trial with Brave and Edge not recorded"
+    },
+    {
+     "s": "d",
+     "it": "Lettura SMART dei dischi con la finestra di consenso vera di Windows (UAC)",
+     "en": "SMART disk reading with the real Windows consent window (UAC)"
+    },
+    {
+     "s": "d",
+     "it": "«Riprova come amministratore» negli aggiornamenti: richiede il consenso del titolare",
+     "en": "«Retry as administrator» in updates: needs the holder's consent"
+    },
+    {
+     "s": "p",
+     "it": "Due copie del programma aperte insieme con le Scadenze automatiche: blocco scritto e collaudato, mai provato con due copie vere",
+     "en": "Two copies of the program open together with the automatic Expiries: lock written and tested, never tried with two real copies"
+    },
+    {
+     "s": "p",
+     "it": "Linux: annulla in un colpo di cartella e file corretto e collaudato, non riprovato a mano",
+     "en": "Linux: undo in one go of folder and file fixed and tested, not retried by hand"
+    },
+    {
+     "s": "d",
+     "it": "Linux: disinstallare un .rpm da cui dipendono altri pacchetti",
+     "en": "Linux: removing an .rpm that other packages depend on"
+    },
+    {
+     "s": "d",
+     "it": "Disco: schermata su Linux non ancora fotografata",
+     "en": "Disk: screenshot on Linux not taken yet"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Esporta: Spotify",
+    "en": "Export: Spotify"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Profilo collegato sul vero Spotify, copia completa (playlist, preferiti, album, artisti, classifiche, ascolti recenti) e file CSV controllati",
+     "en": "Profile linked on the real Spotify, full copy (playlists, likes, albums, artists, top lists, recent plays) and CSV files checked"
+    },
+    {
+     "s": "f",
+     "it": "Seconda copia con riuso dei dati già scaricati: da 53 a 6 secondi",
+     "en": "Second copy reusing the data already downloaded: from 53 to 6 seconds"
+    },
+    {
+     "s": "d",
+     "it": "Importazione su un altro account (Mantieni e Sostituisci): serve un account di prova",
+     "en": "Import into another account (Keep and Replace): needs a test account"
+    },
+    {
+     "s": "d",
+     "it": "Scritture sull'interfaccia di Spotify del febbraio 2026 (libreria, playlist, brani) mai provate sul vero",
+     "en": "Writes on Spotify's February 2026 interface (library, playlists, tracks) never tried on the real one"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Esporta: altri servizi",
+    "en": "Export: other services"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Jellyfin: collegamento, password sbagliata, copia, token revocato e scollegamento, su un server vero di prova",
+     "en": "Jellyfin: linking, wrong password, copy, revoked token and unlinking, on a real test server"
+    },
+    {
+     "s": "f",
+     "it": "Emby: stesse prove su un server di prova, poi copia su un server vero",
+     "en": "Emby: same trials on a test server, then copy on a real server"
+    },
+    {
+     "s": "f",
+     "it": "Plex: copia su un server vero",
+     "en": "Plex: copy on a real server"
+    },
+    {
+     "s": "f",
+     "it": "Trakt: collegamento col codice, copia e rinnovo dell'accesso, su un account vero (vuoto)",
+     "en": "Trakt: linking with the code, copy and access renewal, on a real (empty) account"
+    },
+    {
+     "s": "f",
+     "it": "Deezer: copia da un profilo pubblico vero",
+     "en": "Deezer: copy from a real public profile"
+    },
+    {
+     "s": "p",
+     "it": "YouTube Music: il lettore provato su una pagina vera senza account, la raccolta mai provata con un account vero",
+     "en": "YouTube Music: the reader tried on a real page without an account, the collection never tried with a real account"
+    },
+    {
+     "s": "p",
+     "it": "Tidal Link: avvio del codice provato dal vero, la copia mai provata con un account vero",
+     "en": "Tidal Link: code start tried for real, the copy never tried with a real account"
+    },
+    {
+     "s": "p",
+     "it": "File scaricati (Netflix, pacchetti dei dati di Spotify e di YouTube): provati con file di prova, non con pacchetti veri",
+     "en": "Downloaded files (Netflix, Spotify and YouTube data packages): tried with test files, not with real packages"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "App Android e Remoto",
+    "en": "Android app and Remote"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Remoto del PC: chiavi, abbinamento, limiti, condivisione dei file, 51 collaudi e 12 reperti di sicurezza corretti",
+     "en": "Remote on the PC: keys, pairing, limits, file sharing, 51 tests and 12 security findings fixed"
+    },
+    {
+     "s": "f",
+     "it": "App sul telefono, modalità «Questo telefono»: «Elimina tutti i doppioni» provato con gruppi di prova (file nel Cestino, quelli da tenere restano)",
+     "en": "App on the phone, «This phone» mode: «Delete all duplicates» tried with test groups (files in the Bin, the ones to keep stay)"
+    },
+    {
+     "s": "f",
+     "it": "Firma dell'APK controllata a ogni rilascio: stesso certificato dell'app installata",
+     "en": "APK signature checked on every release: same certificate as the installed app"
+    },
+    {
+     "s": "d",
+     "it": "Abbinamento del telefono al PC completato fino in fondo (il tentativo si è fermato su «PC non raggiungibile»)",
+     "en": "Pairing the phone with the PC completed all the way (the attempt stopped at «PC unreachable»)"
+    },
+    {
+     "s": "d",
+     "it": "Schermata Esporta dell'app e «Copia ora» dal telefono",
+     "en": "The app's Export screen and «Copy now» from the phone"
+    },
+    {
+     "s": "d",
+     "it": "Aggiornamento dell'APK dall'app stessa (da 0.2.3 a 0.2.4)",
+     "en": "APK update from the app itself (from 0.2.3 to 0.2.4)"
+    },
+    {
+     "s": "d",
+     "it": "Ripresa dopo errori di rete nelle schermate Attesa e Monitor",
+     "en": "Resuming after network errors in the Waiting and Monitor screens"
+    },
+    {
+     "s": "d",
+     "it": "«Annulla l'ultimo» dalla modalità «Questo telefono»: non ha rimesso i file",
+     "en": "«Undo last» from «This phone» mode: it did not put the files back"
+    },
+    {
+     "s": "p",
+     "it": "Salute, Monitor, Controlli, Automazioni, Programmi, Browser, Sincronizza e Backup dal telefono: provati con collaudi automatici, non su un telefono abbinato",
+     "en": "Health, Monitor, Checks, Automations, Programs, Browser, Sync and Backup from the phone: tried with automatic tests, not on a paired phone"
+    }
+   ]
+  }
+ ]
+}

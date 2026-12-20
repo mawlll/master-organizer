@@ -284,6 +284,7 @@
    "Mi változik az egyes verziókban.",
    "Nyilvános kód és licenc.",
    "A Master Organizer ingyenes és reklámmentes. Ha hasznosnak találod, kriptovaluta-adománnyal támogathatod.",
+   "Mit próbáltunk ki valóban, és mi van még hátra.",
    "Útmutató minden részhez."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Csak a megadott érmét küldd, a megadott hálózaton: a hibás átutalás elvész. Jóváhagyás előtt ellenőrizd a címet.",
   "don_copia": "Másolás",
   "don_copiato": "Kimásolva",
+  "tst_nav": "Tesztek",
+  "tst_sotto": "Mit próbáltunk ki valóban és mit nem, minden verziónál frissítve. Kész: valós körülmények között kipróbálva. Részben: csak részben vagy próbaadatokkal kipróbálva. Hátravan: még nincs kipróbálva.",
+  "tst_fatto": "Kész",
+  "tst_parziale": "Részben",
+  "tst_da_fare": "Hátravan",
+  "tst_agg": "Frissítve",
+  "tst_lingue": "A lista elemei olaszul és angolul vannak: ezen a nyelven az angol szöveg látható.",
   "a_sotto": "A telefonos alkalmazás, amely a számítógépen futó Master Organizert vezérli. Saját verziószámai vannak, eltérnek a programéitól.",
   "a_per": "Aláírt APK, Android 8 vagy újabb rendszerhez.",
   "a_req": "Az APK csak erről az oldalról és a GitHubról tölthető le: a Play Store-ban nincs fent. Amikor megnyitod a fájlt, az Android kéri, hogy engedélyezd az ismeretlen forrásból való telepítést annak az alkalmazásnak, amellyel megnyitod (a böngészőnek vagy a fájlkezelőnek): engedélyezd ehhez a telepítéshez. Ezután a számítógépen, a Master Organizerben kapcsold be a <strong>Távoli</strong> részt, és olvasd be a QR-kódot az alkalmazással.",

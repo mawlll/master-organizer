@@ -284,6 +284,7 @@
    "Kas mainās katrā versijā.",
    "Publisks kods un licence.",
    "Master Organizer ir bezmaksas un bez reklāmām. Ja tas jums noder, varat to atbalstīt ar ziedojumu kriptovalūtā.",
+   "Kas patiešām ir izmēģināts un kas vēl jāizmēģina.",
    "Katras sadaļas ceļvedis."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Sūtiet tikai norādīto monētu norādītajā tīklā: kļūdains pārskaitījums tiek zaudēts. Pirms apstiprināšanas pārbaudiet adresi.",
   "don_copia": "Kopēt",
   "don_copiato": "Nokopēts",
+  "tst_nav": "Pārbaudes",
+  "tst_sotto": "Kas patiešām ir izmēģināts un kas nav, atjaunināts ar katru versiju. Izdarīts: izmēģināts reālos apstākļos. Daļēji: izmēģināts tikai daļēji vai ar testa datiem. Jāizdara: vēl nav izmēģināts.",
+  "tst_fatto": "Izdarīts",
+  "tst_parziale": "Daļēji",
+  "tst_da_fare": "Jāizdara",
+  "tst_agg": "Atjaunināts",
+  "tst_lingue": "Saraksta punkti ir itāļu un angļu valodā: šajā valodā tiek rādīts angļu teksts.",
   "a_sotto": "Tālruņa lietotne, kas vada Master Organizer datorā. Tai ir savi versiju numuri, citi nekā programmai.",
   "a_per": "Parakstīts APK, Android 8 vai jaunākai versijai.",
   "a_req": "APK lejupielādē tikai no šīs vietnes un no GitHub: tā nav Play Store. Kad atverat failu, Android lūdz atļaut instalēšanu no nezināmiem avotiem lietotnei, ar kuru to atverat (pārlūkprogrammai vai failu pārvaldniekam): atļaujiet to šai instalēšanai. Pēc tam datorā, Master Organizer, ieslēdziet <strong>Attālā piekļuve</strong> un ar lietotni noskenējiet QR kodu.",

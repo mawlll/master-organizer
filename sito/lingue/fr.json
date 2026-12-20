@@ -284,6 +284,7 @@
    "Ce qui change à chaque version.",
    "Code public et licence.",
    "Master Organizer est gratuit et sans publicité. S'il vous est utile, vous pouvez le soutenir par un don en cryptomonnaie.",
+   "Ce qui a vraiment été essayé et ce qui reste à essayer.",
    "Le guide de chaque section."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Envoyez uniquement la monnaie indiquée, sur le réseau indiqué : un envoi erroné est perdu. Vérifiez l'adresse avant de confirmer.",
   "don_copia": "Copier",
   "don_copiato": "Copiée",
+  "tst_nav": "Tests",
+  "tst_sotto": "Ce qui a vraiment été essayé et ce qui ne l'a pas été, mis à jour à chaque version. Fait : essayé en conditions réelles. Partiel : essayé en partie seulement ou avec des données de test. À faire : pas encore essayé.",
+  "tst_fatto": "Fait",
+  "tst_parziale": "Partiel",
+  "tst_da_fare": "À faire",
+  "tst_agg": "Mis à jour le",
+  "tst_lingue": "Les lignes de la liste sont en italien et en anglais : dans cette langue, on lit l'anglais.",
   "a_sotto": "L'application pour téléphone qui pilote Master Organizer sur le PC. Elle a ses propres numéros de version, différents de ceux du programme.",
   "a_per": "APK signé, pour Android 8 ou plus récent.",
   "a_req": "L'APK se télécharge uniquement sur ce site et sur GitHub : il n'est pas sur le Play Store. Quand vous ouvrez le fichier, Android vous demande d'autoriser les installations de sources inconnues pour l'application avec laquelle vous l'ouvrez (le navigateur ou le gestionnaire de fichiers) : autorisez-les pour cette installation. Ensuite, dans Master Organizer sur le PC, activez <strong>À distance</strong> et scannez le code QR avec l'application.",

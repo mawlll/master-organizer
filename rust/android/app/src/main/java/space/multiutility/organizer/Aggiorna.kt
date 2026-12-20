@@ -11,13 +11,16 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -189,7 +192,7 @@ class EsitoInstalla : BroadcastReceiver() {
     }
 }
 
-/** La scheda in cima alla Casa: compare solo se il sito ha una versione piu' nuova. */
+/** La scheda in cima alla Casa: la versione installata, «Controlla versione», e se il sito ne ha una piu' nuova il bottone per installarla. */
 @Composable
 fun Aggiornamento() {
     val ctx = LocalContext.current
@@ -197,39 +200,61 @@ fun Aggiornamento() {
     var nuova by remember { mutableStateOf<Aggiorna.Nuova?>(null) }
     var percento by remember { mutableStateOf<Int?>(null) }
     var stato by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { nuova = withContext(Dispatchers.IO) { Aggiorna.cerca(ctx) } }
-    val n = nuova ?: return
+    var controllo by remember { mutableStateOf(false) }
+    var esito by remember { mutableStateOf<String?>(null) }
+    val mia = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "" }
+    fun controlla(avviso: Boolean) {
+        controllo = true
+        esito = null
+        scope.launch {
+            val n = withContext(Dispatchers.IO) { Aggiorna.cerca(ctx) }
+            nuova = n
+            // il controllo all'apertura tace se non c'e' niente; quello a mano risponde sempre
+            if (avviso && n == null) esito = ctx.getString(R.string.agg_ultima)
+            controllo = false
+        }
+    }
+    LaunchedEffect(Unit) { controlla(false) }
     Card(Modifier.fillMaxWidth().padding(16.dp)) {
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.agg_titolo, n.versione), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.agg_testo), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.agg_versione, mia), style = MaterialTheme.typography.titleMedium)
+            val n = nuova
+            if (n != null) {
+                Text(stringResource(R.string.agg_titolo, n.versione), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.agg_testo), style = MaterialTheme.typography.bodySmall)
+            }
+            esito?.let { Text(it, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall) }
             percento?.let { LinearProgressIndicator(progress = { it / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) }
             stato?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
-            Button(
-                enabled = percento == null,
-                modifier = Modifier.padding(top = 8.dp),
-                onClick = {
-                    stato = null
-                    if (!Aggiorna.permesso(ctx)) {
-                        stato = ctx.getString(R.string.agg_permesso)
-                        return@Button
-                    }
-                    percento = 0
-                    scope.launch {
-                        try {
-                            withContext(Dispatchers.IO) {
-                                val f = Aggiorna.scarica(ctx, n) { percento = it }
-                                Aggiorna.installa(ctx, f)
-                            }
-                        } catch (e: Aggiorna.Fallita) {
-                            stato = e.message
-                        } catch (_: Exception) {
-                            stato = ctx.getString(R.string.agg_installa)
+            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(enabled = !controllo && percento == null, onClick = { controlla(true) }) {
+                    Text(stringResource(if (controllo) R.string.agg_controllo else R.string.agg_controlla))
+                }
+                if (n != null) Button(
+                    enabled = percento == null,
+                    onClick = {
+                        stato = null
+                        if (!Aggiorna.permesso(ctx)) {
+                            stato = ctx.getString(R.string.agg_permesso)
+                            return@Button
                         }
-                        percento = null
-                    }
-                },
-            ) { Text(stringResource(R.string.agg_bottone)) }
+                        percento = 0
+                        scope.launch {
+                            try {
+                                withContext(Dispatchers.IO) {
+                                    val f = Aggiorna.scarica(ctx, n) { percento = it }
+                                    Aggiorna.installa(ctx, f)
+                                }
+                            } catch (e: Aggiorna.Fallita) {
+                                stato = e.message
+                            } catch (_: Exception) {
+                                stato = ctx.getString(R.string.agg_installa)
+                            }
+                            percento = null
+                        }
+                    },
+                ) { Text(stringResource(R.string.agg_bottone)) }
+            }
         }
     }
 }

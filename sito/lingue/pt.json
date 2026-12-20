@@ -284,6 +284,7 @@
    "O que muda em cada versão.",
    "Código público e licença.",
    "O Master Organizer é gratuito e sem publicidade. Se lhe for útil, pode apoiá-lo com um donativo em criptomoeda.",
+   "O que foi realmente testado e o que falta testar.",
    "O guia de cada secção."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Envie apenas a moeda indicada, pela rede indicada: um envio errado perde-se. Verifique o endereço antes de confirmar.",
   "don_copia": "Copiar",
   "don_copiato": "Copiado",
+  "tst_nav": "Testes",
+  "tst_sotto": "O que foi realmente testado e o que não foi, atualizado a cada versão. Feito: testado em condições reais. Parcial: testado só em parte ou com dados de teste. Por fazer: ainda não testado.",
+  "tst_fatto": "Feito",
+  "tst_parziale": "Parcial",
+  "tst_da_fare": "Por fazer",
+  "tst_agg": "Atualizado em",
+  "tst_lingue": "Os itens da lista estão em italiano e em inglês: neste idioma lê-se o inglês.",
   "a_sotto": "A aplicação para telemóvel que controla o Master Organizer no PC. Tem os seus próprios números de versão, diferentes dos do programa.",
   "a_per": "APK assinado, para Android 8 ou posterior.",
   "a_req": "O APK só se transfere deste site e do GitHub: não está na Play Store. Ao abrir o ficheiro, o Android pede-lhe que permita instalações de fontes desconhecidas para a aplicação com que o abre (o navegador ou o gestor de ficheiros): permita-o para esta instalação. Depois, no Master Organizer no PC, ligue <strong>Remoto</strong> e leia o código QR com a aplicação.",

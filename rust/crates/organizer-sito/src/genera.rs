@@ -140,6 +140,14 @@ pub struct Pagina {
     pub don_avv: String,
     pub don_copia: String,
     pub don_copiato: String,
+    /// pagina dei collaudi: titolo, presentazione, le tre etichette dello stato, «aggiornato il», nota sulle lingue
+    pub tst_nav: String,
+    pub tst_sotto: String,
+    pub tst_fatto: String,
+    pub tst_parziale: String,
+    pub tst_da_fare: String,
+    pub tst_agg: String,
+    pub tst_lingue: String,
     pub os_p: Vec<String>,
     pub l_vecchia: String,
     pub d_github: String,
@@ -212,11 +220,14 @@ pub const FILE_DOC: &str = "docs.html";
 
 /// Coda di `stile.css` e `anima.js`: cambia quando cambiano, cosi' la cache davanti al sito
 /// (Cloudflare tiene i vecchi per un'ora) non li accoppia con pagine nuove.
+/// La lista dei collaudi della pagina «Collaudi»: si aggiorna a mano a ogni rilascio.
+const COLLAUDI: &str = include_str!("collaudi.json");
+
 const VERSIONE_STILE: usize = include_bytes!("../../../../sito/pubblico/stile.css").len()
     + include_bytes!("../../../../sito/pubblico/anima.js").len();
 
 /// Le pagine del sito oltre alla principale, alla documentazione e alle legali.
-pub const PAGINE: [&str; 8] = [
+pub const PAGINE: [&str; 9] = [
     "features.html",
     "security.html",
     "screenshots.html",
@@ -225,6 +236,7 @@ pub const PAGINE: [&str; 8] = [
     "news.html",
     "opensource.html",
     "donations.html",
+    "tests.html",
 ];
 
 /// I nomi nei file delle schermate delle sezioni, nell'ordine del menu (Rinomina e Disco a parte).
@@ -861,7 +873,7 @@ impl Sito {
     /// I nomi delle pagine nel menu laterale e nella pagina principale: (file, titolo).
     fn voci_menu(l: &Lingua) -> Vec<(&'static str, &str)> {
         let t = &l.pagina;
-        let titoli = [&t.nav.0, &t.nav.1, &t.v_h2, &t.nav.2, &t.u_h2, &t.n_h2, &t.os_nav, &t.don_nav];
+        let titoli = [&t.nav.0, &t.nav.1, &t.v_h2, &t.nav.2, &t.u_h2, &t.n_h2, &t.os_nav, &t.don_nav, &t.tst_nav];
         PAGINE.iter().copied().zip(titoli.map(String::as_str)).chain([(FILE_DOC, l.doc.titolo.as_str())]).collect()
     }
 
@@ -1113,6 +1125,7 @@ impl Sito {
             "news.html" => (&t.n_h2, self.sezione_novita(l)),
             "opensource.html" => (&t.os_nav, Self::sezione_sorgente(l)),
             "donations.html" => (&t.don_nav, Self::sezione_donazioni(l)),
+            "tests.html" => (&t.tst_nav, Self::sezione_collaudi(l)?),
             _ => return Err(format!("pagina sconosciuta: {file}")),
         };
         let titolo = format!("{} · Master Organizer", escape(titolo));
@@ -1291,6 +1304,60 @@ impl Sito {
   </section>"#,
             t.don_nav, t.don_sotto, t.don_avv
         )
+    }
+
+    /// La lista dei collaudi (`collaudi.json`): tre stati, scritti a parole e con un segno, mai col
+    /// solo colore. Le voci sono in italiano e in inglese; le altre lingue leggono l'inglese.
+    fn sezione_collaudi(l: &Lingua) -> Esito<String> {
+        let t = &l.pagina;
+        let dati: serde_json::Value = serde_json::from_str(COLLAUDI).map_err(|e| format!("collaudi.json: {e}"))?;
+        let lingua = if l.codice == "it" { "it" } else { "en" };
+        let testo = |v: &serde_json::Value| escape(v[lingua].as_str().unwrap_or_default());
+        let etichetta = |s: &str| match s {
+            "f" => ("fatto", "\u{2611}", &t.tst_fatto),
+            "p" => ("parziale", "\u{25D0}", &t.tst_parziale),
+            _ => ("da-fare", "\u{2610}", &t.tst_da_fare),
+        };
+        let gruppi = dati["gruppi"].as_array().map(Vec::as_slice).unwrap_or_default();
+        let conto = |s: &str| -> usize {
+            gruppi.iter().flat_map(|g| g["voci"].as_array().into_iter().flatten()).filter(|v| v["s"] == s).count()
+        };
+        let riepilogo = format!(
+            "{} {} \u{b7} {} {} \u{b7} {} {}",
+            conto("f"),
+            escape(&t.tst_fatto),
+            conto("p"),
+            escape(&t.tst_parziale),
+            conto("d"),
+            escape(&t.tst_da_fare)
+        );
+        let mut corpo = String::new();
+        for g in gruppi {
+            let tot = g["voci"].as_array().map_or(0, Vec::len);
+            let fatte = g["voci"].as_array().map_or(0, |v| v.iter().filter(|x| x["s"] == "f").count());
+            corpo.push_str(&format!("      <h3>{} <span class=\"conta\">{fatte}/{tot}</span></h3>\n      <ul class=\"collaudi\">\n", testo(&g["titolo"])));
+            for v in g["voci"].as_array().into_iter().flatten() {
+                let (classe, segno, nome) = etichetta(v["s"].as_str().unwrap_or("d"));
+                corpo.push_str(&format!(
+                    "        <li class=\"{classe}\"><span class=\"segno\" aria-hidden=\"true\">{segno}</span><span class=\"stato\">{}</span><span class=\"voce\">{}</span></li>\n",
+                    escape(nome),
+                    testo(v)
+                ));
+            }
+            corpo.push_str("      </ul>\n");
+        }
+        let agg = dati["aggiornato"].as_str().unwrap_or_default();
+        let nota_lingue = if lingua == "it" { String::new() } else { format!("      <p class=\"requisiti\">{}</p>\n", t.tst_lingue) };
+        Ok(format!(
+            r#"  <section id="collaudi">
+    <div class="giro">
+      <h2>{}</h2>
+      <p class="sotto">{}</p>
+      <p class="riepilogo-collaudi"><strong>{riepilogo}</strong> &middot; {} {agg}</p>
+{nota_lingue}{corpo}    </div>
+  </section>"#,
+            t.tst_nav, t.tst_sotto, t.tst_agg
+        ))
     }
 
     fn sezione_uso(&self, l: &Lingua) -> Esito<String> {

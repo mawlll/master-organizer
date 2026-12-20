@@ -284,6 +284,7 @@
    "Kaj se spremeni v vsaki različici.",
    "Javna koda in licenca.",
    "Master Organizer je brezplačen in brez oglasov. Če vam koristi, ga lahko podprete z donacijo v kriptovaluti.",
+   "Kaj je bilo res preizkušeno in kaj še ostaja.",
    "Vodnik po vsakem razdelku."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Pošljite samo navedeni kovanec po navedenem omrežju: napačno nakazilo je izgubljeno. Pred potrditvijo preverite naslov.",
   "don_copia": "Kopiraj",
   "don_copiato": "Kopirano",
+  "tst_nav": "Preizkusi",
+  "tst_sotto": "Kaj je bilo res preizkušeno in kaj ne, posodobljeno ob vsaki različici. Narejeno: preizkušeno v resničnih razmerah. Delno: preizkušeno le delno ali s preizkusnimi podatki. Za narediti: še ni preizkušeno.",
+  "tst_fatto": "Narejeno",
+  "tst_parziale": "Delno",
+  "tst_da_fare": "Za narediti",
+  "tst_agg": "Posodobljeno",
+  "tst_lingue": "Postavke seznama so v italijanščini in angleščini: v tem jeziku se bere angleščina.",
   "a_sotto": "Aplikacija za telefon, ki upravlja Master Organizer na računalniku. Ima svoje številke različic, drugačne od programa.",
   "a_per": "Podpisan APK, za Android 8 ali novejši.",
   "a_req": "APK se prenese samo s tega spletnega mesta in z GitHub: v Play Store ga ni. Ko datoteko odprete, Android prosi za dovoljenje za namestitve iz neznanih virov za aplikacijo, s katero jo odprete (brskalnik ali upravitelj datotek): dovolite ga za to namestitev. Nato v Master Organizer na računalniku vklopite <strong>Oddaljeni dostop</strong> in z aplikacijo skenirajte kodo QR.",

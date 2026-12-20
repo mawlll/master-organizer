@@ -775,6 +775,7 @@
      "Cosa cambia in ogni versione.",
      "Codice pubblico e licenza.",
      "Master Organizer è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con una donazione in criptovaluta.",
+     "Cosa è stato provato davvero e cosa resta da provare.",
      "La guida di ogni sezione."
     ],
     "aspetti": [
@@ -825,6 +826,13 @@
     "don_avv": "Invia solo la moneta indicata, sulla rete indicata: un invio sbagliato va perso. Controlla l'indirizzo prima di confermare.",
     "don_copia": "Copia",
     "don_copiato": "Copiato",
+    "tst_nav": "Collaudi",
+    "tst_sotto": "Cosa è stato provato davvero e cosa no, aggiornato a ogni rilascio. Fatto: provato in condizioni vere. Parziale: provato solo in parte o con dati di prova. Da fare: non ancora provato.",
+    "tst_fatto": "Fatto",
+    "tst_parziale": "Parziale",
+    "tst_da_fare": "Da fare",
+    "tst_agg": "Aggiornato il",
+    "tst_lingue": "",
     "a_sotto": "L'app per il telefono che comanda Master Organizer sul PC. Ha numeri di versione suoi, diversi da quelli del programma.",
     "a_per": "APK firmato, per Android 8 o successivo.",
     "a_req": "L'APK si scarica solo da questo sito e da GitHub: non c'è nel Play Store. Quando apri il file, Android chiede di consentire l'installazione da origini sconosciute all'app con cui lo apri (il browser o il gestore dei file): consentila per questa installazione. Poi, in Master Organizer sul PC, accendi il <strong>Remoto</strong> e inquadra il QR con l'app.",
@@ -1867,6 +1875,7 @@
      "What changes in each version.",
      "Public code and licence.",
      "Master Organizer is free and has no advertising. If you find it useful, you can support it with a cryptocurrency donation.",
+     "What has really been tried and what is still to try.",
      "The guide to every section."
     ],
     "aspetti": [
@@ -1917,6 +1926,13 @@
     "don_avv": "Send only the coin shown, on the network shown: a wrong transfer is lost. Check the address before you confirm.",
     "don_copia": "Copy",
     "don_copiato": "Copied",
+    "tst_nav": "Tests",
+    "tst_sotto": "What has really been tried and what has not, updated with every release. Done: tried under real conditions. Partial: tried only in part or with test data. To do: not tried yet.",
+    "tst_fatto": "Done",
+    "tst_parziale": "Partial",
+    "tst_da_fare": "To do",
+    "tst_agg": "Updated on",
+    "tst_lingue": "The items in the list are in Italian and English: this language shows the English.",
     "a_sotto": "The phone app that controls Master Organizer on the PC. It has its own version numbers, different from the program's.",
     "a_per": "Signed APK, for Android 8 or later.",
     "a_req": "The APK is downloaded only from this site and from GitHub: it is not on the Play Store. When you open the file, Android asks you to allow installs from unknown sources for the app you open it with (the browser or the file manager): allow it for this install. Then, in Master Organizer on the PC, turn on <strong>Remote</strong> and scan the QR code with the app.",

@@ -284,6 +284,7 @@
    "Mis igas versioonis muutub.",
    "Avalik kood ja litsents.",
    "Master Organizer on tasuta ja reklaamivaba. Kui sellest on kasu, võid seda toetada krüptoraha annetusega.",
+   "Mida on tõesti proovitud ja mis on veel proovida.",
    "Iga jaotise juhend."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Saada ainult näidatud münti näidatud võrgus: vale ülekanne läheb kaotsi. Kontrolli aadressi enne kinnitamist.",
   "don_copia": "Kopeeri",
   "don_copiato": "Kopeeritud",
+  "tst_nav": "Testid",
+  "tst_sotto": "Mida on tõesti proovitud ja mida mitte, uuendatud iga versiooniga. Tehtud: proovitud päris tingimustes. Osaliselt: proovitud ainult osaliselt või katseandmetega. Tegemata: veel proovimata.",
+  "tst_fatto": "Tehtud",
+  "tst_parziale": "Osaliselt",
+  "tst_da_fare": "Tegemata",
+  "tst_agg": "Uuendatud",
+  "tst_lingue": "Nimekirja read on itaalia ja inglise keeles: selles keeles kuvatakse inglise tekst.",
   "a_sotto": "Telefonirakendus, mis juhib arvutis olevat Master Organizerit. Sellel on oma versiooninumbrid, mis erinevad programmi omadest.",
   "a_per": "Allkirjastatud APK, Android 8 või uuema jaoks.",
   "a_req": "APK laaditakse alla ainult sellelt saidilt ja GitHubist: seda ei ole Play Store'is. Kui faili avad, palub Android lubada tundmatutest allikatest paigaldamist rakendusele, millega selle avad (brauser või failihaldur): luba see selle paigalduse jaoks. Seejärel lülita arvutis Master Organizeris sisse <strong>Kaugjuhtimine</strong> ja skanni QR-kood rakendusega.",

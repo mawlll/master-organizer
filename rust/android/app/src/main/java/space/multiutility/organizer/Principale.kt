@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -53,8 +52,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.withFrameNanos
@@ -107,19 +104,9 @@ class Principale : ComponentActivity() {
             "casa" to memoria().path,
             "lingua" to java.util.Locale.getDefault().language,
         )
+        Aspetti.carica(this)
         setContent { Tema { App() } }
     }
-}
-
-@Composable
-private fun Tema(contenuto: @Composable () -> Unit) {
-    val scuro = isSystemInDarkTheme()
-    val colori = if (scuro) {
-        darkColorScheme(primary = Color(0xFF9CC7E4), background = Color(0xFF15191C), surface = Color(0xFF1C2226))
-    } else {
-        lightColorScheme(primary = Color(0xFF2E5E80), background = Color(0xFFF6F7F8), surface = Color(0xFFFFFFFF))
-    }
-    MaterialTheme(colorScheme = colori, content = contenuto)
 }
 
 // --- navigazione ---------------------------------------------------------------------------------
@@ -335,6 +322,7 @@ private fun Casa(pila: Pila) {
     Pagina(stringResource(R.string.nome_app), pila) { p ->
         LazyColumn(contentPadding = p) {
             item { Aggiornamento() }
+            item { SceltaAspetto() }
             item {
                 Card(Modifier.fillMaxWidth().padding(16.dp)) {
                     Riga(telefono, stringResource(R.string.telefono_sotto), { pila.vai(Schermo.Cartelle(SulTelefono(telefono))) })

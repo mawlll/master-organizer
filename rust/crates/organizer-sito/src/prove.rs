@@ -168,6 +168,15 @@ fn test_pagine_di_ogni_lingua() {
         for nome in ps.split("src=\"/img/").skip(1).filter_map(|x| x.split('"').next()) {
             assert!(img.join(nome).is_file(), "{codice}: manca {nome}");
         }
+        // collaudi: ogni voce ha il suo stato scritto a parole, e le lingue senza lista leggono l'inglese
+        let pc = sito.pagina_sezione(l, "tests.html").unwrap();
+        assert!(pc.contains("<ul class=\"collaudi\">"), "{codice}");
+        for stato in [&l.pagina.tst_fatto, &l.pagina.tst_parziale, &l.pagina.tst_da_fare] {
+            assert!(pc.contains(&format!("<span class=\"stato\">{}</span>", escape(stato))), "{codice}");
+        }
+        if *codice != "it" {
+            assert!(pc.contains(&l.pagina.tst_lingue), "{codice}");
+        }
         let pd_ = sito.pagina_sezione(l, "download.html").unwrap();
         assert!(pd_.contains("/releases/latest\" rel=\"noopener\">"), "{codice}");
         let pd = sito.pagina_doc(l).unwrap();
@@ -218,7 +227,7 @@ fn sito_generato_con_tutti_i_sistemi() {
     let uscita = p.t.join("pubblico");
     let mut scritti = Vec::new();
     let fatti = sito.genera(&uscita, &mut |f| scritti.push(f.to_path_buf())).unwrap();
-    assert_eq!(fatti.len(), 1 + 27 * 12);
+    assert_eq!(fatti.len(), 1 + 27 * 13);
     assert_eq!(scritti, fatti);
     for (codice, _) in LINGUE {
         let dir = if *codice == "it" { uscita.clone() } else { uscita.join(codice) };

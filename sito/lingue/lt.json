@@ -284,6 +284,7 @@
    "Kas keičiasi kiekvienoje versijoje.",
    "Viešas kodas ir licencija.",
    "Master Organizer yra nemokamas ir be reklamų. Jei jis jums naudingas, galite jį paremti auka kriptovaliuta.",
+   "Kas iš tikrųjų išbandyta ir ką dar reikia išbandyti.",
    "Kiekvieno skyriaus vadovas."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Siųskite tik nurodytą monetą nurodytu tinklu: neteisingas pervedimas prarandamas. Prieš patvirtindami patikrinkite adresą.",
   "don_copia": "Kopijuoti",
   "don_copiato": "Nukopijuota",
+  "tst_nav": "Bandymai",
+  "tst_sotto": "Kas iš tikrųjų išbandyta ir kas ne, atnaujinama su kiekviena versija. Padaryta: išbandyta tikromis sąlygomis. Iš dalies: išbandyta tik iš dalies arba su bandomaisiais duomenimis. Liko padaryti: dar neišbandyta.",
+  "tst_fatto": "Padaryta",
+  "tst_parziale": "Iš dalies",
+  "tst_da_fare": "Liko padaryti",
+  "tst_agg": "Atnaujinta",
+  "tst_lingue": "Sąrašo punktai yra italų ir anglų kalbomis: šia kalba rodomas angliškas tekstas.",
   "a_sotto": "Telefono programėlė, valdanti Master Organizer kompiuteryje. Ji turi savo versijų numerius, kitokius nei programos.",
   "a_per": "Pasirašytas APK, skirtas Android 8 ar naujesnei.",
   "a_req": "APK atsisiunčiamas tik iš šios svetainės ir iš GitHub: jo nėra Play Store. Kai atidarote failą, Android paprašo leisti diegti iš nežinomų šaltinių tai programėlei, kuria jį atidarote (naršyklei ar failų tvarkyklei): leiskite tai šiam diegimui. Tada kompiuteryje, Master Organizer, įjunkite <strong>Nuotolinė prieiga</strong> ir programėle nuskaitykite QR kodą.",

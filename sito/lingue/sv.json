@@ -284,6 +284,7 @@
    "Vad som ändras i varje version.",
    "Öppen kod och licens.",
    "Master Organizer är gratis och utan reklam. Har du nytta av det kan du stödja det med en donation i kryptovaluta.",
+   "Vad som verkligen har provats och vad som återstår.",
    "Guiden till varje avdelning."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Skicka bara angivet mynt, via angivet nätverk: en felaktig överföring går förlorad. Kontrollera adressen innan du bekräftar.",
   "don_copia": "Kopiera",
   "don_copiato": "Kopierad",
+  "tst_nav": "Tester",
+  "tst_sotto": "Vad som verkligen har provats och vad som inte har det, uppdaterat vid varje version. Klart: provat under verkliga förhållanden. Delvis: provat bara delvis eller med testdata. Återstår: inte provat än.",
+  "tst_fatto": "Klart",
+  "tst_parziale": "Delvis",
+  "tst_da_fare": "Återstår",
+  "tst_agg": "Uppdaterad",
+  "tst_lingue": "Punkterna i listan är på italienska och engelska: på det här språket visas engelskan.",
   "a_sotto": "Telefonappen som styr Master Organizer på datorn. Den har egna versionsnummer, skilda från programmets.",
   "a_per": "Signerad APK, för Android 8 eller senare.",
   "a_req": "APK-filen laddas bara ner från den här webbplatsen och från GitHub: den finns inte på Play Store. När du öppnar filen ber Android dig att tillåta installation från okända källor för appen du öppnar den med (webbläsaren eller filhanteraren): tillåt det för den här installationen. Slå sedan på <strong>Fjärr</strong> i Master Organizer på datorn och skanna QR-koden med appen.",

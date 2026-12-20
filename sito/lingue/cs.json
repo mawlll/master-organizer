@@ -284,6 +284,7 @@
    "Co se mění v každé verzi.",
    "Veřejný kód a licence.",
    "Master Organizer je zdarma a bez reklam. Pokud je vám užitečný, můžete ho podpořit darem v kryptoměně.",
+   "Co bylo skutečně vyzkoušeno a co zbývá vyzkoušet.",
    "Průvodce každým oddílem."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Posílejte jen uvedenou minci po uvedené síti: chybný převod je ztracen. Před potvrzením zkontrolujte adresu.",
   "don_copia": "Kopírovat",
   "don_copiato": "Zkopírováno",
+  "tst_nav": "Testy",
+  "tst_sotto": "Co bylo skutečně vyzkoušeno a co ne, aktualizováno s každou verzí. Hotovo: vyzkoušeno ve skutečných podmínkách. Částečně: vyzkoušeno jen zčásti nebo na zkušebních datech. K udělání: dosud nevyzkoušeno.",
+  "tst_fatto": "Hotovo",
+  "tst_parziale": "Částečně",
+  "tst_da_fare": "K udělání",
+  "tst_agg": "Aktualizováno",
+  "tst_lingue": "Položky seznamu jsou italsky a anglicky: v tomto jazyce se čte anglická verze.",
   "a_sotto": "Aplikace pro telefon, která ovládá Master Organizer na PC. Má vlastní čísla verzí, jiná než program.",
   "a_per": "Podepsaný APK, pro Android 8 nebo novější.",
   "a_req": "APK se stahuje jen z tohoto webu a z GitHub: v Play Store není. Když soubor otevřete, Android požádá o povolení instalace z neznámých zdrojů pro aplikaci, kterou ho otevíráte (prohlížeč nebo správce souborů): pro tuto instalaci ho povolte. Potom v Master Organizer na PC zapněte <strong>Vzdálený přístup</strong> a naskenujte QR kód aplikací.",

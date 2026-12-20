@@ -284,6 +284,7 @@
    "Hvad der ændres i hver version.",
    "Offentlig kode og licens.",
    "Master Organizer er gratis og uden reklamer. Hvis du har glæde af det, kan du støtte det med en donation i kryptovaluta.",
+   "Hvad der virkelig er afprøvet, og hvad der mangler.",
    "Vejledningen til hvert afsnit."
   ],
   "aspetti": [
@@ -334,6 +335,13 @@
   "don_avv": "Send kun den angivne mønt på det angivne netværk: en forkert overførsel går tabt. Tjek adressen, før du bekræfter.",
   "don_copia": "Kopiér",
   "don_copiato": "Kopieret",
+  "tst_nav": "Tests",
+  "tst_sotto": "Hvad der virkelig er afprøvet, og hvad der ikke er, opdateret ved hver version. Færdigt: afprøvet under rigtige forhold. Delvist: kun delvist afprøvet eller med testdata. Mangler: endnu ikke afprøvet.",
+  "tst_fatto": "Færdigt",
+  "tst_parziale": "Delvist",
+  "tst_da_fare": "Mangler",
+  "tst_agg": "Opdateret",
+  "tst_lingue": "Punkterne på listen er på italiensk og engelsk: på dette sprog læses den engelske tekst.",
   "a_sotto": "Telefonappen, der styrer Master Organizer på pc'en. Den har sine egne versionsnumre, forskellige fra programmets.",
   "a_per": "Signeret APK, til Android 8 eller nyere.",
   "a_req": "APK'en hentes kun fra dette websted og fra GitHub: den findes ikke i Play Store. Når du åbner filen, beder Android dig tillade installation fra ukendte kilder for den app, du åbner den med (browseren eller filhåndteringen): tillad det til denne installation. Slå derefter <strong>Fjern</strong> til i Master Organizer på pc'en, og scan QR-koden med appen.",
