@@ -351,7 +351,7 @@
   "tst_agg": "Aggiornato il",
   "tst_lingue": "",
   "a_sotto": "L'app per il telefono che comanda Master Organizer sul PC. Ha numeri di versione suoi, diversi da quelli del programma.",
-  "a_per": "APK firmato, per Android 8 o successivo.",
+  "a_per": "APK firmato, per Android 11 o successivo.",
   "a_req": "L'APK si scarica solo da questo sito e da GitHub: non c'è nel Play Store. Quando apri il file, Android chiede di consentire l'installazione da origini sconosciute all'app con cui lo apri (il browser o il gestore dei file): consentila per questa installazione. Poi, in Master Organizer sul PC, accendi il <strong>Remoto</strong> e inquadra il QR con l'app.",
   "a_avv_t": "Prima di installare, controlla la firma.",
   "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
@@ -361,7 +361,10 @@
    "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
    "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
    "Rete: la velocità si misura col programma ufficiale Speedtest di Ookla, dopo il tuo Sì; la prova con Cloudflare resta.",
-   "Informazioni: Clic su una scorciatoia: si attiva. Clic su un comando: si copia, da incollare nel terminale."
+   "Informazioni: Clic su una scorciatoia: si attiva. Clic su un comando: si copia, da incollare nel terminale.",
+   "Segnala un problema: il pulsante in basso, in ogni sezione, manda al sito un testo con quello che scrivi, i dati del sistema e il registro della sessione. Lo leggi e lo cambi prima di inviarlo.",
+   "App Android 0.2.6: «Svuota cache» pulisce la cache di tutte le app insieme, o di quelle che scegli dall'elenco.",
+   "Mac: analizzando tutto il disco, le cartelle come Users non si contano più due volte."
   ],
   "0.24.0": [
    "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
@@ -586,9 +589,10 @@
    [
     "Il programma Master Organizer",
     [
-     "Il programma lavora sul tuo computer: non ha account né telemetria e non invia niente al titolare. Registri di annullamento e impostazioni (compresa la tua chiave TMDB) restano nella tua cartella utente. Si collega a internet solo in questi casi:",
+     "Il programma lavora sul tuo computer: non ha account né telemetria e non invia niente al titolare. L'unica eccezione è «Segnala un problema», quando lo usi tu. Registri di annullamento e impostazioni (compresa la tua chiave TMDB) restano nella tua cartella utente. Si collega a internet solo in questi casi:",
      [
       "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
+      "«Segnala un problema», solo quando premi Invia: il testo che hai davanti (quello che scrivi, il contatto se lo lasci, sistema, componenti del computer e registro della sessione, senza percorsi né nome utente) arriva al server di questo sito, lo legge solo il titolare per correggere il programma e si cancella dopo 180 giorni. L'indirizzo IP sta in memoria qualche minuto solo per fermare gli invii a raffica e non viene salvato. Percorsi e nomi dei file ci sono solo se metti la spunta;",
       "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
       "gruppo Export, solo se colleghi un account: il programma parla direttamente con il servizio che scegli (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, oppure il tuo server Jellyfin o Emby) per leggere i tuoi dati e salvarli in CSV sul tuo computer; con «Importa» di Spotify, anche per scriverli nell'account che indichi. Token di accesso e cookie restano cifrati sul tuo computer, le password non si salvano e il titolare non riceve niente. Ogni servizio tratta la richiesta secondo la propria informativa. «Altri servizi» usa strade non ufficiali, che possono essere contro le condizioni del servizio: te lo dice prima di collegare;",
       "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
@@ -1107,7 +1111,7 @@
      ],
      "In <strong>Automatico</strong> si provano in quest'ordine. Mai porte aperte su internet, mai UPnP. Il canale è cifrato da capo a capo (Noise) con le chiavi scambiate dal QR: nemmeno il relay legge quello che passa. Il PC risponde solo a un elenco chiuso di richieste: niente terminale, niente desktop remoto, niente file fuori dalle cartelle condivise.",
      "Dal telefono: cartelle e file (anche da e verso il PC, con l'impronta controllata a fine trasferimento), spazio, doppioni, Cestino con annulla, salute dei dischi (anche USB, con smartmontools), monitor, controlli dei file, temporanei, programmi che bloccano un file, automazioni (avvia, accendi, spegni), programmi installati (aggiorna e disinstalla solo quelli che si tolgono senza finestre sul PC), browser, sincronizzazioni e backup già creati sul PC. I file tolti dalle cartelle condivise vanno nel Cestino del PC; «_da_svuotare» dei backup non si svuota dal telefono.",
-     "L'app chiede Android 8 o successivo. È un APK firmato che si scarica da questo sito (pagina dei download, con l'impronta del certificato) o da GitHub; non c'è nel Play Store. Ha numeri di versione suoi. Dalla riga di comando del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "L'app chiede Android 11 o successivo. È un APK firmato che si scarica da questo sito (pagina dei download, con l'impronta del certificato) o da GitHub; non c'è nel Play Store. Ha numeri di versione suoi. Dalla riga di comando del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Segnala un problema",
     [
-     "In <strong>Informazioni e licenza</strong> (in basso a destra) ci sono <strong>Copia informazioni per la segnalazione</strong> e il collegamento <strong>Segnala un problema</strong>, che apre la pagina delle segnalazioni del progetto su GitHub. Il programma non manda niente da solo: copi il testo e lo incolli tu nella segnalazione.",
+     "Il pulsante <strong>Segnala un problema</strong>, in basso in ogni sezione, apre un modulo: scrivi cosa è successo, leggi il rapporto allegato e premi <strong>Invia</strong>. Arriva solo a chi sviluppa il programma. Se preferisci una segnalazione pubblica, in <strong>Informazioni e licenza</strong> c'è <strong>Copia informazioni per la segnalazione</strong>, da incollare su GitHub.",
      "Il testo copiato contiene:",
      [
       "versione di Master Organizer, sistema e architettura;",

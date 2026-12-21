@@ -47,6 +47,8 @@ pub mod esporta;
 pub mod impostazioni;
 #[cfg(feature = "rete")]
 pub mod rete;
+#[cfg(feature = "rete")]
+pub mod segnala;
 #[cfg(feature = "sicuro")]
 pub mod ripristino;
 #[cfg(feature = "sicuro")]

@@ -117,6 +117,9 @@ impl Widget for Pulsante<'_> {
             }
             painter.galley(pos, galleria, colore_testo);
         }
+        if attivo && risposta.clicked() {
+            crate::diario::annota(&format!("click: {testo}"));
+        }
         risposta
     }
 }

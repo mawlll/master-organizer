@@ -351,7 +351,7 @@
   "tst_agg": "Actualizado el",
   "tst_lingue": "Los elementos de la lista están en italiano y en inglés: en este idioma se lee el inglés.",
   "a_sotto": "La aplicación del teléfono que controla Master Organizer en el PC. Tiene sus propios números de versión, distintos de los del programa.",
-  "a_per": "APK firmado, para Android 8 o posterior.",
+  "a_per": "APK firmado, para Android 11 o posterior.",
   "a_req": "El APK se descarga solo de este sitio y de GitHub: no está en Play Store. Al abrir el archivo, Android te pide permitir instalaciones de fuentes desconocidas para la aplicación con la que lo abres (el navegador o el gestor de archivos): permítelo para esta instalación. Después, en Master Organizer en el PC, activa <strong>Remoto</strong> y escanea el código QR con la aplicación.",
   "a_avv_t": "Antes de instalar, comprueba la firma.",
   "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
@@ -361,7 +361,10 @@
    "Widgets: Widgets pequeños y transparentes en el escritorio: red, procesador, memoria, tarjeta gráfica y discos, con los colores que quieras.",
    "Clics y macros: Clics automáticos a intervalos y macros de ratón y teclado para grabar y repetir. F8 (Mac: Esc) lo detiene todo, desde cualquier ventana.",
    "Red: la velocidad se mide con el programa oficial Speedtest de Ookla, tras tu Sí; la prueba con Cloudflare sigue disponible.",
-   "Acerca de: Clic en un atajo: se activa. Clic en un comando: se copia, para pegarlo en el terminal."
+   "Acerca de: Clic en un atajo: se activa. Clic en un comando: se copia, para pegarlo en el terminal.",
+   "Informar de un problema: el botón de abajo, en cada sección, envía al sitio un texto con lo que escribes, los datos del sistema y el registro de la sesión. Lo lees y lo cambias antes de enviarlo.",
+   "App Android 0.2.6: limpia la caché de todas las apps a la vez, o de las que elijas en la lista.",
+   "Mac: al analizar el disco entero, las carpetas como Users ya no se cuentan dos veces."
   ],
   "0.24.0": [
    "Recuperar archivos: busca los archivos borrados en NTFS, FAT32 y exFAT y los guarda en otro disco. El disco de origen solo se lee.",
@@ -586,9 +589,10 @@
    [
     "El programa Master Organizer",
     [
-     "El programa funciona en tu ordenador: sin cuenta, sin telemetría, nada se envía al responsable. Los registros para deshacer y los ajustes (incluida tu clave de TMDB) se quedan en tu carpeta de usuario. Solo se conecta a internet en estos casos:",
+     "El programa funciona en tu ordenador: sin cuenta, sin telemetría, nada se envía al responsable. La única excepción es «Informar de un problema», cuando lo usas tú. Los registros para deshacer y los ajustes (incluida tu clave de TMDB) se quedan en tu carpeta de usuario. Solo se conecta a internet en estos casos:",
      [
       "aviso de versión nueva: en cada inicio el programa lee un pequeño archivo de este sitio (<code>versione.json</code>) para saber si hay una versión más reciente. No envía datos ni identificadores: el sitio solo recibe la dirección IP y el número de versión del programa, como en cualquier visita, en los términos escritos arriba. Se puede desactivar en los Ajustes del programa; descarga e instala la versión nueva solo si respondes «Sí», desde el mismo sitio, y solo si la firma digital cuadra;",
+      "«Informar de un problema», solo cuando pulsas Enviar: el texto que tienes delante (lo que escribes, el contacto si lo dejas, sistema, componentes del ordenador y registro de la sesión, sin rutas ni nombre de usuario) llega al servidor de este sitio, lo lee solo el titular para corregir el programa y se borra a los 180 días. La dirección IP permanece en memoria unos minutos solo para frenar los envíos en ráfaga y no se guarda. Las rutas y los nombres de archivos se incluyen solo si marcas la casilla;",
       "sección Programas: winget (Microsoft) o apt/dnf/zypper/pacman descargan las aplicaciones que has elegido y buscan actualizaciones, cuando lo pides;",
       "grupo Exportar, solo si conectas una cuenta: el programa habla directamente con el servicio que elijas (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, o tu servidor Jellyfin o Emby) para leer tus datos y guardarlos en CSV en tu ordenador; con «Importar» de Spotify, también para escribirlos en la cuenta que indiques. Los tokens de acceso y las cookies quedan cifrados en tu ordenador, las contraseñas no se guardan y el responsable del tratamiento no recibe nada. Cada servicio trata la solicitud según su propia política de privacidad. «Otros servicios» usa vías no oficiales, que pueden ir contra las condiciones del servicio: el programa te lo dice antes de conectar;",
       "Remoto y aplicación Android, solo si los activas: el teléfono controla el programa por un canal cifrado (Noise) vinculado con un código QR que vale una sola vez; los datos van del PC al teléfono y se quedan allí, al responsable no le llega nada. La conexión pasa por la red de tu casa, por Tailscale (Tailscale Inc., que trata las direcciones IP de los dispositivos según su propia política de privacidad) o por un relé que alojas tú mismo, que solo ve direcciones IP, horas y cantidad de tráfico. La aplicación Android no tiene cuenta, publicidad ni telemetría; usa la cámara solo para leer el código QR y el acceso a los archivos solo para las funciones del teléfono. Cada teléfono vinculado se puede revocar desde el PC;",
@@ -1107,7 +1111,7 @@
      ],
      "En <strong>Automático</strong> se prueban en este orden. Nunca puertos abiertos a internet, nunca UPnP. El canal está cifrado de extremo a extremo (Noise) con las claves intercambiadas a través del código QR: ni siquiera el relé puede leer lo que pasa. El PC responde solo a una lista cerrada de peticiones: nada de terminal, nada de escritorio remoto, nada de archivos fuera de las carpetas compartidas.",
      "Desde el teléfono: carpetas y archivos (también hacia y desde el PC, con la huella comprobada al final de la transferencia), espacio, duplicados, Papelera de reciclaje con deshacer, salud de los discos (también discos USB, con smartmontools), monitor, comprobación de archivos, archivos temporales, programas que bloquean un archivo, automatizaciones (ejecutar, encender, apagar), programas instalados (actualizar y desinstalar solo los que se quitan sin ventanas en el PC), navegadores, sincronizaciones y copias de seguridad ya creadas en el PC. Los archivos quitados de las carpetas compartidas van a la Papelera de reciclaje del PC; la carpeta «_da_svuotare» de las copias de seguridad no se vacía desde el teléfono.",
-     "La aplicación necesita Android 8 o posterior. Es un APK firmado que se descarga de este sitio (página de descarga, con la huella del certificado) o de GitHub; no está en Play Store. Tiene sus propios números de versión. Desde la línea de comandos del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "La aplicación necesita Android 11 o posterior. Es un APK firmado que se descarga de este sitio (página de descarga, con la huella del certificado) o de GitHub; no está en Play Store. Tiene sus propios números de versión. Desde la línea de comandos del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Informar de un problema",
     [
-     "En <strong>Información y licencia</strong> (abajo a la derecha) están <strong>Copiar información para el informe</strong> y el enlace <strong>Informar de un problema</strong>, que abre la página de incidencias del proyecto en GitHub. El programa no envía nada por sí solo: copias el texto y lo pegas en el informe.",
+     "El botón <strong>Informar de un problema</strong>, abajo en cada sección, abre un formulario: escribe qué ha pasado, lee el informe adjunto y pulsa <strong>Enviar</strong>. Llega solo a quien desarrolla el programa. Si prefieres un informe público, en <strong>Información y licencia</strong> está <strong>Copiar información para el informe</strong>, para pegarlo en GitHub.",
      "El texto copiado contiene:",
      [
       "versión de Master Organizer, sistema y arquitectura;",

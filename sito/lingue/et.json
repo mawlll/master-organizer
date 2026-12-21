@@ -351,7 +351,7 @@
   "tst_agg": "Uuendatud",
   "tst_lingue": "Nimekirja read on itaalia ja inglise keeles: selles keeles kuvatakse inglise tekst.",
   "a_sotto": "Telefonirakendus, mis juhib arvutis olevat Master Organizerit. Sellel on oma versiooninumbrid, mis erinevad programmi omadest.",
-  "a_per": "Allkirjastatud APK, Android 8 või uuema jaoks.",
+  "a_per": "Allkirjastatud APK, Android 11 või uuema jaoks.",
   "a_req": "APK laaditakse alla ainult sellelt saidilt ja GitHubist: seda ei ole Play Store'is. Kui faili avad, palub Android lubada tundmatutest allikatest paigaldamist rakendusele, millega selle avad (brauser või failihaldur): luba see selle paigalduse jaoks. Seejärel lülita arvutis Master Organizeris sisse <strong>Kaugjuhtimine</strong> ja skanni QR-kood rakendusega.",
   "a_avv_t": "Enne paigaldamist kontrolli allkirja.",
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
@@ -361,7 +361,10 @@
    "Vidinad: Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides.",
    "Klõpsud ja makrod: Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
    "Võrk: kiirust mõõdetakse pärast sinu nõusolekut Ookla ametliku programmiga Speedtest; Cloudflare'i test jääb alles.",
-   "Teave: Klõps kiirklahvil: see käivitub. Klõps käsul: see kopeeritakse, et terminali kleepida."
+   "Teave: Klõps kiirklahvil: see käivitub. Klõps käsul: see kopeeritakse, et terminali kleepida.",
+   "Teata probleemist: nupp iga jaotise allosas saadab veebisaidile teksti sinu kirjutatuga, süsteemi andmete ja seansi logiga. Loed ja muudad seda enne saatmist.",
+   "Androidi rakendus 0.2.6: tühjendab kõigi rakenduste vahemälu korraga või ainult nende, mille loendist valid.",
+   "Mac: kogu ketta analüüsimisel ei loeta selliseid kaustu nagu Users enam kaks korda."
   ],
   "0.24.0": [
    "Taasta failid: otsib NTFS-, FAT32- ja exFAT-failisüsteemis kustutatud failid ja salvestab need teisele kettale. Lähtekettast loetakse ainult.",
@@ -586,9 +589,10 @@
    [
     "Programm Master Organizer",
     [
-     "Programm töötab sinu arvutis: kontot pole, telemeetriat pole, vastutavale töötlejale ei saadeta midagi. Tagasivõtmise logid ja seaded (sealhulgas sinu TMDB võti) jäävad sinu kasutajakausta. Internetiga ühendub see ainult neil juhtudel:",
+     "Programm töötab sinu arvutis: kontot pole, telemeetriat pole, vastutavale töötlejale ei saadeta midagi. Ainus erand on „Teata probleemist“, kui sa seda kasutad. Tagasivõtmise logid ja seaded (sealhulgas sinu TMDB võti) jäävad sinu kasutajakausta. Internetiga ühendub see ainult neil juhtudel:",
      [
       "teade uuest versioonist: igal käivitamisel loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
+      "„Teata probleemist“, ainult kui vajutad Saada: sinu ees olev tekst (mida kirjutad, kontakt, kui selle jätad, süsteem, arvuti osad ja seansi logi, ilma teede ja kasutajanimeta) jõuab selle veebisaidi serverisse, seda loeb ainult omanik programmi parandamiseks ja see kustutatakse 180 päeva pärast. IP-aadress on mälus mõne minuti, ainult massisaatmiste peatamiseks, ja seda ei salvestata. Teed ja failinimed lisatakse ainult siis, kui märgid ruudu;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
       "rühm Eksport, ainult siis, kui ühendad konto: programm suhtleb otse sinu valitud teenusega (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music või sinu enda Jellyfini või Emby server), et lugeda sinu andmeid ja salvestada need CSV-na sinu arvutisse; Spotify käsuga „Impordi“ ka selleks, et kirjutada need sinu näidatud kontole. Juurdepääsutokenid ja küpsised jäävad krüpteeritult sinu arvutisse, paroole ei salvestata ja vastutav töötleja ei saa midagi. Iga teenus töötleb päringut oma privaatsusteate järgi. „Muud teenused“ kasutab mitteametlikke teid, mis võivad olla teenuse tingimustega vastuolus: programm ütleb seda enne ühendamist;",
       "Kaugjuhtimine ja Androidi rakendus, ainult kui need sisse lülitad: telefon juhib programmi krüpteeritud kanalis (Noise), mis seotakse ainult üks kord kehtiva QR-koodiga; andmed liiguvad arvutist telefoni ja jäävad sinna, vastutavale töötlejale ei jõua midagi. Ühendus käib sinu koduvõrgu kaudu, Tailscale'i kaudu (Tailscale Inc., mis töötleb seadmete IP-aadresse oma privaatsuspoliitika järgi) või ise majutatud releeserveri kaudu, mis näeb ainult IP-aadresse, kellaaegu ja liikluse mahtu. Androidi rakendusel pole kontot, reklaame ega telemeetriat; see kasutab kaamerat ainult QR-koodi lugemiseks ja failidele juurdepääsu ainult telefonis olevate funktsioonide jaoks. Iga seotud telefoni saab arvutist tühistada;",
@@ -1107,7 +1111,7 @@
      ],
      "Režiimis <strong>Automaatne</strong> proovitakse neid selles järjekorras. Mitte kunagi internetti avatud porte, mitte kunagi UPnP-d. Kanal on otspunktkrüpteeritud (Noise) ja võtmed vahetatakse QR-koodi kaudu: isegi relee ei saa lugeda, mis läbi läheb. Arvuti vastab ainult suletud päringute loendile: ei terminali, ei kaugtöölauda, ei faile väljaspool jagatud kaustu.",
      "Telefonist: kaustad ja failid (ka arvutisse ja arvutist, kontrollsumma kontrollitakse ülekande lõpus), ruum, duplikaadid, Prügikast koos tagasivõtmisega, ketaste tervis (ka USB-kettad, smartmontoolsiga), jälgimine, failide kontroll, ajutised failid, faili lukustavad programmid, automaatika (käivita, lülita sisse, lülita välja), paigaldatud programmid (uuenda ja eemalda ainult neid, mis eemalduvad arvutis ilma akendeta), brauserid, sünkroonimised ja arvutis juba loodud varukoopiad. Jagatud kaustadest eemaldatud failid lähevad arvuti Prügikasti; varukoopiate kausta „_da_svuotare“ telefonist ei tühjendata.",
-     "Rakendus vajab Android 8 või uuemat. See on allkirjastatud APK, mis laaditakse alla sellelt saidilt (allalaadimisleht, kus on sertifikaadi sõrmejälg) või GitHubist; seda ei ole Play Store'is. Sellel on oma versiooninumbrid. Arvuti käsurealt: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Rakendus vajab Android 11 või uuemat. See on allkirjastatud APK, mis laaditakse alla sellelt saidilt (allalaadimisleht, kus on sertifikaadi sõrmejälg) või GitHubist; seda ei ole Play Store'is. Sellel on oma versiooninumbrid. Arvuti käsurealt: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Teata probleemist",
     [
-     "Jaotises <strong>Teave ja litsents</strong> (all paremal) on <strong>Kopeeri teave aruande jaoks</strong> ja link <strong>Teata probleemist</strong>, mis avab projekti probleemide lehe GitHubis. Programm ei saada ise midagi: sina kopeerid teksti ja kleebid selle aruandesse.",
+     "Nupp <strong>Teata probleemist</strong> iga jaotise allosas avab vormi: kirjuta, mis juhtus, loe lisatud aruannet ja vajuta <strong>Saada</strong>. See jõuab ainult programmi arendajani. Kui eelistad avalikku teadet, on jaotises <strong>Teave ja litsents</strong> nupp <strong>Kopeeri teave aruande jaoks</strong>, mille saad GitHubi kleepida.",
      "Kopeeritud tekst sisaldab:",
      [
       "Master Organizeri versioon, süsteem ja arhitektuur;",

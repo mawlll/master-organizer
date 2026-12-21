@@ -21,6 +21,7 @@ use organizer_core::energia::Azione;
 use organizer_core::{Errore, Esito, Ferma, t, tf};
 use serde_json::{Map, Value};
 
+use crate::diario::annota;
 use crate::tema::{Palette, Tema};
 
 /// Quello che serve a una sezione per capire se le impostazioni sono cambiate dal via
@@ -299,6 +300,18 @@ pub struct Finestra {
     pub resta_acceso: bool,
 }
 
+/// Come si chiama nel diario.
+fn nome_dialogo(t: TipoDialogo) -> &'static str {
+    match t {
+        TipoDialogo::Info => "info",
+        TipoDialogo::Avviso => "warning",
+        TipoDialogo::Errore => "error",
+        TipoDialogo::Domanda => "question",
+        TipoDialogo::Testo => "text",
+        TipoDialogo::Scelta => "choice",
+    }
+}
+
 impl Finestra {
     pub fn new(ctx: egui::Context, tema: Tema) -> Self {
         Finestra {
@@ -373,7 +386,11 @@ impl Finestra {
 
     /// Scrive nella barra di stato (`app.stato(t)`).
     pub fn stato(&mut self, testo: impl Into<String>) {
-        self.testo = testo.into();
+        let testo = testo.into();
+        if testo != self.testo {
+            annota(&format!("message: {testo}"));
+        }
+        self.testo = testo;
     }
 
     pub fn testo_stato(&self) -> &str {
@@ -470,6 +487,7 @@ impl Finestra {
             self.mostra_errore(nome, Problema::Errore(Errore::Io(e)));
             return false;
         }
+        annota(&format!("start: {nome}"));
         self.generazione = self.generazione.wrapping_add(1);
         let fine: Fine = Box::new(move |s: &mut dyn Scheda, r: Box<dyn Any + Send>, f: &mut Finestra| {
             if let (Some(s), Ok(r)) = (come::<S>(s), r.downcast::<R>()) {
@@ -544,12 +562,13 @@ impl Finestra {
                         if let Some(manca) = self.lavoro.as_ref().and_then(|l| stima(l.inizio.elapsed(), fatto, totale)) {
                             riga = format!("{riga} · {manca}");
                         }
-                        self.stato(riga);
+                        // l'avanzamento non va nel diario: coprirebbe il resto
+                        self.testo = riga;
                     } else {
-                        self.stato(tf("{0} file letti...", &[&fatto]));
+                        self.testo = tf("{0} file letti...", &[&fatto]);
                     }
                 }
-                Messaggio::Testo(riga) => self.stato(riga),
+                Messaggio::Testo(riga) => self.testo = riga,
                 Messaggio::Fine(esito) => {
                     let Some(mut lavoro) = self.lavoro.take() else { return };
                     self.barra = Barra::Ferma;
@@ -561,6 +580,13 @@ impl Finestra {
                         .take()
                         .filter(|a| !self.ferma.richiesto() && (esito.is_ok() || *a == AllaFine::Suona));
                     self.resta_acceso = false;
+                    let come = match &esito {
+                        Ok(_) if self.ferma.richiesto() => "stopped",
+                        Ok(_) => "done",
+                        Err(Problema::Errore(Errore::Annullato)) => "stopped",
+                        Err(_) => "failed",
+                    };
+                    annota(&format!("{come}: {} ({:.1} s)", lavoro.nome, lavoro.inizio.elapsed().as_secs_f32()));
                     match esito {
                         Ok(r) => {
                             let fermato = self.ferma.richiesto();
@@ -623,6 +649,7 @@ impl Finestra {
     }
 
     fn metti_per(&mut self, scheda: usize, tipo: TipoDialogo, titolo: &str, testo: String, si: Option<Richiamo>) {
+        annota(&format!("dialog {}: {titolo}: {testo}", nome_dialogo(tipo)));
         self.dialoghi.push_back(Dialogo {
             tipo,
             titolo: titolo.to_string(),
@@ -767,6 +794,7 @@ impl Finestra {
     /// Chiude il dialogo `Scelta` in cima: `None` = annullato.
     pub fn rispondi_scelta(&mut self, scelta: Option<usize>) {
         let Some(d) = self.dialoghi.pop_front() else { return };
+        annota(&format!("answer: {}", scelta.and_then(|i| d.scelte.get(i)).map_or("cancel", String::as_str)));
         if let (Some(i), Some(richiamo), Some(scheda)) = (scelta, d.si_scelta, d.scheda) {
             self.pendenti.push((scheda, Box::new(move |s: &mut dyn Scheda, f: &mut Finestra| richiamo(s, i, f))));
         }
@@ -785,6 +813,8 @@ impl Finestra {
     /// Chiude il messaggio in cima: `si` = «Sì» / «OK».
     pub fn rispondi(&mut self, si: bool) {
         let Some(d) = self.dialoghi.pop_front() else { return };
+        // il testo scritto in una domanda (nomi, password) non si segna mai
+        annota(if si { "answer: yes" } else { "answer: no" });
         if si && let (Some(richiamo), Some(scheda)) = (d.si, d.scheda) {
             self.pendenti.push((scheda, richiamo));
         }

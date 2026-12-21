@@ -37,7 +37,7 @@ impl Scheda for Informazioni {
             ui.add_space(6.0);
             ui.hyperlink_to(t("Sito del programma"), PAGINA);
             ui.hyperlink_to(t("Codice sorgente su GitHub"), SORGENTI);
-            ui.hyperlink_to(t("Segnala un problema"), crate::segnalazione::SEGNALAZIONI);
+            ui.hyperlink_to(t("Segnalazioni su GitHub (pubbliche)"), crate::segnalazione::SEGNALAZIONI);
             ui.add_space(10.0);
             ui.separator();
             scorciatoie_e_comandi(ui, f);

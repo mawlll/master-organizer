@@ -351,7 +351,7 @@
   "tst_agg": "Zaktualizowano",
   "tst_lingue": "Pozycje listy są po włosku i po angielsku: w tym języku widać tekst angielski.",
   "a_sotto": "Aplikacja na telefon, która steruje programem Master Organizer na PC. Ma własne numery wersji, inne niż program.",
-  "a_per": "Podpisany APK, dla Androida 8 lub nowszego.",
+  "a_per": "Podpisany APK, dla Androida 11 lub nowszego.",
   "a_req": "APK pobiera się tylko z tej strony i z GitHub: nie ma go w Play Store. Po otwarciu pliku Android poprosi o zgodę na instalację z nieznanych źródeł dla aplikacji, którą go otwierasz (przeglądarki lub menedżera plików): zezwól na tę instalację. Potem w Master Organizer na PC włącz <strong>Zdalny dostęp</strong> i zeskanuj kod QR aplikacją.",
   "a_avv_t": "Przed instalacją sprawdź podpis.",
   "a_avv": "Odcisk SHA-256 certyfikatu, którym podpisano APK, to <code class=\"impronta\">{c}</code>. Narzędziami Androida: <code>apksigner verify --print-certs {f}</code>. Aktualizacje aplikacji mają zawsze ten sam certyfikat: Android odmówi zainstalowania na niej APK podpisanego przez kogoś innego."
@@ -361,7 +361,10 @@
    "Widżety: Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.",
    "Kliknięcia i makra: Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.",
    "Sieć: szybkość mierzy oficjalny program Speedtest firmy Ookla, po Twojej zgodzie; test z Cloudflare pozostaje.",
-   "O programie: Kliknięcie skrótu: uruchamia go. Kliknięcie polecenia: kopiuje je, do wklejenia w terminalu."
+   "O programie: Kliknięcie skrótu: uruchamia go. Kliknięcie polecenia: kopiuje je, do wklejenia w terminalu.",
+   "Zgłoś problem: przycisk na dole każdej sekcji wysyła na stronę tekst z tym, co napiszesz, danymi systemu i dziennikiem sesji. Przed wysłaniem czytasz go i zmieniasz.",
+   "Aplikacja Android 0.2.6: czyści pamięć podręczną wszystkich aplikacji naraz albo tych wybranych z listy.",
+   "Mac: podczas analizy całego dysku foldery takie jak Users nie są już liczone podwójnie."
   ],
   "0.24.0": [
    "Odzyskiwanie plików: szuka usuniętych plików na NTFS, FAT32 i exFAT i zapisuje je na innym dysku. Dysk źródłowy jest tylko odczytywany.",
@@ -586,9 +589,10 @@
    [
     "Program Master Organizer",
     [
-     "Program działa na Twoim komputerze: bez konta, bez telemetrii, nic nie jest wysyłane administratorowi. Dzienniki cofania i ustawienia (w tym Twój klucz TMDB) zostają w Twoim folderze użytkownika. Łączy się z internetem tylko w tych przypadkach:",
+     "Program działa na Twoim komputerze: bez konta, bez telemetrii, nic nie jest wysyłane administratorowi. Jedynym wyjątkiem jest „Zgłoś problem”, gdy z tego korzystasz. Dzienniki cofania i ustawienia (w tym Twój klucz TMDB) zostają w Twoim folderze użytkownika. Łączy się z internetem tylko w tych przypadkach:",
      [
       "powiadomienie o nowej wersji: przy każdym uruchomieniu program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; nową wersję pobiera i instaluje tylko wtedy, gdy odpowiesz „Tak”, z tej samej strony, i tylko jeśli podpis cyfrowy się zgadza;",
+      "„Zgłoś problem”, tylko po naciśnięciu Wyślij: tekst, który masz przed sobą (to, co napiszesz, kontakt, jeśli go podasz, system, podzespoły komputera i dziennik sesji, bez ścieżek i nazwy użytkownika) trafia na serwer tej strony, czyta go tylko właściciel, aby poprawić program, i jest usuwany po 180 dniach. Adres IP pozostaje w pamięci kilka minut tylko po to, by zatrzymać masowe wysyłki, i nie jest zapisywany. Ścieżki i nazwy plików są dołączane tylko po zaznaczeniu pola;",
       "sekcja Programy: winget (Microsoft) lub apt/dnf/zypper/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
       "grupa Eksport, tylko jeśli połączysz konto: program komunikuje się bezpośrednio z wybraną przez Ciebie usługą (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music albo Twój serwer Jellyfin lub Emby), aby odczytać Twoje dane i zapisać je w CSV na Twoim komputerze; przy „Importuj” w Spotify także po to, aby zapisać je na wskazanym przez Ciebie koncie. Tokeny dostępu i pliki cookie pozostają zaszyfrowane na Twoim komputerze, hasła nie są zapisywane, a administrator niczego nie otrzymuje. Każda usługa przetwarza żądanie zgodnie z własną polityką prywatności. „Inne usługi” korzysta z dróg nieoficjalnych, które mogą być sprzeczne z warunkami usługi: program mówi o tym przed połączeniem;",
       "Zdalny dostęp i aplikacja Android, tylko jeśli je włączysz: telefon steruje programem szyfrowanym kanałem (Noise) sparowanym kodem QR ważnym jeden raz; dane trafiają z PC na telefon i tam zostają, nic nie trafia do administratora. Połączenie przechodzi przez Twoją sieć domową, przez Tailscale (Tailscale Inc., która przetwarza adresy IP urządzeń zgodnie z własną polityką prywatności) lub przez przekaźnik, który hostujesz sam i który widzi tylko adresy IP, godziny i ilość ruchu. Aplikacja Android nie ma konta, reklam ani telemetrii; używa aparatu tylko do odczytania kodu QR, a dostępu do plików tylko do funkcji na telefonie. Każdy sparowany telefon można odwołać z PC;",
@@ -1107,7 +1111,7 @@
      ],
      "W trybie <strong>Automatycznie</strong> są próbowane w tej kolejności. Nigdy porty otwarte do internetu, nigdy UPnP. Kanał jest szyfrowany od końca do końca (Noise) kluczami wymienionymi przez kod QR: nawet przekaźnik nie może odczytać tego, co przez niego przechodzi. PC odpowiada tylko na zamkniętą listę żądań: bez terminala, bez zdalnego pulpitu, bez plików spoza udostępnionych folderów.",
      "Z telefonu: foldery i pliki (także do PC i z PC, z sumą kontrolną sprawdzaną na końcu przesyłania), miejsce, duplikaty, Kosz z cofaniem, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje (uruchom, włącz, wyłącz), zainstalowane programy (aktualizacja i odinstalowanie tylko tych, które usuwają się bez okien na PC), przeglądarki, synchronizacje i kopie zapasowe już utworzone na PC. Pliki usunięte z udostępnionych folderów trafiają do Kosza na PC; folder „_da_svuotare” kopii zapasowych nie jest opróżniany z telefonu.",
-     "Aplikacja wymaga Androida 8 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Aplikacja wymaga Androida 11 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Zgłoś problem",
     [
-     "W <strong>Informacje i licencja</strong> (w prawym dolnym rogu) są <strong>Kopiuj informacje do zgłoszenia</strong> oraz łącze <strong>Zgłoś problem</strong>, które otwiera stronę zgłoszeń projektu w GitHub. Program sam niczego nie wysyła: kopiujesz tekst i wklejasz go do zgłoszenia.",
+     "Przycisk <strong>Zgłoś problem</strong> na dole każdej sekcji otwiera formularz: napisz, co się stało, przeczytaj dołączony raport i naciśnij <strong>Wyślij</strong>. Trafia tylko do twórcy programu. Jeśli wolisz zgłoszenie publiczne, w <strong>Informacje i licencja</strong> jest <strong>Kopiuj informacje do zgłoszenia</strong>, do wklejenia na GitHubie.",
      "Skopiowany tekst zawiera:",
      [
       "wersję Master Organizer, system i architekturę;",

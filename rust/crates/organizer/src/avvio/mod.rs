@@ -111,8 +111,12 @@ pub fn principale() -> ExitCode {
             std::thread::spawn(|| {
                 let _ = organizer_core::sposta_programmi::ripara();
             });
+            if crate::widget::gia_aperto(cartella.as_deref(), true) {
+                return ExitCode::SUCCESS;
+            }
             grafica::apri(cartella, false)
         }
+        Avvio::Sistema if crate::widget::gia_aperto(None, false) => ExitCode::SUCCESS,
         Avvio::Sistema => grafica::apri(None, true),
         Avvio::Widget(quale) => grafica::apri_widget(quale),
     }

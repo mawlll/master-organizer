@@ -178,7 +178,7 @@ pub fn collegamento(p: &Path) -> bool {
 /// Le voci di ogni cartella escono in ordine di nome; le sottocartelle si visitano a pila
 /// (l'ultima trovata per prima), come in Python.
 pub fn tutti<'a>(radice: &Path, sottocartelle: bool, errori: Option<&'a mut Vec<String>>) -> Tutti<'a> {
-    Tutti { pila: vec![radice.to_path_buf()], pronti: Vec::new(), sottocartelle, errori }
+    Tutti { pila: vec![radice.to_path_buf()], pronti: Vec::new(), sottocartelle, errori, intera: radice == Path::new("/") }
 }
 
 /// L'iteratore di [`tutti`].
@@ -188,6 +188,8 @@ pub struct Tutti<'a> {
     pronti: Vec<PathBuf>,
     sottocartelle: bool,
     errori: Option<&'a mut Vec<String>>,
+    /// si legge tutto `/` (vedi [`gia_dalla_radice`])
+    intera: bool,
 }
 
 impl Tutti<'_> {
@@ -234,7 +236,7 @@ impl Iterator for Tutti<'_> {
                     Ok(t) => t.is_symlink(),
                     Err(_) => collegamento(&p),
                 };
-                if link {
+                if link || (self.intera && gia_dalla_radice(&p)) {
                     continue;
                 }
                 if self.sottocartelle && tipo.is_ok_and(|t| t.is_dir()) {

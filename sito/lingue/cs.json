@@ -351,7 +351,7 @@
   "tst_agg": "Aktualizováno",
   "tst_lingue": "Položky seznamu jsou italsky a anglicky: v tomto jazyce se čte anglická verze.",
   "a_sotto": "Aplikace pro telefon, která ovládá Master Organizer na PC. Má vlastní čísla verzí, jiná než program.",
-  "a_per": "Podepsaný APK, pro Android 8 nebo novější.",
+  "a_per": "Podepsaný APK, pro Android 11 nebo novější.",
   "a_req": "APK se stahuje jen z tohoto webu a z GitHub: v Play Store není. Když soubor otevřete, Android požádá o povolení instalace z neznámých zdrojů pro aplikaci, kterou ho otevíráte (prohlížeč nebo správce souborů): pro tuto instalaci ho povolte. Potom v Master Organizer na PC zapněte <strong>Vzdálený přístup</strong> a naskenujte QR kód aplikací.",
   "a_avv_t": "Před instalací zkontrolujte podpis.",
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
@@ -361,7 +361,10 @@
    "Widgety: Malé průhledné widgety na ploše: síť, procesor, paměť, grafická karta a disky, v barvách podle vás.",
    "Kliknutí a makra: Automatická kliknutí v intervalech a makra myši a klávesnice k nahrání a opakování. F8 (Mac: Esc) zastaví vše z kteréhokoli okna.",
    "Síť: rychlost se po vašem souhlasu měří oficiálním programem Speedtest od Ookly; test s Cloudflare zůstává.",
-   "O programu: Kliknutí na zkratku: spustí se. Kliknutí na příkaz: zkopíruje se, vložte ho do terminálu."
+   "O programu: Kliknutí na zkratku: spustí se. Kliknutí na příkaz: zkopíruje se, vložte ho do terminálu.",
+   "Nahlásit problém: tlačítko dole v každé sekci odešle webu text s tím, co napíšete, údaji o systému a záznamem relace. Před odesláním si ho přečtete a upravíte.",
+   "Aplikace pro Android 0.2.6: vymaže mezipaměť všech aplikací najednou, nebo jen těch, které vyberete v seznamu.",
+   "Mac: při analýze celého disku se složky jako Users už nepočítají dvakrát."
   ],
   "0.24.0": [
    "Obnova souborů: hledá smazané soubory na NTFS, FAT32 a exFAT a ukládá je na jiný disk. Zdrojový disk se pouze čte.",
@@ -586,9 +589,10 @@
    [
     "Program Master Organizer",
     [
-     "Program pracuje na vašem počítači: žádný účet, žádná telemetrie, správci se nic neodesílá. Protokoly pro vrácení změn a nastavení (včetně vašeho klíče TMDB) zůstávají ve vaší uživatelské složce. K internetu se připojuje jen v těchto případech:",
+     "Program pracuje na vašem počítači: žádný účet, žádná telemetrie, správci se nic neodesílá. Jedinou výjimkou je „Nahlásit problém“, když to použijete. Protokoly pro vrácení změn a nastavení (včetně vašeho klíče TMDB) zůstávají ve vaší uživatelské složce. K internetu se připojuje jen v těchto případech:",
      [
       "oznámení nové verze: při každém spuštění program načte z tohoto webu malý soubor (<code>versione.json</code>), aby zjistil, zda vyšla novější verze. Neodesílá žádné údaje ani identifikátory: web dostane jen IP adresu a číslo verze programu, jako při jakékoli návštěvě, za podmínek uvedených výše. Lze vypnout v Nastavení programu; novou verzi stáhne a nainstaluje jen tehdy, když odpovíte „Ano“, ze stejného webu a jen pokud digitální podpis sedí;",
+      "„Nahlásit problém“, jen když stisknete Odeslat: text před vámi (co napíšete, kontakt, pokud ho uvedete, systém, součásti počítače a záznam relace, bez cest a uživatelského jména) dorazí na server tohoto webu, čte ho jen vlastník kvůli opravě programu a po 180 dnech se smaže. IP adresa zůstává několik minut v paměti jen kvůli zastavení hromadného odesílání a neukládá se. Cesty a názvy souborů se přiloží, jen pokud zaškrtnete políčko;",
       "sekce Aplikace: winget (Microsoft) nebo apt/dnf/zypper/pacman stahují aplikace, které jste vybrali, a hledají aktualizace, když o to požádáte;",
       "skupina Export, jen pokud připojíte účet: program komunikuje přímo se službou, kterou si zvolíte (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music nebo váš server Jellyfin či Emby), aby přečetl vaše data a uložil je v CSV do vašeho počítače; při volbě „Importovat“ u Spotify také proto, aby je zapsal do účtu, který určíte. Přístupové tokeny a cookies zůstávají zašifrované ve vašem počítači, hesla se neukládají a správce nedostává nic. Každá služba zpracovává požadavek podle vlastních zásad. „Další služby“ používá neoficiální cesty, které mohou být v rozporu s podmínkami služby: program to řekne před připojením;",
       "Vzdálený přístup a aplikace pro Android, jen pokud je zapnete: telefon ovládá program šifrovaným kanálem (Noise) spárovaným QR kódem, který platí jen jednou; data jdou z PC do telefonu a zůstávají tam, ke správci se nic nedostane. Spojení vede přes vaši domácí síť, přes Tailscale (Tailscale Inc., která zpracovává IP adresy zařízení podle svých vlastních zásad ochrany osobních údajů) nebo přes relay, který si hostujete sami a který vidí jen IP adresy, časy a objem provozu. Aplikace pro Android nemá účet, reklamy ani telemetrii; fotoaparát používá jen ke čtení QR kódu a přístup k souborům jen pro funkce v telefonu. Každý spárovaný telefon lze z PC odvolat;",
@@ -1107,7 +1111,7 @@
      ],
      "V režimu <strong>Automaticky</strong> se zkoušejí v tomto pořadí. Nikdy porty otevřené do internetu, nikdy UPnP. Kanál je šifrovaný mezi koncovými body (Noise) s klíči vyměněnými přes QR kód: ani relay nemůže přečíst, co jím prochází. PC odpovídá jen na uzavřený seznam požadavků: žádný terminál, žádná vzdálená plocha, žádné soubory mimo sdílené složky.",
      "Z telefonu: složky a soubory (i do PC a z PC, s kontrolním součtem ověřeným na konci přenosu), místo, duplicity, Koš s vrácením zpět, stav disků (i USB, se smartmontools), monitor, kontroly souborů, dočasné soubory, programy, které zamykají soubor, automatizace (spustit, zapnout, vypnout), nainstalované programy (aktualizace a odinstalace jen těch, které se odebírají bez oken na PC), prohlížeče, synchronizace a zálohy už vytvořené na PC. Soubory odebrané ze sdílených složek jdou do Koše na PC; složka „_da_svuotare“ záloh se z telefonu nevyprazdňuje.",
-     "Aplikace potřebuje Android 8 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Aplikace potřebuje Android 11 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Nahlásit problém",
     [
-     "V <strong>Informace a licence</strong> (vpravo dole) je <strong>Kopírovat informace pro nahlášení</strong> a odkaz <strong>Nahlásit problém</strong>, který otevře stránku s hlášeními projektu na GitHubu. Program sám nic neposílá: text zkopírujete a vložíte do hlášení.",
+     "Tlačítko <strong>Nahlásit problém</strong> dole v každé sekci otevře formulář: napište, co se stalo, přečtěte si přiložené hlášení a stiskněte <strong>Odeslat</strong>. Dostane ho jen vývojář programu. Pokud chcete raději hlásit veřejně, v <strong>Informace a licence</strong> je <strong>Kopírovat informace pro nahlášení</strong> k vložení na GitHub.",
      "Zkopírovaný text obsahuje:",
      [
       "verzi Master Organizeru, systém a architekturu;",

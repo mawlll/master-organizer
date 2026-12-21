@@ -12,6 +12,7 @@ pub mod app;
 pub mod avvio;
 pub mod campi;
 pub mod caratteri;
+pub mod diario;
 pub mod esterni_ui;
 pub mod guide;
 pub mod icone;

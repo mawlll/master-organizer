@@ -122,8 +122,9 @@ class PulisciCache : AccessibilityService() {
                 for ((i, a) in app.withIndex()) {
                     avanti = Triple(i + 1, app.size, a.nome)
                     val com = una(a.pacchetto, impostazioni, parole)
-                    fatte.getValue(com).add(a.nome)
-                    if (com == Uno.Uscito) {
+                    if (com != Uno.Uscito) fatte.getValue(com).add(a.nome)
+                    // l'utente e' andato altrove (anche subito dopo il tocco): non si riapre niente
+                    if (com == Uno.Uscito || !nelleImpostazioni(impostazioni)) {
                         uscito = true
                         break
                     }
@@ -142,6 +143,17 @@ class PulisciCache : AccessibilityService() {
 
     private fun torna() {
         startActivity(Intent(this, Principale::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+    }
+
+    /** Le Impostazioni sono ancora davanti? Una finestra puo' mancare per un attimo mentre cambia. */
+    private suspend fun nelleImpostazioni(impostazioni: String): Boolean {
+        repeat(5) {
+            val davanti = rootInActiveWindow?.packageName?.toString()
+            if (davanti == impostazioni) return true
+            if (davanti != null) return false
+            delay(PASSO)
+        }
+        return false
     }
 
     private suspend fun una(pacchetto: String, impostazioni: String, parole: Parole): Uno {

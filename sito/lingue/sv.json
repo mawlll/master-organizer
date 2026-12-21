@@ -351,7 +351,7 @@
   "tst_agg": "Uppdaterad",
   "tst_lingue": "Punkterna i listan är på italienska och engelska: på det här språket visas engelskan.",
   "a_sotto": "Telefonappen som styr Master Organizer på datorn. Den har egna versionsnummer, skilda från programmets.",
-  "a_per": "Signerad APK, för Android 8 eller senare.",
+  "a_per": "Signerad APK, för Android 11 eller senare.",
   "a_req": "APK-filen laddas bara ner från den här webbplatsen och från GitHub: den finns inte på Play Store. När du öppnar filen ber Android dig att tillåta installation från okända källor för appen du öppnar den med (webbläsaren eller filhanteraren): tillåt det för den här installationen. Slå sedan på <strong>Fjärr</strong> i Master Organizer på datorn och skanna QR-koden med appen.",
   "a_avv_t": "Kontrollera signaturen innan du installerar.",
   "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den."
@@ -361,7 +361,10 @@
    "Widgetar: Små genomskinliga widgetar på skrivbordet: nätverk, processor, minne, grafikkort och diskar, i valfria färger.",
    "Klick och makron: Automatiska klick med intervall och makron för mus och tangentbord att spela in och upprepa. F8 (Mac: Esc) stoppar allt, från alla fönster.",
    "Nätverk: hastigheten mäts med Ooklas officiella program Speedtest, efter ditt Ja; testet med Cloudflare finns kvar.",
-   "Om programmet: Klicka på ett kortkommando: det körs. Klicka på ett kommando: det kopieras, att klistra in i terminalen."
+   "Om programmet: Klicka på ett kortkommando: det körs. Klicka på ett kommando: det kopieras, att klistra in i terminalen.",
+   "Rapportera ett problem: knappen längst ner i varje avsnitt skickar webbplatsen en text med det du skriver, systemuppgifterna och sessionens logg. Du läser och ändrar den innan du skickar.",
+   "Android-app 0.2.6: tömmer cacheminnet för alla appar på en gång, eller för dem du väljer i listan.",
+   "Mac: vid analys av hela disken räknas mappar som Users inte längre två gånger."
   ],
   "0.24.0": [
    "Återställ filer: letar efter raderade filer på NTFS, FAT32 och exFAT och sparar dem på en annan disk. Startdisken läses bara.",
@@ -586,9 +589,10 @@
    [
     "Programmet Master Organizer",
     [
-     "Programmet fungerar på din dator: inget konto, ingen telemetri, ingenting skickas till den personuppgiftsansvarige. Loggar för ångra och inställningar (inklusive din TMDB-nyckel) stannar i din användarmapp. Det ansluter till internet bara i dessa fall:",
+     "Programmet fungerar på din dator: inget konto, ingen telemetri, ingenting skickas till den personuppgiftsansvarige. Det enda undantaget är ”Rapportera ett problem”, när du använder det. Loggar för ångra och inställningar (inklusive din TMDB-nyckel) stannar i din användarmapp. Det ansluter till internet bara i dessa fall:",
      [
       "avisering om ny version: vid varje start läser programmet en liten fil från den här webbplatsen (<code>versione.json</code>) för att få veta om en nyare version finns. Det skickar inga uppgifter och inga identifierare: webbplatsen får bara IP-adressen och programmets versionsnummer, som vid vilket besök som helst, enligt villkoren ovan. Det kan stängas av i programmets Inställningar; det laddar ner och installerar den nya versionen bara om du svarar ”Ja”, från samma webbplats, och bara om den digitala signaturen stämmer;",
+      "”Rapportera ett problem”, bara när du trycker på Skicka: texten framför dig (det du skriver, kontakten om du lämnar en, system, datorns delar och sessionens logg, utan sökvägar och användarnamn) når den här webbplatsens server, läses bara av ägaren för att rätta programmet och raderas efter 180 dagar. IP-adressen finns i minnet några minuter bara för att stoppa massutskick och sparas inte. Sökvägar och filnamn tas med bara om du markerar rutan;",
       "delen Program: winget (Microsoft) eller apt/dnf/zypper/pacman laddar ner de appar du valt och söker efter uppdateringar, när du ber om det;",
       "gruppen Exportera, bara om du ansluter ett konto: programmet talar direkt med tjänsten du väljer (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music eller din egen Jellyfin- eller Emby-server) för att läsa dina uppgifter och spara dem som CSV på din dator; med ”Importera” för Spotify även för att skriva dem till det konto du anger. Åtkomsttoken och kakor stannar krypterade på din dator, lösenord sparas inte och den personuppgiftsansvarige tar inte emot någonting. Varje tjänst behandlar begäran enligt sin egen integritetspolicy. ”Andra tjänster” använder inofficiella vägar som kan strida mot tjänstens villkor: det får du veta innan du ansluter;",
       "Fjärrstyrning och Android-app, bara om du slår på dem: telefonen styr programmet över en krypterad kanal (Noise) ihopparad med en QR-kod som bara fungerar en gång; data går från datorn till telefonen och stannar där, ingenting når den personuppgiftsansvarige. Anslutningen går via ditt hemnätverk, via Tailscale (Tailscale Inc., som behandlar enheternas IP-adresser enligt sin egen integritetspolicy) eller via ett relä som du själv driver, som bara ser IP-adresser, tider och mängden trafik. Android-appen har inget konto, ingen reklam och ingen telemetri; den använder kameran bara för att läsa QR-koden och filåtkomsten bara för funktionerna på telefonen. Varje ihopparad telefon kan återkallas från datorn;",
@@ -1107,7 +1111,7 @@
      ],
      "I <strong>Automatiskt</strong> provas de i den här ordningen. Aldrig portar öppna mot internet, aldrig UPnP. Kanalen är krypterad från ände till ände (Noise) med nycklarna utbytta via QR-koden: inte ens reläet kan läsa det som passerar. Datorn svarar bara på en stängd lista med förfrågningar: ingen terminal, inget fjärrskrivbord, inga filer utanför de delade mapparna.",
      "Från telefonen: mappar och filer (även till och från datorn, med kontrollsumman kontrollerad efter överföringen), utrymme, dubbletter, Papperskorgen med ångra, diskarnas hälsa (även USB-diskar, med smartmontools), övervakning, filkontroller, tillfälliga filer, program som låser en fil, automatiseringar (kör, slå på, stäng av), installerade program (uppdatera och avinstallera bara de som tas bort utan fönster på datorn), webbläsare, synkroniseringar och säkerhetskopior som redan skapats på datorn. Filer som tas bort från de delade mapparna hamnar i datorns Papperskorg; säkerhetskopiornas mapp ”_da_svuotare” töms inte från telefonen.",
-     "Appen kräver Android 8 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Appen kräver Android 11 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Rapportera ett problem",
     [
-     "I <strong>Information och licens</strong> (längst ner till höger) finns <strong>Kopiera information till rapporten</strong> och länken <strong>Rapportera ett problem</strong>, som öppnar projektets ärendesida på GitHub. Programmet skickar ingenting på egen hand: du kopierar texten och klistrar in den i rapporten.",
+     "Knappen <strong>Rapportera ett problem</strong> längst ner i varje avsnitt öppnar ett formulär: skriv vad som hände, läs den bifogade rapporten och tryck på <strong>Skicka</strong>. Den når bara den som utvecklar programmet. Vill du hellre rapportera offentligt finns <strong>Kopiera information till rapporten</strong> i <strong>Information och licens</strong>, att klistra in på GitHub.",
      "Den kopierade texten innehåller:",
      [
       "Master Organizer-version, system och arkitektur;",

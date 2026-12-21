@@ -351,7 +351,7 @@
   "tst_agg": "Aktualisiert am",
   "tst_lingue": "Die Einträge der Liste sind auf Italienisch und Englisch: in dieser Sprache wird der englische Text angezeigt.",
   "a_sotto": "Die Handy-App, die Master Organizer auf dem PC steuert. Sie hat eigene Versionsnummern, andere als die des Programms.",
-  "a_per": "Signierte APK, für Android 8 oder neuer.",
+  "a_per": "Signierte APK, für Android 11 oder neuer.",
   "a_req": "Die APK gibt es nur auf dieser Seite und auf GitHub: Sie ist nicht im Play Store. Wenn du die Datei öffnest, fragt Android, ob du Installationen aus unbekannten Quellen für die App erlaubst, mit der du sie öffnest (Browser oder Dateimanager): Erlaube es für diese Installation. Schalte dann in Master Organizer auf dem PC <strong>Remote</strong> ein und scanne den QR-Code mit der App.",
   "a_avv_t": "Prüfe vor der Installation die Signatur.",
   "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
@@ -361,7 +361,10 @@
    "Widgets: Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.",
    "Klicks und Makros: Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.",
    "Netzwerk: Die Geschwindigkeit wird nach deinem Ja mit dem offiziellen Programm Speedtest von Ookla gemessen; der Test mit Cloudflare bleibt.",
-   "Info: Klick auf ein Tastenkürzel: wird ausgelöst. Klick auf einen Befehl: wird kopiert, zum Einfügen ins Terminal."
+   "Info: Klick auf ein Tastenkürzel: wird ausgelöst. Klick auf einen Befehl: wird kopiert, zum Einfügen ins Terminal.",
+   "Ein Problem melden: Die Schaltfläche unten in jedem Bereich sendet der Website einen Text mit dem, was du schreibst, den Systemdaten und dem Sitzungsprotokoll. Du liest und änderst ihn vor dem Senden.",
+   "Android-App 0.2.6: leert den Cache aller Apps auf einmal oder der Apps, die du in der Liste auswählst.",
+   "Mac: Beim Analysieren der ganzen Festplatte werden Ordner wie Users nicht mehr doppelt gezählt."
   ],
   "0.24.0": [
    "Dateien wiederherstellen: sucht gelöschte Dateien auf NTFS, FAT32 und exFAT und speichert sie auf einer anderen Festplatte. Die Ausgangsfestplatte wird nur gelesen.",
@@ -586,9 +589,10 @@
    [
     "Das Programm Master Organizer",
     [
-     "Das Programm arbeitet auf deinem Computer: kein Konto, keine Telemetrie, nichts wird an den Verantwortlichen gesendet. Protokolle zum Rückgängigmachen und Einstellungen (auch dein TMDB-Schlüssel) bleiben in deinem Benutzerordner. Es verbindet sich nur in diesen Fällen mit dem Internet:",
+     "Das Programm arbeitet auf deinem Computer: kein Konto, keine Telemetrie, nichts wird an den Verantwortlichen gesendet. Die einzige Ausnahme ist „Ein Problem melden“, wenn du es benutzt. Protokolle zum Rückgängigmachen und Einstellungen (auch dein TMDB-Schlüssel) bleiben in deinem Benutzerordner. Es verbindet sich nur in diesen Fällen mit dem Internet:",
      [
       "Hinweis auf eine neue Version: bei jedem Start liest das Programm eine kleine Datei dieser Website (<code>versione.json</code>), um zu erfahren, ob eine neuere Version erschienen ist. Es sendet keine Daten und keine Kennungen: Die Website erhält nur die IP-Adresse und die Versionsnummer des Programms, wie bei jedem Besuch, zu den oben beschriebenen Bedingungen. Der Hinweis lässt sich in den Einstellungen des Programms abschalten; die neue Version wird nur heruntergeladen und installiert, wenn Sie „Ja“ antworten, von derselben Website und nur, wenn die digitale Signatur stimmt;",
+      "„Ein Problem melden“, nur wenn du auf Senden drückst: Der angezeigte Text (was du schreibst, der Kontakt, falls angegeben, System, Bauteile des Computers und Sitzungsprotokoll, ohne Pfade und Benutzername) gelangt zum Server dieser Website, wird nur vom Inhaber gelesen, um das Programm zu korrigieren, und nach 180 Tagen gelöscht. Die IP-Adresse bleibt nur wenige Minuten im Arbeitsspeicher, um Massensendungen zu stoppen, und wird nicht gespeichert. Pfade und Dateinamen sind nur enthalten, wenn du das Häkchen setzt;",
       "Bereich Programme: winget (Microsoft) oder apt/dnf/zypper/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
       "Gruppe Export, nur wenn du ein Konto verbindest: Das Programm spricht direkt mit dem Dienst, den du wählst (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music oder dein eigener Jellyfin- oder Emby-Server), um deine Daten zu lesen und sie als CSV auf deinem Computer zu speichern; mit „Importieren“ von Spotify auch, um sie in das Konto zu schreiben, das du angibst. Zugriffstoken und Cookies bleiben verschlüsselt auf deinem Computer, Passwörter werden nicht gespeichert, und der Verantwortliche erhält nichts. Jeder Dienst verarbeitet die Anfrage nach seiner eigenen Datenschutzerklärung. „Andere Dienste“ nutzt inoffizielle Wege, die gegen die Nutzungsbedingungen des Dienstes verstoßen können: Das Programm sagt es dir vor dem Verbinden;",
       "Remote und Android-App, nur wenn du sie einschaltest: Das Handy steuert das Programm über einen verschlüsselten Kanal (Noise), gekoppelt per QR-Code, der nur einmal gilt; die Daten gehen vom PC zum Handy und bleiben dort, beim Verantwortlichen kommt nichts an. Die Verbindung läuft über dein Heimnetz, über Tailscale (Tailscale Inc., die die IP-Adressen der Geräte nach ihrer eigenen Datenschutzerklärung verarbeitet) oder über ein Relay, das du selbst betreibst und das nur IP-Adressen, Uhrzeiten und Datenmenge sieht. Die Android-App hat kein Konto, keine Werbung und keine Telemetrie; sie nutzt die Kamera nur zum Lesen des QR-Codes und den Dateizugriff nur für die Funktionen auf dem Handy. Jedes gekoppelte Handy kann am PC widerrufen werden;",
@@ -1107,7 +1111,7 @@
      ],
      "Bei <strong>Automatisch</strong> werden sie in dieser Reihenfolge versucht. Nie offene Ports ins Internet, nie UPnP. Der Kanal ist Ende-zu-Ende verschlüsselt (Noise), mit den Schlüsseln, die über den QR-Code ausgetauscht werden: Nicht einmal das Relay kann lesen, was durchgeht. Der PC beantwortet nur eine geschlossene Liste von Anfragen: kein Terminal, kein Remote-Desktop, keine Dateien außerhalb der geteilten Ordner.",
      "Vom Handy aus: Ordner und Dateien (auch zum und vom PC, mit Prüfsummen-Kontrolle am Ende der Übertragung), Platz, Duplikate, Papierkorb mit Rückgängig, Zustand der Laufwerke (auch USB-Laufwerke, mit smartmontools), Monitor, Dateiprüfungen, temporäre Dateien, Programme, die eine Datei sperren, Automatisierungen (ausführen, einschalten, ausschalten), installierte Programme (aktualisieren und deinstallieren nur die, die sich ohne Fenster auf dem PC entfernen lassen), Browser, Synchronisierungen und Backups, die schon auf dem PC angelegt sind. Aus den geteilten Ordnern entfernte Dateien kommen in den Papierkorb des PCs; der Ordner „_da_svuotare“ der Backups wird nicht vom Handy aus geleert.",
-     "Die App braucht Android 8 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Die App braucht Android 11 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Ein Problem melden",
     [
-     "In <strong>Info und Lizenz</strong> (unten rechts) gibt es <strong>Informationen für die Meldung kopieren</strong> und den Link <strong>Ein Problem melden</strong>, der die Problemseite des Projekts auf GitHub öffnet. Das Programm sendet nichts von selbst: Du kopierst den Text und fügst ihn in die Meldung ein.",
+     "Die Schaltfläche <strong>Ein Problem melden</strong> unten in jedem Bereich öffnet ein Formular: Schreib, was passiert ist, lies den angehängten Bericht und drück auf <strong>Senden</strong>. Er erreicht nur, wer das Programm entwickelt. Wenn du lieber öffentlich meldest, findest du unter <strong>Info und Lizenz</strong> die Schaltfläche <strong>Informationen für die Meldung kopieren</strong> zum Einfügen auf GitHub.",
      "Der kopierte Text enthält:",
      [
       "Version von Master Organizer, System und Architektur;",

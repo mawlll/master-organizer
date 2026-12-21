@@ -419,6 +419,21 @@
      "s": "d",
      "it": "Clic e macro su macOS: scritti, da provare su un Mac vero",
      "en": "Clicks and macros on macOS: written, to be tried on a real Mac"
+    },
+    {
+     "s": "p",
+     "it": "Disco su un Mac vero: Users e Applications erano contate due volte (1,3 TB su un SSD da 1 TB); corretto, da riprovare",
+     "en": "Disk on a real Mac: Users and Applications were counted twice (1.3 TB on a 1 TB SSD); fixed, to be tried again"
+    },
+    {
+     "s": "p",
+     "it": "Segnala un problema: modulo guardato su Windows 11 e servizio provato con richieste vere; da provare un invio dal programma al sito",
+     "en": "Report a problem: form looked at on Windows 11 and service tried with real requests; a report from the program to the website still to be tried"
+    },
+    {
+     "s": "f",
+     "it": "Rilanciando il programma già aperto si riapre la stessa finestra, anche se era ridotta a icona o con «Apri con Organizer» su una cartella (Windows 11)",
+     "en": "Starting the program again while it is open brings back the same window, even if minimised or with “Open with Organizer” on a folder (Windows 11)"
     }
    ]
   },
@@ -558,6 +573,11 @@
      "s": "p",
      "it": "App Android: «Controlla versione» a mano e scelta dell'aspetto, scritte; prova su un telefono vero non registrata",
      "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
+    },
+    {
+     "s": "d",
+     "it": "App Android: «Svuota cache» di tutte le app e di quelle scelte, scritta; da provare su un telefono vero",
+     "en": "Android app: “Clear cache” for all apps and for the chosen ones, written; to be tried on a real phone"
     }
    ]
   }

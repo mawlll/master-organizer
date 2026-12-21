@@ -351,7 +351,7 @@
   "tst_agg": "Atualizado em",
   "tst_lingue": "Os itens da lista estão em italiano e em inglês: neste idioma lê-se o inglês.",
   "a_sotto": "A aplicação para telemóvel que controla o Master Organizer no PC. Tem os seus próprios números de versão, diferentes dos do programa.",
-  "a_per": "APK assinado, para Android 8 ou posterior.",
+  "a_per": "APK assinado, para Android 11 ou posterior.",
   "a_req": "O APK só se transfere deste site e do GitHub: não está na Play Store. Ao abrir o ficheiro, o Android pede-lhe que permita instalações de fontes desconhecidas para a aplicação com que o abre (o navegador ou o gestor de ficheiros): permita-o para esta instalação. Depois, no Master Organizer no PC, ligue <strong>Remoto</strong> e leia o código QR com a aplicação.",
   "a_avv_t": "Antes de instalar, verifique a assinatura.",
   "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
@@ -361,7 +361,10 @@
    "Widgets: Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser.",
    "Cliques e macros: Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela.",
    "Rede: a velocidade mede-se com o programa oficial Speedtest da Ookla, depois do seu Sim; o teste com a Cloudflare continua disponível.",
-   "Acerca: Clique num atalho: é ativado. Clique num comando: é copiado, para colar no terminal."
+   "Acerca: Clique num atalho: é ativado. Clique num comando: é copiado, para colar no terminal.",
+   "Comunicar um problema: o botão em baixo, em cada secção, envia ao site um texto com o que escreve, os dados do sistema e o registo da sessão. Lê-o e altera-o antes de enviar.",
+   "App Android 0.2.6: limpa a cache de todas as apps de uma vez, ou das que escolher na lista.",
+   "Mac: ao analisar o disco inteiro, pastas como Users já não são contadas duas vezes."
   ],
   "0.24.0": [
    "Recuperar ficheiros: procura ficheiros apagados em NTFS, FAT32 e exFAT e guarda-os noutro disco. O disco de origem é apenas lido.",
@@ -586,9 +589,10 @@
    [
     "O programa Master Organizer",
     [
-     "O programa funciona no seu computador: sem conta, sem telemetria, nada é enviado ao responsável. Os registos para anular e as definições (incluindo a sua chave do TMDB) ficam na sua pasta de utilizador. Só se liga à internet nestes casos:",
+     "O programa funciona no seu computador: sem conta, sem telemetria, nada é enviado ao responsável. A única exceção é «Comunicar um problema», quando o usa. Os registos para anular e as definições (incluindo a sua chave do TMDB) ficam na sua pasta de utilizador. Só se liga à internet nestes casos:",
      [
       "aviso de versão nova: a cada arranque o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
+      "«Comunicar um problema», só quando prime Enviar: o texto à sua frente (o que escreve, o contacto se o deixar, sistema, componentes do computador e registo da sessão, sem caminhos nem nome de utilizador) chega ao servidor deste site, é lido só pelo titular para corrigir o programa e é apagado após 180 dias. O endereço IP fica em memória alguns minutos apenas para travar envios em rajada e não é guardado. Os caminhos e nomes de ficheiros só são incluídos se marcar a caixa;",
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
       "grupo Exportar, só se ligar uma conta: o programa fala diretamente com o serviço que escolher (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou o seu servidor Jellyfin ou Emby) para ler os seus dados e guardá-los em CSV no seu computador; com «Importar» do Spotify, também para os escrever na conta que indicar. Os tokens de acesso e os cookies ficam cifrados no seu computador, as palavras-passe não são guardadas e o responsável pelo tratamento não recebe nada. Cada serviço trata o pedido segundo a sua própria política de privacidade. «Outros serviços» usa vias não oficiais, que podem ser contrárias às condições do serviço: o programa avisa antes de ligar;",
       "Remoto e aplicação Android, só se os ativar: o telemóvel controla o programa por um canal cifrado (Noise) emparelhado com um código QR que vale uma única vez; os dados vão do PC para o telemóvel e ficam lá, nada chega ao responsável. A ligação passa pela sua rede de casa, pelo Tailscale (Tailscale Inc., que trata os endereços IP dos dispositivos segundo a sua própria política de privacidade) ou por um retransmissor alojado por si, que só vê endereços IP, horas e quantidade de tráfego. A aplicação Android não tem conta, publicidade nem telemetria; usa a câmara só para ler o código QR e o acesso aos ficheiros só para as funções no telemóvel. Cada telemóvel emparelhado pode ser revogado a partir do PC;",
@@ -1107,7 +1111,7 @@
      ],
      "Em <strong>Automático</strong> são tentadas por esta ordem. Nunca portas abertas para a internet, nunca UPnP. O canal é cifrado ponta a ponta (Noise) com as chaves trocadas através do código QR: nem o retransmissor consegue ler o que passa. O PC só responde a uma lista fechada de pedidos: nada de terminal, nada de ambiente de trabalho remoto, nada de ficheiros fora das pastas partilhadas.",
      "A partir do telemóvel: pastas e ficheiros (também para e a partir do PC, com a impressão digital verificada no fim da transferência), espaço, duplicados, Reciclagem com anular, saúde dos discos (também discos USB, com smartmontools), monitor, verificação de ficheiros, ficheiros temporários, programas que bloqueiam um ficheiro, automatizações (executar, ligar, desligar), programas instalados (atualizar e desinstalar só os que se removem sem janelas no PC), navegadores, sincronizações e cópias de segurança já criadas no PC. Os ficheiros removidos das pastas partilhadas vão para a Reciclagem do PC; a pasta «_da_svuotare» das cópias de segurança não se esvazia a partir do telemóvel.",
-     "A aplicação precisa do Android 8 ou posterior. É um APK assinado transferido deste site (página de transferência, com a impressão digital do certificado) ou do GitHub; não está na Play Store. Tem os seus próprios números de versão. Na linha de comandos do PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "A aplicação precisa do Android 11 ou posterior. É um APK assinado transferido deste site (página de transferência, com a impressão digital do certificado) ou do GitHub; não está na Play Store. Tem os seus próprios números de versão. Na linha de comandos do PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Comunicar um problema",
     [
-     "Em <strong>Informações e licença</strong> (em baixo à direita) há <strong>Copiar informações para o relatório</strong> e a ligação <strong>Comunicar um problema</strong>, que abre a página de problemas do projeto no GitHub. O programa não envia nada sozinho: copia o texto e cola-o no relatório.",
+     "O botão <strong>Comunicar um problema</strong>, em baixo em cada secção, abre um formulário: escreva o que aconteceu, leia o relatório anexado e prima <strong>Enviar</strong>. Chega só a quem desenvolve o programa. Se preferir um relatório público, em <strong>Informações e licença</strong> há <strong>Copiar informações para o relatório</strong>, para colar no GitHub.",
      "O texto copiado contém:",
      [
       "versão do Master Organizer, sistema e arquitetura;",

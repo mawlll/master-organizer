@@ -351,7 +351,7 @@
   "tst_agg": "Actualizat la",
   "tst_lingue": "Elementele listei sunt în italiană și engleză: în această limbă se citește engleza.",
   "a_sotto": "Aplicația de telefon care controlează Master Organizer de pe PC. Are propriile numere de versiune, diferite de cele ale programului.",
-  "a_per": "APK semnat, pentru Android 8 sau mai nou.",
+  "a_per": "APK semnat, pentru Android 11 sau mai nou.",
   "a_req": "APK-ul se descarcă doar de pe acest site și de pe GitHub: nu este în Play Store. Când deschizi fișierul, Android îți cere să permiți instalarea din surse necunoscute pentru aplicația cu care îl deschizi (browserul sau managerul de fișiere): permite-o pentru această instalare. Apoi, în Master Organizer pe PC, pornește <strong>La distanță</strong> și scanează codul QR cu aplicația.",
   "a_avv_t": "Înainte de instalare, verifică semnătura.",
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
@@ -361,7 +361,10 @@
    "Widgeturi: Widgeturi mici și transparente pe desktop: rețea, procesor, memorie, placă video și discuri, în culorile dorite.",
    "Clicuri și macrocomenzi: Clicuri automate la intervale și macrocomenzi de mouse și tastatură de înregistrat și repetat. F8 (Mac: Esc) oprește totul, din orice fereastră.",
    "Rețea: viteza se măsoară cu programul oficial Speedtest de la Ookla, după acordul tău; testul cu Cloudflare rămâne.",
-   "Despre: Clic pe o scurtătură: se activează. Clic pe o comandă: se copiază, pentru a o lipi în terminal."
+   "Despre: Clic pe o scurtătură: se activează. Clic pe o comandă: se copiază, pentru a o lipi în terminal.",
+   "Raportează o problemă: butonul de jos, din fiecare secțiune, trimite site-ului un text cu ce scrii, datele sistemului și jurnalul sesiunii. Îl citești și îl modifici înainte de trimitere.",
+   "Aplicația Android 0.2.6: golește memoria cache a tuturor aplicațiilor deodată sau doar a celor alese din listă.",
+   "Mac: la analiza întregului disc, dosarele precum Users nu mai sunt numărate de două ori."
   ],
   "0.24.0": [
    "Recuperare fișiere: caută fișierele șterse pe NTFS, FAT32 și exFAT și le salvează pe alt disc. Discul de pornire se citește doar.",
@@ -586,9 +589,10 @@
    [
     "Programul Master Organizer",
     [
-     "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
+     "Programul lucrează pe calculatorul tău: fără cont, fără telemetrie, nimic nu este trimis operatorului. Singura excepție este „Raportează o problemă”, când îl folosești. Jurnalele de anulare și setările (inclusiv cheia ta TMDB) rămân în dosarul tău de utilizator. Se conectează la internet doar în aceste cazuri:",
      [
       "notificarea unei versiuni noi: la fiecare pornire programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
+      "„Raportează o problemă”, doar când apeși Trimite: textul din fața ta (ce scrii, contactul dacă îl lași, sistemul, componentele computerului și jurnalul sesiunii, fără căi și nume de utilizator) ajunge la serverul acestui site, este citit doar de titular pentru a corecta programul și se șterge după 180 de zile. Adresa IP rămâne în memorie câteva minute doar pentru a opri trimiterile în rafală și nu este salvată. Căile și numele fișierelor sunt incluse doar dacă bifezi caseta;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
       "grupul Export, doar dacă conectezi un cont: programul comunică direct cu serviciul pe care îl alegi (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music sau serverul tău Jellyfin ori Emby) pentru a-ți citi datele și a le salva în CSV pe computerul tău; cu „Importă” de la Spotify, și pentru a le scrie în contul pe care îl indici. Tokenurile de acces și cookie-urile rămân criptate pe computerul tău, parolele nu se salvează, iar operatorul nu primește nimic. Fiecare serviciu prelucrează cererea conform propriei politici de confidențialitate. „Alte servicii” folosește căi neoficiale, care pot încălca condițiile serviciului: programul îți spune asta înainte de conectare;",
       "La distanță și aplicația Android, doar dacă le pornești: telefonul controlează programul pe un canal criptat (Noise) asociat cu un cod QR valabil o singură dată; datele merg de pe PC pe telefon și rămân acolo, la operator nu ajunge nimic. Conexiunea trece prin rețeaua ta de acasă, prin Tailscale (Tailscale Inc., care prelucrează adresele IP ale dispozitivelor conform propriei politici de confidențialitate) sau printr-un releu găzduit chiar de tine, care vede doar adrese IP, ore și cantitatea de trafic. Aplicația Android nu are cont, reclame sau telemetrie; folosește camera doar pentru a citi codul QR și accesul la fișiere doar pentru funcțiile de pe telefon. Orice telefon asociat poate fi revocat de pe PC;",
@@ -1107,7 +1111,7 @@
      ],
      "În modul <strong>Automat</strong> sunt încercate în această ordine. Niciodată porturi deschise spre internet, niciodată UPnP. Canalul este criptat de la un capăt la altul (Noise), cu cheile schimbate prin codul QR: nici măcar releul nu poate citi ce trece. PC-ul răspunde doar la o listă închisă de cereri: niciun terminal, niciun desktop la distanță, niciun fișier din afara dosarelor partajate.",
      "De pe telefon: dosare și fișiere (și spre și dinspre PC, cu suma de control verificată la sfârșitul transferului), spațiu, duplicate, Coș de reciclare cu anulare, sănătatea discurilor (și a discurilor USB, cu smartmontools), monitor, verificări de fișiere, fișiere temporare, programe care blochează un fișier, automatizări (rulare, pornire, oprire), programe instalate (actualizare și dezinstalare doar pentru cele care se elimină fără ferestre pe PC), browsere, sincronizări și backupuri deja create pe PC. Fișierele eliminate din dosarele partajate ajung în Coșul de reciclare al PC-ului; dosarul „_da_svuotare” al backupurilor nu se golește de pe telefon.",
-     "Aplicația are nevoie de Android 8 sau mai nou. Este un APK semnat, descărcat de pe acest site (pagina de descărcare, cu amprenta certificatului) sau de pe GitHub; nu este în Play Store. Are propriile numere de versiune. Din linia de comandă a PC-ului: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Aplicația are nevoie de Android 11 sau mai nou. Este un APK semnat, descărcat de pe acest site (pagina de descărcare, cu amprenta certificatului) sau de pe GitHub; nu este în Play Store. Are propriile numere de versiune. Din linia de comandă a PC-ului: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Raportează o problemă",
     [
-     "În <strong>Informații și licență</strong> (dreapta jos) sunt <strong>Copiază informațiile pentru raportare</strong> și legătura <strong>Raportează o problemă</strong>, care deschide pagina de probleme a proiectului pe GitHub. Programul nu trimite nimic singur: copiezi textul și îl lipești în raport.",
+     "Butonul <strong>Raportează o problemă</strong>, jos în fiecare secțiune, deschide un formular: scrie ce s-a întâmplat, citește raportul atașat și apasă <strong>Trimite</strong>. Ajunge doar la cine dezvoltă programul. Dacă preferi un raport public, în <strong>Informații și licență</strong> există <strong>Copiază informațiile pentru raportare</strong>, de lipit pe GitHub.",
      "Textul copiat conține:",
      [
       "versiunea Master Organizer, sistemul și arhitectura;",

@@ -15,7 +15,8 @@ android {
 
     defaultConfig {
         applicationId = "space.multiutility.organizer"
-        minSdk = 26
+        // l'accesso ai file e la cache di tutte le app esistono da Android 11
+        minSdk = 30
         targetSdk = 35
         versionCode = codice
         versionName = versione

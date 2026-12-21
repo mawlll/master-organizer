@@ -29,6 +29,8 @@ aggiorna() {
         fuori=0
         [ -s "$github" ] && fuori=$(cat "$github")
         echo $((qui + fuori)) > /tmp/conto.nuovo && mv /tmp/conto.nuovo /tmp/conto.txt
+        # una richiesta vuota al minuto: nginx dimentica gli indirizzi di chi ha mandato una segnalazione
+        wget -q -T 5 -O /dev/null --post-data x http://127.0.0.1:8080/segnala 2>/dev/null
         giro=$((giro + 1))
         sleep 60
     done

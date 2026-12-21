@@ -741,7 +741,7 @@ fn dimensione(p: &Path) -> Result<u64, Lettura> {
 fn stesso_file_montato(a: &Path, b: &Path) -> bool {
     use std::os::unix::fs::MetadataExt;
     matches!((fs::metadata(a), fs::metadata(b)),
-        (Ok(a), Ok(b)) if a.dev() == b.dev() && a.ino() == b.ino() && a.nlink() == 1)
+        (Ok(a), Ok(b)) if a.dev() == b.dev() && a.ino() == b.ino() && (a.nlink() == 1 || a.is_dir()))
 }
 
 #[cfg(not(unix))]
@@ -760,6 +760,9 @@ fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<S
     if !p.exists() {
         return Ok(Some(tf("non c'è più: {0}", &[&p.display()])));
     }
+    if stesso_file_montato(p, &g.tieni) {
+        return Ok(Some(tf("è lo stesso file di quello da tenere: {0}", &[&p.display()])));
+    }
     let esito = (|| -> Result<Option<String>, Lettura> {
         let cambiato = |p: &Path| -> Result<bool, Lettura> { Ok(Some(dimensione(p)?) != g.dimensioni.get(p).copied()) };
         Ok(match g.modo {
@@ -771,9 +774,7 @@ fn ancora_doppio(g: &Gruppo, p: &Path, ferma: Option<&Ferma>) -> Result<Option<S
                 }
             }
             Modo::Contenuto | Modo::Confronto => {
-                if stesso_file_montato(p, &g.tieni) {
-                    Some(tf("è lo stesso file di quello da tenere: {0}", &[&p.display()]))
-                } else if dimensione(p)? != dimensione(&g.tieni)? || !stessa_impronta(p, &g.tieni, ferma)? {
+                if dimensione(p)? != dimensione(&g.tieni)? || !stessa_impronta(p, &g.tieni, ferma)? {
                     Some(tf("contenuto cambiato dopo l'anteprima: {0}", &[&p.display()]))
                 } else {
                     None

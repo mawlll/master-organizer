@@ -143,6 +143,8 @@ pub struct App {
     guasti: Vec<Option<String>>,
     primo_passaggio: bool,
     informazioni: bool,
+    /// «Segnala un problema», quando e' aperto
+    pub segnala: Option<crate::segnalazione::Modulo>,
     /// Prove vere: schermata da salvare (`ORGANIZER_SCHERMATA`), dopo qualche passaggio.
     schermata: Option<(PathBuf, u32)>,
     /// «Dimentica i valori ricordati»: la chiusura non li riscrive.
@@ -234,6 +236,7 @@ impl App {
             guasti,
             primo_passaggio: true,
             informazioni: false,
+            segnala: None,
             schermata: None,
             dimenticati: false,
             nuova: None,
@@ -407,6 +410,7 @@ impl App {
         }
         self.corrente = indice;
         self.menu.corrente = Some(indice);
+        crate::diario::annota(&format!("section: {}", self.schede.get(indice).map_or("", |s| s.titolo())));
         if let Some(g) = self.guasti.get_mut(indice) {
             *g = None; // riscelta: si riprova a disegnarla
         }
@@ -525,6 +529,7 @@ impl App {
         if let Err(e) = admin::imposta_sempre_admin(&exe) {
             return self.finestra.mostra_errore(&titolo, e);
         }
+        self.cedi_il_posto();
         if let Err(e) = admin::avvia_come_admin(&exe) {
             // Windows ha negato il permesso o la copia non e' partita: niente avvio sempre come amministratore
             let _ = admin::togli_sempre_admin(&exe);
@@ -549,6 +554,7 @@ impl App {
         if let Err(e) = admin::togli_sempre_admin(&exe) {
             return self.finestra.mostra_errore(&titolo, e);
         }
+        self.cedi_il_posto();
         if let Err(e) = admin::avvia_senza_admin(&exe) {
             return self.finestra.mostra_errore(&titolo, e);
         }
@@ -868,7 +874,7 @@ impl App {
     pub fn giro_widget(&mut self, ctx: &egui::Context) {
         // il blocco puo' essere di un'altra finestra aperta prima: allora ci pensa lei, e quando se
         // ne va lo prende questa
-        if self.presente.is_none() && impostazioni_vere() {
+        if self.presente.is_none() && impostazioni_vere() && !self.esci_davvero {
             self.presente = crate::widget::programma_presente();
         }
         if self.presente.is_none() {
@@ -882,7 +888,20 @@ impl App {
             }
             self.mostra_finestra(ctx);
         }
+        // rilanciato mentre e' gia' aperto: si fa avanti questa finestra, non se ne apre un'altra
+        if let Some(cartella) = crate::widget::prendi_apri() {
+            if let Some(c) = cartella {
+                self.usa_cartella(&c);
+            }
+            self.mostra_finestra(ctx);
+        }
         ctx.request_repaint_after(std::time::Duration::from_secs(1));
+    }
+
+    /// Prima di far partire la copia che prende il posto di questa: il suo posto e' libero.
+    fn cedi_il_posto(&mut self) {
+        self.presente = None;
+        crate::diario::chiudi();
     }
 
     /// Lavoro finito con una scelta «alla fine»: il suono subito, il resto dopo il tempo per ripensarci.
@@ -968,6 +987,11 @@ impl App {
         self.ricerca_rapida(&ctx);
         self.dialogo(&ctx);
         self.finestra_informazioni(&ctx);
+        if let Some(mut m) = self.segnala.take()
+            && !m.disegna(&ctx, &mut self.finestra)
+        {
+            self.segnala = Some(m);
+        }
         self.forse_schermata(&ctx);
     }
 
@@ -1059,15 +1083,20 @@ impl App {
         }
         let Some(percorso) = lasciati.first().map(|f| f.path().to_path_buf()) else { return };
         let cartella = if percorso.is_dir() { percorso } else { percorso.parent().map(Path::to_path_buf).unwrap_or(percorso) };
+        self.usa_cartella(&cartella);
+    }
+
+    /// La cartella va nella sezione aperta; dalla Home va in tutte, e si apre il primo strumento.
+    fn usa_cartella(&mut self, cartella: &Path) {
         if self.scheda_corrente().map(|s| s.sezione()) == Some("Home") {
             for s in &mut self.schede {
-                s.apri_cartella(&cartella);
+                s.apri_cartella(cartella);
             }
             if let Some(primo) = self.menu.chiavi().get(1).copied() {
                 self.scegli(primo);
             }
         } else if let Some(s) = self.schede.get_mut(self.corrente) {
-            s.apri_cartella(&cartella);
+            s.apri_cartella(cartella);
         }
         self.finestra.stato(tf("Cartella scelta: {0}", &[&cartella.display()]));
     }
@@ -1084,6 +1113,7 @@ impl App {
             let finestra = &mut self.finestra;
             if let Err(panico) = catch_unwind(AssertUnwindSafe(|| s.tic(finestra))) {
                 let testo = testo_panico(panico.as_ref());
+                crate::diario::annota(&format!("broken section: {}: {testo}", s.titolo()));
                 eprintln!("Master Organizer: la sezione «{}» si e' rotta: {testo}", s.titolo());
                 if let Some(g) = self.guasti.get_mut(i) {
                     *g = Some(testo);
@@ -1138,6 +1168,9 @@ impl App {
                 }
                 if ui.add(Pulsante::new(t("Informazioni e licenza"), p)).clicked() {
                     self.informazioni = true;
+                }
+                if ui.add(Pulsante::new(t("Segnala un problema"), p)).clicked() {
+                    self.apri_segnalazione();
                 }
                 if let Some(r) = &self.nuova {
                     let scritta = tf("Versione {0} disponibile", &[&r.versione]);
@@ -1225,6 +1258,7 @@ impl App {
             }));
             if let Err(panico) = esito {
                 let testo = testo_panico(panico.as_ref());
+                crate::diario::annota(&format!("broken section: {titolo}: {testo}"));
                 eprintln!("Master Organizer: la sezione «{titolo}» si e' rotta: {testo}");
                 if let Some(g) = self.guasti.get_mut(i) {
                     *g = Some(testo);
@@ -1330,12 +1364,23 @@ impl App {
         }
     }
 
+    /// Le sezioni che si sono rotte disegnandosi, col messaggio.
+    fn errori(&self) -> Vec<(String, String)> {
+        let rotte = self.schede.iter().zip(&self.guasti);
+        rotte.filter_map(|(s, g)| g.as_ref().map(|m| (s.titolo().to_string(), m.clone()))).collect()
+    }
+
+    fn apri_segnalazione(&mut self) {
+        let sezione = self.schede.get(self.corrente).map_or("", |s| s.titolo());
+        self.segnala = Some(crate::segnalazione::Modulo::nuovo(sezione, self.errori(), &self.finestra));
+    }
+
     fn finestra_informazioni(&mut self, ctx: &egui::Context) {
         if !self.informazioni {
             return;
         }
         let p = self.finestra.palette();
-        let (mut chiudi, mut copia) = (false, false);
+        let (mut chiudi, mut copia, mut segnala) = (false, false, false);
         let modale = egui::Modal::new(Id::unique("organizer.informazioni")).show(ctx, |ui| {
             ui.set_max_width(620.0);
             ui.label(RichText::new(format!("Master Organizer {VERSIONE}")).font(egui::FontId::new(15.0, caratteri::forte())));
@@ -1365,21 +1410,21 @@ impl App {
                 if ui.add(Pulsante::new(t("Copia informazioni per la segnalazione"), p)).clicked() {
                     copia = true;
                 }
-                ui.hyperlink_to(t("Segnala un problema"), crate::segnalazione::SEGNALAZIONI);
+                if ui.link(t("Segnala un problema")).clicked() {
+                    chiudi = true;
+                    segnala = true;
+                }
             });
         });
         if copia {
-            let errori: Vec<(String, String)> = self
-                .schede
-                .iter()
-                .zip(&self.guasti)
-                .filter_map(|(s, g)| g.as_ref().map(|m| (s.titolo().to_string(), m.clone())))
-                .collect();
-            ctx.copy_text(crate::segnalazione::rapporto(self.finestra.tema(), &errori));
+            ctx.copy_text(crate::segnalazione::rapporto(self.finestra.tema(), &self.errori()));
             self.finestra.stato(t("Informazioni copiate: incollale nella segnalazione su GitHub."));
         }
         if chiudi || modale.should_close() {
             self.informazioni = false;
+        }
+        if segnala {
+            self.apri_segnalazione();
         }
     }
 
@@ -1461,6 +1506,7 @@ impl eframe::App for App {
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.chiudi();
+        crate::diario::chiudi();
     }
 }
 

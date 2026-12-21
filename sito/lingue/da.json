@@ -351,7 +351,7 @@
   "tst_agg": "Opdateret",
   "tst_lingue": "Punkterne på listen er på italiensk og engelsk: på dette sprog læses den engelske tekst.",
   "a_sotto": "Telefonappen, der styrer Master Organizer på pc'en. Den har sine egne versionsnumre, forskellige fra programmets.",
-  "a_per": "Signeret APK, til Android 8 eller nyere.",
+  "a_per": "Signeret APK, til Android 11 eller nyere.",
   "a_req": "APK'en hentes kun fra dette websted og fra GitHub: den findes ikke i Play Store. Når du åbner filen, beder Android dig tillade installation fra ukendte kilder for den app, du åbner den med (browseren eller filhåndteringen): tillad det til denne installation. Slå derefter <strong>Fjern</strong> til i Master Organizer på pc'en, og scan QR-koden med appen.",
   "a_avv_t": "Tjek signaturen, før du installerer.",
   "a_avv": "SHA-256-fingeraftrykket af certifikatet, som APK'en er signeret med, er <code class=\"impronta\">{c}</code>. Med Android-værktøjerne: <code>apksigner verify --print-certs {f}</code>. Opdateringer af appen har altid samme certifikat: Android nægter at installere en APK signeret af en anden oven på den."
@@ -361,7 +361,10 @@
    "Widgets: Små gennemsigtige widgets på skrivebordet: netværk, processor, hukommelse, grafikkort og diske, i dine farver.",
    "Klik og makroer: Automatiske klik med mellemrum og muse- og tastaturmakroer, du kan optage og gentage. F8 (Mac: Esc) stopper alt fra ethvert vindue.",
    "Netværk: hastigheden måles med Ooklas officielle program Speedtest, efter dit Ja; testen med Cloudflare er der stadig.",
-   "Om programmet: Klik på en genvej: den udføres. Klik på en kommando: den kopieres, så den kan indsættes i terminalen."
+   "Om programmet: Klik på en genvej: den udføres. Klik på en kommando: den kopieres, så den kan indsættes i terminalen.",
+   "Rapportér et problem: knappen nederst i hver sektion sender webstedet en tekst med det, du skriver, systemoplysningerne og sessionens log. Du læser og ændrer den, før du sender.",
+   "Android-app 0.2.6: rydder cachen for alle apps på én gang eller for dem, du vælger på listen.",
+   "Mac: ved analyse af hele disken tælles mapper som Users ikke længere to gange."
   ],
   "0.24.0": [
    "Gendan filer: finder slettede filer på NTFS, FAT32 og exFAT og gemmer dem på en anden disk. Startdisken læses kun.",
@@ -586,9 +589,10 @@
    [
     "Programmet Master Organizer",
     [
-     "Programmet fungerer på din computer: ingen konto, ingen telemetri, intet sendes til den dataansvarlige. Fortryd-logs og indstillinger (herunder din TMDB-nøgle) bliver i din brugermappe. Det forbinder kun til internettet i disse tilfælde:",
+     "Programmet fungerer på din computer: ingen konto, ingen telemetri, intet sendes til den dataansvarlige. Den eneste undtagelse er »Rapportér et problem«, når du bruger det. Fortryd-logs og indstillinger (herunder din TMDB-nøgle) bliver i din brugermappe. Det forbinder kun til internettet i disse tilfælde:",
      [
       "besked om ny version: ved hver start læser programmet en lille fil fra dette websted (<code>versione.json</code>) for at finde ud af, om der er en nyere version. Det sender ingen data og ingen identifikatorer: webstedet modtager kun IP-adressen og programmets versionsnummer, som ved ethvert besøg, på de vilkår, der er skrevet ovenfor. Det kan slås fra i programmets Indstillinger; det downloader og installerer kun den nye version, hvis du svarer »Ja«, fra samme websted, og kun hvis den digitale signatur stemmer;",
+      "»Rapportér et problem«, kun når du trykker på Send: teksten foran dig (det, du skriver, kontakten, hvis du angiver en, system, computerens dele og sessionens log, uden stier og brugernavn) når dette websteds server, læses kun af ejeren for at rette programmet og slettes efter 180 dage. IP-adressen bliver i hukommelsen i nogle minutter, kun for at stoppe masseafsendelser, og gemmes ikke. Stier og filnavne medtages kun, hvis du sætter fluebenet;",
       "afsnittet Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman downloader de programmer, du har valgt, og søger efter opdateringer, når du beder om det;",
       "gruppen Eksport, kun hvis du tilknytter en konto: programmet taler direkte med den tjeneste, du vælger (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music eller din egen Jellyfin- eller Emby-server), for at læse dine data og gemme dem som CSV på din computer; med »Importér« for Spotify også for at skrive dem til den konto, du angiver. Adgangstokens og cookies forbliver krypteret på din computer, adgangskoder gemmes ikke, og den dataansvarlige modtager intet. Hver tjeneste behandler forespørgslen efter sin egen privatlivspolitik. »Andre tjenester« bruger uofficielle veje, som kan være i strid med tjenestens vilkår: det får du at vide, før du tilknytter;",
       "Fjernstyring og Android-app, kun hvis du slår dem til: telefonen styrer programmet over en krypteret kanal (Noise) parret med en QR-kode, der kun virker én gang; data går fra pc'en til telefonen og bliver der, intet når den dataansvarlige. Forbindelsen går via dit hjemmenetværk, via Tailscale (Tailscale Inc., som behandler enhedernes IP-adresser efter sin egen privatlivspolitik) eller via et relay, du selv hoster, som kun ser IP-adresser, tidspunkter og mængden af trafik. Android-appen har ingen konto, ingen reklamer og ingen telemetri; den bruger kun kameraet til at læse QR-koden og kun filadgangen til funktionerne på telefonen. Hver parret telefon kan tilbagekaldes fra pc'en;",
@@ -1107,7 +1111,7 @@
      ],
      "I <strong>Automatisk</strong> prøves de i denne rækkefølge. Aldrig porte åbne mod internettet, aldrig UPnP. Kanalen er krypteret fra ende til ende (Noise) med nøglerne udvekslet via QR-koden: ikke engang relayet kan læse, hvad der sendes. Pc'en svarer kun på en lukket liste af forespørgsler: ingen terminal, intet fjernskrivebord, ingen filer uden for de delte mapper.",
      "Fra telefonen: mapper og filer (også til og fra pc'en, med kontrolsummen tjekket efter overførslen), plads, dubletter, Papirkurv med fortryd, diskenes tilstand (også USB-diske, med smartmontools), overvågning, filkontrol, midlertidige filer, programmer der låser en fil, automatiseringer (kør, slå til, slå fra), installerede programmer (opdatér og afinstallér kun dem, der fjernes uden vinduer på pc'en), browsere, synkroniseringer og backup, der allerede er oprettet på pc'en. Filer, der fjernes fra de delte mapper, havner i pc'ens Papirkurv; backuppernes mappe „_da_svuotare” tømmes ikke fra telefonen.",
-     "Appen kræver Android 8 eller nyere. Det er en signeret APK, der hentes fra dette websted (downloadsiden, med certifikatets fingeraftryk) eller fra GitHub; den findes ikke i Play Store. Den har sine egne versionsnumre. Fra pc'ens kommandolinje: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Appen kræver Android 11 eller nyere. Det er en signeret APK, der hentes fra dette websted (downloadsiden, med certifikatets fingeraftryk) eller fra GitHub; den findes ikke i Play Store. Den har sine egne versionsnumre. Fra pc'ens kommandolinje: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Rapportér et problem",
     [
-     "I <strong>Oplysninger og licens</strong> (nederst til højre) er der <strong>Kopiér oplysninger til rapporten</strong> og linket <strong>Rapportér et problem</strong>, som åbner projektets side for fejlrapporter på GitHub. Programmet sender ikke noget af sig selv: du kopierer teksten og indsætter den i rapporten.",
+     "Knappen <strong>Rapportér et problem</strong> nederst i hver sektion åbner en formular: skriv, hvad der skete, læs den vedhæftede rapport, og tryk på <strong>Send</strong>. Den når kun den, der udvikler programmet. Foretrækker du en offentlig rapport, findes <strong>Kopiér oplysninger til rapporten</strong> i <strong>Oplysninger og licens</strong> til at indsætte på GitHub.",
      "Den kopierede tekst indeholder:",
      [
       "Master Organizers version, system og arkitektur;",

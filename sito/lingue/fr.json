@@ -351,7 +351,7 @@
   "tst_agg": "Mis à jour le",
   "tst_lingue": "Les lignes de la liste sont en italien et en anglais : dans cette langue, on lit l'anglais.",
   "a_sotto": "L'application pour téléphone qui pilote Master Organizer sur le PC. Elle a ses propres numéros de version, différents de ceux du programme.",
-  "a_per": "APK signé, pour Android 8 ou plus récent.",
+  "a_per": "APK signé, pour Android 11 ou plus récent.",
   "a_req": "L'APK se télécharge uniquement sur ce site et sur GitHub : il n'est pas sur le Play Store. Quand vous ouvrez le fichier, Android vous demande d'autoriser les installations de sources inconnues pour l'application avec laquelle vous l'ouvrez (le navigateur ou le gestionnaire de fichiers) : autorisez-les pour cette installation. Ensuite, dans Master Organizer sur le PC, activez <strong>À distance</strong> et scannez le code QR avec l'application.",
   "a_avv_t": "Avant d'installer, vérifiez la signature.",
   "a_avv": "L'empreinte SHA-256 du certificat avec lequel l'APK est signé est <code class=\"impronta\">{c}</code>. Avec les outils Android : <code>apksigner verify --print-certs {f}</code>. Les mises à jour de l'application ont toujours le même certificat : Android refuse d'installer par-dessus un APK signé par quelqu'un d'autre."
@@ -361,7 +361,10 @@
    "Widgets : Petits widgets transparents sur le bureau : réseau, processeur, mémoire, carte graphique et disques, aux couleurs de votre choix.",
    "Clics et macros : Clics automatiques à intervalles, et macros de souris et de clavier à enregistrer et répéter. F8 (Mac: Esc) arrête tout, depuis n'importe quelle fenêtre.",
    "Réseau : la vitesse se mesure avec le programme officiel Speedtest d'Ookla, après votre Oui ; le test avec Cloudflare reste disponible.",
-   "À propos : Un clic sur un raccourci l'active. Un clic sur une commande la copie, à coller dans le terminal."
+   "À propos : Un clic sur un raccourci l'active. Un clic sur une commande la copie, à coller dans le terminal.",
+   "Signaler un problème : le bouton en bas de chaque section envoie au site un texte avec ce que vous écrivez, les données du système et le journal de la session. Vous le lisez et le modifiez avant l'envoi.",
+   "Appli Android 0.2.6 : vide le cache de toutes les applis à la fois, ou de celles que vous choisissez dans la liste.",
+   "Mac : lors de l'analyse du disque entier, les dossiers comme Users ne sont plus comptés deux fois."
   ],
   "0.24.0": [
    "Récupérer des fichiers : recherche les fichiers supprimés sur NTFS, FAT32 et exFAT et les enregistre sur un autre disque. Le disque de départ n'est lu qu'en lecture seule.",
@@ -586,9 +589,10 @@
    [
     "Le programme Master Organizer",
     [
-     "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
+     "Le programme fonctionne sur votre ordinateur : pas de compte, pas de télémétrie, rien n'est envoyé au responsable du traitement. La seule exception est « Signaler un problème », quand vous l'utilisez. Les journaux d'annulation et les réglages (y compris votre clé TMDB) restent dans votre dossier utilisateur. Il ne se connecte à internet que dans ces cas :",
      [
       "avis de nouvelle version : à chaque démarrage, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
+      "« Signaler un problème », seulement quand vous appuyez sur Envoyer : le texte affiché (ce que vous écrivez, le contact si vous en laissez un, système, composants de l'ordinateur et journal de la session, sans chemins ni nom d'utilisateur) arrive au serveur de ce site, n'est lu que par le titulaire pour corriger le programme et est supprimé après 180 jours. L'adresse IP reste en mémoire quelques minutes, uniquement pour arrêter les envois en rafale, et n'est pas enregistrée. Les chemins et noms de fichiers ne sont inclus que si vous cochez la case ;",
       "section Applications : winget (Microsoft) ou apt/dnf/zypper/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
       "groupe Export, uniquement si vous connectez un compte : le programme parle directement avec le service que vous choisissez (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou votre serveur Jellyfin ou Emby) pour lire vos données et les enregistrer en CSV sur votre ordinateur ; avec « Importer » de Spotify, aussi pour les écrire dans le compte que vous indiquez. Les tokens d’accès et les cookies restent chiffrés sur votre ordinateur, les mots de passe ne sont pas enregistrés et le responsable du traitement ne reçoit rien. Chaque service traite la demande selon sa propre politique de confidentialité. « Autres services » emprunte des voies non officielles, qui peuvent être contraires aux conditions du service : le programme vous le dit avant la connexion ;",
       "À distance et application Android, seulement si vous les activez : le téléphone pilote le programme par un canal chiffré (Noise) associé avec un code QR valable une seule fois ; les données vont du PC au téléphone et y restent, rien n'arrive au responsable du traitement. La connexion passe par votre réseau domestique, par Tailscale (Tailscale Inc., qui traite les adresses IP des appareils selon sa propre politique de confidentialité) ou par un relais que vous hébergez vous-même, qui ne voit que les adresses IP, les horaires et la quantité de trafic. L'application Android n'a ni compte, ni publicité, ni télémétrie ; elle utilise l'appareil photo uniquement pour lire le code QR et l'accès aux fichiers uniquement pour les fonctions sur le téléphone. Chaque téléphone associé peut être révoqué depuis le PC ;",
@@ -1107,7 +1111,7 @@
      ],
      "En <strong>Automatique</strong>, elles sont essayées dans cet ordre. Jamais de ports ouverts vers internet, jamais d'UPnP. Le canal est chiffré de bout en bout (Noise) avec les clés échangées par le code QR : même le relais ne peut pas lire ce qui passe. Le PC ne répond qu'à une liste fermée de demandes : pas de terminal, pas de bureau à distance, pas de fichiers hors des dossiers partagés.",
      "Depuis le téléphone : dossiers et fichiers (aussi vers et depuis le PC, avec l'empreinte vérifiée à la fin du transfert), espace, doublons, Corbeille avec annulation, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations (lancer, activer, désactiver), programmes installés (mise à jour et désinstallation seulement de ceux qui se retirent sans fenêtres sur le PC), navigateurs, synchronisations et sauvegardes déjà créées sur le PC. Les fichiers retirés des dossiers partagés vont dans la Corbeille du PC ; le dossier « _da_svuotare » des sauvegardes ne se vide pas depuis le téléphone.",
-     "L'application demande Android 8 ou plus récent. C'est un APK signé téléchargé sur ce site (page de téléchargement, avec l'empreinte du certificat) ou sur GitHub ; il n'est pas sur le Play Store. Elle a ses propres numéros de version. En ligne de commande sur le PC : <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "L'application demande Android 11 ou plus récent. C'est un APK signé téléchargé sur ce site (page de téléchargement, avec l'empreinte du certificat) ou sur GitHub ; il n'est pas sur le Play Store. Elle a ses propres numéros de version. En ligne de commande sur le PC : <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Signaler un problème",
     [
-     "Dans <strong>Informations et licence</strong> (en bas à droite) se trouvent <strong>Copier les informations pour le signalement</strong> et le lien <strong>Signaler un problème</strong>, qui ouvre la page des signalements du projet sur GitHub. Le programme n'envoie rien de lui-même : vous copiez le texte et le collez dans le signalement.",
+     "Le bouton <strong>Signaler un problème</strong>, en bas de chaque section, ouvre un formulaire : écrivez ce qui s'est passé, lisez le rapport joint et appuyez sur <strong>Envoyer</strong>. Il n'arrive qu'au développeur du programme. Si vous préférez un signalement public, dans <strong>Informations et licence</strong> se trouve <strong>Copier les informations pour le signalement</strong>, à coller sur GitHub.",
      "Le texte copié contient :",
      [
       "version de Master Organizer, système et architecture ;",

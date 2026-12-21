@@ -2,7 +2,7 @@ name: organizer
 services:
   sito:
     build: ./sito
-    image: organizer_sito:0.1.43
+    image: organizer_sito:0.1.44
     container_name: organizer_sito
     ports:
       - "127.0.0.1:7011:8080"
@@ -33,5 +33,33 @@ services:
         max-size: "5m"
         max-file: "3"
 
+  # riceve le segnalazioni dei problemi dal programma, passando dal sito (POST /segnala)
+  segnala:
+    build: ./segnalazioni
+    image: organizer_segnala:1
+    container_name: organizer_segnala
+    read_only: true
+    volumes:
+      - segnalazioni:/var/segnalazioni
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 40
+    mem_limit: 64m
+    cpus: "0.25"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/salute"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "3"
+
 volumes:
+  segnalazioni:
   conto:

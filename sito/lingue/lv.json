@@ -351,7 +351,7 @@
   "tst_agg": "Atjaunināts",
   "tst_lingue": "Saraksta punkti ir itāļu un angļu valodā: šajā valodā tiek rādīts angļu teksts.",
   "a_sotto": "Tālruņa lietotne, kas vada Master Organizer datorā. Tai ir savi versiju numuri, citi nekā programmai.",
-  "a_per": "Parakstīts APK, Android 8 vai jaunākai versijai.",
+  "a_per": "Parakstīts APK, Android 11 vai jaunākai versijai.",
   "a_req": "APK lejupielādē tikai no šīs vietnes un no GitHub: tā nav Play Store. Kad atverat failu, Android lūdz atļaut instalēšanu no nezināmiem avotiem lietotnei, ar kuru to atverat (pārlūkprogrammai vai failu pārvaldniekam): atļaujiet to šai instalēšanai. Pēc tam datorā, Master Organizer, ieslēdziet <strong>Attālā piekļuve</strong> un ar lietotni noskenējiet QR kodu.",
   "a_avv_t": "Pirms instalēšanas pārbaudiet parakstu.",
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
@@ -361,7 +361,10 @@
    "Logrīki: Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās.",
    "Klikšķi un makro: Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
    "Tīkls: ātrumu mēra ar oficiālo Ookla programmu Speedtest pēc jūsu piekrišanas; tests ar Cloudflare paliek.",
-   "Par programmu: Klikšķis uz saīsnes: tā tiek izpildīta. Klikšķis uz komandas: tā tiek kopēta, lai ielīmētu terminālī."
+   "Par programmu: Klikšķis uz saīsnes: tā tiek izpildīta. Klikšķis uz komandas: tā tiek kopēta, lai ielīmētu terminālī.",
+   "Ziņot par problēmu: poga katras sadaļas apakšā nosūta vietnei tekstu ar jūsu rakstīto, sistēmas datiem un sesijas žurnālu. Pirms sūtīšanas to izlasāt un mainiet.",
+   "Android lietotne 0.2.6: iztīra visu lietotņu kešatmiņu uzreiz vai tikai sarakstā izvēlēto.",
+   "Mac: analizējot visu disku, tādas mapes kā Users vairs netiek skaitītas divreiz."
   ],
   "0.24.0": [
    "Failu atkopšana: meklē dzēstos failus NTFS, FAT32 un exFAT diskos un saglabā tos citā diskā. Sākotnējais disks tiek tikai lasīts.",
@@ -586,9 +589,10 @@
    [
     "Programma Master Organizer",
     [
-     "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
+     "Programma darbojas jūsu datorā: nav konta, nav telemetrijas, pārzinim netiek nosūtīts nekas. Vienīgais izņēmums ir “Ziņot par problēmu”, kad to lietojat. Atsaukšanas žurnāli un iestatījumi (arī jūsu TMDB atslēga) paliek jūsu lietotāja mapē. Uz internetu tā savienojas tikai šādos gadījumos:",
      [
       "paziņojums par jaunu versiju: katrā palaišanas reizē programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
+      "“Ziņot par problēmu”, tikai nospiežot Sūtīt: teksts jūsu priekšā (jūsu rakstītais, kontaktinformācija, ja to atstājat, sistēma, datora daļas un sesijas žurnāls, bez ceļiem un lietotājvārda) nonāk šīs vietnes serverī, to lasa tikai īpašnieks, lai labotu programmu, un pēc 180 dienām tas tiek dzēsts. IP adrese dažas minūtes paliek atmiņā tikai masveida sūtījumu apturēšanai un netiek saglabāta. Ceļi un failu nosaukumi tiek iekļauti tikai tad, ja atzīmējat rūtiņu;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
       "grupa Eksports, tikai tad, ja piesaistāt kontu: programma tieši sazinās ar jūsu izvēlēto pakalpojumu (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vai jūsu pašu Jellyfin vai Emby serveri), lai nolasītu jūsu datus un saglabātu tos CSV formātā jūsu datorā; ar Spotify funkciju „Importēt” arī tādēļ, lai ierakstītu tos jūsu norādītajā kontā. Piekļuves tokeni un sīkdatnes paliek šifrēti jūsu datorā, paroles netiek saglabātas, un pārzinis nesaņem neko. Katrs pakalpojums apstrādā pieprasījumu saskaņā ar savu privātuma paziņojumu. „Citi pakalpojumi” izmanto neoficiālus ceļus, kas var būt pretrunā ar pakalpojuma noteikumiem: programma to pasaka pirms piesaistīšanas;",
       "Attālā piekļuve un Android lietotne, tikai ja tās ieslēdzat: tālrunis vada programmu pa šifrētu kanālu (Noise), kas savienots pārī ar QR kodu, kurš derīgs tikai vienu reizi; dati iet no datora uz tālruni un paliek tur, pārzinim nenonāk nekas. Savienojums iet caur jūsu mājas tīklu, caur Tailscale (Tailscale Inc., kas apstrādā ierīču IP adreses saskaņā ar savu privātuma politiku) vai caur jūsu paša uzturētu retranslatoru, kas redz tikai IP adreses, laikus un datplūsmas apjomu. Android lietotnei nav konta, reklāmu vai telemetrijas; tā izmanto kameru tikai QR koda nolasīšanai un piekļuvi failiem tikai funkcijām tālrunī. Katru pārī savienotu tālruni var atsaukt no datora;",
@@ -1107,7 +1111,7 @@
      ],
      "Režīmā <strong>Automātiski</strong> tos mēģina šādā secībā. Nekad nav portu, kas atvērti internetam, nekad UPnP. Kanāls ir šifrēts no gala līdz galam (Noise) ar atslēgām, kas apmainītas caur QR kodu: pat retranslators nevar nolasīt, kas tiek pārsūtīts. Dators atbild tikai uz slēgtu pieprasījumu sarakstu: nav termināļa, nav attālās darbvirsmas, nav failu ārpus koplietotajām mapēm.",
      "No tālruņa: mapes un faili (arī uz datoru un no tā, pārsūtīšanas beigās pārbaudot kontrolsummu), vieta, dublikāti, Atkritne ar atsaukšanu, disku veselība (arī USB diskiem, ar smartmontools), monitors, failu pārbaudes, pagaidu faili, programmas, kas bloķē failu, automatizācijas (izpildīt, ieslēgt, izslēgt), instalētās programmas (atjaunināt un atinstalēt tikai tās, kuras noņem bez logiem datorā), pārlūkprogrammas, sinhronizācijas un datorā jau izveidotie dublējumi. No koplietotajām mapēm noņemtie faili nonāk datora Atkritnē; dublējumu mapi „_da_svuotare” no tālruņa neiztukšo.",
-     "Lietotnei vajag Android 8 vai jaunāku. Tas ir parakstīts APK, ko lejupielādē no šīs vietnes (lejupielādes lapa, ar sertifikāta pirkstu nospiedumu) vai no GitHub; tā nav Play Store. Tai ir savi versiju numuri. No datora komandrindas: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Lietotnei vajag Android 11 vai jaunāku. Tas ir parakstīts APK, ko lejupielādē no šīs vietnes (lejupielādes lapa, ar sertifikāta pirkstu nospiedumu) vai no GitHub; tā nav Play Store. Tai ir savi versiju numuri. No datora komandrindas: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Ziņot par problēmu",
     [
-     "Sadaļā <strong>Informācija un licence</strong> (apakšējā labajā stūrī) ir <strong>Kopēt informāciju ziņojumam</strong> un saite <strong>Ziņot par problēmu</strong>, kas atver projekta problēmu lapu vietnē GitHub. Programma pati neko nesūta: jūs nokopējat tekstu un ielīmējat to ziņojumā.",
+     "Poga <strong>Ziņot par problēmu</strong> katras sadaļas apakšā atver veidlapu: uzrakstiet, kas notika, izlasiet pievienoto ziņojumu un nospiediet <strong>Sūtīt</strong>. To saņem tikai programmas izstrādātājs. Ja vēlaties ziņot publiski, sadaļā <strong>Informācija un licence</strong> ir <strong>Kopēt informāciju ziņojumam</strong>, ko ielīmēt GitHub vietnē.",
      "Nokopētais teksts satur:",
      [
       "Master Organizer versiju, sistēmu un arhitektūru;",

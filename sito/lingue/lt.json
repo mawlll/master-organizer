@@ -351,7 +351,7 @@
   "tst_agg": "Atnaujinta",
   "tst_lingue": "Sąrašo punktai yra italų ir anglų kalbomis: šia kalba rodomas angliškas tekstas.",
   "a_sotto": "Telefono programėlė, valdanti Master Organizer kompiuteryje. Ji turi savo versijų numerius, kitokius nei programos.",
-  "a_per": "Pasirašytas APK, skirtas Android 8 ar naujesnei.",
+  "a_per": "Pasirašytas APK, skirtas Android 11 ar naujesnei.",
   "a_req": "APK atsisiunčiamas tik iš šios svetainės ir iš GitHub: jo nėra Play Store. Kai atidarote failą, Android paprašo leisti diegti iš nežinomų šaltinių tai programėlei, kuria jį atidarote (naršyklei ar failų tvarkyklei): leiskite tai šiam diegimui. Tada kompiuteryje, Master Organizer, įjunkite <strong>Nuotolinė prieiga</strong> ir programėle nuskaitykite QR kodą.",
   "a_avv_t": "Prieš diegdami patikrinkite parašą.",
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
@@ -361,7 +361,10 @@
    "Valdikliai: Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis.",
    "Spustelėjimai ir makrokomandos: Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
    "Tinklas: greitis matuojamas oficialia „Ookla“ programa „Speedtest“, gavus jūsų sutikimą; testas su „Cloudflare“ lieka.",
-   "Apie: Spustelėjus spartųjį klavišą, jis įvykdomas. Spustelėjus komandą, ji nukopijuojama, kad įklijuotumėte į terminalą."
+   "Apie: Spustelėjus spartųjį klavišą, jis įvykdomas. Spustelėjus komandą, ji nukopijuojama, kad įklijuotumėte į terminalą.",
+   "Pranešti apie problemą: mygtukas kiekvieno skyriaus apačioje siunčia svetainei tekstą su tuo, ką parašote, sistemos duomenimis ir seanso žurnalu. Prieš siųsdami jį perskaitote ir pakeičiate.",
+   "„Android“ programėlė 0.2.6: išvalo visų programėlių podėlį iš karto arba tik tų, kurias pasirenkate sąraše.",
+   "„Mac“: analizuojant visą diską, tokie aplankai kaip Users nebeskaičiuojami du kartus."
   ],
   "0.24.0": [
    "Failų atkūrimas: ieško ištrintų failų NTFS, FAT32 ir exFAT diskuose ir išsaugo juos kitame diske. Pradinis diskas skaitomas tik skaitymui.",
@@ -586,9 +589,10 @@
    [
     "Programa Master Organizer",
     [
-     "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
+     "Programa veikia jūsų kompiuteryje: be paskyros, be telemetrijos, valdytojui nesiunčiama nieko. Vienintelė išimtis yra „Pranešti apie problemą“, kai tuo naudojatės. Atšaukimo žurnalai ir nustatymai (įskaitant jūsų TMDB raktą) lieka jūsų naudotojo aplanke. Prie interneto jungiasi tik šiais atvejais:",
      [
       "pranešimas apie naują versiją: kiekvieno paleidimo metu programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
+      "„Pranešti apie problemą“, tik paspaudus Siųsti: priešais esantis tekstas (tai, ką parašote, kontaktas, jei jį paliekate, sistema, kompiuterio dalys ir seanso žurnalas, be kelių ir naudotojo vardo) patenka į šios svetainės serverį, jį skaito tik savininkas, kad pataisytų programą, ir po 180 dienų ištrinama. IP adresas kelias minutes laikomas atmintyje tik masiniam siuntimui sustabdyti ir nėra įrašomas. Keliai ir failų pavadinimai įtraukiami tik pažymėjus langelį;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "grupė Eksportas, tik jei susiejate paskyrą: programa tiesiogiai bendrauja su jūsų pasirinkta paslauga (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music arba jūsų pačių Jellyfin ar Emby serveriu), kad perskaitytų jūsų duomenis ir išsaugotų juos CSV formatu jūsų kompiuteryje; naudojant Spotify „Importuoti“, taip pat kad įrašytų juos į jūsų nurodytą paskyrą. Prieigos tokenai ir slapukai lieka užšifruoti jūsų kompiuteryje, slaptažodžiai neišsaugomi, o duomenų valdytojas nieko negauna. Kiekviena paslauga užklausą tvarko pagal savo privatumo pranešimą. „Kitos paslaugos“ naudoja neoficialius kelius, kurie gali prieštarauti paslaugos sąlygoms: programa tai pasako prieš susiejant;",
       "Nuotolinė prieiga ir Android programėlė, tik jei jas įjungiate: telefonas valdo programą šifruotu kanalu (Noise), susietu QR kodu, kuris galioja tik vieną kartą; duomenys keliauja iš kompiuterio į telefoną ir ten lieka, valdytojui nepatenka nieko. Ryšys eina per jūsų namų tinklą, per Tailscale (Tailscale Inc., kuri tvarko įrenginių IP adresus pagal savo privatumo politiką) arba per jūsų pačių laikomą retransliatorių, kuris mato tik IP adresus, laiką ir srauto kiekį. Android programėlė neturi paskyros, reklamų ar telemetrijos; kamerą naudoja tik QR kodui nuskaityti, o prieigą prie failų tik funkcijoms telefone. Kiekvieną susietą telefoną galima atšaukti iš kompiuterio;",
@@ -1107,7 +1111,7 @@
      ],
      "Režimu <strong>Automatiškai</strong> jie bandomi šia tvarka. Niekada jokių į internetą atvirų prievadų, niekada UPnP. Kanalas šifruotas nuo galo iki galo (Noise), raktais pasikeičiama per QR kodą: net retransliatorius negali perskaityti, kas perduodama. Kompiuteris atsako tik į uždarą užklausų sąrašą: jokio terminalo, jokio nuotolinio darbalaukio, jokių failų už bendrinamų aplankų ribų.",
      "Iš telefono: aplankai ir failai (taip pat į kompiuterį ir iš jo, perdavimo pabaigoje patikrinant kontrolinę sumą), vieta, dublikatai, Šiukšlinė su atšaukimu, diskų būklė (ir USB diskų, su smartmontools), stebėjimas, failų patikros, laikinieji failai, failą užrakinusios programos, automatizavimai (vykdyti, įjungti, išjungti), įdiegtos programos (atnaujinti ir pašalinti tik tas, kurios šalinamos be langų kompiuteryje), naršyklės, sinchronizavimai ir jau kompiuteryje sukurtos atsarginės kopijos. Iš bendrinamų aplankų pašalinti failai keliauja į kompiuterio Šiukšlinę; atsarginių kopijų aplankas „_da_svuotare“ iš telefono neištuštinamas.",
-     "Programėlei reikia Android 8 ar naujesnės. Tai pasirašytas APK, atsisiunčiamas iš šios svetainės (atsisiuntimo puslapis, su sertifikato kontroline suma) arba iš GitHub; jo nėra Play Store. Ji turi savo versijų numerius. Iš kompiuterio komandinės eilutės: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Programėlei reikia Android 11 ar naujesnės. Tai pasirašytas APK, atsisiunčiamas iš šios svetainės (atsisiuntimo puslapis, su sertifikato kontroline suma) arba iš GitHub; jo nėra Play Store. Ji turi savo versijų numerius. Iš kompiuterio komandinės eilutės: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Pranešti apie problemą",
     [
-     "Lange <strong>Informacija ir licencija</strong> (apačioje dešinėje) yra <strong>Kopijuoti informaciją pranešimui</strong> ir nuoroda <strong>Pranešti apie problemą</strong>, kuri atidaro projekto problemų puslapį GitHub. Programa pati nieko nesiunčia: nukopijuojate tekstą ir įklijuojate jį į pranešimą.",
+     "Mygtukas <strong>Pranešti apie problemą</strong> kiekvieno skyriaus apačioje atveria formą: parašykite, kas nutiko, perskaitykite pridėtą ataskaitą ir paspauskite <strong>Siųsti</strong>. Ją gauna tik programos kūrėjas. Jei norite pranešti viešai, skyriuje <strong>Informacija ir licencija</strong> yra <strong>Kopijuoti informaciją pranešimui</strong>, kurį įklijuosite į „GitHub“.",
      "Nukopijuotame tekste yra:",
      [
       "Master Organizer versija, sistema ir architektūra;",

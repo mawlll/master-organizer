@@ -139,6 +139,7 @@ pub fn opzioni(motore: Motore, nascosta: bool) -> eframe::NativeOptions {
 
 /// Apre la finestra provando le grafiche in ordine; il codice di uscita del programma.
 pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
+    crate::diario::avvia();
     let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
     let mut problemi: Vec<String> = Vec::new();
     for motore in ordine(forzata.as_deref()) {

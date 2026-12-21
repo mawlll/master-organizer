@@ -351,7 +351,7 @@
   "tst_agg": "Ažurirano",
   "tst_lingue": "Stavke popisa su na talijanskom i engleskom: na ovom jeziku čita se engleski.",
   "a_sotto": "Aplikacija za telefon koja upravlja programom Master Organizer na računalu. Ima vlastite brojeve verzija, različite od programa.",
-  "a_per": "Potpisani APK, za Android 8 ili noviji.",
+  "a_per": "Potpisani APK, za Android 11 ili noviji.",
   "a_req": "APK se preuzima samo s ove stranice i s GitHub: nije u Play Store. Kad otvorite datoteku, Android traži dopuštenje za instalacije iz nepoznatih izvora za aplikaciju kojom je otvarate (preglednik ili upravitelj datoteka): dopustite ga za ovu instalaciju. Zatim u programu Master Organizer na računalu uključite <strong>Udaljeni pristup</strong> i aplikacijom skenirajte QR kod.",
   "a_avv_t": "Prije instalacije provjerite potpis.",
   "a_avv": "SHA-256 otisak certifikata kojim je APK potpisan je <code class=\"impronta\">{c}</code>. Alatima za Android: <code>apksigner verify --print-certs {f}</code>. Ažuriranja aplikacije uvijek imaju isti certifikat: Android odbija preko nje instalirati APK koji je potpisao netko drugi."
@@ -361,7 +361,10 @@
    "Widgeti: Mali prozirni widgeti na radnoj površini: mreža, procesor, memorija, grafička kartica i diskovi, u bojama po želji.",
    "Klikovi i makronaredbe: Automatski klikovi u razmacima te makronaredbe miša i tipkovnice za snimanje i ponavljanje. F8 (Mac: Esc) zaustavlja sve iz bilo kojeg prozora.",
    "Mreža: brzina se nakon vašeg pristanka mjeri službenim programom Speedtest tvrtke Ookla; test s Cloudflareom ostaje.",
-   "O programu: Klik na prečac: aktivira se. Klik na naredbu: kopira se, za lijepljenje u terminal."
+   "O programu: Klik na prečac: aktivira se. Klik na naredbu: kopira se, za lijepljenje u terminal.",
+   "Prijavi problem: gumb na dnu svakog odjeljka šalje web-mjestu tekst s onim što napišete, podacima o sustavu i zapisnikom sesije. Pročitate ga i mijenjate prije slanja.",
+   "Aplikacija za Android 0.2.6: čisti predmemoriju svih aplikacija odjednom ili samo onih koje odaberete na popisu.",
+   "Mac: pri analizi cijelog diska mape kao što je Users više se ne broje dvaput."
   ],
   "0.24.0": [
    "Vrati datoteke: traži obrisane datoteke na NTFS, FAT32 i exFAT particijama te ih sprema na drugi disk. Izvorni disk se samo čita.",
@@ -586,9 +589,10 @@
    [
     "Program Master Organizer",
     [
-     "Program radi na vašem računalu: nema računa, nema telemetrije, ništa se ne šalje voditelju obrade. Zapisnici poništavanja i postavke (uključujući vaš TMDB ključ) ostaju u vašoj korisničkoj mapi. Na internet se povezuje samo u ovim slučajevima:",
+     "Program radi na vašem računalu: nema računa, nema telemetrije, ništa se ne šalje voditelju obrade. Jedina je iznimka „Prijavi problem”, kad to upotrijebite. Zapisnici poništavanja i postavke (uključujući vaš TMDB ključ) ostaju u vašoj korisničkoj mapi. Na internet se povezuje samo u ovim slučajevima:",
      [
       "obavijest o novoj verziji: pri svakom pokretanju program čita malu datoteku s ove stranice (<code>versione.json</code>) kako bi saznao postoji li novija verzija. Ne šalje podatke ni identifikatore: stranica prima samo IP adresu i broj verzije programa, kao pri svakom posjetu, pod uvjetima navedenima gore. Može se isključiti u Postavkama programa; novu verziju preuzima i instalira samo ako odgovoriš „Da”, s iste stranice, i samo ako se digitalni potpis podudara;",
+      "„Prijavi problem”, samo kad pritisnete Pošalji: tekst pred vama (ono što napišete, kontakt ako ga ostavite, sustav, dijelovi računala i zapisnik sesije, bez putanja i korisničkog imena) stiže na poslužitelj ovog web-mjesta, čita ga samo vlasnik radi ispravka programa i briše se nakon 180 dana. IP adresa ostaje nekoliko minuta u memoriji samo radi zaustavljanja masovnog slanja i ne sprema se. Putanje i nazivi datoteka uključuju se samo ako označite kućicu;",
       "odjeljak Programi: winget (Microsoft) ili apt/dnf/zypper/pacman preuzimaju programe koje ste odabrali i traže ažuriranja, kad to zatražite;",
       "grupa Izvoz, samo ako povežete račun: program komunicira izravno s uslugom koju odaberete (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music ili vaš poslužitelj Jellyfin ili Emby) kako bi pročitao vaše podatke i spremio ih u CSV na vašem računalu; uz „Uvezi” za Spotify i kako bi ih upisao u račun koji navedete. Pristupni tokeni i kolačići ostaju šifrirani na vašem računalu, lozinke se ne spremaju, a voditelj obrade ne prima ništa. Svaka usluga obrađuje zahtjev prema vlastitim pravilima privatnosti. „Ostale usluge” koristi neslužbene putove, koji mogu biti protivni uvjetima usluge: program to kaže prije povezivanja;",
       "Udaljeni pristup i aplikacija za Android, samo ako ih uključite: telefon upravlja programom šifriranim kanalom (Noise) uparenim QR kodom koji vrijedi samo jednom; podaci idu s računala na telefon i ondje ostaju, voditelju obrade ne stiže ništa. Veza ide preko vaše kućne mreže, preko Tailscale (Tailscale Inc., koji obrađuje IP adrese uređaja prema vlastitim pravilima o privatnosti) ili preko posrednika kojeg sami hostate, koji vidi samo IP adrese, vremena i količinu prometa. Aplikacija za Android nema račun, oglase ni telemetriju; kameru koristi samo za čitanje QR koda, a pristup datotekama samo za funkcije na telefonu. Svaki upareni telefon može se opozvati s računala;",
@@ -1107,7 +1111,7 @@
      ],
      "U načinu <strong>Automatski</strong> isprobavaju se ovim redom. Nikad priključci otvoreni prema internetu, nikad UPnP. Kanal je šifriran s kraja na kraj (Noise) s ključevima razmijenjenima preko QR koda: ni posrednik ne može pročitati što prolazi. Računalo odgovara samo na zatvoreni popis zahtjeva: nema terminala, nema udaljene radne površine, nema datoteka izvan dijeljenih mapa.",
      "S telefona: mape i datoteke (i prema računalu i s njega, s kontrolnim zbrojem provjerenim na kraju prijenosa), prostor, duplikati, Koš za smeće s poništavanjem, zdravlje diskova (i USB, sa smartmontools), nadzor, provjere datoteka, privremene datoteke, programi koji zaključavaju datoteku, automatizacije (pokreni, uključi, isključi), instalirani programi (ažuriranje i deinstalacija samo onih koji se uklanjaju bez prozora na računalu), preglednici, sinkronizacije i sigurnosne kopije već stvorene na računalu. Datoteke uklonjene iz dijeljenih mapa idu u Koš za smeće na računalu; mapa „_da_svuotare” sigurnosnih kopija ne prazni se s telefona.",
-     "Aplikacija treba Android 8 ili noviji. To je potpisani APK preuzet s ove stranice (stranica za preuzimanje, s otiskom certifikata) ili s GitHub; nije u Play Store. Ima vlastite brojeve verzija. Iz naredbenog retka na računalu: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Aplikacija treba Android 11 ili noviji. To je potpisani APK preuzet s ove stranice (stranica za preuzimanje, s otiskom certifikata) ili s GitHub; nije u Play Store. Ima vlastite brojeve verzija. Iz naredbenog retka na računalu: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Prijavite problem",
     [
-     "U <strong>Informacije i licenca</strong> (dolje desno) nalaze se <strong>Kopiraj podatke za prijavu</strong> i poveznica <strong>Prijavi problem</strong>, koja otvara stranicu s prijavama problema projekta na GitHubu. Program sam ništa ne šalje: vi kopirate tekst i lijepite ga u prijavu.",
+     "Gumb <strong>Prijavi problem</strong> na dnu svakog odjeljka otvara obrazac: napišite što se dogodilo, pročitajte priloženo izvješće i pritisnite <strong>Pošalji</strong>. Stiže samo onome tko razvija program. Ako više volite javnu prijavu, u <strong>Informacije i licenca</strong> je <strong>Kopiraj podatke za prijavu</strong>, za lijepljenje na GitHub.",
      "Kopirani tekst sadrži:",
      [
       "verziju Master Organizera, sustav i arhitekturu;",

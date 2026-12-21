@@ -36,3 +36,4 @@ rust/lingue/_chiavi.json
 sito/lingue/_nuovo_*.json
 # strumento del titolare per il canale: non fa parte del programma
 rust/telegram/
+_locale/

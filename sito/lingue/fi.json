@@ -351,7 +351,7 @@
   "tst_agg": "Päivitetty",
   "tst_lingue": "Luettelon kohdat ovat italiaksi ja englanniksi: tällä kielellä näytetään englanti.",
   "a_sotto": "Puhelinsovellus, joka ohjaa Master Organizeria tietokoneella. Sillä on omat versionumeronsa, eri kuin ohjelmalla.",
-  "a_per": "Allekirjoitettu APK, Android 8:lle tai uudemmalle.",
+  "a_per": "Allekirjoitettu APK, Android 11:lle tai uudemmalle.",
   "a_req": "APK ladataan vain tältä sivustolta ja GitHubista: se ei ole Play Storessa. Kun avaat tiedoston, Android pyytää sallimaan asennukset tuntemattomista lähteistä sille sovellukselle, jolla avaat sen (selain tai tiedostonhallinta): salli se tätä asennusta varten. Käynnistä sitten tietokoneen Master Organizerissa <strong>Etäkäyttö</strong> ja skannaa QR-koodi sovelluksella.",
   "a_avv_t": "Tarkista allekirjoitus ennen asennusta.",
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
@@ -361,7 +361,10 @@
    "Widgetit: Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä.",
    "Napsautukset ja makrot: Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
    "Verkko: nopeus mitataan Ooklan virallisella Speedtest-ohjelmalla suostumuksesi jälkeen; Cloudflare-testi säilyy.",
-   "Tietoja: Pikanäppäimen napsautus käynnistää sen. Komennon napsautus kopioi sen, liitettäväksi päätteeseen."
+   "Tietoja: Pikanäppäimen napsautus käynnistää sen. Komennon napsautus kopioi sen, liitettäväksi päätteeseen.",
+   "Ilmoita ongelmasta: jokaisen osion alareunan painike lähettää sivustolle tekstin, jossa on kirjoittamasi viesti, järjestelmän tiedot ja istunnon loki. Luet ja muutat sen ennen lähettämistä.",
+   "Android-sovellus 0.2.6: tyhjentää kaikkien sovellusten välimuistin kerralla tai vain luettelosta valitsemiesi.",
+   "Mac: koko levyä analysoitaessa Users-kansion kaltaisia kansioita ei enää lasketa kahdesti."
   ],
   "0.24.0": [
    "Palauta tiedostot: etsii NTFS-, FAT32- ja exFAT-levyiltä poistetut tiedostot ja tallentaa ne toiselle levylle. Lähdelevyä luetaan vain.",
@@ -586,9 +589,10 @@
    [
     "Master Organizer-ohjelma",
     [
-     "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
+     "Ohjelma toimii tietokoneellasi: ei tiliä, ei telemetriaa, rekisterinpitäjälle ei lähetetä mitään. Ainoa poikkeus on ”Ilmoita ongelmasta”, kun käytät sitä. Kumoamislokit ja asetukset (mukaan lukien TMDB-avaimesi) pysyvät käyttäjäkansiossasi. Se ottaa yhteyden internetiin vain näissä tapauksissa:",
      [
       "ilmoitus uudesta versiosta: jokaisella käynnistyskerralla ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
+      "”Ilmoita ongelmasta”, vain kun painat Lähetä: näkemäsi teksti (kirjoittamasi viesti, yhteystieto jos annat sen, järjestelmä, tietokoneen osat ja istunnon loki, ilman polkuja ja käyttäjänimeä) tulee tämän sivuston palvelimelle, sen lukee vain omistaja ohjelman korjaamiseksi ja se poistetaan 180 päivän kuluttua. IP-osoite on muistissa muutaman minuutin vain massalähetysten estämiseksi, eikä sitä tallenneta. Polut ja tiedostonimet ovat mukana vain, jos valitset ruudun;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Vienti-ryhmä, vain jos yhdistät tilin: ohjelma on suoraan yhteydessä valitsemaasi palveluun (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music tai oma Jellyfin- tai Emby-palvelimesi) lukeakseen tietosi ja tallentaakseen ne CSV-muodossa tietokoneellesi; Spotifyn ”Tuo”-toiminnolla myös kirjoittaakseen ne osoittamallesi tilille. Käyttöoikeustokenit ja evästeet pysyvät salattuina tietokoneellasi, salasanoja ei tallenneta eikä rekisterinpitäjä saa mitään. Kukin palvelu käsittelee pyynnön oman tietosuojaselosteensa mukaisesti. ”Muut palvelut” käyttää epävirallisia reittejä, jotka voivat olla palvelun ehtojen vastaisia: ohjelma kertoo sen ennen yhdistämistä;",
       "Etäkäyttö ja Android-sovellus, vain jos otat ne käyttöön: puhelin ohjaa ohjelmaa salattua kanavaa (Noise) pitkin, joka yhdistetään kerran toimivalla QR-koodilla; tiedot kulkevat tietokoneelta puhelimeen ja jäävät sinne, rekisterinpitäjälle ei tule mitään. Yhteys kulkee kotiverkkosi kautta, Tailscalen kautta (Tailscale Inc., joka käsittelee laitteiden IP-osoitteita oman tietosuojakäytäntönsä mukaisesti) tai itse ylläpitämäsi välityspalvelimen kautta, joka näkee vain IP-osoitteet, ajat ja liikenteen määrän. Android-sovelluksessa ei ole tiliä, mainoksia eikä telemetriaa; se käyttää kameraa vain QR-koodin lukemiseen ja tiedostojen käyttöoikeutta vain puhelimen toimintoihin. Jokaisen yhdistetyn puhelimen voi perua tietokoneelta;",
@@ -1107,7 +1111,7 @@
      ],
      "Tilassa <strong>Automaattinen</strong> niitä kokeillaan tässä järjestyksessä. Ei koskaan avoimia portteja internetiin, ei koskaan UPnP:tä. Kanava on päästä päähän salattu (Noise), ja avaimet vaihdetaan QR-koodin kautta: edes välityspalvelin ei voi lukea, mitä kulkee läpi. Tietokone vastaa vain suljettuun pyyntöjen luetteloon: ei pääteikkunaa, ei etätyöpöytää, ei tiedostoja jaettujen kansioiden ulkopuolelta.",
      "Puhelimesta: kansiot ja tiedostot (myös tietokoneelle ja sieltä, tarkistussumma tarkistetaan siirron lopuksi), tila, kaksoiskappaleet, Roskakori kumoamisen kera, levyjen kunto (myös USB-levyt, smartmontoolsilla), valvonta, tiedostojen tarkistukset, tilapäiset tiedostot, tiedostoa lukitsevat ohjelmat, automaatiot (suorita, ota käyttöön, poista käytöstä), asennetut ohjelmat (päivitä ja poista vain ne, jotka poistuvat ilman ikkunoita tietokoneella), selaimet, synkronoinnit ja tietokoneella jo luodut varmuuskopiot. Jaetuista kansioista poistetut tiedostot menevät tietokoneen Roskakoriin; varmuuskopioiden kansiota ”_da_svuotare” ei tyhjennetä puhelimesta.",
-     "Sovellus vaatii Android 8:n tai uudemman. Se on allekirjoitettu APK, joka ladataan tältä sivustolta (lataussivu, jossa on varmenteen sormenjälki) tai GitHubista; se ei ole Play Storessa. Sillä on omat versionumeronsa. Tietokoneen komentoriviltä: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
+     "Sovellus vaatii Android 11:n tai uudemman. Se on allekirjoitettu APK, joka ladataan tältä sivustolta (lataussivu, jossa on varmenteen sormenjälki) tai GitHubista; se ei ole Play Storessa. Sillä on omat versionumeronsa. Tietokoneen komentoriviltä: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
    [
@@ -1292,7 +1296,7 @@
    [
     "Ilmoita ongelmasta",
     [
-     "Kohdassa <strong>Tietoja ja lisenssi</strong> (oikealla alhaalla) ovat <strong>Kopioi tiedot ilmoitusta varten</strong> ja linkki <strong>Ilmoita ongelmasta</strong>, joka avaa projektin ongelmasivun GitHubissa. Ohjelma ei lähetä mitään itsestään: kopioit tekstin ja liität sen ilmoitukseen.",
+     "Painike <strong>Ilmoita ongelmasta</strong> jokaisen osion alareunassa avaa lomakkeen: kirjoita, mitä tapahtui, lue liitetty raportti ja paina <strong>Lähetä</strong>. Se tulee vain ohjelman kehittäjälle. Jos haluat ilmoittaa julkisesti, kohdassa <strong>Tietoja ja lisenssi</strong> on <strong>Kopioi tiedot ilmoitusta varten</strong>, jonka voit liittää GitHubiin.",
      "Kopioitu teksti sisältää:",
      [
       "Master Organizerin version, järjestelmän ja arkkitehtuurin;",

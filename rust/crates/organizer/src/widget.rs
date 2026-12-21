@@ -10,7 +10,8 @@
 use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use egui::{Color32, RichText, Sense, Ui, ViewportCommand, vec2};
@@ -172,14 +173,77 @@ pub fn chiudi_tutti() -> bool {
 
 /// Il blocco del programma con la finestra: serve al widget per sapere se deve avviarlo.
 pub fn programma_presente() -> Option<File> {
-    blocca(file("widget.programma"))
+    let preso = PRESO.lock().unwrap_or_else(PoisonError::into_inner).take();
+    preso.or_else(|| blocca(file("widget.programma")))
+}
+
+/// Il blocco preso all'avvio, prima che la finestra ci sia: lo ritira lei con [`programma_presente`].
+static PRESO: Mutex<Option<File>> = Mutex::new(None);
+
+/// Quanto si aspetta che la finestra gia' aperta risponda.
+const RISPOSTA: Duration = Duration::from_secs(6);
+
+/// Rilanciato mentre e' gia' aperto: vero se la finestra di prima si e' fatta avanti (con quella
+/// cartella, se c'e'), e qui non c'e' piu' niente da fare. Se non c'e' nessuno, o se chi c'e' e'
+/// bloccato e non risponde, falso: si apre la finestra. `mostra` falso = partito da solo
+/// all'accensione: quella aperta non si disturba.
+pub fn gia_aperto(cartella: Option<&Path>, mostra: bool) -> bool {
+    if let Some(mio) = blocca(file("widget.programma")) {
+        *PRESO.lock().unwrap_or_else(PoisonError::into_inner) = Some(mio);
+        return false;
+    }
+    if !mostra {
+        return true;
+    }
+    let richiesta = file("finestra.apri");
+    let testo = json!(cartella.and_then(Path::to_str).unwrap_or_default()).to_string();
+    if !suo(None, "programma").exists() || organizer_core::condiviso::scrivi(&richiesta, &testo).is_err() {
+        return false;
+    }
+    lascia_venire_avanti();
+    let inizio = Instant::now();
+    while inizio.elapsed() < RISPOSTA {
+        std::thread::sleep(Duration::from_millis(100));
+        if !richiesta.exists() {
+            return true;
+        }
+        // si stava chiudendo: adesso non c'e' piu' nessuno
+        if let Some(mio) = blocca(file("widget.programma")) {
+            let _ = fs::remove_file(&richiesta);
+            *PRESO.lock().unwrap_or_else(PoisonError::into_inner) = Some(mio);
+            return false;
+        }
+    }
+    let _ = fs::remove_file(&richiesta);
+    false
+}
+
+/// Windows lascia venire davanti una finestra solo se chi e' davanti adesso (questo programma,
+/// appena lanciato) e' d'accordo.
+#[cfg(windows)]
+fn lascia_venire_avanti() {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{ASFW_ANY, AllowSetForegroundWindow};
+    // SAFETY: nessun puntatore; se Windows dice di no la finestra lampeggia e basta.
+    unsafe { AllowSetForegroundWindow(ASFW_ANY) };
+}
+
+#[cfg(not(windows))]
+fn lascia_venire_avanti() {}
+
+/// Un altro avvio ha chiesto la finestra: la cartella da aprire (o nessuna), una volta sola.
+pub fn prendi_apri() -> Option<Option<PathBuf>> {
+    let richiesta = file("finestra.apri");
+    let testo = fs::read_to_string(&richiesta).ok()?;
+    fs::remove_file(&richiesta).ok()?;
+    let cartella = serde_json::from_str::<String>(&testo).unwrap_or_default();
+    Some(Some(PathBuf::from(cartella)).filter(|c| c.is_absolute() && c.is_dir()))
 }
 
 /// Chiede al programma le impostazioni di quella targhetta; se non c'e' nessuno, lo avvia.
 pub fn chiedi_impostazioni(id: u32) -> io::Result<()> {
     fs::create_dir_all(ambiente::cartella_dati())?;
     fs::write(file("widget.impostazioni"), id.to_string())?;
-    let nessuno = programma_presente().is_some();
+    let nessuno = blocca(file("widget.programma")).is_some();
     if nessuno && !cfg!(test) {
         std::process::Command::new(std::env::current_exe()?).spawn()?;
     }
@@ -552,6 +616,35 @@ mod prove {
         dentro.viewports.entry(egui::ViewportId::ROOT).or_default().focused = Some(attiva);
         let mut uscita = ctx.run_ui(dentro, |ui| w.disegna(ui));
         uscita.textures_delta.clear();
+    }
+
+    #[test]
+    fn rilanciato_si_fa_avanti_quello_gia_aperto() {
+        let p = organizer_core::prova::Prova::nuova();
+        assert!(!gia_aperto(None, true), "non c'era nessuno");
+        let aperto = programma_presente().expect("il blocco preso all'avvio");
+        assert!(gia_aperto(None, false), "partito da solo: quello aperto non si disturba");
+        assert!(!file("finestra.apri").exists());
+        // la finestra aperta, che ogni tanto guarda le richieste
+        let risponde = std::thread::spawn(|| {
+            for _ in 0..200 {
+                if let Some(c) = prendi_apri() {
+                    return c;
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            panic!("nessuna richiesta");
+        });
+        assert!(gia_aperto(Some(&p.d), true));
+        assert_eq!(risponde.join().unwrap(), Some(p.d.clone()));
+        // si chiude mentre si aspetta: allora si apre qui
+        let chiude = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(300));
+            drop(aperto);
+        });
+        assert!(!gia_aperto(None, true));
+        chiude.join().unwrap();
+        assert!(programma_presente().is_some() && !file("finestra.apri").exists());
     }
 
     #[test]
