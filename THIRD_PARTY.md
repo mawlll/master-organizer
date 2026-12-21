@@ -20,6 +20,7 @@ download page. Each one keeps its own license.
 | cyanrip | audio CD ripping | LGPL-2.1 | https://github.com/cyanreg/cyanrip |
 | FLAC | lossless audio | BSD-3-Clause (library), GPL-2.0 (tools) | https://xiph.org/flac |
 | MediaInfo | media details | BSD-2-Clause | https://mediaarea.net/MediaInfo |
+| Speedtest CLI (Ookla) | connection speed test | proprietary (free for personal, non-commercial use) | https://www.speedtest.net/apps/cli |
 
 ## Rust libraries compiled into the program
 

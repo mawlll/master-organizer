@@ -11,7 +11,8 @@ use std::time::{Duration, Instant};
 use egui::{Align2, Color32, FontId, RichText, Sense, Stroke, Ui, pos2, vec2};
 use organizer_core::analisi::misura;
 use organizer_core::rete_pc::velocita::{self, Fase, Prova};
-use organizer_core::rete_pc::{self, CAMPIONI, Contatore, collegati, in_bit};
+use organizer_core::rete_pc::{self, CAMPIONI, Contatore, collegati, in_bit, ookla};
+use organizer_core::base::Ferma;
 use organizer_core::{t, tf};
 
 use super::scheda_pc::voci;
@@ -54,11 +55,14 @@ impl Default for Rete {
 impl Rete {
     /// Prende la lettura arrivata e ne chiede un'altra quando e' ora. Si legge in un altro filo: su
     /// alcuni sistemi servono programmi esterni, e la finestra non deve scattare.
-    pub fn campiona(&mut self, ctx: &egui::Context) {
+    /// Torna l'ora della lettura, quando ne e' arrivata una nuova.
+    pub fn campiona(&mut self, ctx: &egui::Context) -> Option<Instant> {
+        let mut nuova = None;
         match self.arriva.as_ref().map(Receiver::try_recv) {
             Some(Ok((quando, schede))) => {
                 self.contatore.campione(&schede, quando);
                 self.schede = schede;
+                nuova = Some(quando);
                 self.arriva = None;
             }
             Some(Err(TryRecvError::Disconnected)) => self.arriva = None,
@@ -78,6 +82,7 @@ impl Rete {
             }
         }
         ctx.request_repaint_after(OGNI);
+        nuova
     }
 
     pub fn leggi_collegati(&mut self, f: &mut Finestra) {
@@ -92,39 +97,82 @@ impl Rete {
         );
     }
 
+    /// La prova con Speedtest di Ookla; se il suo programma manca, prima si propone di metterlo.
     pub fn prova_velocita(&mut self, f: &mut Finestra) {
+        f.in_fondo::<Rete, bool>(&t("Prova della velocità"), false, |_, _| Ok(ookla::trova().is_some()), |s, c_e, f| s.chiedi_prova(f, c_e));
+    }
+
+    fn chiedi_prova(&mut self, f: &mut Finestra, c_e: bool) {
+        let titolo = t("Prova della velocità");
+        if c_e {
+            let domanda = tf(
+                "La prova usa Speedtest di Ookla: scambia dati con un server vicino per circa mezzo minuto e su una linea veloce può consumare più di 1 GB. Ookla riceve il tuo indirizzo IP e i dati della prova.\n\nCon Sì accetti la sua licenza (uso personale) e la sua informativa: {0}\n\nAvviare?",
+                &[&format!("{}  {}", ookla::LICENZA, ookla::INFORMATIVA)],
+            );
+            f.chiedi::<Rete>(&titolo, domanda, |s, f| s.avvia_prova(f, ookla::prova));
+        } else if organizer_core::ambiente::windows() {
+            let domanda = tf(
+                "Serve Speedtest di Ookla, che su questo computer non c'è. È gratuito per uso personale; installandolo ne accetti la licenza: {0}\n\nInstallarlo adesso con winget?",
+                &[&ookla::LICENZA],
+            );
+            f.chiedi::<Rete>(&titolo, domanda, |_, f| {
+                f.in_fondo::<Rete, Result<bool, String>>(
+                    &t("Installo Speedtest di Ookla"),
+                    true,
+                    |ferma, _| Ok(ookla::installa(ferma).map(|()| ookla::trova().is_some())),
+                    |s, esito, f| match esito {
+                        Ok(true) => s.chiedi_prova(f, true),
+                        Ok(false) => f.attenzione(&t("Prova della velocità"), t("Speedtest di Ookla non è installato")),
+                        Err(e) => f.attenzione(&t("Prova della velocità"), tf("La prova non è riuscita: {0}", &[&e])),
+                    },
+                );
+            });
+        } else {
+            let domanda = t("Serve Speedtest di Ookla, che su questo computer non c'è. Aprire la sua pagina ufficiale per installarlo?");
+            f.chiedi::<Rete>(&titolo, domanda, |_, f| {
+                if let Err(e) = organizer_core::processo::apri_indirizzo(ookla::PAGINA) {
+                    f.errore(&t("Prova della velocità"), e.to_string());
+                }
+            });
+        }
+    }
+
+    /// La prova senza programmi in piu', con speed.cloudflare.com.
+    pub fn prova_cloudflare(&mut self, f: &mut Finestra) {
         let domanda = tf(
             "La prova scambia dati con {0} (Cloudflare) per una ventina di secondi: può consumare fino a {1}. Il servizio vede il tuo indirizzo IP.\n\nAvviare?",
             &[&velocita::HOST, &misura(2.0 * velocita::TETTO as f64)],
         );
-        f.chiedi::<Rete>(&t("Prova della velocità"), domanda, |s, f| {
-            let vivo = Arc::clone(&s.vivo);
-            let ctx = f.ctx().clone();
-            s.prova = None;
-            f.in_fondo::<Rete, Result<Prova, String>>(
-                &t("Prova della velocità"),
-                true,
-                move |ferma, _| {
-                    let avanti = |fase, quanto| {
-                        *vivo.lock().unwrap_or_else(PoisonError::into_inner) = Some((fase, quanto));
-                        ctx.request_repaint();
-                    };
-                    let esito = velocita::prova(ferma, &avanti);
-                    *vivo.lock().unwrap_or_else(PoisonError::into_inner) = None;
-                    match esito {
-                        Err(organizer_core::Errore::Annullato) => Err(organizer_core::Errore::Annullato),
-                        altro => Ok(altro.map_err(|e| e.to_string())),
-                    }
-                },
-                |s, esito, f| match esito {
-                    Ok(p) => {
-                        f.stato(t("Prova della velocità finita."));
-                        s.prova = Some(p);
-                    }
-                    Err(e) => f.attenzione(&t("Prova della velocità"), tf("La prova non è riuscita: {0}", &[&e])),
-                },
-            );
-        });
+        f.chiedi::<Rete>(&t("Prova della velocità"), domanda, |s, f| s.avvia_prova(f, velocita::prova));
+    }
+
+    fn avvia_prova(&mut self, f: &mut Finestra, prova: fn(&Ferma, velocita::Avanti) -> organizer_core::Esito<Prova>) {
+        let vivo = Arc::clone(&self.vivo);
+        let ctx = f.ctx().clone();
+        self.prova = None;
+        f.in_fondo::<Rete, Result<Prova, String>>(
+            &t("Prova della velocità"),
+            true,
+            move |ferma, _| {
+                let avanti = |fase, quanto| {
+                    *vivo.lock().unwrap_or_else(PoisonError::into_inner) = Some((fase, quanto));
+                    ctx.request_repaint();
+                };
+                let esito = prova(ferma, &avanti);
+                *vivo.lock().unwrap_or_else(PoisonError::into_inner) = None;
+                match esito {
+                    Err(organizer_core::Errore::Annullato) => Err(organizer_core::Errore::Annullato),
+                    altro => Ok(altro.map_err(|e| e.to_string())),
+                }
+            },
+            |s, esito, f| match esito {
+                Ok(p) => {
+                    f.stato(t("Prova della velocità finita."));
+                    s.prova = Some(p);
+                }
+                Err(e) => f.attenzione(&t("Prova della velocità"), tf("La prova non è riuscita: {0}", &[&e])),
+            },
+        );
     }
 
     /// Le schede mostrate: quelle da cui passa internet, o tutte.
@@ -174,7 +222,13 @@ impl Rete {
         if !r.ip.is_empty() {
             coda = format!("{} {coda}", tf("Indirizzo pubblico: {0} ({1}).", &[&r.ip, &r.paese]));
         }
+        if !r.server.is_empty() {
+            coda = format!("{} {coda}", tf("Server: {0}.", &[&r.server]));
+        }
         ui.add(egui::Label::new(RichText::new(coda).color(p.muto)).wrap());
+        if !r.pagina.is_empty() {
+            ui.hyperlink_to(t("Il risultato su speedtest.net"), &r.pagina);
+        }
     }
 }
 
@@ -261,13 +315,14 @@ impl Scheda for Rete {
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         self.campiona(f.ctx());
-        match Tabella::<()>::pulsanti(ui, p, &["Programmi collegati", "Copia i dati", "Prova la velocità"], true) {
+        match Tabella::<()>::pulsanti(ui, p, &["Programmi collegati", "Copia i dati", "Prova con Cloudflare", "Prova la velocità"], true) {
             Some(0) => self.leggi_collegati(f),
             Some(1) => {
                 f.ctx().copy_text(self.testo());
                 f.stato(t("Dati di rete copiati."));
             }
-            Some(2) => self.prova_velocita(f),
+            Some(2) => self.prova_cloudflare(f),
+            Some(3) => self.prova_velocita(f),
             _ => {}
         }
         ui.add_space(6.0);

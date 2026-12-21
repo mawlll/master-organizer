@@ -49,7 +49,7 @@ fn le_scelte_del_widget_si_salvano_senza_perdere_la_posizione() {
     let s = Scelte { gpu: false, sopra: false, ..Scelte::default() };
     s.salva().unwrap();
     assert_eq!(Scelte::leggi(), s);
-    assert!(!widget::aperto());
+    assert!(!widget::aperto(None));
 }
 
 use organizer_core::prova::Prova;

@@ -144,6 +144,14 @@
     "Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas."
    ],
    [
+    "Vidinad",
+    "Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides."
+   ],
+   [
+    "Klõpsud ja makrod",
+    "Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast."
+   ],
+   [
     "Ajutised failid ja vahemälu",
     "Kui palju ruumi võtavad ajutised failid ja brauserite vahemälud ning valitute puhastamine."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.25.0": [
+   "Vidinad: Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides.",
+   "Klõpsud ja makrod: Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
+   "Võrk: kiirust mõõdetakse pärast sinu nõusolekut Ookla ametliku programmiga Speedtest; Cloudflare'i test jääb alles.",
+   "Teave: Klõps kiirklahvil: see käivitub. Klõps käsul: see kopeeritakse, et terminali kleepida."
+  ],
   "0.24.0": [
    "Taasta failid: otsib NTFS-, FAT32- ja exFAT-failisüsteemis kustutatud failid ja salvestab need teisele kettale. Lähtekettast loetakse ainult.",
    "Kiire ketas: terve NTFS-ketta (C:\\) puhul loeb indeksi kogu ketta asemel. Küsib administraatori luba; kui seda ei anna, kasutab tavalist lugemist.",
@@ -578,7 +592,7 @@
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
       "rühm Eksport, ainult siis, kui ühendad konto: programm suhtleb otse sinu valitud teenusega (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music või sinu enda Jellyfini või Emby server), et lugeda sinu andmeid ja salvestada need CSV-na sinu arvutisse; Spotify käsuga „Impordi“ ka selleks, et kirjutada need sinu näidatud kontole. Juurdepääsutokenid ja küpsised jäävad krüpteeritult sinu arvutisse, paroole ei salvestata ja vastutav töötleja ei saa midagi. Iga teenus töötleb päringut oma privaatsusteate järgi. „Muud teenused“ kasutab mitteametlikke teid, mis võivad olla teenuse tingimustega vastuolus: programm ütleb seda enne ühendamist;",
       "Kaugjuhtimine ja Androidi rakendus, ainult kui need sisse lülitad: telefon juhib programmi krüpteeritud kanalis (Noise), mis seotakse ainult üks kord kehtiva QR-koodiga; andmed liiguvad arvutist telefoni ja jäävad sinna, vastutavale töötlejale ei jõua midagi. Ühendus käib sinu koduvõrgu kaudu, Tailscale'i kaudu (Tailscale Inc., mis töötleb seadmete IP-aadresse oma privaatsuspoliitika järgi) või ise majutatud releeserveri kaudu, mis näeb ainult IP-aadresse, kellaaegu ja liikluse mahtu. Androidi rakendusel pole kontot, reklaame ega telemeetriat; see kasutab kaamerat ainult QR-koodi lugemiseks ja failidele juurdepääsu ainult telefonis olevate funktsioonide jaoks. Iga seotud telefoni saab arvutist tühistada;",
-      "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi;",
+      "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi; valikuga „Testi kiirust“ toimub vahetus Ookla (Ookla, LLC) Speedtesti serveritega ning Ookla saab sinu IP-aadressi ja testi andmed;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
       "jaotis Muusikaraamatukogu, kui jätad linnukese «otsi aastat ja kaanepilti võrgust»: esitaja ja album koos sinu IP-aadressiga jõuavad MusicBrainzi ja Cover Art Archive'i (Internet Archive);",
       "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu."
@@ -1078,7 +1092,7 @@
     "Võrk",
     [
      "Üleval on näha, kui palju praegu alla ja üles laed, viimase kahe minuti graafikuga. Allpool iga võrgukaardi kohta: aadressid, ruuter, DNS ja liiklus arvuti sisselülitamisest saadik. <strong>Ühendatud programmid</strong> loetleb, millistel programmidel on internetti avatud ühendused ja kellega.",
-     "<strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist aadressiga speed.cloudflare.com. Käivitub ainult siis, kui ütled jah, ja võib kulutada kuni 500 MB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata."
+     "<strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist programmiga Speedtest (Ookla). Käivitub ainult siis, kui ütled jah, ja võib kulutada üle 1 GB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata. <strong>Testi Cloudflare'iga</strong> mõõdab aadressiga speed.cloudflare.com, ilma lisaprogrammideta, ja kulutab kuni 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas. Vajutage „Käivita jälgimine“, et näha andmeid reaalajas.",
      "Vidin töölaual: lohistage, kuhu soovite; sulgege selle ×-st.",
      "Protsessori temperatuuri ei saa siin ilma süsteemidraiverita lugeda."
+    ]
+   ],
+   [
+    "Vidinad",
+    [
+     "Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides.",
+     "Vidinal: paremklõps avab seaded või peidab selle."
+    ]
+   ],
+   [
+    "Klõpsud ja makrod",
+    [
+     "Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
+     "Windows ei luba klõpsata ega kirjutada administraatorina avatud akendes, kui Master Organizer seda ise pole.",
+     "Linux: Wayland ei luba seda programmidele: vaja on X11 (Xorg) seanssi."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust)."
      ],
      "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, igal käivitamisel, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
-     "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.",
+     "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (Ookla, speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.",
      "Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.",
      "Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata."
     ]

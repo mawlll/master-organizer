@@ -16,142 +16,6 @@
   "gruppi": [
    {
     "titolo": {
-     "it": "Già fatto",
-     "en": "Already done"
-    },
-    "voci": [
-     {
-      "s": "f",
-      "it": "Recupera file: ritrova i file cancellati da un disco NTFS con nome e cartella, leggendo il disco senza mai scriverci",
-      "en": "Recover files: finds deleted files on an NTFS disk with name and folder, reading the disk and never writing to it"
-     },
-     {
-      "s": "f",
-      "it": "Recupera file: 306 file su 306 recuperati identici da un disco di prova",
-      "en": "Recover files: 306 files out of 306 recovered identical from a test disk"
-     },
-     {
-      "s": "f",
-      "it": "Recupera file: tre file cancellati da poco da un disco a piatti vero, recuperati identici",
-      "en": "Recover files: three recently deleted files recovered identical from a real hard disk"
-     },
-     {
-      "s": "f",
-      "it": "Recupera file: salvare sullo stesso disco da cui si recupera è rifiutato",
-      "en": "Recover files: saving to the same disk you are recovering from is refused"
-     },
-     {
-      "s": "f",
-      "it": "Disco, lettura veloce: un SSD con 2,4 milioni di file letto in 19 secondi invece di 68",
-      "en": "Disk, fast reading: an SSD with 2.4 million files read in 19 seconds instead of 68"
-     },
-     {
-      "s": "f",
-      "it": "Driver e controller: 269 dispositivi di un PC vero letti in un secondo, con versioni, date ed errori uguali a quelli di Windows",
-      "en": "Drivers and controllers: 269 devices of a real PC read in one second, with the same versions, dates and errors that Windows reports"
-     },
-     {
-      "s": "f",
-      "it": "Driver e controller: copia dei 124 driver aggiunti a Windows, identica all'originale",
-      "en": "Drivers and controllers: copy of the 124 drivers added to Windows, identical to the original"
-     },
-     {
-      "s": "f",
-      "it": "Driver e controller: i driver nuovi si cercano solo da Windows Update, dal catalogo di Microsoft e dalla pagina del produttore",
-      "en": "Drivers and controllers: new drivers are looked for only in Windows Update, the Microsoft catalogue and the manufacturer's page"
-     },
-     {
-      "s": "f",
-      "it": "Recupero profondo: 34 file veri su 35 (foto, video, musica, documenti, archivi) ritrovati identici dal solo contenuto, su un disco di prova",
-      "en": "Deep recovery: 34 real files out of 35 (photos, videos, music, documents, archives) found identical from their content alone, on a test disk"
-     },
-     {
-      "s": "f",
-      "it": "Recupero profondo: confronto con PhotoRec sullo stesso disco di prova: 34 file identici contro 26, e nessun file falso",
-      "en": "Deep recovery: compared with PhotoRec on the same test disk: 34 identical files against 26, and no false files"
-     },
-     {
-      "s": "f",
-      "it": "Recupera file: anteprima delle foto prima di salvarle",
-      "en": "Recover files: photo preview before saving"
-     },
-     {
-      "s": "f",
-      "it": "Recupero da FAT32 ed exFAT: 37 file su 37 ritrovati identici dalle cartelle di due dischi di prova, e 36 su 37 dopo una formattazione veloce",
-      "en": "Recovery from FAT32 and exFAT: 37 files out of 37 found identical from the folders of two test disks, and 36 out of 37 after a quick format"
-     },
-     {
-      "s": "f",
-      "it": "Avvia come amministratore (Windows): il programma si chiude, riparte con il consenso di Windows e ricorda la scelta; provato dal titolare",
-      "en": "Start as administrator (Windows): the program closes, restarts with Windows consent and remembers the choice; tried by the owner"
-     },
-     {
-      "s": "f",
-      "it": "Aggiornamenti dei programmi: con i permessi di amministratore riescono quelli che prima si bloccavano; provato dal titolare",
-      "en": "Program updates: with administrator rights, the ones that used to stop now succeed; tried by the owner"
-     }
-    ]
-   },
-   {
-    "titolo": {
-     "it": "In prova",
-     "en": "Being tested"
-    },
-    "voci": [
-     {
-      "s": "p",
-      "it": "Recupera file su un SSD: lì i file cancellati spesso sono già svuotati o riusati; nella prima prova 2 file su 4 sono usciti rovinati",
-      "en": "Recover files on an SSD: deleted files there are often already erased or reused; in the first trial 2 files out of 4 came out damaged"
-     },
-     {
-      "s": "p",
-      "it": "Recupera file: le ultime correzioni alla finestra sono collaudate in automatico, non ancora guardate a mano",
-      "en": "Recover files: the latest window fixes are tested automatically, not yet looked at by hand"
-     },
-     {
-      "s": "p",
-      "it": "Disco, lettura veloce: provata su un SSD dalla riga di comando, non ancora dalla finestra né su un disco a piatti",
-      "en": "Disk, fast reading: tried on an SSD from the command line, not yet from the window or on a hard disk"
-     },
-     {
-      "s": "p",
-      "it": "App Android: «Controlla versione» a mano e scelta dell'aspetto, scritte; prova su un telefono vero non registrata",
-      "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
-     },
-     {
-      "s": "p",
-      "it": "Driver e controller: rimettere i driver dalla copia su un Windows reinstallato, non ancora provato",
-      "en": "Drivers and controllers: restoring the drivers from the copy on a reinstalled Windows, not tried yet"
-     },
-     {
-      "s": "p",
-      "it": "Recupero profondo su un disco vero: ferma e riprendi, durata e risultati",
-      "en": "Deep recovery on a real disk: stop and resume, duration and results"
-     },
-     {
-      "s": "p",
-      "it": "Recupero da una chiavetta o una scheda vera (FAT32 ed exFAT)",
-      "en": "Recovery from a real USB stick or card (FAT32 and exFAT)"
-     },
-     {
-      "s": "p",
-      "it": "Aggiornamenti: alcuni programmi restano non aggiornabili anche da amministratore (programma in uso, installato in un altro modo, nessun aggiornamento adatto); ora il motivo è scritto in parole",
-      "en": "Updates: a few programs still cannot be updated even as administrator (program in use, installed another way, no suitable update); the reason is now written in plain words"
-     },
-     {
-      "s": "p",
-      "it": "Aggiornamenti automatici: lista a parte, ogni 24 ore o ogni 7 giorni, a programma aperto; collaudati in automatico, non ancora provati a lungo sul PC",
-      "en": "Automatic updates: a separate list, every 24 hours or every 7 days, while the program is open; tested automatically, not yet tried for long on a real PC"
-     },
-     {
-      "s": "p",
-      "it": "«Torna senza permessi admin»: toglie la scelta e riparte come utente normale; collaudato in automatico, non ancora provato a mano",
-      "en": "“Back to normal rights”: removes the choice and restarts as a normal user; tested automatically, not yet tried by hand"
-     }
-    ]
-   },
-   {
-    "titolo": {
      "it": "Ancora da fare",
      "en": "Still to do"
     },
@@ -160,11 +24,6 @@
       "s": "d",
       "it": "Recupera file: file vecchi e molto frammentati su un disco a piatti vero",
       "en": "Recover files: old and heavily fragmented files on a real hard disk"
-     },
-     {
-      "s": "d",
-      "it": "Traduzione dei testi nuovi nelle altre lingue",
-      "en": "Translation of the new texts into the other languages"
      },
      {
       "s": "d",
@@ -415,6 +274,151 @@
      "s": "p",
      "it": "Avvia come amministratore e Torna senza permessi admin dalla Home",
      "en": "Start as administrator and Back to no admin rights from Home"
+    },
+    {
+     "s": "p",
+     "it": "Sezione Widget: più riquadri trasparenti sul desktop (rete anche in MB/s, CPU, RAM, GPU, dischi), righe, caratteri, colori, non cliccabile, menu col tasto destro (provata su Windows 11 e Linux X11 il 21/12; Mac da provare)",
+     "en": "Widget section: several transparent boxes on the desktop (network also in MB/s, CPU, RAM, GPU, disks), rows, font size, colours, click-through, right-click menu (tried on Windows 11 and Linux X11 on Dec 21; Mac still to try)"
+    },
+    {
+     "s": "p",
+     "it": "Rete: prova della velocità con Speedtest di Ookla, e con Cloudflare senza programmi in più (il programma di Ookla risponde su Windows 11; da provare dalla finestra, con l'installazione, su Linux e su Mac)",
+     "en": "Network: speed test with Speedtest by Ookla, and with Cloudflare without extra programs (Ookla's program answers on Windows 11; still to try from the window, with the installation, on Linux and on Mac)"
+    },
+    {
+     "s": "p",
+     "it": "Informazioni: scorciatoie del sistema che si attivano con un clic e comandi da terminale che si copiano (provate su Windows 11 il 21/12; Linux e Mac da provare)",
+     "en": "About: system shortcuts that run with a click and terminal commands to copy (tried on Windows 11 on Dec 21; Linux and Mac still to try)"
+    },
+    {
+     "s": "f",
+     "it": "Recupera file: ritrova i file cancellati da un disco NTFS con nome e cartella, leggendo il disco senza mai scriverci",
+     "en": "Recover files: finds deleted files on an NTFS disk with name and folder, reading the disk and never writing to it"
+    },
+    {
+     "s": "f",
+     "it": "Recupera file: 306 file su 306 recuperati identici da un disco di prova",
+     "en": "Recover files: 306 files out of 306 recovered identical from a test disk"
+    },
+    {
+     "s": "f",
+     "it": "Recupera file: tre file cancellati da poco da un disco a piatti vero, recuperati identici",
+     "en": "Recover files: three recently deleted files recovered identical from a real hard disk"
+    },
+    {
+     "s": "f",
+     "it": "Recupera file: salvare sullo stesso disco da cui si recupera è rifiutato",
+     "en": "Recover files: saving to the same disk you are recovering from is refused"
+    },
+    {
+     "s": "f",
+     "it": "Disco, lettura veloce: un SSD con 2,4 milioni di file letto in 19 secondi invece di 68",
+     "en": "Disk, fast reading: an SSD with 2.4 million files read in 19 seconds instead of 68"
+    },
+    {
+     "s": "f",
+     "it": "Driver e controller: 269 dispositivi di un PC vero letti in un secondo, con versioni, date ed errori uguali a quelli di Windows",
+     "en": "Drivers and controllers: 269 devices of a real PC read in one second, with the same versions, dates and errors that Windows reports"
+    },
+    {
+     "s": "f",
+     "it": "Driver e controller: copia dei 124 driver aggiunti a Windows, identica all'originale",
+     "en": "Drivers and controllers: copy of the 124 drivers added to Windows, identical to the original"
+    },
+    {
+     "s": "f",
+     "it": "Driver e controller: i driver nuovi si cercano solo da Windows Update, dal catalogo di Microsoft e dalla pagina del produttore",
+     "en": "Drivers and controllers: new drivers are looked for only in Windows Update, the Microsoft catalogue and the manufacturer's page"
+    },
+    {
+     "s": "f",
+     "it": "Recupero profondo: 34 file veri su 35 (foto, video, musica, documenti, archivi) ritrovati identici dal solo contenuto, su un disco di prova",
+     "en": "Deep recovery: 34 real files out of 35 (photos, videos, music, documents, archives) found identical from their content alone, on a test disk"
+    },
+    {
+     "s": "f",
+     "it": "Recupero profondo: confronto con PhotoRec sullo stesso disco di prova: 34 file identici contro 26, e nessun file falso",
+     "en": "Deep recovery: compared with PhotoRec on the same test disk: 34 identical files against 26, and no false files"
+    },
+    {
+     "s": "f",
+     "it": "Recupera file: anteprima delle foto prima di salvarle",
+     "en": "Recover files: photo preview before saving"
+    },
+    {
+     "s": "f",
+     "it": "Recupero da FAT32 ed exFAT: 37 file su 37 ritrovati identici dalle cartelle di due dischi di prova, e 36 su 37 dopo una formattazione veloce",
+     "en": "Recovery from FAT32 and exFAT: 37 files out of 37 found identical from the folders of two test disks, and 36 out of 37 after a quick format"
+    },
+    {
+     "s": "f",
+     "it": "Avvia come amministratore (Windows): il programma si chiude, riparte con il consenso di Windows e ricorda la scelta; provato dal titolare",
+     "en": "Start as administrator (Windows): the program closes, restarts with Windows consent and remembers the choice; tried by the owner"
+    },
+    {
+     "s": "f",
+     "it": "Aggiornamenti dei programmi: con i permessi di amministratore riescono quelli che prima si bloccavano; provato dal titolare",
+     "en": "Program updates: with administrator rights, the ones that used to stop now succeed; tried by the owner"
+    },
+    {
+     "s": "p",
+     "it": "Recupera file su un SSD: lì i file cancellati spesso sono già svuotati o riusati; nella prima prova 2 file su 4 sono usciti rovinati",
+     "en": "Recover files on an SSD: deleted files there are often already erased or reused; in the first trial 2 files out of 4 came out damaged"
+    },
+    {
+     "s": "p",
+     "it": "Recupera file: le ultime correzioni alla finestra sono collaudate in automatico, non ancora guardate a mano",
+     "en": "Recover files: the latest window fixes are tested automatically, not yet looked at by hand"
+    },
+    {
+     "s": "p",
+     "it": "Disco, lettura veloce: provata su un SSD dalla riga di comando, non ancora dalla finestra né su un disco a piatti",
+     "en": "Disk, fast reading: tried on an SSD from the command line, not yet from the window or on a hard disk"
+    },
+    {
+     "s": "p",
+     "it": "Driver e controller: rimettere i driver dalla copia su un Windows reinstallato, non ancora provato",
+     "en": "Drivers and controllers: restoring the drivers from the copy on a reinstalled Windows, not tried yet"
+    },
+    {
+     "s": "p",
+     "it": "Recupero profondo su un disco vero: ferma e riprendi, durata e risultati",
+     "en": "Deep recovery on a real disk: stop and resume, duration and results"
+    },
+    {
+     "s": "p",
+     "it": "Recupero da una chiavetta o una scheda vera (FAT32 ed exFAT)",
+     "en": "Recovery from a real USB stick or card (FAT32 and exFAT)"
+    },
+    {
+     "s": "p",
+     "it": "Aggiornamenti: alcuni programmi restano non aggiornabili anche da amministratore (programma in uso, installato in un altro modo, nessun aggiornamento adatto); ora il motivo è scritto in parole",
+     "en": "Updates: a few programs still cannot be updated even as administrator (program in use, installed another way, no suitable update); the reason is now written in plain words"
+    },
+    {
+     "s": "p",
+     "it": "Aggiornamenti automatici: lista a parte, ogni 24 ore o ogni 7 giorni, a programma aperto; collaudati in automatico, non ancora provati a lungo sul PC",
+     "en": "Automatic updates: a separate list, every 24 hours or every 7 days, while the program is open; tested automatically, not yet tried for long on a real PC"
+    },
+    {
+     "s": "p",
+     "it": "«Torna senza permessi admin»: toglie la scelta e riparte come utente normale; collaudato in automatico, non ancora provato a mano",
+     "en": "“Back to normal rights”: removes the choice and restarts as a normal user; tested automatically, not yet tried by hand"
+    },
+    {
+     "s": "f",
+     "it": "Clic e macro su Windows 11: clic automatici, registrazione, ripetizione e F8 provati sulla finestra vera",
+     "en": "Clicks and macros on Windows 11: automatic clicks, recording, replay and F8 tried on the real window"
+    },
+    {
+     "s": "p",
+     "it": "Clic e macro su Linux: mouse e tastiera provati su un X11 di prova; da provare su un desktop vero",
+     "en": "Clicks and macros on Linux: mouse and keyboard tried on a test X11; to be tried on a real desktop"
+    },
+    {
+     "s": "d",
+     "it": "Clic e macro su macOS: scritti, da provare su un Mac vero",
+     "en": "Clicks and macros on macOS: written, to be tried on a real Mac"
     }
    ]
   },
@@ -549,6 +553,11 @@
      "s": "p",
      "it": "Aspetto: tema in tendina, interruttori Scuro e Come il telefono (APK 0.2.5)",
      "en": "Appearance: theme in a dropdown, Dark and Like the phone switches (APK 0.2.5)"
+    },
+    {
+     "s": "p",
+     "it": "App Android: «Controlla versione» a mano e scelta dell'aspetto, scritte; prova su un telefono vero non registrata",
+     "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
     }
    ]
   }

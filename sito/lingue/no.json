@@ -144,6 +144,14 @@
     "Prosessor, minne, skjermkort, disker og nettverk i sanntid, også i en widget på skrivebordet."
    ],
    [
+    "Widgeter",
+    "Små gjennomsiktige widgeter på skrivebordet: nettverk, prosessor, minne, skjermkort og disker, i dine farger."
+   ],
+   [
+    "Klikk og makroer",
+    "Automatiske klikk med mellomrom og makroer for mus og tastatur du kan ta opp og gjenta. F8 (Mac: Esc) stopper alt, fra alle vinduer."
+   ],
+   [
     "Midlertidig og hurtigminne",
     "Hvor mye plass midlertidige filer og nettleserbuffer tar, og opprydding av det du velger."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "SHA-256-fingeravtrykket til sertifikatet APK-en er signert med, er <code class=\"impronta\">{c}</code>. Med Android-verktøyene: <code>apksigner verify --print-certs {f}</code>. Oppdateringer av appen har alltid samme sertifikat: Android nekter å installere en APK signert av noen andre over den."
  },
  "novita": {
+  "0.25.0": [
+   "Widgeter: Små gjennomsiktige widgeter på skrivebordet: nettverk, prosessor, minne, skjermkort og disker, i dine farger.",
+   "Klikk og makroer: Automatiske klikk med mellomrom og makroer for mus og tastatur du kan ta opp og gjenta. F8 (Mac: Esc) stopper alt, fra alle vinduer.",
+   "Nettverk: hastigheten måles med Ooklas offisielle program Speedtest, etter ditt Ja; testen med Cloudflare er der fortsatt.",
+   "Om programmet: Klikk på en snarvei: den kjøres. Klikk på en kommando: den kopieres, så du kan lime den inn i terminalen."
+  ],
   "0.24.0": [
    "Gjenoppretting av filer: leter etter slettede filer på NTFS, FAT32 og exFAT og lagrer dem på en annen disk. Startdisken leses bare.",
    "Rask disk: på en hel NTFS-disk (C:\\) leser den indeksen i stedet for hele disken. Ber om administratortillatelse; hvis du ikke gir den, bruker den vanlig lesing.",
@@ -578,7 +592,7 @@
       "delen Programmer: winget (Microsoft) eller apt/dnf/zypper/pacman laster ned programmene du har valgt og ser etter oppdateringer, når du ber om det;",
       "gruppen Eksport, bare hvis du kobler til en konto: programmet snakker direkte med tjenesten du velger (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music eller din egen Jellyfin- eller Emby-server) for å lese dataene dine og lagre dem som CSV på datamaskinen din; med «Importer» for Spotify også for å skrive dem til kontoen du angir. Tilgangstokener og informasjonskapsler blir liggende kryptert på datamaskinen din, passord lagres ikke, og den behandlingsansvarlige mottar ingenting. Hver tjeneste behandler forespørselen etter sin egen personvernerklæring. «Andre tjenester» bruker uoffisielle veier som kan være i strid med tjenestens vilkår: det får du vite før du kobler til;",
       "Fjernstyring og Android-app, bare hvis du slår dem på: telefonen styrer programmet over en kryptert kanal (Noise) sammenkoblet med en QR-kode som bare virker én gang; dataene går fra PC-en til telefonen og blir der, ingenting når den behandlingsansvarlige. Tilkoblingen går gjennom hjemmenettet ditt, gjennom Tailscale (Tailscale Inc., som behandler enhetenes IP-adresser etter sin egen personvernerklæring) eller gjennom et relé du drifter selv, som bare ser IP-adresser, tidspunkter og trafikkmengde. Android-appen har ingen konto, ingen reklame og ingen telemetri; den bruker kameraet bare til å lese QR-koden og filtilgangen bare til funksjonene på telefonen. Hver sammenkoblet telefon kan tilbakekalles fra PC-en;",
-      "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din;",
+      "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din; med «Test hastigheten» skjer utvekslingen med serverne til Speedtest fra Ookla (Ookla, LLC), som mottar IP-adressen din og testdataene;",
       "delen Søkbare PDF-er, første gang du bruker et språk: språkfilen lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din. Dokumentene leses på datamaskinen din og sendes ingen steder;",
       "delen Musikkbibliotek, hvis du lar «søk år og omslag på nettet» stå avmerket: artist og album kommer, sammen med IP-adressen din, til MusicBrainz og Cover Art Archive (Internet Archive);",
       "delen Medier, opplysninger og omslag, når du ber om det: tittelen og forfatteren du søker etter, sammen med IP-adressen din, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, hver under sin egen personvernerklæring; noen ligger utenfor Den europeiske union."
@@ -1078,7 +1092,7 @@
     "Nettverk",
     [
      "Øverst hvor mye du laster ned og opp akkurat nå, med grafen for de to siste minuttene. Nedenfor, for hvert nettverkskort: adresser, ruter, DNS og trafikk siden datamaskinen ble slått på. <strong>Tilkoblede programmer</strong> viser hvilke programmer som har åpne forbindelser til internett, og med hvem.",
-     "<strong>Test hastigheten</strong> måler forsinkelse, nedlasting og opplasting med speed.cloudflare.com. Den starter bare hvis du sier ja, og kan bruke opptil 500 MB: vær forsiktig med mobildata. Alt annet leses fra datamaskinen, uten å gå ut på nettet."
+     "<strong>Test hastigheten</strong> måler forsinkelse, nedlasting og opplasting med Speedtest (Ookla). Den starter bare hvis du sier ja, og kan bruke mer enn 1 GB: vær forsiktig med mobildata. Alt annet leses fra datamaskinen, uten å gå ut på nettet. <strong>Test med Cloudflare</strong> måler med speed.cloudflare.com, uten ekstra programmer, og bruker høyst 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Prosessor, minne, skjermkort, disker og nettverk i sanntid, også i en widget på skrivebordet. Trykk på «Start overvåking» for å se data i sanntid.",
      "Widget på skrivebordet: dra den dit du vil; lukkes med ×.",
      "Prosessortemperaturen kan ikke leses her uten en systemdriver."
+    ]
+   ],
+   [
+    "Widgeter",
+    [
+     "Små gjennomsiktige widgeter på skrivebordet: nettverk, prosessor, minne, skjermkort og disker, i dine farger.",
+     "På widgeten: høyreklikk for innstillinger eller for å skjule den."
+    ]
+   ],
+   [
+    "Klikk og makroer",
+    [
+     "Automatiske klikk med mellomrom og makroer for mus og tastatur du kan ta opp og gjenta. F8 (Mac: Esc) stopper alt, fra alle vinduer.",
+     "Windows lar ikke programmer klikke eller skrive i vinduer åpnet som administrator hvis Master Organizer ikke er det.",
+     "Linux: Wayland lar ikke programmer gjøre dette: det trengs en X11-økt (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME)."
      ],
      "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, ved hver oppstart, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
-     "Alltid og bare på din forespørsel går også hastighetstesten (speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din.",
+     "Alltid og bare på din forespørsel går også hastighetstesten (Ookla, speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din.",
      "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.",
      "Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere."
     ]

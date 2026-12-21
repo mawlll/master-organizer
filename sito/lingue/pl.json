@@ -144,6 +144,14 @@
     "Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie."
    ],
    [
+    "Widżety",
+    "Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach."
+   ],
+   [
+    "Kliknięcia i makra",
+    "Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna."
+   ],
+   [
     "Tymczasowe i pamięć podręczna",
     "Ile miejsca zajmują pliki tymczasowe i pamięć podręczna przeglądarek oraz czyszczenie wybranych."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Odcisk SHA-256 certyfikatu, którym podpisano APK, to <code class=\"impronta\">{c}</code>. Narzędziami Androida: <code>apksigner verify --print-certs {f}</code>. Aktualizacje aplikacji mają zawsze ten sam certyfikat: Android odmówi zainstalowania na niej APK podpisanego przez kogoś innego."
  },
  "novita": {
+  "0.25.0": [
+   "Widżety: Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.",
+   "Kliknięcia i makra: Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.",
+   "Sieć: szybkość mierzy oficjalny program Speedtest firmy Ookla, po Twojej zgodzie; test z Cloudflare pozostaje.",
+   "O programie: Kliknięcie skrótu: uruchamia go. Kliknięcie polecenia: kopiuje je, do wklejenia w terminalu."
+  ],
   "0.24.0": [
    "Odzyskiwanie plików: szuka usuniętych plików na NTFS, FAT32 i exFAT i zapisuje je na innym dysku. Dysk źródłowy jest tylko odczytywany.",
    "Szybki dysk: na całym dysku NTFS (C:\\) odczytuje indeks zamiast całego dysku. Prosi o uprawnienia administratora; jeśli ich nie przyznasz, używa zwykłego odczytu.",
@@ -578,7 +592,7 @@
       "sekcja Programy: winget (Microsoft) lub apt/dnf/zypper/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
       "grupa Eksport, tylko jeśli połączysz konto: program komunikuje się bezpośrednio z wybraną przez Ciebie usługą (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music albo Twój serwer Jellyfin lub Emby), aby odczytać Twoje dane i zapisać je w CSV na Twoim komputerze; przy „Importuj” w Spotify także po to, aby zapisać je na wskazanym przez Ciebie koncie. Tokeny dostępu i pliki cookie pozostają zaszyfrowane na Twoim komputerze, hasła nie są zapisywane, a administrator niczego nie otrzymuje. Każda usługa przetwarza żądanie zgodnie z własną polityką prywatności. „Inne usługi” korzysta z dróg nieoficjalnych, które mogą być sprzeczne z warunkami usługi: program mówi o tym przed połączeniem;",
       "Zdalny dostęp i aplikacja Android, tylko jeśli je włączysz: telefon steruje programem szyfrowanym kanałem (Noise) sparowanym kodem QR ważnym jeden raz; dane trafiają z PC na telefon i tam zostają, nic nie trafia do administratora. Połączenie przechodzi przez Twoją sieć domową, przez Tailscale (Tailscale Inc., która przetwarza adresy IP urządzeń zgodnie z własną polityką prywatności) lub przez przekaźnik, który hostujesz sam i który widzi tylko adresy IP, godziny i ilość ruchu. Aplikacja Android nie ma konta, reklam ani telemetrii; używa aparatu tylko do odczytania kodu QR, a dostępu do plików tylko do funkcji na telefonie. Każdy sparowany telefon można odwołać z PC;",
-      "sekcja Sieć, test szybkości, gdy go uruchamiasz: wymienia dane testowe z speed.cloudflare.com (Cloudflare, Inc.), który otrzymuje Twój adres IP;",
+      "sekcja Sieć, test szybkości, gdy go uruchamiasz: wymienia dane testowe z speed.cloudflare.com (Cloudflare, Inc.), który otrzymuje Twój adres IP; przy „Testuj szybkość” wymiana odbywa się z serwerami Speedtest firmy Ookla (Ookla, LLC), która otrzymuje Twój adres IP i dane testu;",
       "sekcja Przeszukiwalne pliki PDF, za pierwszym razem, gdy używasz języka: plik języka jest pobierany z GitHub (GitHub, Inc.), który otrzymuje Twój adres IP. Dokumenty są odczytywane na Twoim komputerze i nigdzie nie są wysyłane;",
       "sekcja Biblioteka muzyczna, jeśli zostawisz zaznaczone „szukaj roku i okładki w sieci”: wykonawca i album, razem z Twoim adresem IP, trafiają do MusicBrainz i Cover Art Archive (Internet Archive);",
       "sekcja Media, dane i okładki, gdy o to poprosisz: szukany tytuł i autor wraz z Twoim adresem IP trafiają do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) lub AniList, każdy na podstawie własnej polityki prywatności; część znajduje się poza Unią Europejską."
@@ -1078,7 +1092,7 @@
     "Sieć",
     [
      "U góry widać, ile teraz pobierasz i wysyłasz, z wykresem ostatnich dwóch minut. Niżej, dla każdej karty sieciowej: adresy, router, DNS i ruch od włączenia komputera. <strong>Połączone programy</strong> wypisuje, które programy mają otwarte połączenia z internetem, i z kim.",
-     "<strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez speed.cloudflare.com. Rusza tylko po Twoim „tak” i może zużyć do 500 MB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci."
+     "<strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez Speedtest (Ookla). Rusza tylko po Twoim „tak” i może zużyć ponad 1 GB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci. <strong>Testuj z Cloudflare</strong> mierzy przez speed.cloudflare.com, bez dodatkowych programów, i zużywa najwyżej 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie. Naciśnij „Uruchom monitor”, aby zobaczyć dane na żywo.",
      "Widżet na pulpicie: przeciągnij go, gdzie chcesz; zamkniesz go jego ×.",
      "Temperatury procesora nie da się tu odczytać bez sterownika systemowego."
+    ]
+   ],
+   [
+    "Widżety",
+    [
+     "Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.",
+     "Na widżecie: prawy przycisk otwiera ustawienia lub go ukrywa."
+    ]
+   ],
+   [
+    "Kliknięcia i makra",
+    [
+     "Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.",
+     "Windows nie pozwala klikać ani pisać w oknach otwartych jako administrator, jeśli Master Organizer nim nie jest.",
+     "Linux: Wayland nie pozwala na to programom: potrzebna jest sesja X11 (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (lub folder ustawiony przez XDG_DATA_HOME)."
      ],
      "Prywatność: bez konta i bez telemetrii. Program łączy się z siecią tylko wtedy, gdy go o to poprosisz: winget, apt, dnf, zypper, pacman lub Homebrew do instalacji, pobieranie FFmpeg i ab-av1 z GitHub oraz usługi sekcji Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), które otrzymują szukany tytuł i twój adres IP. Sam z siebie, przy każdym uruchomieniu, odczytuje numer najnowszej wersji ze strony Master Organizer: strona otrzymuje twój adres IP i używaną przez ciebie wersję. Można to wyłączyć w Ustawieniach.",
-     "Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.",
+     "Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (Ookla, speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.",
      "Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Jeśli ta instalacja umie aktualizować się sama (instalator lub pojedynczy plik dla Windows, AppImage, pojedynczy plik dla Linuksa, pakiet .deb, Arch lub .rpm, aplikacja na Maca), program pyta „Pobrać i zainstalować teraz?”: po wybraniu „Tak” pobiera plik z tej strony, sprawdza sumę kontrolną SHA-256 i podpis cyfrowy (Ed25519, z kluczem publicznym wpisanym w program) i, jeśli któreś się nie zgadza, usuwa plik i nigdy go nie otwiera. Potem instaluje: instalator Windows sam się zamyka i otwiera ponownie, pojedynczy plik i AppImage są podmieniane, pakiety Linuksa proszą system o hasło (pkexec), aplikacja na Maca jest podmieniana w Programach. W Dockerze nie ma aktualizacji: pobiera się nowy obraz. Tam, gdzie nie jest to przewidziane, pokazuje sumę kontrolną SHA-256 i otwiera stronę pobierania.",
      "Master Organizer to wolne oprogramowanie (GPL-3.0-or-later), dostarczane w stanie, w jakim jest, i bez gwarancji. Miej kopię zapasową ważnych plików, sprawdzaj podgląd i używaj go tylko na plikach, którymi masz prawo zarządzać."
     ]

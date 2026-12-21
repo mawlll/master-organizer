@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! Collaudi della sezione «Clic e macro», con mouse e tastiera finti.
+
+use std::sync::{Arc, Mutex};
+
+use organizer_core::prova::Prova;
+
+use super::*;
+use crate::banco::{self, aspetta, premi};
+
+/// Mani finte: segnano quello che fanno; da registrare c'e' il tasto 65 premuto e lasciato, poi F8.
+struct Finte {
+    fatto: Arc<Mutex<Vec<Passo>>>,
+    giro: usize,
+}
+
+impl Mani for Finte {
+    fn posizione(&mut self) -> Result<(i32, i32), String> {
+        self.giro += 1;
+        Ok((7, 8))
+    }
+    fn bottoni(&mut self) -> Result<[bool; 3], String> {
+        Ok([false; 3])
+    }
+    fn tasti(&mut self) -> Result<Vec<u16>, String> {
+        Ok(if self.giro == 1 { vec![65] } else { vec![] })
+    }
+    fn premuto_ferma(&mut self) -> bool {
+        self.giro > 3
+    }
+    fn muovi(&mut self, x: i32, y: i32) -> Result<(), String> {
+        self.fatto.lock().unwrap().push(Passo::Muovi(x, y));
+        Ok(())
+    }
+    fn bottone(&mut self, n: u8, giu: bool) -> Result<(), String> {
+        self.fatto.lock().unwrap().push(Passo::Bottone(n, giu));
+        Ok(())
+    }
+    fn tasto(&mut self, c: u16, giu: bool) -> Result<(), String> {
+        self.fatto.lock().unwrap().push(Passo::Tasto(c, giu));
+        Ok(())
+    }
+    fn nome(&mut self, _: u16) -> String {
+        "A".to_string()
+    }
+}
+
+fn innesta(p: &Prova) -> Arc<Mutex<Vec<Passo>>> {
+    let fatto: Arc<Mutex<Vec<Passo>>> = Arc::default();
+    let f = fatto.clone();
+    p.innesta("clic.mani", Arc::new(move || Box::new(Finte { fatto: f.clone(), giro: 0 }) as Box<dyn Mani>) as clic::ApriFinto);
+    fatto
+}
+
+#[test]
+fn l_autoclick_parte_dal_pulsante_e_si_ricorda() {
+    let p = Prova::nuova();
+    let fatto = innesta(&p);
+    let mut h = banco::apri("Clic");
+    {
+        let s = banco::sezione::<Clic>(&mut h);
+        (s.archivio.autoclick.ogni, s.archivio.autoclick.quanti) = (10, 2);
+    }
+    premi(&mut h, &t("Avvia tra 3 secondi"));
+    aspetta(&mut h);
+    assert_eq!(fatto.lock().unwrap().len(), 4);
+    assert_eq!(banco::stato(&mut h), tf("Clic fatti: {0}.", &[&2]));
+    assert_eq!(Archivio::leggi().unwrap().autoclick.quanti, 2);
+    premi(&mut h, &t("Prendi il punto tra 3 secondi"));
+    aspetta(&mut h);
+    let a = Archivio::leggi().unwrap().autoclick;
+    assert_eq!((a.fisso, a.punto), (true, (7, 8)));
+}
+
+#[test]
+fn si_registra_dopo_il_si_si_esegue_e_si_elimina_chiedendo() {
+    let p = Prova::nuova();
+    let fatto = innesta(&p);
+    let mut h = banco::apri("Clic");
+    banco::sezione::<Clic>(&mut h).faccia = Faccia::Macro;
+    h.step();
+    premi(&mut h, &t("Registra una macro"));
+    aspetta(&mut h);
+    assert!(Archivio::leggi().unwrap().macro_.is_empty(), "senza il sì non si registra");
+    premi(&mut h, &t("Sì"));
+    aspetta(&mut h);
+    let m = Archivio::leggi().unwrap().macro_;
+    assert_eq!(m.len(), 1);
+    assert!(m[0].passi.contains(&Passo::Tasto(65, true)) && m[0].passi.contains(&Passo::Tasto(65, false)));
+    premi(&mut h, &t("Esegui tra 3 secondi"));
+    aspetta(&mut h);
+    assert_eq!(*fatto.lock().unwrap(), [Passo::Tasto(65, true), Passo::Tasto(65, false)]);
+    premi(&mut h, &t("Elimina"));
+    aspetta(&mut h);
+    assert_eq!(Archivio::leggi().unwrap().macro_.len(), 1, "senza il sì non si elimina");
+    premi(&mut h, &t("Sì"));
+    aspetta(&mut h);
+    assert!(Archivio::leggi().unwrap().macro_.is_empty());
+}
+
+#[test]
+fn la_macro_di_un_altro_sistema_non_si_esegue() {
+    let p = Prova::nuova();
+    let fatto = innesta(&p);
+    let passi = vec![Passo::Tasto(65, true), Passo::Tasto(65, false)];
+    Archivio { macro_: vec![Macro { nome: "Altrove".into(), sistema: "altro".into(), passi }], ..Archivio::default() }.salva().unwrap();
+    let mut h = banco::apri("Clic");
+    banco::sezione::<Clic>(&mut h).faccia = Faccia::Macro;
+    h.step();
+    premi(&mut h, &t("Esegui tra 3 secondi"));
+    aspetta(&mut h);
+    assert!(fatto.lock().unwrap().is_empty());
+}
+
+#[test]
+fn una_macro_non_salvata_resta_e_la_scelta_non_salta() {
+    let p = Prova::nuova();
+    innesta(&p);
+    let una = |nome: &str, ms| Macro { nome: nome.into(), sistema: clic::questo_sistema().into(), passi: vec![Passo::Aspetta(ms)] };
+    Archivio { macro_: vec![una("A", 1), una("B", 2), una("C", 3)], ..Archivio::default() }.salva().unwrap();
+    let mut h = banco::apri("Clic");
+    let s = banco::sezione::<Clic>(&mut h);
+    s.scelta = 1;
+    // un'altra finestra toglie A
+    let nuovo = Archivio { macro_: vec![una("B", 2), una("C", 3)], ..Archivio::default() };
+    nuovo.salva().unwrap();
+    s.rileggi();
+    assert_eq!(s.archivio.macro_[s.scelta].nome, "B");
+    // una macro che non si e' riusciti a scrivere si riprova tornando nella sezione
+    s.archivio.macro_.push(una("D", 4));
+    let mut f = Finestra::new(egui::Context::default(), crate::tema::Tema::Scuro);
+    s.mostrata(&mut f);
+    assert_eq!(Archivio::leggi().unwrap().macro_.len(), 3);
+}
+
+#[test]
+fn un_archivio_rotto_non_si_riscrive() {
+    let p = Prova::nuova();
+    innesta(&p);
+    let file = organizer_core::ambiente::cartella_dati().join("macro.json");
+    std::fs::write(&file, "{rotto").unwrap();
+    let mut h = banco::apri("Clic");
+    banco::sezione::<Clic>(&mut h).da_salvare = true;
+    h.step();
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), "{rotto");
+}

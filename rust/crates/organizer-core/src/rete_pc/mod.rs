@@ -9,6 +9,7 @@
 //! qui non si chiede.
 
 pub mod collegati;
+pub mod ookla;
 pub mod velocita;
 
 use std::collections::{BTreeMap, HashMap, VecDeque};

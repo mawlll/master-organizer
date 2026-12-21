@@ -144,6 +144,14 @@
     "Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad."
    ],
    [
+    "Widgets",
+    "Kleine doorzichtige widgets op het bureaublad: netwerk, processor, geheugen, videokaart en schijven, in jouw kleuren."
+   ],
+   [
+    "Klikken en macro's",
+    "Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster."
+   ],
+   [
     "Tijdelijk en cache",
     "Hoeveel ruimte tijdelijke bestanden en browsercaches innemen, en het opruimen van wat je kiest."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.25.0": [
+   "Widgets: Kleine doorzichtige widgets op het bureaublad: netwerk, processor, geheugen, videokaart en schijven, in jouw kleuren.",
+   "Klikken en macro's: Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster.",
+   "Netwerk: de snelheid wordt na je Ja gemeten met het officiële programma Speedtest van Ookla; de test met Cloudflare blijft.",
+   "Over: Klik op een sneltoets: die wordt uitgevoerd. Klik op een opdracht: die wordt gekopieerd, om in de terminal te plakken."
+  ],
   "0.24.0": [
    "Bestanden herstellen: zoekt verwijderde bestanden op NTFS, FAT32 en exFAT en slaat ze op een andere schijf op. De bronschijf wordt alleen gelezen.",
    "Snelle schijf: op een hele NTFS-schijf (C:\\) leest hij de index in plaats van de hele schijf. Vraagt om beheerdersrechten; geef je die niet, dan gebruikt hij het normale lezen.",
@@ -578,7 +592,7 @@
       "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
       "groep Exporteren, alleen als je een account koppelt: het programma praat rechtstreeks met de dienst die je kiest (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, of je eigen Jellyfin- of Emby-server) om je gegevens te lezen en ze als CSV op je computer op te slaan; met “Importeren” van Spotify ook om ze naar het account te schrijven dat je opgeeft. Toegangstokens en cookies blijven versleuteld op je computer, wachtwoorden worden niet opgeslagen en de verwerkingsverantwoordelijke ontvangt niets. Elke dienst verwerkt het verzoek volgens zijn eigen privacyverklaring. “Andere diensten” gebruikt niet-officiële wegen, die in strijd kunnen zijn met de voorwaarden van de dienst: het programma zegt je dat voordat je koppelt;",
       "Op afstand en Android-app, alleen als je ze aanzet: de telefoon bestuurt het programma over een versleuteld kanaal (Noise) dat is gekoppeld met een QR-code die één keer werkt; de gegevens gaan van de pc naar de telefoon en blijven daar, er komt niets bij de verwerkingsverantwoordelijke. De verbinding loopt via je thuisnetwerk, via Tailscale (Tailscale Inc., die de IP-adressen van de apparaten verwerkt volgens haar eigen privacyverklaring) of via een relay die je zelf host, die alleen IP-adressen, tijdstippen en de hoeveelheid verkeer ziet. De Android-app heeft geen account, advertenties of telemetrie; hij gebruikt de camera alleen om de QR-code te lezen en de toegang tot bestanden alleen voor de functies op de telefoon. Elke gekoppelde telefoon kan vanaf de pc worden ingetrokken;",
-      "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt;",
+      "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt; met ‘Snelheid testen’ gaat de uitwisseling met de servers van Speedtest van Ookla (Ookla, LLC), dat je IP-adres en de testgegevens ontvangt;",
       "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
       "sectie Muziekbibliotheek, als je „zoek jaar en cover op internet” aangevinkt laat: artiest en album komen, samen met je IP-adres, bij MusicBrainz en Cover Art Archive (Internet Archive) terecht;",
       "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
@@ -1078,7 +1092,7 @@
     "Netwerk",
     [
      "Bovenaan hoeveel je op dit moment downloadt en uploadt, met de grafiek van de laatste twee minuten. Daaronder, per netwerkadapter: adressen, router, DNS en verkeer sinds het aanzetten van de computer. <strong>Verbonden programma's</strong> toont welke programma's open verbindingen met internet hebben, en met wie.",
-     "<strong>Snelheid testen</strong> meet vertraging, download en upload met speed.cloudflare.com. Hij start alleen als je ja zegt en kan tot 500 MB verbruiken: pas op met mobiele data. Al het andere wordt van de computer gelezen, zonder online te gaan."
+     "<strong>Snelheid testen</strong> meet vertraging, download en upload met Speedtest (Ookla). Hij start alleen als je ja zegt en kan meer dan 1 GB verbruiken: pas op met mobiele data. Al het andere wordt van de computer gelezen, zonder online te gaan. <strong>Testen met Cloudflare</strong> meet met speed.cloudflare.com, zonder extra programma's, en verbruikt hoogstens 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad. Druk op “Monitor starten” om livegegevens te zien.",
      "Widget op het bureaublad: sleep het waar u wilt; sluiten met het ×.",
      "De processortemperatuur kan hier niet worden gelezen zonder systeemstuurprogramma."
+    ]
+   ],
+   [
+    "Widgets",
+    [
+     "Kleine doorzichtige widgets op het bureaublad: netwerk, processor, geheugen, videokaart en schijven, in jouw kleuren.",
+     "Op de widget: rechtsklik voor de instellingen of om te verbergen."
+    ]
+   ],
+   [
+    "Klikken en macro's",
+    [
+     "Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster.",
+     "Windows laat niet klikken of typen in vensters die als administrator zijn geopend, als Master Organizer dat niet is.",
+     "Linux: Wayland staat dit programma's niet toe: er is een X11-sessie (Xorg) nodig."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
      "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het bij elke start het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
-     "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres.",
+     "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (Ookla, speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres.",
      "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."
     ]

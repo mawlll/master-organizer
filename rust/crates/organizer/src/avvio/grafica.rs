@@ -182,35 +182,58 @@ pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
     ExitCode::FAILURE
 }
 
-/// La finestrella del widget: senza bordi, fuori dalla barra delle applicazioni. Se uno e' gia'
-/// aperto si esce senza dire niente.
-pub fn apri_widget() -> ExitCode {
+/// La finestrella di un widget: senza bordi, fuori dalla barra delle applicazioni. `quale` = il
+/// numero del widget piccolo, `None` = quello con tutte le misure. Se e' gia' aperto si esce senza
+/// dire niente.
+pub fn apri_widget(quale: Option<u32>) -> ExitCode {
     let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
-    let scelte = crate::widget::Scelte::leggi();
-    for motore in ordine(forzata.as_deref()) {
+    let mut motori = ordine(forzata.as_deref());
+    let (sopra, posto, [larga, alta]) = match quale {
+        None => (crate::widget::Scelte::leggi().sopra, crate::widget::posizione(), [crate::widget::LARGHEZZA, 320.0]),
+        Some(id) => {
+            // la finestra trasparente su Windows la disegna solo OpenGL: si prova prima
+            motori.sort_by_key(|m| *m != Motore::Glow);
+            let sopra = crate::targhetta::Targhetta::tutte().iter().any(|t| t.id == id && t.sopra);
+            (sopra, crate::widget::Piccolo::posto_salvato(id), crate::widget::MINI)
+        }
+    };
+    for motore in motori {
         let mut o = opzioni(motore, false);
+        let titolo = quale.map_or_else(|| "Master Organizer - widget".into(), |n| format!("Master Organizer - widget {n}"));
         let mut finestra = o
             .viewport
-            .with_title("Master Organizer - widget")
-            .with_inner_size([crate::widget::LARGHEZZA, 320.0])
-            .with_min_inner_size([crate::widget::LARGHEZZA, 60.0])
+            .with_title(titolo)
+            .with_inner_size([larga, alta])
+            .with_min_inner_size([larga, alta.min(60.0)])
+            .with_transparent(quale.is_some())
             .with_decorations(false)
             .with_resizable(false)
             .with_taskbar(false);
-        if scelte.sopra {
+        if sopra {
             finestra = finestra.with_always_on_top();
         }
-        if let Some(p) = crate::widget::posizione() {
+        if let Some(p) = posto {
             finestra = finestra.with_position(p);
         }
         o.viewport = finestra;
+        // Linux: Wayland non lascia scegliere il posto ne' tenere una finestra sopra le altre
+        #[cfg(target_os = "linux")]
+        if ambiente::variabile_piena("DISPLAY").is_some() {
+            o.event_loop_builder = Some(Box::new(|b| {
+                use winit::platform::x11::EventLoopBuilderExtX11;
+                b.with_x11();
+            }));
+        }
         let esito = catch_unwind(AssertUnwindSafe(|| {
             eframe::run_native(
                 "Master Organizer widget",
                 o,
-                Box::new(|cc| match crate::widget::Widget::nuovo(&cc.egui_ctx) {
-                    Some(w) => Ok(Box::new(w) as Box<dyn eframe::App>),
-                    None => Err("widget gia' aperto".into()),
+                Box::new(move |cc| {
+                    let app = match quale {
+                        None => crate::widget::Widget::nuovo(&cc.egui_ctx).map(|w| Box::new(w) as Box<dyn eframe::App>),
+                        Some(id) => crate::widget::Piccolo::nuovo(&cc.egui_ctx, id).map(|w| Box::new(w) as Box<dyn eframe::App>),
+                    };
+                    app.ok_or_else(|| "widget gia' aperto".into())
                 }),
             )
         }));

@@ -144,6 +144,14 @@
     "Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas."
    ],
    [
+    "Logrīki",
+    "Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās."
+   ],
+   [
+    "Klikšķi un makro",
+    "Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga."
+   ],
+   [
     "Pagaidu faili un kešatmiņa",
     "Cik vietas aizņem pagaidu faili un pārlūku kešatmiņas, un jūsu izvēlēto notīrīšana."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.25.0": [
+   "Logrīki: Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās.",
+   "Klikšķi un makro: Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
+   "Tīkls: ātrumu mēra ar oficiālo Ookla programmu Speedtest pēc jūsu piekrišanas; tests ar Cloudflare paliek.",
+   "Par programmu: Klikšķis uz saīsnes: tā tiek izpildīta. Klikšķis uz komandas: tā tiek kopēta, lai ielīmētu terminālī."
+  ],
   "0.24.0": [
    "Failu atkopšana: meklē dzēstos failus NTFS, FAT32 un exFAT diskos un saglabā tos citā diskā. Sākotnējais disks tiek tikai lasīts.",
    "Ātrais disks: visā NTFS diskā (C:\\) lasa indeksu, nevis visu disku. Prasa administratora atļauju; ja to nedodat, izmanto parasto lasīšanu.",
@@ -578,7 +592,7 @@
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
       "grupa Eksports, tikai tad, ja piesaistāt kontu: programma tieši sazinās ar jūsu izvēlēto pakalpojumu (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vai jūsu pašu Jellyfin vai Emby serveri), lai nolasītu jūsu datus un saglabātu tos CSV formātā jūsu datorā; ar Spotify funkciju „Importēt” arī tādēļ, lai ierakstītu tos jūsu norādītajā kontā. Piekļuves tokeni un sīkdatnes paliek šifrēti jūsu datorā, paroles netiek saglabātas, un pārzinis nesaņem neko. Katrs pakalpojums apstrādā pieprasījumu saskaņā ar savu privātuma paziņojumu. „Citi pakalpojumi” izmanto neoficiālus ceļus, kas var būt pretrunā ar pakalpojuma noteikumiem: programma to pasaka pirms piesaistīšanas;",
       "Attālā piekļuve un Android lietotne, tikai ja tās ieslēdzat: tālrunis vada programmu pa šifrētu kanālu (Noise), kas savienots pārī ar QR kodu, kurš derīgs tikai vienu reizi; dati iet no datora uz tālruni un paliek tur, pārzinim nenonāk nekas. Savienojums iet caur jūsu mājas tīklu, caur Tailscale (Tailscale Inc., kas apstrādā ierīču IP adreses saskaņā ar savu privātuma politiku) vai caur jūsu paša uzturētu retranslatoru, kas redz tikai IP adreses, laikus un datplūsmas apjomu. Android lietotnei nav konta, reklāmu vai telemetrijas; tā izmanto kameru tikai QR koda nolasīšanai un piekļuvi failiem tikai funkcijām tālrunī. Katru pārī savienotu tālruni var atsaukt no datora;",
-      "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi;",
+      "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi; ar „Pārbaudīt ātrumu” apmaiņa notiek ar Ookla (Ookla, LLC) Speedtest serveriem, un Ookla saņem jūsu IP adresi un testa datus;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
       "sadaļa Mūzikas bibliotēka, ja atstājat ķeksi «meklēt gadu un vāciņu tīklā»: izpildītājs un albums kopā ar jūsu IP adresi nonāk pie MusicBrainz un Cover Art Archive (Internet Archive);",
       "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības."
@@ -1078,7 +1092,7 @@
     "Tīkls",
     [
      "Augšā: cik pašlaik lejupielādējat un augšupielādējat, ar pēdējo divu minūšu grafiku. Zemāk katrai tīkla kartei: adreses, maršrutētājs, DNS un datplūsma kopš datora ieslēgšanas. <strong>Pieslēgtās programmas</strong> uzskaita, kurām programmām ir atvērti savienojumi ar internetu un ar ko.",
-     "<strong>Pārbaudīt ātrumu</strong> izmēra aizkavi, lejupielādi un augšupielādi ar speed.cloudflare.com. Sākas tikai tad, ja sakāt jā, un var patērēt līdz 500 MB: uzmanīgi ar mobilajiem datiem. Viss pārējais tiek nolasīts no datora, neejot tīklā."
+     "<strong>Pārbaudīt ātrumu</strong> izmēra aizkavi, lejupielādi un augšupielādi ar Speedtest (Ookla). Sākas tikai tad, ja sakāt jā, un var patērēt vairāk nekā 1 GB: uzmanīgi ar mobilajiem datiem. Viss pārējais tiek nolasīts no datora, neejot tīklā. <strong>Pārbaudīt ar Cloudflare</strong> mēra ar speed.cloudflare.com, bez papildu programmām, un patērē ne vairāk kā 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas. Nospiediet “Sākt monitoru”, lai redzētu datus reāllaikā.",
      "Logrīks uz darbvirsmas: velciet, kur vēlaties; aizver ar tā ×.",
      "Procesora temperatūru šeit nevar nolasīt bez sistēmas draivera."
+    ]
+   ],
+   [
+    "Logrīki",
+    [
+     "Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās.",
+     "Uz logrīka: labais klikšķis atver iestatījumus vai paslēpj to."
+    ]
+   ],
+   [
+    "Klikšķi un makro",
+    [
+     "Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
+     "Windows neļauj klikšķināt un rakstīt logos, kas atvērti kā administratoram, ja Master Organizer tāds nav.",
+     "Linux: Wayland to programmām neatļauj: vajadzīga X11 (Xorg) sesija."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
      ],
      "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, dnf, zypper, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, katrā palaišanas reizē, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
-     "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi.",
+     "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (Ookla, speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi.",
      "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Ja šī instalācija prot atjaunināties pati (Windows instalētājs vai viens fails, AppImage, Linux viens fails, pakotne .deb, Arch vai .rpm, Mac lietotne), programma jautā „Lejupielādēt un instalēt tagad?”: ar „Jā” tā lejupielādē failu no šīs vietnes, pārbauda SHA-256 kontrolsummu un digitālo parakstu (Ed25519, ar programmā ierakstīto publisko atslēgu) un, ja kaut kas nesakrīt, izdzēš failu un nekad to neatver. Pēc tam instalē: Windows instalētājs pats aizveras un atkal atveras, viens fails un AppImage tiek aizstāti, Linux pakotnes prasa sistēmai paroli (pkexec), Mac lietotne tiek aizstāta mapē Applications. Docker iekšienē atjauninājuma nav: tiek lejupielādēts jaunais attēls. Kur tas nav paredzēts, tā parāda SHA-256 kontrolsummu un atver lejupielādes lapu.",
      "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."
     ]

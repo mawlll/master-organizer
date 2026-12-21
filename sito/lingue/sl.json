@@ -144,6 +144,14 @@
     "Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju."
    ],
    [
+    "Pripomočki",
+    "Mali prosojni pripomočki na namizju: omrežje, procesor, pomnilnik, grafična kartica in diski, v poljubnih barvah."
+   ],
+   [
+    "Kliki in makri",
+    "Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna."
+   ],
+   [
     "Začasne datoteke in predpomnilnik",
     "Koliko prostora zasedajo začasne datoteke in predpomnilnik brskalnikov ter čiščenje izbranih."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.25.0": [
+   "Pripomočki: Mali prosojni pripomočki na namizju: omrežje, procesor, pomnilnik, grafična kartica in diski, v poljubnih barvah.",
+   "Kliki in makri: Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna.",
+   "Omrežje: hitrost se po vaši privolitvi meri z uradnim programom Speedtest podjetja Ookla; preizkus s Cloudflare ostaja.",
+   "O programu: Klik na bližnjico: sproži se. Klik na ukaz: kopira se, da ga prilepite v terminal."
+  ],
   "0.24.0": [
    "Obnovi datoteke: poišče izbrisane datoteke na NTFS, FAT32 in exFAT ter jih shrani na drug disk. Izvorni disk se bere samo.",
    "Hitri disk: na celem NTFS disku (C:\\) prebere indeks namesto celotnega diska. Zahteva dovoljenje skrbnika; če ga ne dodelite, uporabi običajno branje.",
@@ -578,7 +592,7 @@
       "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
       "skupina Izvoz, samo če povežete račun: program se pogovarja neposredno s storitvijo, ki jo izberete (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music ali vaš strežnik Jellyfin ali Emby), da prebere vaše podatke in jih shrani v CSV v vašem računalniku; z možnostjo „Uvozi“ pri Spotify tudi zato, da jih zapiše v račun, ki ga določite. Dostopni tokeni in piškotki ostanejo šifrirani v vašem računalniku, gesla se ne shranjujejo in upravljavec ne prejme ničesar. Vsaka storitev zahtevo obravnava po svojem pravilniku o zasebnosti. „Druge storitve“ uporablja neuradne poti, ki so lahko v nasprotju s pogoji storitve: program to pove pred povezavo;",
       "Oddaljeni dostop in aplikacija za Android, samo če ju vklopite: telefon upravlja program po šifriranem kanalu (Noise), seznanjenem s kodo QR, ki velja samo enkrat; podatki gredo z računalnika na telefon in ostanejo tam, do upravljavca ne pride nič. Povezava poteka prek vašega domačega omrežja, prek Tailscale (Tailscale Inc., ki obdeluje naslove IP naprav v skladu s svojim pravilnikom o zasebnosti) ali prek posrednika, ki ga gostite sami in ki vidi samo naslove IP, čase in količino prometa. Aplikacija za Android nima računa, oglasov ali telemetrije; kamero uporablja samo za branje kode QR, dostop do datotek pa samo za funkcije na telefonu. Vsak seznanjeni telefon lahko prekličete z računalnika;",
-      "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP;",
+      "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP; pri »Preizkusi hitrost« poteka izmenjava s strežniki Speedtest podjetja Ookla (Ookla, LLC), ki prejme tvoj naslov IP in podatke preizkusa;",
       "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
       "razdelek Glasbena knjižnica, če pustiš kljukico pri „poišči leto in naslovnico v omrežju“: izvajalec in album skupaj z tvojim naslovom IP prideta do MusicBrainz in Cover Art Archive (Internet Archive);",
       "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije."
@@ -1078,7 +1092,7 @@
     "Omrežje",
     [
      "Zgoraj je videti, koliko trenutno prenašaš in nalagaš, z grafom zadnjih dveh minut. Spodaj za vsako omrežno kartico: naslovi, usmerjevalnik, DNS in promet od vklopa računalnika. <strong>Povezani programi</strong> izpiše, kateri programi imajo odprte povezave z internetom, in s kom.",
-     "<strong>Preizkusi hitrost</strong> izmeri zakasnitev, prenašanje in nalaganje prek speed.cloudflare.com. Začne se samo, če rečeš da, in lahko porabi do 500 MB: pozor na mobilne podatke. Vse drugo se bere iz računalnika, brez dostopa do omrežja."
+     "<strong>Preizkusi hitrost</strong> izmeri zakasnitev, prenašanje in nalaganje prek Speedtest (Ookla). Začne se samo, če rečeš da, in lahko porabi več kot 1 GB: pozor na mobilne podatke. Vse drugo se bere iz računalnika, brez dostopa do omrežja. <strong>Preizkusi s Cloudflare</strong> meri prek speed.cloudflare.com, brez dodatnih programov, in porabi največ 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju. Pritisnite »Zaženi nadzor« za podatke v živo.",
      "Gradnik na namizju: povlecite ga kamor želite; zapre se z njegovim ×.",
      "Temperature procesorja tukaj ni mogoče prebrati brez sistemskega gonilnika."
+    ]
+   ],
+   [
+    "Pripomočki",
+    [
+     "Mali prosojni pripomočki na namizju: omrežje, procesor, pomnilnik, grafična kartica in diski, v poljubnih barvah.",
+     "Na pripomočku: desni klik za nastavitve ali skritje."
+    ]
+   ],
+   [
+    "Kliki in makri",
+    [
+     "Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna.",
+     "Windows ne dovoli klikanja in pisanja v oknih, odprtih kot skrbnik, če Master Organizer ni tak.",
+     "Linux: Wayland tega programom ne dovoli: potrebna je seja X11 (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (ali mapa, nastavljena z XDG_DATA_HOME)."
      ],
      "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, ob vsakem zagonu, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
-     "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP.",
+     "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (Ookla, speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP.",
      "Ko izide nova različica, se v spodnji vrstici pojavi gumb „Na voljo je različica …“. Če se ta namestitev zna posodobiti sama (namestitveni program ali enotna datoteka za Windows, AppImage, enotna datoteka za Linux, paket .deb, Arch ali .rpm, aplikacija za Mac), program vpraša „Ali jo prenesem in namestim zdaj?“: z odgovorom „Da“ prenese datoteko s te strani, preveri kontrolno vsoto SHA-256 in digitalni podpis (Ed25519, z javnim ključem, zapisanim v programu) in, če se kaj ne ujema, datoteko izbriše in je ne odpre. Nato namesti: namestitveni program za Windows se zapre in sam ponovno odpre, enotna datoteka in AppImage se zamenjata, paketi za Linux od sistema zahtevajo geslo (pkexec), aplikacija za Mac se zamenja v Applications. V Dockerju posodobitve ni: prenese se nova slika. Kjer ni predvidena, prikaže kontrolno vsoto SHA-256 in odpre stran za prenos.",
      "Master Organizer je prosto programje (GPL-3.0-or-later), na voljo tak, kot je, in brez jamstva. Hranite varnostno kopijo pomembnih datotek, preverite predogled in ga uporabljajte samo na datotekah, s katerimi imate pravico upravljati."
     ]

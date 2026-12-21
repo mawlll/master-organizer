@@ -16,6 +16,7 @@ pub const PROGRAMMI: &[(&str, &str, &str)] = &[
     ("cyanrip", "LGPL-2.1", "https://github.com/cyanreg/cyanrip"),
     ("FLAC", "BSD-3-Clause / GPL-2.0", "https://xiph.org/flac"),
     ("MediaInfo", "BSD-2-Clause", "https://mediaarea.net/MediaInfo"),
+    ("Speedtest CLI (Ookla)", "proprietary", "https://www.speedtest.net/apps/cli"),
 ];
 
 /// Il file con l'elenco completo, nel repository.

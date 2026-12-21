@@ -177,9 +177,8 @@ fn test_pagine_di_ogni_lingua() {
         // quello che non e' ancora uscito sta a parte, prima di quello che si puo' scaricare
         let (nuovo, uscito) = (pc.find("id=\"in-arrivo\"").unwrap(), pc.find("id=\"usciti\"").unwrap());
         let parte = &pc[nuovo..uscito];
-        for classe in ["fatto", "parziale", "da-fare"] {
-            assert!(parte.contains(&format!("<li class=\"{classe}\">")), "{codice}: {classe}");
-        }
+        // dopo un rilascio puo' restarci anche solo qualcosa da fare
+        assert!(["fatto", "parziale", "da-fare"].iter().any(|c| parte.contains(&format!("<li class=\"{c}\">"))), "{codice}");
         if *codice != "it" {
             assert!(pc.contains(&l.pagina.tst_lingue), "{codice}");
         }

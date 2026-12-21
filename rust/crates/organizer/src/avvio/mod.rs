@@ -25,8 +25,9 @@ pub enum Avvio {
     /// Partito da solo all'accensione del computer (`--sistema`): finestra nascosta, se ci sono
     /// automazioni accese; altrimenti se ne va subito.
     Sistema,
-    /// La finestrella sul desktop con le misure del computer (`--widget`).
-    Widget,
+    /// La finestrella sul desktop con le misure del computer (`--widget`), o il widget piccolo
+    /// con quel numero (`--widget <numero>`).
+    Widget(Option<u32>),
 }
 
 /// Decide cosa fare dagli argomenti (senza il nome del programma). `mac` = gira sul Mac.
@@ -39,7 +40,9 @@ pub fn analizza(argomenti: Vec<OsString>, mac: bool) -> Avvio {
     };
     match argomenti.split_first() {
         None => Avvio::Finestra { cartella: None },
-        Some((primo, _)) if primo == OsStr::new(crate::widget::ARGOMENTO) => Avvio::Widget,
+        Some((primo, resto)) if primo == OsStr::new(crate::widget::ARGOMENTO) => {
+            Avvio::Widget(resto.first().and_then(|n| n.to_str()?.parse().ok()))
+        }
         // dal menu delle cartelle: finestra gia' su quella cartella
         Some((primo, _)) if primo == OsStr::new(organizer_core::avvio_sistema::ARGOMENTO) => Avvio::Sistema,
         Some((primo, resto)) if primo == OsStr::new("apri") => {
@@ -111,7 +114,7 @@ pub fn principale() -> ExitCode {
             grafica::apri(cartella, false)
         }
         Avvio::Sistema => grafica::apri(None, true),
-        Avvio::Widget => grafica::apri_widget(),
+        Avvio::Widget(quale) => grafica::apri_widget(quale),
     }
 }
 

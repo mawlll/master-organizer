@@ -17,7 +17,7 @@ use organizer_core::{VERSIONE, ambiente, impostazioni, menu_esplora, processo, t
 use serde_json::{Map, Value};
 
 use crate::caratteri;
-use crate::guide::guida_di;
+use crate::guide::{self, guida_di};
 use crate::navigazione::{self, Navigazione, Voce};
 use crate::pulsanti::{Pulsante, Stile};
 use crate::scheda::{AllaFine, Barra, Finestra, Richiesta, Scheda, TipoDialogo, testo_panico};
@@ -25,6 +25,8 @@ use crate::tema::{self, Tema};
 use crate::vassoio::{self, Vassoio};
 
 /// Dimensioni della finestra (`geometry("1200x760")`, `minsize(900, 560)`).
+/// La chiave con cui una sezione chiede di aprire la ricerca rapida.
+pub const APRI_RICERCA: &str = "organizer.apri_ricerca";
 pub const DIMENSIONI: [f32; 2] = [1200.0, 760.0];
 pub const DIMENSIONI_MINIME: [f32; 2] = [900.0, 560.0];
 
@@ -48,25 +50,26 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
         ],
     ),
     ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana"), ("Rapporto mensile", "rep")]),
-    ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Aggiornamenti automatici", "app"), ("Pianifica", "clk")]),
+    ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Aggiornamenti automatici", "agg"), ("Pianifica", "clk"), ("Clic e macro", "mac")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
-    ("Export", &[("Spotify", "mus"), ("File scaricati", "rep"), ("Servizi con API", "med"), ("Altri servizi", "mus")]),
+    ("Export", &[("Spotify", "ond"), ("File scaricati", "scr"), ("Servizi con API", "spi"), ("Altri servizi", "nuv")]),
     (
         "Computer",
         &[
             ("Scheda del PC", "pcs"),
             ("Rete", "net"),
-            ("Remoto", "net"),
-            ("Monitor hardware", "pcs"),
+            ("Remoto", "tel"),
+            ("Monitor hardware", "qua"),
+            ("Widget", "wdg"),
             ("Salute dei dischi", "hrt"),
             ("Driver e controller", "chp"),
-            ("Recupera file", "dsk"),
+            ("Recupera file", "rec"),
             ("Temporanei e cache", "brm"),
             ("Browser", "web"),
             ("Programmi all'avvio", "pwr"),
             ("File bloccati", "lck"),
             ("Trasloco PC", "box"),
-            ("Sposta programmi", "mov"),
+            ("Sposta programmi", "spp"),
         ],
     ),
     ("Sistema", &[("Programmi", "app"), ("Programmi installati", "upd"), ("Registro", "reg"), ("Impostazioni", "set"), ("Informazioni", "inf")]),
@@ -111,7 +114,7 @@ pub const INFORMAZIONI: &str = concat!(
 );
 
 /// La parte sulla rete delle sezioni arrivate con la 0.16 (a parte: il testo sopra e' gia' tradotto).
-pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova della velocità (sezione Rete) parla con speed.cloudflare.com, che riceve il tuo indirizzo IP. Le lingue per i PDF ricercabili si scaricano da GitHub. Tutte e due solo dopo il tuo Sì.");
+pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova della velocità (sezione Rete) parla con Speedtest di Ookla o, se scegli quella, con speed.cloudflare.com, che riceve il tuo indirizzo IP. Le lingue per i PDF ricercabili si scaricano da GitHub. Tutte e due solo dopo il tuo Sì.");
 
 /// Il titolo della finestra.
 pub fn titolo_finestra() -> String {
@@ -161,6 +164,8 @@ pub struct App {
     pub ricerca: Option<String>,
     /// L'icona nell'area di notifica, se c'e'.
     vassoio: Option<Vassoio>,
+    /// «il programma c'e'»: lo guarda il widget per sapere se avviarne uno
+    presente: Option<std::fs::File>,
     /// La finestra era ridotta a icona al giro prima.
     era_ridotta: bool,
     nata: std::time::Instant,
@@ -241,6 +246,7 @@ impl App {
             pre_nome: String::new(),
             ricerca: None,
             vassoio: None,
+            presente: impostazioni_vere().then(crate::widget::programma_presente).flatten(),
             era_ridotta: false,
             nata: std::time::Instant::now(),
             nascosta: false,
@@ -733,10 +739,9 @@ impl App {
                 }
                 let _ = manda.send(Avanzo::Installo);
                 ctx.request_repaint();
-                // il widget gira dallo stesso exe: se resta aperto, il secondo aggiornamento
+                // i widget girano dallo stesso exe: se restano aperti, il secondo aggiornamento
                 // non riesce a togliere la copia vecchia
-                if crate::widget::aperto() {
-                    crate::widget::chiudi();
+                if crate::widget::chiudi_tutti() {
                     std::thread::sleep(std::time::Duration::from_millis(1500));
                 }
                 aggiorna::installa(tipo, &file, &sha)
@@ -848,6 +853,7 @@ impl App {
     /// Il lavoro di ogni giro, anche a finestra ridotta o nascosta: code, automazioni, aggiornamento e
     /// icona nell'area di notifica.
     fn giro(&mut self, ctx: &egui::Context) {
+        self.giro_widget(ctx);
         self.finestra.leggi_coda(&mut self.schede);
         self.finestra.esegui_pendenti(&mut self.schede);
         self.tic();
@@ -855,6 +861,28 @@ impl App {
         self.versione(ctx);
         self.giro_vassoio(ctx);
         self.giro_uscita(ctx);
+    }
+
+    /// «Impostazioni del widget» dal suo tasto destro: si apre la sezione. Per accorgersene a
+    /// finestra ferma si passa di qui una volta al secondo.
+    pub fn giro_widget(&mut self, ctx: &egui::Context) {
+        // il blocco puo' essere di un'altra finestra aperta prima: allora ci pensa lei, e quando se
+        // ne va lo prende questa
+        if self.presente.is_none() && impostazioni_vere() {
+            self.presente = crate::widget::programma_presente();
+        }
+        if self.presente.is_none() {
+            return;
+        }
+        if crate::widget::impostazioni_chieste()
+            && let Some(i) = self.schede.iter().position(|s| s.sezione() == "Widget")
+        {
+            if self.corrente != i {
+                self.scegli(i);
+            }
+            self.mostra_finestra(ctx);
+        }
+        ctx.request_repaint_after(std::time::Duration::from_secs(1));
     }
 
     /// Lavoro finito con una scelta «alla fine»: il suono subito, il resto dopo il tempo per ripensarci.
@@ -954,7 +982,7 @@ impl App {
                 continue; // la sezione di prova
             }
             let titolo = t(s.titolo()).to_lowercase();
-            let aiuto = guida_di(s.titolo()).map(|g| t(g).to_lowercase()).unwrap_or_default();
+            let aiuto = guida_di(s.titolo()).map(|g| guide::testo(g).to_lowercase()).unwrap_or_default();
             if q.is_empty() || titolo.contains(&q) {
                 nel_titolo.push(i);
             } else if aiuto.contains(&q) {
@@ -967,7 +995,9 @@ impl App {
 
     /// Ctrl+K: una finestrella con un campo; Invio apre la prima sezione trovata, Esc chiude.
     fn ricerca_rapida(&mut self, ctx: &egui::Context) {
-        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::K)) {
+        // anche dal clic sulla scorciatoia, in Informazioni
+        let chiesta = ctx.data_mut(|d| d.remove_temp::<bool>(Id::unique(APRI_RICERCA))).is_some();
+        if chiesta || ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::K)) {
             self.ricerca = Some(String::new());
         }
         let Some(mut testo) = self.ricerca.take() else { return };
@@ -994,7 +1024,7 @@ impl App {
                     scelta = Some(i);
                 }
                 if let Some(g) = guida_di(titolo) {
-                    ui.label(RichText::new(t(g)).small().color(p.tenue));
+                    ui.label(RichText::new(guide::testo(g)).small().color(p.tenue));
                 }
             }
             if trovate.is_empty() {
@@ -1136,6 +1166,10 @@ impl App {
         let (mut applica, mut salva, mut togli) = (false, false, false);
         Frame::NONE.inner_margin(Margin { left: 18, right: 18, top: 14, bottom: 0 }).show(ui, |ui| {
             ui.horizontal(|ui| {
+                if let Some(icona) = icona_di(titolo) {
+                    let (posto, _) = ui.allocate_exact_size(egui::vec2(24.0, 24.0), egui::Sense::hover());
+                    crate::icone::disegna(ui.painter(), posto, icona, p.accento);
+                }
                 ui.label(RichText::new(t(titolo)).font(tema::carattere_titolo()).color(p.testo));
                 if con_campi {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -1164,7 +1198,7 @@ impl App {
         });
         if let Some(g) = guida_di(titolo) {
             Frame::NONE.inner_margin(Margin { left: 18, right: 18, top: 0, bottom: 2 }).show(ui, |ui| {
-                ui.add(egui::Label::new(RichText::new(t(g)).color(p.tenue)).selectable(false));
+                ui.add(egui::Label::new(RichText::new(guide::testo(g)).color(p.tenue)).selectable(false));
             });
         }
         if applica {

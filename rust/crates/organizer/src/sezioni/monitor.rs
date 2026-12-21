@@ -261,7 +261,7 @@ impl Monitor {
     }
 
     pub fn apri_widget(&mut self, f: &mut Finestra) {
-        let esito = self.scelte().salva().and_then(|()| widget::apri());
+        let esito = self.scelte().salva().and_then(|()| widget::apri(None));
         match esito {
             Ok(()) => {
                 self.widget = true;
@@ -289,7 +289,7 @@ impl Scheda for Monitor {
         let p = f.palette();
         if self.controllato.is_none_or(|q| q.elapsed() >= OGNI) {
             self.controllato = Some(Instant::now());
-            self.widget = widget::aperto();
+            self.widget = widget::aperto(None);
         }
         let voci = [
             if self.acceso { segna("Ferma monitor") } else { segna("Avvia monitor") },
@@ -298,7 +298,7 @@ impl Scheda for Monitor {
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.acceso = !self.acceso,
             Some(1) if self.widget => {
-                widget::chiudi();
+                widget::chiudi(None);
                 self.widget = false;
             }
             Some(1) => self.apri_widget(f),

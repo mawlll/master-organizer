@@ -9,7 +9,7 @@ use egui::{Align2, CornerRadius, Frame, Galley, Margin, RichText, Sense, Stroke,
 use organizer_core::{t, tf};
 
 use crate::app::GRUPPI_MENU;
-use crate::guide::guida_di;
+use crate::guide::{self, guida_di};
 use crate::icone;
 use crate::scheda::{Finestra, Richiesta, Scheda};
 use crate::tema;
@@ -112,7 +112,7 @@ impl Scheda for Home {
 
 /// Il testo di aiuto impaginato alla larghezza della tessera.
 fn aiuto(ui: &Ui, f: &Finestra, guida: &str, larghezza: f32) -> Arc<Galley> {
-    ui.painter().layout(t(guida), egui::FontId::proportional(12.5), f.palette().tenue, larghezza - 28.0)
+    ui.painter().layout(guide::testo(guida), egui::FontId::proportional(12.5), f.palette().tenue, larghezza - 28.0)
 }
 
 /// Una tessera: icona, titolo e aiuto. Vero se e' stata cliccata.
@@ -122,7 +122,7 @@ fn tessera(ui: &mut Ui, f: &Finestra, titolo: &str, icona: &str, misure: Vec2) -
     let risposta = risposta.on_hover_cursor(egui::CursorIcon::PointingHand);
     // nome per i lettori di schermo: titolo e aiuto (diverso da quello della voce nel menu)
     let nome = match guida_di(titolo) {
-        Some(g) => format!("{}: {}", t(titolo), t(g)),
+        Some(g) => format!("{}: {}", t(titolo), guide::testo(g)),
         None => t(titolo),
     };
     risposta.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &nome));

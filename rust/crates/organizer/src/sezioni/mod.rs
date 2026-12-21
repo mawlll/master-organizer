@@ -12,6 +12,7 @@ pub mod avvio_programmi;
 pub mod backup;
 pub mod bloccati;
 pub mod browser;
+pub mod clic;
 pub mod confronto;
 pub mod disco;
 pub mod duplicati;
@@ -40,6 +41,7 @@ pub mod recupera;
 pub mod registro;
 pub mod remoto;
 pub mod monitor;
+pub mod desktop;
 pub mod rete;
 pub mod rinomina;
 pub mod salute;
@@ -117,11 +119,13 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Altri servizi", "AltriServizi"),
         ("Scadenze", "Scadenze"),
         ("Aggiornamenti automatici", "AggiornamentiAuto"),
+        ("Clic e macro", "Clic"),
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
         ("Rete", "Rete"),
         ("Remoto", "Remoto"),
         ("Monitor hardware", "Monitor"),
+        ("Widget", "Widget"),
         ("Salute dei dischi", "Salute"),
         ("Driver e controller", "Dispositivi"),
         ("Recupera file", "Recupera"),
@@ -179,11 +183,13 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "AltriServizi" => Box::new(servizi::AltriServizi::default()),
         "Scadenze" => Box::new(scadenze::Scadenze::default()),
         "AggiornamentiAuto" => Box::new(aggiornamenti_auto::AggiornamentiAuto::default()),
+        "Clic" => Box::new(clic::Clic::default()),
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
         "Rete" => Box::new(rete::Rete::default()),
         "Remoto" => Box::new(remoto::Remoto::default()),
         "Monitor" => Box::new(monitor::Monitor::default()),
+        "Widget" => Box::new(desktop::Desktop::default()),
         "Salute" => Box::new(salute::Salute::default()),
         "Dispositivi" => Box::new(dispositivi::Dispositivi::default()),
         "Recupera" => Box::new(recupera::Recupera::default()),

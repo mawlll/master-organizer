@@ -144,6 +144,14 @@
     "Procesor, pamäť, grafická karta, disky a sieť naživo, aj vo widgete na ploche."
    ],
    [
+    "Widgety",
+    "Malé priehľadné widgety na ploche: sieť, procesor, pamäť, grafická karta a disky, vo farbách podľa vás."
+   ],
+   [
+    "Kliknutia a makrá",
+    "Automatické kliknutia v intervaloch a makrá myši a klávesnice na nahrávanie a opakovanie. F8 (Mac: Esc) zastaví všetko z ktoréhokoľvek okna."
+   ],
+   [
     "Dočasné súbory a vyrovnávacia pamäť",
     "Koľko miesta zaberajú dočasné súbory a vyrovnávacia pamäť prehliadačov a vyčistenie tých, ktoré vyberieš."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Odtlačok SHA-256 certifikátu, ktorým je APK podpísaný, je <code class=\"impronta\">{c}</code>. Pomocou nástrojov Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizácie aplikácie majú vždy rovnaký certifikát: Android odmietne nainštalovať cez ňu APK podpísaný niekým iným."
  },
  "novita": {
+  "0.25.0": [
+   "Widgety: Malé priehľadné widgety na ploche: sieť, procesor, pamäť, grafická karta a disky, vo farbách podľa vás.",
+   "Kliknutia a makrá: Automatické kliknutia v intervaloch a makrá myši a klávesnice na nahrávanie a opakovanie. F8 (Mac: Esc) zastaví všetko z ktoréhokoľvek okna.",
+   "Sieť: rýchlosť sa po vašom súhlase meria oficiálnym programom Speedtest od Ookly; test s Cloudflare zostáva.",
+   "O programe: Kliknutie na skratku: spustí sa. Kliknutie na príkaz: skopíruje sa, vložte ho do terminálu."
+  ],
   "0.24.0": [
    "Obnova súborov: hľadá vymazané súbory na NTFS, FAT32 a exFAT a uloží ich na iný disk. Zdrojový disk sa iba číta.",
    "Rýchly disk: na celom disku NTFS (C:\\) číta index namiesto celého disku. Pýta si oprávnenie správcu; ak mu ho nedáte, použije bežné čítanie.",
@@ -578,7 +592,7 @@
       "sekcia Aplikácie: winget (Microsoft) alebo apt/dnf/zypper/pacman sťahujú aplikácie, ktoré ste vybrali, a hľadajú aktualizácie, keď o to požiadate;",
       "skupina Export, len ak prepojíte účet: program komunikuje priamo so službou, ktorú si zvolíte (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music alebo váš server Jellyfin či Emby), aby prečítal vaše údaje a uložil ich v CSV do vášho počítača; pri voľbe „Importovať“ pri Spotify aj preto, aby ich zapísal do účtu, ktorý určíte. Prístupové tokeny a cookies zostávajú zašifrované vo vašom počítači, heslá sa neukladajú a prevádzkovateľ nedostáva nič. Každá služba spracúva požiadavku podľa vlastných zásad. „Ďalšie služby“ používa neoficiálne cesty, ktoré môžu byť v rozpore s podmienkami služby: program to povie pred prepojením;",
       "Vzdialený prístup a aplikácia pre Android, len ak ich zapnete: telefón ovláda program šifrovaným kanálom (Noise) spárovaným QR kódom, ktorý platí len raz; údaje idú z PC do telefónu a zostávajú tam, k prevádzkovateľovi sa nič nedostane. Spojenie vedie cez vašu domácu sieť, cez Tailscale (Tailscale Inc., ktorá spracúva IP adresy zariadení podľa vlastných zásad ochrany súkromia) alebo cez relay, ktorý si hostujete sami a ktorý vidí len IP adresy, časy a objem prenosu. Aplikácia pre Android nemá účet, reklamy ani telemetriu; fotoaparát používa len na čítanie QR kódu a prístup k súborom len pre funkcie v telefóne. Každý spárovaný telefón sa dá z PC odvolať;",
-      "sekcia Sieť, test rýchlosti, keď ho spustíš: vymieňa testovacie dáta so speed.cloudflare.com (Cloudflare, Inc.), ktorý dostane tvoju IP adresu;",
+      "sekcia Sieť, test rýchlosti, keď ho spustíš: vymieňa testovacie dáta so speed.cloudflare.com (Cloudflare, Inc.), ktorý dostane tvoju IP adresu; pri voľbe „Otestovať rýchlosť“ prebieha výmena so servermi Speedtest od Ookla (Ookla, LLC), ktorá dostane tvoju IP adresu a dáta testu;",
       "sekcia Prehľadávateľné PDF, keď prvýkrát použiješ jazyk: súbor jazyka sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane tvoju IP adresu. Dokumenty sa čítajú v tvojom počítači a nikam sa neposielajú;",
       "sekcia Hudobná knižnica, ak necháš zaškrtnuté „hľadať rok a obal na internete“: interpret a album spolu s tvojou IP adresou sa dostanú k MusicBrainz a Cover Art Archive (Internet Archive);",
       "sekcia Médiá, podrobnosti a obálky, keď o ne požiadate: hľadaný názov a autor sa spolu s vašou IP adresou dostanú k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) alebo AniList, každý podľa vlastných zásad ochrany súkromia; niektoré sídlia mimo Európskej únie."
@@ -1078,7 +1092,7 @@
     "Sieť",
     [
      "Hore je vidieť, koľko práve sťahuješ a odosielaš, s grafom posledných dvoch minút. Pod tým pre každú sieťovú kartu: adresy, router, DNS a prevádzka od zapnutia počítača. <strong>Pripojené programy</strong> vypíše, ktoré programy majú otvorené spojenia s internetom, a s kým.",
-     "<strong>Otestovať rýchlosť</strong> zmeria odozvu, sťahovanie a odosielanie cez speed.cloudflare.com. Spustí sa len ak povieš áno a môže spotrebovať až 500 MB: pozor na dáta v telefóne. Všetko ostatné sa číta z počítača, bez prístupu na internet."
+     "<strong>Otestovať rýchlosť</strong> zmeria odozvu, sťahovanie a odosielanie cez Speedtest (Ookla). Spustí sa len ak povieš áno a môže spotrebovať viac ako 1 GB: pozor na dáta v telefóne. Všetko ostatné sa číta z počítača, bez prístupu na internet. <strong>Otestovať s Cloudflare</strong> meria cez speed.cloudflare.com, bez ďalších programov, a spotrebuje najviac 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesor, pamäť, grafická karta, disky a sieť naživo, aj vo widgete na ploche. Stlačením „Spustiť monitor“ zobrazíte živé údaje.",
      "Widget na ploche: presuňte ho, kam chcete; zavrie sa jeho ×.",
      "Teplotu procesora tu nemožno čítať bez systémového ovládača."
+    ]
+   ],
+   [
+    "Widgety",
+    [
+     "Malé priehľadné widgety na ploche: sieť, procesor, pamäť, grafická karta a disky, vo farbách podľa vás.",
+     "Na widgete: pravé tlačidlo otvorí nastavenia alebo ho skryje."
+    ]
+   ],
+   [
+    "Kliknutia a makrá",
+    [
+     "Automatické kliknutia v intervaloch a makrá myši a klávesnice na nahrávanie a opakovanie. F8 (Mac: Esc) zastaví všetko z ktoréhokoľvek okna.",
+     "Windows nedovolí klikať ani písať v oknách otvorených ako správca, ak ním nie je aj Master Organizer.",
+     "Linux: Wayland to programom neumožňuje: potrebná je relácia X11 (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (alebo priečinok nastavený v XDG_DATA_HOME)."
      ],
      "Súkromie: žiadny účet a žiadna telemetria. Program ide online len vtedy, keď ho o to požiadate: winget, apt, dnf, zypper, pacman alebo Homebrew na inštaláciu, sťahovanie FFmpeg a ab-av1 z GitHubu a služby sekcie Médiá (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ktoré dostanú hľadaný názov a vašu IP adresu. Sám od seba, pri každom spustení, prečíta číslo najnovšej verzie z webovej stránky Master Organizer: stránka dostane vašu IP adresu a verziu, ktorú používate. Dá sa to vypnúť v Nastaveniach.",
-     "Vždy a len na tvoju žiadosť idú na internet aj test rýchlosti (speed.cloudflare.com), súbory jazykov pre prehľadávateľné PDF (GitHub) a hľadanie roku a obalu v Hudobnej knižnici (MusicBrainz a Cover Art Archive): dostanú tvoju IP adresu.",
+     "Vždy a len na tvoju žiadosť idú na internet aj test rýchlosti (Ookla, speed.cloudflare.com), súbory jazykov pre prehľadávateľné PDF (GitHub) a hľadanie roku a obalu v Hudobnej knižnici (MusicBrainz a Cover Art Archive): dostanú tvoju IP adresu.",
      "Keď vyjde nová verzia, v dolnej lište sa objaví tlačidlo „Verzia … je dostupná“. Ak sa táto inštalácia vie aktualizovať sama (inštalátor alebo jediný súbor pre Windows, AppImage, jediný súbor pre Linux, balík .deb, Arch alebo .rpm, aplikácia pre Mac), program sa opýta „Stiahnuť a nainštalovať teraz?“: po odpovedi „Áno“ stiahne súbor z tohto webu, skontroluje kontrolný súčet SHA-256 aj digitálny podpis (Ed25519, s verejným kľúčom zapísaným v programe) a ak niečo nesedí, súbor zmaže a neotvorí ho. Potom nainštaluje: inštalátor pre Windows sa zatvorí a sám znova otvorí, jediný súbor a AppImage sa nahradia, balíky pre Linux si od systému vypýtajú heslo (pkexec), aplikácia pre Mac sa nahradí v Aplikáciách. V Dockeri aktualizácia nie je: stiahne sa nový obraz. Tam, kde nie je predvídaná, zobrazí kontrolný súčet SHA-256 a otvorí stránku na stiahnutie.",
      "Master Organizer je slobodný softvér (GPL-3.0-or-later), poskytovaný tak, ako je, a bez záruky. Majte zálohu dôležitých súborov, kontrolujte náhľad a používajte ho len na súbory, s ktorými máte právo narábať."
     ]

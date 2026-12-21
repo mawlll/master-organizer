@@ -144,6 +144,14 @@
     "Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje."
    ],
    [
+    "Valdikliai",
+    "Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis."
+   ],
+   [
+    "Spustelėjimai ir makrokomandos",
+    "Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango."
+   ],
+   [
     "Laikinieji failai ir podėlis",
     "Kiek vietos užima laikinieji failai ir naršyklių podėliai, ir jūsų pasirinktų išvalymas."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.25.0": [
+   "Valdikliai: Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis.",
+   "Spustelėjimai ir makrokomandos: Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
+   "Tinklas: greitis matuojamas oficialia „Ookla“ programa „Speedtest“, gavus jūsų sutikimą; testas su „Cloudflare“ lieka.",
+   "Apie: Spustelėjus spartųjį klavišą, jis įvykdomas. Spustelėjus komandą, ji nukopijuojama, kad įklijuotumėte į terminalą."
+  ],
   "0.24.0": [
    "Failų atkūrimas: ieško ištrintų failų NTFS, FAT32 ir exFAT diskuose ir išsaugo juos kitame diske. Pradinis diskas skaitomas tik skaitymui.",
    "Greitas diskas: visame NTFS diske (C:\\) skaito indeksą vietoj viso disko. Prašo administratoriaus leidimo; jei jo nesuteikiate, naudoja įprastą skaitymą.",
@@ -578,7 +592,7 @@
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "grupė Eksportas, tik jei susiejate paskyrą: programa tiesiogiai bendrauja su jūsų pasirinkta paslauga (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music arba jūsų pačių Jellyfin ar Emby serveriu), kad perskaitytų jūsų duomenis ir išsaugotų juos CSV formatu jūsų kompiuteryje; naudojant Spotify „Importuoti“, taip pat kad įrašytų juos į jūsų nurodytą paskyrą. Prieigos tokenai ir slapukai lieka užšifruoti jūsų kompiuteryje, slaptažodžiai neišsaugomi, o duomenų valdytojas nieko negauna. Kiekviena paslauga užklausą tvarko pagal savo privatumo pranešimą. „Kitos paslaugos“ naudoja neoficialius kelius, kurie gali prieštarauti paslaugos sąlygoms: programa tai pasako prieš susiejant;",
       "Nuotolinė prieiga ir Android programėlė, tik jei jas įjungiate: telefonas valdo programą šifruotu kanalu (Noise), susietu QR kodu, kuris galioja tik vieną kartą; duomenys keliauja iš kompiuterio į telefoną ir ten lieka, valdytojui nepatenka nieko. Ryšys eina per jūsų namų tinklą, per Tailscale (Tailscale Inc., kuri tvarko įrenginių IP adresus pagal savo privatumo politiką) arba per jūsų pačių laikomą retransliatorių, kuris mato tik IP adresus, laiką ir srauto kiekį. Android programėlė neturi paskyros, reklamų ar telemetrijos; kamerą naudoja tik QR kodui nuskaityti, o prieigą prie failų tik funkcijoms telefone. Kiekvieną susietą telefoną galima atšaukti iš kompiuterio;",
-      "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą;",
+      "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą; pasirinkus „Išbandyti greitį“ duomenimis keičiamasi su „Ookla“ (Ookla, LLC) Speedtest serveriais, ir „Ookla“ gauna jūsų IP adresą bei bandymo duomenis;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
       "skyrius Muzikos biblioteka, jei paliekate varnelę „ieškoti metų ir viršelio tinkle“: atlikėjas ir albumas kartu su jūsų IP adresu pasiekia MusicBrainz ir Cover Art Archive (Internet Archive);",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
@@ -1078,7 +1092,7 @@
     "Tinklas",
     [
      "Viršuje: kiek dabar atsisiunčiate ir išsiunčiate, su paskutinių dviejų minučių grafiku. Žemiau, kiekvienai tinklo plokštei: adresai, maršrutizatorius, DNS ir srautas nuo kompiuterio įjungimo. <strong>Prisijungusios programos</strong> išvardija, kurios programos turi atvirus ryšius su internetu ir su kuo.",
-     "<strong>Išbandyti greitį</strong> išmatuoja vėlinimą, atsisiuntimą ir išsiuntimą su speed.cloudflare.com. Paleidžiama tik jums pasakius taip ir gali sunaudoti iki 500 MB: atsargiai su mobiliaisiais duomenimis. Visa kita skaitoma iš kompiuterio, neprisijungiant prie interneto."
+     "<strong>Išbandyti greitį</strong> išmatuoja vėlinimą, atsisiuntimą ir išsiuntimą su Speedtest (Ookla). Paleidžiama tik jums pasakius taip ir gali sunaudoti daugiau nei 1 GB: atsargiai su mobiliaisiais duomenimis. Visa kita skaitoma iš kompiuterio, neprisijungiant prie interneto. <strong>Tikrinti su Cloudflare</strong> matuoja su speed.cloudflare.com, be papildomų programų, ir sunaudoja ne daugiau kaip 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje. Paspauskite „Paleisti stebėjimą“, kad matytumėte tiesioginius duomenis.",
      "Valdiklis darbalaukyje: nutempkite kur norite; uždaromas jo ×.",
      "Procesoriaus temperatūros čia neįmanoma nuskaityti be sistemos tvarkyklės."
+    ]
+   ],
+   [
+    "Valdikliai",
+    [
+     "Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis.",
+     "Ant valdiklio: dešinysis paspaudimas atveria nustatymus arba jį paslepia."
+    ]
+   ],
+   [
+    "Spustelėjimai ir makrokomandos",
+    [
+     "Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
+     "Windows neleidžia spustelėti ir rašyti languose, atidarytuose administratoriaus teisėmis, jei Master Organizer jų neturi.",
+     "Linux: Wayland to programoms neleidžia: reikia X11 (Xorg) seanso."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
      "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, kiekvieno paleidimo metu, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
-     "Visada ir tik jums paprašius internete veikia ir greičio bandymas (speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą.",
+     "Visada ir tik jums paprašius internete veikia ir greičio bandymas (Ookla, speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą.",
      "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."
     ]

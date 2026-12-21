@@ -34,23 +34,39 @@
  },
  "versioni": [
   {
+   "versione": "0.25.0",
+   "data": "2026-12-21",
+   "it": [
+    "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
+    "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
+    "Rete: la velocità si misura col programma ufficiale Speedtest di Ookla, dopo il tuo Sì; la prova con Cloudflare resta.",
+    "Informazioni: Clic su una scorciatoia: si attiva. Clic su un comando: si copia, da incollare nel terminale."
+   ],
+   "en": [
+    "Widgets: Small transparent desktop widgets: network, processor, memory, graphics card and disks, in the colours you like.",
+    "Clicks and macros: Automatic clicks at set intervals, and mouse and keyboard macros to record and repeat. F8 (Mac: Esc) stops everything, from any window.",
+    "Network: speed is measured with Ookla's official Speedtest program, after your Yes; the Cloudflare test stays.",
+    "About: Click a shortcut to run it. Click a command to copy it and paste it into the terminal."
+   ]
+  },
+  {
    "versione": "0.24.0",
    "data": "2026-12-21",
    "it": [
-      "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
-      "Disco veloce: su un disco NTFS intero (C:\\) legge l'indice invece di tutto il disco. Chiede il permesso di amministratore; se non lo dai, usa la lettura normale.",
-      "Driver e controller: elenca i pezzi del computer e i loro driver, cerca i driver nuovi in Windows Update, apre la pagina ufficiale del produttore e salva una copia dei driver.",
-      "Programmi installati: «Riprova come amministratore» rifà con un solo consenso i programmi che lo chiedono. «Avvia come amministratore» e «Torna senza permessi admin» sono nella Home.",
-      "Aggiornamenti automatici: una lista a parte di programmi che si aggiornano da soli ogni 24 ore o ogni 7 giorni, mentre Master Organizer è aperto. Chiudendo la finestra può restare nell'area di notifica, se lo attivi.",
-      "Aggiornamenti che falliscono: il programma dice il motivo in parole (serve il permesso di amministratore, il programma è in uso, o Windows lo deve reinstallare) invece di un errore generico."
+    "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
+    "Disco veloce: su un disco NTFS intero (C:\\) legge l'indice invece di tutto il disco. Chiede il permesso di amministratore; se non lo dai, usa la lettura normale.",
+    "Driver e controller: elenca i pezzi del computer e i loro driver, cerca i driver nuovi in Windows Update, apre la pagina ufficiale del produttore e salva una copia dei driver.",
+    "Programmi installati: «Riprova come amministratore» rifà con un solo consenso i programmi che lo chiedono. «Avvia come amministratore» e «Torna senza permessi admin» sono nella Home.",
+    "Aggiornamenti automatici: una lista a parte di programmi che si aggiornano da soli ogni 24 ore o ogni 7 giorni, mentre Master Organizer è aperto. Chiudendo la finestra può restare nell'area di notifica, se lo attivi.",
+    "Aggiornamenti che falliscono: il programma dice il motivo in parole (serve il permesso di amministratore, il programma è in uso, o Windows lo deve reinstallare) invece di un errore generico."
    ],
    "en": [
-      "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
-      "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
-      "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers.",
-      "Installed programs: «Retry as administrator» redoes, with one consent, the programs that ask for it. «Start as administrator» and «Back to no admin rights» are on the Home page.",
-      "Automatic updates: a separate list of programs that update by themselves every 24 hours or every 7 days, while Master Organizer is open. Closing the window can keep it in the notification area, if you turn that on.",
-      "Failed updates: the program says the reason in plain words (administrator permission needed, program in use, or Windows must reinstall it) instead of a generic error."
+    "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
+    "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
+    "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers.",
+    "Installed programs: «Retry as administrator» redoes, with one consent, the programs that ask for it. «Start as administrator» and «Back to no admin rights» are on the Home page.",
+    "Automatic updates: a separate list of programs that update by themselves every 24 hours or every 7 days, while Master Organizer is open. Closing the window can keep it in the notification area, if you turn that on.",
+    "Failed updates: the program says the reason in plain words (administrator permission needed, program in use, or Windows must reinstall it) instead of a generic error."
    ]
   },
   {
@@ -655,6 +671,14 @@
       "Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop."
      ],
      [
+      "Widget",
+      "Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi."
+     ],
+     [
+      "Clic e macro",
+      "Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra."
+     ],
+     [
       "Temporanei e cache",
       "Quanto occupano i file temporanei e le cache dei browser, e la pulizia di quelli che scegli."
      ],
@@ -909,7 +933,7 @@
         "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
         "gruppo Export, solo se colleghi un account: il programma parla direttamente con il servizio che scegli (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, oppure il tuo server Jellyfin o Emby) per leggere i tuoi dati e salvarli in CSV sul tuo computer; con «Importa» di Spotify, anche per scriverli nell'account che indichi. Token di accesso e cookie restano cifrati sul tuo computer, le password non si salvano e il titolare non riceve niente. Ogni servizio tratta la richiesta secondo la propria informativa. «Altri servizi» usa strade non ufficiali, che possono essere contro le condizioni del servizio: te lo dice prima di collegare;",
         "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
-        "sezione Rete, prova della velocità, quando la avvii: scambia dati di prova con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
+        "sezione Rete, prova della velocità, quando la avvii: il programma Speedtest di Ookla (Ookla, LLC), che si installa a parte, scambia dati di prova coi suoi server e riceve il tuo indirizzo IP e i dati della prova secondo la sua informativa; con «Prova con Cloudflare» lo scambio è invece con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
         "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
         "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",
         "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea."
@@ -1409,7 +1433,7 @@
       "Rete",
       [
        "In alto quanto stai scaricando e caricando in questo momento, con il grafico degli ultimi due minuti. Sotto, per ogni scheda di rete: indirizzi, router, DNS e traffico da quando il computer è acceso. <strong>Programmi collegati</strong> elenca quali programmi hanno collegamenti aperti verso internet, e con chi.",
-       "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con speed.cloudflare.com. Parte solo se dici di sì e può consumare fino a 500 MB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete."
+       "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con Speedtest (Ookla). Parte solo se dici di sì e può consumare più di 1 GB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete. <strong>Prova con Cloudflare</strong> fa la misura con speed.cloudflare.com, senza programmi in più, e consuma al massimo 500 MB."
       ]
      ],
      [
@@ -1441,6 +1465,21 @@
        "Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop. Premi «Avvia monitor» per vedere i dati dal vivo.",
        "Widget sul desktop: trascinalo dove vuoi; si chiude dalla sua ×.",
        "La temperatura del processore qui non si può leggere senza un driver di sistema."
+      ]
+     ],
+     [
+      "Widget",
+      [
+       "Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
+       "Sul widget: tasto destro per le impostazioni o per nasconderlo."
+      ]
+     ],
+     [
+      "Clic e macro",
+      [
+       "Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
+       "Windows non lascia cliccare né scrivere nelle finestre aperte come amministratore, se Master Organizer non lo è.",
+       "Linux: Wayland non lo permette ai programmi: serve una sessione X11 (Xorg)."
       ]
      ],
      [
@@ -1538,7 +1577,7 @@
         "Linux: ~/.local/share/organizer (o la cartella indicata da XDG_DATA_HOME)."
        ],
        "Privacy: niente account e niente telemetria. Il programma va in rete solo quando lo chiedi: winget, apt, dnf, zypper, pacman o Homebrew per installare, i download di FFmpeg e ab-av1 da GitHub, e i servizi di Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), che ricevono il titolo cercato e il tuo indirizzo IP. Da solo, a ogni avvio, legge dal sito di Master Organizer il numero dell'ultima versione: il sito riceve il tuo indirizzo IP e la versione che usi. Si spegne nelle Impostazioni.",
-       "Sempre e solo su tua richiesta vanno in rete anche la prova della velocità (speed.cloudflare.com), i file delle lingue di PDF ricercabili (GitHub) e la ricerca di anno e copertina di Libreria musicale (MusicBrainz e Cover Art Archive): ricevono il tuo indirizzo IP.",
+       "Sempre e solo su tua richiesta vanno in rete anche la prova della velocità (Speedtest di Ookla o speed.cloudflare.com), i file delle lingue di PDF ricercabili (GitHub) e la ricerca di anno e copertina di Libreria musicale (MusicBrainz e Cover Art Archive): ricevono il tuo indirizzo IP.",
        "Quando esce una versione nuova compare il pulsante «Versione … disponibile» nella barra in basso. Se questa installazione sa aggiornarsi da sola (installatore o file unico di Windows, AppImage, file unico di Linux, pacchetto .deb, Arch o .rpm, app del Mac), il programma chiede «Scaricarla e installarla adesso?»: con «Sì» scarica il file da questo sito, controlla l'impronta SHA-256 e la firma digitale (Ed25519, con la chiave pubblica scritta nel programma) e, se non tornano, lo cancella e non lo apre. Poi installa: l'installatore di Windows si chiude e si riapre da solo, il file unico e l'AppImage si sostituiscono, i pacchetti Linux chiedono la password al sistema (pkexec), l'app del Mac si sostituisce in Applicazioni. Dentro Docker non c'è l'aggiornamento: si scarica l'immagine nuova. Dove non è previsto, mostra l'impronta SHA-256 e apre la pagina per scaricarla.",
        "Master Organizer è software libero (GPL-3.0-or-later), fornito così com'è e senza garanzia. Fai una copia dei file importanti, controlla l'anteprima e usalo solo su file che hai diritto di gestire."
       ]
@@ -1753,6 +1792,14 @@
      [
       "Hardware monitor",
       "Processor, memory, graphics card, disks and network live, also in a desktop widget."
+     ],
+     [
+      "Widgets",
+      "Small transparent desktop widgets: network, processor, memory, graphics card and disks, in the colours you like."
+     ],
+     [
+      "Clicks and macros",
+      "Automatic clicks at set intervals, and mouse and keyboard macros to record and repeat. F8 (Mac: Esc) stops everything, from any window."
      ],
      [
       "Temporary files and caches",
@@ -2009,7 +2056,7 @@
         "Apps section: winget (Microsoft) or apt/dnf/zypper/pacman download the apps you picked and look for updates, when you ask;",
         "Export group, only if you link an account: the program talks directly to the service you choose (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, or your own Jellyfin or Emby server) to read your data and save it as CSV on your computer; with Spotify's “Import”, also to write it into the account you pick. Access tokens and cookies stay encrypted on your computer, passwords are not saved and the controller receives nothing. Each service handles the request under its own privacy policy. “Other services” uses unofficial routes, which may be against the service's terms: it tells you before linking;",
         "Remote and Android app, only if you turn them on: the phone controls the program over an encrypted channel (Noise) paired with a QR code that works once; data goes from the PC to the phone and stays there, nothing reaches the controller. The connection runs over your home network, through Tailscale (Tailscale Inc., which processes the devices' IP addresses under its own privacy policy) or through a relay you host yourself, which only sees IP addresses, times and amount of traffic. The Android app has no account, ads or telemetry; it uses the camera only to read the QR code and file access only for the features on the phone. Every paired phone can be revoked from the PC;",
-        "Network section, speed test, when you start it: it exchanges test data with speed.cloudflare.com (Cloudflare, Inc.), which receives your IP address;",
+        "Network section, speed test, when you start it: the Speedtest program by Ookla (Ookla, LLC), installed separately, exchanges test data with its servers and receives your IP address and the test data under its own privacy policy; with “Test with Cloudflare” the exchange is with speed.cloudflare.com (Cloudflare, Inc.) instead, which receives your IP address;",
         "Searchable PDFs section, the first time you use a language: the language file is downloaded from GitHub (GitHub, Inc.), which receives your IP address. The documents are read on your computer and are not sent anywhere;",
         "Music library section, if you leave “find year and cover online” ticked: artist and album, together with your IP address, reach MusicBrainz and Cover Art Archive (Internet Archive);",
         "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union."
@@ -2509,7 +2556,7 @@
       "Network",
       [
        "At the top, how much you are downloading and uploading right now, with a chart of the last two minutes. Below, for each network adapter: addresses, router, DNS and traffic since the computer was turned on. <strong>Connected programs</strong> lists which programs have open connections to the internet, and to whom.",
-       "<strong>Test the speed</strong> measures latency, download and upload with speed.cloudflare.com. It only starts if you say yes and can use up to 500 MB: careful with mobile data. Everything else is read from the computer, without going online."
+       "<strong>Test the speed</strong> measures latency, download and upload with Speedtest (Ookla). It only starts if you say yes and can use more than 1 GB: careful with mobile data. Everything else is read from the computer, without going online. <strong>Test with Cloudflare</strong> measures with speed.cloudflare.com, without extra programs, and uses at most 500 MB."
       ]
      ],
      [
@@ -2541,6 +2588,21 @@
        "Processor, memory, graphics card, disks and network live, also in a desktop widget. Press “Start monitor” to see live data.",
        "Widget on the desktop: drag it wherever you like; close it with its ×.",
        "The processor temperature cannot be read here without a system driver."
+      ]
+     ],
+     [
+      "Widgets",
+      [
+       "Small transparent desktop widgets: network, processor, memory, graphics card and disks, in the colours you like.",
+       "On the widget: right-click for its settings or to hide it."
+      ]
+     ],
+     [
+      "Clicks and macros",
+      [
+       "Automatic clicks at set intervals, and mouse and keyboard macros to record and repeat. F8 (Mac: Esc) stops everything, from any window.",
+       "Windows does not allow clicking or typing in windows opened as administrator unless Master Organizer is too.",
+       "Linux: Wayland does not let programs do this: an X11 (Xorg) session is needed."
       ]
      ],
      [
@@ -2638,7 +2700,7 @@
         "Linux: ~/.local/share/organizer (or the folder set by XDG_DATA_HOME)."
        ],
        "Privacy: no account and no telemetry. The program goes online only when you ask it to: winget, apt, dnf, zypper, pacman or Homebrew to install, the FFmpeg and ab-av1 downloads from GitHub, and the Media services (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), which receive the title searched for and your IP address. On its own, every time it starts, it reads the latest version number from the Master Organizer website: the website receives your IP address and the version you use. This can be turned off in Settings.",
-       "Always and only at your request, these also go online: the speed test (speed.cloudflare.com), the language files for Searchable PDFs (GitHub) and the year and cover search in Music library (MusicBrainz and Cover Art Archive): they receive your IP address.",
+       "Always and only at your request, these also go online: the speed test (Speedtest by Ookla or speed.cloudflare.com), the language files for Searchable PDFs (GitHub) and the year and cover search in Music library (MusicBrainz and Cover Art Archive): they receive your IP address.",
        "When a new version comes out, a “Version … available” button appears in the bottom bar. If this installation can update itself (Windows installer or single file, AppImage, Linux single file, .deb, Arch or .rpm package, Mac app), the program asks “Download and install it now?”: on “Yes” it downloads the file from this site, checks its SHA-256 checksum and its digital signature (Ed25519, with the public key built into the program) and, if either does not match, deletes it and never opens it. Then it installs: the Windows installer closes and reopens the program by itself, the single file and the AppImage are replaced, Linux packages ask the system for the password (pkexec), the Mac app is replaced in Applications. Inside Docker there is no update: you pull the new image. Where it is not available, it shows the SHA-256 checksum and opens the download page.",
        "Master Organizer is free software (GPL-3.0-or-later), provided as is and without warranty. Keep a backup of important files, check the preview and use it only on files you have the right to manage."
       ]

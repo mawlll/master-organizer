@@ -144,6 +144,14 @@
     "Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa."
    ],
    [
+    "Widgetit",
+    "Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä."
+   ],
+   [
+    "Napsautukset ja makrot",
+    "Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta."
+   ],
+   [
     "Tilapäiset ja välimuisti",
     "Kuinka paljon tilaa tilapäiset tiedostot ja selainten välimuistit vievät, ja valitsemiesi siivous."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.25.0": [
+   "Widgetit: Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä.",
+   "Napsautukset ja makrot: Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
+   "Verkko: nopeus mitataan Ooklan virallisella Speedtest-ohjelmalla suostumuksesi jälkeen; Cloudflare-testi säilyy.",
+   "Tietoja: Pikanäppäimen napsautus käynnistää sen. Komennon napsautus kopioi sen, liitettäväksi päätteeseen."
+  ],
   "0.24.0": [
    "Palauta tiedostot: etsii NTFS-, FAT32- ja exFAT-levyiltä poistetut tiedostot ja tallentaa ne toiselle levylle. Lähdelevyä luetaan vain.",
    "Nopea levy: kokonaisella NTFS-levyllä (C:\\) lukee hakemiston koko levyn sijaan. Pyytää järjestelmänvalvojan luvan; jos sitä ei anna, käyttää tavallista lukua.",
@@ -578,7 +592,7 @@
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Vienti-ryhmä, vain jos yhdistät tilin: ohjelma on suoraan yhteydessä valitsemaasi palveluun (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music tai oma Jellyfin- tai Emby-palvelimesi) lukeakseen tietosi ja tallentaakseen ne CSV-muodossa tietokoneellesi; Spotifyn ”Tuo”-toiminnolla myös kirjoittaakseen ne osoittamallesi tilille. Käyttöoikeustokenit ja evästeet pysyvät salattuina tietokoneellasi, salasanoja ei tallenneta eikä rekisterinpitäjä saa mitään. Kukin palvelu käsittelee pyynnön oman tietosuojaselosteensa mukaisesti. ”Muut palvelut” käyttää epävirallisia reittejä, jotka voivat olla palvelun ehtojen vastaisia: ohjelma kertoo sen ennen yhdistämistä;",
       "Etäkäyttö ja Android-sovellus, vain jos otat ne käyttöön: puhelin ohjaa ohjelmaa salattua kanavaa (Noise) pitkin, joka yhdistetään kerran toimivalla QR-koodilla; tiedot kulkevat tietokoneelta puhelimeen ja jäävät sinne, rekisterinpitäjälle ei tule mitään. Yhteys kulkee kotiverkkosi kautta, Tailscalen kautta (Tailscale Inc., joka käsittelee laitteiden IP-osoitteita oman tietosuojakäytäntönsä mukaisesti) tai itse ylläpitämäsi välityspalvelimen kautta, joka näkee vain IP-osoitteet, ajat ja liikenteen määrän. Android-sovelluksessa ei ole tiliä, mainoksia eikä telemetriaa; se käyttää kameraa vain QR-koodin lukemiseen ja tiedostojen käyttöoikeutta vain puhelimen toimintoihin. Jokaisen yhdistetyn puhelimen voi perua tietokoneelta;",
-      "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi;",
+      "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi; valinnalla ”Testaa nopeus” tiedot vaihdetaan Ooklan (Ookla, LLC) Speedtest-palvelimien kanssa, ja Ookla saa IP-osoitteesi ja testin tiedot;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
       "Musiikkikirjasto-osio, jos jätät valinnan ”hae vuosi ja kansikuva verkosta” päälle: artisti ja albumi päätyvät IP-osoitteesi kanssa MusicBrainziin ja Cover Art Archiveen (Internet Archive);",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
@@ -1078,7 +1092,7 @@
     "Verkko",
     [
      "Ylhäällä kuinka paljon lataat ja lähetät juuri nyt, viimeisen kahden minuutin kaaviolla. Alla, jokaiselle verkkokortille: osoitteet, reititin, DNS ja liikenne tietokoneen käynnistyksestä lähtien. <strong>Yhdistetyt ohjelmat</strong> luettelee, millä ohjelmilla on avoimia yhteyksiä internetiin, ja keiden kanssa.",
-     "<strong>Testaa nopeus</strong> mittaa viiveen, latauksen ja lähetyksen palvelulla speed.cloudflare.com. Se alkaa vain, jos sanot kyllä, ja voi kuluttaa jopa 500 Mt: varo mobiilidataa. Kaikki muu luetaan tietokoneelta menemättä verkkoon."
+     "<strong>Testaa nopeus</strong> mittaa viiveen, latauksen ja lähetyksen palvelulla Speedtest (Ookla). Se alkaa vain, jos sanot kyllä, ja voi kuluttaa yli 1 Gt: varo mobiilidataa. Kaikki muu luetaan tietokoneelta menemättä verkkoon. <strong>Testaa Cloudflarella</strong> mittaa palvelulla speed.cloudflare.com ilman lisäohjelmia ja kuluttaa enintään 500 Mt."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa. Näet reaaliaikaiset tiedot painamalla ”Käynnistä monitori”.",
      "Pienoisohjelma työpöydällä: raahaa se haluamaasi paikkaan; suljetaan sen ×-painikkeesta.",
      "Suorittimen lämpötilaa ei voi lukea täällä ilman järjestelmäajuria."
+    ]
+   ],
+   [
+    "Widgetit",
+    [
+     "Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä.",
+     "Widgetissä: oikea painike avaa asetukset tai piilottaa sen."
+    ]
+   ],
+   [
+    "Napsautukset ja makrot",
+    [
+     "Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
+     "Windows ei salli napsauttaa tai kirjoittaa järjestelmänvalvojana avattuihin ikkunoihin, ellei Master Organizer ole sellainen.",
+     "Linux: Wayland ei salli tätä ohjelmille: tarvitaan X11-istunto (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
      "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, jokaisella käynnistyskerralla, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
-     "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi.",
+     "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (Ookla, speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi.",
      "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
     ]

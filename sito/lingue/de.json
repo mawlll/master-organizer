@@ -144,6 +144,14 @@
     "Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop."
    ],
    [
+    "Widgets",
+    "Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben."
+   ],
+   [
+    "Klicks und Makros",
+    "Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster."
+   ],
+   [
     "Temporäres und Caches",
     "Wie viel Platz temporäre Dateien und Browser-Caches belegen, und das Bereinigen der von dir gewählten."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
  },
  "novita": {
+  "0.25.0": [
+   "Widgets: Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.",
+   "Klicks und Makros: Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.",
+   "Netzwerk: Die Geschwindigkeit wird nach deinem Ja mit dem offiziellen Programm Speedtest von Ookla gemessen; der Test mit Cloudflare bleibt.",
+   "Info: Klick auf ein Tastenkürzel: wird ausgelöst. Klick auf einen Befehl: wird kopiert, zum Einfügen ins Terminal."
+  ],
   "0.24.0": [
    "Dateien wiederherstellen: sucht gelöschte Dateien auf NTFS, FAT32 und exFAT und speichert sie auf einer anderen Festplatte. Die Ausgangsfestplatte wird nur gelesen.",
    "Schnelles Laufwerk: Bei einer ganzen NTFS-Festplatte (C:\\) liest es den Index statt der gesamten Platte. Es fragt nach Administratorrechten; gibst du sie nicht, wird normal gelesen.",
@@ -578,7 +592,7 @@
       "Bereich Programme: winget (Microsoft) oder apt/dnf/zypper/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
       "Gruppe Export, nur wenn du ein Konto verbindest: Das Programm spricht direkt mit dem Dienst, den du wählst (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music oder dein eigener Jellyfin- oder Emby-Server), um deine Daten zu lesen und sie als CSV auf deinem Computer zu speichern; mit „Importieren“ von Spotify auch, um sie in das Konto zu schreiben, das du angibst. Zugriffstoken und Cookies bleiben verschlüsselt auf deinem Computer, Passwörter werden nicht gespeichert, und der Verantwortliche erhält nichts. Jeder Dienst verarbeitet die Anfrage nach seiner eigenen Datenschutzerklärung. „Andere Dienste“ nutzt inoffizielle Wege, die gegen die Nutzungsbedingungen des Dienstes verstoßen können: Das Programm sagt es dir vor dem Verbinden;",
       "Remote und Android-App, nur wenn du sie einschaltest: Das Handy steuert das Programm über einen verschlüsselten Kanal (Noise), gekoppelt per QR-Code, der nur einmal gilt; die Daten gehen vom PC zum Handy und bleiben dort, beim Verantwortlichen kommt nichts an. Die Verbindung läuft über dein Heimnetz, über Tailscale (Tailscale Inc., die die IP-Adressen der Geräte nach ihrer eigenen Datenschutzerklärung verarbeitet) oder über ein Relay, das du selbst betreibst und das nur IP-Adressen, Uhrzeiten und Datenmenge sieht. Die Android-App hat kein Konto, keine Werbung und keine Telemetrie; sie nutzt die Kamera nur zum Lesen des QR-Codes und den Dateizugriff nur für die Funktionen auf dem Handy. Jedes gekoppelte Handy kann am PC widerrufen werden;",
-      "Bereich Netzwerk, Geschwindigkeitstest, wenn du ihn startest: Er tauscht Testdaten mit speed.cloudflare.com (Cloudflare, Inc.) aus, das deine IP-Adresse erhält;",
+      "Bereich Netzwerk, Geschwindigkeitstest, wenn du ihn startest: Er tauscht Testdaten mit speed.cloudflare.com (Cloudflare, Inc.) aus, das deine IP-Adresse erhält; mit „Geschwindigkeit testen“ läuft der Austausch mit den Servern von Speedtest von Ookla (Ookla, LLC), das deine IP-Adresse und die Testdaten erhält;",
       "Bereich Durchsuchbare PDFs, beim ersten Mal, wenn du eine Sprache nutzt: Die Sprachdatei wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse erhält. Die Dokumente werden auf deinem Computer gelesen und nirgendwohin gesendet;",
       "Bereich Musikbibliothek, wenn du das Häkchen bei „Jahr und Cover im Netz suchen“ lässt: Interpret und Album gelangen zusammen mit deiner IP-Adresse an MusicBrainz und Cover Art Archive (Internet Archive);",
       "Bereich Medien, Details und Cover, wenn du es verlangst: Der gesuchte Titel und Autor erreichen mit deiner IP-Adresse TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) oder AniList, jeweils nach deren eigenen Datenschutzhinweisen; einige liegen außerhalb der Europäischen Union."
@@ -1078,7 +1092,7 @@
     "Netzwerk",
     [
      "Oben, wie viel du gerade herunter- und hochlädst, mit dem Diagramm der letzten zwei Minuten. Darunter, für jeden Netzwerkadapter: Adressen, Router, DNS und Datenverkehr seit dem Einschalten des Computers. <strong>Verbundene Programme</strong> listet auf, welche Programme offene Verbindungen ins Internet haben, und mit wem.",
-     "<strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit speed.cloudflare.com. Startet nur, wenn du Ja sagst, und kann bis zu 500 MB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen."
+     "<strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit Speedtest (Ookla). Startet nur, wenn du Ja sagst, und kann mehr als 1 GB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen. <strong>Mit Cloudflare testen</strong> misst mit speed.cloudflare.com, ohne zusätzliche Programme, und verbraucht höchstens 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop. Auf „Monitor starten“ drücken, um Live-Daten zu sehen.",
      "Widget auf dem Desktop: beliebig verschieben; schließen über sein ×.",
      "Die Prozessortemperatur lässt sich hier nicht ohne Systemtreiber lesen."
+    ]
+   ],
+   [
+    "Widgets",
+    [
+     "Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.",
+     "Auf dem Widget: Rechtsklick für die Einstellungen oder zum Ausblenden."
+    ]
+   ],
+   [
+    "Klicks und Makros",
+    [
+     "Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.",
+     "Windows erlaubt kein Klicken oder Tippen in als Administrator geöffneten Fenstern, wenn Master Organizer es nicht ist.",
+     "Linux: Wayland erlaubt das Programmen nicht: Es braucht eine X11-Sitzung (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (oder der durch XDG_DATA_HOME festgelegte Ordner)."
      ],
      "Datenschutz: kein Konto und keine Telemetrie. Das Programm geht nur online, wenn du es verlangst: winget, apt, dnf, zypper, pacman oder Homebrew zum Installieren, die Downloads von FFmpeg und ab-av1 von GitHub und die Dienste von Medien (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die den gesuchten Titel und deine IP-Adresse erhalten. Von selbst liest es bei jedem Start die Nummer der neuesten Version von der Website von Master Organizer: Die Website erhält deine IP-Adresse und die Version, die du verwendest. Das lässt sich in den Einstellungen ausschalten.",
-     "Immer und nur auf deinen Wunsch gehen auch der Geschwindigkeitstest (speed.cloudflare.com), die Sprachdateien der Durchsuchbaren PDFs (GitHub) und die Suche nach Jahr und Cover der Musikbibliothek (MusicBrainz und Cover Art Archive) ins Netz: Sie erhalten deine IP-Adresse.",
+     "Immer und nur auf deinen Wunsch gehen auch der Geschwindigkeitstest (Ookla, speed.cloudflare.com), die Sprachdateien der Durchsuchbaren PDFs (GitHub) und die Suche nach Jahr und Cover der Musikbibliothek (MusicBrainz und Cover Art Archive) ins Netz: Sie erhalten deine IP-Adresse.",
      "Wenn eine neue Version erscheint, erscheint in der unteren Leiste eine Schaltfläche „Version … verfügbar“. Wenn sich diese Installation selbst aktualisieren kann (Windows-Installer oder Einzeldatei, AppImage, Linux-Einzeldatei, Paket .deb, Arch oder .rpm, Mac-App), fragt das Programm „Jetzt herunterladen und installieren?“: Bei „Ja“ lädt es die Datei von dieser Website herunter, prüft die SHA-256-Prüfsumme und die digitale Signatur (Ed25519, mit dem im Programm hinterlegten öffentlichen Schlüssel) und löscht die Datei, ohne sie zu öffnen, wenn etwas nicht stimmt. Danach installiert es: Der Windows-Installer schließt sich und öffnet sich von selbst wieder, die Einzeldatei und das AppImage werden ersetzt, die Linux-Pakete fragen das System nach dem Passwort (pkexec), die Mac-App wird im Ordner „Programme“ ersetzt. In Docker gibt es keine Aktualisierung: Man lädt das neue Image. Wo sie nicht vorgesehen ist, zeigt es die SHA-256-Prüfsumme und öffnet die Download-Seite.",
      "Master Organizer ist freie Software (GPL-3.0-or-later), bereitgestellt wie besehen und ohne Gewährleistung. Bewahre eine Sicherung wichtiger Dateien auf, prüfe die Vorschau und verwende es nur für Dateien, die du verwalten darfst."
     ]

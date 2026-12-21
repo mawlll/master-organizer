@@ -40,9 +40,11 @@ const GUIDE: &[(&str, &str)] = &[
     ("Servizi con API", segna("Copia in CSV visti, preferiti e playlist da Jellyfin, Emby, Plex, Trakt, Tidal e YouTube, solo in lettura.")),
     ("Scadenze", segna("Regole come «in Download, dopo 90 giorni, nel Cestino». Guardi prima cosa è scaduto, oppure lo fa da sola ogni giorno.")),
     ("Aggiornamenti automatici", segna("Una lista di programmi che si aggiornano da soli, ogni 24 ore o ogni 7 giorni, mentre Master Organizer è aperto. Gli altri non si toccano.")),
+    ("Clic e macro", segna("Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 ferma tutto, da qualunque finestra.")),
     ("Rapporto mensile", segna("In una pagina: quanto spazio è occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare.")),
     ("Scheda del PC", segna("Che computer hai: processore, memoria, scheda video, dischi e sistema. Si copia con un clic quando chiedi aiuto.")),
     ("Monitor hardware", segna("Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop.")),
+    ("Widget", segna("Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.")),
     ("Rete", segna("Quanto scarichi e carichi adesso, col grafico. Indirizzi, router, DNS, programmi collegati e prova della velocità.")),
     ("Remoto", segna("Usa Organizer di questo PC dal telefono e scambia file, solo nelle cartelle che condividi. Collegamento cifrato, telefono abbinato col QR.")),
     ("Salute dei dischi", segna("Chiede ai dischi come stanno: temperatura, usura, ore ed errori, con un giudizio in parole semplici.")),
@@ -62,6 +64,11 @@ const GUIDE: &[(&str, &str)] = &[
 /// Le due righe di aiuto della sezione con questo titolo, se ne ha.
 pub fn guida_di(titolo: &str) -> Option<&'static str> {
     GUIDE.iter().find(|(t, _)| *t == titolo).map(|(_, g)| *g)
+}
+
+/// La guida tradotta, col tasto che ferma di questo sistema (sul Mac non e' F8).
+pub fn testo(guida: &str) -> String {
+    organizer_core::t(guida).replace("F8", organizer_core::clic::TASTO_FERMA)
 }
 
 #[cfg(test)]

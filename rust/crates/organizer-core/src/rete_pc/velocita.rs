@@ -29,11 +29,15 @@ pub struct Prova {
     /// byte al secondo
     pub giu: f64,
     pub su: f64,
-    /// l'indirizzo con cui si esce su internet e il paese (due lettere), se il servizio li dice
+    /// l'indirizzo con cui si esce su internet e il paese (due lettere) o il gestore della linea,
+    /// se il servizio li dice
     pub ip: String,
     pub paese: String,
     /// quanti byte ha consumato la prova
     pub usati: u64,
+    /// il server della prova e la pagina col risultato, se il servizio li dice
+    pub server: String,
+    pub pagina: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -74,7 +78,7 @@ pub fn prova(ferma: &Ferma, avanti: Avanti) -> Esito<Prova> {
     }
     let (giu, usati_giu) = misura(ferma, &|v| avanti(Fase::Giu, v), DURATA, &scarica_pezzi)?;
     let (su, usati_su) = misura(ferma, &|v| avanti(Fase::Su, v), DURATA, &carica_pezzi)?;
-    Ok(Prova { ritardo, giu, su, ip, paese, usati: usati_giu.saturating_add(usati_su) })
+    Ok(Prova { ritardo, giu, su, ip, paese, usati: usati_giu.saturating_add(usati_su), ..Prova::default() })
 }
 
 /// `ip=` e `loc=` della pagina di traccia: si credono solo se hanno senso (vanno a video).

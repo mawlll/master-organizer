@@ -144,6 +144,14 @@
     "Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio."
    ],
    [
+    "Widgets",
+    "Widgets pequeños y transparentes en el escritorio: red, procesador, memoria, tarjeta gráfica y discos, con los colores que quieras."
+   ],
+   [
+    "Clics y macros",
+    "Clics automáticos a intervalos y macros de ratón y teclado para grabar y repetir. F8 (Mac: Esc) lo detiene todo, desde cualquier ventana."
+   ],
+   [
     "Temporales y cachés",
     "Cuánto ocupan los archivos temporales y las cachés de los navegadores, y la limpieza de los que elijas."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
  },
  "novita": {
+  "0.25.0": [
+   "Widgets: Widgets pequeños y transparentes en el escritorio: red, procesador, memoria, tarjeta gráfica y discos, con los colores que quieras.",
+   "Clics y macros: Clics automáticos a intervalos y macros de ratón y teclado para grabar y repetir. F8 (Mac: Esc) lo detiene todo, desde cualquier ventana.",
+   "Red: la velocidad se mide con el programa oficial Speedtest de Ookla, tras tu Sí; la prueba con Cloudflare sigue disponible.",
+   "Acerca de: Clic en un atajo: se activa. Clic en un comando: se copia, para pegarlo en el terminal."
+  ],
   "0.24.0": [
    "Recuperar archivos: busca los archivos borrados en NTFS, FAT32 y exFAT y los guarda en otro disco. El disco de origen solo se lee.",
    "Disco rápido: en un disco NTFS completo (C:\\) lee el índice en lugar de todo el disco. Pide permiso de administrador; si no lo das, usa la lectura normal.",
@@ -578,7 +592,7 @@
       "sección Programas: winget (Microsoft) o apt/dnf/zypper/pacman descargan las aplicaciones que has elegido y buscan actualizaciones, cuando lo pides;",
       "grupo Exportar, solo si conectas una cuenta: el programa habla directamente con el servicio que elijas (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, o tu servidor Jellyfin o Emby) para leer tus datos y guardarlos en CSV en tu ordenador; con «Importar» de Spotify, también para escribirlos en la cuenta que indiques. Los tokens de acceso y las cookies quedan cifrados en tu ordenador, las contraseñas no se guardan y el responsable del tratamiento no recibe nada. Cada servicio trata la solicitud según su propia política de privacidad. «Otros servicios» usa vías no oficiales, que pueden ir contra las condiciones del servicio: el programa te lo dice antes de conectar;",
       "Remoto y aplicación Android, solo si los activas: el teléfono controla el programa por un canal cifrado (Noise) vinculado con un código QR que vale una sola vez; los datos van del PC al teléfono y se quedan allí, al responsable no le llega nada. La conexión pasa por la red de tu casa, por Tailscale (Tailscale Inc., que trata las direcciones IP de los dispositivos según su propia política de privacidad) o por un relé que alojas tú mismo, que solo ve direcciones IP, horas y cantidad de tráfico. La aplicación Android no tiene cuenta, publicidad ni telemetría; usa la cámara solo para leer el código QR y el acceso a los archivos solo para las funciones del teléfono. Cada teléfono vinculado se puede revocar desde el PC;",
-      "sección Red, prueba de velocidad, cuando la inicias: intercambia datos de prueba con speed.cloudflare.com (Cloudflare, Inc.), que recibe tu dirección IP;",
+      "sección Red, prueba de velocidad, cuando la inicias: intercambia datos de prueba con speed.cloudflare.com (Cloudflare, Inc.), que recibe tu dirección IP; con «Probar la velocidad» el intercambio es con los servidores de Speedtest de Ookla (Ookla, LLC), que recibe tu dirección IP y los datos de la prueba;",
       "sección PDF con búsqueda, la primera vez que usas un idioma: el archivo del idioma se descarga de GitHub (GitHub, Inc.), que recibe tu dirección IP. Los documentos se leen en tu ordenador y no se envían a ninguna parte;",
       "sección Biblioteca musical, si dejas la marca «buscar año y portada en la red»: artista y álbum, junto con tu dirección IP, llegan a MusicBrainz y Cover Art Archive (Internet Archive);",
       "sección Medios, detalles y carátulas, cuando lo pides: el título y el autor buscados, con tu dirección IP, llegan a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, cada uno con su propio aviso de privacidad; algunos están fuera de la Unión Europea."
@@ -1078,7 +1092,7 @@
     "Red",
     [
      "Arriba, cuánto descargas y subes en este momento, con el gráfico de los últimos dos minutos. Debajo, por cada tarjeta de red: direcciones, router, DNS y tráfico desde que el ordenador está encendido. <strong>Programas conectados</strong> lista qué programas tienen conexiones abiertas hacia internet, y con quién.",
-     "<strong>Probar la velocidad</strong> mide latencia, descarga y subida con speed.cloudflare.com. Solo empieza si dices que sí y puede consumir hasta 500 MB: cuidado con los datos del móvil. Todo lo demás se lee del ordenador, sin ir a la red."
+     "<strong>Probar la velocidad</strong> mide latencia, descarga y subida con Speedtest (Ookla). Solo empieza si dices que sí y puede consumir más de 1 GB: cuidado con los datos del móvil. Todo lo demás se lee del ordenador, sin ir a la red. <strong>Probar con Cloudflare</strong> mide con speed.cloudflare.com, sin programas adicionales, y consume como máximo 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio. Pulsa «Iniciar monitor» para ver los datos en directo.",
      "Widget en el escritorio: arrástralo donde quieras; se cierra con su ×.",
      "La temperatura del procesador no se puede leer aquí sin un controlador de sistema."
+    ]
+   ],
+   [
+    "Widgets",
+    [
+     "Widgets pequeños y transparentes en el escritorio: red, procesador, memoria, tarjeta gráfica y discos, con los colores que quieras.",
+     "En el widget: clic derecho para sus ajustes o para ocultarlo."
+    ]
+   ],
+   [
+    "Clics y macros",
+    [
+     "Clics automáticos a intervalos y macros de ratón y teclado para grabar y repetir. F8 (Mac: Esc) lo detiene todo, desde cualquier ventana.",
+     "Windows no deja hacer clic ni escribir en ventanas abiertas como administrador si Master Organizer no lo es.",
+     "Linux: Wayland no lo permite a los programas: hace falta una sesión X11 (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (o la carpeta indicada por XDG_DATA_HOME)."
      ],
      "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, dnf, zypper, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, en cada inicio, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
-     "Siempre y solo a petición tuya van también a la red la prueba de velocidad (speed.cloudflare.com), los archivos de idioma de los PDF con búsqueda (GitHub) y la búsqueda de año y portada de la Biblioteca musical (MusicBrainz y Cover Art Archive): reciben tu dirección IP.",
+     "Siempre y solo a petición tuya van también a la red la prueba de velocidad (Ookla, speed.cloudflare.com), los archivos de idioma de los PDF con búsqueda (GitHub) y la búsqueda de año y portada de la Biblioteca musical (MusicBrainz y Cover Art Archive): reciben tu dirección IP.",
      "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Si esta instalación sabe actualizarse sola (instalador o archivo único de Windows, AppImage, archivo único de Linux, paquete .deb, Arch o .rpm, app de Mac), el programa pregunta «¿Descargarla e instalarla ahora?»: con «Sí» descarga el archivo de este sitio, comprueba la suma de verificación SHA-256 y la firma digital (Ed25519, con la clave pública escrita en el programa) y, si algo no cuadra, lo borra y no lo abre. Después instala: el instalador de Windows se cierra y se vuelve a abrir solo, el archivo único y el AppImage se sustituyen, los paquetes de Linux piden la contraseña al sistema (pkexec), la app de Mac se sustituye en Aplicaciones. Dentro de Docker no hay actualización: se descarga la imagen nueva. Donde no está prevista, muestra la suma de verificación SHA-256 y abre la página de descarga.",
      "Master Organizer es software libre (GPL-3.0-or-later), se ofrece tal cual y sin garantía. Ten una copia de seguridad de los archivos importantes, revisa la vista previa y úsalo solo con archivos que tengas derecho a gestionar."
     ]

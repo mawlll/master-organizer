@@ -450,6 +450,23 @@ pub fn trova(nome: &str) -> Option<PathBuf> {
         .find(|p| eseguibile(p))
 }
 
+/// Tutti i programmi con quel nome, non solo il primo: nelle cartelle del PATH, poi in quelle di sistema.
+pub fn trova_tutti(nome: &str) -> Vec<PathBuf> {
+    let separatore = if cfg!(windows) { ';' } else { ':' };
+    let percorsi = ambiente::variabile("PATH").unwrap_or_default();
+    let mut v: Vec<PathBuf> = percorsi
+        .split(separatore)
+        .map(|c| c.trim_matches('"'))
+        .filter(|c| !c.is_empty() && Path::new(c).is_absolute())
+        .flat_map(|cartella| candidati(&Path::new(cartella).join(nome)))
+        .filter(|p| eseguibile(p))
+        .collect();
+    v.extend(trova_o_sistema(nome));
+    let mut visti = Vec::new();
+    v.retain(|p| !visti.contains(p) && (visti.push(p.clone()), true).1);
+    v
+}
+
 /// Il PowerShell di Windows col percorso completo (cartella di sistema data da Windows stesso),
 /// mai cercato nel PATH o nella cartella corrente.
 #[cfg(windows)]

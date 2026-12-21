@@ -56,10 +56,10 @@ fn il_monitor_misura_quanto_passa() {
 fn la_prova_parte_solo_dopo_il_si() {
     let p = Prova::nuova();
     p.innesta("rete_pc.schede", Vec::<rete_pc::Scheda>::new());
-    let finta = velocita::Prova { ritardo: Some(12.0), giu: 1e7, su: 5e6, ip: "192.0.2.7".into(), paese: "IT".into(), usati: 99 };
+    let finta = velocita::Prova { ritardo: Some(12.0), giu: 1e7, su: 5e6, ip: "192.0.2.7".into(), paese: "IT".into(), usati: 99, ..Default::default() };
     p.innesta("rete_pc.prova", Ok::<_, String>(finta.clone()));
     let mut h = banco::apri("Rete");
-    premi(&mut h, &t("Prova la velocità"));
+    premi(&mut h, &t("Prova con Cloudflare"));
     let domanda = banco::messaggio(&mut h).unwrap();
     assert!(domanda.contains(velocita::HOST), "{domanda}");
     assert!(banco::sezione::<Rete>(&mut h).prova.is_none());
@@ -67,7 +67,7 @@ fn la_prova_parte_solo_dopo_il_si() {
     aspetta(&mut h);
     assert_eq!(banco::sezione::<Rete>(&mut h).prova, Some(finta));
     p.innesta("rete_pc.prova", Err::<velocita::Prova, _>("niente rete".to_string()));
-    premi(&mut h, &t("Prova la velocità"));
+    premi(&mut h, &t("Prova con Cloudflare"));
     banco::si(&mut h);
     aspetta(&mut h);
     assert!(banco::messaggio(&mut h).unwrap().contains("niente rete"));
@@ -84,4 +84,29 @@ fn elenca_i_programmi_collegati() {
     aspetta(&mut h);
     let v = banco::sezione::<Rete>(&mut h).collegati.clone().unwrap();
     assert_eq!((v.len(), v[0].pid), (1, mio));
+}
+
+#[test]
+fn la_prova_di_ookla_chiede_la_licenza_o_propone_di_installarla() {
+    let p = Prova::nuova();
+    p.innesta("rete_pc.schede", Vec::<rete_pc::Scheda>::new());
+    let assente: organizer_core::processo::TrovaFinto = Arc::new(|_| None);
+    p.innesta("processo.trova", assente);
+    let mut h = banco::apri("Rete");
+    premi(&mut h, &t("Prova la velocità"));
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).unwrap().contains("Ookla"));
+    premi(&mut h, &t("No"));
+    aspetta(&mut h);
+    let presente: organizer_core::processo::TrovaFinto = Arc::new(|_| Some("speedtest".into()));
+    p.innesta("processo.trova", presente);
+    let finta = velocita::Prova { giu: 1e7, su: 5e6, server: "Uno, Roma".into(), ..Default::default() };
+    p.innesta("rete_pc.prova", Ok::<_, String>(finta.clone()));
+    premi(&mut h, &t("Prova la velocità"));
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).unwrap().contains(ookla::LICENZA));
+    assert!(banco::sezione::<Rete>(&mut h).prova.is_none());
+    banco::si(&mut h);
+    aspetta(&mut h);
+    assert_eq!(banco::sezione::<Rete>(&mut h).prova, Some(finta));
 }

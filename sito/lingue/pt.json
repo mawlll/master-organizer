@@ -144,6 +144,14 @@
     "Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho."
    ],
    [
+    "Widgets",
+    "Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser."
+   ],
+   [
+    "Cliques e macros",
+    "Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela."
+   ],
+   [
     "Temporários e caches",
     "Quanto ocupam os ficheiros temporários e as caches dos navegadores, e a limpeza dos que escolher."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
  },
  "novita": {
+  "0.25.0": [
+   "Widgets: Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser.",
+   "Cliques e macros: Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela.",
+   "Rede: a velocidade mede-se com o programa oficial Speedtest da Ookla, depois do seu Sim; o teste com a Cloudflare continua disponível.",
+   "Acerca: Clique num atalho: é ativado. Clique num comando: é copiado, para colar no terminal."
+  ],
   "0.24.0": [
    "Recuperar ficheiros: procura ficheiros apagados em NTFS, FAT32 e exFAT e guarda-os noutro disco. O disco de origem é apenas lido.",
    "Disco rápido: num disco NTFS inteiro (C:\\) lê o índice em vez de todo o disco. Pede permissão de administrador; se não a der, usa a leitura normal.",
@@ -578,7 +592,7 @@
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
       "grupo Exportar, só se ligar uma conta: o programa fala diretamente com o serviço que escolher (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou o seu servidor Jellyfin ou Emby) para ler os seus dados e guardá-los em CSV no seu computador; com «Importar» do Spotify, também para os escrever na conta que indicar. Os tokens de acesso e os cookies ficam cifrados no seu computador, as palavras-passe não são guardadas e o responsável pelo tratamento não recebe nada. Cada serviço trata o pedido segundo a sua própria política de privacidade. «Outros serviços» usa vias não oficiais, que podem ser contrárias às condições do serviço: o programa avisa antes de ligar;",
       "Remoto e aplicação Android, só se os ativar: o telemóvel controla o programa por um canal cifrado (Noise) emparelhado com um código QR que vale uma única vez; os dados vão do PC para o telemóvel e ficam lá, nada chega ao responsável. A ligação passa pela sua rede de casa, pelo Tailscale (Tailscale Inc., que trata os endereços IP dos dispositivos segundo a sua própria política de privacidade) ou por um retransmissor alojado por si, que só vê endereços IP, horas e quantidade de tráfego. A aplicação Android não tem conta, publicidade nem telemetria; usa a câmara só para ler o código QR e o acesso aos ficheiros só para as funções no telemóvel. Cada telemóvel emparelhado pode ser revogado a partir do PC;",
-      "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP;",
+      "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP; com «Testar a velocidade» a troca é com os servidores do Speedtest da Ookla (Ookla, LLC), que recebe o seu endereço IP e os dados do teste;",
       "secção PDF pesquisáveis, à primeira vez que usa um idioma: o ficheiro do idioma transfere-se do GitHub (GitHub, Inc.), que recebe o seu endereço IP. Os documentos leem-se no seu computador e não são enviados para lado nenhum;",
       "secção Biblioteca de música, se deixar a marca «procurar ano e capa na rede»: artista e álbum, juntamente com o seu endereço IP, chegam ao MusicBrainz e ao Cover Art Archive (Internet Archive);",
       "secção Multimédia, detalhes e capas, quando o pede: o título e o autor pesquisados, com o seu endereço IP, chegam ao TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ou AniList, cada um segundo o seu próprio aviso de privacidade; alguns ficam fora da União Europeia."
@@ -1078,7 +1092,7 @@
     "Rede",
     [
      "Em cima, quanto está a transferir e a enviar neste momento, com o gráfico dos últimos dois minutos. Em baixo, para cada placa de rede: endereços, router, DNS e tráfego desde que o computador foi ligado. <strong>Programas ligados</strong> lista que programas têm ligações abertas para a internet, e com quem.",
-     "<strong>Testar a velocidade</strong> mede latência, descarga e envio com speed.cloudflare.com. Só arranca se disser que sim e pode consumir até 500 MB: atenção aos dados móveis. Tudo o resto lê-se do computador, sem ir à rede."
+     "<strong>Testar a velocidade</strong> mede latência, descarga e envio com Speedtest (Ookla). Só arranca se disser que sim e pode consumir mais de 1 GB: atenção aos dados móveis. Tudo o resto lê-se do computador, sem ir à rede. <strong>Testar com Cloudflare</strong> mede com speed.cloudflare.com, sem programas adicionais, e consome no máximo 500 MB."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Processador, memória, placa gráfica, discos e rede em direto, também num widget no ambiente de trabalho. Prima «Iniciar monitor» para ver os dados em direto.",
      "Widget no ambiente de trabalho: arraste-o para onde quiser; fecha-se no ×.",
      "A temperatura do processador não pode ser lida aqui sem um controlador de sistema."
+    ]
+   ],
+   [
+    "Widgets",
+    [
+     "Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser.",
+     "No widget: clique direito para as definições ou para o ocultar."
+    ]
+   ],
+   [
+    "Cliques e macros",
+    [
+     "Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela.",
+     "O Windows não deixa clicar nem escrever nas janelas abertas como administrador se o Master Organizer não o for.",
+     "Linux: O Wayland não o permite aos programas: é necessária uma sessão X11 (Xorg)."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (ou a pasta definida por XDG_DATA_HOME)."
      ],
      "Privacidade: sem conta e sem telemetria. O programa só vai à internet quando lho pede: winget, apt, dnf, zypper, pacman ou Homebrew para instalar, as transferências do FFmpeg e do ab-av1 a partir do GitHub, e os serviços de Multimédia (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que recebem o título procurado e o seu endereço IP. Sozinho, a cada arranque, lê o número da versão mais recente no site do Master Organizer: o site recebe o seu endereço IP e a versão que usa. Isto pode ser desligado nas Definições.",
-     "Sempre e só a seu pedido vão também para a rede o teste de velocidade (speed.cloudflare.com), os ficheiros de idioma dos PDF pesquisáveis (GitHub) e a pesquisa de ano e capa da Biblioteca de música (MusicBrainz e Cover Art Archive): recebem o seu endereço IP.",
+     "Sempre e só a seu pedido vão também para a rede o teste de velocidade (Ookla, speed.cloudflare.com), os ficheiros de idioma dos PDF pesquisáveis (GitHub) e a pesquisa de ano e capa da Biblioteca de música (MusicBrainz e Cover Art Archive): recebem o seu endereço IP.",
      "Quando sai uma versão nova, aparece um botão “Versão … disponível” na barra inferior. Se esta instalação sabe atualizar-se sozinha (instalador ou ficheiro único do Windows, AppImage, ficheiro único do Linux, pacote .deb, Arch ou .rpm, app do Mac), o programa pergunta “Transferir e instalar agora?”: com “Sim” transfere o ficheiro deste site, verifica a impressão digital SHA-256 e a assinatura digital (Ed25519, com a chave pública incluída no programa) e, se alguma não coincidir, apaga-o e não o abre. Depois instala: o instalador do Windows fecha-se e volta a abrir-se sozinho, o ficheiro único e o AppImage são substituídos, os pacotes Linux pedem a palavra-passe ao sistema (pkexec), a app do Mac é substituída em Aplicações. Dentro do Docker não há atualização: transfere-se a imagem nova. Onde não está prevista, mostra a impressão digital SHA-256 e abre a página de transferência.",
      "O Master Organizer é software livre (GPL-3.0-or-later), fornecido tal como está e sem garantia. Mantenha uma cópia de segurança dos ficheiros importantes, verifique a pré-visualização e use-o só em ficheiros que tem o direito de gerir."
     ]

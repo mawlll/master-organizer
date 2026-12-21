@@ -62,13 +62,24 @@ fn stessa_tabella_di_interfaccia_py() {
     }
     // dopo quelle di Python vengono solo le icone delle sezioni nuove di Rust
     let solo_rust: Vec<&str> = ICONE.iter().skip(voci.len()).map(|(n, _)| *n).collect();
-    assert_eq!(solo_rust, ["upd", "vid", "aud", "hom", "chp", "dsk", "key", "rep", "hrg", "ocr", "wat", "mus", "pcs", "net", "hrt", "brm", "pwr", "lck", "box", "inf", "web", "syn", "bak"], "numero di icone diverso");
+    assert_eq!(solo_rust, ["upd", "vid", "aud", "hom", "chp", "dsk", "key", "rep", "hrg", "ocr", "wat", "mus", "pcs", "net", "hrt", "brm", "pwr", "lck", "box", "inf", "web", "syn", "bak", "ond", "scr", "spi", "nuv", "tel", "qua", "wdg", "rec", "spp", "agg", "mac"], "numero di icone diverso");
     for ((nome_py, corpo), (nome, forme)) in voci.iter().zip(ICONE) {
         assert_eq!(nome_py, nome);
         let tipi_py: String = corpo.match_indices("(\"").map(|(i, _)| corpo[i + 2..i + 3].to_string()).collect();
         let (tipi, n) = di_rust(forme);
         assert_eq!(tipi_py, tipi, "{nome}: forme diverse");
         assert_eq!(numeri(corpo), n, "{nome}: numeri diversi");
+    }
+}
+
+#[test]
+fn ogni_sezione_ha_la_sua_icona() {
+    let mut viste = std::collections::HashMap::new();
+    for (titolo, icona) in crate::app::GRUPPI_MENU.iter().flat_map(|(_, voci)| voci.iter()) {
+        assert!(!forme(icona).is_empty(), "{titolo}: l'icona {icona} non esiste");
+        if let Some(altra) = viste.insert(icona, titolo) {
+            panic!("{titolo} e {altra} hanno la stessa icona");
+        }
     }
 }
 

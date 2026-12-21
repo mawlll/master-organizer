@@ -144,6 +144,14 @@
     "Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is."
    ],
    [
+    "Widgetek",
+    "Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel."
+   ],
+   [
+    "Kattintások és makrók",
+    "Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít."
+   ],
+   [
     "Ideiglenes fájlok és gyorsítótár",
     "Mennyit foglalnak az ideiglenes fájlok és a böngészők gyorsítótárai, és a kiválasztottak takarítása."
    ],
@@ -349,6 +357,12 @@
   "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.25.0": [
+   "Widgetek: Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel.",
+   "Kattintások és makrók: Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít.",
+   "Hálózat: a sebességet az Ookla hivatalos Speedtest programja méri, az Ön beleegyezése után; a Cloudflare-teszt megmarad.",
+   "Névjegy: Kattintás egy gyorsbillentyűre: működésbe lép. Kattintás egy parancsra: a vágólapra kerül, a terminálba illeszthető."
+  ],
   "0.24.0": [
    "Fájl-helyreállítás: törölt fájlokat keres NTFS-en, FAT32-n és exFAT-on, és egy másik lemezre menti őket. A kiindulási lemez csak olvasásra kerül.",
    "Gyors lemez: teljes NTFS lemezen (C:\\) az egész lemez helyett az indexet olvassa. Rendszergazdai jogot kér; ha nem adod meg, a normál olvasást használja.",
@@ -578,7 +592,7 @@
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
       "Exportálás csoport, csak ha fiókot kapcsol össze: a program közvetlenül a kiválasztott szolgáltatással (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vagy a saját Jellyfin- vagy Emby-kiszolgálója) kommunikál, hogy beolvassa az adatait, és CSV-ben a számítógépére mentse; a Spotify „Importálás” funkciójával azért is, hogy a megadott fiókba írja őket. A hozzáférési tokenek és a sütik titkosítva a számítógépén maradnak, a jelszavakat a program nem menti, az adatkezelő pedig semmit sem kap. Minden szolgáltatás a saját adatvédelmi tájékoztatója szerint kezeli a kérést. Az „Egyéb szolgáltatások” nem hivatalos utakat használ, amelyek ellentétesek lehetnek a szolgáltatás feltételeivel: a program ezt az összekapcsolás előtt jelzi;",
       "Távoli elérés és Android alkalmazás, csak ha bekapcsolod őket: a telefon egy csak egyszer használható QR-kóddal párosított titkosított csatornán (Noise) vezérli a programot; az adatok a számítógépről a telefonra mennek és ott maradnak, az adatkezelőhöz semmi nem jut el. A kapcsolat az otthoni hálózatodon, a Tailscale-en (Tailscale Inc., amely az eszközök IP-címeit a saját adatvédelmi tájékoztatója szerint kezeli) vagy egy általad üzemeltetett továbbítón keresztül megy, amely csak IP-címeket, időpontokat és a forgalom mennyiségét látja. Az Android alkalmazásnak nincs fiókja, hirdetése és telemetriája; a kamerát csak a QR-kód beolvasására, a fájlhozzáférést csak a telefonon futó funkciókhoz használja. Minden párosított telefon visszavonható a számítógépről;",
-      "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet;",
+      "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet; a „Sebességteszt indítása” gombbal az adatcsere az Ookla (Ookla, LLC) Speedtest szervereivel történik, és az Ookla megkapja az IP-címedet és a teszt adatait;",
       "Kereshető PDF-ek rész, amikor először használsz egy nyelvet: a nyelvi fájl a GitHubról (GitHub, Inc.) töltődik le, amely megkapja az IP-címedet. A dokumentumokat a számítógéped olvassa be, és nem küldi el sehová;",
       "Zenei gyűjtemény rész, ha bejelölve hagyod az «év és borító keresése a hálózaton» opciót: az előadó és az album az IP-címeddel együtt eljut a MusicBrainzhez és a Cover Art Archive-hoz (Internet Archive);",
       "Média szakasz, részletek és borítók, amikor kéred: a keresett cím és szerző az IP-címeddel együtt eljut a TMDB-hez, a MusicBrainzhez, a Cover Art Archive-hoz (Internet Archive), az Open Libraryhez (Internet Archive) vagy az AniListhez, mindegyikhez a saját adatvédelmi tájékoztatója szerint; néhány az Európai Unión kívül van."
@@ -1078,7 +1092,7 @@
     "Hálózat",
     [
      "Fent látszik, mennyit töltesz le és fel most, az utolsó két perc grafikonjával. Alatta hálózati kártyánként: címek, router, DNS és a forgalom a számítógép bekapcsolása óta. A <strong>Csatlakozó programok</strong> felsorolja, mely programoknak van nyitott kapcsolata az internet felé, és kivel.",
-     "A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a speed.cloudflare.com segítségével. Csak akkor indul, ha igent mondasz, és legfeljebb 500 MB-ot fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül."
+     "A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a Speedtest (Ookla) segítségével. Csak akkor indul, ha igent mondasz, és 1 GB-nál többet is fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül. A <strong>Teszt a Cloudflare-rel</strong> a speed.cloudflare.com segítségével mér, további programok nélkül, és legfeljebb 500 MB-ot fogyaszt."
     ]
    ],
    [
@@ -1110,6 +1124,21 @@
      "Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is. Nyomja meg a „Figyelő indítása” gombot az élő adatokhoz.",
      "Widget az asztalon: húzza, ahova szeretné; a saját × gombjával zárható be.",
      "A processzor hőmérséklete itt rendszer-illesztőprogram nélkül nem olvasható ki."
+    ]
+   ],
+   [
+    "Widgetek",
+    [
+     "Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel.",
+     "A widgeten: jobb kattintás a beállításokhoz vagy az elrejtéshez."
+    ]
+   ],
+   [
+    "Kattintások és makrók",
+    [
+     "Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít.",
+     "A Windows nem enged kattintani és írni a rendszergazdaként megnyitott ablakokban, ha a Master Organizer nem az.",
+     "Linux: A Wayland ezt nem engedi a programoknak: X11 (Xorg) munkamenet kell."
     ]
    ],
    [
@@ -1207,7 +1236,7 @@
       "Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa)."
      ],
      "Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától minden indításkor beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.",
-     "Mindig és csak a kérésedre kerül az internetre a sebességteszt (speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.",
+     "Mindig és csak a kérésedre kerül az internetre a sebességteszt (Ookla, speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.",
      "Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.",
      "A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van."
     ]
