@@ -1,5 +1,190 @@
 {
- "aggiornato": "2026-12-20",
+ "aggiornato": "2026-12-21",
+ "in_arrivo": {
+  "titolo": {
+   "it": "In arrivo: non ancora uscito",
+   "en": "Coming up: not released yet"
+  },
+  "sotto": {
+   "it": "Funzioni nuove che nessuna versione scaricabile contiene ancora. Non c'è una data di uscita.",
+   "en": "New features that no downloadable version contains yet. There is no release date."
+  },
+  "uscito": {
+   "it": "Nelle versioni già uscite",
+   "en": "In the versions already released"
+  },
+  "gruppi": [
+   {
+    "titolo": {
+     "it": "Già fatto",
+     "en": "Already done"
+    },
+    "voci": [
+     {
+      "s": "f",
+      "it": "Recupera file: ritrova i file cancellati da un disco NTFS con nome e cartella, leggendo il disco senza mai scriverci",
+      "en": "Recover files: finds deleted files on an NTFS disk with name and folder, reading the disk and never writing to it"
+     },
+     {
+      "s": "f",
+      "it": "Recupera file: 306 file su 306 recuperati identici da un disco di prova",
+      "en": "Recover files: 306 files out of 306 recovered identical from a test disk"
+     },
+     {
+      "s": "f",
+      "it": "Recupera file: tre file cancellati da poco da un disco a piatti vero, recuperati identici",
+      "en": "Recover files: three recently deleted files recovered identical from a real hard disk"
+     },
+     {
+      "s": "f",
+      "it": "Recupera file: salvare sullo stesso disco da cui si recupera è rifiutato",
+      "en": "Recover files: saving to the same disk you are recovering from is refused"
+     },
+     {
+      "s": "f",
+      "it": "Disco, lettura veloce: un SSD con 2,4 milioni di file letto in 19 secondi invece di 68",
+      "en": "Disk, fast reading: an SSD with 2.4 million files read in 19 seconds instead of 68"
+     },
+     {
+      "s": "f",
+      "it": "Driver e controller: 269 dispositivi di un PC vero letti in un secondo, con versioni, date ed errori uguali a quelli di Windows",
+      "en": "Drivers and controllers: 269 devices of a real PC read in one second, with the same versions, dates and errors that Windows reports"
+     },
+     {
+      "s": "f",
+      "it": "Driver e controller: copia dei 124 driver aggiunti a Windows, identica all'originale",
+      "en": "Drivers and controllers: copy of the 124 drivers added to Windows, identical to the original"
+     },
+     {
+      "s": "f",
+      "it": "Driver e controller: i driver nuovi si cercano solo da Windows Update, dal catalogo di Microsoft e dalla pagina del produttore",
+      "en": "Drivers and controllers: new drivers are looked for only in Windows Update, the Microsoft catalogue and the manufacturer's page"
+     },
+     {
+      "s": "f",
+      "it": "Recupero profondo: 34 file veri su 35 (foto, video, musica, documenti, archivi) ritrovati identici dal solo contenuto, su un disco di prova",
+      "en": "Deep recovery: 34 real files out of 35 (photos, videos, music, documents, archives) found identical from their content alone, on a test disk"
+     },
+     {
+      "s": "f",
+      "it": "Recupero profondo: confronto con PhotoRec sullo stesso disco di prova: 34 file identici contro 26, e nessun file falso",
+      "en": "Deep recovery: compared with PhotoRec on the same test disk: 34 identical files against 26, and no false files"
+     },
+     {
+      "s": "f",
+      "it": "Recupera file: anteprima delle foto prima di salvarle",
+      "en": "Recover files: photo preview before saving"
+     },
+     {
+      "s": "f",
+      "it": "Recupero da FAT32 ed exFAT: 37 file su 37 ritrovati identici dalle cartelle di due dischi di prova, e 36 su 37 dopo una formattazione veloce",
+      "en": "Recovery from FAT32 and exFAT: 37 files out of 37 found identical from the folders of two test disks, and 36 out of 37 after a quick format"
+     },
+     {
+      "s": "f",
+      "it": "Avvia come amministratore (Windows): il programma si chiude, riparte con il consenso di Windows e ricorda la scelta; provato dal titolare",
+      "en": "Start as administrator (Windows): the program closes, restarts with Windows consent and remembers the choice; tried by the owner"
+     },
+     {
+      "s": "f",
+      "it": "Aggiornamenti dei programmi: con i permessi di amministratore riescono quelli che prima si bloccavano; provato dal titolare",
+      "en": "Program updates: with administrator rights, the ones that used to stop now succeed; tried by the owner"
+     }
+    ]
+   },
+   {
+    "titolo": {
+     "it": "In prova",
+     "en": "Being tested"
+    },
+    "voci": [
+     {
+      "s": "p",
+      "it": "Recupera file su un SSD: lì i file cancellati spesso sono già svuotati o riusati; nella prima prova 2 file su 4 sono usciti rovinati",
+      "en": "Recover files on an SSD: deleted files there are often already erased or reused; in the first trial 2 files out of 4 came out damaged"
+     },
+     {
+      "s": "p",
+      "it": "Recupera file: le ultime correzioni alla finestra sono collaudate in automatico, non ancora guardate a mano",
+      "en": "Recover files: the latest window fixes are tested automatically, not yet looked at by hand"
+     },
+     {
+      "s": "p",
+      "it": "Disco, lettura veloce: provata su un SSD dalla riga di comando, non ancora dalla finestra né su un disco a piatti",
+      "en": "Disk, fast reading: tried on an SSD from the command line, not yet from the window or on a hard disk"
+     },
+     {
+      "s": "p",
+      "it": "App Android: «Controlla versione» a mano e scelta dell'aspetto, scritte; prova su un telefono vero non registrata",
+      "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
+     },
+     {
+      "s": "p",
+      "it": "Driver e controller: rimettere i driver dalla copia su un Windows reinstallato, non ancora provato",
+      "en": "Drivers and controllers: restoring the drivers from the copy on a reinstalled Windows, not tried yet"
+     },
+     {
+      "s": "p",
+      "it": "Recupero profondo su un disco vero: ferma e riprendi, durata e risultati",
+      "en": "Deep recovery on a real disk: stop and resume, duration and results"
+     },
+     {
+      "s": "p",
+      "it": "Recupero da una chiavetta o una scheda vera (FAT32 ed exFAT)",
+      "en": "Recovery from a real USB stick or card (FAT32 and exFAT)"
+     },
+     {
+      "s": "p",
+      "it": "Aggiornamenti: alcuni programmi restano non aggiornabili anche da amministratore (programma in uso, installato in un altro modo, nessun aggiornamento adatto); ora il motivo è scritto in parole",
+      "en": "Updates: a few programs still cannot be updated even as administrator (program in use, installed another way, no suitable update); the reason is now written in plain words"
+     },
+     {
+      "s": "p",
+      "it": "Aggiornamenti automatici: lista a parte, ogni 24 ore o ogni 7 giorni, a programma aperto; collaudati in automatico, non ancora provati a lungo sul PC",
+      "en": "Automatic updates: a separate list, every 24 hours or every 7 days, while the program is open; tested automatically, not yet tried for long on a real PC"
+     },
+     {
+      "s": "p",
+      "it": "«Torna senza permessi admin»: toglie la scelta e riparte come utente normale; collaudato in automatico, non ancora provato a mano",
+      "en": "“Back to normal rights”: removes the choice and restarts as a normal user; tested automatically, not yet tried by hand"
+     }
+    ]
+   },
+   {
+    "titolo": {
+     "it": "Ancora da fare",
+     "en": "Still to do"
+    },
+    "voci": [
+     {
+      "s": "d",
+      "it": "Recupera file: file vecchi e molto frammentati su un disco a piatti vero",
+      "en": "Recover files: old and heavily fragmented files on a real hard disk"
+     },
+     {
+      "s": "d",
+      "it": "Traduzione dei testi nuovi nelle altre lingue",
+      "en": "Translation of the new texts into the other languages"
+     },
+     {
+      "s": "d",
+      "it": "Recupero dalla storia del disco (registri di NTFS, copie shadow) e da dischi Linux ext4",
+      "en": "Recovery from the disk history (NTFS logs, shadow copies) and from Linux ext4 disks"
+     },
+     {
+      "s": "d",
+      "it": "Driver e controller su Linux: scritto, da provare su un computer vero",
+      "en": "Drivers and controllers on Linux: written, to be tried on a real computer"
+     },
+     {
+      "s": "d",
+      "it": "Recupera file: confronto di velocità e risultati con Recuva su un disco vero",
+      "en": "Recover files: speed and results compared with Recuva on a real disk"
+     }
+    ]
+   }
+  ]
+ },
  "gruppi": [
   {
    "titolo": {
@@ -182,9 +367,9 @@
      "en": "SMART disk reading with the real Windows consent window (UAC)"
     },
     {
-     "s": "d",
-     "it": "«Riprova come amministratore» negli aggiornamenti: richiede il consenso del titolare",
-     "en": "«Retry as administrator» in updates: needs the holder's consent"
+     "s": "f",
+     "it": "«Riprova come amministratore» negli aggiornamenti: provato dal titolare con il consenso di Windows; riescono quelli bloccati dai permessi",
+     "en": "“Retry as administrator” in updates: tried by the owner with the Windows consent window; the ones blocked by permissions now succeed"
     },
     {
      "s": "p",
@@ -205,6 +390,31 @@
      "s": "d",
      "it": "Disco: schermata su Linux non ancora fotografata",
      "en": "Disk: screenshot on Linux not taken yet"
+    },
+    {
+     "s": "p",
+     "it": "Recupera file: ricerca su NTFS, FAT32 ed exFAT, salvataggio su un altro disco",
+     "en": "File recovery: search on NTFS, FAT32 and exFAT, saved to another disk"
+    },
+    {
+     "s": "p",
+     "it": "Disco veloce su C: legge l'indice NTFS (chiede il permesso di amministratore)",
+     "en": "Fast disk on C: reads the NTFS index (asks for administrator permission)"
+    },
+    {
+     "s": "p",
+     "it": "Driver e controller: elenco, ricerca in Windows Update, copia dei driver",
+     "en": "Drivers and controllers: list, Windows Update search, driver copy"
+    },
+    {
+     "s": "p",
+     "it": "Aggiornamenti automatici: lista a parte, ogni 24 ore o ogni 7 giorni",
+     "en": "Automatic updates: separate list, every 24 hours or every 7 days"
+    },
+    {
+     "s": "p",
+     "it": "Avvia come amministratore e Torna senza permessi admin dalla Home",
+     "en": "Start as administrator and Back to no admin rights from Home"
     }
    ]
   },
@@ -334,6 +544,11 @@
      "s": "p",
      "it": "Salute, Monitor, Controlli, Automazioni, Programmi, Browser, Sincronizza e Backup dal telefono: provati con collaudi automatici, non su un telefono abbinato",
      "en": "Health, Monitor, Checks, Automations, Programs, Browser, Sync and Backup from the phone: tried with automatic tests, not on a paired phone"
+    },
+    {
+     "s": "p",
+     "it": "Aspetto: tema in tendina, interruttori Scuro e Come il telefono (APK 0.2.5)",
+     "en": "Appearance: theme in a dropdown, Dark and Like the phone switches (APK 0.2.5)"
     }
    ]
   }

@@ -9,14 +9,20 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -24,7 +30,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -178,23 +186,51 @@ private fun Modo.nome(ctx: Context) = ctx.getString(
     },
 )
 
-/** La scheda «Aspetto» della Casa: chiaro/scuro e i sette temi, come sul PC. */
-@OptIn(ExperimentalLayoutApi::class)
+/** La scheda «Aspetto» della Casa: il tema in una tendina, poi chiaro/scuro e «Come il telefono» come interruttori. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SceltaAspetto() {
     val ctx = LocalContext.current
+    var aperto by remember { mutableStateOf(false) }
+    val sistemaScuro = isSystemInDarkTheme()
+    val scuro = Aspetti.modo == Modo.Scuro || (Aspetti.modo == Modo.Sistema && sistemaScuro)
     Card(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.aspetto_titolo), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Modo.entries.forEach { m ->
-                    FilterChip(selected = Aspetti.modo == m, onClick = { Aspetti.scegli(ctx, m) }, label = { Text(m.nome(ctx)) })
+            ExposedDropdownMenuBox(expanded = aperto, onExpandedChange = { aperto = it }) {
+                OutlinedTextField(
+                    value = Aspetti.aspetto.nome(ctx),
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.aspetto_tema)) },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = aperto) },
+                    modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
+                )
+                ExposedDropdownMenu(expanded = aperto, onDismissRequest = { aperto = false }) {
+                    Aspetto.entries.forEach { a ->
+                        DropdownMenuItem(
+                            text = { Text(a.nome(ctx)) },
+                            onClick = { Aspetti.scegli(ctx, a); aperto = false },
+                        )
+                    }
                 }
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Aspetto.entries.forEach { a ->
-                    FilterChip(selected = Aspetti.aspetto == a, onClick = { Aspetti.scegli(ctx, a) }, label = { Text(a.nome(ctx)) })
-                }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.modo_scuro), Modifier.weight(1f))
+                Switch(
+                    checked = scuro,
+                    enabled = Aspetti.modo != Modo.Sistema,
+                    onCheckedChange = { Aspetti.scegli(ctx, if (it) Modo.Scuro else Modo.Chiaro) },
+                )
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.modo_sistema), Modifier.weight(1f))
+                Switch(
+                    checked = Aspetti.modo == Modo.Sistema,
+                    onCheckedChange = { segui ->
+                        Aspetti.scegli(ctx, if (segui) Modo.Sistema else if (sistemaScuro) Modo.Scuro else Modo.Chiaro)
+                    },
+                )
             }
         }
     }

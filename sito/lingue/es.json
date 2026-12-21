@@ -349,6 +349,14 @@
   "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
  },
  "novita": {
+  "0.24.0": [
+   "Recuperar archivos: busca los archivos borrados en NTFS, FAT32 y exFAT y los guarda en otro disco. El disco de origen solo se lee.",
+   "Disco rápido: en un disco NTFS completo (C:\\) lee el índice en lugar de todo el disco. Pide permiso de administrador; si no lo das, usa la lectura normal.",
+   "Controladores: enumera las piezas del equipo y sus controladores, busca controladores nuevos en Windows Update, abre la página oficial del fabricante y guarda una copia de los controladores.",
+   "Programas instalados: «Reintentar como administrador» vuelve a hacer, con un solo consentimiento, los programas que lo piden. «Iniciar como administrador» y «Volver sin permisos de admin» están en Inicio.",
+   "Actualizaciones automáticas: una lista aparte de programas que se actualizan solos cada 24 horas o cada 7 días, mientras Master Organizer está abierto. Al cerrar la ventana puede quedarse en el área de notificación, si lo activas.",
+   "Actualizaciones que fallan: el programa indica el motivo con palabras (hace falta permiso de administrador, el programa está en uso o Windows debe reinstalarlo) en lugar de un error genérico."
+  ],
   "0.23.1": [
    "App Android 0.2.4: nueva sección Export con las plataformas vinculadas en el PC (las demás aparecen en gris), copia instantánea de cualquier cuenta desde el teléfono y actualización de la app directamente desde el sitio.",
    "La copia de un perfil de Spotify ahora indica todo lo que ha copiado: listas y canciones, favoritos, álbumes, artistas e historial de reproducción.",

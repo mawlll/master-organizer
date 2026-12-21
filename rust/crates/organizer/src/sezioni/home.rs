@@ -54,6 +54,26 @@ impl Scheda for Home {
                     ui.add_space(6.0);
                     let tasti = if organizer_core::ambiente::mac() { "Cmd+K" } else { "Ctrl+K" };
                     ui.label(RichText::new(tf("Cerca una sezione: {0}", &[&tasti])).size(13.0).color(p.muto));
+                    if organizer_core::ambiente::windows() && organizer_core::admin::e_admin() {
+                        ui.add_space(10.0);
+                        if ui.button(t("Torna senza permessi admin")).clicked() {
+                            f.chiedi::<Home>(
+                                &t("Torna senza permessi admin"),
+                                t("Il programma si chiude e riparte senza permessi di amministratore, e da ora si apre sempre così. Continuare?"),
+                                |_, f| f.all_app(Richiesta::SenzaAdmin),
+                            );
+                        }
+                    }
+                    if organizer_core::ambiente::windows() && !organizer_core::admin::e_admin() {
+                        ui.add_space(10.0);
+                        if ui.button(t("Avvia come amministratore")).clicked() {
+                            f.chiedi::<Home>(
+                                &t("Avvia come amministratore"),
+                                t("Il programma si chiude e riparte con i permessi di amministratore: Windows chiede la conferma. Da ora, ogni volta che lo apri, parte così e Windows chiede la conferma (anche all'avvio col computer). Continuare?"),
+                                |_, f| f.all_app(Richiesta::RiavviaAdmin),
+                            );
+                        }
+                    }
                 });
             ui.add_space(14.0);
             for (gruppo, voci) in GRUPPI_MENU {

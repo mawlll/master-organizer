@@ -349,6 +349,14 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.24.0": [
+   "Failų atkūrimas: ieško ištrintų failų NTFS, FAT32 ir exFAT diskuose ir išsaugo juos kitame diske. Pradinis diskas skaitomas tik skaitymui.",
+   "Greitas diskas: visame NTFS diske (C:\\) skaito indeksą vietoj viso disko. Prašo administratoriaus leidimo; jei jo nesuteikiate, naudoja įprastą skaitymą.",
+   "Tvarkyklės ir valdikliai: išvardija kompiuterio dalis ir jų tvarkykles, ieško naujų tvarkyklių Windows Update, atidaro oficialų gamintojo puslapį ir išsaugo tvarkyklių kopiją.",
+   "Įdiegtos programos: „Bandyti dar kartą kaip administratorius“ vienu sutikimu pakartoja programas, kurioms to reikia. „Paleisti kaip administratorius“ ir „Grįžti be administratoriaus teisių“ yra pagrindiniame puslapyje.",
+   "Automatiniai atnaujinimai: atskiras programų sąrašas, kurios atsinaujina pačios kas 24 valandas arba kas 7 dienas, kol Master Organizer atidarytas. Uždarius langą, jei tai įjungiate, programa gali likti pranešimų srityje.",
+   "Nepavykę atnaujinimai: programa žodžiais nurodo priežastį (reikia administratoriaus teisių, programa naudojama arba Windows ją turi įdiegti iš naujo), o ne bendrą klaidą."
+  ],
   "0.23.1": [
    "Android programėlė 0.2.4: nauja Export skiltis su kompiuteryje susietomis platformomis (kitos pilkos), greitas bet kurios paskyros kopijavimas iš telefono ir programėlės atnaujinimas tiesiai iš svetainės.",
    "Spotify profilio kopijavimas dabar parodo viską, kas nukopijuota: grojaraščius ir takelius, mėgstamiausius, albumus, atlikėjus ir klausymosi istoriją.",

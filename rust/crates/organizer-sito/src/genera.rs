@@ -1318,34 +1318,55 @@ impl Sito {
             "p" => ("parziale", "\u{25D0}", &t.tst_parziale),
             _ => ("da-fare", "\u{2610}", &t.tst_da_fare),
         };
-        let gruppi = dati["gruppi"].as_array().map(Vec::as_slice).unwrap_or_default();
-        let conto = |s: &str| -> usize {
-            gruppi.iter().flat_map(|g| g["voci"].as_array().into_iter().flatten()).filter(|v| v["s"] == s).count()
+        let gruppi = |v: &serde_json::Value| v["gruppi"].as_array().cloned().unwrap_or_default();
+        let voci = |g: &serde_json::Value| g["voci"].as_array().cloned().unwrap_or_default();
+        let riepilogo = |gruppi: &[serde_json::Value]| {
+            let conto = |s: &str| gruppi.iter().flat_map(voci).filter(|v| v["s"] == s).count();
+            format!(
+                "{} {} \u{b7} {} {} \u{b7} {} {}",
+                conto("f"),
+                escape(&t.tst_fatto),
+                conto("p"),
+                escape(&t.tst_parziale),
+                conto("d"),
+                escape(&t.tst_da_fare)
+            )
         };
-        let riepilogo = format!(
-            "{} {} \u{b7} {} {} \u{b7} {} {}",
-            conto("f"),
-            escape(&t.tst_fatto),
-            conto("p"),
-            escape(&t.tst_parziale),
-            conto("d"),
-            escape(&t.tst_da_fare)
-        );
-        let mut corpo = String::new();
-        for g in gruppi {
-            let tot = g["voci"].as_array().map_or(0, Vec::len);
-            let fatte = g["voci"].as_array().map_or(0, |v| v.iter().filter(|x| x["s"] == "f").count());
-            corpo.push_str(&format!("      <h3>{} <span class=\"conta\">{fatte}/{tot}</span></h3>\n      <ul class=\"collaudi\">\n", testo(&g["titolo"])));
-            for v in g["voci"].as_array().into_iter().flatten() {
-                let (classe, segno, nome) = etichetta(v["s"].as_str().unwrap_or("d"));
-                corpo.push_str(&format!(
-                    "        <li class=\"{classe}\"><span class=\"segno\" aria-hidden=\"true\">{segno}</span><span class=\"stato\">{}</span><span class=\"voce\">{}</span></li>\n",
-                    escape(nome),
-                    testo(v)
-                ));
+        // `quota`: quanti fatti su quanti (non serve dove il gruppo e' gia' diviso per stato)
+        let elenco = |gruppi: &[serde_json::Value], quota: bool| {
+            let mut corpo = String::new();
+            for g in gruppi {
+                let voci = voci(g);
+                let fatte = voci.iter().filter(|x| x["s"] == "f").count();
+                let conta = if quota { format!("{fatte}/{}", voci.len()) } else { voci.len().to_string() };
+                corpo.push_str(&format!("      <h3>{} <span class=\"conta\">{conta}</span></h3>\n      <ul class=\"collaudi\">\n", testo(&g["titolo"])));
+                for v in &voci {
+                    let (classe, segno, nome) = etichetta(v["s"].as_str().unwrap_or("d"));
+                    corpo.push_str(&format!(
+                        "        <li class=\"{classe}\"><span class=\"segno\" aria-hidden=\"true\">{segno}</span><span class=\"stato\">{}</span><span class=\"voce\">{}</span></li>\n",
+                        escape(nome),
+                        testo(v)
+                    ));
+                }
+                corpo.push_str("      </ul>\n");
             }
-            corpo.push_str("      </ul>\n");
-        }
+            corpo
+        };
+        let arrivo = &dati["in_arrivo"];
+        let (usciti, nuovi) = (gruppi(&dati), gruppi(arrivo));
+        let in_arrivo = if nuovi.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "      <h2 id=\"in-arrivo\">{}</h2>\n      <p class=\"sotto\">{}</p>\n      <p class=\"riepilogo-collaudi\"><strong>{}</strong></p>\n{}      <h2 id=\"usciti\">{}</h2>\n",
+                testo(&arrivo["titolo"]),
+                testo(&arrivo["sotto"]),
+                riepilogo(&nuovi),
+                elenco(&nuovi, false),
+                testo(&arrivo["uscito"])
+            )
+        };
+        let (riepilogo, corpo) = (riepilogo(&usciti), elenco(&usciti, true));
         let agg = dati["aggiornato"].as_str().unwrap_or_default();
         let nota_lingue = if lingua == "it" { String::new() } else { format!("      <p class=\"requisiti\">{}</p>\n", t.tst_lingue) };
         Ok(format!(
@@ -1353,8 +1374,9 @@ impl Sito {
     <div class="giro">
       <h2>{}</h2>
       <p class="sotto">{}</p>
-      <p class="riepilogo-collaudi"><strong>{riepilogo}</strong> &middot; {} {agg}</p>
-{nota_lingue}{corpo}    </div>
+      <p class="riepilogo-collaudi">{} {agg}</p>
+{nota_lingue}{in_arrivo}      <p class="riepilogo-collaudi"><strong>{riepilogo}</strong></p>
+{corpo}    </div>
   </section>"#,
             t.tst_nav, t.tst_sotto, t.tst_agg
         ))

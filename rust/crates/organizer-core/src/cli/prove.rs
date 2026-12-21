@@ -406,6 +406,67 @@ fn rapporto_scadenze_e_dischi() {
     assert!(out.contains("Finto"), "{out}");
 }
 
+#[test]
+fn recupera_elenca_filtra_e_salva_altrove() {
+    use crate::recupero::disco_finto;
+    let p = Prova::nuova();
+    let disco = p.d.join("disco.img");
+    std::fs::write(&disco, disco_finto::con_tre_file().0).unwrap();
+    let (codice, out, err) = esegui(&["recupera", &s(&disco)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    assert!(out.contains("gita.txt") && out.contains("conti.txt") && !out.contains("sparito.bin"), "{out}");
+    assert!(esegui(&["recupera", &s(&disco), "--anche-persi"]).1.contains("sparito.bin"));
+    let fuori = p.d.join("fuori");
+    let (codice, out, err) = esegui(&["--json", "recupera", &s(&disco), "--cerca", "GITA", "--in", &s(&fuori)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    assert_eq!((codice, json_di(&out)["salvati"].as_array().unwrap().len()), (0, 1), "{out}");
+    assert_eq!(std::fs::read(fuori.join("Viaggi").join("gita.txt")).unwrap(), b"al mare");
+    // un disco vero: mai su se stesso
+    let vol = crate::recupero::Volume::apri(std::sync::Arc::new(disco_finto::con_tre_file().0)).unwrap();
+    p.innesta("recupero.apri", vol);
+    p.innesta("recupero.vietata", true);
+    let (codice, _, err) = esegui(&["recupera", "d:", "--in", &s(&p.d.join("qui"))]);
+    assert!(codice != 0 && !err.is_empty() && !p.d.join("qui").exists(), "{err}");
+}
+
+#[test]
+fn recupera_profondo_trova_dal_contenuto() {
+    use crate::recupero::disco_finto;
+    let p = Prova::nuova();
+    let mut d = disco_finto::con_tre_file();
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::new(70, 70).write_to(&mut png, image::ImageFormat::Png).unwrap();
+    d.scrivi(200, &png.into_inner());
+    let disco = p.d.join("disco.img");
+    std::fs::write(&disco, d.0).unwrap();
+    assert!(!esegui(&["recupera", &s(&disco)]).1.contains(".png"));
+    let (codice, out, err) = esegui(&["--json", "recupera", &s(&disco), "--profondo", "--cerca", "png", "--in", &s(&p.d.join("fuori"))]);
+    assert_eq!(codice, 0, "{out}{err}");
+    let j = json_di(&out);
+    assert_eq!((j["salvati"].as_array().unwrap().len(), j["profondo_percento"].as_i64()), (1, Some(100)), "{out}");
+}
+
+#[test]
+fn dispositivi_dice_cosa_non_va_e_copia_i_driver() {
+    use crate::dispositivi::{Controller, Dispositivo};
+    let p = Prova::nuova();
+    let d = |nome: &str| Dispositivo { nome: nome.into(), ..Dispositivo::default() };
+    let guasto = Dispositivo { problema: 28, ..d("Guasto") };
+    p.innesta("dispositivi.elenco", vec![d("Mouse"), guasto, Dispositivo { controller: Some(Controller::Nvme), ..d("Disco") }]);
+    let (codice, out, err) = esegui(&["dispositivi"]);
+    assert_eq!(codice, 0, "{out}{err}");
+    assert!(out.contains("Guasto") && out.contains("Disco") && !out.contains("Mouse"), "{out}");
+    let j = json_di(&esegui(&["--json", "dispositivi", "--tutti"]).1);
+    assert_eq!((j["dispositivi"].as_array().unwrap().len(), j["dispositivi"][0]["codice"].as_i64()), (3, Some(28)));
+    p.file("archivio/x.inf_1/x.inf", "inf");
+    p.innesta("dispositivi.pacchetti", vec![p.d.join("archivio").join("x.inf_1")]);
+    let dest = p.d.join("copie");
+    std::fs::create_dir(&dest).unwrap();
+    let (codice, out, err) = esegui(&["--json", "dispositivi", "--copia", &s(&dest)]);
+    assert_eq!(codice, 0, "{out}{err}");
+    assert!(std::path::Path::new(json_di(&out)["copia"].as_str().unwrap()).join("x.inf_1").join("x.inf").is_file());
+}
+
 #[cfg(feature = "sincronizza")]
 #[test]
 fn sincronizza_elenco_confronta_ed_esegui() {

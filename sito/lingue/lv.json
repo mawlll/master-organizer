@@ -349,6 +349,14 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.24.0": [
+   "Failu atkopšana: meklē dzēstos failus NTFS, FAT32 un exFAT diskos un saglabā tos citā diskā. Sākotnējais disks tiek tikai lasīts.",
+   "Ātrais disks: visā NTFS diskā (C:\\) lasa indeksu, nevis visu disku. Prasa administratora atļauju; ja to nedodat, izmanto parasto lasīšanu.",
+   "Draiveri un kontrolleri: uzskaita datora daļas un to draiverus, meklē jaunus draiverus Windows Update, atver ražotāja oficiālo lapu un saglabā draiveru kopiju.",
+   "Instalētās programmas: „Mēģināt vēlreiz kā administratoram” ar vienu piekrišanu atkārto programmu atjauninājumus, kam tas nepieciešams. „Palaist kā administratoram” un „Atgriezties bez administratora tiesībām” ir sākumlapā.",
+   "Automātiskie atjauninājumi: atsevišķs programmu saraksts, kas atjauninās pašas ik pēc 24 stundām vai ik pēc 7 dienām, kamēr Master Organizer ir atvērts. Aizverot logu, ja to ieslēdzat, tas var palikt paziņojumu apgabalā.",
+   "Neizdevušies atjauninājumi: programma vārdiski norāda iemeslu (nepieciešamas administratora tiesības, programma ir lietošanā vai Windows tā jāpārinstalē), nevis vispārīgu kļūdu."
+  ],
   "0.23.1": [
    "Android lietotne 0.2.4: jauna sadaļa Export ar datorā saistītajām platformām (pārējās ir pelēkas), tūlītēja jebkura konta kopēšana no tālruņa un lietotnes atjaunināšana tieši no vietnes.",
    "Spotify profila kopēšana tagad parāda visu nokopēto: atskaņošanas sarakstus un dziesmas, favorītus, albumus, izpildītājus un klausīšanās vēsturi.",

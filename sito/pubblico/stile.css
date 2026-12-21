@@ -453,6 +453,7 @@ details.ver[open] { grid-column: 1 / -1; }
 .riepilogo-collaudi { margin: 0 0 24px; color: var(--tenue); font-size: 15px; }
 .collaudi { list-style: none; margin: 0 0 32px; padding: 0; }
 .collaudi li { display: grid; grid-template-columns: 24px auto 1fr; gap: 4px 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--linea); }
+.collaudi .voce { display: block; padding: 0; border: 0; }
 .collaudi .segno { font-size: 18px; line-height: 1; text-align: center; }
 .collaudi .stato { font-size: 12px; font-weight: 500; letter-spacing: .02em; min-width: 72px; color: var(--tenue); }
 .collaudi .fatto .segno, .collaudi .fatto .stato { color: var(--accento-su); }

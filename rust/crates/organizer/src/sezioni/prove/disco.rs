@@ -70,6 +70,31 @@ fn analizza_entra_sale_e_cestina_una_cartella_intera() {
     assert_eq!(s.scelto, None);
 }
 
+#[cfg(windows)]
+#[test]
+fn la_lettura_veloce_vale_per_un_disco_intero() {
+    use crate::sezioni::recupera::prove::disco_finto;
+    let p = Prova::nuova();
+    p.innesta("spazio.unita", Vec::<Unita>::new());
+    let mut d = disco_finto::Disco::nuovo();
+    d.registro(30, 1, 3, 0, &[disco_finto::nome("Foto", 5, 5, 1)]);
+    d.registro(31, 1, 1, 0, &[disco_finto::nome("mare.jpg", 30, 1, 1), disco_finto::attributo(0x80, "", &[7; 100])]);
+    p.innesta("recupero.apri", organizer_core::recupero::Volume::apri(std::sync::Arc::new(d.0)).unwrap());
+    let mut h = banco::apri("Disco");
+    // una cartella che c'e' davvero, e il disco finto al posto di quello vero
+    let disco: String = p.d.to_string_lossy().trim_start_matches(r"\\?\").chars().take(2).chain(['\\']).collect();
+    banco::usa::<Disco, _>(&mut h, |s, f| {
+        s.campi.metti_testo("cartella", &disco);
+        s.campi.metti_spunta("veloce", true);
+        s.analizza(f);
+    });
+    banco::aspetta(&mut h);
+    let s = banco::sezione::<Disco>(&mut h);
+    let a = s.albero.as_ref().unwrap();
+    assert_eq!((a.nodi[0].file, a.nodi[0].byte), (1, 104));
+    assert!(a.trova(&Path::new(&disco).join("Foto").join("mare.jpg")).is_some());
+}
+
 #[test]
 fn elimina_per_sempre_solo_i_file() {
     let p = Prova::nuova();

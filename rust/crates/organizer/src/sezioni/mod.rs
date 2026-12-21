@@ -21,6 +21,7 @@ pub mod immagini;
 pub mod impostazioni;
 pub mod informazioni;
 pub mod impronte;
+pub mod aggiornamenti_auto;
 pub mod installati;
 pub mod integrita;
 pub mod media;
@@ -34,6 +35,8 @@ pub mod programmi;
 pub mod protetta;
 pub mod pulizia;
 pub mod rapporto;
+pub mod dispositivi;
+pub mod recupera;
 pub mod registro;
 pub mod remoto;
 pub mod monitor;
@@ -113,12 +116,15 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Servizi con API", "ServiziApi"),
         ("Altri servizi", "AltriServizi"),
         ("Scadenze", "Scadenze"),
+        ("Aggiornamenti automatici", "AggiornamentiAuto"),
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
         ("Rete", "Rete"),
         ("Remoto", "Remoto"),
         ("Monitor hardware", "Monitor"),
         ("Salute dei dischi", "Salute"),
+        ("Driver e controller", "Dispositivi"),
+        ("Recupera file", "Recupera"),
         ("Programmi all'avvio", "AvvioProgrammi"),
         ("Temporanei e cache", "Temporanei"),
         ("Browser", "Browser"),
@@ -172,12 +178,15 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "ServiziApi" => Box::new(servizi::ServiziApi::default()),
         "AltriServizi" => Box::new(servizi::AltriServizi::default()),
         "Scadenze" => Box::new(scadenze::Scadenze::default()),
+        "AggiornamentiAuto" => Box::new(aggiornamenti_auto::AggiornamentiAuto::default()),
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
         "Rete" => Box::new(rete::Rete::default()),
         "Remoto" => Box::new(remoto::Remoto::default()),
         "Monitor" => Box::new(monitor::Monitor::default()),
         "Salute" => Box::new(salute::Salute::default()),
+        "Dispositivi" => Box::new(dispositivi::Dispositivi::default()),
+        "Recupera" => Box::new(recupera::Recupera::default()),
         "AvvioProgrammi" => Box::new(avvio_programmi::AvvioProgrammi::default()),
         "Temporanei" => Box::new(temporanei::Temporanei::default()),
         "Browser" => Box::new(browser::Browser::default()),

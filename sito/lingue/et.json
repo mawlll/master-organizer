@@ -349,6 +349,14 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.24.0": [
+   "Taasta failid: otsib NTFS-, FAT32- ja exFAT-failisüsteemis kustutatud failid ja salvestab need teisele kettale. Lähtekettast loetakse ainult.",
+   "Kiire ketas: terve NTFS-ketta (C:\\) puhul loeb indeksi kogu ketta asemel. Küsib administraatori luba; kui seda ei anna, kasutab tavalist lugemist.",
+   "Draiverid ja kontrollerid: loetleb arvuti osad ja nende draiverid, otsib Windows Updatest uusi draivereid, avab tootja ametliku lehe ja salvestab draiverite koopia.",
+   "Paigaldatud programmid: «Proovi uuesti administraatorina» teeb ühe nõusolekuga uuesti need programmid, mis seda nõuavad. «Käivita administraatorina» ja «Naase ilma admin-õigusteta» on avalehel.",
+   "Automaatsed uuendused: eraldi loend programmidest, mis uuenduvad iseseisvalt iga 24 tunni või iga 7 päeva järel, kui Master Organizer on lahti. Akna sulgemisel võib see jääda teavituste alale, kui selle sisse lülitad.",
+   "Ebaõnnestunud uuendused: programm ütleb põhjuse sõnadega (on vaja administraatori luba, programm on kasutusel või Windows peab selle uuesti paigaldama) üldise vea asemel."
+  ],
   "0.23.1": [
    "Androidi rakendus 0.2.4: uus Export-jaotis arvutiga ühendatud platvormidega (ülejäänud on hallid), iga konto kohene kopeerimine telefonist ja rakenduse värskendamine otse saidilt.",
    "Spotify profiili kopeerimine näitab nüüd kõike kopeeritut: esitusloendid ja lood, lemmikud, albumid, esitajad ja kuulamisajalugu.",

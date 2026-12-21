@@ -9,6 +9,7 @@
 use std::collections::{HashMap, HashSet};
 
 use egui::{RichText, Ui};
+use organizer_core::aggiorna::automatico;
 use organizer_core::aggiorna::coda::{self, Elemento, Passo, Stati};
 use organizer_core::aggiorna::urgenza::{self, Urgenza};
 use organizer_core::aggiorna::{self, installati::Installato};
@@ -171,6 +172,7 @@ impl Installati {
         let Some(dubbi) = self.da_riepilogare.take() else { return };
         let (mut fatti, tutti) = coda::conta(&self.stati);
         let mut falliti = 0usize;
+        let mut admin = 0usize;
         {
             let mut stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             // il gestore si e' chiuso da solo a installazione fatta (winget 1.30, 19/12/2026): se
@@ -180,6 +182,8 @@ impl Installati {
                 if coda::caduto(c) && !self.voci.iter().any(|v| &v.id == id && v.nuova.is_some()) {
                     *passo = Passo::Fatto;
                     fatti += 1;
+                } else if coda::serve_admin(c) && !organizer_core::admin::e_admin() {
+                    admin += 1;
                 } else {
                     falliti += 1;
                 }
@@ -193,6 +197,10 @@ impl Installati {
             }
         }
         let mut testo = tf("Aggiornati {0} su {1}.", &[&fatti, &tutti]);
+        if admin > 0 {
+            testo.push(' ');
+            testo.push_str(&tf("{0} servono i permessi di amministratore: premi «Riprova come amministratore».", &[&admin]));
+        }
         if falliti > 0 {
             testo.push(' ');
             testo.push_str(&tf("{0} non riusciti: il perché è nella colonna «disponibile».", &[&falliti]));
@@ -245,7 +253,12 @@ impl Installati {
                     if f.chiusura_confermata() {
                         return;
                     }
-                    if let Some((codice, coda)) = errori {
+                    if errori.as_ref().is_some_and(|(c, _)| coda::serve_admin(*c)) && !organizer_core::admin::e_admin() {
+                        f.avviso(
+                            &t("Programmi installati"),
+                            t("Serve il permesso di amministratore: premi «Riprova come amministratore»."),
+                        );
+                    } else if let Some((codice, coda)) = errori {
                         f.attenzione(
                             &t("Programmi installati"),
                             tf("Aggiornamento non riuscito (codice {0}).\n\n{1}", &[&codice, &coda]),
@@ -337,6 +350,28 @@ impl Installati {
         ids.sort();
         ids.dedup();
         Some(ids)
+    }
+
+    /// «Metti nell'aggiornamento automatico»: gli spuntati vanno nella lista a parte.
+    pub fn metti_in_automatico(&mut self, f: &mut Finestra) {
+        let Some(ids) = self.spuntati_che(f, |v| v.aggiornabile || v.rimovibile) else { return };
+        if ids.is_empty() {
+            f.avviso(&t("Programmi installati"), t("Di questi programmi non si può aggiornare l'id da qui."));
+            return;
+        }
+        let voci: Vec<automatico::Voce> = ids
+            .iter()
+            .map(|id| automatico::Voce { id: id.clone(), nome: self.voci.iter().find(|v| &v.id == id).map(|v| v.nome.clone()).unwrap_or_default() })
+            .collect();
+        match automatico::aggiungi(&voci) {
+            Ok(n) => {
+                f.all_app(crate::scheda::Richiesta::RileggiAutomatici);
+                f.stato(tf("{0} programmi nella lista degli aggiornamenti automatici.", &[&n]));
+                // la lista sta in una sezione a parte: ci si va subito, cosi' si vede
+                f.all_app(crate::scheda::Richiesta::Vai("Aggiornamenti automatici".to_string()));
+            }
+            Err(e) => f.mostra_errore(&t("Programmi installati"), e),
+        }
     }
 
     /// «Disinstalla gli spuntati»: chiede mostrando l'elenco (con apt: anche quello che apt
@@ -479,6 +514,8 @@ impl Installati {
                             t("Password non data: niente aggiornato.")
                         };
                         f.avviso(&titolo, testo);
+                    } else if codice != 0 && coda::serve_admin(codice) && !organizer_core::admin::e_admin() {
+                        f.avviso(&titolo, t("Serve il permesso di amministratore: premi «Riprova come amministratore»."));
                     } else if codice != 0 && via {
                         f.attenzione(&titolo, tf("Disinstallazione non riuscita (codice {0}).\n\n{1}", &[&codice, &coda]));
                     } else if codice != 0 {
@@ -558,6 +595,16 @@ impl Scheda for Installati {
             let testo = tf("Riprova come amministratore ({0})", &[&da_riprovare]);
             if ui.add(crate::pulsanti::Pulsante::new(testo, p).attivo(!f.occupato())).clicked() {
                 self.riprova_con_permesso(f);
+            }
+        }
+        if matches!(self.fam, Some("winget" | "brew")) {
+            ui.add_space(4.0);
+            if ui.add(crate::pulsanti::Pulsante::new(t("Metti nell'aggiornamento automatico"), p).attivo(!f.occupato())).clicked() {
+                self.metti_in_automatico(f);
+            }
+            ui.add_space(4.0);
+            if ui.add(crate::pulsanti::Pulsante::new(t("Apri la lista degli aggiornamenti automatici"), p)).clicked() {
+                f.all_app(crate::scheda::Richiesta::Vai("Aggiornamenti automatici".to_string()));
             }
         }
         {

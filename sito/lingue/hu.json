@@ -349,6 +349,14 @@
   "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.24.0": [
+   "Fájl-helyreállítás: törölt fájlokat keres NTFS-en, FAT32-n és exFAT-on, és egy másik lemezre menti őket. A kiindulási lemez csak olvasásra kerül.",
+   "Gyors lemez: teljes NTFS lemezen (C:\\) az egész lemez helyett az indexet olvassa. Rendszergazdai jogot kér; ha nem adod meg, a normál olvasást használja.",
+   "Illesztőprogramok és vezérlők: felsorolja a számítógép alkatrészeit és azok illesztőprogramjait, új illesztőprogramokat keres a Windows Update-ben, megnyitja a gyártó hivatalos oldalát, és másolatot ment az illesztőprogramokról.",
+   "Telepített programok: a «Újrapróbálkozás rendszergazdaként» egyetlen jóváhagyással megismétli a jogot kérő telepítéseket. Az «Indítás rendszergazdaként» és a «Vissza adminisztrátori jogok nélkül» a Főoldalon található.",
+   "Automatikus frissítések: külön lista azokról a programokról, amelyek 24 óránként vagy 7 naponként maguktól frissülnek, miközben a Master Organizer nyitva van. Az ablak bezárása után, ha bekapcsolod, az értesítési területen maradhat.",
+   "Sikertelen frissítések: a program szavakban mondja meg az okot (rendszergazdai jog kell, a program használatban van, vagy a Windowsnak újra kell telepítenie), általános hiba helyett."
+  ],
   "0.23.1": [
    "Android alkalmazás 0.2.4: új Export szakasz a számítógépen összekapcsolt platformokkal (a többi szürke), bármely fiók azonnali másolása a telefonról, és az alkalmazás frissítése közvetlenül a webhelyről.",
    "A Spotify-profil másolása mostantól pontosan megmondja, mit másolt: lejátszási listákat és számokat, kedvenceket, albumokat, előadókat és hallgatási előzményeket.",

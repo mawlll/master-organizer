@@ -752,7 +752,7 @@ pub fn stesso_disco(a: &Path, b: &Path) -> bool {
 }
 
 /// `st_dev` (`segui` = segue i collegamenti, come `os.stat`).
-fn numero_disco(p: &Path, segui: bool) -> io::Result<u64> {
+pub(crate) fn numero_disco(p: &Path, segui: bool) -> io::Result<u64> {
     #[cfg(windows)]
     {
         sistema::numero_disco(p, segui)

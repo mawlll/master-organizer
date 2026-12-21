@@ -349,6 +349,14 @@
   "a_avv": "SHA-256 otisak certifikata kojim je APK potpisan je <code class=\"impronta\">{c}</code>. Alatima za Android: <code>apksigner verify --print-certs {f}</code>. Ažuriranja aplikacije uvijek imaju isti certifikat: Android odbija preko nje instalirati APK koji je potpisao netko drugi."
  },
  "novita": {
+  "0.24.0": [
+   "Vrati datoteke: traži obrisane datoteke na NTFS, FAT32 i exFAT particijama te ih sprema na drugi disk. Izvorni disk se samo čita.",
+   "Brzi disk: na cijelom NTFS disku (C:\\) čita indeks umjesto cijelog diska. Traži dopuštenje administratora; ako ga ne dopustite, koristi uobičajeno čitanje.",
+   "Upravljački programi i kontroleri: popisuje dijelove računala i njihove upravljačke programe, traži nove u Windows Updateu, otvara službenu stranicu proizvođača i sprema kopiju upravljačkih programa.",
+   "Instalirani programi: «Pokušaj ponovno kao administrator» jednim pristankom ponovno pokreće programe koji to traže. «Pokreni kao administrator» i «Vrati se bez admin dopuštenja» nalaze se na početnoj.",
+   "Automatska ažuriranja: zaseban popis programa koji se sami ažuriraju svakih 24 sata ili 7 dana, dok je Master Organizer otvoren. Zatvaranjem prozora može ostati u području obavijesti, ako to uključite.",
+   "Ažuriranja koja ne uspiju: program navodi razlog riječima (potrebno je dopuštenje administratora, program je u upotrebi ili ga Windows mora ponovno instalirati) umjesto općenite pogreške."
+  ],
   "0.23.1": [
    "Android aplikacija 0.2.4: novi odjeljak Export s platformama povezanima na računalu (ostale su zasivljene), trenutačno kopiranje bilo kojeg računa s telefona i ažuriranje aplikacije izravno s web-mjesta.",
    "Kopiranje Spotify profila sada navodi sve što je kopirano: playliste i pjesme, favorite, albume, izvođače i povijest slušanja.",

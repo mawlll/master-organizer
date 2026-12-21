@@ -349,6 +349,14 @@
   "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.24.0": [
+   "Bestanden herstellen: zoekt verwijderde bestanden op NTFS, FAT32 en exFAT en slaat ze op een andere schijf op. De bronschijf wordt alleen gelezen.",
+   "Snelle schijf: op een hele NTFS-schijf (C:\\) leest hij de index in plaats van de hele schijf. Vraagt om beheerdersrechten; geef je die niet, dan gebruikt hij het normale lezen.",
+   "Stuurprogramma's en controllers: somt de onderdelen van de computer en hun stuurprogramma's op, zoekt nieuwe stuurprogramma's in Windows Update, opent de officiële pagina van de fabrikant en slaat een kopie van de stuurprogramma's op.",
+   "Geïnstalleerde programma's: „Opnieuw als beheerder proberen” herhaalt met één toestemming de installaties die dat vragen. „Starten als beheerder” en „Terug zonder beheerdersrechten” staan op de Home-pagina.",
+   "Automatische updates: een aparte lijst van programma's die zichzelf elke 24 uur of elke 7 dagen bijwerken, zolang Master Organizer open is. Als je het inschakelt, kan het venster na sluiten in het meldingengebied blijven.",
+   "Mislukte updates: het programma zegt in woorden waarom (er zijn beheerdersrechten nodig, het programma is in gebruik, of Windows moet het opnieuw installeren) in plaats van een algemene fout."
+  ],
   "0.23.1": [
    "Android-app 0.2.4: een nieuwe sectie Export met de platforms die op de pc zijn gekoppeld (de rest is grijs), direct een kopie van elk account vanaf de telefoon, en de app rechtstreeks via de site bijwerken.",
    "Het kopiëren van een Spotify-profiel meldt nu precies wat er is gekopieerd: afspeellijsten en nummers, favorieten, albums, artiesten en luistergeschiedenis.",

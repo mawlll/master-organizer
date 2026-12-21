@@ -34,6 +34,26 @@
  },
  "versioni": [
   {
+   "versione": "0.24.0",
+   "data": "2026-12-21",
+   "it": [
+      "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
+      "Disco veloce: su un disco NTFS intero (C:\\) legge l'indice invece di tutto il disco. Chiede il permesso di amministratore; se non lo dai, usa la lettura normale.",
+      "Driver e controller: elenca i pezzi del computer e i loro driver, cerca i driver nuovi in Windows Update, apre la pagina ufficiale del produttore e salva una copia dei driver.",
+      "Programmi installati: «Riprova come amministratore» rifà con un solo consenso i programmi che lo chiedono. «Avvia come amministratore» e «Torna senza permessi admin» sono nella Home.",
+      "Aggiornamenti automatici: una lista a parte di programmi che si aggiornano da soli ogni 24 ore o ogni 7 giorni, mentre Master Organizer è aperto. Chiudendo la finestra può restare nell'area di notifica, se lo attivi.",
+      "Aggiornamenti che falliscono: il programma dice il motivo in parole (serve il permesso di amministratore, il programma è in uso, o Windows lo deve reinstallare) invece di un errore generico."
+   ],
+   "en": [
+      "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
+      "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
+      "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers.",
+      "Installed programs: «Retry as administrator» redoes, with one consent, the programs that ask for it. «Start as administrator» and «Back to no admin rights» are on the Home page.",
+      "Automatic updates: a separate list of programs that update by themselves every 24 hours or every 7 days, while Master Organizer is open. Closing the window can keep it in the notification area, if you turn that on.",
+      "Failed updates: the program says the reason in plain words (administrator permission needed, program in use, or Windows must reinstall it) instead of a generic error."
+   ]
+  },
+  {
    "versione": "0.23.1",
    "data": "2026-12-20",
    "it": [

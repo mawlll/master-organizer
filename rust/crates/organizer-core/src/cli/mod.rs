@@ -309,7 +309,8 @@ fn parser() -> Command {
                 .value_name("N")
                 .value_parser(clap::value_parser!(usize))
                 .default_value("20"),
-        );
+        )
+        .arg(bandiera("veloce").help(t("un disco NTFS intero (C:\\) letto dal suo indice: più veloce, chiede il permesso di amministratore")));
 
     let rapporto = con_aiuto(comando("rapporto"), "spazio occupato, cosa è cresciuto dall'ultima volta e cosa si può liberare")
         .arg(posizionale_cartella("cartella"));
@@ -317,6 +318,17 @@ fn parser() -> Command {
         .arg(bandiera("applica").help(t("manda i file scaduti nel Cestino")));
     let dischi = con_aiuto(comando("dischi"), "salute dei dischi (SMART)")
         .arg(bandiera("avvisa").help(t("manda un avviso del sistema se un disco è peggiorato")));
+
+    let dispositivi = con_aiuto(comando("dispositivi"), "i dispositivi del computer, i loro driver e che cosa non va")
+        .arg(bandiera("tutti").help(t("anche quelli che funzionano")))
+        .arg(bandiera("nuovi").help(t("chiede a Windows Update quali driver offre, senza installarli")))
+        .arg(Arg::new("copia").long("copia").value_name("CARTELLA").value_parser(percorso).help(t("salva qui una copia dei driver aggiunti a Windows")));
+    let recupera = con_aiuto(comando("recupera"), "trova e salva i file cancellati da un disco NTFS, FAT32 o exFAT")
+        .arg(Arg::new("disco").required(true).help(t("la lettera del disco (D:) o il file con la sua immagine")))
+        .arg(Arg::new("cerca").long("cerca").value_name("TESTO").help(t("solo i file con questo testo nel nome o nella cartella")))
+        .arg(Arg::new("in").long("in").value_name("CARTELLA").value_parser(percorso).help(t("salva i file trovati qui, su un altro disco")))
+        .arg(bandiera("anche-persi").help(t("elenca anche i file ormai riscritti")))
+        .arg(bandiera("profondo").help(t("cerca anche dal contenuto in tutto lo spazio libero: può durare ore, Ctrl+C si ferma e tiene i trovati")));
 
     #[cfg(feature = "remoto")]
     let remoto = con_aiuto(comando("remoto"), "il telefono usa Organizer su questo PC (Remoto)")
@@ -378,7 +390,7 @@ fn parser() -> Command {
         .subcommand_required(true)
         .arg(bandiera("json").help(t("uscita in JSON")))
         .subcommands([
-            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi,
+            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi, dispositivi, recupera,
             osserva,
         ]);
     #[cfg(feature = "remoto")]
@@ -2107,6 +2119,32 @@ fn cmd_spazio(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> i32 {
     OK
 }
 
+/// Come [`cmd_spazio`], ma conta lo spazio occupato davvero e legge la MFT del disco.
+fn cmd_spazio_veloce(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::spazio::disco::Tipo;
+    let scelta = percorso_di(m, "cartella");
+    let Some(lettera) = crate::recupero::disco_intero(&scelta) else {
+        return Err(Errore::valore(t("La lettura veloce vale solo per un disco intero, per esempio C:\\")));
+    };
+    let a = crate::recupero::disco_veloce(lettera, Some(&c.ferma), c.av())?;
+    c.fine_avanzamento();
+    let (byte, file) = a.nodo(0).map_or((0, 0), |n| (n.byte, n.file));
+    u.metti("file", json!(file));
+    u.metti("byte", json!(byte));
+    let cartelle: Vec<_> = a.figli(0).filter_map(|i| a.nodo(i)).filter(|n| n.tipo == Tipo::Cartella).collect();
+    u.metti("cartelle", Value::Array(cartelle.iter().map(|n| json!({"nome": n.nome, "byte": n.byte, "file": n.file})).collect()));
+    let grandi = a.grandi.iter().take(numero_di(m, "grandi", 20usize));
+    u.metti("grandi", Value::Array(grandi.clone().map(|(b, p)| json!({"byte": b, "percorso": testo(p)})).collect()));
+    u.riga(&tf("{0} file, {1}", &[&file, &analisi::misura(byte as f64)]));
+    for n in cartelle.iter().take(30) {
+        u.riga(&tf("  {0:>10}  {1:>7} file  {2}", &[&analisi::misura(n.byte as f64), &n.file, &n.nome]));
+    }
+    for (b, p) in grandi {
+        u.riga(&format!("  {:>10}  {}", analisi::misura(*b as f64), p.display()));
+    }
+    Ok(OK)
+}
+
 fn cmd_rapporto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
     use crate::rapporto;
     let r = rapporto::fai(&percorso_di(m, "cartella"), &c.ferma, c.av())?;
@@ -2187,6 +2225,130 @@ fn cmd_dischi(u: &mut Uscita, m: &ArgMatches) -> Esito<i32> {
         }
     }
     Ok(if malati == 0 { OK } else { ERRORI })
+}
+
+/// Senza `--tutti` solo chi ha un problema e i controller di dischi e USB.
+fn cmd_dispositivi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::dispositivi::{self, Firma};
+    let letti = dispositivi::elenco()?;
+    let tutti = bool_di(m, "tutti");
+    let nuovi = if bool_di(m, "nuovi") { dispositivi::cerca_nuovi()? } else { Vec::new() };
+    let mut male = 0;
+    let mut voci = Vec::new();
+    for d in &letti {
+        let perche = d.perche();
+        male += usize::from(perche.is_some());
+        if !(tutti || perche.is_some() || d.controller.is_some()) {
+            continue;
+        }
+        let (stato, velocita) = (perche.clone().unwrap_or_else(|| t("funziona")), d.velocita());
+        u.riga(format!("{}  [{}]  {stato}  {}  {}  {velocita}", d.nome, d.classe, d.versione, d.data).trim_end());
+        let firma = match &d.firma {
+            Firma::Valida(chi) => json!(chi),
+            Firma::NonValida => json!(false),
+            Firma::NonSiSa => Value::Null,
+        };
+        voci.push(json!({
+            "id": d.id, "nome": d.nome, "classe": d.classe, "produttore": d.produttore, "fornitore": d.fornitore,
+            "versione": d.versione, "data": d.data, "firmato_da": firma, "codice": d.problema, "problema": perche,
+            "velocita": velocita, "pagina": dispositivi::pagina_produttore(d).map(|p| p.url),
+        }));
+    }
+    u.metti("dispositivi", Value::Array(voci));
+    if bool_di(m, "nuovi") {
+        for n in &nuovi {
+            u.riga(&tf("Windows Update offre: {0} ({1})", &[&n.titolo, &n.data]));
+        }
+        u.metti("nuovi", json!(nuovi.iter().map(|n| json!({"titolo": n.titolo, "data": n.data, "hardware": n.hardware})).collect::<Vec<_>>()));
+    }
+    let mut in_breve = tf("{0} dispositivi, {1} con un problema.", &[&letti.len(), &male]);
+    let mut codice = OK;
+    if let Some(dest) = m.try_get_one::<PathBuf>("copia").ok().flatten() {
+        let fatta = dispositivi::copia_driver(dest, Some(&c.ferma), c.av())?;
+        c.fine_avanzamento();
+        for e in &fatta.errori {
+            u.riga(e);
+        }
+        if !fatta.errori.is_empty() {
+            codice = ERRORI;
+        }
+        in_breve = tf("{0} driver copiati ({1}) in {2}", &[&fatta.pacchetti, &analisi::misura(fatta.byte as f64), &testo(&fatta.dove)]);
+        u.metti("copia", json!(testo(&fatta.dove)));
+        u.metti("errori", json!(fatta.errori));
+    }
+    u.riga(&in_breve);
+    u.metti("in_breve", json!(in_breve));
+    Ok(codice)
+}
+
+fn cmd_recupera(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::recupero::{self, Scelte};
+    let scelto = testo_di(m, "disco");
+    let dest = m.try_get_one::<PathBuf>("in").ok().flatten();
+    // prima del permesso di Windows: chi sbaglia la destinazione non deve nemmeno vederlo
+    let lettera = recupero::lettera_di(scelto);
+    if let (Some(l), Some(d)) = (lettera, dest)
+        && recupero::destinazione_vietata(l, d)
+    {
+        return Err(Errore::valore(t("Scegli una cartella su un altro disco: salvare qui cancellerebbe per sempre proprio i file che cerchi.")));
+    }
+    let (_, vol) = recupero::apri_scelto(scelto)?;
+    let piatti = lettera.is_some_and(|l| recupero::unita().iter().any(|x| x.lettera == l && x.ssd == Some(false)));
+    let mut trovati = recupero::cerca(&vol, Scelte { assaggia: !piatti }, Some(&c.ferma), c.av())?;
+    c.fine_avanzamento();
+    if bool_di(m, "profondo") {
+        let mut p = recupero::Profondo::nuovo(&vol, &trovati.file, piatti)?;
+        // un errore del disco non butta via quello che si e' gia' trovato
+        let male = p.avanti(Some(&c.ferma), c.av()).err().filter(|e| !matches!(e, Errore::Annullato));
+        c.fine_avanzamento();
+        if let Some(e) = &male {
+            u.riga(&e.to_string());
+        }
+        if !p.finita() {
+            u.riga(&tf("Ricerca profonda interrotta al {0}%.", &[&p.percento()]));
+        }
+        // fermata la ricerca, i file trovati si elencano e si salvano lo stesso
+        c.ferma.azzera();
+        u.metti("profondo_percento", json!(p.percento()));
+        trovati.illeggibili += p.illeggibili();
+        trovati.file.extend(p.file());
+    }
+    let cerca = testo_di(m, "cerca").trim().to_lowercase();
+    let tutti = bool_di(m, "anche-persi");
+    let file: Vec<_> = trovati.file.into_iter().filter(|f| (tutti || f.stato.si_puo()) && f.contiene(&cerca)).collect();
+    let mut voci = Vec::new();
+    for f in &file {
+        let (nome, cartella) = (recupero::pulito(&f.nome), f.cartella_mostrata());
+        u.riga(&format!("{}  {}  {cartella}\\{nome}", f.stato.parola(), analisi::misura(f.byte as f64)));
+        voci.push(json!({"nome": nome, "cartella": cartella, "byte": f.byte, "modificato": f.modificato, "stato": f.stato.parola()}));
+    }
+    u.metti("file", Value::Array(voci));
+    let mut in_breve = tf("{0} file cancellati trovati.", &[&file.len()]);
+    let mut codice = OK;
+    if let Some(dest) = dest {
+        let mut errori = Vec::new();
+        let salvati = recupero::salva_tutti(&vol, &file, dest, true, &mut errori, Some(&c.ferma), c.av());
+        c.fine_avanzamento();
+        in_breve = recupero::in_breve(&salvati, errori.len());
+        if salvati.len() + errori.len() < file.len() {
+            // Ctrl+C a meta': non e' un successo
+            codice = ERRORI;
+        }
+        for e in &errori {
+            u.riga(e);
+        }
+        if !errori.is_empty() {
+            codice = ERRORI;
+        }
+        u.metti("salvati", json!(salvati.iter().map(|s| testo(&s.dove)).collect::<Vec<_>>()));
+        u.metti("errori", json!(errori));
+    }
+    if trovati.illeggibili > 0 {
+        u.riga(&t("Il disco ha parti che non si leggono: copialo prima che peggiori."));
+    }
+    u.riga(&in_breve);
+    u.metti("in_breve", json!(in_breve));
+    Ok(codice)
 }
 
 /// Il file dove `osserva` ricorda i file visti: `watch_<sha1 del percorso vero>.json`, lo stesso
@@ -2372,10 +2534,13 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "nomi" => Ok(cmd_nomi(u, c, s)),
         "analisi" => cmd_analisi(u, c, s),
         "confronta" => cmd_confronta(u, c, s),
+        "spazio" if bool_di(s, "veloce") => cmd_spazio_veloce(u, c, s),
         "spazio" => Ok(cmd_spazio(u, c, s)),
         "rapporto" => cmd_rapporto(u, c, s),
         "scadenze" => cmd_scadenze(u, c, s),
         "dischi" => cmd_dischi(u, s),
+        "dispositivi" => cmd_dispositivi(u, c, s),
+        "recupera" => cmd_recupera(u, c, s),
         "osserva" => Ok(cmd_osserva(u, c, s, err)),
         #[cfg(feature = "pianifica")]
         "giro" | "pianifica" => pianificazione(u, comando, s),

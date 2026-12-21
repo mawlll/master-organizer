@@ -349,6 +349,14 @@
   "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
  },
  "novita": {
+  "0.24.0": [
+   "Dateien wiederherstellen: sucht gelöschte Dateien auf NTFS, FAT32 und exFAT und speichert sie auf einer anderen Festplatte. Die Ausgangsfestplatte wird nur gelesen.",
+   "Schnelles Laufwerk: Bei einer ganzen NTFS-Festplatte (C:\\) liest es den Index statt der gesamten Platte. Es fragt nach Administratorrechten; gibst du sie nicht, wird normal gelesen.",
+   "Treiber und Controller: listet die Komponenten des Computers und ihre Treiber auf, sucht nach neuen Treibern in Windows Update, öffnet die offizielle Herstellerseite und speichert eine Kopie der Treiber.",
+   "Installierte Programme: „Als Administrator erneut versuchen“ wiederholt mit einer einzigen Zustimmung die Programme, die danach fragen. „Als Administrator starten“ und „Ohne Admin-Rechte zurückkehren“ sind auf dem Startbildschirm.",
+   "Automatische Updates: eine eigene Liste von Programmen, die sich alle 24 Stunden oder alle 7 Tage selbst aktualisieren, während Master Organizer geöffnet ist. Beim Schließen des Fensters kann es im Infobereich bleiben, wenn du das aktivierst.",
+   "Fehlgeschlagene Updates: Das Programm nennt den Grund in Worten (Administratorrechte nötig, Programm wird verwendet, oder Windows muss es neu installieren) statt eines allgemeinen Fehlers."
+  ],
   "0.23.1": [
    "Android-App 0.2.4: neuer Export-Bereich mit den am PC verknüpften Plattformen (die übrigen sind ausgegraut), sofortige Kopie jedes Kontos vom Telefon und App-Update direkt von der Website.",
    "Das Kopieren eines Spotify-Profils meldet jetzt alles, was kopiert wurde: Playlists und Titel, Favoriten, Alben, Künstler und Hörverlauf.",

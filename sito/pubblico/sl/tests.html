@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preizkusi · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32542">
-<script src="/anima.js?v=32542"></script>
+<link rel="stylesheet" href="/stile.css?v=32601">
+<script src="/anima.js?v=32601"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/tests.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/tests.html">
@@ -100,8 +100,51 @@
     <div class="giro">
       <h2>Preizkusi</h2>
       <p class="sotto">Kaj je bilo res preizkušeno in kaj ne, posodobljeno ob vsaki različici. Narejeno: preizkušeno v resničnih razmerah. Delno: preizkušeno le delno ali s preizkusnimi podatki. Za narediti: še ni preizkušeno.</p>
-      <p class="riepilogo-collaudi"><strong>33 Narejeno · 8 Delno · 15 Za narediti</strong> &middot; Posodobljeno 2026-12-20</p>
+      <p class="riepilogo-collaudi">Posodobljeno 2026-12-20</p>
       <p class="requisiti">Postavke seznama so v italijanščini in angleščini: v tem jeziku se bere angleščina.</p>
+      <h2 id="in-arrivo">Coming up: not released yet</h2>
+      <p class="sotto">New features that no downloadable version contains yet. There is no release date.</p>
+      <p class="riepilogo-collaudi"><strong>14 Narejeno · 10 Delno · 5 Za narediti</strong></p>
+      <h3>Already done <span class="conta">14</span></h3>
+      <ul class="collaudi">
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recover files: finds deleted files on an NTFS disk with name and folder, reading the disk and never writing to it</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recover files: 306 files out of 306 recovered identical from a test disk</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recover files: three recently deleted files recovered identical from a real hard disk</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recover files: saving to the same disk you are recovering from is refused</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Disk, fast reading: an SSD with 2.4 million files read in 19 seconds instead of 68</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Drivers and controllers: 269 devices of a real PC read in one second, with the same versions, dates and errors that Windows reports</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Drivers and controllers: copy of the 124 drivers added to Windows, identical to the original</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Drivers and controllers: new drivers are looked for only in Windows Update, the Microsoft catalogue and the manufacturer&#x27;s page</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Deep recovery: 34 real files out of 35 (photos, videos, music, documents, archives) found identical from their content alone, on a test disk</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Deep recovery: compared with PhotoRec on the same test disk: 34 identical files against 26, and no false files</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recover files: photo preview before saving</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Recovery from FAT32 and exFAT: 37 files out of 37 found identical from the folders of two test disks, and 36 out of 37 after a quick format</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Start as administrator (Windows): the program closes, restarts with Windows consent and remembers the choice; tried by the owner</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Program updates: with administrator rights, the ones that used to stop now succeed; tried by the owner</span></li>
+      </ul>
+      <h3>Being tested <span class="conta">10</span></h3>
+      <ul class="collaudi">
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Recover files on an SSD: deleted files there are often already erased or reused; in the first trial 2 files out of 4 came out damaged</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Recover files: the latest window fixes are tested automatically, not yet looked at by hand</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Disk, fast reading: tried on an SSD from the command line, not yet from the window or on a hard disk</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Android app: manual &quot;Check version&quot; and choice of appearance, written; no recorded trial on a real phone</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Drivers and controllers: restoring the drivers from the copy on a reinstalled Windows, not tried yet</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Deep recovery on a real disk: stop and resume, duration and results</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Recovery from a real USB stick or card (FAT32 and exFAT)</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Updates: a few programs still cannot be updated even as administrator (program in use, installed another way, no suitable update); the reason is now written in plain words</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Automatic updates: a separate list, every 24 hours or every 7 days, while the program is open; tested automatically, not yet tried for long on a real PC</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">“Back to normal rights”: removes the choice and restarts as a normal user; tested automatically, not yet tried by hand</span></li>
+      </ul>
+      <h3>Still to do <span class="conta">5</span></h3>
+      <ul class="collaudi">
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Recover files: old and heavily fragmented files on a real hard disk</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Translation of the new texts into the other languages</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Recovery from the disk history (NTFS logs, shadow copies) and from Linux ext4 disks</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Drivers and controllers on Linux: written, to be tried on a real computer</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Recover files: speed and results compared with Recuva on a real disk</span></li>
+      </ul>
+      <h2 id="usciti">In the versions already released</h2>
+      <p class="riepilogo-collaudi"><strong>34 Narejeno · 8 Delno · 14 Za narediti</strong></p>
       <h3>Automatic checks on every version <span class="conta">8/8</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">About 1,200 automatic tests, green twice in a row on every change</span></li>
@@ -131,7 +174,7 @@
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Docker: image with noVNC tried, all green on every release</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Android: app installed and started on a real phone with no errors</span></li>
       </ul>
-      <h3>PC features tried by hand <span class="conta">6/15</span></h3>
+      <h3>PC features tried by hand <span class="conta">7/15</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Blu-ray disc titles: real film converted, with chapters, languages and tracks</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">Schedule and Watch on screen on Linux; real run of a scheduled task with deletion</span></li>
@@ -143,7 +186,7 @@
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Move programs: trial on a real program not recorded</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Browser: hand trial with Brave and Edge not recorded</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">SMART disk reading with the real Windows consent window (UAC)</span></li>
-        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">«Retry as administrator» in updates: needs the holder&#x27;s consent</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Narejeno</span><span class="voce">“Retry as administrator” in updates: tried by the owner with the Windows consent window; the ones blocked by permissions now succeed</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Two copies of the program open together with the automatic Expiries: lock written and tested, never tried with two real copies</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delno</span><span class="voce">Linux: undo in one go of folder and file fixed and tested, not retried by hand</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Za narediti</span><span class="voce">Linux: removing an .rpm that other packages depend on</span></li>

@@ -58,6 +58,13 @@ pub fn comando_winget_uno(id: &str) -> Vec<String> {
     .collect()
 }
 
+/// Un comando per programma (winget o Homebrew).
+pub fn elementi_per(fam: &str, ids: &[String]) -> Vec<Elemento> {
+    ids.iter()
+        .map(|id| Elemento { ids: vec![id.clone()], comando: if fam == "winget" { comando_winget_uno(id) } else { comando_brew_uno(id) } })
+        .collect()
+}
+
 /// Il comando winget per tutto il resto (id che l'elenco non ha saputo leggere interi).
 pub fn comando_winget_tutto() -> Vec<String> {
     ["winget", "upgrade", "--all", "--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity"]
@@ -272,6 +279,13 @@ pub const GIA_AGGIORNATO: i32 = 0x8A15_002Bu32.cast_signed();
 pub fn motivo(codice: i32) -> Option<(&'static str, &'static str)> {
     use crate::lingua::segna;
     let c = codice.cast_unsigned();
+    // gia' con i permessi di amministratore: il pulsante non servirebbe a niente
+    if serve_admin(codice) && crate::admin::e_admin() {
+        return Some((
+            segna("non riuscito anche da amministratore"),
+            segna("Non è riuscito nemmeno con i permessi di amministratore. Di solito il programma è aperto o in uso (anche in un terminale): chiudilo e riprova. Se si ripete, installa a mano la versione nuova dal sito del produttore."),
+        ));
+    }
     Some(match c {
         0x8A15_0019 | 0x8007_3D28 | 0x8007_0005 => (
             segna("servono i permessi"),
@@ -283,7 +297,15 @@ pub fn motivo(codice: i32) -> Option<(&'static str, &'static str)> {
         ),
         0x8A15_0006 => (
             segna("installazione interrotta"),
-            segna("Il programma di installazione si è fermato. Di solito il programma è aperto o in uso: chiudilo (anche i terminali che lo usano) e riprova."),
+            segna("Il programma di installazione si è fermato. Quasi sempre servono i permessi di amministratore: premi «Riprova come amministratore». Se non basta, il programma è aperto o in uso: chiudilo (anche i terminali che lo usano) e riprova."),
+        ),
+        0x8A15_008E => (
+            segna("installato in un altro modo"),
+            segna("Windows non lo può aggiornare perché è stato installato in un modo diverso da quello della nuova versione. Disinstallalo e installalo di nuovo (o scarica la nuova versione dal sito del produttore)."),
+        ),
+        0x8A15_002B => (
+            segna("nessun aggiornamento adatto"),
+            segna("L'elenco lo propone ma non esiste una versione nuova adatta a questo computer (di solito è un pacchetto di sicurezza che arriva da Windows Update). Si può ignorare."),
         ),
         0x8A15_0101 | 0x8A15_0103 | 0x8A15_0111 => (segna("programma aperto"), segna("Il programma è aperto o in uso: chiudilo e riprova.")),
         0x8A15_0102 => (segna("altra installazione in corso"), segna("Un'altra installazione è già in corso: aspetta che finisca e riprova.")),
@@ -317,9 +339,17 @@ pub fn caduto(codice: i32) -> bool {
     (0xC000_0000..0xD000_0000).contains(&codice.cast_unsigned())
 }
 
+/// Il codice dice proprio che mancano i permessi di amministratore (non un errore qualunque).
+pub fn serve_admin(codice: i32) -> bool {
+    matches!(codice.cast_unsigned(), 0x8A15_0019 | 0x8007_3D28 | 0x8007_0005 | 0x8A15_0030 | 0x8A15_0006)
+}
+
 /// Con i permessi di amministratore puo' andare? (non per «programma aperto», «disco pieno»...)
 pub fn da_riprovare_con_permesso(codice: i32) -> bool {
-    matches!(codice.cast_unsigned(), 0x8A15_0019 | 0x8007_3D28 | 0x8007_0005 | 0x8A15_0030) || (motivo(codice).is_none() && codice != 0)
+    if crate::admin::e_admin() {
+        return false; // gia' amministratore: riprovare uguale non cambia niente
+    }
+    serve_admin(codice) || (motivo(codice).is_none() && codice != 0)
 }
 
 /// Un id che si puo' scrivere in un comando: lettere, cifre e `. - _ +`.
@@ -343,10 +373,11 @@ pub fn con_permesso(ids: &[String]) -> io::Result<HashMap<String, i32>> {
     } else {
         let elenco: Vec<String> = ids.iter().map(|i| format!("'{i}'")).collect();
         let dentro = format!(
-            "$r=@(); foreach($i in @({})){{ $LASTEXITCODE=$null; & winget upgrade --id $i --exact --silent --accept-package-agreements              --accept-source-agreements --disable-interactivity | Out-Null; $r+=\"$i=$(if($null -eq $LASTEXITCODE){{127}}else{{$LASTEXITCODE}})\" }}; $r -join ';'",
+            "$r=@(); foreach($i in @({})){{ $global:LASTEXITCODE=$null; & winget upgrade --id $i --exact --silent --accept-package-agreements              --accept-source-agreements --disable-interactivity | Out-Null; $r+=\"$i=$(if($null -eq $global:LASTEXITCODE){{127}}else{{$global:LASTEXITCODE}})\" }}; $r -join ';'",
             elenco.join(",")
         );
-        let comando = ["powershell", "-NoProfile", "-NonInteractive", "-Command", &processo::con_permesso("RunAs", &dentro)].map(String::from);
+        let ps = crate::admin::sistema("WindowsPowerShell\\v1.0\\powershell.exe");
+        let comando = [ps.as_str(), "-NoProfile", "-NonInteractive", "-Command", &processo::con_permesso("RunAs", &dentro)].map(String::from);
         // un'ora in tutto: un installatore fermo non blocca la finestra per sempre
         let opzioni = processo::Opzioni { attesa: Some(std::time::Duration::from_secs(3600)), ..Default::default() };
         processo::esegui_con(&comando, &opzioni)?.out

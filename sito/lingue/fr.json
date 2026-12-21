@@ -349,6 +349,14 @@
   "a_avv": "L'empreinte SHA-256 du certificat avec lequel l'APK est signé est <code class=\"impronta\">{c}</code>. Avec les outils Android : <code>apksigner verify --print-certs {f}</code>. Les mises à jour de l'application ont toujours le même certificat : Android refuse d'installer par-dessus un APK signé par quelqu'un d'autre."
  },
  "novita": {
+  "0.24.0": [
+   "Récupérer des fichiers : recherche les fichiers supprimés sur NTFS, FAT32 et exFAT et les enregistre sur un autre disque. Le disque de départ n'est lu qu'en lecture seule.",
+   "Disque rapide : sur un disque NTFS entier (C:\\), lit l'index au lieu de tout le disque. Demande l'autorisation administrateur ; si vous ne l'accordez pas, utilise la lecture normale.",
+   "Pilotes et contrôleurs : énumère les composants de l'ordinateur et leurs pilotes, cherche de nouveaux pilotes dans Windows Update, ouvre la page officielle du fabricant et enregistre une copie des pilotes.",
+   "Programmes installés : « Réessayer en administrateur » refait, en un seul consentement, les programmes qui le demandent. « Lancer en administrateur » et « Revenir sans droits admin » sont dans l'Accueil.",
+   "Mises à jour automatiques : une liste à part des programmes qui se mettent à jour seuls toutes les 24 heures ou tous les 7 jours, tant que Master Organizer est ouvert. Une fois la fenêtre fermée, il peut rester dans la zone de notification, si vous l'activez.",
+   "Mises à jour qui échouent : le programme indique la raison en clair (droits administrateur requis, programme en cours d'utilisation, ou Windows doit le réinstaller) au lieu d'une erreur générique."
+  ],
   "0.23.1": [
    "Appli Android 0.2.4 : nouvelle section Export avec les plateformes liées sur le PC (les autres sont grisées), copie instantanée de n'importe quel compte depuis le téléphone et mise à jour de l'appli directement depuis le site.",
    "La copie d'un profil Spotify indique désormais tout ce qui a été copié : playlists et titres, favoris, albums, artistes et historique d'écoute.",

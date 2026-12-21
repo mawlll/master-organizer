@@ -170,7 +170,9 @@ fn winget_non_riuscito_spiegato_e_riprovato_con_permesso() {
     banco::si(&mut h);
     aspetta(&mut h);
     aspetta(&mut h);
-    assert!(banco::stato(&mut h).contains(&tf("{0} non riusciti: il perché è nella colonna «disponibile».", &[&2])), "{}", banco::stato(&mut h));
+    let stato = banco::stato(&mut h);
+    assert!(stato.contains(&tf("{0} servono i permessi di amministratore: premi «Riprova come amministratore».", &[&1])), "{stato}");
+    assert!(stato.contains(&tf("{0} non riusciti: il perché è nella colonna «disponibile».", &[&1])), "{stato}");
     assert_eq!(banco::sezione::<Installati>(&mut h).da_riprovare(), ["Git.Git"], "solo chi chiede i permessi");
     let chiesti: Arc<Mutex<Vec<String>>> = Arc::default();
     let c = chiesti.clone();

@@ -167,6 +167,7 @@
     <string name="agg_controllo">Checking…</string>
     <string name="agg_ultima">You already have the latest version.</string>
     <string name="aspetto_titolo">Appearance</string>
+    <string name="aspetto_tema">Theme</string>
     <string name="modo_sistema">Like the phone</string>
     <string name="modo_chiaro">Light</string>
     <string name="modo_scuro">Dark</string>

@@ -349,6 +349,14 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.24.0": [
+   "Recuperare fișiere: caută fișierele șterse pe NTFS, FAT32 și exFAT și le salvează pe alt disc. Discul de pornire se citește doar.",
+   "Disc rapid: pe un disc NTFS întreg (C:\\) citește indexul în loc de tot discul. Cere permisiunea de administrator; dacă nu o acorzi, folosește citirea obișnuită.",
+   "Drivere și controlere: enumeră componentele calculatorului și driverele lor, caută drivere noi în Windows Update, deschide pagina oficială a producătorului și salvează o copie a driverelor.",
+   "Programe instalate: „Reîncearcă ca administrator” refac, cu un singur acord, programele care o cer. „Pornește ca administrator” și „Revino fără drepturi de administrator” sunt în Home.",
+   "Actualizări automate: o listă separată de programe care se actualizează singure la fiecare 24 de ore sau la fiecare 7 zile, cât timp Master Organizer este deschis. La închiderea ferestrei poate rămâne în zona de notificări, dacă o activezi.",
+   "Actualizări care eșuează: programul spune motivul în cuvinte (e nevoie de permisiunea de administrator, programul este folosit sau Windows trebuie să îl reinstaleze) în loc de o eroare generică."
+  ],
   "0.23.1": [
    "Aplicația Android 0.2.4: o secțiune nouă Export cu platformele conectate pe PC (celelalte sunt gri), copiere instantanee a oricărui cont de pe telefon și actualizarea aplicației direct de pe site.",
    "Copia unui profil Spotify spune acum tot ce a copiat: playlisturi și melodii, favorite, albume, artiști și istoricul de ascultare.",

@@ -122,12 +122,15 @@ fn test_finestra_e_schede() {
             "Servizi con API",
             "Altri servizi",
             "Scadenze",
+            "Aggiornamenti automatici",
             "Rapporto mensile",
             "Scheda del PC",
             "Rete",
             "Remoto",
             "Monitor hardware",
             "Salute dei dischi",
+            "Driver e controller",
+            "Recupera file",
             "Programmi all'avvio",
             "Temporanei e cache",
             "Browser",
@@ -152,7 +155,7 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Export", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 50);
+    assert_eq!(app.menu.chiavi().len(), 53);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");

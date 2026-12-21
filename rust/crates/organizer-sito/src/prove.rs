@@ -174,6 +174,12 @@ fn test_pagine_di_ogni_lingua() {
         for stato in [&l.pagina.tst_fatto, &l.pagina.tst_parziale, &l.pagina.tst_da_fare] {
             assert!(pc.contains(&format!("<span class=\"stato\">{}</span>", escape(stato))), "{codice}");
         }
+        // quello che non e' ancora uscito sta a parte, prima di quello che si puo' scaricare
+        let (nuovo, uscito) = (pc.find("id=\"in-arrivo\"").unwrap(), pc.find("id=\"usciti\"").unwrap());
+        let parte = &pc[nuovo..uscito];
+        for classe in ["fatto", "parziale", "da-fare"] {
+            assert!(parte.contains(&format!("<li class=\"{classe}\">")), "{codice}: {classe}");
+        }
         if *codice != "it" {
             assert!(pc.contains(&l.pagina.tst_lingue), "{codice}");
         }

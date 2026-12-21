@@ -30,7 +30,7 @@ pub type Firma = Vec<(String, String)>;
 /// Una sezione della finestra. Il minimo: `titolo`, `sezione`, `disegna`.
 /// La sezione come tipo `S`: lei stessa, oppure quella che tiene dentro (`Scheda::interna`).
 /// Cosi' i richiami scritti per una sezione valgono anche per chi la riusa con un altro titolo.
-fn come<S: Scheda>(s: &mut dyn Scheda) -> Option<&mut S> {
+pub(crate) fn come<S: Scheda>(s: &mut dyn Scheda) -> Option<&mut S> {
     if (&*s as &dyn Any).is::<S>() {
         return (s as &mut dyn Any).downcast_mut::<S>();
     }
@@ -162,6 +162,12 @@ pub enum Richiesta {
     Vai(String),
     /// Cambia l'aspetto (nome salvato) e lo ricorda.
     Aspetto(String),
+    /// «Avvia come amministratore» (dopo il «si'»): segna il programma, lo riavvia col consenso e si chiude.
+    RiavviaAdmin,
+    /// La lista degli aggiornamenti automatici e' cambiata: la sezione la rilegge.
+    RileggiAutomatici,
+    /// «Torna senza permessi admin» (dopo il «si'»): toglie la scelta, riavvia come utente normale e si chiude.
+    SenzaAdmin,
 }
 
 type Richiamo = Box<dyn FnOnce(&mut dyn Scheda, &mut Finestra)>;

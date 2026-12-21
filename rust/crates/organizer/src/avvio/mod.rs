@@ -90,6 +90,10 @@ pub fn principale() -> ExitCode {
     }
     lingua::imposta(None);
     let argomenti: Vec<OsString> = std::env::args_os().skip(1).collect();
+    if let Some(codice) = passa_volume(&argomenti) {
+        // il codice e' un numero intero di Windows: ExitCode ne terrebbe solo un byte
+        std::process::exit(codice);
+    }
     match analizza(argomenti, ambiente::mac()) {
         Avvio::RigaDiComando(argomenti) => {
             if ambiente::windows() {
@@ -109,6 +113,26 @@ pub fn principale() -> ExitCode {
         Avvio::Sistema => grafica::apri(None, true),
         Avvio::Widget => grafica::apri_widget(),
     }
+}
+
+/// La copia lanciata come amministratore da «Recupera file»: apre un disco in sola lettura, lo passa
+/// alla finestra e finisce. Non fa altro, qualunque cosa ci sia negli argomenti.
+#[cfg(feature = "cli")]
+fn passa_volume(argomenti: &[OsString]) -> Option<i32> {
+    use organizer_core::recupero::volume;
+    let (primo, resto) = argomenti.split_first()?;
+    if primo != OsStr::new(volume::ARGOMENTO) {
+        return None;
+    }
+    Some(match resto {
+        [lettera, pid] => volume::passa_volume(&lettera.to_string_lossy(), &pid.to_string_lossy()),
+        _ => 5,
+    })
+}
+
+#[cfg(not(feature = "cli"))]
+fn passa_volume(_argomenti: &[OsString]) -> Option<i32> {
+    None
 }
 
 /// La riga di comando del nucleo (`core.cli.main`): restituisce il codice di uscita.

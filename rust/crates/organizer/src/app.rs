@@ -48,7 +48,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
         ],
     ),
     ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana"), ("Rapporto mensile", "rep")]),
-    ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Pianifica", "clk")]),
+    ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Aggiornamenti automatici", "app"), ("Pianifica", "clk")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
     ("Export", &[("Spotify", "mus"), ("File scaricati", "rep"), ("Servizi con API", "med"), ("Altri servizi", "mus")]),
     (
@@ -59,6 +59,8 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
             ("Remoto", "net"),
             ("Monitor hardware", "pcs"),
             ("Salute dei dischi", "hrt"),
+            ("Driver e controller", "chp"),
+            ("Recupera file", "dsk"),
             ("Temporanei e cache", "brm"),
             ("Browser", "web"),
             ("Programmi all'avvio", "pwr"),
@@ -493,8 +495,63 @@ impl App {
         });
     }
 
+    /// «Avvia come amministratore»: con lavoro in corso aspetta; altrimenti prima parte la copia
+    /// col consenso di Windows (se non e' dato non cambia niente), poi il programma si segna
+    /// «sempre come amministratore» e questa copia si chiude.
+    fn riavvia_admin(&mut self, ctx: &egui::Context) {
+        use organizer_core::admin;
+        let titolo = t("Avvia come amministratore");
+        let exe = match std::env::current_exe() {
+            Ok(e) => e,
+            Err(e) => return self.finestra.errore(&titolo, e.to_string()),
+        };
+        if admin::e_admin() {
+            match admin::imposta_sempre_admin(&exe) {
+                Ok(()) => self.finestra.stato(t("Da ora il programma parte sempre come amministratore.")),
+                Err(e) => self.finestra.mostra_errore(&titolo, e),
+            }
+            return;
+        }
+        if self.finestra.occupato() {
+            return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
+        }
+        // prima l'impostazione: se non si puo' salvare, non parte niente e non si chiude niente
+        if let Err(e) = admin::imposta_sempre_admin(&exe) {
+            return self.finestra.mostra_errore(&titolo, e);
+        }
+        if let Err(e) = admin::avvia_come_admin(&exe) {
+            // Windows ha negato il permesso o la copia non e' partita: niente avvio sempre come amministratore
+            let _ = admin::togli_sempre_admin(&exe);
+            return self.finestra.mostra_errore(&titolo, e);
+        }
+        self.esci_davvero = true; // anche con «Osserva» accesa: niente area di notifica
+        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+    }
+
+    /// «Torna senza permessi admin»: toglie la scelta «sempre come amministratore», riparte una copia
+    /// coi permessi normali (via Esplora risorse) e questa si chiude. Se la scelta non si toglie non si chiude.
+    fn senza_admin(&mut self, ctx: &egui::Context) {
+        use organizer_core::admin;
+        let titolo = t("Torna senza permessi admin");
+        let exe = match std::env::current_exe() {
+            Ok(e) => e,
+            Err(e) => return self.finestra.errore(&titolo, e.to_string()),
+        };
+        if self.finestra.occupato() {
+            return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
+        }
+        if let Err(e) = admin::togli_sempre_admin(&exe) {
+            return self.finestra.mostra_errore(&titolo, e);
+        }
+        if let Err(e) = admin::avvia_senza_admin(&exe) {
+            return self.finestra.mostra_errore(&titolo, e);
+        }
+        self.esci_davvero = true;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+    }
+
     /// Le richieste delle sezioni alla finestra intera.
-    fn esegui_richieste(&mut self) {
+    fn esegui_richieste(&mut self, ctx: &egui::Context) {
         for r in self.finestra.prendi_richieste() {
             match r {
                 Richiesta::MettiTutte(v) => self.metti_tutte(&v, false),
@@ -515,6 +572,13 @@ impl App {
                     }
                 }
                 Richiesta::Aspetto(nome) => self.cambia_aspetto(&nome),
+                Richiesta::RiavviaAdmin => self.riavvia_admin(ctx),
+                Richiesta::SenzaAdmin => self.senza_admin(ctx),
+                Richiesta::RileggiAutomatici => {
+                    if let Some(s) = self.schede.iter_mut().find_map(|s| crate::scheda::come::<crate::sezioni::aggiornamenti_auto::AggiornamentiAuto>(s.as_mut())) {
+                        s.rileggi();
+                    }
+                }
             }
         }
     }
@@ -787,7 +851,7 @@ impl App {
         self.finestra.leggi_coda(&mut self.schede);
         self.finestra.esegui_pendenti(&mut self.schede);
         self.tic();
-        self.esegui_richieste();
+        self.esegui_richieste(ctx);
         self.versione(ctx);
         self.giro_vassoio(ctx);
         self.giro_uscita(ctx);

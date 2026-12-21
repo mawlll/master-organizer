@@ -349,6 +349,14 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.24.0": [
+   "Palauta tiedostot: etsii NTFS-, FAT32- ja exFAT-levyiltä poistetut tiedostot ja tallentaa ne toiselle levylle. Lähdelevyä luetaan vain.",
+   "Nopea levy: kokonaisella NTFS-levyllä (C:\\) lukee hakemiston koko levyn sijaan. Pyytää järjestelmänvalvojan luvan; jos sitä ei anna, käyttää tavallista lukua.",
+   "Ajurit ja ohjaimet: luettelee tietokoneen osat ja niiden ajurit, etsii uusia ajureita Windows Updatesta, avaa valmistajan virallisen sivun ja tallentaa kopion ajureista.",
+   "Asennetut ohjelmat: «Yritä uudelleen järjestelmänvalvojana» tekee yhdellä hyväksynnällä uudelleen ohjelmat, jotka sitä vaativat. «Käynnistä järjestelmänvalvojana» ja «Palaa ilman järjestelmänvalvojan oikeuksia» ovat Etusivulla.",
+   "Automaattiset päivitykset: erillinen luettelo ohjelmista, jotka päivittyvät itsestään 24 tunnin tai 7 päivän välein, kun Master Organizer on auki. Ikkunan sulkemisen jälkeen se voi jäädä ilmoitusalueelle, jos otat sen käyttöön.",
+   "Päivitykset, jotka epäonnistuvat: ohjelma kertoo syyn sanoin (tarvitaan järjestelmänvalvojan oikeudet, ohjelma on käytössä tai Windowsin täytyy asentaa se uudelleen) yleisen virheen sijaan."
+  ],
   "0.23.1": [
    "Android-sovellus 0.2.4: uusi Export-osio tietokoneeseen yhdistetyillä alustoilla (muut näkyvät harmaina), minkä tahansa tilin välitön kopiointi puhelimesta ja sovelluksen päivitys suoraan sivustolta.",
    "Spotify-profiilin kopiointi kertoo nyt kaiken kopioidun: soittolistat ja kappaleet, suosikit, albumit, esittäjät ja kuunteluhistorian.",

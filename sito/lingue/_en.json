@@ -349,6 +349,14 @@
   "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
  },
  "novita": {
+  "0.24.0": [
+   "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
+   "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
+   "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers.",
+   "Installed programs: «Retry as administrator» redoes, with one consent, the programs that ask for it. «Start as administrator» and «Back to no admin rights» are on the Home page.",
+   "Automatic updates: a separate list of programs that update by themselves every 24 hours or every 7 days, while Master Organizer is open. Closing the window can keep it in the notification area, if you turn that on.",
+   "Failed updates: the program says the reason in plain words (administrator permission needed, program in use, or Windows must reinstall it) instead of a generic error."
+  ],
   "0.23.1": [
    "Android app 0.2.4: a new Export section with the platforms linked on the PC (the others are greyed out), an instant copy of any account from the phone, and updating the app straight from the site.",
    "A Spotify profile copy now says everything it copied: playlists and tracks, favourites, albums, artists and listening history.",

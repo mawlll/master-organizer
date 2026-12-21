@@ -349,6 +349,14 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.24.0": [
+   "Obnovi datoteke: poišče izbrisane datoteke na NTFS, FAT32 in exFAT ter jih shrani na drug disk. Izvorni disk se bere samo.",
+   "Hitri disk: na celem NTFS disku (C:\\) prebere indeks namesto celotnega diska. Zahteva dovoljenje skrbnika; če ga ne dodelite, uporabi običajno branje.",
+   "Gonilniki in krmilniki: našteje dele računalnika in njihove gonilnike, išče nove gonilnike v Windows Update, odpre uradno stran proizvajalca in shrani kopijo gonilnikov.",
+   "Nameščeni programi: »Poskusi znova kot skrbnik« ponovi s samo eno privolitvijo programe, ki to zahtevajo. »Zaženi kot skrbnik« in »Vrni se brez skrbniških pravic« sta na začetni strani.",
+   "Samodejne posodobitve: ločen seznam programov, ki se posodabljajo sami vsakih 24 ur ali 7 dni, medtem ko je Master Organizer odprt. Če to vklopite, lahko ob zaprtju okna ostane v območju za obvestila.",
+   "Posodobitve, ki ne uspejo: program z besedami pove razlog (potrebno je skrbniško dovoljenje, program je v uporabi ali ga mora Windows znova namestiti), namesto splošne napake."
+  ],
   "0.23.1": [
    "Aplikacija Android 0.2.4: nov razdelek Export s platformami, povezanimi na računalniku (druge so zatemnjene), takojšnja kopija vsakega računa iz telefona in posodobitev aplikacije neposredno s spletnega mesta.",
    "Kopija profila Spotify zdaj pove vse, kar je bilo kopirano: sezname predvajanja in skladbe, priljubljene, albume, izvajalce in zgodovino poslušanja.",

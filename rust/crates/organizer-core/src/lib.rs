@@ -7,6 +7,7 @@
 //! Un modulo = un feature di Cargo con lo stesso nome (vedi Cargo.toml); `tutto` li accende tutti.
 #![cfg_attr(test, allow(clippy::unwrap_used, clippy::expect_used, clippy::panic))]
 
+pub mod admin;
 pub mod ambiente;
 pub mod base;
 pub mod lingua;
@@ -159,6 +160,10 @@ pub mod scadenze;
 pub mod scheda_pc;
 #[cfg(feature = "sensori")]
 pub mod sensori;
+#[cfg(feature = "dispositivi")]
+pub mod dispositivi;
+#[cfg(feature = "recupero")]
+pub mod recupero;
 #[cfg(feature = "smart")]
 pub mod smart;
 #[cfg(feature = "temporanei")]

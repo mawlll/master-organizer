@@ -349,6 +349,14 @@
   "a_avv": "SHA-256-fingeraftrykket af certifikatet, som APK'en er signeret med, er <code class=\"impronta\">{c}</code>. Med Android-værktøjerne: <code>apksigner verify --print-certs {f}</code>. Opdateringer af appen har altid samme certifikat: Android nægter at installere en APK signeret af en anden oven på den."
  },
  "novita": {
+  "0.24.0": [
+   "Gendan filer: finder slettede filer på NTFS, FAT32 og exFAT og gemmer dem på en anden disk. Startdisken læses kun.",
+   "Hurtigt drev: på et helt NTFS-drev (C:\\) læser den indekset i stedet for hele drevet. Den beder om administratortilladelse; giver du den ikke, bruges almindelig læsning.",
+   "Drivere og controllere: viser computerens dele og deres drivere, søger efter nye drivere i Windows Update, åbner producentens officielle side og gemmer en kopi af driverne.",
+   "Installerede programmer: »Prøv igen som administrator« gentager med ét samtykke de programmer, der kræver det. »Start som administrator« og »Gå tilbage uden admin-rettigheder« findes på startskærmen.",
+   "Automatiske opdateringer: en særskilt liste over programmer, der opdaterer sig selv hver 24. time eller hver 7. dag, mens Master Organizer er åben. Når vinduet lukkes, kan den blive i meddelelsesområdet, hvis du slår det til.",
+   "Opdateringer, der fejler: programmet siger årsagen med ord (der kræves administratorrettigheder, programmet er i brug, eller Windows skal geninstallere det) i stedet for en generisk fejl."
+  ],
   "0.23.1": [
    "Android-app 0.2.4: ny Export-sektion med de platforme, der er tilknyttet på pc'en (de øvrige er grå), øjeblikkelig kopi af enhver konto fra telefonen og opdatering af appen direkte fra webstedet.",
    "Kopiering af en Spotify-profil fortæller nu alt, hvad der blev kopieret: playlister og numre, favoritter, albummer, kunstnere og lyttehistorik.",

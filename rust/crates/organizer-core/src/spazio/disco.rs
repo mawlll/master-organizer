@@ -202,7 +202,8 @@ pub fn estensione_di(nome: &str) -> String {
 
 /// Lo stato condiviso dai fili: la coda delle cartelle da leggere e l'albero che cresce.
 struct Comune {
-    coda: Vec<(PathBuf, u32)>,
+    /// cartella, il suo nodo, il suo numero per chi legge (vedi [`Voce::numero`])
+    coda: Vec<(PathBuf, u32, u64)>,
     attivi: usize,
     nodi: Vec<Nodo>,
     nomi_est: HashMap<String, u32>,
@@ -218,11 +219,16 @@ struct Raccolto {
 }
 
 /// Una voce letta da una cartella.
-struct Voce {
-    nome: String,
-    byte: u64,
-    cartella: bool,
+pub(crate) struct Voce {
+    pub nome: String,
+    pub byte: u64,
+    pub cartella: bool,
+    /// Come chi legge riconosce la sottocartella; il giro normale usa il percorso e lascia 0.
+    pub numero: u64,
 }
+
+/// Quello che c'e' in una cartella: (voci, sottocartelle su un altro disco, letta?).
+pub(crate) type Contenuto = (Vec<Voce>, Vec<PathBuf>, bool);
 
 /// Il disco di un percorso (solo fuori da Windows: le lettere di Windows sono gia' dischi diversi).
 #[cfg(unix)]
@@ -318,8 +324,8 @@ pub(crate) fn su_disco(_: &Path, m: &std::fs::Metadata, _: &Visti, _: bool) -> O
     Some(m.len())
 }
 
-/// Legge una cartella: (voci, sottocartelle su un altro disco, letta?).
-fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> (Vec<Voce>, Vec<PathBuf>, bool) {
+/// Legge una cartella dal sistema.
+fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> Contenuto {
     let Ok(lettura) = std::fs::read_dir(cartella) else { return (Vec::new(), Vec::new(), false) };
     let mut voci = Vec::new();
     let mut altrove = Vec::new();
@@ -337,10 +343,10 @@ fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> (V
                 altrove.push(v.path());
                 continue;
             }
-            voci.push(Voce { nome, byte: 0, cartella: true });
+            voci.push(Voce { nome, byte: 0, cartella: true, numero: 0 });
         } else if tipo.is_file() {
             let Some(byte) = su_disco(&v.path(), &m, visti, fisica) else { continue };
-            voci.push(Voce { nome, byte, cartella: false });
+            voci.push(Voce { nome, byte, cartella: false, numero: 0 });
         }
     }
     (voci, altrove, true)
@@ -357,9 +363,22 @@ pub fn scansiona(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento)
 pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzamento, fisica: bool) -> Albero {
     let radice = crate::sicuro::assoluto(radice);
     let disco = std::fs::metadata(&radice).ok().and_then(|m| disco_di(&m));
+    let visti: Visti = Mutex::new(std::collections::HashSet::new());
+    costruisci(radice, 0, ferma, avanzamento, &|cartella, _| leggi(cartella, disco, &visti, fisica))
+}
+
+/// L'albero di `radice`, con quello che `leggi(cartella, numero)` dice di ogni cartella; `numero` e'
+/// quello della radice.
+pub(crate) fn costruisci(
+    radice: PathBuf,
+    numero: u64,
+    ferma: Option<&Ferma>,
+    avanzamento: Avanzamento,
+    leggi: &(dyn Fn(&Path, u64) -> Contenuto + Sync),
+) -> Albero {
     let nome_radice = radice.display().to_string();
     let comune = Mutex::new(Comune {
-        coda: vec![(radice.clone(), 0)],
+        coda: vec![(radice.clone(), 0, numero)],
         attivi: 0,
         nodi: vec![Nodo {
             nome: nome_radice,
@@ -377,7 +396,6 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
         altri_dischi: Vec::new(),
     });
     let sveglia = Condvar::new();
-    let visti: Visti = Mutex::new(std::collections::HashSet::new());
     let contati = AtomicUsize::new(0);
     let finiti = AtomicUsize::new(0);
     let fili = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(2, 8);
@@ -386,8 +404,10 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
     let lavora = || -> Raccolto {
         let mut r = Raccolto::default();
         let mut cache_est: HashMap<String, u32> = HashMap::new();
+        // sotto questo peso un file non entra piu' fra i grandi
+        let mut soglia = 0u64;
         loop {
-            let (cartella, indice) = {
+            let (cartella, indice, numero) = {
                 let Ok(mut c) = comune.lock() else { return r };
                 loop {
                     if fermato() {
@@ -405,7 +425,7 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
                     c = c2.0;
                 }
             };
-            let (voci, altrove, letta) = leggi(&cartella, disco, &visti, fisica);
+            let (voci, altrove, letta) = leggi(&cartella, numero);
             // i file: i piu' grandi restano voci, gli altri insieme
             let mut file: Vec<&Voce> = voci.iter().filter(|v| !v.cartella).collect();
             file.sort_by_key(|v| std::cmp::Reverse(v.byte));
@@ -425,12 +445,15 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
                 if k < tenuti.len() {
                     est_tenuti.push(e);
                 }
-                r.grandi.push((v.byte, cartella.join(&v.nome)));
+                if v.byte >= soglia {
+                    r.grandi.push((v.byte, cartella.join(&v.nome)));
+                }
             }
             if r.grandi.len() > GRANDI * 4 {
                 crate::analisi::tieni_grandi(&mut r.grandi, GRANDI);
+                soglia = r.grandi.last().map_or(0, |g| g.0);
             }
-            let sottocartelle: Vec<String> = voci.iter().filter(|v| v.cartella).map(|v| v.nome.clone()).collect();
+            let sottocartelle: Vec<(String, u64)> = voci.iter().filter(|v| v.cartella).map(|v| (v.nome.clone(), v.numero)).collect();
             let Ok(mut c) = comune.lock() else { return r };
             for e in nuove {
                 let n = c.nomi_est.len() as u32;
@@ -492,7 +515,7 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
                 });
                 nuovi_figli.push(i);
             }
-            for nome in sottocartelle {
+            for (nome, numero) in sottocartelle {
                 let i = c.nodi.len() as u32;
                 let percorso = cartella.join(&nome);
                 c.nodi.push(Nodo {
@@ -507,7 +530,7 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
                     resto: Vec::new(),
                 });
                 nuovi_figli.push(i);
-                c.coda.push((percorso, i));
+                c.coda.push((percorso, i, numero));
             }
             if let Some(n) = c.nodi.get_mut(indice as usize) {
                 n.figli = nuovi_figli;

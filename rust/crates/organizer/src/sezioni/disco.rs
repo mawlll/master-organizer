@@ -14,7 +14,7 @@ use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, ScrollArea, Sense, Sha
 use organizer_core::analisi::misura;
 use organizer_core::spazio::disco::{self as dc, Albero, Blocco, NESSUNO, Tipo, Unita};
 use organizer_core::lingua::segna;
-use organizer_core::{processo, sicuro, t, tf};
+use organizer_core::{Errore, processo, recupero, sicuro, t, tf};
 
 use crate::campi::Campi;
 use crate::scheda::{Finestra, Scheda};
@@ -97,7 +97,7 @@ pub struct Disco {
 impl Default for Disco {
     fn default() -> Self {
         Disco {
-            campi: Campi::nuovi().con_testo("cartella", ""),
+            campi: Campi::nuovi().con_testo("cartella", "").con_spunta("veloce", false),
             unita: Vec::new(),
             albero: None,
             qui: 0,
@@ -174,14 +174,23 @@ impl Disco {
     /// Legge tutta la cartella del campo (o il disco scelto).
     pub fn analizza(&mut self, f: &mut Finestra) {
         let Some(c) = self.campi.cartella_valida("cartella", f, "cartella") else { return };
-        f.in_fondo::<Disco, Albero>(
+        let veloce = recupero::disco_intero(&c).filter(|_| self.campi.spunta("veloce"));
+        f.in_fondo::<Disco, (Albero, Option<String>)>(
             &t("Analisi del disco"),
             true,
             move |ferma, av| {
                 let g = av.come_fn();
-                Ok(dc::scansiona(&c, Some(ferma), Some(&g)))
+                let mut perche = None;
+                if let Some(lettera) = veloce {
+                    match recupero::disco_veloce(lettera, Some(ferma), Some(&g)) {
+                        Ok(a) => return Ok((a, None)),
+                        Err(Errore::Annullato) => return Err(Errore::Annullato),
+                        Err(e) => perche = Some(e.to_string()),
+                    }
+                }
+                Ok((dc::scansiona(&c, Some(ferma), Some(&g)), perche))
             },
-            |s, a, f| {
+            |s, (a, perche), f| {
                 let r = &a.nodi[0];
                 let cartelle = a.nodi.iter().filter(|n| n.tipo == Tipo::Cartella).count();
                 let mut stato = tf("{0} file, {1} in {2} cartelle.", &[&r.file, &misura(r.byte as f64), &cartelle]);
@@ -196,6 +205,10 @@ impl Disco {
                 if a.fermato {
                     stato.push(' ');
                     stato.push_str(&t("Fermato: i pesi contano solo quello letto."));
+                }
+                if let Some(p) = perche {
+                    stato.push(' ');
+                    stato.push_str(&tf("Lettura veloce non riuscita ({0}): usata quella normale.", &[&p]));
                 }
                 f.stato(stato);
                 s.albero = Some(a);
@@ -697,6 +710,9 @@ impl Scheda for Disco {
         self.disegna_unita(ui, f);
         ui.add_space(6.0);
         self.campi.cartella(ui, p, "cartella", &t("Cartella"));
+        if cfg!(windows) && recupero::disco_intero(Path::new(self.campi.testo("cartella").trim())).is_some() {
+            self.campi.casella(ui, "veloce", &t("Lettura veloce: legge l'indice del disco (solo NTFS), Windows chiede il permesso di amministratore"));
+        }
         ui.add_space(6.0);
         match crate::tabella::Tabella::<()>::pulsanti(
             ui,

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collaudi · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32542">
-<script src="/anima.js?v=32542"></script>
+<link rel="stylesheet" href="/stile.css?v=32601">
+<script src="/anima.js?v=32601"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/tests.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/tests.html">
@@ -100,7 +100,50 @@
     <div class="giro">
       <h2>Collaudi</h2>
       <p class="sotto">Cosa è stato provato davvero e cosa no, aggiornato a ogni rilascio. Fatto: provato in condizioni vere. Parziale: provato solo in parte o con dati di prova. Da fare: non ancora provato.</p>
-      <p class="riepilogo-collaudi"><strong>33 Fatto · 8 Parziale · 15 Da fare</strong> &middot; Aggiornato il 2026-12-20</p>
+      <p class="riepilogo-collaudi">Aggiornato il 2026-12-20</p>
+      <h2 id="in-arrivo">In arrivo: non ancora uscito</h2>
+      <p class="sotto">Funzioni nuove che nessuna versione scaricabile contiene ancora. Non c&#x27;è una data di uscita.</p>
+      <p class="riepilogo-collaudi"><strong>14 Fatto · 10 Parziale · 5 Da fare</strong></p>
+      <h3>Già fatto <span class="conta">14</span></h3>
+      <ul class="collaudi">
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupera file: ritrova i file cancellati da un disco NTFS con nome e cartella, leggendo il disco senza mai scriverci</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupera file: 306 file su 306 recuperati identici da un disco di prova</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupera file: tre file cancellati da poco da un disco a piatti vero, recuperati identici</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupera file: salvare sullo stesso disco da cui si recupera è rifiutato</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Disco, lettura veloce: un SSD con 2,4 milioni di file letto in 19 secondi invece di 68</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Driver e controller: 269 dispositivi di un PC vero letti in un secondo, con versioni, date ed errori uguali a quelli di Windows</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Driver e controller: copia dei 124 driver aggiunti a Windows, identica all&#x27;originale</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Driver e controller: i driver nuovi si cercano solo da Windows Update, dal catalogo di Microsoft e dalla pagina del produttore</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupero profondo: 34 file veri su 35 (foto, video, musica, documenti, archivi) ritrovati identici dal solo contenuto, su un disco di prova</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupero profondo: confronto con PhotoRec sullo stesso disco di prova: 34 file identici contro 26, e nessun file falso</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupera file: anteprima delle foto prima di salvarle</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Recupero da FAT32 ed exFAT: 37 file su 37 ritrovati identici dalle cartelle di due dischi di prova, e 36 su 37 dopo una formattazione veloce</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Avvia come amministratore (Windows): il programma si chiude, riparte con il consenso di Windows e ricorda la scelta; provato dal titolare</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Aggiornamenti dei programmi: con i permessi di amministratore riescono quelli che prima si bloccavano; provato dal titolare</span></li>
+      </ul>
+      <h3>In prova <span class="conta">10</span></h3>
+      <ul class="collaudi">
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Recupera file su un SSD: lì i file cancellati spesso sono già svuotati o riusati; nella prima prova 2 file su 4 sono usciti rovinati</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Recupera file: le ultime correzioni alla finestra sono collaudate in automatico, non ancora guardate a mano</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Disco, lettura veloce: provata su un SSD dalla riga di comando, non ancora dalla finestra né su un disco a piatti</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">App Android: «Controlla versione» a mano e scelta dell&#x27;aspetto, scritte; prova su un telefono vero non registrata</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Driver e controller: rimettere i driver dalla copia su un Windows reinstallato, non ancora provato</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Recupero profondo su un disco vero: ferma e riprendi, durata e risultati</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Recupero da una chiavetta o una scheda vera (FAT32 ed exFAT)</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Aggiornamenti: alcuni programmi restano non aggiornabili anche da amministratore (programma in uso, installato in un altro modo, nessun aggiornamento adatto); ora il motivo è scritto in parole</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Aggiornamenti automatici: lista a parte, ogni 24 ore o ogni 7 giorni, a programma aperto; collaudati in automatico, non ancora provati a lungo sul PC</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">«Torna senza permessi admin»: toglie la scelta e riparte come utente normale; collaudato in automatico, non ancora provato a mano</span></li>
+      </ul>
+      <h3>Ancora da fare <span class="conta">5</span></h3>
+      <ul class="collaudi">
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Recupera file: file vecchi e molto frammentati su un disco a piatti vero</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Traduzione dei testi nuovi nelle altre lingue</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Recupero dalla storia del disco (registri di NTFS, copie shadow) e da dischi Linux ext4</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Driver e controller su Linux: scritto, da provare su un computer vero</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Recupera file: confronto di velocità e risultati con Recuva su un disco vero</span></li>
+      </ul>
+      <h2 id="usciti">Nelle versioni già uscite</h2>
+      <p class="riepilogo-collaudi"><strong>34 Fatto · 8 Parziale · 14 Da fare</strong></p>
       <h3>Controlli automatici a ogni versione <span class="conta">8/8</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Circa 1.200 collaudi automatici, verdi due volte di fila su ogni modifica</span></li>
@@ -130,7 +173,7 @@
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Docker: immagine con noVNC provata, tutto verde a ogni rilascio</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Android: app installata e avviata su un telefono vero senza errori</span></li>
       </ul>
-      <h3>Funzioni del PC provate a mano <span class="conta">6/15</span></h3>
+      <h3>Funzioni del PC provate a mano <span class="conta">7/15</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Titoli dei dischi Blu-ray: film vero convertito, con capitoli, lingue e tracce</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Pianifica e Osserva a video su Linux; giro vero di un&#x27;attività pianificata con eliminazione</span></li>
@@ -142,7 +185,7 @@
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Sposta programmi: prova su un programma vero non registrata</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Browser: prova a mano con Brave ed Edge non registrata</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Lettura SMART dei dischi con la finestra di consenso vera di Windows (UAC)</span></li>
-        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">«Riprova come amministratore» negli aggiornamenti: richiede il consenso del titolare</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">«Riprova come amministratore» negli aggiornamenti: provato dal titolare con il consenso di Windows; riescono quelli bloccati dai permessi</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Due copie del programma aperte insieme con le Scadenze automatiche: blocco scritto e collaudato, mai provato con due copie vere</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Linux: annulla in un colpo di cartella e file corretto e collaudato, non riprovato a mano</span></li>
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Linux: disinstallare un .rpm da cui dipendono altri pacchetti</span></li>

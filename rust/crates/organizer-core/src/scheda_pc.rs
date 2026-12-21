@@ -147,6 +147,13 @@ struct Macchina {
     bios: String,
 }
 
+/// Chi ha fatto il computer e chi la scheda madre.
+#[cfg(feature = "dispositivi")]
+pub(crate) fn chi_lo_ha_fatto() -> (String, String) {
+    let d = scheda_madre();
+    (format!("{} {}", d.produttore, d.modello), d.scheda)
+}
+
 #[cfg(windows)]
 fn scheda_madre() -> Macchina {
     use winreg::{RegKey, enums::HKEY_LOCAL_MACHINE};

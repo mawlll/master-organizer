@@ -16,6 +16,7 @@ use crate::pacchetti_linux::{self, NOME_RPM_OK, combacia, nome_ok, nome_valido, 
 use crate::processo::{self, Opzioni};
 use crate::t;
 
+pub mod automatico;
 pub mod coda;
 #[cfg(windows)]
 pub mod console;

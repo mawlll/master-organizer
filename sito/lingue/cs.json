@@ -349,6 +349,14 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.24.0": [
+   "Obnova souborů: hledá smazané soubory na NTFS, FAT32 a exFAT a ukládá je na jiný disk. Zdrojový disk se pouze čte.",
+   "Rychlý disk: u celého disku NTFS (C:\\) čte index místo celého disku. Žádá o oprávnění správce; pokud ho nepovolíte, použije běžné čtení.",
+   "Ovladače a řadiče: vypíše části počítače a jejich ovladače, hledá nové ovladače ve Windows Update, otevře oficiální stránku výrobce a uloží kopii ovladačů.",
+   "Nainstalované programy: „Zkusit znovu jako správce“ s jediným souhlasem znovu provede programy, které to vyžadují. „Spustit jako správce“ a „Vrátit se bez práv správce“ jsou na úvodní obrazovce.",
+   "Automatické aktualizace: samostatný seznam programů, které se aktualizují samy každých 24 hodin nebo každých 7 dní, zatímco je Master Organizer otevřený. Při zavření okna může zůstat v oznamovací oblasti, pokud to zapnete.",
+   "Selhávající aktualizace: program uvede důvod slovy (je potřeba oprávnění správce, program je používán, nebo ho musí Windows znovu nainstalovat) místo obecné chyby."
+  ],
   "0.23.1": [
    "Aplikace Android 0.2.4: nová sekce Export s platformami propojenými na počítači (ostatní jsou zašedlé), okamžitá kopie libovolného účtu z telefonu a aktualizace aplikace přímo z webu.",
    "Kopie profilu Spotify nyní uvádí vše, co zkopírovala: playlisty a skladby, oblíbené, alba, interprety a historii poslechu.",

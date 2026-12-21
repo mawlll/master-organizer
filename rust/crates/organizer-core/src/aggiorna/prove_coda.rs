@@ -144,7 +144,11 @@ fn motivi_in_parole_e_codici_particolari() {
     assert!(caduto(c(0xC000_0005)) && !caduto(c(0x8A15_0006)) && !caduto(1));
     // con i permessi si riprova chi li chiede e i codici sconosciuti, non «programma aperto»
     assert!(da_riprovare_con_permesso(c(0x8007_3D28)) && da_riprovare_con_permesso(c(0x8A15_0030)) && da_riprovare_con_permesso(5));
-    assert!(!da_riprovare_con_permesso(c(0x8A15_0006)) && !da_riprovare_con_permesso(c(0xC000_0005)) && !da_riprovare_con_permesso(0));
+    // «installazione interrotta» di winget: SD Card Formatter (MSI per tutti gli utenti) fallisce senza permessi (1603) e con quelli riesce
+    assert!(da_riprovare_con_permesso(c(0x8A15_0006)) && !da_riprovare_con_permesso(c(0xC000_0005)) && !da_riprovare_con_permesso(0));
+    // tecnologia diversa e nessun aggiornamento adatto: i permessi non cambiano niente
+    assert!(!da_riprovare_con_permesso(c(0x8A15_008E)) && !da_riprovare_con_permesso(c(0x8A15_002B)));
+    assert!(motivo(c(0x8A15_008E)).is_some() && motivo(c(0x8A15_002B)).is_some());
     // «nessun aggiornamento applicabile» = gia' aggiornato
     let p = Prova::nuova();
     let finto: Finto = Arc::new(|_, _| Ok(GIA_AGGIORNATO));
@@ -168,4 +172,15 @@ fn con_permesso_legge_i_codici_e_salta_gli_id_strani() {
     assert_eq!(*visti.lock().unwrap(), ["A.a", "B.b"], "un id con apici non arriva al comando");
     assert_eq!((r.get("A.a"), r.get("B.b"), r.len()), (Some(&0), Some(&0x8007_3D28u32.cast_signed()), 2));
     assert!(con_permesso(&["a b".into()]).unwrap().is_empty());
+}
+
+/// Prova dal vero (Windows, serve il clic sul consenso): `ORGANIZER_PROVA_ID=<id winget> cargo test ... permesso_dal_vero -- --ignored --nocapture`
+#[test]
+#[ignore = "installa davvero un programma e chiede il consenso di Windows"]
+fn permesso_dal_vero() {
+    let id = crate::ambiente::variabile_piena("ORGANIZER_PROVA_ID").expect("ORGANIZER_PROVA_ID");
+    let r = con_permesso(std::slice::from_ref(&id)).unwrap();
+    println!("{r:?}");
+    assert_eq!(r.get(&id).copied().filter(|c| *c == 0 || *c == GIA_AGGIORNATO), r.get(&id).copied());
+    assert!(!r.is_empty());
 }

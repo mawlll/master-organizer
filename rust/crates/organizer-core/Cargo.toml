@@ -30,7 +30,7 @@ tutto = [
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
     "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
     "filigrana", "scadenze", "musica", "rapporto", "sensori", "remoto", "browser",
-    "sincronizza", "backup", "spotify", "servizi",
+    "sincronizza", "backup", "spotify", "servizi", "recupero", "dispositivi",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -74,7 +74,7 @@ raccolte = ["media", "pdf_cbz", "rinomina", "x_immagini", "x_audio", "x_zip"]
 online = ["raccolte", "rete"]
 cli = [
     "analisi", "archivi", "confronto", "duplicati", "immagini", "impronte", "integrita", "nomi", "osserva",
-    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "rapporto", "scadenze", "smart", "dep:clap", "dep:ctrlc",
+    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "rapporto", "scadenze", "smart", "recupero", "dispositivi", "dep:clap", "dep:ctrlc",
 ]
 pianifica = ["cli"]
 avvio_sistema = ["pianifica"]
@@ -109,6 +109,12 @@ spotify = ["rete", "impostazioni", "pianifica", "backup", "sicuro", "x_zip", "x_
 servizi = ["spotify", "esporta"]
 # --- backup: versioni datate con hard link per i file invariati, rotazione nel Cestino, ripristino in una cartella nuova ---
 backup = ["sincronizza", "pianifica", "dep:sysinfo"]
+
+# --- recupero: file cancellati da dischi NTFS, letti direttamente dal volume (sola lettura) ---
+recupero = ["sicuro", "archivi", "analisi", "spazio", "integrita", "dep:crc32fast"]
+
+# --- driver e controller: dispositivi, firme, velocita' dei collegamenti (sola lettura) ---
+dispositivi = ["sicuro", "archivi", "scheda_pc"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -148,6 +154,7 @@ webp = { version = "0.3", optional = true, default-features = false }   # immagi
 argon2 = { version = "0.6", optional = true, default-features = false, features = ["alloc", "zeroize"] }   # browser: chiave della copia cifrata dei segnalibri da password (Argon2id, RustCrypto, Rust puro)
 chacha20poly1305 = { version = "0.11", optional = true, default-features = false, features = ["alloc", "zeroize"] }   # browser: cifratura della copia dei segnalibri (XChaCha20-Poly1305, gia' usato da snow)
 getrandom = { version = "0.4", optional = true, default-features = false }   # browser: sale e nonce casuali dal sistema
+crc32fast = { version = "1", optional = true }                  # recupero: controllo di PNG, 7z e RAR (gia' usato da zip e flate2)
 zeroize = { version = "1", optional = true }                    # browser: chiave e dati in chiaro azzerati dopo l'uso
 
 [target.'cfg(windows)'.dependencies]
@@ -161,6 +168,7 @@ windows-sys = { version = "0.101", features = [
     "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
     "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
     "Win32_Media_Audio", "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
+    "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_System_Diagnostics_Debug",
     "Win32_System_Performance", "Wdk_Graphics_Direct3D", "Win32_Security_Cryptography",
 ] }
 
