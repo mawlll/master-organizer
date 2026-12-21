@@ -99,7 +99,16 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Kas naujo</h2>
-      <details class="ver" open><summary><h3>0.23.1 · 2026-12-20</h3></summary>
+      <details class="ver" open><summary><h3>0.24.0 · 2026-12-21</h3></summary>
+      <ul>
+        <li>Failų atkūrimas: ieško ištrintų failų NTFS, FAT32 ir exFAT diskuose ir išsaugo juos kitame diske. Pradinis diskas skaitomas tik skaitymui.</li>
+        <li>Greitas diskas: visame NTFS diske (C:\) skaito indeksą vietoj viso disko. Prašo administratoriaus leidimo; jei jo nesuteikiate, naudoja įprastą skaitymą.</li>
+        <li>Tvarkyklės ir valdikliai: išvardija kompiuterio dalis ir jų tvarkykles, ieško naujų tvarkyklių Windows Update, atidaro oficialų gamintojo puslapį ir išsaugo tvarkyklių kopiją.</li>
+        <li>Įdiegtos programos: „Bandyti dar kartą kaip administratorius“ vienu sutikimu pakartoja programas, kurioms to reikia. „Paleisti kaip administratorius“ ir „Grįžti be administratoriaus teisių“ yra pagrindiniame puslapyje.</li>
+        <li>Automatiniai atnaujinimai: atskiras programų sąrašas, kurios atsinaujina pačios kas 24 valandas arba kas 7 dienas, kol Master Organizer atidarytas. Uždarius langą, jei tai įjungiate, programa gali likti pranešimų srityje.</li>
+        <li>Nepavykę atnaujinimai: programa žodžiais nurodo priežastį (reikia administratoriaus teisių, programa naudojama arba Windows ją turi įdiegti iš naujo), o ne bendrą klaidą.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.23.1 · 2026-12-20</h3></summary>
       <ul>
         <li>Android programėlė 0.2.4: nauja Export skiltis su kompiuteryje susietomis platformomis (kitos pilkos), greitas bet kurios paskyros kopijavimas iš telefono ir programėlės atnaujinimas tiesiai iš svetainės.</li>
         <li>Spotify profilio kopijavimas dabar parodo viską, kas nukopijuota: grojaraščius ir takelius, mėgstamiausius, albumus, atlikėjus ir klausymosi istoriją.</li>
@@ -304,7 +313,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.23.1 · atviras kodas (GPL-3.0) · sukurta su Anthropic Claude
+  <div class="giro">Master Organizer 0.24.0 · atviras kodas (GPL-3.0) · sukurta su Anthropic Claude
     <p>Laisvoji programinė įranga, teikiama „tokia, kokia yra“, be garantijos. Nesusijusi su Microsoft, Linux distribucijomis ar paminėtais duomenų šaltiniais; prekių ženklai priklauso jų savininkams.</p>
     <p><a href="/lt/docs.html">Dokumentacija</a> · <a href="/lt/privacy.html">Privatumas ir slapukai</a> · <a href="/lt/legal.html">Teisinė informacija</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -99,7 +99,16 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Što je novo</h2>
-      <details class="ver" open><summary><h3>0.23.1 · 2026-12-20</h3></summary>
+      <details class="ver" open><summary><h3>0.24.0 · 2026-12-21</h3></summary>
+      <ul>
+        <li>Vrati datoteke: traži obrisane datoteke na NTFS, FAT32 i exFAT particijama te ih sprema na drugi disk. Izvorni disk se samo čita.</li>
+        <li>Brzi disk: na cijelom NTFS disku (C:\) čita indeks umjesto cijelog diska. Traži dopuštenje administratora; ako ga ne dopustite, koristi uobičajeno čitanje.</li>
+        <li>Upravljački programi i kontroleri: popisuje dijelove računala i njihove upravljačke programe, traži nove u Windows Updateu, otvara službenu stranicu proizvođača i sprema kopiju upravljačkih programa.</li>
+        <li>Instalirani programi: «Pokušaj ponovno kao administrator» jednim pristankom ponovno pokreće programe koji to traže. «Pokreni kao administrator» i «Vrati se bez admin dopuštenja» nalaze se na početnoj.</li>
+        <li>Automatska ažuriranja: zaseban popis programa koji se sami ažuriraju svakih 24 sata ili 7 dana, dok je Master Organizer otvoren. Zatvaranjem prozora može ostati u području obavijesti, ako to uključite.</li>
+        <li>Ažuriranja koja ne uspiju: program navodi razlog riječima (potrebno je dopuštenje administratora, program je u upotrebi ili ga Windows mora ponovno instalirati) umjesto općenite pogreške.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.23.1 · 2026-12-20</h3></summary>
       <ul>
         <li>Android aplikacija 0.2.4: novi odjeljak Export s platformama povezanima na računalu (ostale su zasivljene), trenutačno kopiranje bilo kojeg računa s telefona i ažuriranje aplikacije izravno s web-mjesta.</li>
         <li>Kopiranje Spotify profila sada navodi sve što je kopirano: playliste i pjesme, favorite, albume, izvođače i povijest slušanja.</li>
@@ -304,7 +313,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.23.1 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
+  <div class="giro">Master Organizer 0.24.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
     <p>Slobodan softver koji se pruža „kakav jest”, bez jamstva. Nema povezanosti s Microsoftom, distribucijama Linuxa ni spomenutim izvorima podataka; žigovi pripadaju njihovim vlasnicima.</p>
     <p><a href="/hr/docs.html">Dokumentacija</a> · <a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

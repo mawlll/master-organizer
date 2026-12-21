@@ -99,7 +99,16 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
-      <details class="ver" open><summary><h3>0.23.1 · 2026-12-20</h3></summary>
+      <details class="ver" open><summary><h3>0.24.0 · 2026-12-21</h3></summary>
+      <ul>
+        <li>Återställ filer: letar efter raderade filer på NTFS, FAT32 och exFAT och sparar dem på en annan disk. Startdisken läses bara.</li>
+        <li>Snabb disk: på en hel NTFS-disk (C:\) läses indexet i stället för hela disken. Frågar efter administratörsbehörighet; om du inte ger den används vanlig läsning.</li>
+        <li>Drivrutiner och kontrollenheter: listar datorns delar och deras drivrutiner, söker efter nya drivrutiner i Windows Update, öppnar tillverkarens officiella sida och sparar en kopia av drivrutinerna.</li>
+        <li>Installerade program: »Försök igen som administratör« gör om program som kräver det med ett enda godkännande. »Starta som administratör« och »Återgå utan adminbehörighet« finns på startsidan.</li>
+        <li>Automatiska uppdateringar: en separat lista över program som uppdateras själva var 24:e timme eller var 7:e dag, medan Master Organizer är öppet. När du stänger fönstret kan det ligga kvar i aktivitetsfältet, om du slår på det.</li>
+        <li>Uppdateringar som misslyckas: programmet anger orsaken med ord (administratörsbehörighet krävs, programmet används eller Windows måste installera om det) i stället för ett allmänt fel.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.23.1 · 2026-12-20</h3></summary>
       <ul>
         <li>Android-appen 0.2.4: ett nytt Export-avsnitt med plattformarna som är länkade på datorn (de andra är nedtonade), omedelbar kopiering av varje konto från telefonen och uppdatering av appen direkt från webbplatsen.</li>
         <li>Kopiering av en Spotify-profil visar nu allt som kopierades: spellistor och låtar, favoriter, album, artister och lyssningshistorik.</li>
@@ -304,7 +313,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.23.1 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.24.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

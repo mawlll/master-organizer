@@ -1,38 +1,38 @@
 {
- "versione": "0.23.1",
+ "versione": "0.24.0",
  "sha256": {
-  "windows": "246c846c81b6219d9a35dd6c8d2b832d390b45ed8ae49109d318a34ef36eb5e1",
-  "linux": "d97bfbedcc46eb5e3a9c1c63555218ce96813c86b2277bdf6941f8d5832592b8",
-  "mac-arm64": "af7f545efb3e0a477973fa44075d039c4e042e01dfb2b12b1a0a96d0e9375241",
-  "mac-x86_64": "93bb137462f7ba519261905f78101835dcdc511335872b915628072e0446dc78"
+  "windows": "901d3705447dba109320563c8a2af15ae86945b53189626e3371cf60a69de4ce",
+  "linux": "14aec3293c86d0b13090aa93108dd600d4a5a9432fc188b10b020b1e20b784ed",
+  "mac-arm64": "85654a912fb2716285a39edb37b402497730a8639d66fa0cd463174dcc016730",
+  "mac-x86_64": "798999084d2d3ae4e8e3a373c7b5100f890cbefed91220eafdc5c543fdf4cb08"
  },
  "firme": {
-  "windows-setup": "fd02a452b79c9342849df7ed03bd581f56c693188bf3e4196a646f85e301213d365cca98bb1a0aca4d0b154bed293665d4a36a5bb531537a3226a1c05fcf800e",
-  "windows-portatile": "dfb774cb650fc55d33cfe1e758712ab3aeab06cc32b001056086a7473df6bc657d2e8cb24c3e56e09a55d612a37bf441fcdc77597ebbf1f8586fd9f1cfcc8501",
-  "linux-appimage": "6b93bbf4b1918120ac5093e0992b7976c9fe2b76d77a61d40539cd1e969ed0b9dcdd3fa7ab258e952b6feaee96eebca9b06cc6c6a5aa31c316eb4bf99662220a",
-  "linux-binario": "65c90f7460b3947f9e191706ac38195cafd0acad525e69b453b80ff245de3c65a49ee5f951193b84cabd4fe1b40a220271e1fab77f1c4bc8f090f39471925c07",
-  "linux-deb": "ca9421e036540c8e0f8341e2f3e74db2a7b0ad4f087f3d624dccb9adb392514e338d9660b97815a07cfcdf1b64bc15697466442ab4b219392a6dc223b5ca3805",
-  "linux-arch": "45d26732d3ac5932fbd2a834b16337e2ac428a1b17f9961886752ec982ab351d65b1abceb8e3fc48e33c68f6b22ce0f3a4f1d10a57eb6c45ac15e6ca48214b09",
-  "linux-rpm": "d4a10c5d32a64b640f9e818d45354199d3de40ea00d5c16da3b89d147b3d121a4900e71159b060d65054a1547ea8d1fc430fedfa3e14e1a3614930e72e204506",
-  "mac-arm64": "3104f0662d53d3fb8a45339113d049a60d12c3e829144b327882cac79dab4da92a4b5b2a26913494d3904b13cc79eddeda72b4d6081ee0554f97f605b5c4a90a",
-  "mac-x86_64": "3dee331e8f128ae10358a3e4971f9ce82344d01ef6491ba23b2d9d43bf0e8db2ec2c4f4d152f917faaea29b9482793608538d28cb09d2a669a0b81f36a034003"
+  "windows-setup": "b504d4b65721913a305a753ff110eb7ab680ab20ac2cbd0785b3d53a5e6d641662f7f6982c168aa4cd038af780a429d5088e39c05e58b408b9f09421f42ea305",
+  "windows-portatile": "dad6e53a7a1b08f0879e1894a50e24c05b96fdd95ec7af20ebfc5942f3e4932aa7bf40d10fe708b6947cc2c7a612de4e5a0b0bf1603dcf6c744477a78656ba03",
+  "linux-appimage": "499fca593a386ae8d07579dc4000cd7171007d5ff22f6a396ae282d2ca432ad4f4a359d46722224aec491a09ce430d78ef8aee324f250250653a163015bec707",
+  "linux-binario": "99ab45f604ccf7d5b1218b1e04d9a15aa3801e370da83773ef092bd737b3f9bb65380d054ece5ce2b20b6dadbd9d5882fbf17572ede7f2fa89e43cb65930de01",
+  "linux-deb": "1a55fb65e4d8e0bf4fa6fe1bd8687ff8f88dd7a25bb90282306d06e69644207008c774bbb07fec0843f507012b51ae980bcef86a1a35ca357b3fed36734cf00f",
+  "linux-arch": "8ecabdc0d14cc2c280623ca2fcaff05024b97339a659e217c91def2df592bf1657555dc410a23a9fc1d4c65156761548d7f806f9f1360b88d0b6e6fd6ab1350b",
+  "linux-rpm": "de8d09b9283032044eb78c05be5b568d19611551f170a7d03bc005a20b3dc0ab69d9a9378a6d0f8cc137963c93f01b0bbe97672b5542697a90043262a501dc0b",
+  "mac-arm64": "7bd280096cf5cf322f7e3bb41a54eb089a70a7504ea0d5221358d77e515342c62b552dd60ea81d7c3852005ab629ddeb8c0055587d88a36b7dcc1cc3b9c40905",
+  "mac-x86_64": "f8bc8684581a59354beaa196df960f27240f31218e1d05ef9f37e258db55a6f917bfb19b14f5516e5ef4c18e9d4bdc30e945b433e6c4c336f0755d3618d22d02"
  },
  "novita": {
   "it": {
    "voci": [
-    "App Android 0.2.4: nuova sezione Export con le piattaforme collegate sul PC (le altre sono grigie), copia subito di ogni account dal telefono, e aggiornamento dell'app direttamente dal sito.",
-    "La copia di un profilo Spotify dice tutto quello che ha copiato: playlist e brani, preferiti, album, artisti e ascolti.",
-    "Il Remoto ha due comandi nuovi per elencare e copiare gli account Export dal telefono: indirizzi dei server e id veri non lasciano mai il PC."
+    "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
+    "Disco veloce: su un disco NTFS intero (C:\\) legge l'indice invece di tutto il disco. Chiede il permesso di amministratore; se non lo dai, usa la lettura normale.",
+    "Driver e controller: elenca i pezzi del computer e i loro driver, cerca i driver nuovi in Windows Update, apre la pagina ufficiale del produttore e salva una copia dei driver."
    ],
-   "totale": 3
+   "totale": 6
   },
   "en": {
    "voci": [
-    "Android app 0.2.4: a new Export section with the platforms linked on the PC (the others are greyed out), an instant copy of any account from the phone, and updating the app straight from the site.",
-    "A Spotify profile copy now says everything it copied: playlists and tracks, favourites, albums, artists and listening history.",
-    "The Remote has two new commands to list and copy Export accounts from the phone: server addresses and real ids never leave the PC."
+    "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
+    "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
+    "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers."
    ],
-   "totale": 3
+   "totale": 6
   }
  }
 }
