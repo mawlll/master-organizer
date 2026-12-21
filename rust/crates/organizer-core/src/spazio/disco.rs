@@ -325,7 +325,7 @@ pub(crate) fn su_disco(_: &Path, m: &std::fs::Metadata, _: &Visti, _: bool) -> O
 }
 
 /// Legge una cartella dal sistema.
-fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> Contenuto {
+fn leggi(cartella: &Path, intera: bool, disco: Option<u64>, visti: &Visti, fisica: bool) -> Contenuto {
     let Ok(lettura) = std::fs::read_dir(cartella) else { return (Vec::new(), Vec::new(), false) };
     let mut voci = Vec::new();
     let mut altrove = Vec::new();
@@ -339,6 +339,9 @@ fn leggi(cartella: &Path, disco: Option<u64>, visti: &Visti, fisica: bool) -> Co
         // su Windows i dati di DirEntry arrivano gia' con la lettura della cartella
         let Ok(m) = v.metadata() else { continue };
         if tipo.is_dir() {
+            if intera && crate::sicuro::gia_dalla_radice(&v.path()) {
+                continue; // il Mac la mostra due volte
+            }
             if disco.is_some() && disco_di(&m) != disco {
                 altrove.push(v.path());
                 continue;
@@ -364,7 +367,8 @@ pub fn scansiona_con(radice: &Path, ferma: Option<&Ferma>, avanzamento: Avanzame
     let radice = crate::sicuro::assoluto(radice);
     let disco = std::fs::metadata(&radice).ok().and_then(|m| disco_di(&m));
     let visti: Visti = Mutex::new(std::collections::HashSet::new());
-    costruisci(radice, 0, ferma, avanzamento, &|cartella, _| leggi(cartella, disco, &visti, fisica))
+    let intera = radice == Path::new("/");
+    costruisci(radice, 0, ferma, avanzamento, &|cartella, _| leggi(cartella, intera, disco, &visti, fisica))
 }
 
 /// L'albero di `radice`, con quello che `leggi(cartella, numero)` dice di ogni cartella; `numero` e'

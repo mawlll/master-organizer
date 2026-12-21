@@ -258,12 +258,52 @@ pub struct Passo {
     pub collegamenti: Vec<OsString>,
 }
 
+/// Il disco dei dati del Mac: dentro ci sono di nuovo `/Users`, `/Applications` e le altre.
+const DATI_MAC: &str = "/System/Volumes/Data";
+
+/// Sul Mac le cartelle di `/` come `/Users` sono le stesse di `/System/Volumes/Data/Users`, senza
+/// essere collegamenti: leggendo tutto `/` si conterebbero (e si cancellerebbero) due volte.
+/// Vero per la seconda strada di una cartella che si legge gia' dalla prima.
+pub fn gia_dalla_radice(p: &Path) -> bool {
+    cfg!(target_os = "macos") && gemella(p, Path::new(DATI_MAC), Path::new("/"))
+}
+
+/// `p`, che sta sotto `sotto`, e' proprio la cartella con lo stesso percorso sotto `radice`?
+#[cfg(unix)]
+fn gemella(p: &Path, sotto: &Path, radice: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    let Some(resto) = p.strip_prefix(sotto).ok().filter(|r| !r.as_os_str().is_empty()) else { return false };
+    // senza seguire i collegamenti: di la' un collegamento non si legge, quindi qui la cartella serve
+    let chi = |p: &Path| fs::symlink_metadata(p).ok().map(|m| (m.dev(), m.ino()));
+    chi(p).is_some_and(|c| chi(&radice.join(resto)) == Some(c))
+}
+
+#[cfg(not(unix))]
+fn gemella(_: &Path, _: &Path, _: &Path) -> bool {
+    false
+}
+
+#[cfg(all(test, unix))]
+#[test]
+fn la_stessa_cartella_da_due_strade() {
+    let p = crate::prova::Prova::nuova();
+    for c in ["dati/vera", "vera", "dati/solo_qui"] {
+        fs::create_dir_all(p.d.join(c)).unwrap();
+    }
+    // «sotto» scritto facendo il giro: la stessa cartella raggiunta da due percorsi
+    let giro = p.d.join("dati/..");
+    assert!(gemella(&giro.join("vera"), &giro, &p.d));
+    assert!(!gemella(&p.d.join("dati/vera"), &p.d.join("dati"), &p.d), "stesso nome, cartelle diverse");
+    assert!(!gemella(&p.d.join("dati/solo_qui"), &p.d.join("dati"), &p.d));
+    assert!(!gemella(&giro, &giro, &p.d), "la cartella dei dati stessa si legge");
+}
+
 /// Come `os.walk` ma senza entrare in collegamenti e giunzioni: (cartella, sottocartelle,
 /// file, collegamenti). I collegamenti si contano a parte: una cartella che ne contiene
 /// uno non e' vuota. Cartelle illeggibili annotate in `errori`. Ordine delle voci: quello del
 /// sistema (come `os.walk`); `dal_fondo` = prima le cartelle piu' in fondo.
 pub fn cammina<'a>(radice: &Path, dal_fondo: bool, errori: Option<&'a mut Vec<String>>) -> Cammina<'a> {
-    let mut c = Cammina { pila: vec![radice.to_path_buf()], errori, fondo: None };
+    let mut c = Cammina { pila: vec![radice.to_path_buf()], errori, fondo: None, intera: radice == Path::new("/") };
     if dal_fondo {
         // si prendono dalla fine: l'ultimo letto esce per primo
         let tutti: Vec<Passo> = c.by_ref().collect();
@@ -278,6 +318,8 @@ pub struct Cammina<'a> {
     errori: Option<&'a mut Vec<String>>,
     /// con `dal_fondo`: tutti i passi gia' letti (escono dall'ultimo)
     fondo: Option<Vec<Passo>>,
+    /// si legge tutto `/` (vedi [`gia_dalla_radice`])
+    intera: bool,
 }
 
 impl Iterator for Cammina<'_> {
@@ -319,7 +361,7 @@ impl Iterator for Cammina<'_> {
                 if nome_storto(&nome.to_string_lossy()) {
                     storti_qui.push((e_cartella, nome.clone()));
                 }
-                match (e_cartella, link) {
+                match (e_cartella, link || (e_cartella && self.intera && gia_dalla_radice(&p))) {
                     (true, true) => link_c.push(nome.clone()),
                     (false, true) => link_f.push(nome.clone()),
                     _ => {}

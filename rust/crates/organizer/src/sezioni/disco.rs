@@ -366,14 +366,17 @@ impl Disco {
                 let pittore = ui.painter_at(r);
                 pittore.rect_filled(r, 6.0, fondo);
                 pittore.rect_stroke(r, 6.0, Stroke::new(1.0, p.bordo), StrokeKind::Inside);
-                pittore.text(r.min + vec2(10.0, 6.0), Align2::LEFT_TOP, u.percorso.display().to_string(), FontId::proportional(13.0), p.testo);
-                pittore.text(
+                let liberi = pittore.text(
                     pos2(r.max.x - 10.0, r.min.y + 7.0),
                     Align2::RIGHT_TOP,
                     tf("{0} liberi", &[&misura(u.libero as f64)]),
                     FontId::proportional(11.0),
                     p.tenue,
                 );
+                // un nome lungo (sul Mac /Volumes/...) si accorcia: non finisce sopra lo spazio libero
+                let mut nome = egui::text::LayoutJob::simple_singleline(u.percorso.display().to_string(), FontId::proportional(13.0), p.testo);
+                nome.wrap = egui::text::TextWrapping::truncate_at_width((liberi.min.x - r.min.x - 18.0).max(20.0));
+                pittore.galley(r.min + vec2(10.0, 6.0), pittore.layout_job(nome), p.testo);
                 let barra = Rect::from_min_size(pos2(r.min.x + 10.0, r.max.y - 15.0), vec2(r.width() - 20.0, 6.0));
                 pittore.rect_filled(barra, 3.0, p.linea);
                 let piena = Rect::from_min_size(barra.min, vec2(barra.width() * quota.clamp(0.0, 1.0), barra.height()));
@@ -381,7 +384,7 @@ impl Disco {
                 let risposta = risposta.on_hover_text(tf(
                     "{0} usati su {1}. Clic per analizzare tutto il disco.",
                     &[&misura(usato as f64), &misura(u.totale as f64)],
-                ));
+                ) + "\n" + &u.percorso.display().to_string());
                 if risposta.clicked() {
                     scelto = Some(u.percorso.clone());
                 }

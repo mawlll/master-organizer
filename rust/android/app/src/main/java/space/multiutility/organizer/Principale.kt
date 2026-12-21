@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.storage.StorageManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -87,6 +88,9 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 /** Dove arrivano i file del PC. */
 private fun cartellaRicevuti(): File =
@@ -138,6 +142,7 @@ private sealed interface Schermo {
     data class Servizio(val pc: SuPc, val chiave: String, val nome: String) : Schermo
     data class Disco(val dove: Dove, val id: Int, val nodo: Int) : Schermo
     data class Doppi(val dove: Dove, val id: Int) : Schermo
+    data object Cache : Schermo
     data class Scegli(val scopo: Scopo, val cartella: File) : Schermo
 }
 
@@ -203,6 +208,7 @@ private fun App() {
         is Schermo.Disco -> Disco(pila, s)
         is Schermo.Doppi -> Doppi(pila, s)
         is Schermo.Scegli -> Scegli(pila, s)
+        Schermo.Cache -> CacheDelleApp(pila)
         is Schermo.Pc -> PcCasa(pila, s.pc)
         is Schermo.Salute -> Salute(pila, s)
         is Schermo.Monitor -> Monitor(pila, s.pc)
@@ -326,6 +332,8 @@ private fun Casa(pila: Pila) {
             item {
                 Card(Modifier.fillMaxWidth().padding(16.dp)) {
                     Riga(telefono, stringResource(R.string.telefono_sotto), { pila.vai(Schermo.Cartelle(SulTelefono(telefono))) })
+                    HorizontalDivider()
+                    Riga(stringResource(R.string.cache_titolo), stringResource(R.string.cache_sotto), { pila.vai(Schermo.Cache) })
                 }
                 Text(
                     stringResource(R.string.pc_abbinati),
@@ -1664,6 +1672,155 @@ private fun Programmi(pila: Pila, s: Schermo.Programmi) {
             togli = null
             if (si) parti(listOf(v.getString("id")), "disinstalla_programmi")
         }
+    }
+    Messaggio(errore) { errore = null }
+}
+
+// --- cache delle app del telefono ----------------------------------------------------------------
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CacheDelleApp(pila: Pila) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var errore by remember { mutableStateOf<String?>(null) }
+    var app by remember { mutableStateOf<List<AppInstallata>?>(null) }
+    var misure by remember { mutableStateOf(CacheApp.vedeMisure(ctx)) }
+    val scelte = remember { mutableStateListOf<String>() }
+    var sistema by remember { mutableStateOf(false) }
+    var cerca by remember { mutableStateOf("") }
+    var giro by remember { mutableIntStateOf(0) }
+    var domanda by remember { mutableStateOf(false) }
+    var spiega by remember { mutableStateOf(false) }
+    val vita = LocalLifecycleOwner.current
+    DisposableEffect(vita) {
+        // di ritorno dalle Impostazioni permessi e misure possono essere cambiati
+        val o = LifecycleEventObserver { _, e ->
+            if (e == Lifecycle.Event.ON_RESUME) {
+                misure = CacheApp.vedeMisure(ctx)
+                giro++
+            }
+        }
+        vita.lifecycle.addObserver(o)
+        onDispose { vita.lifecycle.removeObserver(o) }
+    }
+    LaunchedEffect(giro) {
+        scope.nucleo({ errore = it; if (app == null) app = emptyList() }) { app = CacheApp.elenco(ctx.applicationContext) }
+    }
+    val nonCe = stringResource(R.string.cache_tutte_no)
+    fun apri(i: Intent) {
+        runCatching { ctx.startActivity(i) }.onFailure { errore = it.message ?: it.toString() }
+    }
+    val tutte = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { giro++ }
+    val trovate = (app ?: emptyList())
+        .filter { sistema || !it.sistema }
+        .filter { cerca.isBlank() || it.nome.contains(cerca, ignoreCase = true) || it.pacchetto.contains(cerca, ignoreCase = true) }
+    // si pulisce solo quello che si vede scelto: una app nascosta dal filtro non parte di nascosto
+    val daPulire = trovate.filter { it.pacchetto in scelte }
+    Pagina(stringResource(R.string.cache_titolo), pila) { p ->
+        LazyColumn(contentPadding = p) {
+            item {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {
+                        try {
+                            tutte.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE))
+                        } catch (_: Exception) {
+                            errore = nonCe
+                        }
+                    }) { Text(stringResource(R.string.cache_tutte)) }
+                    Text(stringResource(R.string.cache_tutte_spiega), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (!misure) {
+                        Text(stringResource(R.string.cache_misure))
+                        OutlinedButton(onClick = { apri(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }) { Text(stringResource(R.string.cache_misure_ok)) }
+                    }
+                    HorizontalDivider()
+                    OutlinedTextField(
+                        value = cerca,
+                        onValueChange = { cerca = it },
+                        label = { Text(stringResource(R.string.cerca)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Switch(checked = sistema, onCheckedChange = { sistema = it })
+                        Text(stringResource(R.string.cache_sistema), Modifier.padding(start = 8.dp))
+                    }
+                    if (app != null) {
+                        val somma = trovate.sumOf { it.cache ?: 0 }
+                        Text(
+                            if (misure) stringResource(R.string.cache_conto, trovate.size, peso(somma)) else stringResource(R.string.cache_conto_senza, trovate.size),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { scelte.clear(); scelte.addAll(trovate.map { it.pacchetto }) }) { Text(stringResource(R.string.cache_scegli_tutte)) }
+                        TextButton(enabled = scelte.isNotEmpty(), onClick = { scelte.clear() }) { Text(stringResource(R.string.cache_nessuna)) }
+                    }
+                    Button(enabled = daPulire.isNotEmpty() && PulisciCache.avanti == null, onClick = { if (PulisciCache.acceso) domanda = true else spiega = true }) {
+                        Text(stringResource(R.string.cache_pulisci, daPulire.size))
+                    }
+                    PulisciCache.avanti?.let { (i, n, nome) ->
+                        Text(stringResource(R.string.cache_corso, i, n, nome))
+                        BarraNeon(i.toFloat() / n, Modifier.fillMaxWidth())
+                        OutlinedButton(onClick = { PulisciCache.ferma() }) { Text(stringResource(R.string.ferma)) }
+                    }
+                    if (PulisciCache.acceso && PulisciCache.avanti == null) {
+                        TextButton(onClick = { PulisciCache.spegni() }) { Text(stringResource(R.string.cache_spegni)) }
+                    }
+                }
+            }
+            if (app == null) item { BarraNeon(null, Modifier.fillMaxWidth().padding(16.dp)) }
+            items(trovate, key = { it.pacchetto }) { a ->
+                fun cambia() {
+                    if (!scelte.remove(a.pacchetto)) scelte.add(a.pacchetto)
+                }
+                Row(Modifier.fillMaxWidth().clickable { cambia() }.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = a.pacchetto in scelte, onCheckedChange = { cambia() })
+                    Column(Modifier.weight(1f)) {
+                        Text(a.nome, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            a.cache?.let { peso(it) } ?: a.pacchetto,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = if ((a.cache ?: 0) > CACHE_GRANDE) Arancio else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    TextButton(onClick = { apri(CacheApp.pagina(a.pacchetto)) }) { Text(stringResource(R.string.cache_pagina)) }
+                }
+            }
+        }
+    }
+    if (domanda) {
+        Conferma(stringResource(R.string.cache_domanda, daPulire.size), stringResource(R.string.cache_via)) { si ->
+            domanda = false
+            if (si) PulisciCache.pulisci(daPulire)
+        }
+    }
+    if (spiega) {
+        AlertDialog(
+            onDismissRequest = { spiega = false },
+            confirmButton = { TextButton(onClick = { spiega = false; apri(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) { Text(stringResource(R.string.cache_accendi)) } },
+            dismissButton = { TextButton(onClick = { spiega = false }) { Text(stringResource(R.string.annulla)) } },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(stringResource(R.string.cache_servizio))
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        Text(stringResource(R.string.cache_limitata), Modifier.padding(top = 12.dp))
+                        TextButton(onClick = { apri(CacheApp.pagina(ctx.packageName)) }) { Text(stringResource(R.string.cache_info_app)) }
+                    }
+                }
+            },
+        )
+    }
+    PulisciCache.esito?.let { e ->
+        val righe = listOfNotNull(
+            if (e.fermato) stringResource(R.string.cache_fermata) else null,
+            stringResource(R.string.cache_esito, e.svuotate.size, e.vuote.size, e.nonRiuscite.size),
+            if (e.nonRiuscite.isNotEmpty()) stringResource(R.string.cache_a_mano, e.nonRiuscite.take(20).joinToString(", ")) else null,
+        )
+        Messaggio(righe.joinToString("\n\n")) { PulisciCache.esito = null }
     }
     Messaggio(errore) { errore = null }
 }
