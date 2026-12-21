@@ -14,6 +14,8 @@ fn voce(id: &str) -> automatico::Voce {
     automatico::Voce { id: id.into(), nome: id.into() }
 }
 
+// l'uscita finta e' quella di winget: sul Mac il ramo e' brew e il collaudo non vale
+#[cfg(windows)]
 #[test]
 fn il_pulsante_aggiorna_solo_quelli_in_lista() {
     let p = Prova::nuova();
