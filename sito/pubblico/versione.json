@@ -1,38 +1,38 @@
 {
- "versione": "0.25.0",
+ "versione": "0.26.0",
  "sha256": {
-  "windows": "05936f00af51c9f3e0ea305a4f53f167cc6d7bac273388bf40d4445d541b3641",
-  "linux": "3b79c3f510137002be0884cf413f49cfbea2249afdfe02b679281c97074937c7",
-  "mac-arm64": "f0dce60c4d9af04c528ee6e949f3f7e6e64daa1179b40a1a58e2d25a9cb9528d",
-  "mac-x86_64": "55b73f5ce76e2474f49d8db4d727f7da58283b9df449e9e645d8fa19eeed3ce7"
+  "windows": "00f3e19890e0a98f9f35a393ac4d2b153961b08e0fe4289752022312a06da0e9",
+  "linux": "074f4922e634ae844076bb13ae97db4f0e442e9287c32b2e1e794a65586a35e1",
+  "mac-arm64": "ea30628f7ec5cd6c3678c4e74399c26c34a9364b185b2049a92ce60515713e93",
+  "mac-x86_64": "99d4d4d2ff85a430631fc5014527bdae6bc2e17bf19b15163c065a14bc71fcaf"
  },
  "firme": {
-  "windows-setup": "920be2da7a8b25287bb2666bd6d4ab1956cf6988a152827850961f372f5d91f8f220f2dccea5222225a7c7dd506504a174699bff5d4cc57f0a5be308342b3f0e",
-  "windows-portatile": "625f1e6a1348821e8a69ff42ef08f2e2c53c9211cd5c9c7db85435d3c419001162bdd967ec3954c0fca42d815b66fcff70cdb5b16797281879e15be9c2fa880c",
-  "linux-appimage": "89e945154121f41f61c4f72be28c987eb382b134372b2b3ef204663f77b182049f4ca17f78330fa59681abec5a304a157db86e68a25a7f5f24cbae3241004f03",
-  "linux-binario": "0d7e32524f9584930bf184e2608440bd3f928d99e3f1a7ef31c555c6d5261ab4a65b203d9b74b40b4c628ee4534941b8ba2ba8bb5924c4a9466257f3bc02f10e",
-  "linux-deb": "8dcae141c0195b3f62bbb4925b71fc0c8da53e4501c7bfe09c9132553328e93033a0891bdafda58d0bb5b1e4e02e8bdb29b08470909877217e50aeff18bc620a",
-  "linux-arch": "dfb027b45340fa26940065be361926179f3309243f958b3800359325660ed2cb7c8891dfe20329215884902c0134082caad32df39f3e0a5af88f35233912990c",
-  "linux-rpm": "3ca0d772357a1567cdf7133d11ce22e4b30081bcddb308fdec3e7bd2be260171fa19a4fa5d7129f0abefb7df9befd9932f8a4f400bf93d8bbb06591d1b62750c",
-  "mac-arm64": "a52d3c91216b4acf1cc918af311997aae2155dd59749741d2102c8edadf083d6c23a57f62752bb8340f50d954a952e588d8a3a3b0be225e9ab6378bed136e704",
-  "mac-x86_64": "f36468aec6cb2d0bd850a40e9d01faccd6122fa84285cf14b61566dffd38c97764c0ca0ac60961bf7699d4fb2c179cf02ed0e7f3182d7610b394ec1c73b3ac09"
+  "windows-setup": "9ad9304607c1251fcf8575d6cb7682096edd80405002babdc12163cdd0f14570e6d623cf28d965a9ce6fa0eaf64e8a2878e2ee0eaaf3f7cbff1223c219eecd0d",
+  "windows-portatile": "fe566eb5049ad634df3747f1b95895875257d2d80543af5d424e6d0a79bafc6d968254c613390ab13d74ba3f5af25894c1a1304a683ee7d814c7718ce89d3703",
+  "linux-appimage": "3246741e9bb80afbbc32601b35e79fe2ec7f2d6e427df6372ea3908c87ce900bc993c0473fcd3b6e74f207191eeeeee030d1bfd0328912f64d1e6ecc9cecda00",
+  "linux-binario": "360eac52008d4468ff124b6698cfd6fd7c5000819cda352a38cb948b7d9b292c8e40a5decd3dc22c5fb14bfdc25c2260307fe295a216565a5ea9d845c2fafd0d",
+  "linux-deb": "136bc4d64d2d7eeadf9947caf82757cbd9ec58fc5fd76af10fbfa6839498af2c1afd05db754592a6aac038c2fe27da091f7ff9d79344436f18e1b80c17952200",
+  "linux-arch": "5cb1fcdc65a9686d833292356b588ac566e67eb8a7662b4e0afaabf40f62cb55196f9cf1df14650c8d1ce9fabddded783d98ec5216ddddbb224fb6e75d148404",
+  "linux-rpm": "023f85f0f152fd539eacfbcfbdd5355573b517557fcc66b4563db6e1a95cd8c444f2af13f6e048bc4ba21aed84914186d3e18d438c082c2acec58ef5af98a203",
+  "mac-arm64": "a02c2de4242b64e4e1f9d31fc52ed1107adc9fb52e8dda307fc1b707c83f1f59b0553445d8a8765ec6d19e5bf47884d635434c7ca3963488d67624b1c5e54f0e",
+  "mac-x86_64": "a4b6631bf1b43bc3f40e3c1caa6bb8c55841c1f3632a5ac652045968503b0bcda405f8318cea9ae3227f2f0a2ac76ccc0e9b0b44c52f2ae1d31f612c8b400d04"
  },
  "novita": {
   "it": {
    "voci": [
-    "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
-    "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
-    "Rete: la velocit\u00e0 si misura col programma ufficiale Speedtest di Ookla, dopo il tuo S\u00ec; la prova con Cloudflare resta."
+    "Backup del telefono: con l'app Android il telefono copia in una cartella del PC foto, video, documenti, musica, contatti, agenda, SMS, chiamate e app installate. Solo i file nuovi; se la rete cade riprende, e sul PC non cancella e non sovrascrive niente.",
+    "Remoto: si pu\u00f2 condividere anche un disco intero, tranne quello di Windows, e accanto a ogni telefono abbinato si legge il modello.",
+    "Corretto: su Windows i file tolti dal telefono non arrivavano nel Cestino del PC, e nell'app \u00abAnnulla l'ultimo\u00bb non rimetteva i file del telefono."
    ],
-   "totale": 7
+   "totale": 10
   },
   "en": {
    "voci": [
-    "Widgets: Small transparent desktop widgets: network, processor, memory, graphics card and disks, in the colours you like.",
-    "Clicks and macros: Automatic clicks at set intervals, and mouse and keyboard macros to record and repeat. F8 (Mac: Esc) stops everything, from any window.",
-    "Network: speed is measured with Ookla's official Speedtest program, after your Yes; the Cloudflare test stays."
+    "Phone backup: with the Android app the phone copies photos, videos, documents, music, contacts, calendar, text messages, calls and installed apps into a folder on the PC. Only new files; if the network drops it resumes, and nothing is deleted or overwritten on the PC.",
+    "Remote: a whole drive can be shared too, except the Windows one, and each paired phone shows its model.",
+    "Fixed: on Windows files removed from the phone did not reach the PC's Recycle Bin, and in the app \u201cUndo the last one\u201d did not put the phone's files back."
    ],
-   "totale": 7
+   "totale": 10
   }
  }
 }
