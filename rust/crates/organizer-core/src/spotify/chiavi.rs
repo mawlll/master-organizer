@@ -10,6 +10,7 @@
 use std::fs;
 use std::io;
 use std::path::PathBuf;
+use std::sync::{Mutex, PoisonError};
 
 use zeroize::Zeroizing;
 
@@ -117,8 +118,25 @@ fn scrivi_privato(f: &std::path::Path, dati: &[u8]) -> io::Result<()> {
     h.sync_all()
 }
 
+/// Chi scrive le chiavi lo fa uno alla volta: fra il controllo e la scrittura di [`cambia`] non deve
+/// infilarsi chi scollega.
+static SCRIVI: Mutex<()> = Mutex::new(());
+
 /// Salva il token di rinnovo di un profilo (sostituisce quello di prima).
 pub fn salva(id: &str, token: &str) -> Esito<()> {
+    let _g = SCRIVI.lock().unwrap_or_else(PoisonError::into_inner);
+    scrivi(id, token)
+}
+
+/// Salva il token cambiato dal servizio, solo se c'e' ancora quello di partenza (`prima`): un
+/// account scollegato nel frattempo non deve ritrovarsi un accesso valido sul disco (errore), e uno
+/// ricollegato tiene il suo.
+pub fn cambia(id: &str, prima: &str, nuovo: &str) -> Esito<()> {
+    let _g = SCRIVI.lock().unwrap_or_else(PoisonError::into_inner);
+    if leggi(id)?.as_str() == prima { scrivi(id, nuovo) } else { Ok(()) }
+}
+
+fn scrivi(id: &str, token: &str) -> Esito<()> {
     fs::create_dir_all(cartella())?;
     let f = file(id);
     let dati = Zeroizing::new(proteggi(token.as_bytes())?);
@@ -145,6 +163,7 @@ pub fn leggi(id: &str) -> Esito<Zeroizing<String>> {
 
 /// Toglie il token di un profilo (scollegato). Assente = niente da fare.
 pub fn togli(id: &str) -> Esito<()> {
+    let _g = SCRIVI.lock().unwrap_or_else(PoisonError::into_inner);
     match fs::remove_file(file(id)) {
         Ok(()) => Ok(()),
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),

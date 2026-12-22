@@ -454,6 +454,42 @@ fn tidal_login_cursore_e_playlist() {
     assert_eq!(super::tidal::durata("PT1H2M3S"), "1:02:03");
 }
 
+/// Mentre il servizio cambia il token, l'account si scollega o si ricollega: il token in ritardo non
+/// torna sul disco e non copre quello nuovo.
+#[test]
+fn token_cambiato_mentre_si_scollega() {
+    let p = Prova::nuova();
+    prepara_copie(&p);
+    let fare: Arc<Mutex<&str>> = Arc::new(Mutex::new(""));
+    let cosa = fare.clone();
+    finti(
+        &p,
+        vec![
+            su("https://auth.tidal.com/v1/oauth2/token", move |_| {
+                let id = super::carica().unwrap().account.first().map(|a| a.id.clone()).unwrap_or_default();
+                match *cosa.lock().unwrap() {
+                    "scollega" => assert!(super::scollega(&id).unwrap()),
+                    "ricollega" => crate::spotify::chiavi::salva(&super::chiave(&id), "di-un-altro-login").unwrap(),
+                    _ => return (200, json!({"access_token": "acc", "refresh_token": "rin1"})),
+                }
+                (200, json!({"access_token": "acc", "refresh_token": "in-ritardo"}))
+            }),
+            su("https://openapi.tidal.com/v2/users/me", |_| (200, json!({"data": {"id": "77", "type": "users", "attributes": {"username": "anna"}}}))),
+            su("https://openapi.tidal.com/", |_| (200, json!({"data": []}))),
+        ],
+    );
+    let f = Ferma::nuovo();
+    super::oauth::metti_client_id("Tidal", "cid-tidal").unwrap();
+    let a = super::tidal::collega(&f, &browser_finto).unwrap();
+    *fare.lock().unwrap() = "ricollega";
+    super::tidal::copia(&a.id, &f, &|_| {}).unwrap();
+    assert_eq!(super::token(&a.id).unwrap().as_str(), "di-un-altro-login");
+    *fare.lock().unwrap() = "scollega";
+    let e = super::tidal::copia(&a.id, &f, &|_| {}).unwrap_err().to_string();
+    assert!(e.contains("collega di nuovo"), "{e}");
+    assert!(!crate::spotify::chiavi::presente(&super::chiave(&a.id)));
+}
+
 #[test]
 fn youtube_mi_piace_iscrizioni_e_playlist() {
     let p = Prova::nuova();

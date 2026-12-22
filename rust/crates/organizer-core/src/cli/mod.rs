@@ -1052,7 +1052,7 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
                 Some(x) => x.clone(),
                 None => sv::posta::server_per(posta)?,
             };
-            sv::posta::server_valido(&server)?;
+            sv::posta::server_con_password(&server)?;
             let password = leggi_password(&t("Password della posta (o password per le app):"))?;
             let a = sv::posta::collega(posta, &server, &password, &c.ferma)?;
             u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
@@ -1100,8 +1100,12 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             Ok(OK)
         }
         "client-id" => {
-            sv::oauth::metti_client_id(app_di(testo_di(s, "servizio"))?, testo_di(s, "valore"))?;
+            let app = app_di(testo_di(s, "servizio"))?;
+            let tolto = sv::oauth::metti_client_id(app, testo_di(s, "valore"))?;
             u.riga(&t("Client ID salvato."));
+            if tolto {
+                u.riga(&tf("Manca il client secret della tua app {0}.", &[&app]));
+            }
             Ok(OK)
         }
         #[cfg(feature = "browser")]

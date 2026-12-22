@@ -213,10 +213,24 @@ fn posta_dall_indirizzo_alla_copia() {
         }
         assert_eq!(sv::carica().unwrap().client.get(quale).map(String::as_str), Some(id));
     }
+    // Client ID corretto: il secret di prima se ne va, e la domanda lo dice
+    banco::usa::<Posta, _>(&mut h, |s, f| s.0.imposta_app_di(f, "Gmail"));
+    h.run_steps(3);
+    banco::scrivi(&mut h, "2-b.apps.googleusercontent.com");
+    let domanda = banco::messaggio(&mut h).unwrap();
+    assert!(domanda.contains("Client secret:") && !domanda.contains("quello di prima"), "{domanda}");
+    banco::scrivi(&mut h, "");
+    assert!(sv::oauth::segreto("Gmail").is_none());
     premi(&mut h, "Collega Gmail");
     banco::scrivi(&mut h, "senza chiocciola");
     aspetta(&mut h);
     assert!(banco::messaggio(&mut h).unwrap().contains("indirizzo e-mail"));
+    banco::ok(&mut h);
+    // un dominio proprio su Microsoft 365: si ferma al server, prima di chiedere la password
+    premi(&mut h, "Collega E-mail");
+    banco::scrivi(&mut h, "anna@azienda.example");
+    banco::scrivi(&mut h, "outlook.office365.com");
+    assert!(banco::messaggio(&mut h).unwrap().contains("Collega Outlook"));
     banco::ok(&mut h);
     premi(&mut h, "Collega E-mail");
     banco::scrivi(&mut h, "anna@gmail.com");

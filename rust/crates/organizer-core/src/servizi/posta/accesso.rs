@@ -12,13 +12,14 @@
 //! - Fra le chiavi cifrate sta il token di rinnovo; quello d'accesso (un'ora) solo in memoria, e se
 //!   ne chiede uno a ogni collegamento.
 
+use serde_json::json;
 use zeroize::Zeroizing;
 
-use super::imap::{Fatto, Imap};
+use super::imap::{Fatto, Guasto, Imap};
 use crate::base::{Errore, Esito, Ferma};
 use crate::lingua::t;
 use crate::servizi::Servizio;
-use crate::servizi::oauth::{self, Fornitore};
+use crate::servizi::oauth::{self, App, Fornitore, NoToken};
 
 pub const GMAIL: Fornitore = Fornitore {
     servizio: Servizio::Posta,
@@ -55,50 +56,85 @@ pub fn fornitore(nome: &str) -> Option<&'static Fornitore> {
     [&GMAIL, &OUTLOOK].into_iter().find(|f| f.app.eq_ignore_ascii_case(nome))
 }
 
-/// Davanti al token di rinnovo salvato. Una password non puo' cominciare cosi': i caratteri di
+/// Davanti all'accesso dal browser salvato: poi c'e' un JSON con l'app e il token di rinnovo. L'app
+/// si tiene con l'account perche' quella di Google in «modalita' personale» vale per un account
+/// solo: con due caselle Gmail le app sono due. Una password non puo' cominciare cosi': i caratteri di
 /// controllo non sono ammessi.
 const SEGNO: &str = "\u{1}oauth:";
+
+fn scritto(f: &Fornitore, app: &App, rinnovo: &str) -> Zeroizing<String> {
+    let segreto = app.segreto.as_ref().map_or("", |s| s.as_str());
+    Zeroizing::new(format!("{SEGNO}{}", json!({"servizio": f.app, "client": app.id, "segreto": segreto, "rinnovo": rinnovo})))
+}
 
 pub enum Accesso {
     Password(Zeroizing<String>),
     Browser {
         f: &'static Fornitore,
+        app: App,
         rinnovo: Zeroizing<String>,
         /// il token appena avuto dal login: vale per il primo collegamento
         adesso: Option<Zeroizing<String>>,
-        /// dove salvare il rinnovo quando il servizio lo cambia; vuoto = account non ancora salvato
-        chiave: String,
+        /// l'account a cui salvare il rinnovo quando il servizio lo cambia; vuoto = non ancora salvato
+        id: String,
+        /// l'ultimo guasto passeggero del server dei token
+        guasto: Option<String>,
     },
 }
 
 impl Accesso {
-    /// Quello che era stato salvato sotto `chiave`.
-    pub fn salvato(chiave: &str, scritto: &str) -> Esito<Self> {
+    /// Quello che era stato salvato per l'account `id`.
+    pub fn salvato(id: &str, scritto: &str) -> Esito<Self> {
         let Some(resto) = scritto.strip_prefix(SEGNO) else {
             return Ok(Accesso::Password(Zeroizing::new(scritto.to_string())));
         };
-        let trovato = resto.split_once(':').and_then(|(app, r)| Some((fornitore(app)?, r)));
-        let Some((f, r)) = trovato else {
+        let v: serde_json::Value = serde_json::from_str(resto).unwrap_or_default();
+        let preso = |k: &str| v.get(k).and_then(serde_json::Value::as_str).filter(|s| !s.is_empty());
+        let (Some(f), Some(client), Some(r)) = (preso("servizio").and_then(fornitore), preso("client"), preso("rinnovo")) else {
             return Err(Errore::valore(t("Accesso mancante: collega di nuovo l'account.")));
         };
-        Ok(Accesso::Browser { f, rinnovo: Zeroizing::new(r.to_string()), adesso: None, chiave: chiave.to_string() })
+        Ok(Accesso::Browser {
+            f,
+            app: App { id: client.to_string(), segreto: preso("segreto").map(|s| Zeroizing::new(s.to_string())) },
+            rinnovo: Zeroizing::new(r.to_string()),
+            adesso: None,
+            id: id.to_string(),
+            guasto: None,
+        })
     }
 
     /// Il login nel browser, col conto giusto gia' proposto.
     pub fn dal_browser(f: &'static Fornitore, utente: &str, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Self> {
-        let tk = oauth::login_di(f, utente, ferma, apri)?;
+        let app = App::attuale(f.app)?;
+        let tk = oauth::login_di(f, &app, utente, ferma, apri)?;
         if tk.rinnovo.is_empty() {
             // senza, la copia di domani chiederebbe un altro login
             return Err(Errore::valore(crate::lingua::tf("{0} non ha dato il token d'accesso.", &[&f.app])));
         }
-        Ok(Accesso::Browser { f, rinnovo: tk.rinnovo, adesso: Some(tk.accesso), chiave: String::new() })
+        Ok(Accesso::Browser { f, app, rinnovo: tk.rinnovo, adesso: Some(tk.accesso), id: String::new(), guasto: None })
     }
 
     /// Cosa salvare fra le chiavi.
     pub fn da_salvare(&self) -> Zeroizing<String> {
         match self {
             Accesso::Password(p) => p.clone(),
-            Accesso::Browser { f, rinnovo, .. } => Zeroizing::new(format!("{SEGNO}{}:{}", f.app, rinnovo.as_str())),
+            Accesso::Browser { f, app, rinnovo, .. } => scritto(f, app, rinnovo),
+        }
+    }
+
+    /// Il solo server a cui si puo' dare questo accesso; niente = quello scelto da chi si collega.
+    pub fn server(&self) -> Option<&'static str> {
+        match self {
+            Accesso::Password(_) => None,
+            Accesso::Browser { f, .. } => Some(server(f)),
+        }
+    }
+
+    /// Perche' il server dei token non ha risposto, se e' lui il motivo dell'ultima caduta.
+    pub fn guasto(&mut self) -> Option<Errore> {
+        match self {
+            Accesso::Password(_) => None,
+            Accesso::Browser { guasto, .. } => guasto.take().map(Errore::valore),
         }
     }
 
@@ -111,17 +147,25 @@ impl Accesso {
         i.entra_con_token(utente, &token)
     }
 
-    fn token(&mut self, ferma: &Ferma) -> Esito<Zeroizing<String>> {
-        let Accesso::Browser { f, rinnovo, adesso, chiave } = self else { return Ok(Zeroizing::default()) };
+    fn token(&mut self, ferma: &Ferma) -> Fatto<Zeroizing<String>> {
+        let Accesso::Browser { f, app, rinnovo, adesso, id, guasto } = self else { return Ok(Zeroizing::default()) };
+        *guasto = None;
         if let Some(tk) = adesso.take() {
             return Ok(tk);
         }
-        let tk = oauth::rinnova(f, rinnovo, ferma)?;
+        let tk = match oauth::rinnova(f, app, rinnovo, ferma) {
+            Ok(tk) => tk,
+            Err(NoToken::Definitivo(e)) => return Err(e.into()),
+            Err(NoToken::Passeggero(e)) => {
+                *guasto = Some(e.to_string());
+                return Err(Guasto::Rete); // come una caduta: si riprova con calma
+            }
+        };
         if !tk.rinnovo.is_empty() && tk.rinnovo != *rinnovo {
+            let prima = scritto(f, app, rinnovo);
             *rinnovo = tk.rinnovo; // Microsoft ne da' uno nuovo ogni volta
-            if !chiave.is_empty() {
-                let nuovo = Zeroizing::new(format!("{SEGNO}{}:{}", f.app, rinnovo.as_str()));
-                crate::spotify::chiavi::salva(chiave, &nuovo)?;
+            if !id.is_empty() {
+                crate::servizi::cambia_token(id, &prima, &scritto(f, app, rinnovo))?;
             }
         }
         Ok(tk.accesso)

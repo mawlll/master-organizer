@@ -88,7 +88,7 @@ impl Server {
         let mut c = c.lock().unwrap();
         if let Some(segno) = self.attesa.take_if(|s| s.starts_with('X')) {
             // come Google e Microsoft: il motivo del rifiuto in un secondo «+», poi una riga vuota
-            let giusta = |g: &&str| riga == base64(format!("user=anna@esempio.it\x01auth=Bearer {g}\x01\x01").as_bytes());
+            let giusta = |g: &&str| ["anna", "mario"].iter().any(|chi| riga == base64(format!("user={chi}@esempio.it\x01auth=Bearer {g}\x01\x01").as_bytes()));
             if riga.is_empty() {
                 return self.di(&format!("{} NO [AUTHENTICATIONFAILED] Invalid credentials acc-male", &segno[1..]));
             }
@@ -765,7 +765,7 @@ fn outlook_dal_browser() {
     .unwrap();
     assert_eq!(copia_di(&a).nuovi, 2);
     assert_eq!(chiamate.lock().unwrap().len(), 3);
-    assert!(token(&a.id).unwrap().ends_with("oauth:Outlook:rin-2"));
+    assert!(token(&a.id).unwrap().contains(r#""rinnovo":"rin-2""#));
     // niente token fra le impostazioni
     let scritto = fs::read_to_string(super::super::cartella().join("servizi.json")).unwrap();
     assert!(!scritto.contains("rin-") && !scritto.contains("acc-"));
@@ -808,13 +808,110 @@ fn gmail_dal_browser_e_rifiuti() {
     })
     .unwrap();
     assert_eq!(copia_di(&a).nuovi, 1);
-    assert!(token(&a.id).unwrap().ends_with("oauth:Gmail:rin"), "Google non lo cambia: resta quello");
+    assert!(token(&a.id).unwrap().contains(r#""rinnovo":"rin""#), "Google non lo cambia: resta quello");
     let e = copia(&a.id, &Ferma::nuovo(), &|_| {}).unwrap_err().to_string();
     assert!(e.contains("collega di nuovo") && e.ends_with("(invalid_grant, AADSTS70008)"), "{e}");
     // un server che non lo sa fare, e dati salvati da una versione che conosce altri servizi
     c.lock().unwrap().capacita = "AUTH=PLAIN";
     assert!(accesso::Accesso::salvato("k", "\u{1}oauth:Altro:x").is_err());
     assert!(matches!(accesso::Accesso::salvato("k", "oauth:Gmail:x"), Ok(accesso::Accesso::Password(_))));
+}
+
+/// Due caselle Gmail con due app, server dei token occupato, account scollegato o con l'indirizzo
+/// cambiato a mano: il token va solo dove deve e non resta dove non deve.
+#[test]
+fn accessi_dal_browser_ai_confini() {
+    use super::super::oauth::{client_id, metti_client_id, metti_segreto, segreto};
+    use super::super::prove::{browser_finto, finti, su};
+    let p = Prova::nuova();
+    let c = casella(&p, vec![cassetta("INBOX", vec![(1, 0, semplice("Uno", "1"))])]);
+    {
+        let mut c = c.lock().unwrap();
+        (c.host, c.capacita, c.gettoni) = ("imap.gmail.com", "AUTH=XOAUTH2", vec!["acc"]);
+    }
+    let codici: Arc<Mutex<Vec<(u16, serde_json::Value)>>> = Arc::default();
+    let dopo = codici.clone();
+    let chiamate = finti(
+        &p,
+        vec![su("https://oauth2.googleapis.com/token", move |r| {
+            let corpo = String::from_utf8_lossy(r.corpo.as_deref().unwrap()).to_string();
+            let chi = if corpo.contains("client_id=app-anna") { "rin-anna" } else { "rin-mario" };
+            dopo.lock().unwrap().pop().unwrap_or((200, serde_json::json!({"access_token": "acc", "refresh_token": chi})))
+        })],
+    );
+    let copie = p.t.join("copie").display().to_string();
+    super::super::modifica(|i| {
+        i.destinazione = copie;
+        Ok(())
+    })
+    .unwrap();
+    let ferma = Ferma::nuovo();
+    // ogni account tiene la sua app, anche quando in «Imposta app…» ce n'e' un'altra
+    metti_segreto("Gmail", "sec-anna").unwrap();
+    metti_client_id("Gmail", "app-anna").unwrap();
+    assert!(segreto("Gmail").is_some(), "la prima volta il secret puo' arrivare prima del Client ID");
+    let anna = collega_dal_browser(&accesso::GMAIL, "anna@esempio.it", &ferma, &browser_finto).unwrap();
+    assert!(!metti_client_id("Gmail", "app-anna").unwrap());
+    assert!(segreto("Gmail").is_some(), "stessa app: resta");
+    assert!(metti_client_id("Gmail", "app-mario").unwrap(), "chi chiama deve richiederlo");
+    assert!(segreto("Gmail").is_none() && client_id("Gmail").unwrap() == "app-mario", "app nuova: via il secret vecchio");
+    let mario = collega_dal_browser(&accesso::GMAIL, "mario@esempio.it", &ferma, &browser_finto).unwrap();
+    assert_eq!((copia_di(&anna).nuovi, copia_di(&mario).nuovi), (1, 1));
+    {
+        let c = chiamate.lock().unwrap();
+        let (a, m) = (&c[c.len() - 2], &c[c.len() - 1]);
+        assert!(a.contains("client_id=app-anna") && a.contains("client_secret=sec-anna") && a.contains("refresh_token=rin-anna"), "{a}");
+        assert!(m.contains("client_id=app-mario") && !m.contains("client_secret") && m.contains("refresh_token=rin-mario"), "{m}");
+    }
+
+    // il server dei token e' occupato: si riprova come per una caduta; se non passa si dice chi e'
+    let occupato = |n: usize| *codici.lock().unwrap() = vec![(503, serde_json::json!({})); n];
+    occupato(9);
+    assert_eq!(copia_di(&anna).gia, 1);
+    occupato(1000);
+    let e = copia(&anna.id, &ferma, &|_| {}).unwrap_err().to_string();
+    assert!(e.contains("Gmail") && e.contains("503"), "{e}");
+    // un 503 e poi la casella che non risponde: il motivo e' l'ultimo, non il primo
+    occupato(4);
+    let mut accesso = accesso::Accesso::salvato(&anna.id, &token(&anna.id).unwrap()).unwrap();
+    let mut giro = || entra("imap.gmail.com", PORTA, "anna@esempio.it", &mut accesso, &ferma).is_err();
+    assert!(giro());
+    c.lock().unwrap().occupato = 1000;
+    assert!(giro());
+    assert!(accesso.guasto().is_none());
+    c.lock().unwrap().occupato = 0;
+    // l'app sbagliata non si aggiusta ricollegando: si dice dove guardare
+    *codici.lock().unwrap() = vec![(401, serde_json::json!({"error": "invalid_client"}))];
+    let e = copia(&anna.id, &ferma, &|_| {}).unwrap_err().to_string();
+    assert!(e.contains("Imposta app") && e.contains("(invalid_client)"), "{e}");
+
+    // l'indirizzo cambiato a mano nel file: nessun token chiesto, nessun collegamento
+    let prima = chiamate.lock().unwrap().len();
+    for altro in ["imap.altro.example", "imap.gmail.com:1993"] {
+        super::super::modifica(|i| {
+            i.account.iter_mut().find(|a| a.id == anna.id).unwrap().indirizzo = altro.into();
+            Ok(())
+        })
+        .unwrap();
+        let e = copia(&anna.id, &ferma, &|_| {}).unwrap_err().to_string();
+        assert!(e.contains("collega di nuovo"), "{e}");
+    }
+    assert_eq!(chiamate.lock().unwrap().len(), prima);
+
+    // scollegare: non durante una copia; dopo, un rinnovo in ritardo non rimette l'accesso sul disco
+    let chiave = super::super::chiave(&mario.id);
+    let suo = token(&mario.id).unwrap();
+    let copia_in_corso = blocco(&mario.id).unwrap();
+    assert!(super::super::scollega(&mario.id).unwrap_err().to_string().contains("già in corso"));
+    assert!(crate::spotify::chiavi::presente(&chiave), "rifiutato: tutto com'era");
+    drop(copia_in_corso);
+    super::super::cambia_token(&mario.id, "un altro", "vecchio").unwrap();
+    assert_eq!(*token(&mario.id).unwrap(), *suo, "ricollegato nel frattempo: tiene il suo");
+    super::super::cambia_token(&mario.id, &suo, "nuovo").unwrap();
+    assert_eq!(token(&mario.id).unwrap().as_str(), "nuovo");
+    assert!(super::super::scollega(&crate::spotify::impronta(&mario.id)).unwrap());
+    assert!(super::super::cambia_token(&mario.id, "nuovo", "tardi").is_err());
+    assert!(!crate::spotify::chiavi::presente(&chiave));
 }
 
 #[test]

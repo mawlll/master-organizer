@@ -454,6 +454,12 @@ pub fn segna_esito(id: &str, esito: &Esito<()>) -> Esito<()> {
 
 /// Scollega: toglie il token e l'account. Le copie gia' fatte restano.
 pub fn scollega(id: &str) -> Esito<bool> {
+    // una copia di posta puo' durare ore: scollegata a meta' continuerebbe a leggere la casella
+    let posta = carica()?.account.into_iter().find(|a| a.servizio == Servizio::Posta && (a.id == id || crate::spotify::impronta(&a.id) == id));
+    let _blocco = match &posta {
+        Some(a) => Some(posta::blocco(&a.id)?),
+        None => None,
+    };
     modifica(|i| {
         let Some(pos) = i.account.iter().position(|a| a.id == id || crate::spotify::impronta(&a.id) == id) else {
             return Ok(false);
@@ -467,6 +473,12 @@ pub fn scollega(id: &str) -> Esito<bool> {
 /// Il nome del token fra le chiavi cifrate (separato da quelli di Spotify).
 pub(crate) fn chiave(id: &str) -> String {
     format!("servizi|{id}")
+}
+
+/// Il token cambiato dal servizio: si salva solo sopra quello di partenza (vedi `chiavi::cambia`).
+pub(crate) fn cambia_token(id: &str, prima: &str, nuovo: &str) -> Esito<()> {
+    token(id)?; // tolto: l'errore giusto per questi servizi
+    crate::spotify::chiavi::cambia(&chiave(id), prima, nuovo)
 }
 
 /// Il token salvato di un account; assente = va rifatto il collegamento.

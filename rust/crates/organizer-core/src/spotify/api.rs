@@ -205,7 +205,7 @@ impl Sessione {
         if let Some(r) = v.get("refresh_token").and_then(Value::as_str).filter(|s| !s.is_empty())
             && r != rinnovo.as_str()
         {
-            chiavi::salva(&self.id, r).map_err(|e| Problema::Altro(e.to_string()))?;
+            chiavi::cambia(&self.id, &rinnovo, r).map_err(|e| Problema::Altro(e.to_string()))?;
         }
         Ok(())
     }

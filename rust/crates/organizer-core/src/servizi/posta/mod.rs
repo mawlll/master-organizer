@@ -144,12 +144,26 @@ pub fn server_valido(testo: &str) -> Esito<(String, u16)> {
     Ok((h.to_string(), p))
 }
 
+/// Come [`server_valido`], per chi entra con la password: i server di Microsoft non la accettano.
+pub fn server_con_password(testo: &str) -> Esito<(String, u16)> {
+    let (host, porta) = server_valido(testo)?;
+    if di_microsoft(&host) {
+        return Err(solo_microsoft());
+    }
+    Ok((host, porta))
+}
+
 fn non_raggiungibile(host: &str) -> Errore {
     Errore::valore(tf("{0} non raggiungibile: controlla l'indirizzo e la connessione.", &[&host]))
 }
 
 /// Entra nella casella; il rifiuto torna con le parole del server e un consiglio.
 fn entra<'a>(host: &str, porta: u16, utente: &str, accesso: &mut Accesso, ferma: &'a Ferma) -> imap::Fatto<Imap<'a>> {
+    let _ = accesso.guasto(); // quello del giro prima: ora il motivo puo' essere un altro
+    // un token di Google o Microsoft va solo ai loro server, qualunque cosa ci sia scritta nell'account
+    if accesso.server().is_some_and(|suo| (suo, PORTA) != (host, porta)) {
+        return Err(Errore::valore(t("Accesso mancante: collega di nuovo l'account.")).into());
+    }
     // prima il server: se manca la rete si riprova, senza chiedere un token per niente
     let mut i = Imap::apri(host, porta, ferma)?;
     if let Err(testo) = accesso.entra(&mut i, utente, ferma)? {
@@ -182,10 +196,7 @@ pub fn collega_dal_browser(f: &'static Fornitore, utente: &str, ferma: &Ferma, a
 /// Collega una casella con la password.
 pub fn collega(utente: &str, server: &str, password: &str, ferma: &Ferma) -> Esito<Account> {
     let utente = utente_valido(utente)?;
-    let (host, porta) = server_valido(server)?;
-    if di_microsoft(&host) {
-        return Err(solo_microsoft());
-    }
+    let (host, porta) = server_con_password(server)?;
     // Google mostra la password per le app in quattro gruppi: gli spazi non ne fanno parte
     let password = zeroize::Zeroizing::new(if host == "imap.gmail.com" { password.replace(' ', "") } else { password.to_string() });
     if password.is_empty() {
@@ -852,16 +863,20 @@ fn sposta(da: &Path, a: &Path) -> std::io::Result<()> {
     }
 }
 
+/// Una cosa sola per volta sulla stessa casella, anche fra programmi diversi: dalla finestra, dal
+/// telefono e dal terminale.
+pub(super) fn blocco(id: &str) -> Esito<crate::backup::Blocco> {
+    fs::create_dir_all(super::cartella())?;
+    crate::backup::Blocco::prendi_nome(&super::cartella(), &format!("posta_{}.lock", crate::spotify::impronta(id)))?
+        .ok_or_else(|| Errore::valore(t("Una copia di questa casella è già in corso.")))
+}
+
 /// Copia la casella: solo i messaggi che mancano. Se la rete cade riprende da dove era.
 pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoPosta> {
     let a = account_di(id, Servizio::Posta)?;
-    // dalla finestra, dal telefono e dal terminale: una copia sola per volta della stessa casella
-    fs::create_dir_all(super::cartella())?;
-    let Some(_blocco) = crate::backup::Blocco::prendi_nome(&super::cartella(), &format!("posta_{}.lock", crate::spotify::impronta(id)))? else {
-        return Err(Errore::valore(t("Una copia di questa casella è già in corso.")));
-    };
+    let _blocco = blocco(id)?;
     let e = con_esito(&a, || {
-        let mut accesso = Accesso::salvato(&super::chiave(&a.id), &token(&a.id)?)?;
+        let mut accesso = Accesso::salvato(&a.id, &token(&a.id)?)?;
         let (host, porta) = server_valido(&a.indirizzo)?;
         let mut c = Copia::apri(cartella_account(&a)?, ferma, avanza)?;
         let mut cadute = 0;
@@ -873,7 +888,7 @@ pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoPosta
                 Err(Guasto::Rete) => {
                     cadute = if c.passi() > prima { 1 } else { cadute + 1 };
                     if cadute > CADUTE {
-                        break Err(non_raggiungibile(&host));
+                        break Err(accesso.guasto().unwrap_or_else(|| non_raggiungibile(&host)));
                     }
                     c.di(&t("La connessione è caduta: riprovo…"), true);
                     for _ in 0..(1u32 << cadute) {

@@ -75,20 +75,22 @@ pub fn client_id(app: &str) -> Esito<String> {
     Ok(id)
 }
 
-/// Salva il Client ID di un'app (lettere, cifre, `-_.`; vuoto = toglie).
-pub fn metti_client_id(app: &str, id: &str) -> Esito<()> {
+/// Salva il Client ID di un'app (lettere, cifre, `-_.`; vuoto = toglie). `true` = il secret salvato
+/// era di un altro Client ID ed e' stato tolto: va rimesso.
+pub fn metti_client_id(app: &str, id: &str) -> Esito<bool> {
     let id = id.trim();
     if id.len() > 200 || !id.chars().all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c)) {
         return Err(Errore::valore(t("Client ID non valido.")));
     }
-    super::modifica(|i| {
-        if id.is_empty() {
-            i.client.remove(app);
-        } else {
-            i.client.insert(app.to_string(), id.to_string());
-        }
-        Ok(())
-    })
+    let prima = super::modifica(|i| {
+        Ok(if id.is_empty() { i.client.remove(app) } else { i.client.insert(app.to_string(), id.to_string()) })
+    })?;
+    // un'altra app: il secret di quella vecchia farebbe solo rifiutare la nuova
+    let tolto = prima.is_some_and(|p| p != id) && segreto(app).is_some();
+    if tolto {
+        metti_segreto(app, "")?;
+    }
+    Ok(tolto)
 }
 
 /// I token ricevuti.
@@ -98,8 +100,24 @@ pub struct Token {
     pub rinnovo: Zeroizing<String>,
 }
 
+/// Perche' un token non e' arrivato.
+pub(crate) enum NoToken {
+    /// rete caduta o server occupato: fra poco puo' andare
+    Passeggero(Errore),
+    /// rifiutato, o fermato da chi usa il programma: riprovare non serve
+    Definitivo(Errore),
+}
+
+impl From<NoToken> for Errore {
+    fn from(n: NoToken) -> Self {
+        match n {
+            NoToken::Passeggero(e) | NoToken::Definitivo(e) => e,
+        }
+    }
+}
+
 /// Un POST al server dei token (form urlencoded): risposta JSON o errore leggibile.
-pub(crate) fn chiedi_token(f: &Fornitore, campi: &[(&str, &str)], ferma: &Ferma) -> Esito<Token> {
+fn chiedi_token(f: &Fornitore, campi: &[(&str, &str)], ferma: &Ferma) -> Result<Token, NoToken> {
     let (corpo, tipo) = if f.corpo_json {
         let m: serde_json::Map<String, Value> = campi.iter().map(|(k, v)| ((*k).to_string(), Value::String((*v).to_string()))).collect();
         (Zeroizing::new(Value::Object(m).to_string()), "application/json")
@@ -112,17 +130,30 @@ pub(crate) fn chiedi_token(f: &Fornitore, campi: &[(&str, &str)], ferma: &Ferma)
         .tempo(TEMPO)
         .tetto(TETTO)
         .rimandi(Rimandi::Nessuno);
-    match chiama(&r, f.app, ferma)? {
+    let risposta = chiama(&r, f.app, ferma).map_err(|e| if matches!(e, Errore::Annullato) { NoToken::Definitivo(e) } else { NoToken::Passeggero(e) })?;
+    match risposta {
         (200, v) => {
             let preso = |k: &str| Zeroizing::new(v.get(k).and_then(Value::as_str).unwrap_or_default().to_string());
             let (accesso, rinnovo) = (preso("access_token"), preso("refresh_token"));
             if accesso.is_empty() {
-                return Err(Errore::valore(tf("{0} non ha dato il token d'accesso.", &[&f.app])));
+                return Err(NoToken::Definitivo(Errore::valore(tf("{0} non ha dato il token d'accesso.", &[&f.app]))));
             }
             Ok(Token { accesso, rinnovo })
         }
-        (400 | 401, v) => Err(Errore::valore(format!("{}{}", tf("{0} ha rifiutato l'accesso: collega di nuovo l'account.", &[&f.app]), motivo(&v)))),
-        (c, _) => Err(Errore::valore(tf("{0} ha risposto {1} alla richiesta del token.", &[&f.app, &c]))),
+        (400 | 401, v) => {
+            // la colpa e' dell'app (Client ID o secret sbagliati), non dell'accesso: ricollegare non basta
+            let app = matches!(v.get("error").and_then(Value::as_str), Some("invalid_client" | "unauthorized_client" | "invalid_request" | "deleted_client"));
+            let testo = if app {
+                tf("{0} non accetta la tua app: controlla Client ID e Client secret in «Imposta app…», poi collega di nuovo l'account.", &[&f.app])
+            } else {
+                tf("{0} ha rifiutato l'accesso: collega di nuovo l'account.", &[&f.app])
+            };
+            Err(NoToken::Definitivo(Errore::valore(format!("{testo}{}", motivo(&v)))))
+        }
+        (c, _) => {
+            let e = Errore::valore(tf("{0} ha risposto {1} alla richiesta del token.", &[&f.app, &c]));
+            Err(if c == 429 || c >= 500 { NoToken::Passeggero(e) } else { NoToken::Definitivo(e) })
+        }
     }
 }
 
@@ -141,13 +172,25 @@ fn motivo(v: &Value) -> String {
     if suo.is_empty() { format!(" ({codice})") } else { format!(" ({codice}, AADSTS{suo})") }
 }
 
+/// L'app registrata da chi usa il programma: un token di rinnovo vale solo con quella che l'ha avuto.
+#[derive(Clone)]
+pub struct App {
+    pub id: String,
+    pub segreto: Option<Zeroizing<String>>,
+}
+
+impl App {
+    /// Quella delle impostazioni, per i collegamenti nuovi.
+    pub fn attuale(app: &str) -> Esito<App> {
+        // il secret si manda se c'e' (obbligatorio per chi lo chiede, facoltativo per Trakt: app vecchie)
+        Ok(App { id: client_id(app)?, segreto: segreto(app) })
+    }
+}
+
 /// Un token d'accesso nuovo da quello di rinnovo.
-pub(crate) fn rinnova(f: &Fornitore, rinnovo: &str, ferma: &Ferma) -> Esito<Token> {
-    let cid = client_id(f.app)?;
-    // il secret si manda se c'e' (obbligatorio per chi lo chiede, facoltativo per Trakt: app vecchie)
-    let sec = segreto(f.app);
-    let mut campi = vec![("grant_type", "refresh_token"), ("refresh_token", rinnovo), ("client_id", cid.as_str())];
-    if let Some(s) = &sec {
+pub(crate) fn rinnova(f: &Fornitore, app: &App, rinnovo: &str, ferma: &Ferma) -> Result<Token, NoToken> {
+    let mut campi = vec![("grant_type", "refresh_token"), ("refresh_token", rinnovo), ("client_id", app.id.as_str())];
+    if let Some(s) = &app.segreto {
         campi.push(("client_secret", s.as_str()));
     }
     chiedi_token(f, &campi, ferma)
@@ -155,13 +198,13 @@ pub(crate) fn rinnova(f: &Fornitore, rinnovo: &str, ferma: &Ferma) -> Esito<Toke
 
 /// Login nel browser: apre il consenso, aspetta il ritorno su 127.0.0.1 e scambia il codice.
 pub fn login(f: &Fornitore, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Token> {
-    login_di(f, "", ferma, apri)
+    login_di(f, &App::attuale(f.app)?, "", ferma, apri)
 }
 
 /// Come [`login`], proponendo nella pagina il conto `utente` (vuoto = nessuno).
-pub fn login_di(f: &Fornitore, utente: &str, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Token> {
-    let cid = client_id(f.app)?;
-    let sec = segreto(f.app);
+pub fn login_di(f: &Fornitore, app: &App, utente: &str, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Token> {
+    let cid = &app.id;
+    let sec = &app.segreto;
     if f.con_segreto && sec.is_none() {
         return Err(Errore::valore(tf("Manca il client secret della tua app {0}.", &[&f.app])));
     }
@@ -195,10 +238,10 @@ pub fn login_di(f: &Fornitore, utente: &str, ferma: &Ferma, apri: &dyn Fn(&str) 
         ("client_id", cid.as_str()),
         ("code_verifier", verifica.as_str()),
     ];
-    if let Some(s) = &sec {
+    if let Some(s) = sec {
         scambio.push(("client_secret", s.as_str()));
     }
-    chiedi_token(f, &scambio, ferma)
+    Ok(chiedi_token(f, &scambio, ferma)?)
 }
 
 /// Le chiamate di una copia: token d'accesso in memoria, un rinnovo quando scade.
@@ -227,10 +270,10 @@ impl Sessione {
 
     fn rinnova(&mut self, ferma: &Ferma) -> Esito<()> {
         let rinnovo = super::token(&self.id)?;
-        let tk = rinnova(&self.f, &rinnovo, ferma)?;
+        let tk = rinnova(&self.f, &App::attuale(self.f.app)?, &rinnovo, ferma)?;
         if !tk.rinnovo.is_empty() && tk.rinnovo.as_str() != rinnovo.as_str() {
             // alcuni servizi danno un rinnovo nuovo a ogni giro: si salva subito
-            crate::spotify::chiavi::salva(&super::chiave(&self.id), &tk.rinnovo)?;
+            super::cambia_token(&self.id, &rinnovo, &tk.rinnovo)?;
         }
         self.accesso = tk.accesso;
         Ok(())

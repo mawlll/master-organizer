@@ -278,7 +278,7 @@ impl ServiziApi {
                 Err(e) => return f.mostra_errore("Export", e),
             };
             f.chiedi_testo::<ServiziApi>("E-mail", t("Server della posta in arrivo (IMAP). Se non sei sicuro lascia quello proposto:"), &proposto, move |_, server, f| {
-                if let Err(e) = sv::posta::server_valido(&server) {
+                if let Err(e) = sv::posta::server_con_password(&server) {
                     return f.mostra_errore("Export", e);
                 }
                 let testo = t("Password (con Gmail, Yahoo e iCloud la «password per le app»). Resta su questo computer per le copie dopo:");
@@ -446,14 +446,16 @@ impl ServiziApi {
             _ => t("developer.trakt.tv > My Apps > nuova app (Redirect URI urn:ietf:wg:oauth:2.0:oob). Basta il Client ID:"),
         };
         f.chiedi_testo::<ServiziApi>(app, guida, &attuale, move |s, id, f| {
-            if let Err(e) = sv::oauth::metti_client_id(app, &id) {
-                f.mostra_errore("Export", e);
-                return;
-            }
+            let tolto = match sv::oauth::metti_client_id(app, &id) {
+                Ok(tolto) => tolto,
+                Err(e) => return f.mostra_errore("Export", e),
+            };
             s.ricarica();
             // Trakt: le app nuove non hanno secret; quello delle app vecchie si mette da «export segreto trakt»
             if matches!(app, "YouTube" | "Gmail") {
-                f.chiedi_segreto::<ServiziApi>(app, t("Client secret (resta su questo PC; vuoto = lascia quello di prima):"), move |_, segreto, f| {
+                // cambiato il Client ID, quello di prima non c'e' piu': va riscritto
+                let testo = if tolto { t("Client secret:") } else { t("Client secret (resta su questo PC; vuoto = lascia quello di prima):") };
+                f.chiedi_segreto::<ServiziApi>(app, testo, move |_, segreto, f| {
                     let segreto = zeroize::Zeroizing::new(segreto);
                     if !segreto.trim().is_empty()
                         && let Err(e) = sv::oauth::metti_segreto(app, &segreto)
