@@ -16,8 +16,9 @@
 set -eu
 cd /src/rust
 # la versione dell'APK sta in android/versione.properties, indipendente da quella del PC
-VERSIONE=$(sed -n 's/^nome=//p' android/versione.properties)
-CODICE=$(sed -n 's/^codice=//p' android/versione.properties)
+# su Windows git puo' dare al file le fini riga CRLF: il ritorno a capo finirebbe nel nome dell'APK
+VERSIONE=$(sed -n 's/^nome=//p' android/versione.properties | tr -d '\r')
+CODICE=$(sed -n 's/^codice=//p' android/versione.properties | tr -d '\r')
 LIBS=/src/rust/android/app/src/main/jniLibs
 USCITA=/src/rust/android/uscita
 BT=/opt/android/build-tools/35.0.0
