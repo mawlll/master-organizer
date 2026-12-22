@@ -11,6 +11,8 @@
 //!   solo nelle cartelle scelte con `condividi_locale` {cartella} (`togli_locale` {cartella}).
 //! - `scarica` {pc, percorso, cartella}: un file del PC nella cartella del telefono.
 //! - `carica` {pc, file, cartella}: un file del telefono nella cartella del PC.
+//! - `backup` {pc, origini: [{percorso, nome}]}: il backup del telefono sul PC (solo cio' che manca);
+//!   durante il giro `avanzamento` conta i file.
 //! - `avanzamento`: byte fatti e totali del trasferimento in corso. `ferma`: lo interrompe (il
 //!   parziale resta: la volta dopo si riprende da li').
 
@@ -34,6 +36,7 @@ use organizer_core::remoto::invito::Collegamento;
 use organizer_core::remoto::protocollo::{Richiesta, Risposta};
 use organizer_core::remoto::server::Gestore;
 use organizer_core::remoto::strade::Livello;
+use organizer_core::remoto::telefono_invio::{Origine, copia};
 use organizer_core::remoto::{cliente, da_esadecimale, in_esadecimale};
 
 /// PC abbinati al massimo.
@@ -121,6 +124,7 @@ fn esegui(v: &Value) -> Esito {
         }
         "scarica" => scarica(testo(v, "pc")?, testo(v, "percorso")?, Path::new(testo(v, "cartella")?)),
         "carica" => carica(testo(v, "pc")?, Path::new(testo(v, "file")?), testo(v, "cartella")?),
+        "backup" => backup(testo(v, "pc")?, v.get("origini").and_then(Value::as_array).ok_or("manca origini")?),
         "avanzamento" => Ok(json!({"fatti": FATTI.load(Ordering::SeqCst), "totale": TOTALE.load(Ordering::SeqCst)})),
         "ferma" => {
             FERMA.store(true, Ordering::SeqCst);
@@ -360,6 +364,26 @@ fn scarica(id: &str, percorso: &str, cartella: &Path) -> Esito {
     let dest = organizer_core::sicuro::nome_libero(&cartella.join(&nome), None);
     organizer_core::sicuro::rinomina_esclusiva(&parziale, &dest).map_err(err)?;
     Ok(json!({"file": dest.to_string_lossy()}))
+}
+
+fn backup(id: &str, origini: &[Value]) -> Esito {
+    let _uno = TRASFERIMENTO.try_lock().map_err(|_| "c'è già un trasferimento in corso")?;
+    let origini = origini
+        .iter()
+        .map(|o| Ok(Origine { percorso: testo(o, "percorso")?.into(), nome: testo(o, "nome")?.to_string() }))
+        .collect::<Result<Vec<_>, String>>()?;
+    let pc = trova_pc(id)?;
+    inizia_trasferimento(0, 0);
+    let e = copia(
+        || apri(&pc),
+        &origini,
+        &|| FERMA.load(Ordering::SeqCst),
+        &|e| {
+            TOTALE.store(e.totali, Ordering::SeqCst);
+            FATTI.store(e.fatti, Ordering::SeqCst);
+        },
+    )?;
+    Ok(json!({"fatti": e.fatti, "totali": e.totali, "byte": e.byte, "errori": e.errori, "fermato": e.fermato}))
 }
 
 fn carica(id: &str, file: &Path, cartella: &str) -> Esito {

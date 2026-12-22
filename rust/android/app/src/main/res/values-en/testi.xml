@@ -215,4 +215,26 @@
     <string name="cache_senza_tasto">This phone does not show the “Clear cache” button to other apps: use “Clear the cache of all apps”, or Open next to the app and tap it yourself.</string>
     <string name="cache_scegli_grandi">Select those over 100 MB</string>
     <string name="cache_scegli_ultime">Same as last time</string>
+    <string name="copia_tel">Back up this phone</string>
+    <string name="copia_tel_sotto">Photos, documents, contacts and more into a folder on the PC</string>
+    <string name="copia_no_cartella">First choose the folder on the PC: Organizer, Remote section, “Phone backup”.</string>
+    <string name="copia_scelte_pc">What to save is chosen on the PC.</string>
+    <string name="copia_foto">Photos and videos</string>
+    <string name="copia_documenti">Documents and Download</string>
+    <string name="copia_musica">Music and recordings</string>
+    <string name="copia_altre">Folders chosen on the phone</string>
+    <string name="copia_contatti">Contacts</string>
+    <string name="copia_agenda">Calendar</string>
+    <string name="copia_sms">Text messages</string>
+    <string name="copia_chiamate">Call log</string>
+    <string name="copia_app">Installed apps</string>
+    <string name="copia_impostazioni">Settings</string>
+    <string name="copia_consenti">Allow</string>
+    <string name="copia_scegli">Choose the folders</string>
+    <string name="copia_negato">Permission not granted. If Android says “restricted setting”: Organizer app info, three dots at the top, “Allow restricted settings”, then try again.</string>
+    <string name="copia_avvia">Start now</string>
+    <string name="copia_in_corso">Backup running: %1$d of %2$d files. Keep the app open.</string>
+    <string name="copia_cerco">Looking for new files…</string>
+    <string name="copia_esito">%1$d files copied (%2$s), %3$d failed.</string>
+    <string name="copia_fermato">Stopped: next time it resumes.</string>
 </resources>

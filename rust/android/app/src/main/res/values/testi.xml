@@ -216,4 +216,26 @@
     <string name="cache_senza_tasto">Questo telefono non fa vedere il tasto «Svuota cache» alle altre app: usa «Svuota la cache di tutte le app», oppure Apri accanto all\'app e toccalo tu.</string>
     <string name="cache_scegli_grandi">Scegli quelle sopra 100 MB</string>
     <string name="cache_scegli_ultime">Come l\'ultima volta</string>
+    <string name="copia_tel">Backup di questo telefono</string>
+    <string name="copia_tel_sotto">Foto, documenti, contatti e altro in una cartella del PC</string>
+    <string name="copia_no_cartella">Sul PC scegli prima la cartella: Organizer, sezione Remoto, «Backup del telefono».</string>
+    <string name="copia_scelte_pc">Cosa salvare si sceglie sul PC.</string>
+    <string name="copia_foto">Foto e video</string>
+    <string name="copia_documenti">Documenti e Download</string>
+    <string name="copia_musica">Musica e registrazioni</string>
+    <string name="copia_altre">Cartelle scelte sul telefono</string>
+    <string name="copia_contatti">Contatti</string>
+    <string name="copia_agenda">Agenda</string>
+    <string name="copia_sms">SMS</string>
+    <string name="copia_chiamate">Registro chiamate</string>
+    <string name="copia_app">App installate</string>
+    <string name="copia_impostazioni">Impostazioni</string>
+    <string name="copia_consenti">Consenti</string>
+    <string name="copia_scegli">Scegli le cartelle</string>
+    <string name="copia_negato">Permesso non dato. Se Android dice «impostazione con limitazioni»: informazioni di Organizer, tre puntini in alto, «Consenti impostazioni con limitazioni», poi riprova.</string>
+    <string name="copia_avvia">Avvia ora</string>
+    <string name="copia_in_corso">Backup in corso: %1$d di %2$d file. Lascia aperta l\'app.</string>
+    <string name="copia_cerco">Cerco i file nuovi…</string>
+    <string name="copia_esito">Copiati %1$d file (%2$s), %3$d non riusciti.</string>
+    <string name="copia_fermato">Fermato: la prossima volta riprende.</string>
 </resources>

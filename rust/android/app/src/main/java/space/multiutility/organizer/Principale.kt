@@ -109,6 +109,7 @@ class Principale : ComponentActivity() {
             "lingua" to java.util.Locale.getDefault().language,
         )
         Aspetti.carica(this)
+        BackupAutomatico.prenota(this)
         setContent { Tema { App() } }
     }
 }
@@ -143,6 +144,7 @@ private sealed interface Schermo {
     data class Disco(val dove: Dove, val id: Int, val nodo: Int) : Schermo
     data class Doppi(val dove: Dove, val id: Int) : Schermo
     data object Cache : Schermo
+    data class CopiaTelefono(val pc: SuPc) : Schermo
     data class Scegli(val scopo: Scopo, val cartella: File) : Schermo
 }
 
@@ -197,6 +199,7 @@ private fun App() {
         Permesso()
         return
     }
+    AscoltaOrdiniDelPc()
     val pila = remember { Pila() }
     BackHandler(enabled = pila.schermi.size > 1) { pila.indietro() }
     when (val s = pila.cima) {
@@ -209,6 +212,7 @@ private fun App() {
         is Schermo.Doppi -> Doppi(pila, s)
         is Schermo.Scegli -> Scegli(pila, s)
         Schermo.Cache -> CacheDelleApp(pila)
+        is Schermo.CopiaTelefono -> PaginaBackupTelefono(s.pc) { pila.indietro() }
         is Schermo.Pc -> PcCasa(pila, s.pc)
         is Schermo.Salute -> Salute(pila, s)
         is Schermo.Monitor -> Monitor(pila, s.pc)
@@ -994,6 +998,8 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
                 Riga(stringResource(R.string.backup), stringResource(R.string.backup_sotto), { pila.vai(Schermo.Backup(pc)) })
                 HorizontalDivider()
                 Riga(stringResource(R.string.export_titolo), stringResource(R.string.export_sotto), { pila.vai(Schermo.Esporta(pc)) })
+                HorizontalDivider()
+                Riga(stringResource(R.string.copia_tel), stringResource(R.string.copia_tel_sotto), { pila.vai(Schermo.CopiaTelefono(pc)) })
                 HorizontalDivider()
             }
         }
