@@ -99,6 +99,8 @@ data class EsitoCache(
     val davanti: String?,
     /** questo telefono non fa vedere «Svuota cache» ai servizi di accessibilita' */
     val senzaTasto: Boolean,
+    /** i pacchetti sistemati (svuotati o gia' vuoti): non serve piu' averli scelti */
+    val sistemati: Set<String>,
 )
 
 /**
@@ -162,6 +164,7 @@ class PulisciCache : AccessibilityService() {
             val svuotate = mutableListOf<String>()
             val vuote = mutableListOf<String>()
             val nonRiuscite = mutableListOf<String>()
+            val sistemati = mutableSetOf<String>()
             var uscito = false
             var maiViste = 0
             var senzaTasto = 0
@@ -171,6 +174,7 @@ class PulisciCache : AccessibilityService() {
                     val prima = misura(a.pacchetto)
                     if (prima != null && prima.cache <= NIENTE) {
                         vuote.add(a.nome)
+                        sistemati.add(a.pacchetto)
                         continue
                     }
                     val com = una(a, prima, pagine, parole)
@@ -180,6 +184,7 @@ class PulisciCache : AccessibilityService() {
                         Uno.NonRiuscita, Uno.MaiVista, Uno.SenzaTasto -> nonRiuscite.add(a.nome)
                         Uno.Uscito -> Unit
                     }
+                    if (com == Uno.Svuotata || com == Uno.Vuota) sistemati.add(a.pacchetto)
                     maiViste = if (com == Uno.MaiVista) maiViste + 1 else 0
                     senzaTasto = if (com == Uno.SenzaTasto) senzaTasto + 1 else 0
                     // l'utente e' andato altrove (anche subito dopo il tocco), o la pagina di questo
@@ -197,7 +202,7 @@ class PulisciCache : AccessibilityService() {
             } finally {
                 avanti = null
                 val fatte = svuotate.size + vuote.size + nonRiuscite.size
-                esito = EsitoCache(svuotate, vuote, nonRiuscite, (fatte < app.size), davanti, (senzaTasto > 0))
+                esito = EsitoCache(svuotate, vuote, nonRiuscite, (fatte < app.size), davanti, (senzaTasto > 0), sistemati)
             }
             // chi e' andato a fare altro non va riportato qui
             if (!uscito) torna()

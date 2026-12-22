@@ -1707,6 +1707,10 @@ private fun CacheDelleApp(pila: Pila) {
     LaunchedEffect(giro) {
         scope.nucleo({ errore = it; if (app == null) app = emptyList() }) { app = CacheApp.elenco(ctx.applicationContext) }
     }
+    // finito un giro: restano scelte solo quelle non riuscite, pronte per riprovare
+    LaunchedEffect(PulisciCache.esito) {
+        PulisciCache.esito?.let { scelte.removeAll(it.sistemati) }
+    }
     val nonCe = stringResource(R.string.cache_tutte_no)
     fun apri(i: Intent) {
         runCatching { ctx.startActivity(i) }.onFailure { errore = it.message ?: it.toString() }
