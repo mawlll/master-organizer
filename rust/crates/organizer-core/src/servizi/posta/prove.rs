@@ -538,11 +538,14 @@ fn nomi_lunghi_e_porta_nuova() {
     let (a, dove) = collegata(&p);
     let e = copia_di(&a);
     assert_eq!((e.nuovi, e.allegati, e.errori), (1, 1, 0), "{e:?}");
+    // il tetto di 259 e' di Windows. Oltre 184 caratteri di sola cartella valgono le misure minime
+    // dei nomi (40 il messaggio, 24 l'allegato): il file si scrive lo stesso, ma il percorso e' piu' lungo
+    let tetto = 259.max(lungo(&dove) + 97 + 75);
     let mut pila = vec![dove.clone()];
     while let Some(d) = pila.pop() {
         for v in fs::read_dir(&d).unwrap().flatten() {
             assert!(v.file_name().to_string_lossy().len() <= 220, "{:?}", v.file_name());
-            assert!(lungo(&v.path()) <= 259 || lungo(&dove) > 110, "{}", lungo(&v.path()));
+            assert!(lungo(&v.path()) <= tetto, "{} con base {}", lungo(&v.path()), lungo(&dove));
             if v.path().is_dir() {
                 pila.push(v.path());
             }
@@ -934,7 +937,9 @@ fn server_e_indirizzi() {
     assert!(e.contains("Collega Outlook"), "{e}");
     assert_eq!(nome_leggibile(b"Posta &- altro &ZeVnLIqe-"), "Posta & altro 日本語");
     assert_eq!(nome_leggibile(b"&rotto"), "&rotto");
-    assert!(dentro("INBOX/a").is_some() && dentro("../a").is_none() && dentro("C:/a").is_none() && dentro("/a").is_none());
+    assert!(dentro("INBOX/a").is_some() && dentro("../a").is_none() && dentro("/a").is_none());
+    // fuori da Windows «C:» e' un nome di cartella come un altro, e resta dentro la copia
+    assert_eq!(dentro("C:/a").is_none(), cfg!(windows));
 }
 
 /// Un server ostile: misure assurde, parentesi senza fine, risposte a caso. Errore pulito, mai un crollo.
