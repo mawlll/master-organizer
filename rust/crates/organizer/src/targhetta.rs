@@ -64,6 +64,8 @@ pub struct Targhetta {
     pub passante: bool,
     /// sempre in primo piano
     pub sopra: bool,
+    /// posizione bloccata: non si trascina
+    pub bloccato: bool,
 }
 
 impl Default for Targhetta {
@@ -89,6 +91,7 @@ impl Default for Targhetta {
             opacita: 80,
             passante: false,
             sopra: true,
+            bloccato: false,
         }
     }
 }
@@ -169,6 +172,7 @@ impl Targhetta {
             opacita: numero("opacita", d.opacita, 0, 100),
             passante: si("passante", d.passante),
             sopra: si("sopra", d.sopra),
+            bloccato: si("bloccato", d.bloccato),
         }
     }
 
@@ -179,6 +183,7 @@ impl Targhetta {
             "righe": self.righe, "corpo": self.corpo, "fondo": self.fondo, "testo": self.testo,
             "etichette": self.etichette, "opacita": self.opacita, "passante": self.passante,
             "sopra": self.sopra, "giu": self.giu, "su": self.su, "temperature": self.temperature,
+            "bloccato": self.bloccato,
         })
     }
 

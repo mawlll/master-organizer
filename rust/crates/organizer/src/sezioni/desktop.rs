@@ -255,6 +255,7 @@ impl Desktop {
             ui.add(egui::Slider::new(&mut w.opacita, 0..=100).suffix("%")).labelled_by(detto.id);
         });
         ui.checkbox(&mut w.sopra, t("Widget sempre in primo piano"));
+        ui.checkbox(&mut w.bloccato, t("Posizione bloccata (non si trascina)"));
         ui.checkbox(&mut w.passante, t("Non cliccabile: i clic passano a quello che sta sotto (si toglie da qui)"));
         if ui.button(t("Colori di partenza")).clicked() {
             let d = Targhetta::default();

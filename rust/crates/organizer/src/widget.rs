@@ -417,6 +417,22 @@ impl eframe::App for Widget {
 }
 
 /// Il widget piccolo: le voci scelte su uno sfondo del colore e dell'opacita' voluti.
+/// Quanto vicino a un bordo basta per attaccarcisi.
+const CALAMITA: f32 = 20.0;
+/// Lo spazio della barra delle applicazioni, in basso.
+const BARRA: f32 = 48.0;
+
+/// Lasciato vicino a un bordo dello schermo principale, il widget ci si attacca: ai lati, in alto,
+/// in fondo o appena sopra la barra delle applicazioni. Fuori da quello schermo resta dov'e'.
+fn aggancia([x, y]: [f32; 2], [larga, alta]: [f32; 2], schermo: egui::Vec2) -> [f32; 2] {
+    let dentro = |v: f32, lato: f32| (-CALAMITA..lato).contains(&v);
+    if !dentro(x, schermo.x) || !dentro(y, schermo.y) {
+        return [x, y];
+    }
+    let vicino = |v: f32, bordi: &[f32]| bordi.iter().copied().find(|b| (v - b).abs() <= CALAMITA).unwrap_or(v);
+    [vicino(x, &[0.0, schermo.x - larga]), vicino(y, &[0.0, schermo.y - alta - BARRA, schermo.y - alta])]
+}
+
 pub struct Piccolo {
     aspetto: Targhetta,
     letture: Campionatore,
@@ -434,6 +450,8 @@ pub struct Piccolo {
     /// senza un posto salvato: fino a quando la si rimette in basso a destra
     a_posto: Option<Instant>,
     salvato: Option<[f32; 2]>,
+    /// dov'era al giro di prima: si aggancia solo quando ha smesso di muoversi
+    fermo: Option<[f32; 2]>,
     /// quanto sono alti, piu' o meno, i widget che lo precedono: il primo posto e' sopra di loro
     sotto: Vec<f32>,
     riletto: Instant,
@@ -460,6 +478,7 @@ impl Piccolo {
             attiva: false,
             a_posto: posto(id).is_none().then(|| Instant::now() + Duration::from_secs(2)),
             salvato: posto(id),
+            fermo: None,
             sotto: Targhetta::tutte().iter().filter(|t| t.id < id).map(Targhetta::alta).collect(),
             riletto: Instant::now(),
             _mio: mio,
@@ -494,11 +513,30 @@ impl Piccolo {
             return;
         }
         let qui = ctx.input(|i| i.viewport().outer_rect).map(|r| [r.min.x.round(), r.min.y.round()]);
-        if qui.is_some() && qui != self.salvato && !ctx.input(|i| i.pointer.any_down()) {
-            self.salvato = qui;
-            if let Some(q) = qui {
+        let era = std::mem::replace(&mut self.fermo, qui);
+        if qui.is_some() && qui != self.salvato && qui == era && !ctx.input(|i| i.pointer.any_down()) {
+            let schermo = ctx.input(|i| i.viewport().monitor_size);
+            let agganciato = qui.zip(schermo).map(|(q, s)| aggancia(q, self.misura, s));
+            if let Some(q) = agganciato.or(qui) {
+                if Some(q) != qui {
+                    ctx.send_viewport_cmd(ViewportCommand::OuterPosition(egui::pos2(q[0], q[1])));
+                }
+                self.salvato = Some(q);
                 let _ = fs::write(suo(Some(id), "posto"), json!(q).to_string());
             }
+        }
+    }
+
+    /// «Blocca la posizione» dal menu del widget.
+    fn blocca_posizione(&mut self, si: bool) {
+        self.aspetto.bloccato = si;
+        let esito = Targhetta::leggi().and_then(|prima| {
+            let mut mio = prima.clone();
+            mio.iter_mut().filter(|t| t.id == self.aspetto.id).for_each(|t| t.bloccato = si);
+            Targhetta::unisci(&prima, &mio)
+        });
+        if let Err(e) = esito {
+            eprintln!("Master Organizer widget: {e}");
         }
     }
 
@@ -543,7 +581,7 @@ impl Piccolo {
         let velo = (u16::from(if self.menu { 95 } else { self.aspetto.opacita }) * 255 / 100) as u8;
         ui.painter().rect_filled(tutto, 8.0, Color32::from_rgba_unmultiplied(r, g, b, velo));
         let presa = ui.interact(tutto, ui.scope_id().with("trascina"), Sense::click_and_drag());
-        if presa.drag_started_by(egui::PointerButton::Primary) {
+        if presa.drag_started_by(egui::PointerButton::Primary) && !self.aspetto.bloccato {
             ctx.send_viewport_cmd(ViewportCommand::StartDrag);
         }
         let con_tastiera = ctx.input(|i| i.viewport().focused);
@@ -563,6 +601,7 @@ impl Piccolo {
         let dove = egui::Rect::from_min_size(tutto.min + vec2(10.0, 6.0), vec2(4000.0, 2000.0));
         let di_rete = self.aspetto.voci_di_rete(reti.len());
         let (mut impostazioni, mut nascondi) = (false, false);
+        let mut blocca = false;
         let dentro = ui.scope_builder(egui::UiBuilder::new().max_rect(dove), |ui| {
             ui.vertical(|ui| {
                 self.aspetto.disegna(ui, &voci, di_rete);
@@ -570,6 +609,8 @@ impl Piccolo {
                     ui.add_space(4.0);
                     let voce = |testo: String| egui::Button::new(RichText::new(testo).color(Color32::WHITE)).frame(false);
                     impostazioni = ui.add(voce(t("Impostazioni del widget"))).clicked();
+                    let scritta = if self.aspetto.bloccato { t("Sblocca la posizione") } else { t("Blocca la posizione") };
+                    blocca = ui.add(voce(scritta)).clicked();
                     nascondi = ui.add(voce(t("Nascondi il widget"))).clicked();
                 }
             });
@@ -580,6 +621,10 @@ impl Piccolo {
         let x = ui.put(croce, egui::Button::new(RichText::new("\u{00d7}").color(colore)).frame(false));
         let nome = t("Chiudi il widget");
         x.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &nome));
+        if blocca {
+            self.blocca_posizione(!self.aspetto.bloccato);
+            self.metti_menu(&ctx, false);
+        }
         if x.on_hover_text(nome.clone()).clicked() || nascondi {
             segna_voluto(Some(self.aspetto.id), false);
             ctx.send_viewport_cmd(ViewportCommand::Close);
@@ -599,6 +644,7 @@ impl Piccolo {
     fn adatta(&mut self, ctx: &egui::Context, misura: [f32; 2]) {
         let [larga, alta] = misura;
         let cambiata = (larga - self.misura[0]).abs() > 1.0 || (alta - self.misura[1]).abs() > 1.0;
+        let larga_prima = self.misura[0];
         if cambiata {
             self.misura = misura;
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(vec2(larga, alta)));
@@ -613,9 +659,11 @@ impl Piccolo {
         } else if cambiata
             && let Some(q) = qui
             && (0.0..schermo.x).contains(&q.min.x)
-            && (q.min.x + larga > schermo.x || q.min.y + alta > schermo.y)
+            && let attaccato_a_destra = (q.min.x + larga_prima - schermo.x).abs() <= 1.0
+            && (attaccato_a_destra || q.min.x + larga > schermo.x || q.min.y + alta > schermo.y)
         {
-            let dove = egui::pos2(q.min.x.min(schermo.x - larga), q.min.y.min(schermo.y - alta));
+            let x = if attaccato_a_destra { schermo.x - larga } else { q.min.x.min(schermo.x - larga) };
+            let dove = egui::pos2(x, q.min.y.min(schermo.y - alta));
             ctx.send_viewport_cmd(ViewportCommand::OuterPosition(dove));
         }
     }
@@ -634,6 +682,17 @@ impl eframe::App for Piccolo {
 #[cfg(test)]
 mod prove {
     use super::*;
+
+    #[test]
+    fn vicino_a_un_bordo_si_attacca() {
+        let schermo = vec2(1000.0, 800.0);
+        let m = [200.0, 50.0];
+        assert_eq!(aggancia([12.0, 9.0], m, schermo), [0.0, 0.0]);
+        assert_eq!(aggancia([790.0, 690.0], m, schermo), [800.0, 702.0], "a destra, sopra la barra");
+        assert_eq!(aggancia([400.0, 745.0], m, schermo), [400.0, 750.0], "in fondo");
+        assert_eq!(aggancia([400.0, 300.0], m, schermo), [400.0, 300.0]);
+        assert_eq!(aggancia([1500.0, 5.0], m, schermo), [1500.0, 5.0], "su un altro schermo resta");
+    }
 
     /// Un fotogramma col mouse sul widget: il tasto destro `giu` (premuto, lasciato o fermo).
     fn giro(ctx: &egui::Context, w: &mut Piccolo, attiva: bool, giu: Option<bool>) {
