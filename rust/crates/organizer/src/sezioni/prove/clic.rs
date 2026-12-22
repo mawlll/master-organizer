@@ -9,6 +9,9 @@ use organizer_core::prova::Prova;
 use super::*;
 use crate::banco::{self, aspetta, premi};
 
+/// F6 tenuto premuto dal collaudo dei tasti rapidi.
+static PREMUTO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 /// Mani finte: segnano quello che fanno; da registrare c'e' il tasto 65 premuto e lasciato, poi F8.
 struct Finte {
     fatto: Arc<Mutex<Vec<Passo>>>,
@@ -25,6 +28,9 @@ impl Mani for Finte {
     }
     fn tasti(&mut self) -> Result<Vec<u16>, String> {
         Ok(if self.giro == 1 { vec![65] } else { vec![] })
+    }
+    fn funzione(&mut self, n: u8) -> bool {
+        n == 6 && PREMUTO.load(std::sync::atomic::Ordering::SeqCst)
     }
     fn premuto_ferma(&mut self) -> bool {
         self.giro > 3
@@ -132,6 +138,49 @@ fn una_macro_non_salvata_resta_e_la_scelta_non_salta() {
     let mut f = Finestra::new(egui::Context::default(), crate::tema::Tema::Scuro);
     s.mostrata(&mut f);
     assert_eq!(Archivio::leggi().unwrap().macro_.len(), 3);
+}
+
+#[test]
+fn f6_avvia_l_autoclick_una_volta_sola() {
+    let p = Prova::nuova();
+    let fatto = innesta(&p);
+    let mut h = banco::apri("Clic");
+    {
+        let s = banco::sezione::<Clic>(&mut h);
+        (s.archivio.rapidi, s.archivio.autoclick.ogni, s.archivio.autoclick.quanti) = (true, 10, 1);
+    }
+    h.step();
+    assert!(fatto.lock().unwrap().is_empty());
+    PREMUTO.store(true, std::sync::atomic::Ordering::SeqCst);
+    for _ in 0..3 {
+        h.step();
+        aspetta(&mut h);
+    }
+    PREMUTO.store(false, std::sync::atomic::Ordering::SeqCst);
+    assert_eq!(fatto.lock().unwrap().len(), 2, "tenuto premuto parte una volta sola");
+}
+
+#[test]
+fn si_esporta_e_si_importa_chiedendo() {
+    let p = Prova::nuova();
+    innesta(&p);
+    let file = p.d.join("una.json");
+    let passi = vec![Passo::Tasto(65, true), Passo::Tasto(65, false)];
+    Archivio { macro_: vec![Macro { nome: "Una".into(), sistema: clic::questo_sistema().into(), passi }], ..Archivio::default() }.salva().unwrap();
+    p.innesta("finestra.salva_file", Some(file.clone()));
+    p.innesta("finestra.apri_file", Some(file.clone()));
+    let mut h = banco::apri("Clic");
+    banco::sezione::<Clic>(&mut h).faccia = Faccia::Macro;
+    h.step();
+    premi(&mut h, &t("Esporta"));
+    aspetta(&mut h);
+    premi(&mut h, &t("Importa"));
+    aspetta(&mut h);
+    assert_eq!(Archivio::leggi().unwrap().macro_.len(), 1, "senza il sì non si importa");
+    premi(&mut h, &t("Sì"));
+    aspetta(&mut h);
+    let nomi: Vec<String> = Archivio::leggi().unwrap().macro_.into_iter().map(|m| m.nome).collect();
+    assert_eq!(nomi, ["Una", "Una (2)"]);
 }
 
 #[test]

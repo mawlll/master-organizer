@@ -57,7 +57,30 @@ mod sistema {
     use std::os::windows::io::AsRawHandle;
 
     use windows_sys::Win32::System::IO::DeviceIoControl;
-    use windows_sys::Win32::System::Ioctl::IOCTL_STORAGE_QUERY_PROPERTY;
+    use windows_sys::Win32::System::Ioctl::{IOCTL_STORAGE_GET_DEVICE_NUMBER, IOCTL_STORAGE_QUERY_PROPERTY};
+
+    /// Il numero del disco fisico su cui sta quella lettera.
+    pub fn disco_di(lettera: char) -> Option<u32> {
+        // accesso 0: si chiede solo dove sta, senza leggere niente e senza permessi
+        let volume = OpenOptions::new().access_mode(0).share_mode(7).open(format!(r"\\.\{lettera}:")).ok()?;
+        let mut uscita = [0u32; 3];
+        let mut scritti = 0u32;
+        // SAFETY: handle valido per tutta la chiamata; `uscita` e' lunga quanto si dichiara (tre numeri)
+        // e `scritti` e' scrivibile; chiamata sincrona.
+        let ok = unsafe {
+            DeviceIoControl(
+                volume.as_raw_handle(),
+                IOCTL_STORAGE_GET_DEVICE_NUMBER,
+                std::ptr::null(),
+                0,
+                uscita.as_mut_ptr().cast(),
+                size_of_val(&uscita) as u32,
+                &mut scritti,
+                std::ptr::null_mut(),
+            )
+        };
+        (ok != 0).then_some(uscita[1])
+    }
 
     pub fn apri(numero: u32) -> Option<File> {
         // accesso 0: niente lettura ne' scrittura, non servono permessi
@@ -152,6 +175,16 @@ pub fn leggi(_n: u32) -> Option<Fisico> {
 }
 
 /// Tutti i dischi fisici che rispondono.
+/// (lettera, numero del disco fisico) di ogni volume che lo dice.
+pub fn lettere() -> Vec<(char, u32)> {
+    // SAFETY: nessun argomento
+    let maschera = unsafe { windows_sys::Win32::Storage::FileSystem::GetLogicalDrives() };
+    (0..26u8).filter(|i| maschera & (1 << i) != 0).filter_map(|i| {
+        let l = char::from(b'A' + i);
+        Some((l, sistema::disco_di(l)?))
+    }).collect()
+}
+
 pub fn dischi() -> Vec<Fisico> {
     (0..32).filter_map(leggi).collect()
 }

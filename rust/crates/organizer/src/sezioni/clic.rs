@@ -38,6 +38,10 @@ pub struct Clic {
     pub percorso: bool,
     pub volte: u32,
     pub velocita: u32,
+    /// per i tasti rapidi: le mani aperte, com'erano F6 e F7, e se non si possono aprire
+    mani: Option<Box<dyn Mani>>,
+    giu: [bool; 2],
+    senza_mani: bool,
     /// i nomi dei tasti gia' cercati
     nomi: BTreeMap<u16, String>,
 }
@@ -55,6 +59,9 @@ impl Default for Clic {
             volte: 1,
             velocita: 100,
             nomi: BTreeMap::new(),
+            mani: None,
+            giu: [false; 2],
+            senza_mani: false,
         };
         if !cfg!(test) || organizer_core::ambiente::variabile_piena("ORGANIZER_DATI").is_some() {
             s.rileggi();
@@ -72,9 +79,9 @@ fn nome_bottone(n: u8) -> String {
 }
 
 /// Le mani, dopo il conto alla rovescia; `None` se nel frattempo si e' fermato.
-fn pronte(ferma: &Ferma, avanza: &Avanza) -> Result<Option<Box<dyn Mani>>, Errore> {
+fn pronte(secondi: u32, ferma: &Ferma, avanza: &Avanza) -> Result<Option<Box<dyn Mani>>, Errore> {
     let mut mani = clic::apri().map_err(Errore::valore)?;
-    let si = clic::conto(mani.as_mut(), ATTESA, ferma, &|s| avanza.testo(tf("Si comincia tra {0}... ({1} ferma)", &[&s, &TASTO_FERMA])));
+    let si = clic::conto(mani.as_mut(), secondi, ferma, &|s| avanza.testo(tf("Si comincia tra {0}... ({1} ferma)", &[&s, &TASTO_FERMA])));
     Ok(si.then_some(mani))
 }
 
@@ -111,14 +118,14 @@ impl Clic {
         }
     }
 
-    pub fn avvia_autoclick(&mut self, f: &mut Finestra) {
+    pub fn avvia_autoclick(&mut self, secondi: u32, f: &mut Finestra) {
         let a = self.archivio.autoclick.clone();
         self.salva(f);
         f.in_fondo::<Clic, u32>(
             &t("Autoclick"),
             true,
             move |ferma, av| {
-                let Some(mut mani) = pronte(ferma, av)? else { return Ok(0) };
+                let Some(mut mani) = pronte(secondi, ferma, av)? else { return Ok(0) };
                 clic::autoclick(mani.as_mut(), &a, ferma, &|n| av.testo(tf("Clic fatti: {0} ({1} ferma)", &[&n, &TASTO_FERMA]))).map_err(Errore::valore)
             },
             |_, n, f| f.stato(tf("Clic fatti: {0}.", &[&n])),
@@ -130,7 +137,7 @@ impl Clic {
             &t("Autoclick"),
             true,
             |ferma, av| {
-                let Some(mut mani) = pronte(ferma, av)? else { return Ok(None) };
+                let Some(mut mani) = pronte(ATTESA, ferma, av)? else { return Ok(None) };
                 mani.posizione().map(Some).map_err(Errore::valore)
             },
             |s, punto, f| {
@@ -155,7 +162,7 @@ impl Clic {
                 &t("Registra una macro"),
                 true,
                 move |ferma, av| {
-                    let Some(mut mani) = pronte(ferma, av)? else { return Ok(Vec::new()) };
+                    let Some(mut mani) = pronte(ATTESA, ferma, av)? else { return Ok(Vec::new()) };
                     av.testo(tf("Sto registrando... ({0} finisce)", &[&TASTO_FERMA]));
                     clic::registra(mani.as_mut(), percorso, ferma, &|n| av.testo(tf("Sto registrando: {0} passi ({1} finisce)", &[&n, &TASTO_FERMA]))).map_err(Errore::valore)
                 },
@@ -176,7 +183,7 @@ impl Clic {
         });
     }
 
-    pub fn esegui(&mut self, f: &mut Finestra) {
+    pub fn esegui(&mut self, secondi: u32, f: &mut Finestra) {
         let Some(m) = self.archivio.macro_.get(self.scelta) else { return };
         if m.sistema != clic::questo_sistema() {
             f.attenzione(&t("Clic e macro"), t("Questa macro è stata registrata su un altro sistema: i tasti non corrispondono."));
@@ -187,7 +194,7 @@ impl Clic {
             &m.nome,
             true,
             move |ferma, av| {
-                let Some(mut mani) = pronte(ferma, av)? else { return Ok(0) };
+                let Some(mut mani) = pronte(secondi, ferma, av)? else { return Ok(0) };
                 clic::esegui(mani.as_mut(), &passi, volte, velocita, ferma, &|n| av.testo(tf("Macro in corso, volta {0} ({1} ferma)", &[&n, &TASTO_FERMA]))).map_err(Errore::valore)
             },
             |_, n, f| f.stato(tf("Esecuzioni complete: {0}.", &[&n])),
@@ -214,6 +221,39 @@ impl Clic {
         f.chiedi::<Clic>(&t("Clic e macro"), tf("Eliminare la macro «{0}»? Non si può recuperare.", &[&nome]), move |s, f| {
             s.archivio.macro_.retain(|m| m.nome != nome);
             s.scelta = 0;
+            s.salva(f);
+        });
+    }
+
+    fn esporta(&mut self, f: &mut Finestra) {
+        let Some(m) = self.archivio.macro_.get(self.scelta) else { return };
+        let nome: String = m.nome.chars().map(|c| if c.is_alphanumeric() || " -_".contains(c) { c } else { '_' }).collect();
+        let Some(dove) = crate::tabella::salva_file(&format!("{nome}.json"), "JSON", "json") else { return };
+        match std::fs::write(&dove, m.a_testo()) {
+            Ok(()) => f.stato(tf("Salvato: {0}", &[&dove.display()])),
+            Err(e) => f.mostra_errore(&t("Clic e macro"), e),
+        }
+    }
+
+    fn importa(&mut self, f: &mut Finestra) {
+        let Some(da) = crate::tabella::apri_file("JSON", &["json"]) else { return };
+        let letta = std::fs::metadata(&da)
+            .ok()
+            .filter(|m| m.len() <= clic::MASSIMO_FILE)
+            .and_then(|_| std::fs::read_to_string(&da).ok())
+            .and_then(|testo| Macro::da_testo(&testo));
+        let Some(macro_) = letta else {
+            f.attenzione(&t("Clic e macro"), t("Questo file non è una macro."));
+            return;
+        };
+        let domanda = tf(
+            "Una macro preme tasti e clicca al posto tuo: importa solo quelle di cui ti fidi, e guarda i passi prima di eseguirla. Importare «{0}» ({1} passi)?",
+            &[&macro_.nome, &macro_.passi.len()],
+        );
+        f.chiedi::<Clic>(&t("Clic e macro"), domanda, move |s, f| {
+            let nome = s.archivio.nome_libero(&macro_.nome);
+            s.archivio.macro_.push(Macro { nome, ..macro_ });
+            s.scelta = s.archivio.macro_.len() - 1;
             s.salva(f);
         });
     }
@@ -271,20 +311,22 @@ impl Clic {
         }
         self.da_salvare |= *a != prima;
         match scelto {
-            Some(1) => self.avvia_autoclick(f),
+            Some(1) => self.avvia_autoclick(ATTESA, f),
             Some(0) => self.prendi_punto(f),
             _ => {}
         }
     }
 
     fn faccia_macro(&mut self, ui: &mut Ui, p: &Palette, f: &mut Finestra) {
-        let voci = [segna("Elimina"), segna("Rinomina"), segna("Registra una macro"), segna("Esegui tra 3 secondi")];
+        let voci = [segna("Elimina"), segna("Rinomina"), segna("Registra una macro"), segna("Esegui tra 3 secondi"), segna("Importa"), segna("Esporta")];
         let scelto = Tabella::<()>::pulsanti(ui, p, &voci, !f.occupato());
         let c_e = self.scelta < self.archivio.macro_.len();
         match scelto {
+            Some(4) => self.importa(f),
             Some(2) => self.registra(f),
             Some(_) if !c_e => f.stato(t("Prima registra una macro.")),
-            Some(3) => self.esegui(f),
+            Some(5) => self.esporta(f),
+            Some(3) => self.esegui(ATTESA, f),
             Some(1) => self.rinomina(f),
             Some(0) => self.togli(f),
             _ => {}
@@ -363,6 +405,38 @@ impl Scheda for Clic {
         "Clic"
     }
 
+    /// I tasti rapidi: si guardano solo se accesi, e scatta chi e' appena stato premuto.
+    fn tic(&mut self, f: &mut Finestra) {
+        if !self.archivio.rapidi || self.guasto.is_some() || self.senza_mani {
+            self.mani = None;
+            return;
+        }
+        if self.mani.is_none() {
+            match clic::apri() {
+                Ok(m) => self.mani = Some(m),
+                Err(e) => {
+                    self.senza_mani = true;
+                    f.attenzione(&t("Clic e macro"), e);
+                    return;
+                }
+            }
+        }
+        f.ctx().request_repaint_after(std::time::Duration::from_millis(60));
+        let Some(m) = self.mani.as_mut() else { return };
+        let adesso = [m.funzione(clic::RAPIDO_AUTOCLICK), m.funzione(clic::RAPIDO_MACRO)];
+        let premuti = [adesso[0] && !self.giu[0], adesso[1] && !self.giu[1]];
+        self.giu = adesso;
+        if f.occupato() || f.dialogo().is_some() {
+            return;
+        }
+        // chi preme il tasto e' gia' sulla finestra giusta: niente conto alla rovescia
+        if premuti[0] {
+            self.avvia_autoclick(0, f);
+        } else if premuti[1] {
+            self.esegui(0, f);
+        }
+    }
+
     fn mostrata(&mut self, f: &mut Finestra) {
         // un cambio non ancora scritto, o che non si e' riusciti a scrivere, non si perde
         if self.archivio != self.visto {
@@ -384,6 +458,14 @@ impl Scheda for Clic {
         });
         if cfg!(windows) && !organizer_core::admin::e_admin() {
             ui.label(RichText::new(t("Windows non lascia cliccare né scrivere nelle finestre aperte come amministratore, se Master Organizer non lo è.")).color(p.muto));
+        }
+        let rapidi = t("F6 avvia l'autoclick e F7 la macro scelta, anche da un'altra finestra, finché il programma è aperto");
+        if ui.checkbox(&mut self.archivio.rapidi, rapidi).changed() {
+            self.senza_mani = false;
+            self.da_salvare = true;
+        }
+        if cfg!(target_os = "macos") && self.archivio.rapidi {
+            ui.label(RichText::new(t("Sul Mac premi Fn insieme al tasto.")).color(p.muto));
         }
         ui.add_space(6.0);
         match self.faccia {

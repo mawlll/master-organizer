@@ -98,11 +98,6 @@ fn calore(gradi: f64, caldo: f64, troppo: f64) -> f64 {
     if gradi >= troppo { 100.0 } else if gradi >= caldo { 80.0 } else { 0.0 }
 }
 
-/// Il modello di un disco abbastanza corto per il widget («WDC WD60EFAX-68JH4N1» diventa «WDC WD60EFAX»).
-fn nome_corto(nome: &str) -> String {
-    nome.split('-').next().unwrap_or(nome).chars().take(16).collect::<String>().trim().to_string()
-}
-
 /// Il nome di un volume come si legge («C:\» diventa «C:»).
 pub fn nome_volume(nome: &str) -> &str {
     nome.trim_end_matches('\\')
@@ -288,7 +283,11 @@ impl Targhetta {
             if !self.gpu {
                 v.extend(l.gpu.iter().filter_map(|x| x.gradi).map(|g| chip("GPU", g)));
             }
-            v.extend(l.dischi.iter().map(|d| (nome_corto(&d.nome), format!("{}°", d.gradi), Some(calore(d.gradi as f64, 50.0, 60.0)))));
+            for (i, d) in l.dischi.iter().enumerate() {
+                // le lettere, non il modello; un disco senza si conta
+                let nome = if d.dove.is_empty() { format!("{} {}", organizer_core::t("Disco"), i + 1) } else { d.dove.clone() };
+                v.push((nome, format!("{}°", d.gradi), Some(calore(d.gradi as f64, 50.0, 60.0))));
+            }
         }
         v
     }
@@ -381,16 +380,16 @@ mod prove {
         let l = Lettura {
             cpu_gradi: Some(40.0),
             gpu: vec![gpu],
-            dischi: vec![Caldo { nome: "WDC WD60EFAX-68JH4N1".into(), gradi: 52 }],
+            dischi: vec![Caldo { nome: "modello".into(), dove: "C: D:".into(), gradi: 52 }, Caldo { gradi: 30, ..Default::default() }],
             ..Lettura::default()
         };
         let mut t = Targhetta { rete: false, ..Targhetta::default() };
         let v = |t: &Targhetta| t.voci(Some(&l), Passaggio::default(), &[]);
         let atteso = |nome: &str, valore: &str, colore: f64| (nome.to_string(), valore.to_string(), Some(colore));
-        assert_eq!(v(&t), [atteso("CPU", "40°", 0.0), atteso("GPU", "86°", 100.0), atteso("WDC WD60EFAX", "52°", 80.0)]);
+        assert_eq!(v(&t), [atteso("CPU", "40°", 0.0), atteso("GPU", "86°", 100.0), atteso("C: D:", "52°", 80.0), atteso(&format!("{} 2", organizer_core::t("Disco")), "30°", 0.0)]);
         // processore e scheda video gia' in elenco: la loro temperatura sta li'
         (t.cpu, t.gpu) = (true, true);
-        assert_eq!(v(&t).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["CPU", "GPU", "WDC WD60EFAX"]);
+        assert_eq!(v(&t).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["CPU", "GPU", "C: D:", &format!("{} 2", organizer_core::t("Disco"))]);
         (t.cpu, t.gpu, t.temperature) = (false, false, false);
         assert!(v(&t).is_empty());
     }
@@ -403,7 +402,7 @@ mod prove {
             ram_usata: 1,
             ram_totale: 4,
             volumi: vec![volume("C:\\"), volume("D:\\")],
-            dischi: vec![Caldo { nome: "a".into(), gradi: 33 }, Caldo { nome: "b".into(), gradi: 41 }],
+            dischi: vec![Caldo { nome: "a".into(), gradi: 33, ..Default::default() }, Caldo { nome: "b".into(), gradi: 41, ..Default::default() }],
             ..Lettura::default()
         };
         let mut t = Targhetta { cpu: true, ram: true, dischi: true, temperature: false, ..Targhetta::default() };

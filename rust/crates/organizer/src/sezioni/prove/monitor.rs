@@ -16,7 +16,7 @@ fn finta() -> Lettura {
         ram_totale: 16 << 30,
         gpu: vec![Gpu { nome: "Scheda di prova".into(), uso: Some(12.0), gradi: Some(50.0), ..Gpu::default() }],
         volumi: vec![Volume { nome: "C:\\".into(), totale: 100 << 30, libero: 40 << 30, lettura: 1, scrittura: 2 }],
-        dischi: vec![Caldo { nome: "Disco di prova".into(), gradi: 33 }],
+        dischi: vec![Caldo { nome: "Disco di prova".into(), gradi: 33, ..Default::default() }],
         giu: 1000.0,
         su: 10.0,
         acceso: 3600,

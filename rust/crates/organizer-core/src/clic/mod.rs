@@ -19,6 +19,11 @@ pub use mani::Mani;
 
 /// Il tasto che ferma tutto. Sul Mac F8 da solo e' «riproduci/pausa»: li' vale Esc.
 pub const TASTO_FERMA: &str = if cfg!(target_os = "macos") { "Esc" } else { "F8" };
+/// I tasti funzione che avviano senza venire sulla finestra, se lo si accende.
+pub const RAPIDO_AUTOCLICK: u8 = 6;
+pub const RAPIDO_MACRO: u8 = 7;
+/// Il piu' grande file di una macro che si importa.
+pub const MASSIMO_FILE: u64 = 2 * 1024 * 1024;
 /// Ogni quanto si guardano mouse e tastiera registrando.
 const PASSO: Duration = Duration::from_millis(8);
 /// Oltre, la registrazione si ferma da sola.
@@ -79,6 +84,31 @@ pub fn questo_sistema() -> &'static str {
     }
 }
 
+impl Macro {
+    fn a_json(&self) -> Value {
+        json!({ "nome": self.nome, "sistema": self.sistema, "passi": self.passi.iter().map(|p| p.a_json()).collect::<Vec<_>>() })
+    }
+
+    fn da_json(v: &Value) -> Option<Macro> {
+        Some(Macro {
+            nome: v["nome"].as_str()?.chars().filter(|c| !c.is_control()).take(60).collect(),
+            sistema: v["sistema"].as_str()?.chars().take(16).collect(),
+            passi: v["passi"].as_array()?.iter().filter_map(Passo::da_json).take(MASSIMO_PASSI).collect(),
+        })
+    }
+
+    /// Il testo di un file da passare a un altro computer.
+    pub fn a_testo(&self) -> String {
+        self.a_json().to_string()
+    }
+
+    /// La macro di un file; `None` se non lo e' o non fa niente.
+    pub fn da_testo(testo: &str) -> Option<Macro> {
+        let m = Macro::da_json(&serde_json::from_str(testo).ok()?)?;
+        (!m.nome.trim().is_empty() && !m.passi.is_empty()).then_some(m)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Autoclick {
     /// millisecondi fra un clic e l'altro
@@ -105,6 +135,8 @@ impl Default for Autoclick {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Archivio {
     pub autoclick: Autoclick,
+    /// F6 avvia l'autoclick e F7 la macro scelta, da qualunque finestra
+    pub rapidi: bool,
     pub macro_: Vec<Macro>,
 }
 
@@ -133,14 +165,8 @@ impl Archivio {
             punto: (coordinata(0), coordinata(1)),
             quanti: numero("quanti").unwrap_or(0),
         };
-        let macro_ = v["macro"].as_array().into_iter().flatten().filter_map(|m| {
-            Some(Macro {
-                nome: m["nome"].as_str()?.to_string(),
-                sistema: m["sistema"].as_str()?.to_string(),
-                passi: m["passi"].as_array()?.iter().filter_map(Passo::da_json).take(MASSIMO_PASSI).collect(),
-            })
-        });
-        Ok(Archivio { autoclick, macro_: macro_.collect() })
+        let macro_ = v["macro"].as_array().into_iter().flatten().filter_map(Macro::da_json);
+        Ok(Archivio { autoclick, rapidi: v["rapidi"].as_bool().unwrap_or(false), macro_: macro_.collect() })
     }
 
     /// Scrive l'archivio cosi' com'e'.
@@ -166,6 +192,7 @@ impl Archivio {
             }
             let fuso = Archivio {
                 autoclick: if mio.autoclick == prima.autoclick { disco.autoclick } else { mio.autoclick },
+                rapidi: if mio.rapidi == prima.rapidi { disco.rapidi } else { mio.rapidi },
                 macro_: condiviso::fondi(&disco.macro_, &prima.macro_, &mio.macro_, |m| m.nome.clone()),
             };
             fuso.scrivi()?;
@@ -180,10 +207,8 @@ impl Archivio {
                 "ogni": a.ogni, "bottone": a.bottone, "doppio": a.doppio, "fisso": a.fisso,
                 "punto": [a.punto.0, a.punto.1], "quanti": a.quanti,
             },
-            "macro": self.macro_.iter().map(|m| json!({
-                "nome": m.nome, "sistema": m.sistema,
-                "passi": m.passi.iter().map(|p| p.a_json()).collect::<Vec<_>>(),
-            })).collect::<Vec<_>>(),
+            "rapidi": self.rapidi,
+            "macro": self.macro_.iter().map(Macro::a_json).collect::<Vec<_>>(),
         });
         // dentro puo' esserci tutto quello che si e' scritto registrando: lo legge solo chi lo possiede
         condiviso::scrivi(&file(), &v.to_string())?;

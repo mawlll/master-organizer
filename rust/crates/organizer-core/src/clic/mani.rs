@@ -12,6 +12,8 @@ pub trait Mani {
     fn tasti(&mut self) -> Result<Vec<u16>, String>;
     /// F8 e' premuto?
     fn premuto_ferma(&mut self) -> bool;
+    /// Il tasto funzione F`n` e' premuto? (i tasti rapidi: F6 e F7)
+    fn funzione(&mut self, n: u8) -> bool;
     fn muovi(&mut self, x: i32, y: i32) -> Result<(), String>;
     fn bottone(&mut self, quale: u8, giu: bool) -> Result<(), String>;
     fn tasto(&mut self, codice: u16, giu: bool) -> Result<(), String>;
@@ -93,6 +95,10 @@ mod sistema {
 
         fn premuto_ferma(&mut self) -> bool {
             premuto(F8)
+        }
+
+        fn funzione(&mut self, n: u8) -> bool {
+            (1..=12).contains(&n) && premuto(0x6F + u16::from(n))
         }
 
         fn muovi(&mut self, x: i32, y: i32) -> Result<(), String> {
@@ -232,6 +238,16 @@ mod sistema {
             FERMA.iter().any(|c| unsafe { CGEventSourceKeyState(0, *c) })
         }
 
+        fn funzione(&mut self, n: u8) -> bool {
+            let codice = match n {
+                6 => 97,
+                7 => 98,
+                _ => return false,
+            };
+            // SAFETY: nessun puntatore.
+            unsafe { CGEventSourceKeyState(0, codice) }
+        }
+
         fn muovi(&mut self, x: i32, y: i32) -> Result<(), String> {
             // col bottone premuto per il Mac e' un trascinamento, non un movimento
             let (tipo, bottone) = match self.bottoni()? {
@@ -363,6 +379,13 @@ mod sistema {
             self.mappa().is_ok_and(|m| giu(&m, f))
         }
 
+        fn funzione(&mut self, n: u8) -> bool {
+            let simbolo = 0xFFBD + u32::from(n);
+            let dove = self.simboli.iter().position(|s| *s == simbolo).and_then(|i| u8::try_from(i).ok());
+            let Some(codice) = dove.map(|i| self.primo.saturating_add(i)) else { return false };
+            self.mappa().is_ok_and(|m| giu(&m, codice))
+        }
+
         fn muovi(&mut self, x: i32, y: i32) -> Result<(), String> {
             let stringi = |n: i32| n.clamp(0, i32::from(i16::MAX)) as i16;
             self.finto(6, 0, stringi(x), stringi(y))
@@ -424,6 +447,9 @@ mod sistema {
             match *self {}
         }
         fn premuto_ferma(&mut self) -> bool {
+            match *self {}
+        }
+        fn funzione(&mut self, _: u8) -> bool {
             match *self {}
         }
         fn muovi(&mut self, _: i32, _: i32) -> Result<(), String> {

@@ -29,6 +29,8 @@ pub struct Volume {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Caldo {
     pub nome: String,
+    /// dove si vede: le lettere («C: D:») su Windows, il nome del dispositivo su Linux; vuoto se non si sa
+    pub dove: String,
     pub gradi: i64,
 }
 
@@ -153,12 +155,14 @@ impl Sensori {
 
 #[cfg(windows)]
 fn temperature_dischi() -> Vec<Caldo> {
-    crate::smart::ioctl::dischi().into_iter().filter_map(|d| Some(Caldo { gradi: d.gradi?, nome: d.nome })).collect()
+    let lettere = crate::smart::ioctl::lettere();
+    let dove = |n: u32| lettere.iter().filter(|(_, disco)| *disco == n).map(|(l, _)| format!("{l}:")).collect::<Vec<_>>().join(" ");
+    crate::smart::ioctl::dischi().into_iter().filter_map(|d| Some(Caldo { gradi: d.gradi?, dove: dove(d.numero), nome: d.nome })).collect()
 }
 
 /// Linux: i sensori `hwmon` di un certo tipo, con la prima temperatura di ognuno.
 #[cfg(target_os = "linux")]
-fn hwmon(nomi: &[&str]) -> Vec<(String, f32)> {
+fn hwmon(nomi: &[&str]) -> Vec<(String, f32, String)> {
     let Ok(cartella) = std::fs::read_dir("/sys/class/hwmon") else { return Vec::new() };
     cartella
         .flatten()
@@ -166,14 +170,18 @@ fn hwmon(nomi: &[&str]) -> Vec<(String, f32)> {
             let testo = |f: &str| std::fs::read_to_string(d.path().join(f)).ok().map(|s| s.trim().to_string());
             let nome = testo("name").filter(|n| nomi.contains(&n.as_str()))?;
             let gradi = testo("temp1_input")?.parse::<f32>().ok()? / 1000.0;
-            Some((testo("device/model").unwrap_or(nome), gradi))
+            // il dispositivo del disco: sda (drivetemp) o nvme0
+            let blocco = std::fs::read_dir(d.path().join("device/block")).ok().and_then(|mut v| v.next()?.ok()).map(|v| v.file_name());
+            let dispositivo = blocco.or_else(|| std::fs::read_link(d.path().join("device")).ok()?.file_name().map(Into::into));
+            let dove = dispositivo.map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            Some((testo("device/model").unwrap_or(nome), gradi, dove))
         })
         .collect()
 }
 
 #[cfg(target_os = "linux")]
 fn temperature_dischi() -> Vec<Caldo> {
-    hwmon(&["nvme", "drivetemp"]).into_iter().map(|(nome, g)| Caldo { nome, gradi: g as i64 }).collect()
+    hwmon(&["nvme", "drivetemp"]).into_iter().map(|(nome, g, dove)| Caldo { nome, dove, gradi: g as i64 }).collect()
 }
 
 #[cfg(not(any(windows, target_os = "linux")))]

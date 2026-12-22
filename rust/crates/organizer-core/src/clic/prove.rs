@@ -37,6 +37,9 @@ impl Mani for Finte {
     fn tasti(&mut self) -> Result<Vec<u16>, String> {
         Ok(self.ora().0)
     }
+    fn funzione(&mut self, _: u8) -> bool {
+        false
+    }
     fn premuto_ferma(&mut self) -> bool {
         self.ora().3 || self.ferma_dopo.is_some_and(|n| self.fatto.len() >= n)
     }
@@ -174,6 +177,15 @@ fn due_finestre_non_si_cancellano_le_macro() {
     let mut questa = prima.clone();
     questa.macro_[0].passi = vec![Passo::Aspetta(5)];
     assert_eq!(questa.unisci(&prima).unwrap().macro_, [una("Vecchia", 9), una("Vecchia (2)", 5)]);
+}
+
+#[test]
+fn una_macro_va_e_torna_da_un_file() {
+    let m = Macro { nome: "Due".into(), sistema: "linux".into(), passi: vec![Passo::Aspetta(5), Passo::Tasto(38, true)] };
+    assert_eq!(Macro::da_testo(&m.a_testo()), Some(m));
+    for no in ["", "{}", r#"{"nome":"x","sistema":"linux","passi":[]}"#, r#"{"nome":" ","sistema":"linux","passi":[["aspetta",1]]}"#] {
+        assert_eq!(Macro::da_testo(no), None, "{no}");
+    }
 }
 
 #[test]

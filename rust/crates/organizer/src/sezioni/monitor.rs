@@ -203,7 +203,7 @@ pub fn pannello(ui: &mut Ui, p: &Palette, l: &Lettura, storia: &Storia, scelte: 
             }
         }
         for d in &l.dischi {
-            piccolo(ui, p.tenue, format!("{}  {} °C", d.nome, d.gradi));
+            piccolo(ui, p.tenue, format!("{}  {}  {} °C", d.dove, d.nome, d.gradi).trim_start().to_string());
         }
         ui.add_space(aria);
     }
