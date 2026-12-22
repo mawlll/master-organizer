@@ -2176,7 +2176,7 @@ private fun Spotify(pila: Pila, pc: SuPc) {
 /** Le piattaforme del gruppo Export: la chiave e' quella del PC, il nome e' il marchio (non si traduce). */
 private val PIATTAFORME = listOf(
     "spotify" to "Spotify", "jellyfin" to "Jellyfin", "emby" to "Emby", "plex" to "Plex", "trakt" to "Trakt",
-    "tidal" to "Tidal", "youtube" to "YouTube", "deezer" to "Deezer", "ytmusic" to "YouTube Music", "tidalapp" to "Tidal Link",
+    "tidal" to "Tidal", "youtube" to "YouTube", "deezer" to "Deezer", "ytmusic" to "YouTube Music", "tidalapp" to "Tidal Link", "posta" to "E-mail",
 )
 
 /** Le piattaforme dell'Export: quelle collegate sul PC si aprono, le altre sono grigie e non si toccano. */

@@ -79,6 +79,18 @@ pub fn carattere_vietato(c: char) -> bool {
     CARATTERI_VIETATI.contains(c) || u32::from(c) < 32
 }
 
+/// Windows: il file arriva «da fuori» (Mark of the Web), come un file scaricato dal browser.
+pub fn segna_da_fuori(p: &Path) {
+    #[cfg(windows)]
+    {
+        let mut flusso = p.as_os_str().to_owned();
+        flusso.push(":Zone.Identifier");
+        let _ = std::fs::write(std::path::PathBuf::from(flusso), "[ZoneTransfer]\r\nZoneId=3\r\n");
+    }
+    #[cfg(not(windows))]
+    let _ = p;
+}
+
 /// I nomi che Windows riserva ai dispositivi.
 pub const NOMI_RISERVATI: [&str; 22] = [
     "CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2",

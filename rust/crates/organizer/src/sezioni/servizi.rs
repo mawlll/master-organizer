@@ -158,6 +158,29 @@ const ALTRI: [(&Tutorial, &str, usize); 3] = [
     (&tutorial::TIDAL_APP, segna("brani, album, artisti preferiti e playlist, con un codice e senza creare un'app"), 11),
 ];
 
+/// La posta (sezione «Posta»).
+const POSTA: [(&Tutorial, &str, usize); 1] = [(&tutorial::POSTA, segna("tutta la casella in cartelle: messaggi completi, pagine da leggere e allegati"), 12)];
+
+/// Quali servizi mostra una sezione.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Gruppo {
+    #[default]
+    Api,
+    /// i servizi non ufficiali
+    Altri,
+    Posta,
+}
+
+impl Gruppo {
+    fn di(s: Servizio) -> Self {
+        match s {
+            Servizio::Posta => Gruppo::Posta,
+            s if s.non_ufficiale() => Gruppo::Altri,
+            _ => Gruppo::Api,
+        }
+    }
+}
+
 /// I pulsanti sotto gli account collegati; [`NUMERI`] = la loro azione in `esegui`.
 const AZIONI: [&str; 4] = [segna("Imposta app…"), segna("Apri la cartella"), segna("Scollega…"), segna("Copia adesso")];
 const NUMERI: [usize; 4] = [6, 7, 8, 5];
@@ -169,8 +192,8 @@ pub struct ServiziApi {
     /// L'azione chiesta mentre un collegamento era ancora in attesa: parte appena quello si ferma.
     pub in_attesa: Option<usize>,
     pub tutorial: Option<Aperto>,
-    /// la sezione «Altri servizi»: solo i servizi non ufficiali e i loro account
-    pub altri: bool,
+    /// la sezione mostra solo questi servizi e i loro account
+    pub gruppo: Gruppo,
 }
 
 impl ServiziApi {
@@ -188,13 +211,17 @@ impl ServiziApi {
         }
     }
 
-    /// Gli account di questa sezione: ufficiali o non ufficiali.
+    /// Gli account di questa sezione.
     fn miei(&self) -> impl Iterator<Item = &Account> {
-        self.imp.account.iter().filter(|a| a.servizio.non_ufficiale() == self.altri)
+        self.imp.account.iter().filter(|a| Gruppo::di(a.servizio) == self.gruppo)
     }
 
     fn servizi(&self) -> &'static [(&'static Tutorial, &'static str, usize)] {
-        if self.altri { &ALTRI } else { &SERVIZI }
+        match self.gruppo {
+            Gruppo::Api => &SERVIZI,
+            Gruppo::Altri => &ALTRI,
+            Gruppo::Posta => &POSTA,
+        }
     }
 
     /// Tidal non ufficiale: un codice da confermare sul sito di Tidal, come su una TV.
@@ -236,6 +263,31 @@ impl ServiziApi {
                 return;
             }
             f.in_fondo::<ServiziApi, Account>(&t("Collega"), true, move |ferma, _| sv::deezer::collega(&profilo, ferma), ServiziApi::collegato);
+        });
+    }
+
+    /// Una casella di posta: indirizzo, server (proposto dall'indirizzo) e password.
+    pub fn collega_posta(&mut self, f: &mut Finestra) {
+        f.chiedi_testo::<ServiziApi>("E-mail", t("Indirizzo e-mail completo:"), "", |_, posta, f| {
+            let proposto = match sv::posta::server_per(&posta) {
+                Ok(s) => s,
+                Err(e) => return f.mostra_errore("Export", e),
+            };
+            f.chiedi_testo::<ServiziApi>("E-mail", t("Server della posta in arrivo (IMAP). Se non sei sicuro lascia quello proposto:"), &proposto, move |_, server, f| {
+                if let Err(e) = sv::posta::server_valido(&server) {
+                    return f.mostra_errore("Export", e);
+                }
+                let testo = t("Password (con Gmail, Yahoo e iCloud la «password per le app»). Resta su questo computer per le copie dopo:");
+                f.chiedi_segreto::<ServiziApi>("E-mail", testo, move |_, password, f| {
+                    let password = zeroize::Zeroizing::new(password);
+                    f.in_fondo::<ServiziApi, Account>(
+                        &t("Collega"),
+                        true,
+                        move |ferma, _| sv::posta::collega(&posta, &server, &password, ferma),
+                        ServiziApi::collegato,
+                    );
+                });
+            });
         });
     }
 
@@ -292,6 +344,7 @@ impl ServiziApi {
             Servizio::Deezer => &tutorial::DEEZER,
             Servizio::YtMusic => &tutorial::YTMUSIC,
             Servizio::TidalApp => &tutorial::TIDAL_APP,
+            Servizio::Posta => &tutorial::POSTA,
         }
     }
 
@@ -336,6 +389,10 @@ impl ServiziApi {
             &t("Copia adesso"),
             true,
             move |ferma, av| {
+                if a.servizio == Servizio::Posta {
+                    // ore di lavoro: si dice a che punto e', non solo che va
+                    return sv::copia_account(&a.id, ferma, &|testo| av.testo(testo));
+                }
                 let passi = std::sync::atomic::AtomicUsize::new(0);
                 sv::copia_account(&a.id, ferma, &|_| av.av(passi.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1, 0))
             },
@@ -425,12 +482,12 @@ impl Scheda for ServiziApi {
         ui.add(
             egui::Label::new(
                 // la frase che dice cosa fa la sezione e' gia' la guida in cima: qui solo il resto
-                RichText::new(if self.altri {
-                    t("Non ufficiali: questi servizi non offrono un'API con login a chi non è loro socio. Possono smettere di funzionare da un giorno all'altro; il tutorial di ognuno dice cosa rischi.")
-                } else {
-                    t("Password mai salvate; i token restano su questo PC, cifrati. Netflix, Disney+ e simili non hanno API: usa «File scaricati».")
+                RichText::new(match self.gruppo {
+                    Gruppo::Altri => t("Non ufficiali: questi servizi non offrono un'API con login a chi non è loro socio. Possono smettere di funzionare da un giorno all'altro; il tutorial di ognuno dice cosa rischi."),
+                    Gruppo::Api => t("Password mai salvate; i token restano su questo PC, cifrati. Netflix, Disney+ e simili non hanno API: usa «File scaricati»."),
+                    Gruppo::Posta => t("La posta sul server non cambia: niente si cancella, si sposta o si segna come letto. La copia non è cifrata: chi apre la cartella la legge. I messaggi tolti dalla casella restano nella copia."),
                 })
-                .color(if self.altri { p.avviso() } else { p.tenue }),
+                .color(if self.gruppo == Gruppo::Altri { p.avviso() } else { p.tenue }),
             )
             .wrap(),
         );
@@ -480,7 +537,7 @@ impl Scheda for ServiziApi {
             self.esegui(f, a);
         }
         // senza app da impostare (Deezer non ne ha) il primo pulsante non serve
-        let da = usize::from(self.altri);
+        let da = usize::from(self.gruppo != Gruppo::Api);
         if let Some(i) = Tabella::<()>::pulsanti(ui, p, &AZIONI[da..], true) {
             chiesta = NUMERI.get(i + da).copied();
         }
@@ -530,6 +587,7 @@ impl ServiziApi {
             9 => self.collega_deezer(f),
             10 => self.collega_ytmusic(f),
             11 => self.collega_tidal_app(f),
+            12 => self.collega_posta(f),
             _ => {}
         }
     }
@@ -540,7 +598,7 @@ pub struct AltriServizi(pub ServiziApi);
 
 impl Default for AltriServizi {
     fn default() -> Self {
-        AltriServizi(ServiziApi { altri: true, ..Default::default() })
+        AltriServizi(ServiziApi { gruppo: Gruppo::Altri, ..Default::default() })
     }
 }
 
@@ -551,6 +609,37 @@ impl Scheda for AltriServizi {
 
     fn sezione(&self) -> &'static str {
         "AltriServizi"
+    }
+
+    fn interna(&mut self) -> Option<&mut dyn Scheda> {
+        Some(&mut self.0)
+    }
+
+    fn mostrata(&mut self, f: &mut Finestra) {
+        self.0.mostrata(f);
+    }
+
+    fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
+        self.0.disegna(ui, f);
+    }
+}
+
+/// «Posta»: la stessa sezione, con le sole caselle di posta.
+pub struct Posta(pub ServiziApi);
+
+impl Default for Posta {
+    fn default() -> Self {
+        Posta(ServiziApi { gruppo: Gruppo::Posta, ..Default::default() })
+    }
+}
+
+impl Scheda for Posta {
+    fn titolo(&self) -> &'static str {
+        segna("Posta")
+    }
+
+    fn sezione(&self) -> &'static str {
+        "Posta"
     }
 
     fn interna(&mut self) -> Option<&mut dyn Scheda> {

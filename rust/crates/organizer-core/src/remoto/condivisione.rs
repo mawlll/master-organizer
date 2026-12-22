@@ -340,7 +340,7 @@ pub(super) fn ricevi_in(
     if let Err(e) = crate::sicuro::rinomina_esclusiva(&parziale, &dest) {
         return rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string()));
     }
-    segna_da_fuori(&dest);
+    crate::sicuro::segna_da_fuori(&dest);
     // dopo la marca di Windows, che scrivendo aggiorna la data del file
     if let Some(s) = modificato
         && let Some(data) = UNIX_EPOCH.checked_add(Duration::from_secs(s))
@@ -370,16 +370,4 @@ pub(super) fn impronta_con(p: &Path, intanto: &mut dyn FnMut() -> io::Result<()>
         intanto()?;
     }
     Ok(in_esadecimale(&h.finalize()))
-}
-
-/// Windows: il file arriva «da fuori» (Mark of the Web), come un file scaricato dal browser.
-fn segna_da_fuori(p: &Path) {
-    #[cfg(windows)]
-    {
-        let mut flusso = p.as_os_str().to_owned();
-        flusso.push(":Zone.Identifier");
-        let _ = fs::write(PathBuf::from(flusso), "[ZoneTransfer]\r\nZoneId=3\r\n");
-    }
-    #[cfg(not(windows))]
-    let _ = p;
 }

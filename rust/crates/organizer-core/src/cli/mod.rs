@@ -925,6 +925,11 @@ fn servizi() -> Command {
             "collega YouTube Music coi cookie del browser (non ufficiale: i cookie si chiedono, valgono come la password e si salvano cifrati)",
         ))
         .subcommand(
+            con_aiuto(comando("collega-posta"), "collega una casella di posta (IMAP, sola lettura): la password si chiede e resta su questo computer")
+                .arg(Arg::new("indirizzo").value_name("E-MAIL").required(true))
+                .arg(Arg::new("server").long("server").value_name("HOST[:PORTA]").help(t("il server IMAP (normale: quello del servizio, o imap.<dominio>)"))),
+        )
+        .subcommand(
             con_aiuto(comando("collega-server"), "collega un utente di Jellyfin o Emby (la password si chiede e non si salva)")
                 .arg(Arg::new("indirizzo").long("indirizzo").value_name("URL").required(true).help(t("per esempio http://192.168.1.10:8096")))
                 .arg(Arg::new("utente").long("utente").value_name("NOME").required(true)),
@@ -1008,6 +1013,19 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             let cookie = leggi_incollato(&t("Cookie di music.youtube.com (incolla, poi una riga vuota):"))?;
             let a = sv::ytmusic::collega(&cookie, &c.ferma)?;
             u.riga(&tf("Collegato: {0} (id {1}).", &[&a.servizio.nome(), &crate::spotify::impronta(&a.id)]));
+            Ok(OK)
+        }
+        #[cfg(feature = "browser")]
+        "collega-posta" => {
+            let posta = testo_di(s, "indirizzo");
+            let server = match s.get_one::<String>("server") {
+                Some(x) => x.clone(),
+                None => sv::posta::server_per(posta)?,
+            };
+            sv::posta::server_valido(&server)?;
+            let password = leggi_password(&t("Password della posta (o password per le app):"))?;
+            let a = sv::posta::collega(posta, &server, &password, &c.ferma)?;
+            u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
             Ok(OK)
         }
         #[cfg(feature = "browser")]

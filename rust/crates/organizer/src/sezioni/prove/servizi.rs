@@ -168,3 +168,41 @@ fn altri_servizi_solo_non_ufficiali() {
         assert_eq!(s.scelto.as_deref(), Some("trakt|anna"), "qui Deezer non compare");
     });
 }
+
+/// «Posta»: solo le caselle; il server si propone dall'indirizzo, Microsoft si ferma prima della
+/// password, e l'accesso parte solo alla fine.
+#[test]
+fn posta_dall_indirizzo_alla_copia() {
+    use std::io;
+    use std::sync::Arc;
+    let p = Prova::nuova();
+    let conto = |id: &str, servizio| Account { id: id.into(), servizio, nome: "Anna".into(), indirizzo: String::new(), utente: "42".into(), ultima_ok: 0, errore: String::new() };
+    sv::modifica(|i| {
+        i.account.push(conto("trakt|anna", Servizio::Trakt));
+        Ok(())
+    })
+    .unwrap();
+    let finto: sv::posta::imap::FiloFinto = Arc::new(|host: &str, _: u16| {
+        assert_eq!(host, "imap.gmail.com");
+        Err(io::ErrorKind::ConnectionRefused.into())
+    });
+    p.innesta("posta.filo", finto);
+    let mut h = banco::apri("Posta");
+    banco::usa::<Posta, _>(&mut h, |s, _| {
+        s.0.ricarica();
+        assert!(s.0.scelto.is_none(), "Trakt qui non compare");
+    });
+    premi(&mut h, "Collega E-mail");
+    banco::scrivi(&mut h, "anna@outlook.com");
+    assert!(banco::messaggio(&mut h).unwrap().contains("Hotmail"));
+    banco::ok(&mut h);
+    premi(&mut h, "Collega E-mail");
+    banco::scrivi(&mut h, "anna@gmail.com");
+    banco::scrivi(&mut h, "imap.gmail.com");
+    banco::scrivi(&mut h, "segretissima");
+    aspetta(&mut h);
+    let m = banco::messaggio(&mut h).unwrap();
+    assert!(m.contains("imap.gmail.com") && !m.contains("segretissima"), "{m}");
+    banco::ok(&mut h);
+    assert_eq!(sv::carica().unwrap().account.len(), 1, "accesso fallito: niente salvato");
+}

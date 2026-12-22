@@ -36,6 +36,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Libreria musicale", segna("Trova i brani senza artista, album, anno o copertina, li completa e mette tutto in cartelle Artista/Album.")),
     ("Spotify", segna("Salva in CSV playlist, brani e album preferiti dei tuoi profili musicali, ogni giorno, ogni settimana o a tua scelta.")),
     ("File scaricati", segna("Unisce in CSV la cronologia scaricata da Netflix, Spotify e YouTube (Google Takeout), senza doppioni e senza password.")),
+    ("Posta", segna("Copia una casella di posta intera in cartelle sul PC: ogni messaggio completo, la pagina da leggere e gli allegati. Le copie dopo prendono solo i messaggi nuovi.")),
     ("Altri servizi", segna("Servizi senza un'API ufficiale con login: Deezer dal profilo pubblico, YouTube Music coi cookie del browser, Tidal con un codice e senza app. Possono smettere di funzionare.")),
     ("Servizi con API", segna("Copia in CSV visti, preferiti e playlist da Jellyfin, Emby, Plex, Trakt, Tidal e YouTube, solo in lettura.")),
     ("Scadenze", segna("Regole come «in Download, dopo 90 giorni, nel Cestino». Guardi prima cosa è scaduto, oppure lo fa da sola ogni giorno.")),

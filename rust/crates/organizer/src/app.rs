@@ -52,7 +52,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
     ("Controllo", &[("Confronto", "cmp"), ("Spazio", "spc"), ("Disco", "dsk"), ("Analisi", "ana"), ("Rapporto mensile", "rep")]),
     ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Aggiornamenti automatici", "agg"), ("Pianifica", "clk"), ("Clic e macro", "mac")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
-    ("Export", &[("Spotify", "ond"), ("File scaricati", "scr"), ("Servizi con API", "spi"), ("Altri servizi", "nuv")]),
+    ("Export", &[("Posta", "bus"), ("Spotify", "ond"), ("File scaricati", "scr"), ("Servizi con API", "spi"), ("Altri servizi", "nuv")]),
     (
         "Computer",
         &[

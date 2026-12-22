@@ -106,7 +106,7 @@ sincronizza = ["sicuro", "impostazioni", "analisi", "spazio", "archivi", "duplic
 # --- spotify: copia di playlist e preferiti in CSV (solo lettura), a frequenza scelta ---
 spotify = ["rete", "impostazioni", "pianifica", "backup", "sicuro", "x_zip", "x_hash", "dep:getrandom", "dep:zeroize"]
 # --- servizi: gruppo Export oltre a Spotify (file scaricati, server media, Trakt, Tidal, YouTube) ---
-servizi = ["spotify", "esporta"]
+servizi = ["spotify", "esporta", "archivi", "dep:mail-parser", "dep:webpki-roots"]
 # --- backup: versioni datate con hard link per i file invariati, rotazione nel Cestino, ripristino in una cartella nuova ---
 backup = ["sincronizza", "pianifica", "dep:sysinfo"]
 
@@ -155,6 +155,8 @@ argon2 = { version = "0.6", optional = true, default-features = false, features 
 chacha20poly1305 = { version = "0.11", optional = true, default-features = false, features = ["alloc", "zeroize"] }   # browser: cifratura della copia dei segnalibri (XChaCha20-Poly1305, gia' usato da snow)
 getrandom = { version = "0.4", optional = true, default-features = false }   # browser: sale e nonce casuali dal sistema
 crc32fast = { version = "1", optional = true }                  # recupero: controllo di PNG, 7z e RAR (gia' usato da zip e flate2)
+mail-parser = { version = "1", optional = true, default-features = false, features = ["full_encoding"] }   # servizi/posta: legge i messaggi MIME (Apache-2.0/MIT, Rust puro)
+webpki-roots = { version = "1", optional = true }               # servizi/posta: le stesse autorita' di certificazione di rete
 zeroize = { version = "1", optional = true }                    # browser: chiave e dati in chiaro azzerati dopo l'uso
 
 [target.'cfg(windows)'.dependencies]

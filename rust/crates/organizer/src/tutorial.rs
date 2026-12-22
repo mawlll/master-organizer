@@ -69,6 +69,17 @@ const ORA_COPIA: &str = segna("Quando l'account compare nell'elenco sceglilo e p
 pub static JELLYFIN: Tutorial = Tutorial { nome: "Jellyfin", passi: &[INDIRIZZO_SERVER, UTENTE_SERVER, COLLEGA_SERVER, passo(ORA_COPIA, &[])] };
 pub static EMBY: Tutorial = Tutorial { nome: "Emby", passi: &[INDIRIZZO_SERVER, UTENTE_SERVER, COLLEGA_SERVER, passo(ORA_COPIA, &[])] };
 
+pub static POSTA: Tutorial = Tutorial {
+    nome: "E-mail",
+    passi: &[
+        passo(segna("Si copia tutta la casella in cartelle, senza cambiare niente sul server: ogni messaggio ha il file completo (.eml), la pagina da leggere e gli allegati. Outlook e Hotmail non si possono copiare: Microsoft non accetta più la password dagli altri programmi."), &[]),
+        passo(segna("Con Gmail serve una «password per le app» di 16 lettere, non quella con cui entri: accendi la verifica in due passaggi, poi creala da questa pagina."), &[Pagina("https://myaccount.google.com/apppasswords")]),
+        passo(segna("Anche Yahoo e iCloud vogliono una password per le app, da creare nelle impostazioni di sicurezza dell'account. Con gli altri servizi basta di solito la password normale; alcuni chiedono prima di accendere l'accesso IMAP nelle impostazioni della posta."), &[]),
+        passo(segna("Premi «Collega adesso» e scrivi indirizzo, server e password. La password resta su questo computer (cifrata su Windows) per le copie dopo; «Scollega» la toglie."), &[COLLEGA]),
+        passo(segna("Scegli l'account nell'elenco e premi «Copia adesso». La prima volta può durare ore: puoi fermarla, la volta dopo riprende da dove era. Poi apri «indice.html» nella cartella."), &[]),
+    ],
+};
+
 pub static PLEX: Tutorial = Tutorial {
     nome: "Plex",
     passi: &[
@@ -295,7 +306,7 @@ mod prove {
     /// Ogni tutorial ha i passi scritti, pagine solo https e una sola azione finale.
     #[test]
     fn ogni_tutorial_e_completo() {
-        for tu in [&DEEZER, &YTMUSIC, &TIDAL_APP, &JELLYFIN, &EMBY, &PLEX, &TRAKT, &TIDAL, &YOUTUBE, &SPOTIFY, &FILE_NETFLIX, &FILE_NETFLIX_TUTTO, &FILE_SPOTIFY, &FILE_YOUTUBE] {
+        for tu in [&POSTA, &DEEZER, &YTMUSIC, &TIDAL_APP, &JELLYFIN, &EMBY, &PLEX, &TRAKT, &TIDAL, &YOUTUBE, &SPOTIFY, &FILE_NETFLIX, &FILE_NETFLIX_TUTTO, &FILE_SPOTIFY, &FILE_YOUTUBE] {
             assert!(tu.passi.len() >= 3, "{}", tu.nome);
             let aiuti: Vec<Aiuto> = tu.passi.iter().flat_map(|p| p.aiuti.iter().copied()).collect();
             assert_eq!(aiuti.iter().filter(|a| matches!(a, Fai(_, Fare::Finale))).count(), 1, "{}", tu.nome);

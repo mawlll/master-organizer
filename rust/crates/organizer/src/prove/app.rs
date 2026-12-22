@@ -117,6 +117,7 @@ fn test_finestra_e_schede() {
             "PDF ricercabili",
             "Filigrana",
             "Libreria musicale",
+            "Posta",
             "Spotify",
             "File scaricati",
             "Servizi con API",

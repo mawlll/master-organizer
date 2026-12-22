@@ -22,6 +22,7 @@ pub mod ytmusic;
 pub mod file;
 pub mod oauth;
 pub mod plex;
+pub mod posta;
 pub mod server;
 pub mod tidal;
 pub mod trakt;
@@ -43,6 +44,8 @@ pub enum Servizio {
     YtMusic,
     /// Tidal con login a codice e API interna, senza app da sviluppatore (fra i «non ufficiali»)
     TidalApp,
+    /// una casella di posta (IMAP, sola lettura)
+    Posta,
 }
 
 impl Servizio {
@@ -58,6 +61,7 @@ impl Servizio {
             Servizio::Deezer => "Deezer",
             Servizio::YtMusic => "YouTube Music",
             Servizio::TidalApp => "Tidal Link",
+            Servizio::Posta => "E-mail",
         }
     }
 
@@ -404,6 +408,7 @@ pub fn copia_account(id: &str, ferma: &crate::base::Ferma, avanza: &dyn Fn(&str)
         Servizio::Deezer => riassunto(deezer::copia(&a.id, ferma, avanza)?),
         Servizio::YtMusic => riassunto(ytmusic::copia(&a.id, ferma, avanza)?),
         Servizio::TidalApp => riassunto(tidal_app::copia(&a.id, ferma, avanza)?),
+        Servizio::Posta => posta::riassunto(&a.nome, &posta::copia(&a.id, ferma, avanza)?),
     })
 }
 
@@ -419,6 +424,7 @@ pub fn servizio_di(nome: &str) -> Option<Servizio> {
         "deezer" => Servizio::Deezer,
         "ytmusic" | "youtube music" => Servizio::YtMusic,
         "tidalapp" | "tidal-app" => Servizio::TidalApp,
+        "posta" | "email" | "e-mail" | "imap" => Servizio::Posta,
         _ => return None,
     })
 }
