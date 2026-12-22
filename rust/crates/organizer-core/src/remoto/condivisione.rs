@@ -193,14 +193,28 @@ pub fn carica(f: &mut dyn Flusso, cartella: &str, nome: &str, byte: u64, sha256:
     let Some(nome) = nome_accettabile(nome) else {
         return rispondi(f, &Risposta::errore("nome_non_valido", &tf("nome non valido: {0}", &[&nome])));
     };
+    ricevi_in(f, &c, &nome, byte, sha256, None, ancora)
+}
+
+/// La ricezione vera, in una cartella e con un nome gia' controllati. `modificato`: la data da dare
+/// al file (il backup del telefono la usa per riconoscere quello che ha gia').
+pub(super) fn ricevi_in(
+    f: &mut dyn Flusso,
+    c: &Path,
+    nome: &str,
+    byte: u64,
+    sha256: &str,
+    modificato: Option<u64>,
+    ancora: &dyn Fn() -> bool,
+) -> io::Result<()> {
     if sha256.len() != 64 || !sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
         return rispondi(f, &Risposta::errore("impronta_non_valida", "impronta non valida"));
     }
     if byte > MASSIMO_CARICA {
         return rispondi(f, &Risposta::errore("troppo_grande", "file troppo grande"));
     }
-    togli_parziali_vecchi(&c);
-    let parziale = parziale_di(&c, &nome);
+    togli_parziali_vecchi(c);
+    let parziale = parziale_di(c, nome);
     // un parziale vecchio piu' lungo del file annunciato non e' di questo file: si riparte
     let gia = fs::metadata(&parziale).map(|m| m.len()).unwrap_or(0);
     let da_byte = if gia <= byte { gia } else { 0 };
@@ -208,7 +222,7 @@ pub fn carica(f: &mut dyn Flusso, cartella: &str, nome: &str, byte: u64, sha256:
     // lo spazio si prenota: due caricamenti insieme non si contano lo stesso spazio libero
     let gia = PRENOTATI.fetch_add(serve, Ordering::SeqCst);
     let _prenotazione = Prenotazione(serve);
-    match crate::archivi::spazio_libero(&c) {
+    match crate::archivi::spazio_libero(c) {
         Ok(libero) if libero >= serve.saturating_add(MARGINE).saturating_add(gia) => {}
         _ => return rispondi(f, &Risposta::errore("spazio", "spazio insufficiente sul PC")),
     }
@@ -246,11 +260,18 @@ pub fn carica(f: &mut dyn Flusso, cartella: &str, nome: &str, byte: u64, sha256:
         let _ = fs::remove_file(&parziale);
         return rispondi(f, &Risposta::errore("impronta_diversa", "il file arrivato non corrisponde: riprova"));
     }
-    let dest = nome_libero(&c.join(&nome), None);
+    let dest = nome_libero(&c.join(nome), None);
     if let Err(e) = crate::sicuro::rinomina_esclusiva(&parziale, &dest) {
         return rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string()));
     }
     segna_da_fuori(&dest);
+    // dopo la marca di Windows, che scrivendo aggiorna la data del file
+    if let Some(s) = modificato
+        && let Some(data) = UNIX_EPOCH.checked_add(Duration::from_secs(s))
+    {
+        // se non riesce il file resta buono, al giro dopo si riconosce di meno
+        let _ = OpenOptions::new().write(true).open(&dest).and_then(|x| x.set_modified(data));
+    }
     rispondi(f, &Risposta::Ricevuto { percorso: dest.to_string_lossy().into_owned() })
 }
 

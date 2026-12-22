@@ -19,6 +19,7 @@
 //! - [`relay`]: il punto d'incontro su internet (ospitato da chi lo vuole) e i suoi due lati.
 //! - [`strade`]: rete di casa, Tailscale, relay, e su quali indirizzi ascoltare.
 //! - [`server`]: l'ascolto sul PC, i limiti e il giro dei comandi.
+//! - [`telefono`]: il backup del telefono sul PC (piano, percorsi, avanzamento).
 
 #[cfg(feature = "remoto")]
 pub mod canale;
@@ -43,6 +44,8 @@ pub mod relay;
 pub mod server;
 #[cfg(feature = "remoto")]
 pub mod strade;
+#[cfg(feature = "remoto")]
+pub mod telefono;
 
 #[cfg(all(test, feature = "remoto"))]
 mod prove;

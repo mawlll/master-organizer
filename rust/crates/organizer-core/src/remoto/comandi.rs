@@ -19,10 +19,10 @@ use crate::spazio::disco::{Albero, Tipo};
 
 use super::canale::{Flusso, JSON, MASSIMO_PEZZO};
 use super::dispositivi::Dispositivo;
-use super::{condivisione, lavori};
+use super::{condivisione, lavori, telefono};
 use super::protocollo::{
     CESTINA_MASSIMO, DiscoStato, FileDoppio, GruppoDoppi, PAGINA, PaginaDisco, PaginaDuplicati, Richiesta, Risposta, StatoPc,
-    ProgrammaInstallato, TipoVoce, Trovato, VoceDisco,
+    ProgrammaInstallato, TipoVoce, Trovato, VoceDisco, VoceTelefono,
 };
 use super::server::Gestore;
 use super::{cartella, scrivi_intero};
@@ -58,7 +58,7 @@ pub fn radici() -> Vec<PathBuf> {
 }
 
 /// Controlla una cartella prima di farne una radice.
-pub fn controlla(p: &Path) -> Esito<()> {
+pub(super) fn controlla(p: &Path) -> Esito<()> {
     let male = |x: &Path| !percorso_locale(x) || intoccabile(x) || dentro_sistema(x);
     // il testo scritto e poi il percorso vero (forma corta, giunzioni, \\?\ tolto): tutti e due
     if male(p) || fs::canonicalize(p).is_ok_and(|v| male(&senza_verbatim(&v))) {
@@ -212,6 +212,23 @@ impl Gestore for GestoreBase {
             Richiesta::AnnullaUltimo => rispondi(f, &annulla_ultimo()),
             Richiesta::Elenca { cartella, da } => condivisione::elenca(f, &cartella, da),
             Richiesta::Scarica { percorso, da_byte } => condivisione::scarica(f, &percorso, da_byte, &ancora),
+            Richiesta::TelPiano => rispondi(f, &piano_telefono(&telefono::piano(&d.chiave))),
+            Richiesta::TelMancanti { voci } => rispondi(f, &mancanti(d, &voci)),
+            Richiesta::TelSalva { percorso, byte, modificato, sha256 } => {
+                let piano = telefono::piano(&d.chiave);
+                let Some(base) = telefono::cartella_del_telefono(&piano, d) else { return rispondi(f, &non_attivo()) };
+                let Some((dove, nome)) = telefono::pezzi(&percorso).and_then(|p| telefono::posto(&base, &p)) else {
+                    return rispondi(f, &Risposta::errore("nome_non_valido", "percorso non valido"));
+                };
+                condivisione::ricevi_in(f, &dove, &nome, byte, &sha256, Some(modificato), &ancora)
+            }
+            Richiesta::TelStato { fatti, totali, byte, errori, finito } => {
+                let giro = telefono::Giro { quando: 0, fatti, totali, byte, errori, finito };
+                match telefono::avanzamento(&d.chiave, giro) {
+                    Ok(p) => rispondi(f, &piano_telefono(&p)),
+                    Err(_) => rispondi(f, &non_attivo()),
+                }
+            }
             Richiesta::Carica { cartella, nome, byte, sha256 } => {
                 condivisione::carica(f, &cartella, &nome, byte, &sha256, &ancora)
             }
@@ -483,6 +500,37 @@ fn non_trovato() -> Risposta {
 #[allow(dead_code)]
 fn non_disponibile() -> Risposta {
     Risposta::errore("non_disponibile", "questa funzione non c'è nell'Organizer di questo PC")
+}
+
+fn piano_telefono(p: &telefono::Piano) -> Risposta {
+    Risposta::TelPiano {
+        categorie: p.categorie.clone(),
+        cadenza: p.cadenza.clone(),
+        avvia: p.richiesta != 0,
+        ferma: p.ferma,
+        pronto: p.cartella.as_ref().is_some_and(|c| c.is_dir()),
+    }
+}
+
+fn non_attivo() -> Risposta {
+    Risposta::errore("non_attivo", "sul PC non è stata scelta la cartella del backup")
+}
+
+fn mancanti(d: &Dispositivo, voci: &[VoceTelefono]) -> Risposta {
+    if voci.len() > telefono::MASSIMO_VOCI {
+        return Risposta::errore("troppi", "troppi file in una volta");
+    }
+    let piano = telefono::piano(&d.chiave);
+    let Some(base) = telefono::cartella_del_telefono(&piano, d).filter(|_| piano.cartella.as_ref().is_some_and(|c| c.is_dir())) else {
+        return non_attivo();
+    };
+    let indici = voci
+        .iter()
+        .enumerate()
+        .filter(|(_, v)| telefono::pezzi(&v.percorso).is_some_and(|p| !telefono::presente(&base, &p, v.byte, v.modificato)))
+        .filter_map(|(i, _)| u32::try_from(i).ok())
+        .collect();
+    Risposta::TelMancanti { indici }
 }
 
 fn fuori_dalle_radici() -> Risposta {

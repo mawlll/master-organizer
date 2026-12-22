@@ -111,6 +111,23 @@ pub enum Richiesta {
     Servizi,
     /// Fa subito la copia di un account di `Servizi` (`account` = l'id corto del PC): un lavoro.
     AvviaServizio { account: String },
+    /// Il backup del telefono: cosa salvare, e se dal PC si e' premuto «Avvia» o «Ferma».
+    TelPiano,
+    /// Quali di questi file (percorsi relativi) il PC non ha ancora.
+    TelMancanti { voci: Vec<VoceTelefono> },
+    /// Un file del telefono da salvare (la cartella la decide il PC).
+    TelSalva { percorso: String, byte: u64, modificato: u64, sha256: String },
+    /// A che punto e' il giro di backup.
+    TelStato { fatti: u64, totali: u64, byte: u64, errori: u64, finito: bool },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct VoceTelefono {
+    /// relativo alla memoria del telefono, con «/»
+    pub percorso: String,
+    pub byte: u64,
+    /// secondi dal 1970
+    pub modificato: u64,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -148,6 +165,10 @@ pub enum Risposta {
     Backup { processi: Vec<ProcessoBackup> },
     Spotify { profili: Vec<ProfiloSpotify> },
     Servizi { account: Vec<AccountServizio> },
+    /// `pronto` = sul PC e' stata scelta la cartella; la cartella non si dice.
+    TelPiano { categorie: Vec<String>, cadenza: String, avvia: bool, ferma: bool, pronto: bool },
+    /// Gli indici (nella domanda) dei file che il PC non ha.
+    TelMancanti { indici: Vec<u32> },
     /// `codice` e' per il programma del telefono (non si traduce); `messaggio` e' per chi legge.
     Errore { codice: String, messaggio: String },
 }

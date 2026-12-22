@@ -1679,3 +1679,66 @@ fn senza_le_sezioni_il_pc_dice_non_disponibile() {
         }
     }
 }
+
+#[test]
+fn il_backup_del_telefono_pulisce_i_percorsi() {
+    use super::telefono::pezzi;
+    let ok = |s: &str| pezzi(s).map(|v| v.join("/"));
+    assert_eq!(ok("DCIM/Camera/IMG 12:00?.jpg").as_deref(), Some("DCIM/Camera/IMG 12_00_.jpg"));
+    assert_eq!(ok("Download/.nascosto").as_deref(), Some("Download/_.nascosto"));
+    assert_eq!(ok("a/CON.txt").as_deref(), Some("a/_CON.txt"));
+    assert_eq!(ok("a/finale. .").as_deref(), Some("a/finale"));
+    for cattivo in ["../x", "a/../../x", "/etc/passwd", "a//b", "", "a/./b"] {
+        assert_eq!(ok(cattivo), None, "{cattivo}");
+    }
+}
+
+#[test]
+fn il_backup_del_telefono_salva_solo_con_la_cartella_scelta_e_non_sovrascrive() {
+    use super::protocollo::VoceTelefono;
+    use super::telefono;
+    let p = Prova::nuova();
+    let (_s, mut c, _cond) = con_telefono(&p);
+    let chiave = dispositivi::elenco()[0].chiave.clone();
+    let salva = |c: &mut Canale<TcpStream>, percorso: &str, dati: &[u8], data: u64| -> Risposta {
+        c.invia_json(&Richiesta::TelSalva { percorso: percorso.into(), byte: dati.len() as u64, modificato: data, sha256: sha(dati) }).unwrap();
+        match c.ricevi_json::<Risposta>().unwrap() {
+            Risposta::Pronto { da_byte } => {
+                for pezzo in dati[da_byte as usize..].chunks(canale::MASSIMO_PEZZO) {
+                    c.invia(DATI, pezzo).unwrap();
+                }
+                c.ricevi_json().unwrap()
+            }
+            altro => altro,
+        }
+    };
+    let voce = |byte, modificato| Richiesta::TelMancanti { voci: vec![VoceTelefono { percorso: "DCIM/a.jpg".into(), byte, modificato }] };
+    // senza cartella scelta sul PC non si scrive niente
+    assert!(matches!(salva(&mut c, "DCIM/a.jpg", b"abc", 1000), Risposta::Errore { codice, .. } if codice == "non_attivo"));
+    assert!(matches!(chiedi(&mut c, &voce(3, 1000)), Risposta::Errore { .. }));
+    assert!(matches!(chiedi(&mut c, &Richiesta::TelPiano), Risposta::TelPiano { pronto: false, avvia: false, .. }));
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    telefono::avvia(&chiave).unwrap();
+    assert!(matches!(chiedi(&mut c, &Richiesta::TelPiano), Risposta::TelPiano { pronto: true, avvia: true, .. }));
+    assert!(matches!(chiedi(&mut c, &voce(3, 1000)), Risposta::TelMancanti { indici } if indici == [0]));
+    let Risposta::Ricevuto { percorso: primo } = salva(&mut c, "DCIM/a.jpg", b"abc", 1000) else { panic!() };
+    assert!(std::path::Path::new(&primo).starts_with(&dove));
+    assert!(matches!(chiedi(&mut c, &voce(3, 1000)), Risposta::TelMancanti { indici } if indici.is_empty()));
+    // cambiato sul telefono: il vecchio resta, il nuovo prende un altro nome
+    let Risposta::Ricevuto { percorso: secondo } = salva(&mut c, "DCIM/a.jpg", b"abcd", 2000) else { panic!() };
+    assert_ne!(primo, secondo);
+    assert_eq!(std::fs::read(&primo).unwrap(), b"abc");
+    assert!(matches!(chiedi(&mut c, &voce(4, 2000)), Risposta::TelMancanti { indici } if indici.is_empty()));
+    assert!(matches!(salva(&mut c, "../fuori.txt", b"x", 1), Risposta::Errore { .. }));
+    // avanzamento: l'ordine si consuma, «Ferma» arriva al telefono, il giro finito resta scritto
+    let stato = |finito| Richiesta::TelStato { fatti: 1, totali: 2, byte: 3, errori: 0, finito };
+    assert!(matches!(chiedi(&mut c, &stato(false)), Risposta::TelPiano { avvia: false, ferma: false, .. }));
+    assert_eq!(telefono::in_corso(&chiave).map(|g| (g.fatti, g.totali)), Some((1, 2)));
+    telefono::ferma(&chiave).unwrap();
+    assert!(matches!(chiedi(&mut c, &stato(false)), Risposta::TelPiano { ferma: true, .. }));
+    assert!(matches!(chiedi(&mut c, &stato(true)), Risposta::TelPiano { ferma: false, .. }));
+    assert_eq!(telefono::in_corso(&chiave), None);
+    assert!(telefono::piano(&chiave).ultimo.is_some_and(|g| g.finito && g.byte == 3));
+}
