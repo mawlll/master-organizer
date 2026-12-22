@@ -214,4 +214,6 @@
     <string name="servizio_cache_spiega">Quando lo chiedi tu, apre nelle Impostazioni la pagina delle app scelte e tocca «Svuota cache». Legge lo schermo solo durante la pulizia, non cancella i dati delle app e non manda dati.</string>
     <string name="cache_davanti">Schermata trovata: %1$s</string>
     <string name="cache_senza_tasto">Questo telefono non fa vedere il tasto «Svuota cache» alle altre app: usa «Svuota la cache di tutte le app», oppure Apri accanto all\'app e toccalo tu.</string>
+    <string name="cache_scegli_grandi">Scegli quelle sopra 100 MB</string>
+    <string name="cache_scegli_ultime">Come l\'ultima volta</string>
 </resources>

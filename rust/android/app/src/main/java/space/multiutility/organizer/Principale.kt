@@ -1687,6 +1687,8 @@ private fun CacheDelleApp(pila: Pila) {
     var app by remember { mutableStateOf<List<AppInstallata>?>(null) }
     var misure by remember { mutableStateOf(CacheApp.vedeMisure(ctx)) }
     val scelte = remember { mutableStateListOf<String>() }
+    // si ricorda l'ultima pulizia chiesta, per rifarla con un tocco
+    var ultime by remember { mutableStateOf(CacheApp.scelte(ctx)) }
     var sistema by remember { mutableStateOf(false) }
     var cerca by remember { mutableStateOf("") }
     var giro by remember { mutableIntStateOf(0) }
@@ -1759,6 +1761,16 @@ private fun CacheDelleApp(pila: Pila) {
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(onClick = { scelte.clear(); scelte.addAll(trovate.map { it.pacchetto }) }) { Text(stringResource(R.string.cache_scegli_tutte)) }
+                        if (misure) {
+                            TextButton(onClick = { scelte.clear(); scelte.addAll(trovate.filter { (it.cache ?: 0) >= CacheApp.GRANDE }.map { it.pacchetto }) }) {
+                                Text(stringResource(R.string.cache_scegli_grandi))
+                            }
+                        }
+                        if (ultime.isNotEmpty()) {
+                            TextButton(onClick = { scelte.clear(); scelte.addAll(trovate.map { it.pacchetto }.filter { it in ultime }) }) {
+                                Text(stringResource(R.string.cache_scegli_ultime))
+                            }
+                        }
                         TextButton(enabled = scelte.isNotEmpty(), onClick = { scelte.clear() }) { Text(stringResource(R.string.cache_nessuna)) }
                     }
                     Button(enabled = daPulire.isNotEmpty() && PulisciCache.avanti == null, onClick = { if (PulisciCache.acceso) domanda = true else spiega = true }) {
@@ -1799,7 +1811,11 @@ private fun CacheDelleApp(pila: Pila) {
     if (domanda) {
         Conferma(stringResource(R.string.cache_domanda, daPulire.size), stringResource(R.string.cache_via)) { si ->
             domanda = false
-            if (si) PulisciCache.pulisci(daPulire)
+            if (si) {
+                ultime = daPulire.map { it.pacchetto }.toSet()
+                CacheApp.ricorda(ctx, ultime)
+                PulisciCache.pulisci(daPulire)
+            }
         }
     }
     if (spiega) {

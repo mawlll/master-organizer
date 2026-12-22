@@ -65,6 +65,18 @@ object CacheApp {
         }.getOrNull()
     }
 
+    /** Oltre questo peso «Scegli le grandi» la prende. */
+    const val GRANDE = 100L * 1024 * 1024
+
+    private fun memoria(ctx: Context) = ctx.getSharedPreferences("cache", Context.MODE_PRIVATE)
+
+    /** I pacchetti dell'ultima pulizia chiesta. */
+    fun scelte(ctx: Context): Set<String> = memoria(ctx).getStringSet("scelte", emptySet()).orEmpty().toSet()
+
+    fun ricorda(ctx: Context, scelte: Collection<String>) {
+        memoria(ctx).edit().putStringSet("scelte", scelte.toSet()).apply()
+    }
+
     /** Le app installate, prima quelle con piu' cache. Lento: mai nel filo dell'interfaccia. */
     fun elenco(ctx: Context): List<AppInstallata> {
         val pm = ctx.packageManager
