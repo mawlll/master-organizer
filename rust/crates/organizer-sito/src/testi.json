@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-21",
+ "aggiornato_iso": "2026-12-22",
  "mesi": {
   "it": [
    "gennaio",
@@ -35,7 +35,7 @@
  "versioni": [
   {
    "versione": "0.25.0",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "it": [
     "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
     "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
@@ -892,7 +892,7 @@
    "legale": {
     "privacy_file": "privacy.html",
     "note_file": "note-legali.html",
-    "data_aggiornamento": "21 dicembre 2026",
+    "data_aggiornamento": "22 dicembre 2026",
     "privacy_titolo": "Privacy e cookie",
     "note_titolo": "Note legali",
     "avviso_piede": "Software gratuito fornito «così com'è», senza garanzie. Non affiliato a Microsoft, alle distribuzioni Linux né alle fonti di dati citate; i marchi sono dei rispettivi titolari.",
