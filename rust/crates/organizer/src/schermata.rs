@@ -16,6 +16,8 @@ pub struct Schermata {
     pub immagine: ColorImage,
     texture: Option<TextureHandle>,
     da: Option<Pos2>,
+    /// appena presa: il modulo scorre fino a lei
+    nuova: bool,
 }
 
 /// Una ogni `passo` in larghezza e in altezza.
@@ -32,7 +34,7 @@ fn ridotta(im: &ColorImage, passo: usize) -> ColorImage {
 impl Schermata {
     pub fn nuova(im: &ColorImage) -> Schermata {
         let immagine = ridotta(im, im.resolution()[0].div_ceil(LARGA).max(1));
-        Schermata { presa: immagine.clone(), immagine, texture: None, da: None }
+        Schermata { presa: immagine.clone(), immagine, texture: None, da: None, nuova: true }
     }
 
     /// Copre di nero il rettangolo fra due punti dell'immagine (in pixel).
@@ -80,6 +82,9 @@ impl Schermata {
         let larga = ui.available_width().min(w as f32);
         let scala = larga / w as f32;
         let (rect, risposta) = ui.allocate_exact_size(Vec2::new(larga, h as f32 * scala), Sense::drag());
+        if std::mem::take(&mut self.nuova) {
+            ui.scroll_to_rect(rect, Some(egui::Align::Center));
+        }
         risposta.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, nome));
         let intera = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
         ui.painter().image(texture.id(), rect, intera, Color32::WHITE);

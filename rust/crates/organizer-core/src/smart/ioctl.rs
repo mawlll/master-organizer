@@ -176,6 +176,7 @@ pub fn leggi(_n: u32) -> Option<Fisico> {
 
 /// Tutti i dischi fisici che rispondono.
 /// (lettera, numero del disco fisico) di ogni volume che lo dice.
+#[cfg(windows)]
 pub fn lettere() -> Vec<(char, u32)> {
     // SAFETY: nessun argomento
     let maschera = unsafe { windows_sys::Win32::Storage::FileSystem::GetLogicalDrives() };

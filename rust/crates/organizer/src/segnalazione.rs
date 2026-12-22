@@ -255,7 +255,7 @@ impl Modulo {
         let richiesta = egui::ScreenshotCallback::new(move |immagine| {
             let [w, h] = immagine.resolution();
             let pixel = immagine.pixels().to_vec();
-            if let Some((w, h)) = usize::try_from(w).ok().zip(usize::try_from(h).ok()).filter(|(w, h)| w * h == pixel.len()) {
+            if w * h == pixel.len() {
                 let _ = manda.send(egui::ColorImage::new([w, h], pixel));
             }
             sveglia.request_repaint();
