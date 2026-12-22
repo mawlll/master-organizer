@@ -1,38 +1,38 @@
 {
- "versione": "0.26.0",
+ "versione": "0.27.0",
  "sha256": {
-  "windows": "00f3e19890e0a98f9f35a393ac4d2b153961b08e0fe4289752022312a06da0e9",
-  "linux": "074f4922e634ae844076bb13ae97db4f0e442e9287c32b2e1e794a65586a35e1",
-  "mac-arm64": "ea30628f7ec5cd6c3678c4e74399c26c34a9364b185b2049a92ce60515713e93",
-  "mac-x86_64": "99d4d4d2ff85a430631fc5014527bdae6bc2e17bf19b15163c065a14bc71fcaf"
+  "windows": "aad1ca087cc6de64af081bc7c1ea973740b4b7c4ec6c37474744380fc3a7e85b",
+  "linux": "38a722353adbc53b81831d0308dd89ae8a065b2e032821ccc67e2c956c519c76",
+  "mac-arm64": "b3b4d04fe97ac8a06a9a1769a056ec9d37c25f58196020a30ad3362134690db9",
+  "mac-x86_64": "6b487930a3d058fb7540334ce0d107de6045a85a7424e8a87cad70a7fd4b1f5e"
  },
  "firme": {
-  "windows-setup": "9ad9304607c1251fcf8575d6cb7682096edd80405002babdc12163cdd0f14570e6d623cf28d965a9ce6fa0eaf64e8a2878e2ee0eaaf3f7cbff1223c219eecd0d",
-  "windows-portatile": "fe566eb5049ad634df3747f1b95895875257d2d80543af5d424e6d0a79bafc6d968254c613390ab13d74ba3f5af25894c1a1304a683ee7d814c7718ce89d3703",
-  "linux-appimage": "3246741e9bb80afbbc32601b35e79fe2ec7f2d6e427df6372ea3908c87ce900bc993c0473fcd3b6e74f207191eeeeee030d1bfd0328912f64d1e6ecc9cecda00",
-  "linux-binario": "360eac52008d4468ff124b6698cfd6fd7c5000819cda352a38cb948b7d9b292c8e40a5decd3dc22c5fb14bfdc25c2260307fe295a216565a5ea9d845c2fafd0d",
-  "linux-deb": "136bc4d64d2d7eeadf9947caf82757cbd9ec58fc5fd76af10fbfa6839498af2c1afd05db754592a6aac038c2fe27da091f7ff9d79344436f18e1b80c17952200",
-  "linux-arch": "5cb1fcdc65a9686d833292356b588ac566e67eb8a7662b4e0afaabf40f62cb55196f9cf1df14650c8d1ce9fabddded783d98ec5216ddddbb224fb6e75d148404",
-  "linux-rpm": "023f85f0f152fd539eacfbcfbdd5355573b517557fcc66b4563db6e1a95cd8c444f2af13f6e048bc4ba21aed84914186d3e18d438c082c2acec58ef5af98a203",
-  "mac-arm64": "a02c2de4242b64e4e1f9d31fc52ed1107adc9fb52e8dda307fc1b707c83f1f59b0553445d8a8765ec6d19e5bf47884d635434c7ca3963488d67624b1c5e54f0e",
-  "mac-x86_64": "a4b6631bf1b43bc3f40e3c1caa6bb8c55841c1f3632a5ac652045968503b0bcda405f8318cea9ae3227f2f0a2ac76ccc0e9b0b44c52f2ae1d31f612c8b400d04"
+  "windows-setup": "5df5ff4cace1221f1ec5f2be105f621d394140904a9b78840f3d3c3d14d9341bbeb8e8a06556581bb7b2be35c15f9105ffde738b71e6323456fd590a55aaa909",
+  "windows-portatile": "7dad0a8b727967fc5845b5cd8daee8e2b7c143ac6a5a30eeffc4dc8a13a615efe6fde41a9759b143bbf7b54a0f23e5a9e07a7e5d409600b78d51afc92369de0f",
+  "linux-appimage": "717b429bde4bf4dfc2b9d15d1fe4756ede805d5dfd1f8a64105dcd6fe26620a7ead1af4b82bbdb93e2e7ef1c668fa3046879dc2bb3261b4a301855f41d7ae50f",
+  "linux-binario": "34edc6733d75319ae87d7c0dd13e6644ef80e867ac4313a4a29e5f11b91d85c12b8ac1254a766468b938bdba12aa7bb33b327c19e0ea82cc24ecb63bd8bd0508",
+  "linux-deb": "08c6f37c4d1496f0a05945a09e5aa14aca9fe4aa986ec3d9c0d8255a65c915d9261bad3bb1c8082b57da13a5f2c2333af44963739a4be9b2ba9f218c58edaf0e",
+  "linux-arch": "4b1f749eac9bfc6e56b32285ff9283f32bfc4dd8e26b258c7dbbe7ae514fbc453c0d2c1659d34c79c9baaa5a7b15d394058003b5783bd106a0e06dda02dbf109",
+  "linux-rpm": "43faa80bbf39ead77bfd8e04bc7d6074826cb7e3a6f3346cedd902b55b200978acd8f112edce82de4e6d882791e3ed35dc9675f181be17c62dcd3f4781bb8f08",
+  "mac-arm64": "201b33bb7bb32cbacc5b8623316f9f61e457899c36be54f28185d2811dbfd427c1c99ce61dddb10e8f8a0af8ee7bd6b25642eb7917cbe95fb791ae16fd8e8f0e",
+  "mac-x86_64": "62874e9a161b1bf9407c2c407e269ef7cd66668f379f13e34632494e9c435e8a0d0498981373dd6f63462176807d1c34000a0eedd17876844917ce4f9ad8c70f"
  },
  "novita": {
   "it": {
    "voci": [
-    "Backup del telefono: con l'app Android il telefono copia in una cartella del PC foto, video, documenti, musica, contatti, agenda, SMS, chiamate e app installate. Solo i file nuovi; se la rete cade riprende, e sul PC non cancella e non sovrascrive niente.",
-    "Remoto: si pu\u00f2 condividere anche un disco intero, tranne quello di Windows, e accanto a ogni telefono abbinato si legge il modello.",
-    "Corretto: su Windows i file tolti dal telefono non arrivavano nel Cestino del PC, e nell'app \u00abAnnulla l'ultimo\u00bb non rimetteva i file del telefono."
+    "Nuova sezione Posta, nel gruppo Export: copia un'intera casella (IMAP) in cartelle sul computer. Ogni messaggio ha il file completo .eml, una pagina da leggere e gli allegati; le copie dopo prendono solo i messaggi nuovi.",
+    "Posta: Gmail e Outlook anche col login nel browser, senza dare la password al programma. Serve una volta sola una tua app creata da Google o da Microsoft: il tutorial la spiega passo passo.",
+    "Posta: sul server si legge soltanto. Niente si cancella, si sposta o si segna come letto."
    ],
-   "totale": 10
+   "totale": 6
   },
   "en": {
    "voci": [
-    "Phone backup: with the Android app the phone copies photos, videos, documents, music, contacts, calendar, text messages, calls and installed apps into a folder on the PC. Only new files; if the network drops it resumes, and nothing is deleted or overwritten on the PC.",
-    "Remote: a whole drive can be shared too, except the Windows one, and each paired phone shows its model.",
-    "Fixed: on Windows files removed from the phone did not reach the PC's Recycle Bin, and in the app \u201cUndo the last one\u201d did not put the phone's files back."
+    "New Mail section, in the Export group: copies a whole mailbox (IMAP) into folders on your computer. Each message has the complete .eml file, a page to read and the attachments; later copies take only the new messages.",
+    "Mail: Gmail and Outlook also by signing in through the browser, without giving the program your password. It needs, just once, an app of your own created at Google or Microsoft: the tutorial explains it step by step.",
+    "Mail: the server is only read. Nothing is deleted, moved or marked as read."
    ],
-   "totale": 10
+   "totale": 6
   }
  }
 }

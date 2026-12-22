@@ -112,14 +112,14 @@
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Recupera file: confronto di velocità e risultati con Recuva su un disco vero</span></li>
       </ul>
       <h2 id="usciti">Nelle versioni già uscite</h2>
-      <p class="riepilogo-collaudi"><strong>59 Fatto · 35 Parziale · 13 Da fare</strong></p>
+      <p class="riepilogo-collaudi"><strong>64 Fatto · 37 Parziale · 15 Da fare</strong></p>
       <h3>Controlli automatici a ogni versione <span class="conta">8/8</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Circa 1.200 collaudi automatici, verdi due volte di fila su ogni modifica</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Analisi del codice (Clippy): nessun avviso</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Dipendenze controllate con cargo audit e cargo deny: nessuna vulnerabilità</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Segreti nel codice cercati con Gitleaks: nessuno</span></li>
-        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Programmi, pacchetti macOS, APK e immagine Docker scansionati con Trivy e Grype: nessuna vulnerabilità grave</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Programmi Windows e Linux e librerie dell&#x27;app Android e di macOS scansionati con Trivy e Grype: nessuna vulnerabilità grave. L&#x27;immagine Docker ha quelle di Debian e di ffmpeg che non hanno ancora una correzione</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Ogni file scaricabile firmato (Ed25519) e firma verificata dal programma</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Revisioni di sicurezza indipendenti sul Remoto, sul Browser, sui Backup e sull&#x27;azione automatica di Pianifica: tutti i reperti veri corretti e riprovati</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Tutte le 27 lingue del sito e dell&#x27;app controllate: stessi segnaposto, nessuna voce mancante</span></li>
@@ -221,7 +221,17 @@
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Tidal Link: avvio del codice provato dal vero, la copia mai provata con un account vero</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">File scaricati (Netflix, pacchetti dei dati di Spotify e di YouTube): provati con file di prova, non con pacchetti veri</span></li>
       </ul>
-      <h3>App Android e Remoto <span class="conta">11/17</span></h3>
+      <h3>Esporta: posta <span class="conta">4/7</span></h3>
+      <ul class="collaudi">
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Copia di una casella di prova da 3.003 messaggi, identica al server byte per byte</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Seconda copia: nessun doppione, e sul server niente cambia (nemmeno «letto»)</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Messaggi ostili aperti nel browser: nessuno script, nessuna chiamata in rete</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Allegati e cartelle con lo stesso nome accentato scritto in due modi restano separati: collaudo automatico su Mac, Windows e Linux</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Login nel browser per Gmail e Outlook: collaudato in automatico contro server finti; i server veri di Google e Microsoft hanno risposto a un token finto col rifiuto atteso. Un login vero non è ancora stato fatto</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Una casella vera: Gmail, Outlook, Yahoo, iCloud o di un altro servizio</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Da fare</span><span class="voce">Posta su un Mac e su un Linux veri</span></li>
+      </ul>
+      <h3>App Android e Remoto <span class="conta">12/19</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Remoto del PC: chiavi, abbinamento, limiti, condivisione dei file, 51 collaudi e 12 reperti di sicurezza corretti</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">App sul telefono, modalità «Questo telefono»: «Elimina tutti i doppioni» provato con gruppi di prova (file nel Cestino, quelli da tenere restano)</span></li>
@@ -233,6 +243,8 @@
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">«Annulla l&#x27;ultimo» dalla modalità «Questo telefono»: prima non rimetteva i file, corretto e riprovato su un telefono vero</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Salute, Monitor, Controlli, Automazioni, Programmi, Browser, Sincronizza e Backup dal telefono: pagine lette su un telefono abbinato; le azioni che cambiano il PC (aggiornare, disinstallare, avviare) solo con collaudi automatici</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Aspetto: tema in tendina, interruttori Scuro e Come il telefono, provati su un telefono vero</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">App Android: in Export la riga «E-mail» c&#x27;è, grigia e non cliccabile finché la casella non è collegata sul PC; provata su un telefono vero (OnePlus 11)</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Parziale</span><span class="voce">Remoto attraverso un relay proprio: abbinamento riuscito su un telefono vero, ma cambiando schermata in fretta spesso dice «il PC non risponde». PC e telefono uscivano dallo stesso indirizzo: con indirizzi diversi è da provare</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">App Android: «Controlla versione» a mano, provata su un telefono vero</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">App Android: «Svuota cache» provata su Xiaomi (app scelte) e OnePlus (tutte le app: 44 svuotate su 45, tre tengono la loro cache anche col tasto di Android); le altre marche sono da provare</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Fatto</span><span class="voce">Cestino del PC dal telefono, con «Annulla l&#x27;ultimo»: su Windows non funzionava, corretto e riprovato</span></li>
@@ -246,7 +258,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.26.0 · open source (GPL-3.0) · fatto con Claude, di Anthropic
+  <div class="giro">Master Organizer 0.27.0 · open source (GPL-3.0) · fatto con Claude, di Anthropic
     <p>Software gratuito fornito «così com'è», senza garanzie. Non affiliato a Microsoft, alle distribuzioni Linux né alle fonti di dati citate; i marchi sono dei rispettivi titolari.</p>
     <p><a href="/docs.html">Documentazione</a> · <a href="/privacy.html">Privacy e cookie</a> · <a href="/note-legali.html">Note legali</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

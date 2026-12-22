@@ -298,10 +298,12 @@
       <p>把扫描件变成可以搜索和复制文字的 PDF。<strong>预览</strong>会告诉你有多少页没有文字；<strong>将已勾选项转为可搜索</strong>会在每个文件旁创建一个以「_ocr」结尾的新文件。页面外观不变，原文件保留。勾选<strong>也包括照片（JPG、PNG、TIFF）</strong>后，每张文档照片都会变成 PDF。</p>
       <p>文字由 Tesseract 在你的电脑上读取：文档不会上网。需要 Tesseract，处理 PDF 还需要 Ghostscript：缺少时本部分会自动安装。选择<strong>文档语言</strong>；首次使用时会从 GitHub 下载其语言包。</p>
       <h2 id="s31">导出</h2>
-      <p><strong>导出</strong>分组把你在音乐和视频服务中的内容保存到电脑上，格式为任何电子表格都能打开的 CSV 文件：播放列表、收藏、已观看的内容、历史记录。这些是只读备份：服务中的内容不会有任何改动。它们存放在<strong>备份文件夹</strong>中，每个账户一个子文件夹，最新的备份在“ultimo”中，历史保存在带日期的 zip 文件里。密码不会保存；token 和 Cookie 加密保存在这台电脑上。</p>
+      <p><strong>导出</strong>分组把你在音乐和视频服务中的内容（播放列表、收藏、已观看的内容、历史记录）保存到电脑上，格式为任何电子表格都能打开的 CSV 文件，并保存你的邮件。这些是只读备份：服务中的内容不会有任何改动。它们存放在<strong>备份文件夹</strong>中，每个账户一个子文件夹；对于音乐和视频，最新的备份在“ultimo”中，历史保存在带日期的 zip 文件里。token、Cookie 和邮箱密码保留在这台电脑上：在 Windows 上已加密，在 Linux 和 Mac 上保存在只有你的用户才能读取的文件中。其他密码不会保存。</p>
       <p><strong>Spotify</strong>：需要一个你自己的免费 Spotify 应用（<strong>Spotify 教程</strong>会一步一步带你创建，只需要 Client ID）。最多 10 个个人资料。<strong>立即备份</strong>会保存播放列表、收藏的歌曲和专辑、播客、有声书、关注的艺人和收听历史；<strong>计划…</strong>会每天、每周一次或每隔若干天重做一次。<strong>导入备份…</strong>会把备份放回某个个人资料，也可以是新账户：你可以保留已有内容或将其替换，在改动任何东西之前，你会看到将添加和将移除的数量。</p>
       <p><strong>已下载的文件</strong>：把各服务允许你下载的文件合并为 CSV：Netflix 观看历史、你的 Netflix 或 Spotify 数据包、YouTube 的 Google Takeout。选择文件夹或 zip；重复项会被去除。每份教程都会说明到哪里申请文件。</p>
       <p><strong>带 API 的服务</strong>：Jellyfin、Emby 和 Plex（已观看和收藏）、Trakt、Tidal 和 YouTube，使用各服务的官方授权，并各有一份教程。<strong>其他服务</strong>收录没有开放官方 API 的服务：Deezer（公开个人资料，无需登录）、YouTube Music（使用浏览器的 Cookie，其效力等同于密码）和 Tidal Link（使用一个代码，无需创建应用）。它们可能会失效，也可能违反服务条款：各自的教程会说明你要承担的风险。</p>
+      <p><strong>邮件</strong>：通过 IMAP 备份整个邮箱。邮箱中的每个文件夹对应一个文件夹，每封邮件都有完整的 .eml 文件、可在浏览器中阅读的页面和附件；<span class="file">indice.html</span> 从最新的开始列出它们。之后的备份只获取新邮件。服务器上不会删除、移动任何邮件，也不会标记为已读；你从邮箱中移除的邮件会保留在备份中。备份未加密：请自行保护该文件夹。</p>
+      <p>几乎所有邮箱都用地址和密码关联（Yahoo 和 iCloud 使用应用专用密码）。Gmail 接受应用专用密码或在浏览器中登录；Outlook、Hotmail 和 Microsoft 365 只接受在浏览器中登录。在浏览器中登录需要一个你自己的应用，在 Google 或 Microsoft 的控制台中创建，只需一次：教程会告诉你怎么做。创建时 Microsoft 要求有 Azure 账户，免费，但需要提供支付卡。Proton Mail 和 Tuta 不提供直接的 IMAP 访问。</p>
       <h2 id="s32">程序</h2>
       <p>一次安装你使用的程序，例如在刚装好的电脑上。列表只需写一次：<strong>打开列表</strong>打开列表文件（不存在时会创建），<strong>开始搜索</strong>重新读取它。起初列表中有约二十个常用程序，均未勾选；<strong>添加本机的程序</strong>可把本机已安装的程序加进去。</p>
       <ul><li>Windows：使用 winget。列表位于程序旁边，每个条目需要 winget id，可用 winget search 加名称的命令找到。Windows 只会请求一次管理员权限。如果缺少 winget，程序会尝试从 Microsoft 安装它。已安装的程序会被跳过；</li><li>Linux：apt（Ubuntu、Debian 及其衍生版）、dnf（Fedora）、zypper（openSUSE）或 pacman（Arch 及其衍生版）。密码通过 pkexec 请求，必须已安装 pkexec；</li><li>macOS：Homebrew，必须已安装（brew.sh）。它不会请求密码。</li></ul>
@@ -403,7 +405,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.26.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.27.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

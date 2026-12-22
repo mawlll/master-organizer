@@ -113,14 +113,14 @@
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Hátravan</span><span class="voce">Recover files: speed and results compared with Recuva on a real disk</span></li>
       </ul>
       <h2 id="usciti">In the versions already released</h2>
-      <p class="riepilogo-collaudi"><strong>59 Kész · 35 Részben · 13 Hátravan</strong></p>
+      <p class="riepilogo-collaudi"><strong>64 Kész · 37 Részben · 15 Hátravan</strong></p>
       <h3>Automatic checks on every version <span class="conta">8/8</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">About 1,200 automatic tests, green twice in a row on every change</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Code analysis (Clippy): no warnings</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Dependencies checked with cargo audit and cargo deny: no vulnerabilities</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Secrets in the code searched with Gitleaks: none</span></li>
-        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Programs, macOS packages, APK and Docker image scanned with Trivy and Grype: no serious vulnerabilities</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Windows and Linux programs and the libraries of the Android and macOS versions scanned with Trivy and Grype: no serious vulnerabilities. The Docker image has the Debian and ffmpeg ones that have no fix yet</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Every downloadable file signed (Ed25519), signature checked by the program</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Independent security reviews of Remote, Browser, Backup and the automatic action of Schedule: every real finding fixed and retested</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">All 27 languages of the site and the app checked: same placeholders, no missing entries</span></li>
@@ -222,7 +222,17 @@
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Részben</span><span class="voce">Tidal Link: code start tried for real, the copy never tried with a real account</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Részben</span><span class="voce">Downloaded files (Netflix, Spotify and YouTube data packages): tried with test files, not with real packages</span></li>
       </ul>
-      <h3>Android app and Remote <span class="conta">11/17</span></h3>
+      <h3>Export: mail <span class="conta">4/7</span></h3>
+      <ul class="collaudi">
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Copy of a 3,003-message test mailbox, byte for byte the same as on the server</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Second copy: no duplicates, and nothing changes on the server (not even “read”)</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Hostile messages opened in the browser: no scripts, no network calls</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Attachments and folders with the same accented name written in two ways stay separate: automatic test on Mac, Windows and Linux</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Részben</span><span class="voce">Signing in through the browser for Gmail and Outlook: tested automatically against fake servers; the real Google and Microsoft servers answered a fake token with the expected refusal. A real sign-in has not been done yet</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Hátravan</span><span class="voce">A real mailbox: Gmail, Outlook, Yahoo, iCloud or another service</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Hátravan</span><span class="voce">Mail on a real Mac and a real Linux computer</span></li>
+      </ul>
+      <h3>Android app and Remote <span class="conta">12/19</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Remote on the PC: keys, pairing, limits, file sharing, 51 tests and 12 security findings fixed</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">App on the phone, «This phone» mode: «Delete all duplicates» tried with test groups (files in the Bin, the ones to keep stay)</span></li>
@@ -234,6 +244,8 @@
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">“Undo the last one” in “This phone” mode: it did not put the files back, fixed and tried again on a real phone</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Részben</span><span class="voce">Health, Monitor, Checks, Automations, Apps, Browsers, Sync and Backup from the phone: pages read on a paired phone; the actions that change the PC (update, uninstall, run) only with automatic tests</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Appearance: theme drop-down, Dark and Same as the phone switches, tried on a real phone</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Android app: in Export the “E-mail” row is there, grey and not clickable until the mailbox is linked on the PC; tried on a real phone (OnePlus 11)</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Részben</span><span class="voce">Remote through your own relay: pairing worked on a real phone, but switching screens quickly often says “the PC is not responding”. PC and phone shared the same address: with different addresses it is still to be tried</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Android app: “Check version” by hand, tried on a real phone</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">Android app: “Clear cache” tried on Xiaomi (chosen apps) and OnePlus (all apps: 44 cleared out of 45, three keep their cache even with Android&#x27;s own button); the other brands are still to be tried</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Kész</span><span class="voce">The PC&#x27;s Recycle Bin from the phone, with “Undo the last one”: it did not work on Windows, fixed and tried again</span></li>
@@ -247,7 +259,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.26.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.27.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

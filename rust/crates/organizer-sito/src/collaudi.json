@@ -73,8 +73,8 @@
     },
     {
      "s": "f",
-     "it": "Programmi, pacchetti macOS e APK scansionati con Trivy e Grype: nessuna vulnerabilità grave. L'immagine Docker ha quelle di Debian e di ffmpeg che non hanno ancora una correzione",
-     "en": "Programs, macOS packages and APK scanned with Trivy and Grype: no serious vulnerabilities. The Docker image has the Debian and ffmpeg ones that have no fix yet"
+     "it": "Programmi Windows e Linux e librerie dell'app Android e di macOS scansionati con Trivy e Grype: nessuna vulnerabilità grave. L'immagine Docker ha quelle di Debian e di ffmpeg che non hanno ancora una correzione",
+     "en": "Windows and Linux programs and the libraries of the Android and macOS versions scanned with Trivy and Grype: no serious vulnerabilities. The Docker image has the Debian and ffmpeg ones that have no fix yet"
     },
     {
      "s": "f",
