@@ -73,8 +73,8 @@
     },
     {
      "s": "f",
-     "it": "Programmi, pacchetti macOS, APK e immagine Docker scansionati con Trivy e Grype: nessuna vulnerabilità grave",
-     "en": "Programs, macOS packages, APK and Docker image scanned with Trivy and Grype: no serious vulnerabilities"
+     "it": "Programmi, pacchetti macOS e APK scansionati con Trivy e Grype: nessuna vulnerabilità grave. L'immagine Docker ha quelle di Debian e di ffmpeg che non hanno ancora una correzione",
+     "en": "Programs, macOS packages and APK scanned with Trivy and Grype: no serious vulnerabilities. The Docker image has the Debian and ffmpeg ones that have no fix yet"
     },
     {
      "s": "f",
@@ -565,6 +565,11 @@
      "en": "Hostile messages opened in the browser: no scripts, no network calls"
     },
     {
+     "s": "f",
+     "it": "Allegati e cartelle con lo stesso nome accentato scritto in due modi restano separati: collaudo automatico su Mac, Windows e Linux",
+     "en": "Attachments and folders with the same accented name written in two ways stay separate: automatic test on Mac, Windows and Linux"
+    },
+    {
      "s": "p",
      "it": "Login nel browser per Gmail e Outlook: collaudato in automatico contro server finti; i server veri di Google e Microsoft hanno risposto a un token finto col rifiuto atteso. Un login vero non è ancora stato fatto",
      "en": "Signing in through the browser for Gmail and Outlook: tested automatically against fake servers; the real Google and Microsoft servers answered a fake token with the expected refusal. A real sign-in has not been done yet"
@@ -636,6 +641,16 @@
      "s": "f",
      "it": "Aspetto: tema in tendina, interruttori Scuro e Come il telefono, provati su un telefono vero",
      "en": "Appearance: theme drop-down, Dark and Same as the phone switches, tried on a real phone"
+    },
+    {
+     "s": "f",
+     "it": "App Android: in Export la riga «E-mail» c'è, grigia e non cliccabile finché la casella non è collegata sul PC; provata su un telefono vero (OnePlus 11)",
+     "en": "Android app: in Export the “E-mail” row is there, grey and not clickable until the mailbox is linked on the PC; tried on a real phone (OnePlus 11)"
+    },
+    {
+     "s": "p",
+     "it": "Remoto attraverso un relay proprio: abbinamento riuscito su un telefono vero, ma cambiando schermata in fretta spesso dice «il PC non risponde». PC e telefono uscivano dallo stesso indirizzo: con indirizzi diversi è da provare",
+     "en": "Remote through your own relay: pairing worked on a real phone, but switching screens quickly often says “the PC is not responding”. PC and phone shared the same address: with different addresses it is still to be tried"
     },
     {
      "s": "f",
