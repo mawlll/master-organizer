@@ -11,6 +11,7 @@ const TESTA: &str = "| Crate | Version | License |\n|---|---|---|\n";
 
 /// Il testo nuovo del file: la parte prima della tabella resta, le righe si rifanno.
 pub fn aggiorna(testo: &str, metadata: &str) -> Result<String, String> {
+    let testo = &testo.replace("\r\n", "\n"); // git su Windows puo' averlo estratto cosi'
     let fine = testo.find(TESTA).ok_or("intestazione della tabella non trovata in THIRD_PARTY.md")? + TESTA.len();
     let m: serde_json::Value = serde_json::from_str(metadata).map_err(|e| e.to_string())?;
     let mut righe: Vec<(String, String, String)> = m["packages"]

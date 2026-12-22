@@ -624,7 +624,7 @@ fn codifiche_non_dichiarate_e_winmail() {
     let l = messaggio::leggi(m.as_bytes(), 5);
     assert_eq!(l.allegati.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>(), ["winmail.dat", "contratto.docx"]);
     assert_eq!(l.allegati[1].1, b"dentro");
-    let tagliato = messaggio::leggi(m[..m.len() - 12].as_bytes(), 5);
+    let tagliato = messaggio::leggi(&m.as_bytes()[..m.len() - 12], 5);
     assert_eq!(tagliato.allegati[0].0, "winmail.dat");
 }
 

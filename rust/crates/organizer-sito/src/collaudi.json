@@ -16,6 +16,39 @@
   "gruppi": [
    {
     "titolo": {
+     "it": "Posta: copia di una casella intera in cartelle (IMAP)",
+     "en": "Mail: copy a whole mailbox into folders (IMAP)"
+    },
+    "voci": [
+     {
+      "s": "f",
+      "it": "Copia di una casella di prova da 3.003 messaggi, identica al server byte per byte",
+      "en": "Copy of a 3,003-message test mailbox, byte for byte the same as on the server"
+     },
+     {
+      "s": "f",
+      "it": "Seconda copia: nessun doppione, e sul server niente cambia (nemmeno «letto»)",
+      "en": "Second copy: no duplicates, and nothing changes on the server (not even “read”)"
+     },
+     {
+      "s": "f",
+      "it": "Messaggi ostili aperti nel browser: nessuno script, nessuna chiamata in rete",
+      "en": "Hostile messages opened in the browser: no scripts, no network calls"
+     },
+     {
+      "s": "d",
+      "it": "Una casella vera: Gmail, Yahoo, iCloud o di un altro servizio",
+      "en": "A real mailbox: Gmail, Yahoo, iCloud or another service"
+     },
+     {
+      "s": "d",
+      "it": "Mac e Linux",
+      "en": "Mac and Linux"
+     }
+    ]
+   },
+   {
+    "titolo": {
      "it": "Ancora da fare",
      "en": "Still to do"
     },

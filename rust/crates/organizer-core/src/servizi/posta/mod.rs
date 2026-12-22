@@ -36,6 +36,9 @@ mod peso;
 use imap::{Cartella, Guasto, Imap, Voce, pulito};
 use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto, tagliato};
 
+/// Una cartella letta: validita' dei numeri, messaggi, vero se l'elenco e' completo.
+type Elenco = (u64, Vec<Voce>, bool);
+
 const PORTA: u16 = 993;
 /// Quanti messaggi e quanti byte si chiedono in un colpo solo.
 const INSIEME: usize = 25;
@@ -435,8 +438,8 @@ impl<'a> Copia<'a> {
         dove
     }
 
-    /// Apre una cartella e ne legge l'elenco. Se la rete ci cade sopra piu' volte di fila si salta.
-    fn guarda(&mut self, i: &mut Imap<'_>, c: &Cartella) -> imap::Fatto<Result<(u64, Vec<Voce>, bool), String>> {
+    /// Apre una cartella e ne legge l'elenco (vuoto il motivo se si salta). Se la rete ci cade sopra piu' volte di fila si salta.
+    fn guarda(&mut self, i: &mut Imap<'_>, c: &Cartella) -> imap::Fatto<Result<Elenco, String>> {
         let chiave = chiave_di(&c.grezzo);
         if self.cartelle_cadute.get(&chiave).is_some_and(|&n| n >= CADUTE_UGUALI) {
             return Ok(Err(String::new()));
