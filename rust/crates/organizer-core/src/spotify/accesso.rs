@@ -162,7 +162,7 @@ fn leggi_ritorno(testo: &str, porta: u16, stato: &str) -> Ritorno {
         .find(|(n, _)| n.trim().eq_ignore_ascii_case("host"))
         .map(|(_, v)| v.trim().to_string())
         .unwrap_or_default();
-    if metodo != "GET" || host != format!("127.0.0.1:{porta}") {
+    if metodo != "GET" || ![format!("127.0.0.1:{porta}"), format!("localhost:{porta}")].contains(&host) {
         return Ritorno::Estraneo;
     }
     let (percorso, query) = bersaglio.split_once('?').unwrap_or((bersaglio, ""));
@@ -190,7 +190,7 @@ fn leggi_ritorno(testo: &str, porta: u16, stato: &str) -> Ritorno {
     }
     match (codice, errore) {
         (_, true) => Ritorno::Annullato,
-        (Some(c), false) if !c.is_empty() && c.len() < 2048 => Ritorno::Codice(c),
+        (Some(c), false) if !c.is_empty() && c.len() < 4096 => Ritorno::Codice(c),
         _ => Ritorno::Estraneo,
     }
 }

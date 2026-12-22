@@ -28,12 +28,14 @@ pub const ACCESSO: &str = "https://auth.trakt.tv";
 
 pub const FORNITORE: Fornitore = Fornitore {
     servizio: Servizio::Trakt,
+    app: "Trakt",
     autorizza: "https://auth.trakt.tv/oauth/authorize",
     token: "https://auth.trakt.tv/oauth/token",
     permessi: "",
     extra: &[],
     con_segreto: false,
     corpo_json: true,
+    ritorno: "127.0.0.1",
 };
 
 const LIMITE: usize = 100;
@@ -67,8 +69,8 @@ fn aspetta(d: Duration) {
 /// Collega un account: chiede un codice, `mostra(indirizzo, codice)` lo fa vedere all'utente,
 /// poi aspetta che l'utente lo confermi su Trakt (al massimo quanto dice Trakt, 10 minuti).
 pub fn collega(ferma: &Ferma, mostra: &dyn Fn(&str, &str) -> Esito<()>) -> Esito<Account> {
-    let cid = super::oauth::client_id(Servizio::Trakt)?;
-    let sec = super::oauth::segreto(Servizio::Trakt);
+    let cid = super::oauth::client_id("Trakt")?;
+    let sec = super::oauth::segreto("Trakt");
     let v = match posta(&format!("{ACCESSO}/oauth/device/code"), &json!({ "client_id": cid }), ferma)? {
         (200, v) => v,
         (c, _) => return Err(Errore::valore(tf("Trakt ha risposto {0}: controlla il Client ID.", &[&c]))),
@@ -184,7 +186,7 @@ pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoCopia
     let a = super::account_di(id, Servizio::Trakt)?;
     super::con_esito(&a, || {
         let mut s = Sessione::apri(FORNITORE, &a.id, ferma)?;
-        s.intestazioni = intestazioni(&super::oauth::client_id(Servizio::Trakt)?);
+        s.intestazioni = intestazioni(&super::oauth::client_id("Trakt")?);
         let mut file: Vec<(String, Vec<u8>)> = Vec::new();
         let mut esito = EsitoCopia::default();
         let parti: [(&str, &[&str], &str); 4] = [

@@ -927,7 +927,15 @@ fn servizi() -> Command {
         .subcommand(
             con_aiuto(comando("collega-posta"), "collega una casella di posta (IMAP, sola lettura): la password si chiede e resta su questo computer")
                 .arg(Arg::new("indirizzo").value_name("E-MAIL").required(true))
-                .arg(Arg::new("server").long("server").value_name("HOST[:PORTA]").help(t("il server IMAP (normale: quello del servizio, o imap.<dominio>)"))),
+                .arg(Arg::new("server").long("server").value_name("HOST[:PORTA]").help(t("il server IMAP (normale: quello del servizio, o imap.<dominio>)")))
+                .arg(
+                    Arg::new("browser")
+                        .long("browser")
+                        .value_name("SERVIZIO")
+                        .value_parser(["gmail", "outlook"])
+                        .conflicts_with("server")
+                        .help(t("login nel browser invece della password (serve prima il client-id della tua app)")),
+                ),
         )
         .subcommand(
             con_aiuto(comando("collega-server"), "collega un utente di Jellyfin o Emby (la password si chiede e non si salva)")
@@ -939,13 +947,13 @@ fn servizi() -> Command {
                 .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["tidal", "youtube", "trakt", "plex", "tidalapp"])),
         )
         .subcommand(
-            con_aiuto(comando("client-id"), "il Client ID della tua app (Tidal, YouTube, Trakt)")
-                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["tidal", "youtube", "trakt"]))
+            con_aiuto(comando("client-id"), "il Client ID della tua app (Tidal, YouTube, Trakt, Gmail, Outlook)")
+                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["tidal", "youtube", "trakt", "gmail", "outlook"]))
                 .arg(Arg::new("valore").value_name("CLIENT_ID").required(true)),
         )
         .subcommand(
-            con_aiuto(comando("segreto"), "il client secret della tua app (YouTube desktop, Trakt): si chiede e si salva cifrato")
-                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["youtube", "trakt"])),
+            con_aiuto(comando("segreto"), "il client secret della tua app (YouTube desktop, Trakt, Gmail): si chiede e si salva cifrato")
+                .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["youtube", "trakt", "gmail"])),
         )
         .subcommand(con_aiuto(comando("copia"), "fa adesso la copia di un account").arg(id()))
         .subcommand(
@@ -954,6 +962,23 @@ fn servizi() -> Command {
                 .arg(bandiera("si").help(t("scollega davvero: senza, dice solo cosa succede"))),
         )
         .subcommand(con_aiuto(comando("cartella"), "dove vanno le copie").arg(Arg::new("percorso").value_name("CARTELLA").value_parser(percorso)))
+}
+
+/// La pagina del consenso: si apre, e si scrive per chi e' senza browser qui.
+#[cfg(feature = "servizi")]
+fn apri_consenso(url: &str) -> Esito<()> {
+    eprintln!("{}", t("Si apre il browser per il consenso. Se non si apre, copia questo indirizzo:"));
+    eprintln!("{url}");
+    let _ = crate::processo::apri_indirizzo(url);
+    Ok(())
+}
+
+/// Il nome dell'app di chi usa il programma, com'e' salvato fra le impostazioni.
+#[cfg(feature = "servizi")]
+fn app_di(nome: &str) -> Esito<&'static str> {
+    use crate::servizi as sv;
+    let posta = sv::posta::accesso::fornitore(nome).map(|f| f.app);
+    posta.or_else(|| sv::servizio_di(nome).map(sv::Servizio::nome)).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))
 }
 
 #[cfg(feature = "servizi")]
@@ -1018,6 +1043,11 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
         #[cfg(feature = "browser")]
         "collega-posta" => {
             let posta = testo_di(s, "indirizzo");
+            if let Some(f) = s.get_one::<String>("browser").and_then(|n| sv::posta::accesso::fornitore(n)) {
+                let a = sv::posta::collega_dal_browser(f, posta, &c.ferma, &apri_consenso)?;
+                u.riga(&tf("Collegato: {0} {1} (id {2}).", &[&a.servizio.nome(), &a.nome, &crate::spotify::impronta(&a.id)]));
+                return Ok(OK);
+            }
             let server = match s.get_one::<String>("server") {
                 Some(x) => x.clone(),
                 None => sv::posta::server_per(posta)?,
@@ -1050,16 +1080,10 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
         }
         "collega" => {
             let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
-            let apri = |url: &str| -> Esito<()> {
-                eprintln!("{}", t("Si apre il browser per il consenso. Se non si apre, copia questo indirizzo:"));
-                eprintln!("{url}");
-                let _ = crate::processo::apri_indirizzo(url);
-                Ok(())
-            };
             let a = match servizio {
-                sv::Servizio::Tidal => sv::tidal::collega(&c.ferma, &apri)?,
-                sv::Servizio::Youtube => sv::youtube::collega(&c.ferma, &apri)?,
-                sv::Servizio::Plex => sv::plex::collega(&c.ferma, &apri)?,
+                sv::Servizio::Tidal => sv::tidal::collega(&c.ferma, &apri_consenso)?,
+                sv::Servizio::Youtube => sv::youtube::collega(&c.ferma, &apri_consenso)?,
+                sv::Servizio::Plex => sv::plex::collega(&c.ferma, &apri_consenso)?,
                 sv::Servizio::Trakt => sv::trakt::collega(&c.ferma, &|url: &str, codice: &str| {
                     eprintln!("{}", tf("Su {0} scrivi il codice: {1}", &[&url, &codice]));
                     let _ = crate::processo::apri_indirizzo(url);
@@ -1076,16 +1100,15 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             Ok(OK)
         }
         "client-id" => {
-            let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
-            sv::oauth::metti_client_id(servizio, testo_di(s, "valore"))?;
+            sv::oauth::metti_client_id(app_di(testo_di(s, "servizio"))?, testo_di(s, "valore"))?;
             u.riga(&t("Client ID salvato."));
             Ok(OK)
         }
         #[cfg(feature = "browser")]
         "segreto" => {
-            let servizio = sv::servizio_di(testo_di(s, "servizio")).ok_or_else(|| Errore::valore(t("Servizio sconosciuto.")))?;
+            let app = app_di(testo_di(s, "servizio"))?;
             let segreto = leggi_password(&t("Client secret:"))?;
-            sv::oauth::metti_segreto(servizio, &segreto)?;
+            sv::oauth::metti_segreto(app, &segreto)?;
             u.riga(&t("Client secret salvato, cifrato."));
             Ok(OK)
         }

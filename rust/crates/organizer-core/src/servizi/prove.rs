@@ -342,10 +342,10 @@ fn server_collega_copia_e_scollega() {
 
 // --- servizi con login (Tidal, YouTube, Trakt, Plex) con servizi finti ----------------------
 
-type Gestore = Box<dyn Fn(&Richiesta) -> Option<(u16, Value)> + Send + Sync>;
+pub(super) type Gestore = Box<dyn Fn(&Richiesta) -> Option<(u16, Value)> + Send + Sync>;
 
 /// Un servizio finto: il primo gestore che risponde vince; il resto 404. Registra le chiamate.
-fn finti(p: &Prova, gestori: Vec<Gestore>) -> Arc<Mutex<Vec<String>>> {
+pub(super) fn finti(p: &Prova, gestori: Vec<Gestore>) -> Arc<Mutex<Vec<String>>> {
     let chiamate = Arc::new(Mutex::new(Vec::new()));
     let c2 = chiamate.clone();
     let finta: CompletaFinta = Arc::new(move |r: &Richiesta| {
@@ -364,20 +364,21 @@ fn finti(p: &Prova, gestori: Vec<Gestore>) -> Arc<Mutex<Vec<String>>> {
     chiamate
 }
 
-fn su(prefisso: &'static str, f: impl Fn(&Richiesta) -> (u16, Value) + Send + Sync + 'static) -> Gestore {
+pub(super) fn su(prefisso: &'static str, f: impl Fn(&Richiesta) -> (u16, Value) + Send + Sync + 'static) -> Gestore {
     Box::new(move |r: &Richiesta| r.url.starts_with(prefisso).then(|| f(r)))
 }
 
 /// Il browser finto: legge `redirect_uri` e `state` dal consenso e torna col codice «cod1».
-fn browser_finto(url: &str) -> crate::base::Esito<()> {
+pub(super) fn browser_finto(url: &str) -> crate::base::Esito<()> {
     let query = url.split_once('?').map(|x| x.1).unwrap_or_default();
     let campo = |k: &str| {
         query.split('&').find_map(|c| c.strip_prefix(&format!("{k}="))).map(crate::spotify::accesso::decodifica).unwrap_or_default()
     };
     let (ritorno, stato) = (campo("redirect_uri"), campo("state"));
-    let porta = ritorno.trim_start_matches("http://127.0.0.1:").trim_end_matches('/').to_string();
+    let porta = ritorno.trim_end_matches('/').rsplit(':').next().unwrap().to_string();
+    let host = ritorno.trim_start_matches("http://").trim_end_matches('/');
     let mut s = std::net::TcpStream::connect(format!("127.0.0.1:{porta}")).unwrap();
-    write!(s, "GET /?code=cod1&state={stato} HTTP/1.1\r\nHost: 127.0.0.1:{porta}\r\n\r\n").unwrap();
+    write!(s, "GET /?code=cod1&state={stato} HTTP/1.1\r\nHost: {host}\r\n\r\n").unwrap();
     std::mem::forget(s); // resta aperta finche' Organizer risponde
     Ok(())
 }
@@ -393,7 +394,6 @@ fn prepara_copie(p: &Prova) {
 
 #[test]
 fn tidal_login_cursore_e_playlist() {
-    use super::Servizio;
     let p = Prova::nuova();
     prepara_copie(&p);
     let traccia = |id: &str, titolo: &str| {
@@ -435,7 +435,7 @@ fn tidal_login_cursore_e_playlist() {
     );
     let f = Ferma::nuovo();
     assert!(super::tidal::collega(&f, &browser_finto).is_err()); // manca il Client ID
-    super::oauth::metti_client_id(Servizio::Tidal, "cid-tidal").unwrap();
+    super::oauth::metti_client_id("Tidal", "cid-tidal").unwrap();
     let a = super::tidal::collega(&f, &browser_finto).unwrap();
     assert_eq!((a.nome.as_str(), a.utente.as_str()), ("anna", "77"));
     let e = super::tidal::copia(&a.id, &f, &|_| {}).unwrap();
@@ -456,7 +456,6 @@ fn tidal_login_cursore_e_playlist() {
 
 #[test]
 fn youtube_mi_piace_iscrizioni_e_playlist() {
-    use super::Servizio;
     let p = Prova::nuova();
     prepara_copie(&p);
     let video = |id: &str| json!({"snippet": {"title": format!("V {id}"), "videoOwnerChannelTitle": "Ch", "publishedAt": "2026-01-01T00:00:00Z"}, "contentDetails": {"videoId": id}});
@@ -485,9 +484,9 @@ fn youtube_mi_piace_iscrizioni_e_playlist() {
         ],
     );
     let f = Ferma::nuovo();
-    super::oauth::metti_client_id(Servizio::Youtube, "123-abc.apps.googleusercontent.com").unwrap();
+    super::oauth::metti_client_id("YouTube", "123-abc.apps.googleusercontent.com").unwrap();
     assert!(super::youtube::collega(&f, &browser_finto).is_err()); // manca il client secret
-    super::oauth::metti_segreto(Servizio::Youtube, "sec-yt").unwrap();
+    super::oauth::metti_segreto("YouTube", "sec-yt").unwrap();
     let a = super::youtube::collega(&f, &browser_finto).unwrap();
     assert_eq!((a.nome.as_str(), a.utente.as_str()), ("Il mio canale", "UCx"));
     // il segreto non sta nelle impostazioni
@@ -505,7 +504,6 @@ fn youtube_mi_piace_iscrizioni_e_playlist() {
 
 #[test]
 fn trakt_codice_pagine_e_voti() {
-    use super::Servizio;
     let p = Prova::nuova();
     prepara_copie(&p);
     let tentativi = Arc::new(Mutex::new(0));
@@ -548,7 +546,7 @@ fn trakt_codice_pagine_e_voti() {
         ],
     );
     let f = Ferma::nuovo();
-    super::oauth::metti_client_id(Servizio::Trakt, "cid-tr").unwrap();
+    super::oauth::metti_client_id("Trakt", "cid-tr").unwrap();
     let mostrato = Arc::new(Mutex::new(String::new()));
     let m2 = mostrato.clone();
     let a = super::trakt::collega(&f, &move |url: &str, codice: &str| {

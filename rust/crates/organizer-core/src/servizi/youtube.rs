@@ -22,12 +22,14 @@ pub const API: &str = "https://www.googleapis.com/youtube/v3";
 
 pub const FORNITORE: Fornitore = Fornitore {
     servizio: Servizio::Youtube,
+    app: "YouTube",
     autorizza: "https://accounts.google.com/o/oauth2/v2/auth",
     token: "https://oauth2.googleapis.com/token",
     permessi: "https://www.googleapis.com/auth/youtube.readonly",
     extra: &[("access_type", "offline"), ("prompt", "consent select_account")],
     con_segreto: true,
     corpo_json: false,
+    ritorno: "127.0.0.1",
 };
 
 /// Pagine al massimo per elenco (50 voci a pagina).

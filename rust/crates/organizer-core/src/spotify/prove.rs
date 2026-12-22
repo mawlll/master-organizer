@@ -229,6 +229,8 @@ fn il_ritorno_dal_browser_si_controlla() {
     assert_eq!(ritorno(ok, 5000, "s2"), None);
     assert_eq!(ritorno("GET /?code=ABC HTTP/1.1\r\nHost: 127.0.0.1:5000\r\n\r\n", 5000, "s1"), None);
     assert_eq!(ritorno(&ok.replace("127.0.0.1:5000", "evil.example:5000"), 5000, "s1"), None);
+    assert_eq!(ritorno(&ok.replace("127.0.0.1:5000", "localhost:5000"), 5000, "s1"), Some(Ok("ABC".into())), "Microsoft torna su localhost");
+    assert_eq!(ritorno(&ok.replace("127.0.0.1:5000", "localhost:5001"), 5000, "s1"), None);
     assert_eq!(ritorno(&ok.replace("GET /?", "GET /x?"), 5000, "s1"), None);
     assert_eq!(ritorno(&ok.replace("GET", "POST"), 5000, "s1"), None);
     // annullato su Spotify

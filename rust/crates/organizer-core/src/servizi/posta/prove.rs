@@ -23,6 +23,9 @@ struct Casella {
     cassette: Vec<Cassetta>,
     password: &'static str,
     capacita: &'static str,
+    host: &'static str,
+    /// i token d'accesso buoni (login dal browser)
+    gettoni: Vec<&'static str>,
     /// uid che il server non sa dare: rifiuta tutto il gruppo
     rovinato: u32,
     /// uid che fa chiudere la connessione al server, ogni volta
@@ -83,6 +86,18 @@ impl Server {
     fn comando(&mut self, riga: &str) {
         let c = self.c.clone();
         let mut c = c.lock().unwrap();
+        if let Some(segno) = self.attesa.take_if(|s| s.starts_with('X')) {
+            // come Google e Microsoft: il motivo del rifiuto in un secondo «+», poi una riga vuota
+            let giusta = |g: &&str| riga == base64(format!("user=anna@esempio.it\x01auth=Bearer {g}\x01\x01").as_bytes());
+            if riga.is_empty() {
+                return self.di(&format!("{} NO [AUTHENTICATIONFAILED] Invalid credentials acc-male", &segno[1..]));
+            }
+            if c.gettoni.iter().any(giusta) {
+                return self.di(&format!("{} OK dentro", &segno[1..]));
+            }
+            self.attesa = Some(segno);
+            return self.di("+ eyJzdGF0dXMiOiI0MDAifQ==");
+        }
         if let Some(segno) = self.attesa.take() {
             let giusta = base64(format!("\0anna@esempio.it\0{}", c.password).as_bytes());
             let esito = if riga == giusta { "OK dentro".to_string() } else { format!("NO [AUTHENTICATIONFAILED] sbagliata {}", c.password) };
@@ -94,7 +109,7 @@ impl Server {
         match verbo {
             "CAPABILITY" => self.di(&format!("* CAPABILITY IMAP4rev1 {}", c.capacita)),
             "AUTHENTICATE" => {
-                self.attesa = Some(segno.to_string());
+                self.attesa = Some(if resto.ends_with("XOAUTH2") { format!("X{segno}") } else { segno.to_string() });
                 return self.di("+ ");
             }
             "LOGIN" => {
@@ -173,6 +188,8 @@ fn casella(p: &Prova, cassette: Vec<Cassetta>) -> Arc<Mutex<Casella>> {
         cassette,
         password: r#"se"gr\eta"#,
         capacita: "AUTH=PLAIN X-GM-EXT-1",
+        host: "imap.esempio.it",
+        gettoni: Vec::new(),
         rovinato: 0,
         uccide: 0,
         illeggibile: 0,
@@ -183,7 +200,7 @@ fn casella(p: &Prova, cassette: Vec<Cassetta>) -> Arc<Mutex<Casella>> {
     }));
     let c2 = c.clone();
     let finto: FiloFinto = Arc::new(move |host: &str, porta: u16| {
-        assert_eq!((host, porta), ("imap.esempio.it", 993));
+        assert_eq!((host, porta), (c2.lock().unwrap().host, 993));
         let mut s = Server { c: c2.clone(), fuori: Vec::new(), dentro: Vec::new(), aperta: None, attesa: None, caduto: false };
         if c2.lock().unwrap().occupato > 0 {
             c2.lock().unwrap().occupato -= 1;
@@ -694,6 +711,112 @@ fn senza_posto_non_si_comincia() {
     assert_eq!(c.lock().unwrap().dati, 0);
 }
 
+/// Il login nel browser: Microsoft torna su «localhost», non vuole segreti e cambia il token di
+/// rinnovo ogni volta; se la rete cade si rientra con un token nuovo.
+#[test]
+fn outlook_dal_browser() {
+    use super::super::prove::{browser_finto, finti, su};
+    let p = Prova::nuova();
+    let c = casella(&p, vec![cassetta("INBOX", vec![(1, 0, semplice("Uno", "1")), (2, 0, semplice("Due", "2"))])]);
+    {
+        let mut c = c.lock().unwrap();
+        (c.host, c.capacita, c.gettoni) = ("outlook.office365.com", "AUTH=PLAIN AUTH=XOAUTH2", vec!["acc-0"]);
+    }
+    let giro = std::sync::atomic::AtomicUsize::new(0);
+    let chiamate = finti(
+        &p,
+        vec![su("https://login.microsoftonline.com/common/oauth2/v2.0/token", move |r| {
+            let corpo = String::from_utf8_lossy(r.corpo.as_deref().unwrap()).to_string();
+            let n = giro.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            assert!(!corpo.contains("client_secret"), "{corpo}");
+            if n == 0 {
+                assert!(corpo.contains("code=cod1") && corpo.contains("code_verifier=") && corpo.contains("redirect_uri=http%3A%2F%2Flocalhost%3A"), "{corpo}");
+            } else {
+                assert!(corpo.contains(&format!("refresh_token=rin-{}", n - 1)), "sempre l'ultimo: {corpo}");
+            }
+            (200, serde_json::json!({"access_token": format!("acc-{n}"), "refresh_token": format!("rin-{n}")}))
+        })],
+    );
+    let f = &accesso::OUTLOOK;
+    let apri = |url: &str| {
+        assert!(url.starts_with("https://login.microsoftonline.com/common/oauth2/v2.0/authorize?") && url.contains("login_hint=anna%40esempio.it"), "{url}");
+        assert!(url.contains("IMAP.AccessAsUser.All") && url.contains("offline_access") && url.contains("code_challenge_method=S256"), "{url}");
+        browser_finto(url)
+    };
+    let e = collega_dal_browser(f, "anna@esempio.it", &Ferma::nuovo(), &apri).unwrap_err().to_string();
+    assert!(e.contains("Client ID") && e.contains("Outlook"), "{e}");
+    super::super::oauth::metti_client_id("Outlook", "11111111-2222-3333-4444-555555555555").unwrap();
+    assert!(collega_dal_browser(f, "senza chiocciola", &Ferma::nuovo(), &apri).is_err());
+    assert!(chiamate.lock().unwrap().is_empty(), "niente rete prima del tempo");
+    let a = collega_dal_browser(f, " anna@esempio.it ", &Ferma::nuovo(), &apri).unwrap();
+    assert_eq!((a.id.as_str(), a.indirizzo.as_str()), ("posta|outlook.office365.com|anna@esempio.it", "outlook.office365.com"));
+    assert_eq!(chiamate.lock().unwrap().len(), 1, "il token del login vale per il primo collegamento");
+
+    // la rete cade a meta': ogni rientro chiede un token nuovo, con l'ultimo rinnovo avuto
+    {
+        let mut c = c.lock().unwrap();
+        (c.gettoni, c.cade_dopo) = (vec!["acc-1", "acc-2"], 1);
+    }
+    let copie = p.t.join("copie").display().to_string();
+    super::super::modifica(|i| {
+        i.destinazione = copie;
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(copia_di(&a).nuovi, 2);
+    assert_eq!(chiamate.lock().unwrap().len(), 3);
+    assert!(token(&a.id).unwrap().ends_with("oauth:Outlook:rin-2"));
+    // niente token fra le impostazioni
+    let scritto = fs::read_to_string(super::super::cartella().join("servizi.json")).unwrap();
+    assert!(!scritto.contains("rin-") && !scritto.contains("acc-"));
+}
+
+/// Gmail: il secret si manda se c'e'; un rifiuto dice cosa controllare, mai il token.
+#[test]
+fn gmail_dal_browser_e_rifiuti() {
+    use super::super::prove::{browser_finto, finti, su};
+    let p = Prova::nuova();
+    let c = casella(&p, vec![cassetta("INBOX", vec![(1, 11, semplice("Uno", "1"))])]);
+    {
+        let mut c = c.lock().unwrap();
+        (c.host, c.capacita, c.gettoni) = ("imap.gmail.com", "AUTH=XOAUTH2 X-GM-EXT-1", vec!["acc-buono"]);
+    }
+    let risposte = Arc::new(Mutex::new(vec![
+        (400, serde_json::json!({"error": "invalid_grant", "error_description": "AADSTS70008: scaduto <b> anna@esempio.it"})),
+        (200, serde_json::json!({"access_token": "acc-buono"})),
+        (200, serde_json::json!({"access_token": "acc-buono", "refresh_token": "rin"})),
+        (200, serde_json::json!({"access_token": "acc-buono"})),
+        (200, serde_json::json!({"access_token": "acc-male", "refresh_token": "rin"})),
+    ]));
+    let chiamate = finti(&p, vec![su("https://oauth2.googleapis.com/token", move |_| risposte.lock().unwrap().pop().unwrap())]);
+    super::super::oauth::metti_client_id("Gmail", "1-a.apps.googleusercontent.com").unwrap();
+    let f = accesso::fornitore("gmail").unwrap();
+    let entra = || collega_dal_browser(f, "anna@esempio.it", &Ferma::nuovo(), &browser_finto);
+    let e = entra().unwrap_err().to_string();
+    assert!(e.contains("Invalid credentials") && e.contains("stesso indirizzo") && !e.contains("acc-male"), "{e}");
+    let e = entra().unwrap_err().to_string();
+    assert!(e.contains("token"), "senza rinnovo la copia dopo non andrebbe: {e}");
+    assert!(super::super::carica().unwrap().account.is_empty());
+    super::super::oauth::metti_segreto("Gmail", "sec-g").unwrap();
+    let a = entra().unwrap();
+    let ultima = chiamate.lock().unwrap().last().unwrap().clone();
+    assert!(ultima.contains("client_secret=sec-g"), "{ultima}");
+    let copie = p.t.join("copie").display().to_string();
+    super::super::modifica(|i| {
+        i.destinazione = copie;
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(copia_di(&a).nuovi, 1);
+    assert!(token(&a.id).unwrap().ends_with("oauth:Gmail:rin"), "Google non lo cambia: resta quello");
+    let e = copia(&a.id, &Ferma::nuovo(), &|_| {}).unwrap_err().to_string();
+    assert!(e.contains("collega di nuovo") && e.ends_with("(invalid_grant, AADSTS70008)"), "{e}");
+    // un server che non lo sa fare, e dati salvati da una versione che conosce altri servizi
+    c.lock().unwrap().capacita = "AUTH=PLAIN";
+    assert!(accesso::Accesso::salvato("k", "\u{1}oauth:Altro:x").is_err());
+    assert!(matches!(accesso::Accesso::salvato("k", "oauth:Gmail:x"), Ok(accesso::Accesso::Password(_))));
+}
+
 #[test]
 fn server_e_indirizzi() {
     let _p = Prova::nuova();
@@ -705,10 +828,13 @@ fn server_e_indirizzi() {
         assert!(server_per(m).is_err(), "{m}");
     }
     assert_eq!(server_valido(" IMAPS://imap.esempio.it:1993/ ").unwrap(), ("imap.esempio.it".into(), 1993));
-    for s in ["", "a b.it", "imap.esempio.it:143", "imap.esempio.it:0", "outlook.office365.com", "imap-mail.outlook.com", "http://x.it", "x.it/../y"] {
+    for s in ["", "a b.it", "imap.esempio.it:143", "imap.esempio.it:0", "http://x.it", "x.it/../y"] {
         assert!(server_valido(s).is_err(), "{s}");
     }
     assert!(server_valido("imap.live-azienda.it").is_ok());
+    // Microsoft: con la password si dice subito dove andare, senza mandarla a nessuno
+    let e = collega("a@azienda.example", "outlook.office365.com", "x", &Ferma::nuovo()).unwrap_err().to_string();
+    assert!(e.contains("Collega Outlook"), "{e}");
     assert_eq!(nome_leggibile(b"Posta &- altro &ZeVnLIqe-"), "Posta & altro 日本語");
     assert_eq!(nome_leggibile(b"&rotto"), "&rotto");
     assert!(dentro("INBOX/a").is_some() && dentro("../a").is_none() && dentro("C:/a").is_none() && dentro("/a").is_none());
@@ -816,6 +942,21 @@ fn tls_vero() {
 }
 
 /// Una casella vera, solo a mano: `ORGANIZER_POSTA="utente|server|password" cargo test posta_vera -- --ignored`.
+/// Google e Microsoft veri, con un token finto: il rifiuto si legge fino in fondo.
+#[test]
+#[ignore = "serve internet"]
+fn oauth_vero() {
+    let p = Prova::nuova();
+    p.ambiente("ORGANIZER_SENZA_RETE", None);
+    let ferma = Ferma::nuovo();
+    for f in [&accesso::GMAIL, &accesso::OUTLOOK] {
+        let mut i = Imap::apri(accesso::server(f), PORTA, &ferma).unwrap_or_else(|_| panic!("{} non risponde", f.app));
+        let no = i.entra_con_token("prova@example.com", "ya29.finto").unwrap_or_else(|_| panic!("{}: rete", f.app)).unwrap_err();
+        println!("{}: {no}", f.app);
+        assert!(!no.contains("browser") && !no.contains("finto"), "{no}");
+    }
+}
+
 #[test]
 #[ignore = "serve una casella vera"]
 fn posta_vera() {

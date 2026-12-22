@@ -20,12 +20,14 @@ pub const API: &str = "https://openapi.tidal.com/v2";
 
 pub const FORNITORE: Fornitore = Fornitore {
     servizio: Servizio::Tidal,
+    app: "Tidal",
     autorizza: "https://login.tidal.com/authorize",
     token: "https://auth.tidal.com/v1/oauth2/token",
     permessi: "user.read collection.read playlists.read",
     extra: &[],
     con_segreto: false,
     corpo_json: false,
+    ritorno: "127.0.0.1",
 };
 
 /// Pagine al massimo per elenco (una pagina JSON:API ha 20 voci circa).

@@ -380,6 +380,8 @@ impl<'a> Imap<'a> {
                         r.extend_from_slice(b"\r\n");
                         self.scrivi(&r)?;
                     }
+                    // col token il «+» in piu' e' il motivo del rifiuto: riga vuota, poi arriva il «NO»
+                    None if testo.ends_with(b"XOAUTH2") => self.scrivi(b"\r\n")?,
                     None => self.scrivi(b"*\r\n")?, // non lo sappiamo dire: si rinuncia
                 }
                 continue;
@@ -492,6 +494,25 @@ impl<'a> Imap<'a> {
             return Ok(Err(testo));
         }
         self.chiedi_capacita()?; // dopo l'accesso cambiano (Gmail mostra le sue estensioni)
+        Ok(Ok(()))
+    }
+
+    /// Entra col token avuto dal login nel browser (`XOAUTH2`, Google e Microsoft).
+    pub fn entra_con_token(&mut self, utente: &str, token: &str) -> Fatto<Result<(), String>> {
+        if [utente, token].iter().any(|s| s.chars().any(char::is_control)) {
+            return Err(Errore::valore(t("Nome utente o password con caratteri non ammessi.")).into());
+        }
+        self.chiedi_capacita()?;
+        if !self.sa("AUTH=XOAUTH2") {
+            return Ok(Err(t("il server non accetta il login dal browser")));
+        }
+        let chiaro = Zeroizing::new(format!("user={utente}\u{1}auth=Bearer {token}\u{1}\u{1}"));
+        let b64 = Zeroizing::new(base64(chiaro.as_bytes()));
+        self.segreti = [b64.as_bytes(), token.as_bytes()].iter().map(|s| Zeroizing::new(s.to_vec())).collect();
+        if let Err(testo) = self.comando(b"AUTHENTICATE XOAUTH2", Some(b64.as_bytes()), &mut |_, _| Ok(()))? {
+            return Ok(Err(testo));
+        }
+        self.chiedi_capacita()?;
         Ok(Ok(()))
     }
 

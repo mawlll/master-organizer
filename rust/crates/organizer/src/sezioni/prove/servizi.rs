@@ -194,7 +194,29 @@ fn posta_dall_indirizzo_alla_copia() {
     });
     premi(&mut h, "Collega E-mail");
     banco::scrivi(&mut h, "anna@outlook.com");
-    assert!(banco::messaggio(&mut h).unwrap().contains("Hotmail"));
+    assert!(banco::messaggio(&mut h).unwrap().contains("Collega Outlook"));
+    banco::ok(&mut h);
+    // dal browser senza un'app: si apre il tutorial, non un errore; con l'app si chiede l'indirizzo
+    for (quale, id) in [("Gmail", "1-a.apps.googleusercontent.com"), ("Outlook", "11111111-2222-3333-4444-555555555555")] {
+        premi(&mut h, &format!("Collega {quale}"));
+        assert!(banco::messaggio(&mut h).is_none());
+        banco::usa::<Posta, _>(&mut h, |s, f| {
+            assert_eq!(s.0.tutorial.map(|t| t.quale.nome), Some(quale));
+            s.0.tutorial = None;
+            s.0.imposta_app_di(f, quale);
+        });
+        h.run_steps(3);
+        banco::scrivi(&mut h, id);
+        if quale == "Gmail" {
+            banco::scrivi(&mut h, "sec-g");
+            assert_eq!(sv::oauth::segreto("Gmail").unwrap().as_str(), "sec-g");
+        }
+        assert_eq!(sv::carica().unwrap().client.get(quale).map(String::as_str), Some(id));
+    }
+    premi(&mut h, "Collega Gmail");
+    banco::scrivi(&mut h, "senza chiocciola");
+    aspetta(&mut h);
+    assert!(banco::messaggio(&mut h).unwrap().contains("indirizzo e-mail"));
     banco::ok(&mut h);
     premi(&mut h, "Collega E-mail");
     banco::scrivi(&mut h, "anna@gmail.com");

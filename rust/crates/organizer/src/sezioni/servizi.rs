@@ -158,8 +158,12 @@ const ALTRI: [(&Tutorial, &str, usize); 3] = [
     (&tutorial::TIDAL_APP, segna("brani, album, artisti preferiti e playlist, con un codice e senza creare un'app"), 11),
 ];
 
-/// La posta (sezione «Posta»).
-const POSTA: [(&Tutorial, &str, usize); 1] = [(&tutorial::POSTA, segna("tutta la casella in cartelle: messaggi completi, pagine da leggere e allegati"), 12)];
+/// La posta (sezione «Posta»): ogni strada copia tutta la casella in cartelle.
+const POSTA: [(&Tutorial, &str, usize); 3] = [
+    (&tutorial::GMAIL, segna("Gmail e Google Workspace, col login nel browser"), 13),
+    (&tutorial::OUTLOOK, segna("Outlook, Hotmail e Microsoft 365, col login nel browser"), 14),
+    (&tutorial::POSTA, segna("tutti gli altri servizi, con la password (Gmail con quella per le app)"), 12),
+];
 
 /// Quali servizi mostra una sezione.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -291,6 +295,28 @@ impl ServiziApi {
         });
     }
 
+    /// Gmail o Outlook col login nel browser: si chiede solo l'indirizzo.
+    pub fn collega_posta_browser(&mut self, f: &mut Finestra, quale: &'static sv::oauth::Fornitore) {
+        if !self.imp.client.contains_key(quale.app) {
+            return self.serve_app(f, if quale.app == "Gmail" { &tutorial::GMAIL } else { &tutorial::OUTLOOK });
+        }
+        f.chiedi_testo::<ServiziApi>(quale.app, t("Indirizzo e-mail completo:"), "", move |_, posta, f| {
+            f.stato(t("Si apre il browser: accedi e accetta (hai 15 minuti)."));
+            f.in_fondo::<ServiziApi, Account>(
+                &t("Collega"),
+                true,
+                move |ferma, _| sv::posta::collega_dal_browser(quale, &posta, ferma, &apri_browser),
+                ServiziApi::collegato,
+            );
+        });
+    }
+
+    /// Senza l'app dell'utente il login non puo' partire: si apre il tutorial, non un errore.
+    fn serve_app(&mut self, f: &mut Finestra, quale: &'static Tutorial) {
+        self.tutorial = Some(Aperto::nuovo(quale));
+        f.stato(tf("Per {0} serve prima la tua app gratuita: segui i passi.", &[&quale.nome]));
+    }
+
     fn corrente(&self, f: &mut Finestra) -> Option<Account> {
         let a = self.scelto.as_ref().and_then(|id| self.imp.account(id)).cloned();
         if a.is_none() {
@@ -349,11 +375,8 @@ impl ServiziApi {
     }
 
     pub fn collega(&mut self, f: &mut Finestra, servizio: Servizio) {
-        // senza l'app dell'utente il login non puo' partire: si apre il tutorial, non un errore
         if matches!(servizio, Servizio::Trakt | Servizio::Tidal | Servizio::Youtube) && !self.imp.client.contains_key(servizio.nome()) {
-            self.tutorial = Some(Aperto::nuovo(Self::tutorial_di(servizio)));
-            f.stato(tf("Per {0} serve prima la tua app gratuita: segui i passi.", &[&servizio.nome()]));
-            return;
+            return self.serve_app(f, Self::tutorial_di(servizio));
         }
         f.stato(t("Si apre il browser: accedi e accetta (hai 15 minuti)."));
         f.in_fondo::<ServiziApi, Account>(
@@ -403,34 +426,37 @@ impl ServiziApi {
         );
     }
 
-    /// Client ID (e client secret) dell'app dell'utente per Tidal, YouTube, Trakt.
+    /// Client ID (e client secret) dell'app dell'utente per i servizi di questa sezione.
     pub fn imposta_app(&mut self, f: &mut Finestra) {
-        let scelte = vec!["Tidal".to_string(), "YouTube".to_string(), "Trakt".to_string()];
-        f.scegli::<ServiziApi>(&t("Imposta app…"), t("Di quale servizio? Serve una tua app gratuita sul sito per sviluppatori del servizio."), scelte, |s, i, f| {
-            s.imposta_app_di(f, [Servizio::Tidal, Servizio::Youtube, Servizio::Trakt][i.min(2)]);
+        let app: &'static [&'static str] = if self.gruppo == Gruppo::Posta { &["Gmail", "Outlook"] } else { &["Tidal", "YouTube", "Trakt"] };
+        let scelte = app.iter().map(ToString::to_string).collect();
+        f.scegli::<ServiziApi>(&t("Imposta app…"), t("Di quale servizio? Serve una tua app gratuita sul sito per sviluppatori del servizio."), scelte, move |s, i, f| {
+            s.imposta_app_di(f, app[i.min(app.len() - 1)]);
         });
     }
 
-    /// Client ID (e per YouTube il client secret) di un servizio.
-    pub fn imposta_app_di(&mut self, f: &mut Finestra, servizio: Servizio) {
-        let attuale = self.imp.client.get(servizio.nome()).cloned().unwrap_or_default();
-        let guida = match servizio {
-            Servizio::Tidal => t("developer.tidal.com > Dashboard > nuova app; Redirect URI http://127.0.0.1 ; permessi user.read collection.read playlists.read. Client ID:"),
-            Servizio::Youtube => t("console.cloud.google.com > API YouTube Data v3 > credenziali OAuth di tipo «App desktop». Client ID:"),
+    /// Client ID (e per Google il client secret) di un'app.
+    pub fn imposta_app_di(&mut self, f: &mut Finestra, app: &'static str) {
+        let attuale = self.imp.client.get(app).cloned().unwrap_or_default();
+        let guida = match app {
+            "Gmail" => t("console.cloud.google.com > modalità personale > client di tipo «App desktop». Client ID:"),
+            "Outlook" => t("entra.microsoft.com > Registrazioni app > la tua app. ID applicazione (client):"),
+            "Tidal" => t("developer.tidal.com > Dashboard > nuova app; Redirect URI http://127.0.0.1 ; permessi user.read collection.read playlists.read. Client ID:"),
+            "YouTube" => t("console.cloud.google.com > API YouTube Data v3 > credenziali OAuth di tipo «App desktop». Client ID:"),
             _ => t("developer.trakt.tv > My Apps > nuova app (Redirect URI urn:ietf:wg:oauth:2.0:oob). Basta il Client ID:"),
         };
-        f.chiedi_testo::<ServiziApi>(servizio.nome(), guida, &attuale, move |s, id, f| {
-            if let Err(e) = sv::oauth::metti_client_id(servizio, &id) {
+        f.chiedi_testo::<ServiziApi>(app, guida, &attuale, move |s, id, f| {
+            if let Err(e) = sv::oauth::metti_client_id(app, &id) {
                 f.mostra_errore("Export", e);
                 return;
             }
             s.ricarica();
             // Trakt: le app nuove non hanno secret; quello delle app vecchie si mette da «export segreto trakt»
-            if servizio == Servizio::Youtube {
-                f.chiedi_segreto::<ServiziApi>(servizio.nome(), t("Client secret (si salva cifrato; vuoto = lascia quello di prima):"), move |_, segreto, f| {
+            if matches!(app, "YouTube" | "Gmail") {
+                f.chiedi_segreto::<ServiziApi>(app, t("Client secret (si salva cifrato; vuoto = lascia quello di prima):"), move |_, segreto, f| {
                     let segreto = zeroize::Zeroizing::new(segreto);
                     if !segreto.trim().is_empty()
-                        && let Err(e) = sv::oauth::metti_segreto(servizio, &segreto)
+                        && let Err(e) = sv::oauth::metti_segreto(app, &segreto)
                     {
                         f.mostra_errore("Export", e);
                         return;
@@ -537,7 +563,7 @@ impl Scheda for ServiziApi {
             self.esegui(f, a);
         }
         // senza app da impostare (Deezer non ne ha) il primo pulsante non serve
-        let da = usize::from(self.gruppo != Gruppo::Api);
+        let da = usize::from(self.gruppo == Gruppo::Altri);
         if let Some(i) = Tabella::<()>::pulsanti(ui, p, &AZIONI[da..], true) {
             chiesta = NUMERI.get(i + da).copied();
         }
@@ -547,9 +573,7 @@ impl Scheda for ServiziApi {
         match (tutorial::mostra(&mut self.tutorial, ui, f), voce) {
             (Some(Fare::Finale), Some((_, _, azione))) => chiesta = Some(*azione),
             (Some(Fare::ImpostaApp), Some((q, _, _))) => {
-                if let Some(s) = [Servizio::Trakt, Servizio::Tidal, Servizio::Youtube].into_iter().find(|s| s.nome() == q.nome) {
-                    self.imposta_app_di(f, s);
-                }
+                self.imposta_app_di(f, q.nome);
             }
             _ => {}
         }
@@ -588,6 +612,8 @@ impl ServiziApi {
             10 => self.collega_ytmusic(f),
             11 => self.collega_tidal_app(f),
             12 => self.collega_posta(f),
+            13 => self.collega_posta_browser(f, &sv::posta::accesso::GMAIL),
+            14 => self.collega_posta_browser(f, &sv::posta::accesso::OUTLOOK),
             _ => {}
         }
     }

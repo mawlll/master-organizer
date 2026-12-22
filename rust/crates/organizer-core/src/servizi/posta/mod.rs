@@ -25,14 +25,17 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+use super::oauth::Fornitore;
 use super::{Account, Servizio, account_di, cartella_account, con_esito, metti_account, token};
 use crate::base::{Errore, Esito, Ferma};
 use crate::lingua::{t, tf};
 
+pub mod accesso;
 pub mod imap;
 pub mod messaggio;
 mod peso;
 
+use accesso::Accesso;
 use imap::{Cartella, Guasto, Imap, Voce, pulito};
 use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto, tagliato};
 
@@ -97,7 +100,7 @@ fn di_microsoft(host_o_dominio: &str) -> bool {
 
 fn solo_microsoft() -> Errore {
     Errore::valore(t(
-        "Outlook, Hotmail e Microsoft 365 non accettano più la password per leggere la posta da altri programmi: questa casella non si può copiare da qui.",
+        "Outlook, Hotmail e Microsoft 365 non accettano più la password dagli altri programmi: usa «Collega Outlook», che apre il login nel browser.",
     ))
 }
 
@@ -138,9 +141,6 @@ pub fn server_valido(testo: &str) -> Esito<(String, u16)> {
     if !host_valido(h) {
         return Err(sbagliato());
     }
-    if di_microsoft(h) {
-        return Err(solo_microsoft());
-    }
     Ok((h.to_string(), p))
 }
 
@@ -149,32 +149,56 @@ fn non_raggiungibile(host: &str) -> Errore {
 }
 
 /// Entra nella casella; il rifiuto torna con le parole del server e un consiglio.
-fn entra<'a>(host: &str, porta: u16, utente: &str, password: &str, ferma: &'a Ferma) -> imap::Fatto<Imap<'a>> {
+fn entra<'a>(host: &str, porta: u16, utente: &str, accesso: &mut Accesso, ferma: &'a Ferma) -> imap::Fatto<Imap<'a>> {
+    // prima il server: se manca la rete si riprova, senza chiedere un token per niente
     let mut i = Imap::apri(host, porta, ferma)?;
-    if let Err(testo) = i.entra(utente, password)? {
+    if let Err(testo) = accesso.entra(&mut i, utente, ferma)? {
         let mut e = tf("{0} ha rifiutato l'accesso: {1}", &[&host, &testo]);
         e.push(' ');
-        e.push_str(&t("Molti servizi (Gmail, Yahoo, iCloud) vogliono una «password per le app», da creare nelle impostazioni di sicurezza dell'account."));
+        e.push_str(&accesso.consiglio());
         return Err(Errore::valore(e).into());
     }
     Ok(i)
 }
 
-/// Collega una casella: prova l'accesso e l'elenco delle cartelle, poi salva l'account. La
-/// password si salva fra le chiavi (cifrata su Windows, leggibile solo dall'utente altrove).
-pub fn collega(utente: &str, server: &str, password: &str, ferma: &Ferma) -> Esito<Account> {
+fn utente_valido(utente: &str) -> Esito<&str> {
     let utente = utente.trim();
     if utente.is_empty() || utente.chars().count() > 200 || utente.chars().any(char::is_control) {
         return Err(Errore::valore(t("Scrivi l'indirizzo e-mail completo.")));
     }
+    Ok(utente)
+}
+
+/// Collega una casella di Gmail o Outlook col login nel browser, anche con un dominio proprio.
+pub fn collega_dal_browser(f: &'static Fornitore, utente: &str, ferma: &Ferma, apri: &dyn Fn(&str) -> Esito<()>) -> Esito<Account> {
+    let utente = utente_valido(utente)?;
+    if dominio(utente).is_none() {
+        return Err(Errore::valore(t("Scrivi l'indirizzo e-mail completo.")));
+    }
+    let accesso = Accesso::dal_browser(f, utente, ferma, apri)?;
+    prova_e_salva(utente, accesso::server(f).to_string(), PORTA, accesso, ferma)
+}
+
+/// Collega una casella con la password.
+pub fn collega(utente: &str, server: &str, password: &str, ferma: &Ferma) -> Esito<Account> {
+    let utente = utente_valido(utente)?;
     let (host, porta) = server_valido(server)?;
+    if di_microsoft(&host) {
+        return Err(solo_microsoft());
+    }
     // Google mostra la password per le app in quattro gruppi: gli spazi non ne fanno parte
     let password = zeroize::Zeroizing::new(if host == "imap.gmail.com" { password.replace(' ', "") } else { password.to_string() });
     if password.is_empty() {
         return Err(Errore::valore(t("Serve la password.")));
     }
-    let prova = || -> imap::Fatto<()> {
-        let mut i = entra(&host, porta, utente, &password, ferma)?;
+    prova_e_salva(utente, host, porta, Accesso::Password(password), ferma)
+}
+
+/// Prova l'accesso e l'elenco delle cartelle, poi salva l'account. Password e token stanno fra le
+/// chiavi (cifrate su Windows, leggibili solo dall'utente altrove).
+fn prova_e_salva(utente: &str, host: String, porta: u16, mut accesso: Accesso, ferma: &Ferma) -> Esito<Account> {
+    let mut prova = || -> imap::Fatto<()> {
+        let mut i = entra(&host, porta, utente, &mut accesso, ferma)?;
         i.cartelle()?;
         i.esci();
         Ok(())
@@ -192,7 +216,7 @@ pub fn collega(utente: &str, server: &str, password: &str, ferma: &Ferma) -> Esi
         ultima_ok: 0,
         errore: String::new(),
     };
-    crate::spotify::chiavi::salva(&super::chiave(&a.id), &password)?;
+    crate::spotify::chiavi::salva(&super::chiave(&a.id), &accesso.da_salvare())?;
     metti_account(a.clone())?;
     Ok(a)
 }
@@ -469,8 +493,8 @@ impl<'a> Copia<'a> {
     }
 
     /// Un giro intero: elenco di tutto, controllo del posto, poi i messaggi che mancano.
-    fn giro(&mut self, host: &str, porta: u16, utente: &str, password: &str) -> imap::Fatto<()> {
-        let mut i = entra(host, porta, utente, password, self.ferma)?;
+    fn giro(&mut self, host: &str, porta: u16, utente: &str, accesso: &mut Accesso) -> imap::Fatto<()> {
+        let mut i = entra(host, porta, utente, accesso, self.ferma)?;
         let cartelle = i.cartelle()?;
         let mut lavoro: Vec<(Cartella, u64, Vec<Voce>)> = Vec::new();
         // dopo una caduta si ricomincia l'elenco: questi conti si rifanno da capo
@@ -837,13 +861,13 @@ pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoPosta
         return Err(Errore::valore(t("Una copia di questa casella è già in corso.")));
     };
     let e = con_esito(&a, || {
-        let password = token(&a.id)?;
+        let mut accesso = Accesso::salvato(&super::chiave(&a.id), &token(&a.id)?)?;
         let (host, porta) = server_valido(&a.indirizzo)?;
         let mut c = Copia::apri(cartella_account(&a)?, ferma, avanza)?;
         let mut cadute = 0;
         let fine = loop {
             let prima = c.passi();
-            match c.giro(&host, porta, &a.utente, &password) {
+            match c.giro(&host, porta, &a.utente, &mut accesso) {
                 Ok(()) => break Ok(()),
                 Err(Guasto::Altro(e)) => break Err(e),
                 Err(Guasto::Rete) => {
