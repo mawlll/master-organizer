@@ -363,7 +363,7 @@
    "Rede: a velocidade mede-se com o programa oficial Speedtest da Ookla, depois do seu Sim; o teste com a Cloudflare continua disponível.",
    "Acerca: Clique num atalho: é ativado. Clique num comando: é copiado, para colar no terminal.",
    "Comunicar um problema: o botão em baixo, em cada secção, envia ao site um texto com o que escreve, os dados do sistema e o registo da sessão. Lê-o e altera-o antes de enviar.",
-   "App Android 0.2.7: limpa a cache de todas as apps de uma vez, ou das que escolher na lista.",
+   "App Android 0.2.8: limpa a cache de todas as apps de uma vez, ou das que escolher na lista.",
    "Mac: ao analisar o disco inteiro, pastas como Users já não são contadas duas vezes."
   ],
   "0.24.0": [

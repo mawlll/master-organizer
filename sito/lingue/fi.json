@@ -363,7 +363,7 @@
    "Verkko: nopeus mitataan Ooklan virallisella Speedtest-ohjelmalla suostumuksesi jälkeen; Cloudflare-testi säilyy.",
    "Tietoja: Pikanäppäimen napsautus käynnistää sen. Komennon napsautus kopioi sen, liitettäväksi päätteeseen.",
    "Ilmoita ongelmasta: jokaisen osion alareunan painike lähettää sivustolle tekstin, jossa on kirjoittamasi viesti, järjestelmän tiedot ja istunnon loki. Luet ja muutat sen ennen lähettämistä.",
-   "Android-sovellus 0.2.7: tyhjentää kaikkien sovellusten välimuistin kerralla tai vain luettelosta valitsemiesi.",
+   "Android-sovellus 0.2.8: tyhjentää kaikkien sovellusten välimuistin kerralla tai vain luettelosta valitsemiesi.",
    "Mac: koko levyä analysoitaessa Users-kansion kaltaisia kansioita ei enää lasketa kahdesti."
   ],
   "0.24.0": [

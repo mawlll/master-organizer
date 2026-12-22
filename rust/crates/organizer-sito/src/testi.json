@@ -42,7 +42,7 @@
     "Rete: la velocità si misura col programma ufficiale Speedtest di Ookla, dopo il tuo Sì; la prova con Cloudflare resta.",
     "Informazioni: Clic su una scorciatoia: si attiva. Clic su un comando: si copia, da incollare nel terminale.",
     "Segnala un problema: il pulsante in basso, in ogni sezione, manda al sito un testo con quello che scrivi, i dati del sistema e il registro della sessione. Lo leggi e lo cambi prima di inviarlo.",
-    "App Android 0.2.7: «Svuota cache» pulisce la cache di tutte le app insieme, o di quelle che scegli dall'elenco.",
+    "App Android 0.2.8: «Svuota cache» pulisce la cache di tutte le app insieme, o di quelle che scegli dall'elenco.",
     "Mac: analizzando tutto il disco, le cartelle come Users non si contano più due volte."
    ],
    "en": [
@@ -51,7 +51,7 @@
     "Network: speed is measured with Ookla's official Speedtest program, after your Yes; the Cloudflare test stays.",
     "About: Click a shortcut to run it. Click a command to copy it and paste it into the terminal.",
     "Report a problem: the button at the bottom of every section sends the website a text with what you write, the system details and the session log. You read and edit it before sending.",
-    "Android app 0.2.7: clears the cache of all apps at once, or of the ones you pick from the list.",
+    "Android app 0.2.8: clears the cache of all apps at once, or of the ones you pick from the list.",
     "Mac: when analysing the whole disk, folders such as Users are no longer counted twice."
    ]
   },

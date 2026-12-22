@@ -363,7 +363,7 @@
    "Hálózat: a sebességet az Ookla hivatalos Speedtest programja méri, az Ön beleegyezése után; a Cloudflare-teszt megmarad.",
    "Névjegy: Kattintás egy gyorsbillentyűre: működésbe lép. Kattintás egy parancsra: a vágólapra kerül, a terminálba illeszthető.",
    "Hiba jelentése: a gomb minden szakasz alján szöveget küld a webhelynek azzal, amit ír, a rendszer adataival és a munkamenet naplójával. Küldés előtt elolvashatja és módosíthatja.",
-   "Android-alkalmazás 0.2.7: egyszerre üríti az összes alkalmazás gyorsítótárát, vagy csak a listából kiválasztottakét.",
+   "Android-alkalmazás 0.2.8: egyszerre üríti az összes alkalmazás gyorsítótárát, vagy csak a listából kiválasztottakét.",
    "Mac: a teljes lemez elemzésekor az olyan mappákat, mint a Users, már nem számolja kétszer."
   ],
   "0.24.0": [

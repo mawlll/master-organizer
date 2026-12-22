@@ -363,7 +363,7 @@
    "Mreža: brzina se nakon vašeg pristanka mjeri službenim programom Speedtest tvrtke Ookla; test s Cloudflareom ostaje.",
    "O programu: Klik na prečac: aktivira se. Klik na naredbu: kopira se, za lijepljenje u terminal.",
    "Prijavi problem: gumb na dnu svakog odjeljka šalje web-mjestu tekst s onim što napišete, podacima o sustavu i zapisnikom sesije. Pročitate ga i mijenjate prije slanja.",
-   "Aplikacija za Android 0.2.7: čisti predmemoriju svih aplikacija odjednom ili samo onih koje odaberete na popisu.",
+   "Aplikacija za Android 0.2.8: čisti predmemoriju svih aplikacija odjednom ili samo onih koje odaberete na popisu.",
    "Mac: pri analizi cijelog diska mape kao što je Users više se ne broje dvaput."
   ],
   "0.24.0": [

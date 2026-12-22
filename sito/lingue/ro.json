@@ -363,7 +363,7 @@
    "Rețea: viteza se măsoară cu programul oficial Speedtest de la Ookla, după acordul tău; testul cu Cloudflare rămâne.",
    "Despre: Clic pe o scurtătură: se activează. Clic pe o comandă: se copiază, pentru a o lipi în terminal.",
    "Raportează o problemă: butonul de jos, din fiecare secțiune, trimite site-ului un text cu ce scrii, datele sistemului și jurnalul sesiunii. Îl citești și îl modifici înainte de trimitere.",
-   "Aplicația Android 0.2.7: golește memoria cache a tuturor aplicațiilor deodată sau doar a celor alese din listă.",
+   "Aplicația Android 0.2.8: golește memoria cache a tuturor aplicațiilor deodată sau doar a celor alese din listă.",
    "Mac: la analiza întregului disc, dosarele precum Users nu mai sunt numărate de două ori."
   ],
   "0.24.0": [

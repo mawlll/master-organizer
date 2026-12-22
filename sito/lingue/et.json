@@ -363,7 +363,7 @@
    "Võrk: kiirust mõõdetakse pärast sinu nõusolekut Ookla ametliku programmiga Speedtest; Cloudflare'i test jääb alles.",
    "Teave: Klõps kiirklahvil: see käivitub. Klõps käsul: see kopeeritakse, et terminali kleepida.",
    "Teata probleemist: nupp iga jaotise allosas saadab veebisaidile teksti sinu kirjutatuga, süsteemi andmete ja seansi logiga. Loed ja muudad seda enne saatmist.",
-   "Androidi rakendus 0.2.7: tühjendab kõigi rakenduste vahemälu korraga või ainult nende, mille loendist valid.",
+   "Androidi rakendus 0.2.8: tühjendab kõigi rakenduste vahemälu korraga või ainult nende, mille loendist valid.",
    "Mac: kogu ketta analüüsimisel ei loeta selliseid kaustu nagu Users enam kaks korda."
   ],
   "0.24.0": [

@@ -363,7 +363,7 @@
    "Network: speed is measured with Ookla's official Speedtest program, after your Yes; the Cloudflare test stays.",
    "About: Click a shortcut to run it. Click a command to copy it and paste it into the terminal.",
    "Report a problem: the button at the bottom of every section sends the website a text with what you write, the system details and the session log. You read and edit it before sending.",
-   "Android app 0.2.7: clears the cache of all apps at once, or of the ones you pick from the list.",
+   "Android app 0.2.8: clears the cache of all apps at once, or of the ones you pick from the list.",
    "Mac: when analysing the whole disk, folders such as Users are no longer counted twice."
   ],
   "0.24.0": [
