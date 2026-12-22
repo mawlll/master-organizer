@@ -111,20 +111,22 @@
         <li><a href="#s35">Távoli elérés és Android alkalmazás</a></li>
         <li><a href="#s36">Lemezek állapota</a></li>
         <li><a href="#s37">Hardverfigyelő</a></li>
-        <li><a href="#s38">Ideiglenes fájlok és gyorsítótár</a></li>
-        <li><a href="#s39">Böngészők</a></li>
-        <li><a href="#s40">Indítási programok</a></li>
-        <li><a href="#s41">Zárolt fájlok</a></li>
-        <li><a href="#s42">PC-költöztetés</a></li>
-        <li><a href="#s43">Programok áthelyezése</a></li>
-        <li><a href="#s44">PC adatlap</a></li>
-        <li><a href="#s45">Napló</a></li>
-        <li><a href="#s46">Beállítások</a></li>
-        <li><a href="#s47">Biztonság és adatok</a></li>
-        <li><a href="#s48">Parancssor és billentyűparancsok</a></li>
-        <li><a href="#s49">Külső programok</a></li>
-        <li><a href="#s50">Gyakori problémák</a></li>
-        <li><a href="#s51">Hiba jelentése</a></li>
+        <li><a href="#s38">Widgetek</a></li>
+        <li><a href="#s39">Kattintások és makrók</a></li>
+        <li><a href="#s40">Ideiglenes fájlok és gyorsítótár</a></li>
+        <li><a href="#s41">Böngészők</a></li>
+        <li><a href="#s42">Indítási programok</a></li>
+        <li><a href="#s43">Zárolt fájlok</a></li>
+        <li><a href="#s44">PC-költöztetés</a></li>
+        <li><a href="#s45">Programok áthelyezése</a></li>
+        <li><a href="#s46">PC adatlap</a></li>
+        <li><a href="#s47">Napló</a></li>
+        <li><a href="#s48">Beállítások</a></li>
+        <li><a href="#s49">Biztonság és adatok</a></li>
+        <li><a href="#s50">Parancssor és billentyűparancsok</a></li>
+        <li><a href="#s51">Külső programok</a></li>
+        <li><a href="#s52">Gyakori problémák</a></li>
+        <li><a href="#s53">Hiba jelentése</a></li>
         </ol>
       </nav>
       <h2 id="s1">Telepítés és első indítás</h2>
@@ -310,14 +312,14 @@
       <p>Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti.</p>
       <h2 id="s34">Hálózat</h2>
       <p>Fent látszik, mennyit töltesz le és fel most, az utolsó két perc grafikonjával. Alatta hálózati kártyánként: címek, router, DNS és a forgalom a számítógép bekapcsolása óta. A <strong>Csatlakozó programok</strong> felsorolja, mely programoknak van nyitott kapcsolata az internet felé, és kivel.</p>
-      <p>A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a speed.cloudflare.com segítségével. Csak akkor indul, ha igent mondasz, és legfeljebb 500 MB-ot fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül.</p>
+      <p>A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a Speedtest (Ookla) segítségével. Csak akkor indul, ha igent mondasz, és 1 GB-nál többet is fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül. A <strong>Teszt a Cloudflare-rel</strong> a speed.cloudflare.com segítségével mér, további programok nélkül, és legfeljebb 500 MB-ot fogyaszt.</p>
       <h2 id="s35">Távoli elérés és Android alkalmazás</h2>
       <p>Az Androidra készült Organizer alkalmazással a telefon vezérli a Master Organizert ezen a számítógépen. A <strong>Távoli</strong> részben válaszd ki ezeket: <strong>A telefonnal megosztott mappák</strong> (a telefon csak ezeket látja), <strong>Útvonal</strong>, és hogy hány perc után kapcsoljon ki magától; aztán <strong>Bekapcsolás</strong> és <strong>Telefon párosítása</strong>, majd olvasd be a QR-kódot az alkalmazással. A QR-kód néhány percig és csak egy telefonra érvényes; egy engedélyezett telefont a <strong>Visszavonás</strong> gombbal lehet eltávolítani. A Távoli elérés kikapcsolva marad, amíg be nem kapcsolod.</p>
       <p>Az útvonalak:</p>
       <ul><li><strong>otthoni hálózat</strong>: a számítógép csak a helyi hálózat privát címein figyel;</li><li><strong>Tailscale</strong>, ha telepítve van: otthonon kívül is, csak a privát Tailscale-hálózaton;</li><li><strong>továbbító</strong>: egy általad üzemeltetett továbbító (az organizer-relay program, a forráskódban). A számítógép és a telefon is kifelé kapcsolódik hozzá, és az csak titkosított bájtokat ad tovább. A projektnek nincs saját továbbítója.</li></ul>
       <p><strong>Automatikus</strong> módban ebben a sorrendben próbálja őket. Soha nincs internet felé nyitott port, soha nincs UPnP. A csatorna végponttól végpontig titkosított (Noise), a kulcsokat a QR-kód cseréli ki: még a továbbító sem tudja elolvasni, mi halad át rajta. A számítógép csak a kérések zárt listájára válaszol: nincs terminál, nincs távoli asztal, nincsenek fájlok a megosztott mappákon kívül.</p>
       <p>A telefonról: mappák és fájlok (a számítógépre és onnan is, az átvitel végén ellenőrzött ellenőrzőösszeggel), hely, ismétlődések, Lomtár visszavonással, lemezállapot (USB-lemezeké is, smartmontools-szal), figyelő, fájlellenőrzések, ideiglenes fájlok, fájlt zároló programok, automatizálások (futtatás, be- és kikapcsolás), telepített programok (frissíteni és eltávolítani csak azokat, amelyek ablakok nélkül távolíthatók el a számítógépen), böngészők, és a számítógépen már létrehozott szinkronizálások és mentések. A megosztott mappákból eltávolított fájlok a számítógép Lomtárába kerülnek; a mentések „_da_svuotare” mappáját a telefonról nem lehet üríteni.</p>
-      <p>Az alkalmazáshoz Android 8 vagy újabb kell. Aláírt APK, erről az oldalról (letöltési oldal, a tanúsítvány ujjlenyomatával) vagy a GitHubról tölthető le; a Play Store-ban nincs fent. Saját verziószámai vannak. A számítógép parancssorából: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
+      <p>Az alkalmazáshoz Android 11 vagy újabb kell. Aláírt APK, erről az oldalról (letöltési oldal, a tanúsítvány ujjlenyomatával) vagy a GitHubról tölthető le; a Play Store-ban nincs fent. Saját verziószámai vannak. A számítógép parancssorából: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
       <h2 id="s36">Lemezek állapota</h2>
       <p>A <strong>Gyors ellenőrzés</strong> megkérdezi a lemezeket, jól vannak-e. A <strong>Teljes ellenőrzés</strong> hozzáadja a hőmérsékletet, kopást, üzemórákat és hibákat, ehhez a rendszer rendszergazdai engedélyt kér. Ha egy lemez veszélyben van, másold át azonnal máshová a fontos fájlokat.</p>
       <p>A hőmérséklet, az üzemórák és a hibák rendszergazdai jog nélkül is olvashatók, ha a lemez megadja őket.</p>
@@ -326,58 +328,65 @@
       <p>Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is. Nyomja meg a „Figyelő indítása” gombot az élő adatokhoz.</p>
       <p>Widget az asztalon: húzza, ahova szeretné; a saját × gombjával zárható be.</p>
       <p>A processzor hőmérséklete itt rendszer-illesztőprogram nélkül nem olvasható ki.</p>
-      <h2 id="s38">Ideiglenes fájlok és gyorsítótár</h2>
+      <h2 id="s38">Widgetek</h2>
+      <p>Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel.</p>
+      <p>A widgeten: jobb kattintás a beállításokhoz vagy az elrejtéshez.</p>
+      <h2 id="s39">Kattintások és makrók</h2>
+      <p>Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít.</p>
+      <p>A Windows nem enged kattintani és írni a rendszergazdaként megnyitott ablakokban, ha a Master Organizer nem az.</p>
+      <p>Linux: A Wayland ezt nem engedi a programoknak: X11 (Xorg) munkamenet kell.</p>
+      <h2 id="s40">Ideiglenes fájlok és gyorsítótár</h2>
       <p>A <strong>Keresés indítása</strong> megméri az ideiglenes fájlokat, a böngészők és a rendszer gyorsítótárait, és mindegyiknél megmondja, mi történik az eltávolításakor. A <strong>Bejelöltek takarítása</strong> véglegesen törli őket, a Lomtár érintése nélkül. A friss és a használatban lévő fájlok megmaradnak; a dokumentumokhoz, jelszavakhoz, előzményekhez és könyvjelzőkhöz nem nyúl.</p>
-      <h2 id="s39">Böngészők</h2>
+      <h2 id="s41">Böngészők</h2>
       <p>Megkeresi a Chrome, Edge, Brave, Opera, Vivaldi és Firefox profilokat, és mindegyiknél azt, hogy mennyi helyet foglal a gyorsítótár, a sütik, az előzmények, a könyvjelzők és a kiterjesztések: nyomd meg a <strong>Keresés indítása</strong> gombot. A sütiknél, jelszavaknál, előzményeknél és munkameneteknél csak a méretet nézi: ezeket soha nem nyitja meg és soha nem módosítja.</p>
       <p><strong>A bejelöltek gyorsítótárának ürítése</strong> csak a gyorsítótár-mappák fájljait távolítja el, amelyeket a böngésző magától újraépít: véglegesen, a Lomtár megkerülésével. Nyitott böngészőnél kevesebb szabadul fel (Linuxon és Macen a profilját teljesen kihagyja): előbb zárd be. A sütikhez és az előzményekhez az <strong>Adatbeállítások megnyitása</strong> a böngésző saját oldalát nyitja meg, amely törli őket.</p>
       <p>Válassz egy profilt a sorára kattintva: a <strong>Könyvjelzők exportálása</strong> egy új mappában lévő HTML-fájlba írja őket, amelyet bármelyik böngészőbe importálhatsz; a <strong>Kiterjesztések</strong> csak olvasható listát mutat. A Firefox könyvjelzőit magában a Firefoxban kell exportálni (Könyvjelzők, Könyvjelzők kezelése, Exportálás HTML-be).</p>
       <p><strong>A könyvjelzők titkosított másolata</strong> a könyvjelzőket, a kiterjesztések listáját és néhány ártalmatlan beállítást egy .orgsegnalibri fájlba menti, amelyet legalább 10 karakteres jelszó zár le (Argon2id és XChaCha20-Poly1305). Soha nem jelszavakat, sütiket vagy előzményeket. A jelszót nem menti: ha elfelejted, senki sem tudja többé megnyitni a fájlt. A <strong>Titkosított másolat megnyitása</strong> egy új mappába írja a böngészőbe importálandó HTML-fájlt és egy leggimi.txt fájlt; az Organizer soha nem ír a profilokba. Parancssorból: <code>organizer browser elenco</code>.</p>
-      <h2 id="s40">Indítási programok</h2>
+      <h2 id="s42">Indítási programok</h2>
       <p>Felsorolja, mi indul el magától a számítógép bekapcsolásakor, és honnan. A <strong>Bejelöltek kikapcsolása</strong> leállítja, a <strong>Bejelöltek bekapcsolása</strong> visszateszi: a bejegyzés megmarad, semmi sem települ le. Az összes felhasználó bejegyzéseit csak a rendszergazda módosíthatja, a rendszerbeállításokból.</p>
-      <h2 id="s41">Zárolt fájlok</h2>
+      <h2 id="s43">Zárolt fájlok</h2>
       <p>Ha a rendszer azt mondja, hogy egy fájl használatban van, válaszd ki a fájlt vagy mappát, és nyomd meg a <strong>Ki használja?</strong> gombot: látod a programokat, amelyek nyitva tartják. A <strong>Bezárás kérése</strong> erőszak nélkül bezárja őket. Windowson, ha van mentetlen munkájuk, ők maguk rákérdeznek; Linuxon és macOS-en azonnal bezáródnak: előbb mentsd el a munkádat. A rendszer programjaihoz nem nyúl.</p>
-      <h2 id="s42">PC-költöztetés</h2>
+      <h2 id="s44">PC-költöztetés</h2>
       <p>Az <strong>Keresés indítása</strong> megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.</p>
       <p>A régi számítógépen nyomd meg a <strong>Programlista mentése...</strong> gombot, és másold a fájlt pendrive-ra. Az újon nyomd meg a <strong>Lista megnyitása...</strong> gombot: a hiányzó programok be vannak jelölve, a <strong>Bejelöltek telepítése</strong> mindet telepíti winget, Homebrew vagy a Linux csomagkezelője segítségével.</p>
       <p>A kézzel telepített programok, amelyeket a csomagkezelő nem ismer, külön vannak felsorolva. A lista azonos csomagkezelőjű számítógépek között érvényes; csak neveket és verziókat tartalmaz, a programok adatait nem.</p>
-      <h2 id="s43">Programok áthelyezése</h2>
+      <h2 id="s45">Programok áthelyezése</h2>
       <p>Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető, és vissza is teszi.</p>
       <p>Nyomja meg ezt: <strong>Keresés indítása</strong>, jelölje be a programokat, válasszon lemezt itt: <strong>Áthelyezés ide:</strong>, majd nyomja meg ezt: <strong>Bejelöltek áthelyezése</strong>. A <strong>Visszahelyezés</strong> visszahozza őket. Előbb zárja be a programot, és a Lomtár ürítése előtt próbálja ki.</p>
       <p>Csak az Ön felhasználójához telepített programok, szolgáltatások és illesztőprogramok nélkül. Kizárva: vírusirtó, VPN, csalásgátló, felhőszinkronizálás és Windows-összetevők. Frissítés után a program visszakerülhet az előző lemezre. Kimaradnak a böngészők, a jelszókezelők és a saját frissítővel rendelkező programok is.</p>
-      <h2 id="s44">PC adatlap</h2>
+      <h2 id="s46">PC adatlap</h2>
       <p>Megmutatja a rendszert, a processzort, a memóriát, az alaplapot, a videokártyát és a lemezeket. Az <strong>Összes másolása</strong> a vágólapra teszi, beillesztésre készen, ha segítséget kérsz. A számítógép neve, a sorozatszámok és a címek kimaradnak.</p>
-      <h2 id="s45">Napló</h2>
+      <h2 id="s47">Napló</h2>
       <p>Itt látható a lista arról, mit csinált a Master Organizer a fájljaiddal, a legújabbal kezdve: átnevezések, áthelyezések, címkék, a Lomtárba küldött fájlok. A másolások, a végleges törlések, a létrehozott vagy kicsomagolt archívumok és az átalakított fájlok nem szerepelnek benne: ezek innen nem vonhatók vissza.</p>
       <ul><li>A <strong>Kijelölt visszavonása</strong> egy sor fájljait visszaállítja az eredeti állapotba: az átnevezéseket és áthelyezéseket visszafordítja, a cseréket és névláncokat is, anélkül hogy valaha egy fájlra írna. Ha egy fájl eltűnt, vagy a helye foglalt, kihagyja, és később újra megpróbálhatod; a sor csak akkor lesz „visszavonva”, ha minden visszakerült a helyére;</li><li>A <strong>A futás fájljai a Lomtárban...</strong> megnyitja azoknak a fájloknak a listáját, amelyeket egy feladat a Lomtárba küldött; a <strong>Kijelöltek visszaállítása az eredeti helyre</strong> visszateszi őket a helyükre, akár csak néhányat, soha nem egy meglévő fájlra;</li><li>A <strong>Frissítés</strong> újra beolvassa a listát, a <strong>Naplómappa megnyitása</strong> megnyitja azt a mappát, ahová mentve van.</li></ul>
-      <h2 id="s46">Beállítások</h2>
+      <h2 id="s48">Beállítások</h2>
       <ul><li><strong>Nyelv</strong>: automatikus (a rendszer nyelve) vagy a 27 nyelv egyike. A következő indítástól érvényes;</li><li><strong>Megjelenés</strong>: Folyékony üveg (az alapértelmezett), Klasszikus, Óceán, Naplemente, Erdő, Levendula, Magas kontraszt. A Magas kontraszt tömör feketét és fehéret, valamint erős kereteket használ, gyengénlátóknak. A világos vagy sötét módot a jobb alsó gombbal váltod; kezdetben a rendszer témáját követi;</li><li><strong>Méret</strong>: nagyobb vagy kisebb szöveg és gombok, 80%-tól 175%-ig;</li><li><strong>Indításkor</strong>: a <strong>megjegyzi minden szakasz utolsó értékeit</strong> (alapból bekapcsolva) úgy állítja vissza a mezőket, ahogy bezáráskor voltak; a <strong>Megjegyzett értékek elfelejtése</strong> törli őket, az előbeállításokat és a profilokat megtartva;</li><li><strong>Értesítések</strong>: <strong>értesítés, ha egy hosszú feladat befejeződik (háttérben lévő ablaknál)</strong>, alapból kikapcsolva;</li><li><strong>Felhő</strong>: <strong>ne olvassa a csak felhőben lévő fájlokat (OneDrive, iCloud...): az olvasás letölti őket</strong>, alapból bekapcsolva (lásd lent);</li><li><strong>Verzió</strong>: <strong>értesít, ha új verzió jelenik meg</strong> és <strong>Frissítés keresése</strong>;</li><li><strong>Fájlkezelő</strong>, csak Windowson: a „Megnyitás az Master Organizerrel” bejegyzés a mappák menüjében (jobb gomb);</li><li><strong>Profilok</strong>: a <strong>Minden szakasz mentése profilként...</strong> egy név alatt együtt megjegyzi minden szakasz mezőit; a <strong>Betöltés</strong> visszaállítja őket, a <strong>Törlés</strong> törli a kiválasztott profilt.</li></ul>
       <p>Csak felhőben lévő fájlok: a OneDrive (Igény szerinti fájlok), az iCloud Drive és hasonló szolgáltatások esetén a lemezen csak a fájl neve van meg, és a tartalmának olvasása letölti, néha gigabájtokat. Bekapcsolt beállítással a tartalmat olvasó szakaszok (ellenőrző összegek, épség, duplikátumok, címkék, képek, archívumok, előnézetek) kihagyják ezeket a fájlokat, és megmondják, hányat hagytak ki. Az Átnevezés, az Áthelyezés, a Takarítás, a Hely és az Elemzés nem olvas tartalmat, és ezeket is úgy kezeli, mint a többit. A felismerés Windowson és Macen működik; Linuxon nincs közös módszer a felismerésükre.</p>
-      <h2 id="s47">Biztonság és adatok</h2>
+      <h2 id="s49">Biztonság és adatok</h2>
       <p>Minden szakaszban érvényes szabályok:</p>
       <ul><li>előbb előnézet: semmihez sem nyúl, amíg meg nem nyomod a végrehajtó gombot és meg nem erősíted;</li><li>soha nincs felülírás: ha egy név már foglalt, a fájl „név (2)” lesz;</li><li>az eltávolított fájlok általában a rendszer Lomtárába kerülnek (Macen a Finder Kukájába, Linuxon az asztali környezet Kukájába), ahonnan egy fájl a Naplón keresztül is visszaállítható. Ahol a <strong>Bejelöltek végleges törlése</strong> gomb van, ott a fájl nem megy át a Lomtáron, és nem állítható vissza, a Naplóból sem;</li><li>az átnevezések, az áthelyezések és a címkék visszavonhatók a Naplóból.</li></ul>
       <p>Hol tárolja a program az adatait (beállítások, előbeállítások, profilok, TMDB-kulcs a settings.json fájlban; a Napló a history mappában; az ütemezések eredményei):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>hordozható windowsos verzió: az .exe fájl melletti data mappa;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (vagy az XDG_DATA_HOME által megadott mappa).</li></ul>
       <p>Adatvédelem: nincs fiók és nincs telemetria. A program csak akkor kapcsolódik az internetre, ha kéred: a winget, az apt, a dnf, a zypper, a pacman vagy a Homebrew a telepítéshez, az FFmpeg és az ab-av1 letöltése a GitHubról, valamint a Média szolgáltatásai (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), amelyek megkapják a keresett címet és az IP-címedet. Magától minden indításkor beolvassa a legújabb verziószámot a Master Organizer webhelyéről: a webhely megkapja az IP-címedet és az általad használt verziót. Ez kikapcsolható a Beállításokban.</p>
-      <p>Mindig és csak a kérésedre kerül az internetre a sebességteszt (speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.</p>
+      <p>Mindig és csak a kérésedre kerül az internetre a sebességteszt (Ookla, speed.cloudflare.com), a Kereshető PDF-ek nyelvi fájljai (GitHub) és a Zenei gyűjtemény év- és borítókeresése (MusicBrainz és Cover Art Archive): megkapják az IP-címedet.</p>
       <p>Amikor új verzió jelenik meg, az alsó sávban egy „Elérhető a(z) … verzió” gomb jelenik meg. Ha ez a telepítés magától tud frissíteni (Windows telepítő vagy egyetlen fájl, AppImage, Linux egyetlen fájl, .deb, Arch vagy .rpm csomag, Mac alkalmazás), a program megkérdezi: „Letölti és telepíti most?”: az „Igen” válasszal letölti a fájlt erről az oldalról, ellenőrzi az SHA-256 ellenőrző összegét és a digitális aláírását (Ed25519, a programba írt nyilvános kulccsal), és ha valamelyik nem egyezik, törli, és soha nem nyitja meg. Ezután telepít: a Windows telepítő magától bezárul és újra megnyílik, az egyetlen fájl és az AppImage lecserélődik, a Linux csomagok jelszót kérnek a rendszertől (pkexec), a Mac alkalmazás az Alkalmazások mappában cserélődik le. Dockerben nincs frissítés: az új képfájlt kell letölteni. Ahol ez nincs előírva, megmutatja az SHA-256 ellenőrző összeget és megnyitja a letöltési oldalt.</p>
       <p>A Master Organizer szabad szoftver (GPL-3.0-or-later), úgy, ahogy van, garancia nélkül. Tarts biztonsági másolatot a fontos fájlokról, nézd át az előnézetet, és csak olyan fájlokon használd, amelyek kezelésére jogod van.</p>
-      <h2 id="s48">Parancssor és billentyűparancsok</h2>
+      <h2 id="s50">Parancssor és billentyűparancsok</h2>
       <p>Billentyűparancsok:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (Macen <kbd>Cmd</kbd>+<kbd>K</kbd>): szakasz keresése; az <kbd>Enter</kbd> megnyitja az első találatot, az <kbd>Esc</kbd> bezár;</li><li>a bal oldali menüben a fel és le nyíl a következő bejegyzésre lép, az <kbd>Enter</kbd> vagy a <kbd>Szóköz</kbd> megnyitja; a <kbd>Tab</kbd> az egyik vezérlőről a következőre lép.</li></ul>
       <p>Argumentumokkal indítva a Master Organizer ablak nélkül dolgozik, ugyanazokkal a funkciókkal. --applica nélkül csak az előnézetet mutatja, és semmihez sem nyúl; amit eltávolít, az mindig a Lomtárba kerül; a <kbd>Ctrl</kbd>+<kbd>C</kbd> leállítja a feladatot, és megtartja a részeredményt. A --help felsorolja a parancsokat, a --version kiírja a verziót, a --json JSON-ban adja a kimenetet. Kilépési kódok: 0 minden rendben, 1 hibák a feladat során, 2 hibás parancs.</p>
       <p>Parancsok: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Minden parancsnak saját --help kapcsolója van. Az apri parancs és utána egy mappa ehelyett az ablakot nyitja meg, már azon a mappán.</p>
       <p>További parancsok: <code>rapporto</code> a mappa megadásával (mekkora és mi nőtt), <code>scadenze</code> (a szabályaid szerint lejárt fájlok; --applica esetén a Lomtárba kerülnek), <code>dischi</code> (lemezek állapota).</p>
       <p>Windowson a program abba a terminálba ír, amelyből elindítottad.</p>
-      <h2 id="s49">Külső programok</h2>
+      <h2 id="s51">Külső programok</h2>
       <p>Egyes feladatok más szerzők programjait használják. Ezek nincsenek benne a Master Organizerben: megtalálja őket, ha már a számítógépen vannak, vagy telepíti őket, ha kéred, az őket használó szakasz gombjával. Telepítés előtt a program megmutatja, mit fog tenni, és megerősítést kér. Az <strong>Eltávolítás</strong> gombok csak a Master Organizer által telepített példányokat távolítják el.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): videót és hangot alakít át. Windowson és Linuxon az <strong>FFmpeg telepítése</strong> letölti a BtbN/FFmpeg-Builds GPL-változatát a GitHubról, ellenőrzi az SHA-256 ellenőrző összegét, és a program adatai közé teszi; Macen a Homebrew-t használja. A rendszerben már meglévő FFmpeg is működik. A <strong>Frissítések keresése magától naponta egyszer</strong> a Master Organizer által telepítettre vonatkozik;</li><li>ab-av1 (MIT): automatikus minőség VMAF-fel és a legnagyobb méret keresése. Windowson és Linuxon (64 bites Intel/AMD) a GitHubról töltődik le SHA-256-ellenőrzéssel; Macen és ARM-es számítógépeken Homebrew-val települ;</li><li>MKVToolNix (GPL-2.0): mkvmerge az „MKV újrakódolás nélkül” formátumhoz. Windowson winget, Macen Homebrew, Linuxon apt, dnf, zypper vagy pacman. A gomb ennél a formátumnál jelenik meg;</li><li>7-Zip (LGPL-2.1 + unRAR): megnyitja a 7z és a rar fájlokat az Archívumokban. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) vagy pacman (p7zip);</li><li>WinRAR / UnRAR (zárt forráskódú): megnyitja a rar fájlokat, ha a 7-Zip hiányzik. Windowson winget, Macen Homebrew; Linuxon nincs;</li><li>Ghostscript (AGPL-3.0): PDF-eket tömörít. winget, Homebrew, apt, dnf, zypper vagy pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): lemezekhez és audio CD-khez használatosak.</li></ul>
       <p>A Kereshető PDF-ek a Tesseractot használja (Apache 2.0 licenc); a Lemezek állapota Linuxon és macOS-en a smartmontools programot (GPL). A saját részükből telepíthetők, csak ha kéred.</p>
       <p>macOS-en a Homebrew szükséges: ha hiányzik, a program ezt jelzi (a brew.sh oldalról telepíthető). Linuxon a telepítés a pkexec-kel kéri a jelszót. A licencek listája a <strong>Névjegy és licenc</strong> alatt is megtalálható, a <strong>Harmadik féltől származó programok és licencek</strong> részben.</p>
-      <h2 id="s50">Gyakori problémák</h2>
+      <h2 id="s52">Gyakori problémák</h2>
       <ul><li>Egy szakasz azt írja, hogy kihagyott néhány csak felhőben lévő fájlt: ezek még le nem töltött OneDrive-, iCloud- vagy hasonló fájlok. Előbb töltsd le őket, vagy kapcsold ki a beállítást a Beállításokban, tudva, hogy az olvasás letölti őket.</li><li>A nyelv nem változik: a program következő indításától érvényes.</li><li>Egy archívum „sérült vagy jelszavas” jelzést mutat: a jelszóval védett archívumok nem nyílnak meg. A 7z és a rar 7-Zipet igényel (a rar WinRAR-t is).</li><li>A Videók átalakítása AV1-nél hibával leáll: a használt FFmpeg-ben nincs SVT-AV1 kódoló. Telepítsd az FFmpeg-et a szakasz gombjával.</li><li>„A legnagyobb méret túl kicsi ehhez a fájlhoz”: válassz nagyobb százalékot vagy több GB-ot. A legnagyobb mérethez az is kell, hogy az FFmpeg ki tudja olvasni a fájl időtartamát.</li><li>Egy fájl Windowson nem kerül a Lomtárba, mert túl hosszú az útvonal: rövidítsd le a mappaneveket (a Problémás nevek szakasz megtalálja őket).</li><li>A HEIC képek nem jelennek meg a Képekben: ez a formátum egyelőre nem olvasható.</li><li>Linuxon a Programok azt írja, hogy hiányzik a pkexec: telepítsd a polkit csomagot (pkexec). systemd nélküli Linuxon az Ütemezés nem tudja bejegyezni az ellenőrzést: használd a cront az általa javasolt paranccsal.</li><li>Macen egy telepítő gomb azt írja: „Homebrew szükséges”: telepítsd a Homebrew-t a brew.sh oldalról, és próbáld újra.</li><li>Egy szakasz a tartalma helyett „hiba” üzenetet mutat: válaszd ki újra a menüből az újrapróbáláshoz, és ha a probléma megmarad, jelentsd.</li></ul>
-      <h2 id="s51">Hiba jelentése</h2>
-      <p>A <strong>Névjegy és licenc</strong> alatt (jobbra lent) található az <strong>Információk másolása a hibajelentéshez</strong> és a <strong>Hiba jelentése</strong> hivatkozás, amely megnyitja a projekt hibabejelentő oldalát a GitHubon. A program magától semmit sem küld: te másolod ki a szöveget, és illeszted be a jelentésbe.</p>
+      <h2 id="s53">Hiba jelentése</h2>
+      <p>A <strong>Hiba jelentése</strong> gomb minden szakasz alján űrlapot nyit: írja le, mi történt, olvassa el a csatolt jelentést, és nyomja meg: <strong>Küldés</strong>. Csak a program fejlesztőjéhez jut el. Ha inkább nyilvánosan jelentené, itt: <strong>Névjegy és licenc</strong> található a <strong>Információk másolása a hibajelentéshez</strong>, amelyet a GitHubra illeszthet be.</p>
       <p>A kimásolt szöveg tartalmazza:</p>
       <ul><li>a Master Organizer verzióját, a rendszert és az architektúrát;</li><li>a nyelvet, a megjelenést és a témát;</li><li>hogy hordozható vagy telepített verzióról van-e szó;</li><li>hogy megvan-e az FFmpeg, a Ghostscript és a 7-Zip (Macen a Homebrew is);</li><li>az ebben a munkamenetben előfordult szakaszhibákat.</li></ul>
       <p>Nem tartalmaz személyes elérési utakat: a saját mappa helyett ~ áll, a felhasználóneved helyett &lt;user&gt;. Beillesztés előtt azért olvasd el.</p>
@@ -385,7 +394,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.24.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.25.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

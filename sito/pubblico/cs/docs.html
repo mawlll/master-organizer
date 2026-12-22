@@ -111,20 +111,22 @@
         <li><a href="#s35">Vzdálený přístup a aplikace pro Android</a></li>
         <li><a href="#s36">Zdraví disků</a></li>
         <li><a href="#s37">Monitor hardwaru</a></li>
-        <li><a href="#s38">Dočasné soubory a mezipaměť</a></li>
-        <li><a href="#s39">Prohlížeče</a></li>
-        <li><a href="#s40">Programy při spuštění</a></li>
-        <li><a href="#s41">Zamčené soubory</a></li>
-        <li><a href="#s42">Stěhování PC</a></li>
-        <li><a href="#s43">Přesunout programy</a></li>
-        <li><a href="#s44">Karta počítače</a></li>
-        <li><a href="#s45">Protokol</a></li>
-        <li><a href="#s46">Nastavení</a></li>
-        <li><a href="#s47">Bezpečnost a data</a></li>
-        <li><a href="#s48">Příkazový řádek a zkratky</a></li>
-        <li><a href="#s49">Externí programy</a></li>
-        <li><a href="#s50">Časté problémy</a></li>
-        <li><a href="#s51">Nahlásit problém</a></li>
+        <li><a href="#s38">Widgety</a></li>
+        <li><a href="#s39">Kliknutí a makra</a></li>
+        <li><a href="#s40">Dočasné soubory a mezipaměť</a></li>
+        <li><a href="#s41">Prohlížeče</a></li>
+        <li><a href="#s42">Programy při spuštění</a></li>
+        <li><a href="#s43">Zamčené soubory</a></li>
+        <li><a href="#s44">Stěhování PC</a></li>
+        <li><a href="#s45">Přesunout programy</a></li>
+        <li><a href="#s46">Karta počítače</a></li>
+        <li><a href="#s47">Protokol</a></li>
+        <li><a href="#s48">Nastavení</a></li>
+        <li><a href="#s49">Bezpečnost a data</a></li>
+        <li><a href="#s50">Příkazový řádek a zkratky</a></li>
+        <li><a href="#s51">Externí programy</a></li>
+        <li><a href="#s52">Časté problémy</a></li>
+        <li><a href="#s53">Nahlásit problém</a></li>
         </ol>
       </nav>
       <h2 id="s1">Instalace a první spuštění</h2>
@@ -310,14 +312,14 @@
       <p>Řádek s novou verzí, ale nejistým id (winget ho někdy zkracuje) nelze zaškrtnout: aktualizuje se jen pomocí <strong>Aktualizovat vše</strong>.</p>
       <h2 id="s34">Síť</h2>
       <p>Nahoře je vidět, kolik právě stahuješ a odesíláš, s grafem posledních dvou minut. Pod tím pro každou síťovou kartu: adresy, router, DNS a provoz od zapnutí počítače. <strong>Připojené programy</strong> vypíše, které programy mají otevřená spojení s internetem, a s kým.</p>
-      <p><strong>Otestovat rychlost</strong> změří odezvu, stahování a odesílání přes speed.cloudflare.com. Spustí se jen když řekneš ano a může spotřebovat až 500 MB: pozor na data v telefonu. Vše ostatní se čte z počítače, bez přístupu na internet.</p>
+      <p><strong>Otestovat rychlost</strong> změří odezvu, stahování a odesílání přes Speedtest (Ookla). Spustí se jen když řekneš ano a může spotřebovat přes 1 GB: pozor na data v telefonu. Vše ostatní se čte z počítače, bez přístupu na internet. <strong>Otestovat s Cloudflare</strong> měří přes speed.cloudflare.com, bez dalších programů, a spotřebuje nejvýše 500 MB.</p>
       <h2 id="s35">Vzdálený přístup a aplikace pro Android</h2>
       <p>S aplikací Organizer pro Android telefon ovládá Master Organizer na tomto PC. V sekci <strong>Vzdálený přístup</strong> zvolte <strong>Složky sdílené s telefonem</strong> (telefon vidí jen ty), pole <strong>Cesta</strong> a po kolika minutách se sám vypne; potom <strong>Zapnout</strong> a <strong>Spárovat telefon</strong> a naskenujte QR kód aplikací. QR kód platí několik minut a jen pro jeden telefon; povolený telefon se odebere tlačítkem <strong>Odvolat</strong>. Vzdálený přístup zůstává vypnutý, dokud ho nezapnete.</p>
       <p>Cesty:</p>
       <ul><li><strong>domácí síť</strong>: PC naslouchá jen na soukromých adresách místní sítě;</li><li><strong>Tailscale</strong>, pokud je nainstalovaný: i mimo domov, jen v soukromé síti Tailscale;</li><li><strong>relay</strong>: relay, který si hostujete sami (program organizer-relay, ve zdrojovém kódu). PC i telefon se k němu připojují směrem ven a on předává jen šifrované bajty. Projekt nemá žádný vlastní relay.</li></ul>
       <p>V režimu <strong>Automaticky</strong> se zkoušejí v tomto pořadí. Nikdy porty otevřené do internetu, nikdy UPnP. Kanál je šifrovaný mezi koncovými body (Noise) s klíči vyměněnými přes QR kód: ani relay nemůže přečíst, co jím prochází. PC odpovídá jen na uzavřený seznam požadavků: žádný terminál, žádná vzdálená plocha, žádné soubory mimo sdílené složky.</p>
       <p>Z telefonu: složky a soubory (i do PC a z PC, s kontrolním součtem ověřeným na konci přenosu), místo, duplicity, Koš s vrácením zpět, stav disků (i USB, se smartmontools), monitor, kontroly souborů, dočasné soubory, programy, které zamykají soubor, automatizace (spustit, zapnout, vypnout), nainstalované programy (aktualizace a odinstalace jen těch, které se odebírají bez oken na PC), prohlížeče, synchronizace a zálohy už vytvořené na PC. Soubory odebrané ze sdílených složek jdou do Koše na PC; složka „_da_svuotare“ záloh se z telefonu nevyprazdňuje.</p>
-      <p>Aplikace potřebuje Android 8 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
+      <p>Aplikace potřebuje Android 11 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
       <h2 id="s36">Zdraví disků</h2>
       <p><strong>Rychlá kontrola</strong> se disků zeptá, jestli jsou v pořádku. <strong>Úplná kontrola</strong> přidá teplotu, opotřebení, hodiny provozu a chyby, a proto systém žádá o oprávnění správce. Pokud je disk v ohrožení, hned zkopíruj důležité soubory jinam.</p>
       <p>Teplotu, hodiny provozu a chyby lze přečíst i bez oprávnění správce, pokud je disk poskytuje.</p>
@@ -326,58 +328,65 @@
       <p>Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše. Stisknutím „Spustit monitor“ zobrazíte živá data.</p>
       <p>Widget na ploše: přetáhněte ho, kam chcete; zavře se jeho ×.</p>
       <p>Teplotu procesoru zde nelze číst bez systémového ovladače.</p>
-      <h2 id="s38">Dočasné soubory a mezipaměť</h2>
+      <h2 id="s38">Widgety</h2>
+      <p>Malé průhledné widgety na ploše: síť, procesor, paměť, grafická karta a disky, v barvách podle vás.</p>
+      <p>Na widgetu: pravé tlačítko otevře nastavení nebo ho skryje.</p>
+      <h2 id="s39">Kliknutí a makra</h2>
+      <p>Automatická kliknutí v intervalech a makra myši a klávesnice k nahrání a opakování. F8 (Mac: Esc) zastaví vše z kteréhokoli okna.</p>
+      <p>Windows nedovolí klikat ani psát v oknech otevřených jako správce, pokud jím není i Master Organizer.</p>
+      <p>Linux: Wayland to programům neumožňuje: je potřeba relace X11 (Xorg).</p>
+      <h2 id="s40">Dočasné soubory a mezipaměť</h2>
       <p><strong>Spustit hledání</strong> zváží dočasné soubory, mezipaměť prohlížečů a systému a u každé řekne, co se stane po jejím odstranění. <strong>Vyčistit zaškrtnuté</strong> je smaže navždy, bez průchodu Košem. Čerstvé soubory a ty, které se používají, zůstanou; dokumenty, hesla, historie a oblíbené se nemění.</p>
-      <h2 id="s39">Prohlížeče</h2>
+      <h2 id="s41">Prohlížeče</h2>
       <p>Najde profily Chrome, Edge, Brave, Opera, Vivaldi a Firefox a u každého, kolik místa zabírají mezipaměť, cookies, historie, záložky a rozšíření: stiskněte <strong>Spustit hledání</strong>. U cookies, hesel, historie a relací se zjišťuje jen velikost: nikdy se neotevírají a nic se jich nedotkne.</p>
       <p><strong>Vyčistit mezipaměť zaškrtnutých</strong> odebere jen soubory ve složkách mezipaměti, které si prohlížeč sám znovu vytvoří: trvale, bez Koše. S otevřeným prohlížečem se uvolní méně (na Linuxu a na Macu se jeho profil úplně přeskočí): nejdřív ho zavřete. Pro cookies a historii <strong>Otevřít nastavení dat</strong> otevře vlastní stránku prohlížeče, která je maže.</p>
       <p>Zvolte profil kliknutím na jeho řádek: <strong>Exportovat záložky</strong> je zapíše do souboru HTML v nové složce, k importu do libovolného prohlížeče; <strong>Přípony</strong> ukáže seznam rozšíření, jen pro čtení. Záložky Firefox se exportují přímo z Firefox (Záložky, Spravovat záložky, Exportovat záložky do HTML).</p>
       <p><strong>Šifrovaná kopie záložek</strong> uloží záložky, seznam rozšíření a pár neškodných nastavení do souboru .orgsegnalibri zamčeného heslem o délce alespoň 10 znaků (Argon2id a XChaCha20-Poly1305). Nikdy hesla, cookies ani historii. Heslo se neukládá: když ho zapomenete, soubor už nikdo neotevře. <strong>Otevřít šifrovanou kopii</strong> zapíše do nové složky soubor HTML k importu do prohlížeče a leggimi.txt; Organizer nikdy nezapisuje do profilů. Z příkazového řádku: <code>organizer browser elenco</code>.</p>
-      <h2 id="s40">Programy při spuštění</h2>
+      <h2 id="s42">Programy při spuštění</h2>
       <p>Vypíše to, co se spouští samo po zapnutí počítače, a odkud se to spouští. <strong>Vypnout zaškrtnuté</strong> to zastaví, <strong>Zapnout zaškrtnuté</strong> to vrátí: položka zůstane, nic se neodinstaluje. Položky pro všechny uživatele může změnit jen správce, v nastavení systému.</p>
-      <h2 id="s41">Zamčené soubory</h2>
+      <h2 id="s43">Zamčené soubory</h2>
       <p>Když systém řekne, že se soubor používá, vyber soubor nebo složku a stiskni <strong>Kdo ho používá?</strong>: uvidíš programy, které ho drží otevřený. <strong>Požádat o zavření</strong> je zavře bez násilí. Ve Windows se při neuložené práci zeptají samy; v Linuxu a macOS se zavřou hned: nejdřív ulož. Systémových programů se nedotýká.</p>
-      <h2 id="s42">Stěhování PC</h2>
+      <h2 id="s44">Stěhování PC</h2>
       <p><strong>Spustit hledání</strong> ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.</p>
       <p>Na starém počítači stiskni <strong>Uložit seznam programů...</strong> a zkopíruj soubor na flashku. Na novém stiskni <strong>Otevřít seznam...</strong>: chybějící programy jsou zaškrtnuté, <strong>Nainstalovat zaškrtnuté</strong> je nainstaluje všechny přes winget, Homebrew nebo správce balíčků Linuxu.</p>
       <p>Programy nainstalované ručně, které správce nezná, se vypíšou zvlášť. Seznam platí mezi počítači se stejným správcem; obsahuje jen názvy a verze, ne data programů.</p>
-      <h2 id="s43">Přesunout programy</h2>
+      <h2 id="s45">Přesunout programy</h2>
       <p>Přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika, a vrátí ho zpět.</p>
       <p>Stiskněte <strong>Spustit hledání</strong>, zaškrtněte programy, vyberte disk v <strong>Přesunout na</strong> a stiskněte <strong>Přesunout zaškrtnuté</strong>. <strong>Vrátit zpět</strong> je vrátí zpět. Program nejdřív zavřete a vyzkoušejte ho před vysypáním Koše.</p>
       <p>Jen programy nainstalované pro vašeho uživatele, bez služeb a ovladačů. Vyloučeny jsou antiviry, VPN, anti-cheat, cloudová synchronizace a součásti Windows. Po aktualizaci se program může vrátit na původní disk. Vynechány jsou i prohlížeče, správci hesel a programy s vlastním aktualizátorem.</p>
-      <h2 id="s44">Karta počítače</h2>
+      <h2 id="s46">Karta počítače</h2>
       <p>Ukáže systém, procesor, paměť, základní desku, grafickou kartu a disky. <strong>Kopírovat vše</strong> to vloží do schránky, připravené k vložení, když žádáš o pomoc. Název počítače, sériová čísla a adresy zůstanou venku.</p>
-      <h2 id="s45">Protokol</h2>
+      <h2 id="s47">Protokol</h2>
       <p>Zde je seznam toho, co Master Organizer udělal s vašimi soubory, od nejnovějšího: přejmenování, přesuny, tagy, soubory poslané do Koše. Nejsou v něm kopie, trvalá smazání, vytvořené nebo rozbalené archivy a převedené soubory: ty odsud vrátit zpět nelze.</p>
       <ul><li><strong>Vrátit vybrané zpět</strong> vrátí soubory řádku do původního stavu: přejmenování a přesuny se obrátí, včetně výměn a řetězců názvů, aniž by se kdy zapsalo přes jiný soubor. Pokud soubor zmizel nebo je jeho místo obsazené, přeskočí se a můžete to zkusit později; řádek bude „vráceno zpět“ až tehdy, když je vše zpět na svém místě;</li><li><strong>Soubory běhu v Koši...</strong> otevře seznam souborů, které úloha poslala do Koše; <strong>Vrátit vybrané tam, kde byly</strong> je vrátí na jejich místo, i jen některé, nikdy přes existující soubor;</li><li><strong>Obnovit</strong> seznam přečte znovu, <strong>Otevřít složku protokolu</strong> otevře složku, kde je uložený.</li></ul>
-      <h2 id="s46">Nastavení</h2>
+      <h2 id="s48">Nastavení</h2>
       <ul><li><strong>Jazyk</strong>: automaticky (jazyk systému) nebo jeden z 27 jazyků. Projeví se při dalším spuštění;</li><li><strong>Vzhled</strong>: Tekuté sklo (výchozí), Klasický, Oceán, Západ slunce, Les, Levandule, Vysoký kontrast. Vysoký kontrast používá plnou černou a bílou a výrazné okraje, pro lidi se slabým zrakem. Světlé nebo tmavé téma se mění tlačítkem vpravo dole; na začátku se řídí tématem systému;</li><li><strong>Velikost</strong>: větší nebo menší text a tlačítka, od 80 % do 175 %;</li><li><strong>Při spuštění</strong>: <strong>pamatuje si poslední hodnoty každé sekce</strong> (ve výchozím stavu zapnuto) vrátí pole tak, jak byla při zavření; <strong>Zapomenout zapamatované hodnoty</strong> je smaže a ponechá předvolby a profily;</li><li><strong>Oznámení</strong>: <strong>upozornit, až skončí dlouhá úloha (když je okno na pozadí)</strong>, ve výchozím stavu vypnuto;</li><li><strong>Cloud</strong>: <strong>nečíst soubory pouze v cloudu (OneDrive, iCloud...): čtení je stáhne</strong>, ve výchozím stavu zapnuto (viz níže);</li><li><strong>Verze</strong>: <strong>upozornit, když vyjde nová verze</strong> a <strong>Zkontrolovat aktualizaci</strong>;</li><li><strong>Průzkumník</strong>, jen Windows: položka „Otevřít v Master Organizeru“ v nabídce složky (pravé tlačítko);</li><li><strong>Profily</strong>: <strong>Uložit všechny sekce jako profil...</strong> si zapamatuje pole všech sekcí najednou pod názvem; <strong>Načíst</strong> je vrátí, <strong>Smazat</strong> smaže zvolený profil.</li></ul>
       <p>Soubory pouze v cloudu: u OneDrive (Soubory na vyžádání), iCloud Drive a podobných služeb je na disku jen název souboru a čtení jeho obsahu ho stáhne, někdy gigabajty. Se zapnutou volbou sekce, které čtou obsah (kontrolní součty, integrita, duplikáty, tagy, obrázky, archivy, náhledy), tyto soubory přeskočí a řeknou, kolik jich přeskočily. Přejmenovat, Přesunout, Úklid, Místo a Analýza obsah nečtou a zacházejí s nimi jako s ostatními. Rozpoznání funguje ve Windows a na Macu; v Linuxu neexistuje společný způsob, jak je rozpoznat.</p>
-      <h2 id="s47">Bezpečnost a data</h2>
+      <h2 id="s49">Bezpečnost a data</h2>
       <p>Pravidla, která platí v každé sekci:</p>
       <ul><li>nejdřív náhled: ničeho se nedotkne, dokud nestisknete tlačítko pro provedení a nepotvrdíte;</li><li>nikdy nepřepisovat: pokud je název už obsazený, soubor bude „název (2)“;</li><li>odebrané soubory obvykle jdou do systémového Koše (na Macu do Koše Finderu, v Linuxu do Koše prostředí), odkud lze soubor obnovit i přes Protokol. Tam, kde je tlačítko <strong>Smazat navždy zaškrtnuté</strong>, soubor nejde přes Koš a nelze ho obnovit, ani z Protokolu;</li><li>přejmenování, přesuny a tagy lze vrátit zpět z Protokolu.</li></ul>
       <p>Kde jsou uložena data programu (nastavení, předvolby, profily, klíč TMDB v souboru settings.json; Protokol ve složce history; výsledky plánovaných kontrol):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>přenosná verze pro Windows: složka data vedle souboru .exe;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (nebo složka nastavená v XDG_DATA_HOME).</li></ul>
       <p>Soukromí: žádný účet a žádná telemetrie. Program jde online jen tehdy, když ho o to požádáte: winget, apt, dnf, zypper, pacman nebo Homebrew pro instalaci, stahování FFmpeg a ab-av1 z GitHubu a služby sekce Média (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), které dostanou hledaný název a vaši IP adresu. Sám od sebe, při každém spuštění, načte číslo nejnovější verze z webu Master Organizeru: web dostane vaši IP adresu a verzi, kterou používáte. To lze vypnout v Nastavení.</p>
-      <p>Vždy a jen na tvou žádost jdou na internet také test rychlosti (speed.cloudflare.com), soubory jazyků pro prohledávatelná PDF (GitHub) a hledání roku a obalu v Hudební knihovně (MusicBrainz a Cover Art Archive): dostanou tvou IP adresu.</p>
+      <p>Vždy a jen na tvou žádost jdou na internet také test rychlosti (Ookla, speed.cloudflare.com), soubory jazyků pro prohledávatelná PDF (GitHub) a hledání roku a obalu v Hudební knihovně (MusicBrainz a Cover Art Archive): dostanou tvou IP adresu.</p>
       <p>Když vyjde nová verze, v dolní liště se objeví tlačítko „Dostupná verze …“. Pokud se tato instalace umí aktualizovat sama (instalátor nebo jediný soubor pro Windows, AppImage, jediný soubor pro Linux, balíček .deb, Arch nebo .rpm, aplikace pro Mac), program se zeptá „Stáhnout a nainstalovat ji nyní?“: po odpovědi „Ano“ stáhne soubor z tohoto webu, zkontroluje kontrolní součet SHA-256 a digitální podpis (Ed25519, s veřejným klíčem zapsaným v programu) a pokud něco nesedí, soubor smaže a neotevře. Poté nainstaluje: instalátor pro Windows se zavře a sám znovu otevře, jediný soubor a AppImage se nahradí, balíčky pro Linux si od systému vyžádají heslo (pkexec), aplikace pro Mac se nahradí ve složce Aplikace. Uvnitř Dockeru aktualizace neexistuje: stáhne se nový obraz. Kde to není možné, zobrazí kontrolní součet SHA-256 a otevře stránku ke stažení.</p>
       <p>Master Organizer je svobodný software (GPL-3.0-or-later), poskytovaný tak, jak je, a bez záruky. Mějte zálohu důležitých souborů, kontrolujte náhled a používejte ho jen na soubory, se kterými máte právo nakládat.</p>
-      <h2 id="s48">Příkazový řádek a zkratky</h2>
+      <h2 id="s50">Příkazový řádek a zkratky</h2>
       <p>Klávesové zkratky:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>): hledat sekci; <kbd>Enter</kbd> otevře první nalezenou, <kbd>Esc</kbd> zavře;</li><li>v nabídce vlevo šipky nahoru a dolů přejdou na další položku, <kbd>Enter</kbd> nebo <kbd>Space</kbd> ji otevře; <kbd>Tab</kbd> přejde z jednoho ovládacího prvku na další.</li></ul>
       <p>Při spuštění s argumenty Master Organizer pracuje bez okna, se stejnými funkcemi. Bez --applica jen ukáže náhled a ničeho se nedotkne; co se odebírá, jde vždy do Koše; <kbd>Ctrl</kbd>+<kbd>C</kbd> zastaví úlohu a ponechá částečný výsledek. --help vypíše příkazy, --version ukáže verzi, --json dá výstup ve formátu JSON. Návratové kódy: 0 vše v pořádku, 1 chyby během úlohy, 2 chybný příkaz.</p>
       <p>Příkazy: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Každý příkaz má vlastní --help. Příkaz apri a za ním složka naopak otevře okno, rovnou na této složce.</p>
       <p>Další příkazy: <code>rapporto</code> a za ním složka (kolik zabírá a co narostlo), <code>scadenze</code> (soubory, které propadly podle tvých pravidel; s --applica jdou do Koše), <code>dischi</code> (zdraví disků).</p>
       <p>Ve Windows program zapisuje do terminálu, ze kterého jste ho spustili.</p>
-      <h2 id="s49">Externí programy</h2>
+      <h2 id="s51">Externí programy</h2>
       <p>Některé úlohy používají programy jiných autorů. Nejsou součástí Master Organizeru: najde je, pokud už jsou v počítači, nebo je nainstaluje, když o to požádáte, tlačítkem v sekci, která je používá. Před instalací program ukáže, co udělá, a požádá o potvrzení. Tlačítka <strong>Odebrat</strong> odeberou jen kopie nainstalované Master Organizerem.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): převádí video a zvuk. Ve Windows a Linuxu <strong>Nainstalovat FFmpeg</strong> stáhne sestavení GPL z BtbN/FFmpeg-Builds z GitHubu, zkontroluje jeho kontrolní součet SHA-256 a uloží ho do dat programu; na Macu používá Homebrew. Funguje i FFmpeg, který už je v systému. <strong>Kontrolovat aktualizace samo jednou denně</strong> platí pro ten nainstalovaný Master Organizerem;</li><li>ab-av1 (MIT): automatická kvalita s VMAF a hledání pro maximální velikost. Ve Windows a Linuxu (64bitové Intel/AMD) se stahuje z GitHubu s kontrolou SHA-256; na Macu a na počítačích ARM se instaluje pomocí Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge pro „MKV bez překódování“. winget ve Windows, Homebrew na Macu, apt, dnf, zypper nebo pacman v Linuxu. Tlačítko se objeví u tohoto formátu;</li><li>7-Zip (LGPL-2.1 + unRAR): otevírá 7z a rar v sekci Archivy. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) nebo pacman (p7zip);</li><li>WinRAR / UnRAR (proprietární): otevírá soubory rar, když chybí 7-Zip. winget ve Windows, Homebrew na Macu; v Linuxu ne;</li><li>Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt, dnf, zypper nebo pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): používají se pro disky a zvuková CD.</li></ul>
       <p>Prohledávatelná PDF používají Tesseract (licence Apache 2.0); Zdraví disků v Linuxu a macOS používá smartmontools (GPL). Instalují se ze svých sekcí, jen když o to požádáš.</p>
       <p>V macOS je Homebrew nutný: pokud chybí, program to řekne (instaluje se z brew.sh). V Linuxu instalace žádá heslo pomocí pkexec. Seznam s licencemi je také v <strong>Informace a licence</strong>, v části <strong>Programy třetích stran a licence</strong>.</p>
-      <h2 id="s50">Časté problémy</h2>
+      <h2 id="s52">Časté problémy</h2>
       <ul><li>Sekce říká, že přeskočila některé soubory pouze v cloudu: jsou to soubory OneDrive, iCloud nebo podobné, které ještě nejsou stažené. Nejdřív je stáhněte, nebo volbu v Nastavení vypněte s vědomím, že jejich čtení je stáhne.</li><li>Jazyk se nemění: projeví se při dalším spuštění programu.</li><li>Archiv se zobrazuje jako „poškozeno nebo s heslem“: archivy chráněné heslem se neotevřou. 7z a rar potřebují 7-Zip (nebo WinRAR pro rar).</li><li>Převést videa skončí chybou u AV1: používaný FFmpeg nemá kodér SVT-AV1. Nainstalujte FFmpeg tlačítkem v sekci.</li><li>„Maximální velikost je pro tento soubor příliš malá“: zvolte vyšší procento nebo více GB. Maximální velikost také potřebuje, aby FFmpeg dokázal přečíst délku souboru.</li><li>Soubor ve Windows nejde do Koše, protože cesta je příliš dlouhá: zkraťte názvy složek (najde je sekce Problematické názvy).</li><li>Obrázky HEIC se v sekci Obrázky nezobrazují: tento formát zatím přečíst nelze.</li><li>V Linuxu sekce Programy říká, že chybí pkexec: nainstalujte balíček polkit (pkexec). V Linuxu bez systemd nemůže Naplánovat kontrolu zaregistrovat: použijte cron s příkazem, který navrhne.</li><li>Na Macu tlačítko instalace říká „Je potřeba Homebrew“: nainstalujte Homebrew z brew.sh a zkuste to znovu.</li><li>Sekce místo svého obsahu ukazuje „chyba“: zvolte ji znovu v nabídce a zkuste to znovu, a pokud problém trvá, nahlaste ho.</li></ul>
-      <h2 id="s51">Nahlásit problém</h2>
-      <p>V <strong>Informace a licence</strong> (vpravo dole) je <strong>Kopírovat informace pro nahlášení</strong> a odkaz <strong>Nahlásit problém</strong>, který otevře stránku s hlášeními projektu na GitHubu. Program sám nic neposílá: text zkopírujete a vložíte do hlášení.</p>
+      <h2 id="s53">Nahlásit problém</h2>
+      <p>Tlačítko <strong>Nahlásit problém</strong> dole v každé sekci otevře formulář: napište, co se stalo, přečtěte si přiložené hlášení a stiskněte <strong>Odeslat</strong>. Dostane ho jen vývojář programu. Pokud chcete raději hlásit veřejně, v <strong>Informace a licence</strong> je <strong>Kopírovat informace pro nahlášení</strong> k vložení na GitHub.</p>
       <p>Zkopírovaný text obsahuje:</p>
       <ul><li>verzi Master Organizeru, systém a architekturu;</li><li>jazyk, vzhled a téma;</li><li>zda jde o přenosnou nebo nainstalovanou verzi;</li><li>zda byly nalezeny FFmpeg, Ghostscript a 7-Zip (na Macu i Homebrew);</li><li>chyby sekcí v této relaci.</li></ul>
       <p>Neobsahuje žádné osobní cesty: domovská složka se změní na ~ a vaše uživatelské jméno na &lt;user&gt;. Přesto si ho před vložením přečtěte.</p>
@@ -385,7 +394,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.24.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
+  <div class="giro">Master Organizer 0.25.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
     <p>Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.</p>
     <p><a href="/cs/docs.html">Dokumentace</a> · <a href="/cs/privacy.html">Soukromí a cookies</a> · <a href="/cs/legal.html">Právní upozornění</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

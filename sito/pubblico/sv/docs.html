@@ -111,20 +111,22 @@
         <li><a href="#s35">Fjärrstyrning och Android-app</a></li>
         <li><a href="#s36">Diskarnas hälsa</a></li>
         <li><a href="#s37">Hårdvaruövervakning</a></li>
-        <li><a href="#s38">Tillfälligt och cache</a></li>
-        <li><a href="#s39">Webbläsare</a></li>
-        <li><a href="#s40">Program vid start</a></li>
-        <li><a href="#s41">Låsta filer</a></li>
-        <li><a href="#s42">Flytt av dator</a></li>
-        <li><a href="#s43">Flytta program</a></li>
-        <li><a href="#s44">Datorspecifikationer</a></li>
-        <li><a href="#s45">Logg</a></li>
-        <li><a href="#s46">Inställningar</a></li>
-        <li><a href="#s47">Säkerhet och data</a></li>
-        <li><a href="#s48">Kommandorad och kortkommandon</a></li>
-        <li><a href="#s49">Externa program</a></li>
-        <li><a href="#s50">Vanliga problem</a></li>
-        <li><a href="#s51">Rapportera ett problem</a></li>
+        <li><a href="#s38">Widgetar</a></li>
+        <li><a href="#s39">Klick och makron</a></li>
+        <li><a href="#s40">Tillfälligt och cache</a></li>
+        <li><a href="#s41">Webbläsare</a></li>
+        <li><a href="#s42">Program vid start</a></li>
+        <li><a href="#s43">Låsta filer</a></li>
+        <li><a href="#s44">Flytt av dator</a></li>
+        <li><a href="#s45">Flytta program</a></li>
+        <li><a href="#s46">Datorspecifikationer</a></li>
+        <li><a href="#s47">Logg</a></li>
+        <li><a href="#s48">Inställningar</a></li>
+        <li><a href="#s49">Säkerhet och data</a></li>
+        <li><a href="#s50">Kommandorad och kortkommandon</a></li>
+        <li><a href="#s51">Externa program</a></li>
+        <li><a href="#s52">Vanliga problem</a></li>
+        <li><a href="#s53">Rapportera ett problem</a></li>
         </ol>
       </nav>
       <h2 id="s1">Installation och första start</h2>
@@ -310,14 +312,14 @@
       <p>En rad med en ny version men ett osäkert id (winget förkortar det ibland) kan inte markeras: den uppdateras bara med <strong>Uppdatera alla</strong>.</p>
       <h2 id="s34">Nätverk</h2>
       <p>Överst hur mycket du laddar ner och upp just nu, med diagrammet över de senaste två minuterna. Under, för varje nätverkskort: adresser, router, DNS och trafik sedan datorn slogs på. <strong>Anslutna program</strong> visar vilka program som har öppna anslutningar mot internet, och med vem.</p>
-      <p><strong>Testa hastigheten</strong> mäter fördröjning, nedladdning och uppladdning med speed.cloudflare.com. Den startar bara om du säger ja och kan förbruka upp till 500 MB: var försiktig med mobildata. Allt annat läses från datorn, utan att gå ut på nätet.</p>
+      <p><strong>Testa hastigheten</strong> mäter fördröjning, nedladdning och uppladdning med Speedtest (Ookla). Den startar bara om du säger ja och kan förbruka mer än 1 GB: var försiktig med mobildata. Allt annat läses från datorn, utan att gå ut på nätet. <strong>Testa med Cloudflare</strong> mäter med speed.cloudflare.com, utan extra program, och förbrukar högst 500 MB.</p>
       <h2 id="s35">Fjärrstyrning och Android-app</h2>
       <p>Med Organizer-appen för Android styr telefonen Master Organizer på den här datorn. I avsnittet <strong>Fjärr</strong> väljer du <strong>Mappar delade med telefonen</strong> (telefonen ser bara dem), <strong>Väg</strong> och efter hur många minuter den stängs av av sig själv; sedan <strong>Slå på</strong> och <strong>Para ihop en telefon</strong>, och skanna QR-koden med appen. QR-koden gäller några minuter och bara för en telefon; en godkänd telefon tas bort med <strong>Återkalla</strong>. Fjärrstyrningen är avstängd tills du slår på den.</p>
       <p>Vägarna:</p>
       <ul><li><strong>hemnätverk</strong>: datorn lyssnar bara på det lokala nätverkets privata adresser;</li><li><strong>Tailscale</strong>, om det är installerat: även utanför hemmet, bara i det privata Tailscale-nätverket;</li><li><strong>relä</strong>: ett relä som du själv driver (programmet organizer-relay, i källkoden). Datorn och telefonen ansluter båda ut till det, och det skickar bara vidare krypterade byte. Projektet har inget eget relä.</li></ul>
       <p>I <strong>Automatiskt</strong> provas de i den här ordningen. Aldrig portar öppna mot internet, aldrig UPnP. Kanalen är krypterad från ände till ände (Noise) med nycklarna utbytta via QR-koden: inte ens reläet kan läsa det som passerar. Datorn svarar bara på en stängd lista med förfrågningar: ingen terminal, inget fjärrskrivbord, inga filer utanför de delade mapparna.</p>
       <p>Från telefonen: mappar och filer (även till och från datorn, med kontrollsumman kontrollerad efter överföringen), utrymme, dubbletter, Papperskorgen med ångra, diskarnas hälsa (även USB-diskar, med smartmontools), övervakning, filkontroller, tillfälliga filer, program som låser en fil, automatiseringar (kör, slå på, stäng av), installerade program (uppdatera och avinstallera bara de som tas bort utan fönster på datorn), webbläsare, synkroniseringar och säkerhetskopior som redan skapats på datorn. Filer som tas bort från de delade mapparna hamnar i datorns Papperskorg; säkerhetskopiornas mapp ”_da_svuotare” töms inte från telefonen.</p>
-      <p>Appen kräver Android 8 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
+      <p>Appen kräver Android 11 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
       <h2 id="s36">Diskarnas hälsa</h2>
       <p><strong>Snabbkontroll</strong> frågar diskarna om de mår bra. <strong>Fullständig kontroll</strong> lägger till temperatur, slitage, timmar och fel, och för det ber systemet om administratörens tillstånd. Är en disk i fara, kopiera de viktiga filerna någon annanstans direkt.</p>
       <p>Temperatur, drifttimmar och fel läses även utan administratörsrättigheter, när disken lämnar dem.</p>
@@ -326,58 +328,65 @@
       <p>Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet. Tryck på ”Starta övervakning” för att se data i realtid.</p>
       <p>Widget på skrivbordet: dra den dit du vill; stäng med dess ×.</p>
       <p>Processortemperaturen kan inte läsas här utan en systemdrivrutin.</p>
-      <h2 id="s38">Tillfälligt och cache</h2>
+      <h2 id="s38">Widgetar</h2>
+      <p>Små genomskinliga widgetar på skrivbordet: nätverk, processor, minne, grafikkort och diskar, i valfria färger.</p>
+      <p>På widgeten: högerklicka för inställningar eller för att dölja den.</p>
+      <h2 id="s39">Klick och makron</h2>
+      <p>Automatiska klick med intervall och makron för mus och tangentbord att spela in och upprepa. F8 (Mac: Esc) stoppar allt, från alla fönster.</p>
+      <p>Windows tillåter inte klick eller skrivning i fönster som öppnats som administratör om inte Master Organizer också är det.</p>
+      <p>Linux: Wayland tillåter inte program att göra detta: en X11-session (Xorg) behövs.</p>
+      <h2 id="s40">Tillfälligt och cache</h2>
       <p><strong>Starta sökning</strong> väger de tillfälliga filerna, webbläsarnas cache och systemets, och säger för var och en vad som händer om du tar bort den. <strong>Rensa de markerade</strong> tar bort dem för gott, utan att gå via Papperskorgen. Nya filer och filer i bruk blir kvar; dokument, lösenord, historik och favoriter rörs inte.</p>
-      <h2 id="s39">Webbläsare</h2>
+      <h2 id="s41">Webbläsare</h2>
       <p>Hittar profilerna i Chrome, Edge, Brave, Opera, Vivaldi och Firefox och, för var och en, hur mycket utrymme cache, kakor, historik, bokmärken och tillägg tar: tryck på <strong>Starta sökning</strong>. Av kakor, lösenord, historik och sessioner tittar programmet bara på storleken: de öppnas aldrig och rörs aldrig.</p>
       <p><strong>Rensa cachen för de markerade</strong> tar bara bort filerna i cachemapparna, som webbläsaren bygger upp igen själv: permanent, utan att gå via Papperskorgen. Med webbläsaren öppen frigörs mindre (på Linux och Mac hoppas dess profil över helt): stäng den först. För kakor och historik öppnar <strong>Öppna datainställningar</strong> webbläsarens egen sida som raderar dem.</p>
       <p>Välj en profil med ett klick på dess rad: <strong>Exportera bokmärken</strong> skriver dem till en HTML-fil i en ny mapp, att importera i vilken webbläsare som helst; <strong>Filändelser</strong> visar listan, endast för läsning. Bokmärken i Firefox exporteras från Firefox själv (Bokmärken, Hantera bokmärken, Exportera bokmärken till HTML).</p>
       <p><strong>Krypterad kopia av bokmärkena</strong> sparar bokmärken, listan över tillägg och några ofarliga inställningar i en .orgsegnalibri-fil låst med ett lösenord på minst 10 tecken (Argon2id och XChaCha20-Poly1305). Aldrig lösenord, kakor eller historik. Lösenordet sparas inte: glömmer du det kan ingen öppna filen igen. <strong>Öppna en krypterad kopia</strong> skriver HTML-filen att importera i webbläsaren och en leggimi.txt till en ny mapp; Organizer skriver aldrig inuti profilerna. Från kommandoraden: <code>organizer browser elenco</code>.</p>
-      <h2 id="s40">Program vid start</h2>
+      <h2 id="s42">Program vid start</h2>
       <p>Listar vad som startar av sig själv när du slår på datorn och varifrån det startar. <strong>Stäng av de markerade</strong> stoppar det, <strong>Slå på de markerade</strong> sätter tillbaka det: posten finns kvar, ingenting avinstalleras. Posterna för alla användare kan bara ändras av administratören, från systeminställningarna.</p>
-      <h2 id="s41">Låsta filer</h2>
+      <h2 id="s43">Låsta filer</h2>
       <p>När systemet säger att en fil används väljer du filen eller mappen och trycker på <strong>Vem använder den?</strong>: du ser programmen som håller den öppen. <strong>Be dem stänga</strong> stänger dem utan att tvinga. På Windows frågar de dig själva om de har osparat arbete; på Linux och macOS stängs de direkt: spara först. Systemets program lämnas ifred.</p>
-      <h2 id="s42">Flytt av dator</h2>
+      <h2 id="s44">Flytt av dator</h2>
       <p><strong>Starta sökning</strong> visar datorns program: bara de förkryssade hamnar i filen.</p>
       <p>Tryck på den gamla datorn på <strong>Spara programlistan...</strong> och kopiera filen till ett USB-minne. Tryck på den nya på <strong>Öppna en lista...</strong>: de program som saknas är markerade, <strong>Installera de markerade</strong> installerar dem alla med winget, Homebrew eller Linux pakethanterare.</p>
       <p>Program som är installerade manuellt, och som pakethanteraren inte känner till, visas för sig. Listan gäller mellan datorer med samma pakethanterare; den innehåller bara namn och versioner, inte programmens data.</p>
-      <h2 id="s43">Flytta program</h2>
+      <h2 id="s45">Flytta program</h2>
       <p>Flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk, och lägger tillbaka det.</p>
       <p>Tryck på <strong>Starta sökning</strong>, kryssa för programmen, välj disk under <strong>Flytta till</strong> och tryck på <strong>Flytta de markerade</strong>. <strong>Lägg tillbaka</strong> flyttar tillbaka dem. Stäng programmet först och prova det innan du tömmer Papperskorgen.</p>
       <p>Bara program installerade för din användare, utan tjänster eller drivrutiner. Antivirus, VPN, anti-fusk, molnsynk och Windows-komponenter undantas. Efter en uppdatering kan ett program hamna på den tidigare disken igen. Även webbläsare, lösenordshanterare och program med egen uppdaterare utelämnas.</p>
-      <h2 id="s44">Datorspecifikationer</h2>
+      <h2 id="s46">Datorspecifikationer</h2>
       <p>Visar system, processor, minne, moderkort, grafikkort och diskar. <strong>Kopiera allt</strong> lägger det i urklipp, redo att klistras in när du ber om hjälp. Datorns namn, serienummer och adresser utelämnas.</p>
-      <h2 id="s45">Logg</h2>
+      <h2 id="s47">Logg</h2>
       <p>Här finns listan över vad Master Organizer har gjort med dina filer, nyaste först: namnbyten, flyttningar, taggar, filer som skickats till Papperskorgen. Kopior, permanenta borttagningar, skapade eller uppackade arkiv och konverterade filer finns inte med: de kan inte ångras härifrån.</p>
       <ul><li><strong>Ångra den valda</strong> sätter tillbaka filerna på en rad som de var: namnbyten och flyttningar görs om baklänges, även byten och kedjor av namn, utan att någonsin skriva över en fil. Om en fil har försvunnit eller dess plats är upptagen hoppas den över och du kan försöka igen senare; raden blir ”ångrad” först när allt är tillbaka på plats;</li><li><strong>Körningens filer i Papperskorgen...</strong> öppnar listan över filer som ett jobb skickade till Papperskorgen; <strong>Lägg tillbaka de valda där de var</strong> sätter tillbaka dem på sin plats, även bara några av dem, aldrig ovanpå en befintlig fil;</li><li><strong>Uppdatera</strong> läser listan igen, <strong>Öppna loggmappen</strong> öppnar mappen där den sparas.</li></ul>
-      <h2 id="s46">Inställningar</h2>
+      <h2 id="s48">Inställningar</h2>
       <ul><li><strong>Språk</strong>: automatiskt (systemets språk) eller ett av de 27 språken. Gäller från nästa start;</li><li><strong>Utseende</strong>: Liquid glass (standard), Klassiskt, Hav, Solnedgång, Skog, Lavendel, Hög kontrast. Hög kontrast använder helt svart och vitt och kraftiga kanter, för personer med nedsatt syn. Ljust eller mörkt ändras med knappen längst ner till höger; från början följs systemets tema;</li><li><strong>Storlek</strong>: större eller mindre text och knappar, från 80% till 175%;</li><li><strong>Vid start</strong>: <strong>kommer ihåg de senaste värdena i varje sektion</strong> (på som standard) sätter tillbaka fälten som de var när du stängde; <strong>Glöm de sparade värdena</strong> tar bort dem, men behåller förinställningar och profiler;</li><li><strong>Aviseringar</strong>: <strong>avisera när ett långt jobb är klart (med fönstret i bakgrunden)</strong>, av som standard;</li><li><strong>Moln</strong>: <strong>läs inte filer som bara finns i molnet (OneDrive, iCloud...): att läsa dem laddar ner dem</strong>, på som standard (se nedan);</li><li><strong>Version</strong>: <strong>avisera när en ny version kommer</strong> och <strong>Sök efter uppdatering</strong>;</li><li><strong>Utforskaren</strong>, bara Windows: posten ”Öppna med Master Organizer” i mappens meny (högerklick);</li><li><strong>Profiler</strong>: <strong>Spara alla sektioner som profil...</strong> sparar fälten i alla sektioner tillsammans under ett namn; <strong>Läs in</strong> sätter tillbaka dem, <strong>Ta bort</strong> raderar den valda profilen.</li></ul>
       <p>Filer som bara finns i molnet: med OneDrive (Filer på begäran), iCloud Drive och liknande tjänster finns bara filens namn på disken, och att läsa innehållet laddar ner det, ibland gigabyte. Med alternativet på hoppar de sektioner som läser innehåll (kontrollsummor, integritet, dubbletter, taggar, bilder, arkiv, förhandsgranskningar) över de här filerna och säger hur många de hoppade över. Byt namn, Flytta, Rensning, Utrymme och Analys läser inte innehåll och behandlar dem som andra filer. Identifieringen fungerar på Windows och på Mac; på Linux finns inget gemensamt sätt att identifiera dem.</p>
-      <h2 id="s47">Säkerhet och data</h2>
+      <h2 id="s49">Säkerhet och data</h2>
       <p>Regler som gäller i alla sektioner:</p>
       <ul><li>först förhandsgranskning: ingenting rörs förrän du trycker på knappen som kör och bekräftar;</li><li>skriv aldrig över: om ett namn redan är upptaget blir filen ”namn (2)”;</li><li>borttagna filer går normalt till systemets Papperskorgen (på Mac Finders papperskorg, på Linux skrivbordets papperskorg), varifrån en fil också kan återställas via Loggen. Där knappen <strong>Ta bort de markerade permanent</strong> finns går filen inte via Papperskorgen och kan inte återställas, inte ens från Loggen;</li><li>namnbyten, flyttningar och taggar kan ångras från Loggen.</li></ul>
       <p>Var programmets data sparas (inställningar, förinställningar, profiler, TMDB-nyckel i filen settings.json; Loggen i mappen history; resultat från schemaläggningar):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>portabel version för Windows: mappen data bredvid .exe-filen;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (eller mappen som anges av XDG_DATA_HOME).</li></ul>
       <p>Integritet: inget konto och ingen telemetri. Programmet går ut på nätet bara när du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew för att installera, nedladdningarna av FFmpeg och ab-av1 från GitHub, och tjänsterna i Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som får den sökta titeln och din IP-adress. På egen hand, vid varje start, läser det det senaste versionsnumret från Master Organizers webbplats: webbplatsen får din IP-adress och den version du använder. Det kan stängas av i Inställningar.</p>
-      <p>Alltid och bara på din begäran går också hastighetstestet (speed.cloudflare.com), språkfilerna för Sökbara PDF:er (GitHub) och sökningen efter år och omslag i Musikbibliotek (MusicBrainz och Cover Art Archive) ut på nätet: de får din IP-adress.</p>
+      <p>Alltid och bara på din begäran går också hastighetstestet (Ookla, speed.cloudflare.com), språkfilerna för Sökbara PDF:er (GitHub) och sökningen efter år och omslag i Musikbibliotek (MusicBrainz och Cover Art Archive) ut på nätet: de får din IP-adress.</p>
       <p>När en ny version kommer visas en knapp ”Version … tillgänglig” i fältet längst ner. Om den här installationen kan uppdatera sig själv (installationsprogram eller enskild fil för Windows, AppImage, enskild fil för Linux, paketet .deb, Arch eller .rpm, Mac-appen) frågar programmet ”Ladda ner och installera nu?”: med ”Ja” laddar det ner filen från den här webbplatsen, kontrollerar SHA-256-kontrollsumman och den digitala signaturen (Ed25519, med den publika nyckeln som finns i programmet) och, om något inte stämmer, raderar det filen och öppnar den aldrig. Sedan installerar det: Windows-installationsprogrammet stänger och öppnar sig självt igen, den enskilda filen och AppImage ersätts, Linux-paketen ber systemet om lösenord (pkexec), Mac-appen ersätts i Program. Inuti Docker finns ingen uppdatering: man hämtar den nya avbilden. Där det inte är möjligt visar det SHA-256-kontrollsumman och öppnar nedladdningssidan.</p>
       <p>Master Organizer är fri programvara (GPL-3.0-or-later), som tillhandahålls i befintligt skick och utan garanti. Ha en säkerhetskopia av viktiga filer, kontrollera förhandsgranskningen och använd programmet bara på filer som du har rätt att hantera.</p>
-      <h2 id="s48">Kommandorad och kortkommandon</h2>
+      <h2 id="s50">Kommandorad och kortkommandon</h2>
       <p>Kortkommandon:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (på Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): sök efter en sektion; <kbd>Enter</kbd> öppnar den första som hittas, <kbd>Esc</kbd> stänger;</li><li>i menyn till vänster flyttar pil upp och pil ner till nästa post, <kbd>Enter</kbd> eller <kbd>Space</kbd> öppnar den; <kbd>Tab</kbd> flyttar från en kontroll till nästa.</li></ul>
       <p>Startat med argument arbetar Master Organizer utan fönster, med samma funktioner. Utan --applica visar det bara förhandsgranskningen och rör ingenting; det som tas bort går alltid till Papperskorgen; <kbd>Ctrl</kbd>+<kbd>C</kbd> stoppar jobbet och behåller delresultatet. --help listar kommandona, --version visar versionen, --json ger utdata i JSON. Slutkoder: 0 allt gick bra, 1 fel under jobbet, 2 felaktigt kommando.</p>
       <p>Kommandon: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Varje kommando har sin egen --help. Kommandot apri följt av en mapp öppnar i stället fönstret, direkt på den mappen.</p>
       <p>Andra kommandon: <code>rapporto</code> följt av en mapp (hur mycket den väger och vad som har vuxit), <code>scadenze</code> (de utgångna filerna enligt dina regler; med --applica går de till Papperskorgen), <code>dischi</code> (diskarnas hälsa).</p>
       <p>På Windows skriver programmet till terminalen som du startade det från.</p>
-      <h2 id="s49">Externa program</h2>
+      <h2 id="s51">Externa program</h2>
       <p>Vissa jobb använder program av andra upphovsmän. De ingår inte i Master Organizer: det hittar dem om de redan finns på datorn, eller installerar dem när du ber om det, med knappen i sektionen som använder dem. Innan installationen visar programmet vad det kommer att göra och ber om bekräftelse. Knapparna <strong>Ta bort</strong> tar bara bort kopior som Master Organizer har installerat.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): konverterar video och ljud. På Windows och Linux hämtar <strong>Installera FFmpeg</strong> GPL-versionen av BtbN/FFmpeg-Builds från GitHub, kontrollerar dess SHA-256-kontrollsumma och lägger den i programmets data; på Mac används Homebrew. En FFmpeg som redan finns i systemet fungerar också. <strong>Sök efter uppdateringar själv en gång om dagen</strong> gäller den som Master Organizer har installerat;</li><li>ab-av1 (MIT): automatisk kvalitet med VMAF och sökningen för maximal storlek. På Windows och Linux (64-bitars Intel/AMD) hämtas den från GitHub med SHA-256-kontroll; på Mac och på ARM-datorer installeras den med Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge för ”MKV utan omkodning”. winget på Windows, Homebrew på Mac, apt, dnf, zypper eller pacman på Linux. Knappen visas med det formatet;</li><li>7-Zip (LGPL-2.1 + unRAR): öppnar 7z och rar i Arkiv. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) eller pacman (p7zip);</li><li>WinRAR / UnRAR (proprietärt): öppnar rar-filer när 7-Zip saknas. winget på Windows, Homebrew på Mac; inte på Linux;</li><li>Ghostscript (AGPL-3.0): komprimerar PDF-filer. winget, Homebrew, apt, dnf, zypper eller pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): används för skivor och ljud-cd.</li></ul>
       <p>Sökbara PDF:er använder Tesseract (Apache 2.0-licens); Diskarnas hälsa använder på Linux och macOS smartmontools (GPL). De installeras från sina avsnitt, bara om du ber om det.</p>
       <p>På macOS krävs Homebrew: om det saknas säger programmet det (det installeras från brew.sh). På Linux ber installationen om lösenordet med pkexec. Listan med licenserna finns också i <strong>Information och licens</strong>, under <strong>Tredjepartsprogram och licenser</strong>.</p>
-      <h2 id="s50">Vanliga problem</h2>
+      <h2 id="s52">Vanliga problem</h2>
       <ul><li>En sektion säger att den hoppade över några filer som bara finns i molnet: det är filer från OneDrive, iCloud eller liknande som inte har laddats ner än. Ladda ner dem först, eller stäng av alternativet i Inställningar, med vetskap om att de laddas ner när de läses.</li><li>Språket ändras inte: det gäller från nästa start av programmet.</li><li>Ett arkiv visas som ”skadat eller lösenordsskyddat”: lösenordsskyddade arkiv öppnas inte. 7z och rar kräver 7-Zip (eller WinRAR för rar).</li><li>Konvertera video stoppar med ett fel på AV1: den FFmpeg som används har inte kodaren SVT-AV1. Installera FFmpeg med knappen i sektionen.</li><li>”Maximal storlek för liten för den här filen”: välj en högre procentandel eller fler GB. Den maximala storleken kräver också att FFmpeg kan läsa filens längd.</li><li>En fil går inte till Papperskorgen på Windows för att sökvägen är för lång: korta mappnamnen (sektionen Problematiska namn hittar dem).</li><li>HEIC-bilder visas inte i Bilder: det formatet kan inte läsas för närvarande.</li><li>På Linux säger Program att pkexec saknas: installera paketet polkit (pkexec). På Linux utan systemd kan Schemalägg inte registrera kontrollen: använd cron med kommandot som föreslås.</li><li>På Mac säger en installationsknapp ”Homebrew krävs”: installera Homebrew från brew.sh och försök igen.</li><li>En sektion visar ”fel” i stället för sitt innehåll: välj den igen i menyn för att försöka på nytt, och rapportera problemet om det kvarstår.</li></ul>
-      <h2 id="s51">Rapportera ett problem</h2>
-      <p>I <strong>Information och licens</strong> (längst ner till höger) finns <strong>Kopiera information till rapporten</strong> och länken <strong>Rapportera ett problem</strong>, som öppnar projektets ärendesida på GitHub. Programmet skickar ingenting på egen hand: du kopierar texten och klistrar in den i rapporten.</p>
+      <h2 id="s53">Rapportera ett problem</h2>
+      <p>Knappen <strong>Rapportera ett problem</strong> längst ner i varje avsnitt öppnar ett formulär: skriv vad som hände, läs den bifogade rapporten och tryck på <strong>Skicka</strong>. Den når bara den som utvecklar programmet. Vill du hellre rapportera offentligt finns <strong>Kopiera information till rapporten</strong> i <strong>Information och licens</strong>, att klistra in på GitHub.</p>
       <p>Den kopierade texten innehåller:</p>
       <ul><li>Master Organizer-version, system och arkitektur;</li><li>språk, utseende och tema;</li><li>om det är den portabla eller den installerade versionen;</li><li>om FFmpeg, Ghostscript och 7-Zip hittades (på Mac även Homebrew);</li><li>sektionernas fel under den här sessionen.</li></ul>
       <p>Den innehåller inga personliga sökvägar: hemmappen blir ~ och ditt användarnamn blir &lt;user&gt;. Läs den ändå innan du klistrar in den.</p>
@@ -385,7 +394,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.24.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.25.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

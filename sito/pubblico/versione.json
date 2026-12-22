@@ -1,38 +1,38 @@
 {
- "versione": "0.24.0",
+ "versione": "0.25.0",
  "sha256": {
-  "windows": "901d3705447dba109320563c8a2af15ae86945b53189626e3371cf60a69de4ce",
-  "linux": "14aec3293c86d0b13090aa93108dd600d4a5a9432fc188b10b020b1e20b784ed",
-  "mac-arm64": "85654a912fb2716285a39edb37b402497730a8639d66fa0cd463174dcc016730",
-  "mac-x86_64": "798999084d2d3ae4e8e3a373c7b5100f890cbefed91220eafdc5c543fdf4cb08"
+  "windows": "05936f00af51c9f3e0ea305a4f53f167cc6d7bac273388bf40d4445d541b3641",
+  "linux": "3b79c3f510137002be0884cf413f49cfbea2249afdfe02b679281c97074937c7",
+  "mac-arm64": "f0dce60c4d9af04c528ee6e949f3f7e6e64daa1179b40a1a58e2d25a9cb9528d",
+  "mac-x86_64": "55b73f5ce76e2474f49d8db4d727f7da58283b9df449e9e645d8fa19eeed3ce7"
  },
  "firme": {
-  "windows-setup": "b504d4b65721913a305a753ff110eb7ab680ab20ac2cbd0785b3d53a5e6d641662f7f6982c168aa4cd038af780a429d5088e39c05e58b408b9f09421f42ea305",
-  "windows-portatile": "dad6e53a7a1b08f0879e1894a50e24c05b96fdd95ec7af20ebfc5942f3e4932aa7bf40d10fe708b6947cc2c7a612de4e5a0b0bf1603dcf6c744477a78656ba03",
-  "linux-appimage": "499fca593a386ae8d07579dc4000cd7171007d5ff22f6a396ae282d2ca432ad4f4a359d46722224aec491a09ce430d78ef8aee324f250250653a163015bec707",
-  "linux-binario": "99ab45f604ccf7d5b1218b1e04d9a15aa3801e370da83773ef092bd737b3f9bb65380d054ece5ce2b20b6dadbd9d5882fbf17572ede7f2fa89e43cb65930de01",
-  "linux-deb": "1a55fb65e4d8e0bf4fa6fe1bd8687ff8f88dd7a25bb90282306d06e69644207008c774bbb07fec0843f507012b51ae980bcef86a1a35ca357b3fed36734cf00f",
-  "linux-arch": "8ecabdc0d14cc2c280623ca2fcaff05024b97339a659e217c91def2df592bf1657555dc410a23a9fc1d4c65156761548d7f806f9f1360b88d0b6e6fd6ab1350b",
-  "linux-rpm": "de8d09b9283032044eb78c05be5b568d19611551f170a7d03bc005a20b3dc0ab69d9a9378a6d0f8cc137963c93f01b0bbe97672b5542697a90043262a501dc0b",
-  "mac-arm64": "7bd280096cf5cf322f7e3bb41a54eb089a70a7504ea0d5221358d77e515342c62b552dd60ea81d7c3852005ab629ddeb8c0055587d88a36b7dcc1cc3b9c40905",
-  "mac-x86_64": "f8bc8684581a59354beaa196df960f27240f31218e1d05ef9f37e258db55a6f917bfb19b14f5516e5ef4c18e9d4bdc30e945b433e6c4c336f0755d3618d22d02"
+  "windows-setup": "920be2da7a8b25287bb2666bd6d4ab1956cf6988a152827850961f372f5d91f8f220f2dccea5222225a7c7dd506504a174699bff5d4cc57f0a5be308342b3f0e",
+  "windows-portatile": "625f1e6a1348821e8a69ff42ef08f2e2c53c9211cd5c9c7db85435d3c419001162bdd967ec3954c0fca42d815b66fcff70cdb5b16797281879e15be9c2fa880c",
+  "linux-appimage": "89e945154121f41f61c4f72be28c987eb382b134372b2b3ef204663f77b182049f4ca17f78330fa59681abec5a304a157db86e68a25a7f5f24cbae3241004f03",
+  "linux-binario": "0d7e32524f9584930bf184e2608440bd3f928d99e3f1a7ef31c555c6d5261ab4a65b203d9b74b40b4c628ee4534941b8ba2ba8bb5924c4a9466257f3bc02f10e",
+  "linux-deb": "8dcae141c0195b3f62bbb4925b71fc0c8da53e4501c7bfe09c9132553328e93033a0891bdafda58d0bb5b1e4e02e8bdb29b08470909877217e50aeff18bc620a",
+  "linux-arch": "dfb027b45340fa26940065be361926179f3309243f958b3800359325660ed2cb7c8891dfe20329215884902c0134082caad32df39f3e0a5af88f35233912990c",
+  "linux-rpm": "3ca0d772357a1567cdf7133d11ce22e4b30081bcddb308fdec3e7bd2be260171fa19a4fa5d7129f0abefb7df9befd9932f8a4f400bf93d8bbb06591d1b62750c",
+  "mac-arm64": "a52d3c91216b4acf1cc918af311997aae2155dd59749741d2102c8edadf083d6c23a57f62752bb8340f50d954a952e588d8a3a3b0be225e9ab6378bed136e704",
+  "mac-x86_64": "f36468aec6cb2d0bd850a40e9d01faccd6122fa84285cf14b61566dffd38c97764c0ca0ac60961bf7699d4fb2c179cf02ed0e7f3182d7610b394ec1c73b3ac09"
  },
  "novita": {
   "it": {
    "voci": [
-    "Recupera file: cerca i file cancellati su NTFS, FAT32 ed exFAT e li salva su un altro disco. Il disco di partenza si legge soltanto.",
-    "Disco veloce: su un disco NTFS intero (C:\\) legge l'indice invece di tutto il disco. Chiede il permesso di amministratore; se non lo dai, usa la lettura normale.",
-    "Driver e controller: elenca i pezzi del computer e i loro driver, cerca i driver nuovi in Windows Update, apre la pagina ufficiale del produttore e salva una copia dei driver."
+    "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
+    "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
+    "Rete: la velocit\u00e0 si misura col programma ufficiale Speedtest di Ookla, dopo il tuo S\u00ec; la prova con Cloudflare resta."
    ],
-   "totale": 6
+   "totale": 7
   },
   "en": {
    "voci": [
-    "File recovery: searches for deleted files on NTFS, FAT32 and exFAT and saves them to another disk. The source disk is only ever read.",
-    "Fast disk: on a whole NTFS disk (C:\\) it reads the index instead of the whole disk. It asks for administrator permission; if you say no, it uses the normal read.",
-    "Drivers and controllers: lists the computer's parts and their drivers, looks for newer drivers in Windows Update, opens the manufacturer's official page and saves a copy of the drivers."
+    "Widgets: Small transparent desktop widgets: network, processor, memory, graphics card and disks, in the colours you like.",
+    "Clicks and macros: Automatic clicks at set intervals, and mouse and keyboard macros to record and repeat. F8 (Mac: Esc) stops everything, from any window.",
+    "Network: speed is measured with Ookla's official Speedtest program, after your Yes; the Cloudflare test stays."
    ],
-   "totale": 6
+   "totale": 7
   }
  }
 }

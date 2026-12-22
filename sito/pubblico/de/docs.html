@@ -111,20 +111,22 @@
         <li><a href="#s35">Remote und Android-App</a></li>
         <li><a href="#s36">Datenträgerzustand</a></li>
         <li><a href="#s37">Hardwaremonitor</a></li>
-        <li><a href="#s38">Temporäres und Caches</a></li>
-        <li><a href="#s39">Browser</a></li>
-        <li><a href="#s40">Autostart-Programme</a></li>
-        <li><a href="#s41">Gesperrte Dateien</a></li>
-        <li><a href="#s42">Umzug auf neuen PC</a></li>
-        <li><a href="#s43">Programme verschieben</a></li>
-        <li><a href="#s44">PC-Steckbrief</a></li>
-        <li><a href="#s45">Protokoll</a></li>
-        <li><a href="#s46">Einstellungen</a></li>
-        <li><a href="#s47">Sicherheit und Daten</a></li>
-        <li><a href="#s48">Befehlszeile und Tastenkürzel</a></li>
-        <li><a href="#s49">Externe Programme</a></li>
-        <li><a href="#s50">Häufige Probleme</a></li>
-        <li><a href="#s51">Ein Problem melden</a></li>
+        <li><a href="#s38">Widgets</a></li>
+        <li><a href="#s39">Klicks und Makros</a></li>
+        <li><a href="#s40">Temporäres und Caches</a></li>
+        <li><a href="#s41">Browser</a></li>
+        <li><a href="#s42">Autostart-Programme</a></li>
+        <li><a href="#s43">Gesperrte Dateien</a></li>
+        <li><a href="#s44">Umzug auf neuen PC</a></li>
+        <li><a href="#s45">Programme verschieben</a></li>
+        <li><a href="#s46">PC-Steckbrief</a></li>
+        <li><a href="#s47">Protokoll</a></li>
+        <li><a href="#s48">Einstellungen</a></li>
+        <li><a href="#s49">Sicherheit und Daten</a></li>
+        <li><a href="#s50">Befehlszeile und Tastenkürzel</a></li>
+        <li><a href="#s51">Externe Programme</a></li>
+        <li><a href="#s52">Häufige Probleme</a></li>
+        <li><a href="#s53">Ein Problem melden</a></li>
         </ol>
       </nav>
       <h2 id="s1">Installation und erster Start</h2>
@@ -310,14 +312,14 @@
       <p>Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert.</p>
       <h2 id="s34">Netzwerk</h2>
       <p>Oben, wie viel du gerade herunter- und hochlädst, mit dem Diagramm der letzten zwei Minuten. Darunter, für jeden Netzwerkadapter: Adressen, Router, DNS und Datenverkehr seit dem Einschalten des Computers. <strong>Verbundene Programme</strong> listet auf, welche Programme offene Verbindungen ins Internet haben, und mit wem.</p>
-      <p><strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit speed.cloudflare.com. Startet nur, wenn du Ja sagst, und kann bis zu 500 MB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen.</p>
+      <p><strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit Speedtest (Ookla). Startet nur, wenn du Ja sagst, und kann mehr als 1 GB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen. <strong>Mit Cloudflare testen</strong> misst mit speed.cloudflare.com, ohne zusätzliche Programme, und verbraucht höchstens 500 MB.</p>
       <h2 id="s35">Remote und Android-App</h2>
       <p>Mit der Organizer-App für Android steuert das Handy Master Organizer auf diesem PC. Wähle im Bereich <strong>Remote</strong> die <strong>Mit dem Telefon geteilte Ordner</strong> (das Handy sieht nur diese), den <strong>Weg</strong> und nach wie vielen Minuten es sich von selbst ausschaltet; dann <strong>Einschalten</strong> und <strong>Telefon koppeln</strong>, und scanne den QR-Code mit der App. Der QR-Code gilt ein paar Minuten und nur für ein Handy; ein zugelassenes Handy entfernst du mit <strong>Widerrufen</strong>. Remote bleibt aus, bis du es einschaltest.</p>
       <p>Die Wege:</p>
       <ul><li><strong>Heimnetz</strong>: Der PC lauscht nur auf den privaten Adressen des lokalen Netzwerks;</li><li><strong>Tailscale</strong>, falls installiert: auch außer Haus, nur im privaten Tailscale-Netz;</li><li><strong>Relay</strong>: ein Relay, das du selbst betreibst (das Programm organizer-relay, im Quellcode). PC und Handy verbinden sich beide nach außen damit, und es leitet nur verschlüsselte Bytes weiter. Das Projekt hat kein eigenes Relay.</li></ul>
       <p>Bei <strong>Automatisch</strong> werden sie in dieser Reihenfolge versucht. Nie offene Ports ins Internet, nie UPnP. Der Kanal ist Ende-zu-Ende verschlüsselt (Noise), mit den Schlüsseln, die über den QR-Code ausgetauscht werden: Nicht einmal das Relay kann lesen, was durchgeht. Der PC beantwortet nur eine geschlossene Liste von Anfragen: kein Terminal, kein Remote-Desktop, keine Dateien außerhalb der geteilten Ordner.</p>
       <p>Vom Handy aus: Ordner und Dateien (auch zum und vom PC, mit Prüfsummen-Kontrolle am Ende der Übertragung), Platz, Duplikate, Papierkorb mit Rückgängig, Zustand der Laufwerke (auch USB-Laufwerke, mit smartmontools), Monitor, Dateiprüfungen, temporäre Dateien, Programme, die eine Datei sperren, Automatisierungen (ausführen, einschalten, ausschalten), installierte Programme (aktualisieren und deinstallieren nur die, die sich ohne Fenster auf dem PC entfernen lassen), Browser, Synchronisierungen und Backups, die schon auf dem PC angelegt sind. Aus den geteilten Ordnern entfernte Dateien kommen in den Papierkorb des PCs; der Ordner „_da_svuotare“ der Backups wird nicht vom Handy aus geleert.</p>
-      <p>Die App braucht Android 8 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
+      <p>Die App braucht Android 11 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
       <h2 id="s36">Datenträgerzustand</h2>
       <p><strong>Schnellprüfung</strong> fragt die Datenträger, ob es ihnen gut geht. <strong>Vollständige Prüfung</strong> ergänzt Temperatur, Verschleiß, Betriebsstunden und Fehler, und dafür fragt das System nach der Erlaubnis des Administrators. Ist ein Datenträger in Gefahr, kopiere die wichtigen Dateien sofort woandershin.</p>
       <p>Temperatur, Betriebsstunden und Fehler werden auch ohne Administratorrechte gelesen, wenn das Laufwerk sie liefert.</p>
@@ -326,58 +328,65 @@
       <p>Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop. Auf „Monitor starten“ drücken, um Live-Daten zu sehen.</p>
       <p>Widget auf dem Desktop: beliebig verschieben; schließen über sein ×.</p>
       <p>Die Prozessortemperatur lässt sich hier nicht ohne Systemtreiber lesen.</p>
-      <h2 id="s38">Temporäres und Caches</h2>
+      <h2 id="s38">Widgets</h2>
+      <p>Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.</p>
+      <p>Auf dem Widget: Rechtsklick für die Einstellungen oder zum Ausblenden.</p>
+      <h2 id="s39">Klicks und Makros</h2>
+      <p>Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.</p>
+      <p>Windows erlaubt kein Klicken oder Tippen in als Administrator geöffneten Fenstern, wenn Master Organizer es nicht ist.</p>
+      <p>Linux: Wayland erlaubt das Programmen nicht: Es braucht eine X11-Sitzung (Xorg).</p>
+      <h2 id="s40">Temporäres und Caches</h2>
       <p><strong>Suche starten</strong> wiegt die temporären Dateien, die Browser-Caches und die des Systems und sagt für jede, was beim Entfernen passiert. <strong>Markierte bereinigen</strong> löscht sie endgültig, ohne den Papierkorb. Neue Dateien und die in Benutzung bleiben; Dokumente, Passwörter, Verlauf und Favoriten bleiben unberührt.</p>
-      <h2 id="s39">Browser</h2>
+      <h2 id="s41">Browser</h2>
       <p>Findet die Profile von Chrome, Edge, Brave, Opera, Vivaldi und Firefox und für jedes, wie viel Platz Cache, Cookies, Verlauf, Lesezeichen und Erweiterungen belegen: Drücke <strong>Suche starten</strong>. Bei Cookies, Passwörtern, Verlauf und Sitzungen wird nur die Größe angesehen: Sie werden nie geöffnet und nie angerührt.</p>
       <p><strong>Cache der markierten leeren</strong> entfernt nur die Dateien in den Cache-Ordnern, die der Browser von selbst neu aufbaut: endgültig, ohne Umweg über den Papierkorb. Bei offenem Browser wird weniger frei (unter Linux und auf dem Mac wird sein Profil ganz übersprungen): Schließe ihn vorher. Für Cookies und Verlauf öffnet <strong>Dateneinstellungen öffnen</strong> die Seite des Browsers selbst, die sie löscht.</p>
       <p>Wähle ein Profil mit einem Klick auf seine Zeile: <strong>Lesezeichen exportieren</strong> schreibt sie in eine HTML-Datei in einem neuen Ordner, zum Importieren in jeden Browser; <strong>Erweiterungen</strong> zeigt die Liste, nur zum Lesen. Die Lesezeichen von Firefox werden in Firefox selbst exportiert (Lesezeichen, Lesezeichen verwalten, Lesezeichen nach HTML exportieren).</p>
       <p><strong>Verschlüsselte Kopie der Lesezeichen</strong> speichert Lesezeichen, die Liste der Erweiterungen und ein paar harmlose Einstellungen in einer .orgsegnalibri-Datei, gesperrt mit einem Passwort von mindestens 10 Zeichen (Argon2id und XChaCha20-Poly1305). Nie Passwörter, Cookies oder Verlauf. Das Passwort wird nicht gespeichert: Vergisst du es, kann niemand die Datei wieder öffnen. <strong>Verschlüsselte Kopie öffnen</strong> schreibt in einen neuen Ordner die HTML-Datei zum Importieren in den Browser und eine leggimi.txt; Organizer schreibt nie in die Profile. Über die Befehlszeile: <code>organizer browser elenco</code>.</p>
-      <h2 id="s40">Autostart-Programme</h2>
+      <h2 id="s42">Autostart-Programme</h2>
       <p>Listet auf, was von selbst startet, wenn du den Computer einschaltest, und woher es startet. <strong>Markierte ausschalten</strong> hält es an, <strong>Markierte einschalten</strong> bringt es zurück: Der Eintrag bleibt, nichts wird deinstalliert. Die Einträge für alle Benutzer kann nur der Administrator ändern, in den Systemeinstellungen.</p>
-      <h2 id="s41">Gesperrte Dateien</h2>
+      <h2 id="s43">Gesperrte Dateien</h2>
       <p>Wenn das System sagt, dass eine Datei in Benutzung ist, wähle die Datei oder den Ordner und klicke auf <strong>Wer nutzt das?</strong>: Du siehst die Programme, die sie offen halten. <strong>Zum Schließen auffordern</strong> schließt sie, ohne etwas zu erzwingen. Unter Windows fragen sie dich selbst, wenn sie ungespeicherte Arbeit haben; unter Linux und macOS schließen sie sich sofort: Speichere vorher. Systemprogramme bleiben unberührt.</p>
-      <h2 id="s42">Umzug auf neuen PC</h2>
+      <h2 id="s44">Umzug auf neuen PC</h2>
       <p><strong>Suche starten</strong> zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.</p>
       <p>Klicke auf dem alten Computer auf <strong>Programmliste speichern...</strong> und kopiere die Datei auf einen USB-Stick. Klicke auf dem neuen auf <strong>Liste öffnen...</strong>: Die fehlenden Programme sind markiert, <strong>Markierte installieren</strong> installiert sie alle mit winget, Homebrew oder der Paketverwaltung von Linux.</p>
       <p>Von Hand installierte Programme, die die Paketverwaltung nicht kennt, werden gesondert aufgelistet. Die Liste gilt zwischen Computern mit derselben Paketverwaltung; sie enthält nur Namen und Versionen, nicht die Daten der Programme.</p>
-      <h2 id="s43">Programme verschieben</h2>
+      <h2 id="s45">Programme verschieben</h2>
       <p>Verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht, und setzt es zurück.</p>
       <p>Drücke <strong>Suche starten</strong>, wähle die Programme und das Laufwerk unter <strong>Verschieben nach</strong> und drücke <strong>Markierte verschieben</strong>. <strong>Zurücksetzen</strong> holt sie zurück. Schließe das Programm vorher und teste es, bevor du den Papierkorb leerst.</p>
       <p>Nur für deinen Benutzer installierte Programme, ohne Dienste oder Treiber. Antivirus, VPN, Anti-Cheat, Cloud-Synchronisierung und Windows-Komponenten sind ausgeschlossen. Nach einem Update kann ein Programm auf das frühere Laufwerk zurückkehren. Browser, Passwortmanager und Programme mit eigenem Updater bleiben ebenfalls außen vor.</p>
-      <h2 id="s44">PC-Steckbrief</h2>
+      <h2 id="s46">PC-Steckbrief</h2>
       <p>Zeigt System, Prozessor, Speicher, Hauptplatine, Grafikkarte und Datenträger. <strong>Alles kopieren</strong> legt es in die Zwischenablage, bereit zum Einfügen, wenn du um Hilfe bittest. Der Computername, die Seriennummern und die Adressen bleiben außen vor.</p>
-      <h2 id="s45">Protokoll</h2>
+      <h2 id="s47">Protokoll</h2>
       <p>Hier ist die Liste dessen, was Master Organizer mit deinen Dateien gemacht hat, das Neueste zuerst: Umbenennungen, Verschiebungen, Tags, in den Papierkorb gelegte Dateien. Nicht enthalten sind Kopien, endgültige Löschungen, erstellte oder entpackte Archive und konvertierte Dateien: Diese lassen sich hier nicht rückgängig machen.</p>
       <ul><li><strong>Ausgewählte rückgängig machen</strong> bringt die Dateien einer Zeile in den alten Zustand: Umbenennungen und Verschiebungen werden umgekehrt, auch Tausche und Namensketten, ohne je über eine Datei zu schreiben. Wenn eine Datei verschwunden oder ihr Platz belegt ist, wird sie übersprungen, und du kannst es später erneut versuchen; die Zeile wird erst „rückgängig gemacht“, wenn alles wieder an seinem Platz ist;</li><li><strong>Dateien des Durchlaufs im Papierkorb...</strong> öffnet die Liste der Dateien, die eine Aufgabe in den Papierkorb gelegt hat; <strong>Ausgewählte dorthin zurücklegen, wo sie waren</strong> bringt sie an ihren Platz zurück, auch nur einige, nie auf eine vorhandene Datei;</li><li><strong>Aktualisieren</strong> liest die Liste neu, <strong>Protokollordner öffnen</strong> öffnet den Ordner, in dem es gespeichert ist.</li></ul>
-      <h2 id="s46">Einstellungen</h2>
+      <h2 id="s48">Einstellungen</h2>
       <ul><li><strong>Sprache</strong>: automatisch (Sprache des Systems) oder eine der 27 Sprachen. Gilt ab dem nächsten Start;</li><li><strong>Aussehen</strong>: Liquid glass (Standard), Klassisch, Ozean, Sonnenuntergang, Wald, Lavendel, Hoher Kontrast. Hoher Kontrast verwendet reines Schwarz und Weiß und kräftige Rahmen, für Menschen mit Sehschwäche. Hell oder dunkel wird mit der Schaltfläche unten rechts gewechselt; anfangs wird das Design des Systems übernommen;</li><li><strong>Größe</strong>: größere oder kleinere Texte und Schaltflächen, von 80% bis 175%;</li><li><strong>Beim Start</strong>: <strong>merkt sich die letzten Werte jedes Bereichs</strong> (standardmäßig an) stellt die Felder so wieder her, wie sie beim Schließen waren; <strong>Gemerkte Werte vergessen</strong> löscht sie und behält Voreinstellungen und Profile;</li><li><strong>Benachrichtigungen</strong>: <strong>benachrichtigen, wenn eine lange Aufgabe fertig ist (bei Fenster im Hintergrund)</strong>, standardmäßig aus;</li><li><strong>Cloud</strong>: <strong>reine Cloud-Dateien (OneDrive, iCloud...) nicht lesen: Lesen lädt sie herunter</strong>, standardmäßig an (siehe unten);</li><li><strong>Version</strong>: <strong>benachrichtigt, wenn eine neue Version erscheint</strong> und <strong>Nach Update suchen</strong>;</li><li><strong>Explorer</strong>, nur Windows: der Eintrag „Mit Master Organizer öffnen“ im Ordnermenü (Rechtsklick);</li><li><strong>Profile</strong>: <strong>Alle Bereiche als Profil speichern...</strong> merkt sich die Felder aller Bereiche zusammen unter einem Namen; <strong>Laden</strong> stellt sie wieder her, <strong>Löschen</strong> löscht das gewählte Profil.</li></ul>
       <p>Reine Cloud-Dateien: Bei OneDrive (Dateien bei Bedarf), iCloud Drive und ähnlichen Diensten liegt nur der Dateiname auf der Festplatte, und das Lesen des Inhalts lädt sie herunter, manchmal Gigabytes. Mit eingeschalteter Option überspringen die Bereiche, die Inhalte lesen (Prüfsummen, Integrität, Duplikate, Tags, Bilder, Archive, Vorschauen), diese Dateien und sagen, wie viele sie übersprungen haben. Umbenennen, Verschieben, Bereinigung, Speicherplatz und Analyse lesen keine Inhalte und behandeln sie wie die anderen. Die Erkennung funktioniert unter Windows und auf dem Mac; unter Linux gibt es keinen gemeinsamen Weg, sie zu erkennen.</p>
-      <h2 id="s47">Sicherheit und Daten</h2>
+      <h2 id="s49">Sicherheit und Daten</h2>
       <p>Regeln, die in jedem Bereich gelten:</p>
       <ul><li>zuerst die Vorschau: Nichts wird angefasst, bis du die Schaltfläche zum Ausführen drückst und bestätigst;</li><li>nie überschreiben: Wenn ein Name schon vergeben ist, wird die Datei zu „Name (2)“;</li><li>entfernte Dateien kommen normalerweise in den Papierkorb des Systems (auf dem Mac in den Papierkorb des Finders, unter Linux in den Papierkorb der Arbeitsumgebung), aus dem eine Datei auch über das Protokoll wiederhergestellt werden kann. Wo es die Schaltfläche <strong>Markierte endgültig löschen</strong> gibt, geht die Datei nicht über den Papierkorb und ist nicht wiederherstellbar, auch nicht über das Protokoll;</li><li>Umbenennungen, Verschiebungen und Tags lassen sich im Protokoll rückgängig machen.</li></ul>
       <p>Wo die Daten des Programms aufbewahrt werden (Einstellungen, Voreinstellungen, Profile, TMDB-Schlüssel in der Datei settings.json; das Protokoll im Ordner history; Ergebnisse der Planungen):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>portable Version für Windows: der Ordner data neben der .exe-Datei;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (oder der durch XDG_DATA_HOME festgelegte Ordner).</li></ul>
       <p>Datenschutz: kein Konto und keine Telemetrie. Das Programm geht nur online, wenn du es verlangst: winget, apt, dnf, zypper, pacman oder Homebrew zum Installieren, die Downloads von FFmpeg und ab-av1 von GitHub und die Dienste von Medien (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die den gesuchten Titel und deine IP-Adresse erhalten. Von selbst liest es bei jedem Start die Nummer der neuesten Version von der Website von Master Organizer: Die Website erhält deine IP-Adresse und die Version, die du verwendest. Das lässt sich in den Einstellungen ausschalten.</p>
-      <p>Immer und nur auf deinen Wunsch gehen auch der Geschwindigkeitstest (speed.cloudflare.com), die Sprachdateien der Durchsuchbaren PDFs (GitHub) und die Suche nach Jahr und Cover der Musikbibliothek (MusicBrainz und Cover Art Archive) ins Netz: Sie erhalten deine IP-Adresse.</p>
+      <p>Immer und nur auf deinen Wunsch gehen auch der Geschwindigkeitstest (Ookla, speed.cloudflare.com), die Sprachdateien der Durchsuchbaren PDFs (GitHub) und die Suche nach Jahr und Cover der Musikbibliothek (MusicBrainz und Cover Art Archive) ins Netz: Sie erhalten deine IP-Adresse.</p>
       <p>Wenn eine neue Version erscheint, erscheint in der unteren Leiste eine Schaltfläche „Version … verfügbar“. Wenn sich diese Installation selbst aktualisieren kann (Windows-Installer oder Einzeldatei, AppImage, Linux-Einzeldatei, Paket .deb, Arch oder .rpm, Mac-App), fragt das Programm „Jetzt herunterladen und installieren?“: Bei „Ja“ lädt es die Datei von dieser Website herunter, prüft die SHA-256-Prüfsumme und die digitale Signatur (Ed25519, mit dem im Programm hinterlegten öffentlichen Schlüssel) und löscht die Datei, ohne sie zu öffnen, wenn etwas nicht stimmt. Danach installiert es: Der Windows-Installer schließt sich und öffnet sich von selbst wieder, die Einzeldatei und das AppImage werden ersetzt, die Linux-Pakete fragen das System nach dem Passwort (pkexec), die Mac-App wird im Ordner „Programme“ ersetzt. In Docker gibt es keine Aktualisierung: Man lädt das neue Image. Wo sie nicht vorgesehen ist, zeigt es die SHA-256-Prüfsumme und öffnet die Download-Seite.</p>
       <p>Master Organizer ist freie Software (GPL-3.0-or-later), bereitgestellt wie besehen und ohne Gewährleistung. Bewahre eine Sicherung wichtiger Dateien auf, prüfe die Vorschau und verwende es nur für Dateien, die du verwalten darfst.</p>
-      <h2 id="s48">Befehlszeile und Tastenkürzel</h2>
+      <h2 id="s50">Befehlszeile und Tastenkürzel</h2>
       <p>Tastenkürzel:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (auf dem Mac <kbd>Cmd</kbd>+<kbd>K</kbd>): einen Bereich suchen; <kbd>Enter</kbd> öffnet den ersten gefundenen, <kbd>Esc</kbd> schließt;</li><li>im Menü links bewegen die Pfeiltasten nach oben und unten zum nächsten Eintrag, <kbd>Enter</kbd> oder <kbd>Space</kbd> öffnet ihn; <kbd>Tab</kbd> geht von einem Bedienelement zum nächsten.</li></ul>
       <p>Mit Argumenten gestartet, arbeitet Master Organizer ohne Fenster, mit denselben Funktionen. Ohne --applica zeigt es nur die Vorschau und fasst nichts an; was entfernt wird, kommt immer in den Papierkorb; <kbd>Ctrl</kbd>+<kbd>C</kbd> hält die Aufgabe an und behält das Teilergebnis. --help listet die Befehle auf, --version zeigt die Version, --json gibt die Ausgabe in JSON aus. Rückgabewerte: 0 alles in Ordnung, 1 Fehler während der Aufgabe, 2 falscher Befehl.</p>
       <p>Befehle: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Jeder Befehl hat sein eigenes --help. Der Befehl apri gefolgt von einem Ordner öffnet stattdessen das Fenster, gleich mit diesem Ordner.</p>
       <p>Weitere Befehle: <code>rapporto</code>, gefolgt von einem Ordner (wie viel er wiegt und was gewachsen ist), <code>scadenze</code> (die nach deinen Regeln abgelaufenen Dateien; mit --applica kommen sie in den Papierkorb), <code>dischi</code> (Datenträgerzustand).</p>
       <p>Unter Windows schreibt das Programm in das Terminal, aus dem du es gestartet hast.</p>
-      <h2 id="s49">Externe Programme</h2>
+      <h2 id="s51">Externe Programme</h2>
       <p>Einige Aufgaben verwenden Programme anderer Autoren. Sie sind nicht in Master Organizer enthalten: Es findet sie, wenn sie schon auf dem Computer sind, oder installiert sie, wenn du es verlangst, über die Schaltfläche in dem Bereich, der sie verwendet. Vor dem Installieren zeigt das Programm, was es tun wird, und bittet um Bestätigung. Die Schaltflächen <strong>Entfernen</strong> entfernen nur Kopien, die Master Organizer installiert hat.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): konvertiert Video und Audio. Unter Windows und Linux lädt <strong>FFmpeg installieren</strong> den GPL-Build von BtbN/FFmpeg-Builds von GitHub herunter, prüft seine SHA-256-Prüfsumme und legt ihn in die Daten des Programms; auf dem Mac verwendet es Homebrew. Ein schon im System vorhandenes FFmpeg funktioniert auch. <strong>Einmal täglich selbst nach Updates suchen</strong> gilt für das von Master Organizer installierte;</li><li>ab-av1 (MIT): automatische Qualität mit VMAF und die Suche für die maximale Größe. Unter Windows und Linux (64 Bit Intel/AMD) wird es von GitHub mit SHA-256-Prüfung heruntergeladen; auf dem Mac und auf ARM-Computern wird es mit Homebrew installiert;</li><li>MKVToolNix (GPL-2.0): mkvmerge für „MKV ohne Neukodierung“. winget unter Windows, Homebrew auf dem Mac, apt, dnf, zypper oder pacman unter Linux. Die Schaltfläche erscheint bei diesem Format;</li><li>7-Zip (LGPL-2.1 + unRAR): öffnet 7z und rar in Archive. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) oder pacman (p7zip);</li><li>WinRAR / UnRAR (proprietär): öffnet rar-Dateien, wenn 7-Zip fehlt. winget unter Windows, Homebrew auf dem Mac; nicht unter Linux;</li><li>Ghostscript (AGPL-3.0): komprimiert PDFs. winget, Homebrew, apt, dnf, zypper oder pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): für Discs und Audio-CDs verwendet.</li></ul>
       <p>Durchsuchbare PDFs nutzt Tesseract (Apache-2.0-Lizenz); Datenträgerzustand nutzt unter Linux und macOS smartmontools (GPL). Sie werden aus ihren Bereichen installiert, nur wenn du es willst.</p>
       <p>Unter macOS ist Homebrew nötig: Wenn es fehlt, sagt das Programm es (es wird von brew.sh installiert). Unter Linux fragt die Installation mit pkexec nach dem Passwort. Die Liste mit den Lizenzen steht auch in <strong>Info und Lizenz</strong>, unter <strong>Programme von Drittanbietern und Lizenzen</strong>.</p>
-      <h2 id="s50">Häufige Probleme</h2>
+      <h2 id="s52">Häufige Probleme</h2>
       <ul><li>Ein Bereich sagt, er habe einige reine Cloud-Dateien übersprungen: Es sind noch nicht heruntergeladene Dateien von OneDrive, iCloud oder ähnlichen Diensten. Lade sie zuerst herunter oder schalte die Option in den Einstellungen aus, im Wissen, dass das Lesen sie herunterlädt.</li><li>Die Sprache ändert sich nicht: Sie gilt ab dem nächsten Start des Programms.</li><li>Ein Archiv erscheint als „beschädigt oder passwortgeschützt“: Passwortgeschützte Archive öffnen sich nicht. 7z und rar brauchen 7-Zip (oder WinRAR für rar).</li><li>Videos konvertieren bricht bei AV1 mit einem Fehler ab: Das verwendete FFmpeg hat den Encoder SVT-AV1 nicht. Installiere FFmpeg über die Schaltfläche im Bereich.</li><li>„Maximale Größe zu klein für diese Datei“: Wähle einen höheren Prozentsatz oder mehr GB. Die maximale Größe braucht außerdem ein FFmpeg, das die Dauer der Datei lesen kann.</li><li>Eine Datei kommt unter Windows nicht in den Papierkorb, weil der Pfad zu lang ist: Kürze die Ordnernamen (der Bereich Problematische Namen findet sie).</li><li>HEIC-Bilder erscheinen nicht in Bilder: Dieses Format kann vorerst nicht gelesen werden.</li><li>Unter Linux sagt Programme, dass pkexec fehlt: Installiere das Paket polkit (pkexec). Unter Linux ohne systemd kann Planen die Prüfung nicht eintragen: Verwende cron mit dem vorgeschlagenen Befehl.</li><li>Auf dem Mac sagt eine Installationsschaltfläche „Homebrew wird benötigt“: Installiere Homebrew von brew.sh und versuche es erneut.</li><li>Ein Bereich zeigt „Fehler“ statt seines Inhalts: Wähle ihn erneut im Menü, um es noch einmal zu versuchen, und wenn das Problem bleibt, melde es.</li></ul>
-      <h2 id="s51">Ein Problem melden</h2>
-      <p>In <strong>Info und Lizenz</strong> (unten rechts) gibt es <strong>Informationen für die Meldung kopieren</strong> und den Link <strong>Ein Problem melden</strong>, der die Problemseite des Projekts auf GitHub öffnet. Das Programm sendet nichts von selbst: Du kopierst den Text und fügst ihn in die Meldung ein.</p>
+      <h2 id="s53">Ein Problem melden</h2>
+      <p>Die Schaltfläche <strong>Ein Problem melden</strong> unten in jedem Bereich öffnet ein Formular: Schreib, was passiert ist, lies den angehängten Bericht und drück auf <strong>Senden</strong>. Er erreicht nur, wer das Programm entwickelt. Wenn du lieber öffentlich meldest, findest du unter <strong>Info und Lizenz</strong> die Schaltfläche <strong>Informationen für die Meldung kopieren</strong> zum Einfügen auf GitHub.</p>
       <p>Der kopierte Text enthält:</p>
       <ul><li>Version von Master Organizer, System und Architektur;</li><li>Sprache, Aussehen und Design;</li><li>ob es die portable oder die installierte Version ist;</li><li>ob FFmpeg, Ghostscript und 7-Zip gefunden wurden (auf dem Mac auch Homebrew);</li><li>die Fehler der Bereiche in dieser Sitzung.</li></ul>
       <p>Er enthält keine persönlichen Pfade: Der Benutzerordner wird zu ~ und dein Benutzername zu &lt;user&gt;. Lies ihn trotzdem, bevor du ihn einfügst.</p>
@@ -385,7 +394,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.24.0 · Open Source (GPL-3.0) · mit Claude von Anthropic entwickelt
+  <div class="giro">Master Organizer 0.25.0 · Open Source (GPL-3.0) · mit Claude von Anthropic entwickelt
     <p>Freie Software, bereitgestellt „wie besehen“, ohne Gewähr. Keine Verbindung zu Microsoft, Linux-Distributionen oder den genannten Datenquellen; Marken gehören ihren Inhabern.</p>
     <p><a href="/de/docs.html">Dokumentation</a> · <a href="/de/privacy.html">Datenschutz und Cookies</a> · <a href="/de/legal.html">Impressum</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

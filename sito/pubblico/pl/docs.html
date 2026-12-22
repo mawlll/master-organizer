@@ -111,20 +111,22 @@
         <li><a href="#s35">Zdalny dostęp i aplikacja Android</a></li>
         <li><a href="#s36">Stan dysków</a></li>
         <li><a href="#s37">Monitor sprzętu</a></li>
-        <li><a href="#s38">Tymczasowe i pamięć podręczna</a></li>
-        <li><a href="#s39">Przeglądarki</a></li>
-        <li><a href="#s40">Programy przy uruchomieniu</a></li>
-        <li><a href="#s41">Zablokowane pliki</a></li>
-        <li><a href="#s42">Przeprowadzka PC</a></li>
-        <li><a href="#s43">Przenieś programy</a></li>
-        <li><a href="#s44">Specyfikacja PC</a></li>
-        <li><a href="#s45">Dziennik</a></li>
-        <li><a href="#s46">Ustawienia</a></li>
-        <li><a href="#s47">Bezpieczeństwo i dane</a></li>
-        <li><a href="#s48">Wiersz poleceń i skróty</a></li>
-        <li><a href="#s49">Programy zewnętrzne</a></li>
-        <li><a href="#s50">Częste problemy</a></li>
-        <li><a href="#s51">Zgłoś problem</a></li>
+        <li><a href="#s38">Widżety</a></li>
+        <li><a href="#s39">Kliknięcia i makra</a></li>
+        <li><a href="#s40">Tymczasowe i pamięć podręczna</a></li>
+        <li><a href="#s41">Przeglądarki</a></li>
+        <li><a href="#s42">Programy przy uruchomieniu</a></li>
+        <li><a href="#s43">Zablokowane pliki</a></li>
+        <li><a href="#s44">Przeprowadzka PC</a></li>
+        <li><a href="#s45">Przenieś programy</a></li>
+        <li><a href="#s46">Specyfikacja PC</a></li>
+        <li><a href="#s47">Dziennik</a></li>
+        <li><a href="#s48">Ustawienia</a></li>
+        <li><a href="#s49">Bezpieczeństwo i dane</a></li>
+        <li><a href="#s50">Wiersz poleceń i skróty</a></li>
+        <li><a href="#s51">Programy zewnętrzne</a></li>
+        <li><a href="#s52">Częste problemy</a></li>
+        <li><a href="#s53">Zgłoś problem</a></li>
         </ol>
       </nav>
       <h2 id="s1">Instalacja i pierwsze uruchomienie</h2>
@@ -310,14 +312,14 @@
       <p>Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>.</p>
       <h2 id="s34">Sieć</h2>
       <p>U góry widać, ile teraz pobierasz i wysyłasz, z wykresem ostatnich dwóch minut. Niżej, dla każdej karty sieciowej: adresy, router, DNS i ruch od włączenia komputera. <strong>Połączone programy</strong> wypisuje, które programy mają otwarte połączenia z internetem, i z kim.</p>
-      <p><strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez speed.cloudflare.com. Rusza tylko po Twoim „tak” i może zużyć do 500 MB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci.</p>
+      <p><strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez Speedtest (Ookla). Rusza tylko po Twoim „tak” i może zużyć ponad 1 GB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci. <strong>Testuj z Cloudflare</strong> mierzy przez speed.cloudflare.com, bez dodatkowych programów, i zużywa najwyżej 500 MB.</p>
       <h2 id="s35">Zdalny dostęp i aplikacja Android</h2>
       <p>Z aplikacją Organizer dla Androida telefon steruje programem Master Organizer na tym PC. W sekcji <strong>Zdalny dostęp</strong> wybierz <strong>Foldery udostępnione telefonowi</strong> (telefon widzi tylko je), pole <strong>Trasa</strong> oraz po ilu minutach wyłącza się sam; potem <strong>Włącz</strong> i <strong>Sparuj telefon</strong>, i zeskanuj kod QR aplikacją. Kod QR jest ważny przez kilka minut i tylko dla jednego telefonu; włączony telefon usuwa się przyciskiem <strong>Odwołaj</strong>. Zdalny dostęp pozostaje wyłączony, dopóki go nie włączysz.</p>
       <p>Trasy:</p>
       <ul><li><strong>sieć domowa</strong>: PC nasłuchuje tylko na prywatnych adresach sieci lokalnej;</li><li><strong>Tailscale</strong>, jeśli jest zainstalowany: także poza domem, tylko w prywatnej sieci Tailscale;</li><li><strong>przekaźnik</strong>: przekaźnik, który hostujesz sam (program organizer-relay, w kodzie źródłowym). PC i telefon łączą się z nim od siebie, a on przekazuje tylko zaszyfrowane bajty. Projekt nie ma własnego przekaźnika.</li></ul>
       <p>W trybie <strong>Automatycznie</strong> są próbowane w tej kolejności. Nigdy porty otwarte do internetu, nigdy UPnP. Kanał jest szyfrowany od końca do końca (Noise) kluczami wymienionymi przez kod QR: nawet przekaźnik nie może odczytać tego, co przez niego przechodzi. PC odpowiada tylko na zamkniętą listę żądań: bez terminala, bez zdalnego pulpitu, bez plików spoza udostępnionych folderów.</p>
       <p>Z telefonu: foldery i pliki (także do PC i z PC, z sumą kontrolną sprawdzaną na końcu przesyłania), miejsce, duplikaty, Kosz z cofaniem, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje (uruchom, włącz, wyłącz), zainstalowane programy (aktualizacja i odinstalowanie tylko tych, które usuwają się bez okien na PC), przeglądarki, synchronizacje i kopie zapasowe już utworzone na PC. Pliki usunięte z udostępnionych folderów trafiają do Kosza na PC; folder „_da_svuotare” kopii zapasowych nie jest opróżniany z telefonu.</p>
-      <p>Aplikacja wymaga Androida 8 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
+      <p>Aplikacja wymaga Androida 11 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>.</p>
       <h2 id="s36">Stan dysków</h2>
       <p><strong>Szybka kontrola</strong> pyta dyski, czy są w dobrym stanie. <strong>Pełna kontrola</strong> dodaje temperaturę, zużycie, godziny pracy i błędy, i dlatego system prosi o zgodę administratora. Jeśli dysk jest zagrożony, skopiuj od razu ważne pliki w inne miejsce.</p>
       <p>Temperaturę, godziny pracy i błędy można odczytać także bez uprawnień administratora, jeśli dysk je podaje.</p>
@@ -326,58 +328,65 @@
       <p>Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie. Naciśnij „Uruchom monitor”, aby zobaczyć dane na żywo.</p>
       <p>Widżet na pulpicie: przeciągnij go, gdzie chcesz; zamkniesz go jego ×.</p>
       <p>Temperatury procesora nie da się tu odczytać bez sterownika systemowego.</p>
-      <h2 id="s38">Tymczasowe i pamięć podręczna</h2>
+      <h2 id="s38">Widżety</h2>
+      <p>Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.</p>
+      <p>Na widżecie: prawy przycisk otwiera ustawienia lub go ukrywa.</p>
+      <h2 id="s39">Kliknięcia i makra</h2>
+      <p>Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.</p>
+      <p>Windows nie pozwala klikać ani pisać w oknach otwartych jako administrator, jeśli Master Organizer nim nie jest.</p>
+      <p>Linux: Wayland nie pozwala na to programom: potrzebna jest sesja X11 (Xorg).</p>
+      <h2 id="s40">Tymczasowe i pamięć podręczna</h2>
       <p><strong>Rozpocznij wyszukiwanie</strong> waży pliki tymczasowe, pamięć podręczną przeglądarek i systemu, i dla każdej mówi, co się stanie po jej usunięciu. <strong>Wyczyść zaznaczone</strong> usuwa je na zawsze, bez przechodzenia przez Kosz. Świeże pliki i te w użyciu zostają; dokumentów, haseł, historii i zakładek się nie rusza.</p>
-      <h2 id="s39">Przeglądarki</h2>
+      <h2 id="s41">Przeglądarki</h2>
       <p>Znajduje profile Chrome, Edge, Brave, Opera, Vivaldi i Firefox i dla każdego pokazuje, ile miejsca zajmują pamięć podręczna, pliki cookie, historia, zakładki i rozszerzenia: naciśnij <strong>Rozpocznij wyszukiwanie</strong>. Z plików cookie, haseł, historii i sesji sprawdzany jest tylko rozmiar: nigdy nie są otwierane ani ruszane.</p>
       <p><strong>Wyczyść pamięć podręczną zaznaczonych</strong> usuwa tylko pliki z folderów pamięci podręcznej, które przeglądarka sama odbudowuje: trwale, bez przechodzenia przez Kosz. Przy otwartej przeglądarce zwalnia się mniej (na Linuksie i na Macu jej profil jest całkiem pomijany): najpierw ją zamknij. Dla plików cookie i historii <strong>Otwórz ustawienia danych</strong> otwiera stronę samej przeglądarki, która je usuwa.</p>
       <p>Wybierz profil kliknięciem w jego wiersz: <strong>Eksportuj zakładki</strong> zapisuje je do pliku HTML w nowym folderze, do zaimportowania w dowolnej przeglądarce; <strong>Rozszerzenia</strong> pokazuje listę, tylko do odczytu. Zakładki Firefox eksportuje się z samego Firefox (Zakładki, Zarządzaj zakładkami, Eksportuj zakładki do pliku HTML).</p>
       <p><strong>Zaszyfrowana kopia zakładek</strong> zapisuje zakładki, listę rozszerzeń i kilka nieszkodliwych ustawień do pliku .orgsegnalibri zabezpieczonego hasłem o długości co najmniej 10 znaków (Argon2id i XChaCha20-Poly1305). Nigdy hasła, pliki cookie ani historia. Hasło nie jest zapisywane: jeśli je zapomnisz, nikt już nie otworzy pliku. <strong>Otwórz zaszyfrowaną kopię</strong> zapisuje w nowym folderze plik HTML do zaimportowania w przeglądarce oraz leggimi.txt; Organizer nigdy nie zapisuje niczego w profilach. Z wiersza poleceń: <code>organizer browser elenco</code>.</p>
-      <h2 id="s40">Programy przy uruchomieniu</h2>
+      <h2 id="s42">Programy przy uruchomieniu</h2>
       <p>Wypisuje to, co uruchamia się samo po włączeniu komputera, i skąd się uruchamia. <strong>Wyłącz zaznaczone</strong> zatrzymuje to, <strong>Włącz zaznaczone</strong> przywraca: wpis zostaje, nic się nie odinstalowuje. Wpisy dla wszystkich użytkowników może zmienić tylko administrator, w ustawieniach systemu.</p>
-      <h2 id="s41">Zablokowane pliki</h2>
+      <h2 id="s43">Zablokowane pliki</h2>
       <p>Gdy system mówi, że plik jest w użyciu, wybierz plik lub folder i naciśnij <strong>Kto go używa?</strong>: zobaczysz programy, które go trzymają otwartego. <strong>Poproś o zamknięcie</strong> zamyka je bez wymuszania. W Windows, jeśli mają niezapisaną pracę, same o to zapytają; w Linuksie i macOS zamykają się od razu: najpierw zapisz. Programów systemowych się nie rusza.</p>
-      <h2 id="s42">Przeprowadzka PC</h2>
+      <h2 id="s44">Przeprowadzka PC</h2>
       <p><strong>Rozpocznij wyszukiwanie</strong> pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.</p>
       <p>Na starym komputerze naciśnij <strong>Zapisz listę programów...</strong> i skopiuj plik na pendrive'a. Na nowym naciśnij <strong>Otwórz listę...</strong>: brakujące programy są zaznaczone, <strong>Zainstaluj zaznaczone</strong> instaluje je wszystkie przez winget, Homebrew lub menedżer pakietów Linuksa.</p>
       <p>Programy zainstalowane ręcznie, których menedżer nie zna, są wypisane osobno. Lista działa między komputerami z tym samym menedżerem pakietów; zawiera tylko nazwy i wersje, nie dane programów.</p>
-      <h2 id="s43">Przenieś programy</h2>
+      <h2 id="s45">Przenieś programy</h2>
       <p>Przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka, i przywraca go.</p>
       <p>Naciśnij <strong>Rozpocznij wyszukiwanie</strong>, zaznacz programy, wybierz dysk w <strong>Przenieś na</strong> i naciśnij <strong>Przenieś zaznaczone</strong>. <strong>Przywróć na miejsce</strong> przywraca je. Najpierw zamknij program i sprawdź go przed opróżnieniem Kosza.</p>
       <p>Tylko programy zainstalowane dla twojego użytkownika, bez usług i sterowników. Wykluczone są antywirusy, VPN, anty-cheat, synchronizacja w chmurze i składniki Windows. Po aktualizacji program może wrócić na poprzedni dysk. Pomijane są też przeglądarki, menedżery haseł i programy z własnym aktualizatorem.</p>
-      <h2 id="s44">Specyfikacja PC</h2>
+      <h2 id="s46">Specyfikacja PC</h2>
       <p>Pokazuje system, procesor, pamięć, płytę główną, kartę graficzną i dyski. <strong>Kopiuj wszystko</strong> umieszcza to w schowku, gotowe do wklejenia, gdy prosisz o pomoc. Nazwa komputera, numery seryjne i adresy zostają poza nią.</p>
-      <h2 id="s45">Dziennik</h2>
+      <h2 id="s47">Dziennik</h2>
       <p>Tu jest lista tego, co Master Organizer zrobił z twoimi plikami, od najnowszych: zmiany nazw, przeniesienia, tagi, pliki wysłane do Kosza. Nie ma tu kopii, trwałych usunięć, utworzonych lub wypakowanych archiwów ani skonwertowanych plików: tych nie można stąd cofnąć.</p>
       <ul><li><strong>Cofnij zaznaczone</strong> przywraca pliki z danego wiersza do poprzedniego stanu: zmiany nazw i przeniesienia są odwracane, także zamiany i łańcuchy nazw, nigdy nie zapisując na innym pliku. Jeśli plik zniknął albo jego miejsce jest zajęte, jest pomijany i możesz spróbować ponownie później; wiersz staje się „cofnięty” dopiero wtedy, gdy wszystko wróci na miejsce;</li><li><strong>Pliki przebiegu w Koszu...</strong> otwiera listę plików, które zadanie wysłało do Kosza; <strong>Przywróć zaznaczone na dawne miejsce</strong> odkłada je na ich miejsce, nawet tylko niektóre, nigdy na istniejący plik;</li><li><strong>Odśwież</strong> wczytuje listę ponownie, <strong>Otwórz folder dziennika</strong> otwiera folder, w którym jest zapisana.</li></ul>
-      <h2 id="s46">Ustawienia</h2>
+      <h2 id="s48">Ustawienia</h2>
       <ul><li><strong>Język</strong>: automatyczny (język systemu) lub jeden z 27 języków. Zmiana działa od następnego uruchomienia;</li><li><strong>Wygląd</strong>: Liquid glass (domyślny), Klasyczny, Ocean, Zachód słońca, Las, Lawenda, Wysoki kontrast. Wysoki kontrast używa jednolitej czerni i bieli oraz wyraźnych krawędzi, dla osób słabowidzących. Jasny lub ciemny motyw zmienia się przyciskiem w prawym dolnym rogu; na początku stosowany jest motyw systemu;</li><li><strong>Rozmiar</strong>: większy lub mniejszy tekst i przyciski, od 80% do 175%;</li><li><strong>Przy uruchomieniu</strong>: <strong>pamięta ostatnie wartości każdej sekcji</strong> (domyślnie włączone) przywraca pola do stanu z chwili zamknięcia; <strong>Zapomnij zapamiętane wartości</strong> je kasuje, zachowując ustawienia wstępne i profile;</li><li><strong>Powiadomienia</strong>: <strong>powiadom, gdy skończy się długie zadanie (gdy okno jest w tle)</strong>, domyślnie wyłączone;</li><li><strong>Chmura</strong>: <strong>nie czytaj plików tylko w chmurze (OneDrive, iCloud...): odczyt je pobiera</strong>, domyślnie włączone (zobacz niżej);</li><li><strong>Wersja</strong>: <strong>powiadom, gdy wyjdzie nowa wersja</strong> i <strong>Sprawdź aktualizację</strong>;</li><li><strong>Eksplorator plików</strong>, tylko Windows: pozycja „Otwórz w Master Organizer” w menu folderów (prawy przycisk);</li><li><strong>Profile</strong>: <strong>Zapisz wszystkie sekcje jako profil...</strong> zapamiętuje pola wszystkich sekcji razem pod jedną nazwą; <strong>Wczytaj</strong> je przywraca, <strong>Usuń</strong> kasuje wybrany profil.</li></ul>
       <p>Pliki tylko w chmurze: w OneDrive (Pliki na żądanie), iCloud Drive i podobnych usługach na dysku jest tylko nazwa pliku, a odczyt jego zawartości go pobiera, czasem gigabajty. Przy włączonej opcji sekcje, które czytają zawartość (sumy kontrolne, integralność, duplikaty, tagi, obrazy, archiwa, podglądy), pomijają te pliki i podają, ile ich pominęły. Zmień nazwy, Przenieś, Czyszczenie, Miejsce i Analiza nie czytają zawartości i traktują je jak pozostałe. Wykrywanie działa w Windows i na Macu; w Linuksie nie ma wspólnego sposobu ich wykrywania.</p>
-      <h2 id="s47">Bezpieczeństwo i dane</h2>
+      <h2 id="s49">Bezpieczeństwo i dane</h2>
       <p>Zasady obowiązujące w każdej sekcji:</p>
       <ul><li>najpierw podgląd: nic nie jest ruszane, dopóki nie naciśniesz przycisku wykonania i nie potwierdzisz;</li><li>nigdy nie nadpisuj: jeśli nazwa jest już zajęta, plik staje się „nazwa (2)”;</li><li>usunięte pliki zwykle trafiają do systemowego Kosza (na Macu do Kosza Findera, w Linuksie do Kosza środowiska graficznego), skąd plik można też odzyskać przez Dziennik. Tam, gdzie jest przycisk <strong>Usuń zaznaczone na zawsze</strong>, plik nie przechodzi przez Kosz i nie można go odzyskać, nawet z Dziennika;</li><li>zmiany nazw, przeniesienia i tagi można cofnąć z Dziennika.</li></ul>
       <p>Gdzie przechowywane są dane programu (ustawienia, ustawienia wstępne, profile, klucz TMDB w pliku settings.json; Dziennik w folderze history; wyniki zaplanowanych kontroli):</p>
       <ul><li>Windows: %LOCALAPPDATA%\organizer;</li><li>wersja przenośna dla Windows: folder data obok pliku .exe;</li><li>macOS: ~/Library/Application Support/organizer;</li><li>Linux: ~/.local/share/organizer (lub folder ustawiony przez XDG_DATA_HOME).</li></ul>
       <p>Prywatność: bez konta i bez telemetrii. Program łączy się z siecią tylko wtedy, gdy go o to poprosisz: winget, apt, dnf, zypper, pacman lub Homebrew do instalacji, pobieranie FFmpeg i ab-av1 z GitHub oraz usługi sekcji Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), które otrzymują szukany tytuł i twój adres IP. Sam z siebie, przy każdym uruchomieniu, odczytuje numer najnowszej wersji ze strony Master Organizer: strona otrzymuje twój adres IP i używaną przez ciebie wersję. Można to wyłączyć w Ustawieniach.</p>
-      <p>Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.</p>
+      <p>Zawsze i tylko na Twoje życzenie do sieci wychodzą też test szybkości (Ookla, speed.cloudflare.com), pliki języków dla przeszukiwalnych PDF (GitHub) oraz wyszukiwanie roku i okładki w Bibliotece muzycznej (MusicBrainz i Cover Art Archive): otrzymują Twój adres IP.</p>
       <p>Gdy wyjdzie nowa wersja, na dolnym pasku pojawia się przycisk „Dostępna wersja …”. Jeśli ta instalacja umie aktualizować się sama (instalator lub pojedynczy plik dla Windows, AppImage, pojedynczy plik dla Linuksa, pakiet .deb, Arch lub .rpm, aplikacja na Maca), program pyta „Pobrać i zainstalować teraz?”: po wybraniu „Tak” pobiera plik z tej strony, sprawdza sumę kontrolną SHA-256 i podpis cyfrowy (Ed25519, z kluczem publicznym wpisanym w program) i, jeśli któreś się nie zgadza, usuwa plik i nigdy go nie otwiera. Potem instaluje: instalator Windows sam się zamyka i otwiera ponownie, pojedynczy plik i AppImage są podmieniane, pakiety Linuksa proszą system o hasło (pkexec), aplikacja na Maca jest podmieniana w Programach. W Dockerze nie ma aktualizacji: pobiera się nowy obraz. Tam, gdzie nie jest to przewidziane, pokazuje sumę kontrolną SHA-256 i otwiera stronę pobierania.</p>
       <p>Master Organizer to wolne oprogramowanie (GPL-3.0-or-later), dostarczane w stanie, w jakim jest, i bez gwarancji. Miej kopię zapasową ważnych plików, sprawdzaj podgląd i używaj go tylko na plikach, którymi masz prawo zarządzać.</p>
-      <h2 id="s48">Wiersz poleceń i skróty</h2>
+      <h2 id="s50">Wiersz poleceń i skróty</h2>
       <p>Skróty klawiszowe:</p>
       <ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>): szukaj sekcji; <kbd>Enter</kbd> otwiera pierwszą znalezioną, <kbd>Esc</kbd> zamyka;</li><li>w menu po lewej strzałki w górę i w dół przechodzą do następnej pozycji, <kbd>Enter</kbd> lub <kbd>Space</kbd> ją otwiera; <kbd>Tab</kbd> przechodzi od jednej kontrolki do następnej.</li></ul>
       <p>Uruchomiony z argumentami Master Organizer działa bez okna, z tymi samymi funkcjami. Bez --applica pokazuje tylko podgląd i niczego nie rusza; to, co jest usuwane, zawsze trafia do Kosza; <kbd>Ctrl</kbd>+<kbd>C</kbd> zatrzymuje zadanie i zachowuje częściowy wynik. --help wyświetla polecenia, --version pokazuje wersję, --json zwraca wynik w formacie JSON. Kody wyjścia: 0 wszystko w porządku, 1 błędy podczas zadania, 2 błędne polecenie.</p>
       <p>Polecenia: duplicati (contenuto, nome, ebook, foto, confronto, cartelle), integrita, pulizia (tieni, data, vuote), sposta, impronte (crea, verifica), archivi, immagini, nomi, analisi, confronta, spazio, osserva, storico, annulla, pianifica (elenco, aggiungi, togli, ultimo). Każde polecenie ma własne --help. Polecenie apri, a po nim folder, otwiera zamiast tego okno, od razu na tym folderze.</p>
       <p>Inne polecenia: <code>rapporto</code> z nazwą folderu (ile zajmuje i co urosło), <code>scadenze</code> (pliki, które wygasły według Twoich reguł; z --applica trafiają do Kosza), <code>dischi</code> (stan dysków).</p>
       <p>W Windows program pisze do terminala, z którego został uruchomiony.</p>
-      <h2 id="s49">Programy zewnętrzne</h2>
+      <h2 id="s51">Programy zewnętrzne</h2>
       <p>Niektóre zadania korzystają z programów innych autorów. Nie są one dołączone do Master Organizer: program znajduje je, jeśli są już na komputerze, albo instaluje je na twoją prośbę przyciskiem w sekcji, która z nich korzysta. Przed instalacją program pokazuje, co zrobi, i prosi o potwierdzenie. Przyciski <strong>Usuń</strong> usuwają tylko kopie zainstalowane przez Master Organizer.</p>
       <ul><li>FFmpeg (LGPL-2.1+ / GPL-2.0+): konwertuje wideo i dźwięk. W Windows i Linuksie <strong>Zainstaluj FFmpeg</strong> pobiera z GitHub kompilację GPL z BtbN/FFmpeg-Builds, sprawdza jej sumę kontrolną SHA-256 i umieszcza ją w danych programu; na Macu używa Homebrew. Działa też FFmpeg już obecny w systemie. <strong>Sprawdzaj aktualizacje sam raz dziennie</strong> dotyczy tego zainstalowanego przez Master Organizer;</li><li>ab-av1 (MIT): automatyczna jakość z VMAF i wyszukiwanie dla maksymalnego rozmiaru. W Windows i Linuksie (64-bitowy Intel/AMD) jest pobierany z GitHub z kontrolą SHA-256; na Macu i na komputerach ARM jest instalowany przez Homebrew;</li><li>MKVToolNix (GPL-2.0): mkvmerge dla „MKV bez ponownego kodowania”. winget w Windows, Homebrew na Macu, apt, dnf, zypper lub pacman w Linuksie. Przycisk pojawia się przy tym formacie;</li><li>7-Zip (LGPL-2.1 + unRAR): otwiera 7z i rar w sekcji Archiwa. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) lub pacman (p7zip);</li><li>WinRAR / UnRAR (zamknięty): otwiera pliki rar, gdy brakuje 7-Zip. winget w Windows, Homebrew na Macu; nie w Linuksie;</li><li>Ghostscript (AGPL-3.0): kompresuje pliki PDF. winget, Homebrew, apt, dnf, zypper lub pacman;</li><li>tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): używane do płyt i płyt CD audio.</li></ul>
       <p>Przeszukiwalne pliki PDF używają Tesseract (licencja Apache 2.0); Stan dysków, na Linuksie i macOS, używa smartmontools (GPL). Instalują się z własnych sekcji, tylko na Twoje życzenie.</p>
       <p>W macOS wymagany jest Homebrew: jeśli go brakuje, program o tym mówi (instaluje się go ze strony brew.sh). W Linuksie instalacja prosi o hasło przez pkexec. Lista z licencjami jest też w <strong>Informacje i licencja</strong>, w części <strong>Programy innych firm i licencje</strong>.</p>
-      <h2 id="s50">Częste problemy</h2>
+      <h2 id="s52">Częste problemy</h2>
       <ul><li>Sekcja informuje, że pominęła niektóre pliki tylko w chmurze: to pliki OneDrive, iCloud lub podobne, jeszcze niepobrane. Najpierw je pobierz albo wyłącz opcję w Ustawieniach, pamiętając, że ich odczyt je pobiera.</li><li>Język się nie zmienia: zmiana działa od następnego uruchomienia programu.</li><li>Archiwum jest pokazywane jako „uszkodzone lub chronione hasłem”: archiwa chronione hasłem się nie otwierają. 7z i rar wymagają 7-Zip (lub WinRAR w przypadku rar).</li><li>Konwertuj wideo zatrzymuje się z błędem przy AV1: używany FFmpeg nie ma kodera SVT-AV1. Zainstaluj FFmpeg przyciskiem w sekcji.</li><li>„Maksymalny rozmiar za mały dla tego pliku”: wybierz wyższy procent lub więcej GB. Maksymalny rozmiar wymaga też, by FFmpeg mógł odczytać czas trwania pliku.</li><li>Plik nie trafia do Kosza w Windows, ponieważ ścieżka jest za długa: skróć nazwy folderów (sekcja Problematyczne nazwy je znajduje).</li><li>Obrazy HEIC nie pojawiają się w sekcji Obrazy: tego formatu na razie nie można odczytać.</li><li>W Linuksie sekcja Programy mówi, że brakuje pkexec: zainstaluj pakiet polkit (pkexec). W Linuksie bez systemd sekcja Zaplanuj nie może zapisać kontroli: użyj cron z poleceniem, które proponuje.</li><li>Na Macu przycisk instalacji mówi „Wymagany jest Homebrew”: zainstaluj Homebrew ze strony brew.sh i spróbuj ponownie.</li><li>Sekcja pokazuje „błąd” zamiast swojej zawartości: wybierz ją ponownie z menu, aby spróbować jeszcze raz, a jeśli problem się powtarza, zgłoś go.</li></ul>
-      <h2 id="s51">Zgłoś problem</h2>
-      <p>W <strong>Informacje i licencja</strong> (w prawym dolnym rogu) są <strong>Kopiuj informacje do zgłoszenia</strong> oraz łącze <strong>Zgłoś problem</strong>, które otwiera stronę zgłoszeń projektu w GitHub. Program sam niczego nie wysyła: kopiujesz tekst i wklejasz go do zgłoszenia.</p>
+      <h2 id="s53">Zgłoś problem</h2>
+      <p>Przycisk <strong>Zgłoś problem</strong> na dole każdej sekcji otwiera formularz: napisz, co się stało, przeczytaj dołączony raport i naciśnij <strong>Wyślij</strong>. Trafia tylko do twórcy programu. Jeśli wolisz zgłoszenie publiczne, w <strong>Informacje i licencja</strong> jest <strong>Kopiuj informacje do zgłoszenia</strong>, do wklejenia na GitHubie.</p>
       <p>Skopiowany tekst zawiera:</p>
       <ul><li>wersję Master Organizer, system i architekturę;</li><li>język, wygląd i motyw;</li><li>czy jest to wersja przenośna, czy zainstalowana;</li><li>czy znaleziono FFmpeg, Ghostscript i 7-Zip (na Macu także Homebrew);</li><li>błędy sekcji w tej sesji.</li></ul>
       <p>Nie zawiera prywatnych ścieżek: folder domowy staje się ~, a twoja nazwa użytkownika staje się &lt;user&gt;. Mimo to przeczytaj go przed wklejeniem.</p>
@@ -385,7 +394,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.24.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.25.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
