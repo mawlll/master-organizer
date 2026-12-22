@@ -31,9 +31,10 @@ use crate::lingua::{t, tf};
 
 pub mod imap;
 pub mod messaggio;
+mod peso;
 
 use imap::{Cartella, Guasto, Imap, Voce, pulito};
-use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto};
+use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto, tagliato};
 
 const PORTA: u16 = 993;
 /// Quanti messaggi e quanti byte si chiedono in un colpo solo.
@@ -41,6 +42,12 @@ const INSIEME: usize = 25;
 const INSIEME_BYTE: u64 = 16 * 1024 * 1024;
 /// Cadute della rete di fila prima di arrendersi (se intanto arriva qualcosa si riparte da uno).
 const CADUTE: u32 = 5;
+/// Quante volte la rete puo' cadere sullo stesso messaggio (o cartella) prima di saltarlo.
+const CADUTE_UGUALI: u32 = 2;
+/// Il percorso intero piu' lungo: oltre 260 molti programmi di Windows non aprono il file.
+const PERCORSO: usize = 245;
+/// Posto che deve restare libero sul disco.
+const MARGINE: u64 = 200 * 1024 * 1024;
 
 /// I server dei servizi piu' usati, provati uno per uno il 22/12/2026 (rispondono in TLS sulla 993).
 /// Per tutti gli altri si propone `imap.<dominio>`; chi usa il programma puo' sempre cambiarlo.
@@ -210,6 +217,9 @@ struct Riga {
     oggetto: String,
     #[serde(default)]
     allegati: usize,
+    /// quanto e' grande `mail.eml`: se non torna, il messaggio si riprende
+    #[serde(default)]
+    byte: Option<u64>,
 }
 
 /// Com'e' andata.
@@ -220,13 +230,38 @@ pub struct EsitoPosta {
     /// gia' copiati che il server ha solo rinumerato (compresi in `gia`)
     rinumerati: usize,
     pub allegati: usize,
-    /// messaggi elencati ma non dati dal server, o troppo grandi
+    /// messaggi elencati ma non dati dal server
     pub mancanti: usize,
+    /// messaggi oltre [`imap::MESSAGGIO_MASSIMO`]: non si chiedono nemmeno
+    pub grandi: usize,
+    /// allegati non scritti a parte (sono comunque dentro `mail.eml`)
+    pub allegati_persi: usize,
     /// messaggi arrivati ma non scritti, col primo motivo
     pub errori: usize,
     pub motivo: String,
-    /// cartelle che il server non ha aperto
+    /// cartelle che il server non ha aperto, o ha elencato solo in parte
     pub saltate: Vec<String>,
+}
+
+impl EsitoPosta {
+    /// Quanti messaggi della casella non sono nella copia.
+    fn fuori(&self) -> usize {
+        self.mancanti + self.grandi + self.errori
+    }
+
+    /// Manca qualcosa: chi svuotasse la casella adesso lo perderebbe.
+    fn incompleta(&self) -> bool {
+        self.fuori() > 0 || !self.saltate.is_empty()
+    }
+}
+
+/// Il nome di una cartella per il registro. I server vecchi mandano byte che non sono UTF-8: due
+/// nomi diversi non devono diventare lo stesso.
+fn chiave_di(grezzo: &[u8]) -> String {
+    match std::str::from_utf8(grezzo) {
+        Ok(s) => s.to_string(),
+        Err(_) => format!("\u{1}{}", grezzo.iter().map(|b| format!("{b:02x}")).collect::<String>()),
+    }
 }
 
 /// La cartella che si sta copiando.
@@ -247,6 +282,16 @@ struct Copia<'a> {
     visti: HashMap<(String, u64, u32), bool>,
     /// (cartella, impronta) -> indice della riga: serve quando il server rinumera la cartella
     impronte: HashMap<(String, String), usize>,
+    /// copiati, ma il loro `mail.eml` non c'e' piu' o non e' intero
+    rovinati: HashMap<(String, u64, u32), Riga>,
+    /// cartella del server -> cartella della copia, e quelle gia' prese (in minuscolo: per Windows
+    /// e macOS «Lavoro» e «lavoro» sono la stessa)
+    cartelle: HashMap<String, String>,
+    prese: HashSet<String>,
+    /// messaggi da chiedere uno alla volta, e quante volte ognuno ha fatto cadere la rete
+    sospetti: HashMap<(String, u64, u32), u32>,
+    /// quante volte di fila la rete e' caduta aprendo una cartella
+    cartelle_cadute: HashMap<String, u32>,
     /// numeri di Gmail e impronte di tutto cio' che e' salvato, per le raccolte di doppioni
     gm: HashSet<u64>,
     tutte: HashSet<String>,
@@ -267,8 +312,8 @@ impl<'a> Copia<'a> {
         fs::create_dir_all(&dati)?;
         // i resti di una copia interrotta: solo i nostri provvisori
         for v in fs::read_dir(&dati)?.flatten() {
-            if v.file_name().to_string_lossy().starts_with("parziale_") && v.file_type().is_ok_and(|t| t.is_dir()) {
-                let _ = fs::remove_dir_all(v.path());
+            if v.file_name().to_string_lossy().starts_with("parziale_") {
+                let _ = if v.file_type().is_ok_and(|t| t.is_dir()) { fs::remove_dir_all(v.path()) } else { fs::remove_file(v.path()) };
             }
         }
         let f = dati.join("messaggi.jsonl");
@@ -287,6 +332,11 @@ impl<'a> Copia<'a> {
             righe: Vec::new(),
             visti: HashMap::new(),
             impronte: HashMap::new(),
+            rovinati: HashMap::new(),
+            cartelle: HashMap::new(),
+            prese: HashSet::new(),
+            sospetti: HashMap::new(),
+            cartelle_cadute: HashMap::new(),
             gm: HashSet::new(),
             tutte: HashSet::new(),
             esito: EsitoPosta::default(),
@@ -300,9 +350,21 @@ impl<'a> Copia<'a> {
         for r in String::from_utf8_lossy(&vecchio).lines().filter_map(|l| serde_json::from_str::<Riga>(l).ok()) {
             if r.dove.is_empty() {
                 richiami.push(r);
-            } else if dentro(&r.dove).is_some_and(|p| c.radice.join(p).is_dir()) {
-                // (se la cartella non c'e' piu', tolta a mano, il messaggio si riprende)
+                continue;
+            }
+            let Some(p) = dentro(&r.dove) else { continue };
+            if let Some((su, _)) = r.dove.rsplit_once('/') {
+                c.prese.insert(su.to_lowercase());
+                c.cartelle.entry(r.c.clone()).or_insert_with(|| su.to_string());
+            }
+            // tolto a mano, messo in quarantena, vuoto dopo un salto di corrente: si riprende
+            let p = c.radice.join(p);
+            let misura = fs::metadata(p.join("mail.eml")).ok().filter(fs::Metadata::is_file).map(|m| m.len());
+            if misura.is_some_and(|n| r.byte.map_or(n > 0, |b| b == n)) {
+                c.rovinati.remove(&(r.c.clone(), r.v, r.u));
                 c.ricorda(r, false);
+            } else if p.is_dir() {
+                c.rovinati.insert((r.c.clone(), r.v, r.u), r);
             }
         }
         // «c'e' gia' altrove» vale solo finche' l'altro c'e' davvero
@@ -341,6 +403,68 @@ impl<'a> Copia<'a> {
         }
     }
 
+    /// Quanto si e' andati avanti: se cresce, una caduta della rete non e' come quella di prima.
+    fn passi(&self) -> usize {
+        let troppe = |n: &&u32| **n >= CADUTE_UGUALI;
+        self.righe.len() + self.sospetti.values().filter(troppe).count() + self.cartelle_cadute.values().filter(troppe).count()
+    }
+
+    /// La cartella della copia per una cartella del server: sempre la stessa, e di nessun'altra.
+    fn cartella_di(&mut self, c: &Cartella) -> String {
+        let chiave = chiave_di(&c.grezzo);
+        if let Some(d) = self.cartelle.get(&chiave) {
+            return d.clone();
+        }
+        let unisci = |tetto: usize| c.parti.iter().map(|p| nome_corto(p, tetto)).collect::<Vec<_>>().join("/");
+        let mut base = unisci(40);
+        if base.is_empty() {
+            base = nome_corto("", 40);
+        }
+        if base.chars().count() > 90 {
+            base = unisci((90 / c.parti.len().max(1)).clamp(8, 40));
+        }
+        // i nomi che servono a noi: l'indice e i dati della copia
+        let nostro = |s: &str| s.rsplit('/').next() == Some(INDICE) || s.split('/').next() == Some(DATI);
+        let mut dove = base.clone();
+        let mut n = 2;
+        while nostro(&dove.to_lowercase()) || !self.prese.insert(dove.to_lowercase()) {
+            dove = format!("{base} ({n})");
+            n += 1;
+        }
+        self.cartelle.insert(chiave, dove.clone());
+        dove
+    }
+
+    /// Apre una cartella e ne legge l'elenco. Se la rete ci cade sopra piu' volte di fila si salta.
+    fn guarda(&mut self, i: &mut Imap<'_>, c: &Cartella) -> imap::Fatto<Result<(u64, Vec<Voce>, bool), String>> {
+        let chiave = chiave_di(&c.grezzo);
+        if self.cartelle_cadute.get(&chiave).is_some_and(|&n| n >= CADUTE_UGUALI) {
+            return Ok(Err(String::new()));
+        }
+        let r = (|| match i.guarda(c)? {
+            Ok(a) => Ok(i.elenco(a.quanti)?.map(|(v, intero)| (a.validita, v, intero))),
+            Err(e) => Ok(Err(e)),
+        })();
+        match r {
+            Err(Guasto::Rete) => *self.cartelle_cadute.entry(chiave).or_default() += 1,
+            _ => {
+                self.cartelle_cadute.remove(&chiave);
+            }
+        }
+        r
+    }
+
+    /// C'e' posto per altri `serve` byte?
+    fn posto_per(&self, serve: u64) -> Esito<()> {
+        let serve = serve.saturating_add(MARGINE);
+        let libero = crate::archivi::spazio_libero(&self.radice).unwrap_or(u64::MAX);
+        if libero >= serve {
+            return Ok(());
+        }
+        let m = |b: u64| crate::analisi::misura(b as f64);
+        Err(Errore::valore(tf("Non c'è posto per la copia: servono circa {0}, liberi {1}. Scegli un altro disco per le copie.", &[&m(serve), &m(libero)])))
+    }
+
     /// Un giro intero: elenco di tutto, controllo del posto, poi i messaggi che mancano.
     fn giro(&mut self, host: &str, porta: u16, utente: &str, password: &str) -> imap::Fatto<()> {
         let mut i = entra(host, porta, utente, password, self.ferma)?;
@@ -349,18 +473,19 @@ impl<'a> Copia<'a> {
         // dopo una caduta si ricomincia l'elenco: questi conti si rifanno da capo
         self.esito = EsitoPosta { nuovi: self.esito.nuovi, allegati: self.esito.allegati, gia: self.esito.rinumerati, rinumerati: self.esito.rinumerati, ..Default::default() };
         let mut byte = 0u64;
+        let mut gm: HashSet<u64> = HashSet::new();
+        let rinumerate: HashSet<(String, u64)> = self.righe.iter().map(|r| (r.c.clone(), r.v)).collect();
         for (n, c) in cartelle.iter().enumerate() {
             let nome = pulito(c.parti.join("/").as_bytes(), 60);
             self.di(&tf("Guardo la cartella {0} di {1}: {2}", &[&(n + 1), &cartelle.len(), &nome]), false);
-            let voci = match i.guarda(c)? {
-                Ok(a) => i.elenco(a.quanti)?.map(|v| (a.validita, v)),
-                Err(e) => Err(e),
-            };
-            let Ok((validita, mut voci)) = voci else {
+            let Ok((validita, mut voci, intero)) = self.guarda(&mut i, c)? else {
                 self.esito.saltate.push(nome);
                 continue;
             };
-            let chiave = String::from_utf8_lossy(&c.grezzo).into_owned();
+            if !intero {
+                self.esito.saltate.push(nome); // quelli elencati si prendono lo stesso
+            }
+            let chiave = chiave_di(&c.grezzo);
             let mut gia = 0;
             voci.retain(|v| match self.visti.get(&(chiave.clone(), validita, v.uid)) {
                 Some(nuovo) => {
@@ -372,21 +497,28 @@ impl<'a> Copia<'a> {
             self.esito.gia += gia;
             let prima = voci.len();
             voci.retain(|v| v.byte <= imap::MESSAGGIO_MASSIMO);
+            self.esito.grandi += prima - voci.len();
+            let prima = voci.len();
+            voci.retain(|v| self.sospetti.get(&(chiave.clone(), validita, v.uid)).is_none_or(|&n| n < CADUTE_UGUALI));
             self.esito.mancanti += prima - voci.len();
-            if !c.doppia {
-                // (i doppioni delle raccolte non occupano posto)
-                byte = voci.iter().fold(byte, |b, v| b.saturating_add(v.byte));
+            // Nelle raccolte di Gmail occupano posto solo i messaggi archiviati, che non stanno
+            // altrove; una cartella rinumerata di solito e' gia' tutta qui. Per tutto quello che
+            // non si puo' sapere prima, il posto si riguarda durante la copia.
+            let rinumerata = rinumerate.iter().any(|(k, v)| *k == chiave && *v != validita);
+            for v in &voci {
+                let nuovo = if c.doppia { v.gm != 0 && !self.gm.contains(&v.gm) && !gm.contains(&v.gm) } else { !rinumerata };
+                if nuovo {
+                    byte = byte.saturating_add(v.byte);
+                }
+                gm.insert(v.gm);
             }
             if !voci.is_empty() {
                 lavoro.push((c.clone(), validita, voci));
             }
         }
         // ogni messaggio sta due volte: completo e aperto (testo e allegati)
-        let serve = byte.saturating_mul(2).saturating_add(200 * 1024 * 1024);
-        let libero = crate::archivi::spazio_libero(&self.radice).unwrap_or(u64::MAX);
-        if byte > 0 && libero < serve {
-            let m = |b: u64| crate::analisi::misura(b as f64);
-            return Err(Errore::valore(tf("Non c'è posto per la copia: servono circa {0}, liberi {1}. Scegli un altro disco per le copie.", &[&m(serve), &m(libero)])).into());
+        if byte > 0 {
+            self.posto_per(byte.saturating_mul(2))?;
         }
         self.totale = self.fatti + lavoro.iter().map(|(_, _, v)| v.len()).sum::<usize>();
         for (c, validita, voci) in lavoro {
@@ -397,7 +529,7 @@ impl<'a> Copia<'a> {
     }
 
     fn una_cartella(&mut self, i: &mut Imap<'_>, c: &Cartella, validita: u64, mut voci: Vec<Voce>) -> imap::Fatto<()> {
-        let chiave = String::from_utf8_lossy(&c.grezzo).into_owned();
+        let chiave = chiave_di(&c.grezzo);
         let nome = pulito(c.parti.join("/").as_bytes(), 60);
         if c.doppia {
             // Gmail da' a ogni messaggio un numero unico: i doppioni non si scaricano nemmeno
@@ -420,19 +552,20 @@ impl<'a> Copia<'a> {
                 return Ok(());
             }
         }
-        let dove = c.parti.iter().map(|p| nome_corto(p, 40)).collect::<Vec<_>>().join("/");
-        let dove = if dove.is_empty() { nome_corto("", 40) } else { dove };
+        let dove = self.cartella_di(c);
         let qui = Qui { chiave: &chiave, validita, dove: &dove, doppia: c.doppia };
         let mut da = 0;
         while da < voci.len() {
             let mut a = da;
             let mut peso = 0u64;
-            while a < voci.len() && a - da < INSIEME && (a == da || peso + voci[a].byte <= INSIEME_BYTE) {
-                peso += voci[a].byte;
+            let da_solo = |v: &Voce| self.sospetti.contains_key(&(chiave.clone(), validita, v.uid));
+            while a < voci.len() && a - da < INSIEME && (a == da || peso.saturating_add(voci[a].byte) <= INSIEME_BYTE && !da_solo(&voci[a]) && !da_solo(&voci[da])) {
+                peso = peso.saturating_add(voci[a].byte);
                 a += 1;
             }
             let gruppo = &voci[da..a];
             da = a;
+            self.posto_per(peso.saturating_mul(2))?;
             self.di(&tf("Copio la posta: {0} di {1} messaggi, cartella «{2}»", &[&self.fatti, &self.totale, &nome]), false);
             let mut presi: HashSet<u32> = HashSet::new();
             let uid: Vec<u32> = gruppo.iter().map(|v| v.uid).collect();
@@ -449,7 +582,21 @@ impl<'a> Copia<'a> {
         Ok(())
     }
 
+    /// Chiede dei messaggi. Se la rete cade si segna chi mancava: la volta dopo si chiedono da
+    /// soli, e chi la fa cadere ancora si salta. Un messaggio rotto sul server non deve fermare
+    /// per sempre tutto quello che viene dopo.
     fn chiedi(&mut self, i: &mut Imap<'_>, uid: &[u32], gruppo: &[Voce], qui: &Qui<'_>, presi: &mut HashSet<u32>) -> imap::Fatto<Result<(), String>> {
+        let r = self.prendi(i, uid, gruppo, qui, presi);
+        if matches!(r, Err(Guasto::Rete)) {
+            for u in uid.iter().filter(|u| !presi.contains(u)) {
+                let n = self.sospetti.entry((qui.chiave.to_string(), qui.validita, *u)).or_default();
+                *n += u32::from(uid.len() == 1);
+            }
+        }
+        r
+    }
+
+    fn prendi(&mut self, i: &mut Imap<'_>, uid: &[u32], gruppo: &[Voce], qui: &Qui<'_>, presi: &mut HashSet<u32>) -> imap::Fatto<Result<(), String>> {
         i.messaggi(uid, &mut |u, grezzo| {
             let Some(voce) = gruppo.iter().find(|v| v.uid == u) else { return Ok(()) };
             if !presi.insert(u) {
@@ -467,15 +614,21 @@ impl<'a> Copia<'a> {
                 self.esito.rinumerati += 1;
                 return Ok(self.segna(nuova)?);
             }
-            match self.scrivi(qui.dove, grezzo, voce.arrivo) {
-                Ok(r) => {
+            let rotto = self.rovinati.get(&(qui.chiave.to_string(), qui.validita, u)).filter(|r| r.sha == base.sha).cloned();
+            let scritto = match rotto {
+                // la cartella c'e' ancora: si rimette solo il file completo, senza farne un'altra
+                Some(r) => self.rimetti(&r.dove, grezzo).map(|()| (r, 0)),
+                None => self.scrivi(qui.dove, grezzo, voce.arrivo),
+            };
+            match scritto {
+                Ok((r, persi)) => {
                     self.esito.nuovi += 1;
                     self.esito.allegati += r.allegati;
-                    self.segna(Riga { c: base.c, v: base.v, u, gm: base.gm, sha: base.sha, ..r })?;
+                    self.esito.allegati_persi += persi;
+                    self.segna(Riga { c: base.c, v: base.v, u, gm: base.gm, sha: base.sha, byte: Some(grezzo.len() as u64), ..r })?;
                 }
                 Err(e) => {
-                    let pieno = e.tipo_io().is_some_and(|k| matches!(k, std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded));
-                    if pieno || !self.radice.is_dir() {
+                    if pieno(&e) || !self.radice.is_dir() {
                         return Err(e.into());
                     }
                     self.esito.errori += 1;
@@ -488,29 +641,68 @@ impl<'a> Copia<'a> {
         })
     }
 
-    /// Scrive un messaggio nella sua cartella.
-    fn scrivi(&self, cartella: &str, grezzo: &[u8], arrivo: i64) -> Esito<Riga> {
+    /// Rimette `mail.eml` in un messaggio gia' copiato che l'ha perso.
+    fn rimetti(&self, dove: &str, grezzo: &[u8]) -> Esito<()> {
+        let Some(p) = dentro(dove) else { return Err(Errore::esecuzione("percorso")) };
+        let tmp = self.radice.join(DATI).join(format!("parziale_{}.eml", crate::sicuro::esadecimale(12)));
+        let esito = scrivi_sicuro(&tmp, grezzo).and_then(|()| Ok(sposta(&tmp, &self.radice.join(p).join("mail.eml"))?));
+        if esito.is_err() {
+            let _ = fs::remove_file(&tmp);
+        }
+        esito
+    }
+
+    /// Scrive un messaggio nella sua cartella; torna anche quanti allegati non si sono scritti.
+    fn scrivi(&self, cartella: &str, grezzo: &[u8], arrivo: i64) -> Esito<(Riga, usize)> {
         // un messaggio che fa cadere il lettore non ferma la copia: resta il file completo
-        let l = std::panic::catch_unwind(|| messaggio::leggi(grezzo, arrivo)).unwrap_or_else(|_| messaggio::Letto { data: arrivo, ..Default::default() });
+        let mut l = std::panic::catch_unwind(|| messaggio::leggi(grezzo, arrivo)).unwrap_or_else(|_| messaggio::Letto { data: arrivo, ..Default::default() });
         let tmp = self.radice.join(DATI).join(format!("parziale_{}", crate::sicuro::esadecimale(12)));
         let nome_allegati = nome_corto(&t("allegati"), 30);
-        let esito = (|| -> Esito<Riga> {
+        let esito = (|| -> Esito<(Riga, usize)> {
+            let dove = self.posto(cartella, &l)?;
             fs::create_dir_all(&tmp)?;
-            fs::write(tmp.join("mail.eml"), grezzo)?;
-            fs::write(tmp.join("mail.html"), messaggio::in_html(&l, &nome_allegati))?;
-            fs::write(tmp.join("mail.txt"), messaggio::in_testo(&l))?;
+            scrivi_sicuro(&tmp.join("mail.eml"), grezzo)?;
+            let mut persi = 0;
             if !l.allegati.is_empty() {
+                let resta = PERCORSO.saturating_sub(lungo(&self.radice.join(&dove).join(&nome_allegati)) + 1);
+                messaggio::accorcia(&mut l.allegati, resta.clamp(24, 90));
                 let d = tmp.join(&nome_allegati);
                 fs::create_dir(&d)?;
-                for (nome, dati) in &l.allegati {
-                    let f = d.join(nome);
-                    fs::write(&f, dati)?;
-                    crate::sicuro::segna_da_fuori(&f);
+                let mut scritti = Vec::with_capacity(l.allegati.len());
+                for (n, (nome, dati)) in std::mem::take(&mut l.allegati).into_iter().enumerate() {
+                    // un nome che il disco non vuole, o un file che l'antivirus blocca: il
+                    // messaggio completo si salva lo stesso
+                    let semplice = format!("{}_{}.bin", nome_corto(&t("allegato"), 20), n + 1);
+                    let mut fatto = None;
+                    for nome in [nome, semplice] {
+                        let f = d.join(&nome);
+                        match fs::write(&f, &dati) {
+                            Ok(()) => {
+                                crate::sicuro::segna_da_fuori(&f);
+                                fatto = Some(nome);
+                                break;
+                            }
+                            Err(e) => {
+                                let _ = fs::remove_file(&f);
+                                let e = Errore::from(e);
+                                if pieno(&e) || !d.is_dir() {
+                                    return Err(e);
+                                }
+                            }
+                        }
+                    }
+                    match fatto {
+                        Some(nome) => scritti.push((nome, dati)),
+                        None => persi += 1,
+                    }
                 }
+                l.allegati = scritti;
             }
-            let dove = self.posto(cartella, &l)?;
+            fs::write(tmp.join("mail.html"), messaggio::in_html(&l, &nome_allegati))?;
+            fs::write(tmp.join("mail.txt"), messaggio::in_testo(&l))?;
             sposta(&tmp, &self.radice.join(&dove))?;
-            Ok(Riga { dove, data: l.data, da: l.da.clone(), oggetto: l.oggetto.clone(), allegati: l.allegati.len(), ..Default::default() })
+            let r = Riga { dove, data: l.data, da: l.da.clone(), oggetto: l.oggetto.clone(), allegati: l.allegati.len(), ..Default::default() };
+            Ok((r, persi))
         })();
         if esito.is_err() {
             let _ = fs::remove_dir_all(&tmp);
@@ -534,7 +726,9 @@ impl<'a> Copia<'a> {
             nome.push_str(" - ");
             nome.push_str(&nome_corto(&l.oggetto, 50));
         }
-        let nome = crate::media::nome_sicuro(&nome);
+        // resta posto per «/allegati/» e un nome leggibile
+        let resta = PERCORSO.saturating_sub(lungo(&self.radice.join(cartella)) + 50).clamp(40, 95);
+        let nome = crate::media::nome_sicuro(tagliato(&nome, resta, 200));
         fs::create_dir_all(self.radice.join(cartella))?;
         for n in 1..10_000 {
             let dove = if n == 1 { format!("{cartella}/{nome}") } else { format!("{cartella}/{nome} ({n})") };
@@ -586,8 +780,29 @@ impl<'a> Copia<'a> {
             super::scrivi_atomico(&self.radice.join(vera).join(INDICE), pagina(c, &p).as_bytes())?;
         }
         indice.push_str("</table>");
+        if self.esito.incompleta() {
+            indice.push_str(&format!("\n<p class=\"nota\">{}</p>", protetto(&riassunto(nome, &self.esito))));
+        }
         super::scrivi_atomico(&self.radice.join(INDICE), pagina(nome, &indice).as_bytes())
     }
+}
+
+fn pieno(e: &Errore) -> bool {
+    e.tipo_io().is_some_and(|k| matches!(k, std::io::ErrorKind::StorageFull | std::io::ErrorKind::QuotaExceeded))
+}
+
+/// Quanto e' lungo un percorso, contato come fa Windows.
+fn lungo(p: &Path) -> usize {
+    p.to_string_lossy().encode_utf16().count()
+}
+
+/// Scrive e aspetta che i dati siano sul disco: dopo un salto di corrente un file col nome giusto
+/// e dentro il vuoto passerebbe per copiato.
+fn scrivi_sicuro(f: &Path, dati: &[u8]) -> Esito<()> {
+    let mut h = fs::File::create(f)?;
+    h.write_all(dati)?;
+    h.sync_all()?;
+    Ok(())
 }
 
 /// Un percorso relativo letto dal registro: solo se resta dentro la copia.
@@ -613,18 +828,23 @@ fn sposta(da: &Path, a: &Path) -> std::io::Result<()> {
 /// Copia la casella: solo i messaggi che mancano. Se la rete cade riprende da dove era.
 pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoPosta> {
     let a = account_di(id, Servizio::Posta)?;
-    con_esito(&a, || {
+    // dalla finestra, dal telefono e dal terminale: una copia sola per volta della stessa casella
+    fs::create_dir_all(super::cartella())?;
+    let Some(_blocco) = crate::backup::Blocco::prendi_nome(&super::cartella(), &format!("posta_{}.lock", crate::spotify::impronta(id)))? else {
+        return Err(Errore::valore(t("Una copia di questa casella è già in corso.")));
+    };
+    let e = con_esito(&a, || {
         let password = token(&a.id)?;
         let (host, porta) = server_valido(&a.indirizzo)?;
         let mut c = Copia::apri(cartella_account(&a)?, ferma, avanza)?;
         let mut cadute = 0;
         let fine = loop {
-            let prima = c.righe.len();
+            let prima = c.passi();
             match c.giro(&host, porta, &a.utente, &password) {
                 Ok(()) => break Ok(()),
                 Err(Guasto::Altro(e)) => break Err(e),
                 Err(Guasto::Rete) => {
-                    cadute = if c.righe.len() > prima { 1 } else { cadute + 1 };
+                    cadute = if c.passi() > prima { 1 } else { cadute + 1 };
                     if cadute > CADUTE {
                         break Err(non_raggiungibile(&host));
                     }
@@ -645,7 +865,13 @@ pub fn copia(id: &str, ferma: &Ferma, avanza: &dyn Fn(&str)) -> Esito<EsitoPosta
         fine?;
         pagine?;
         Ok(c.esito)
-    })
+    })?;
+    if e.incompleta() {
+        // resta scritto sull'account: chi guarda dopo non deve credere di avere tutto
+        let nota = tf("Copia incompleta: messaggi non copiati {0}, cartelle non lette {1}.", &[&e.fuori(), &e.saltate.len()]);
+        super::segna_esito(&a.id, &Err(Errore::valore(nota)))?;
+    }
+    Ok(e)
 }
 
 /// Il riassunto per chi usa il programma.
@@ -654,6 +880,14 @@ pub fn riassunto(nome: &str, e: &EsitoPosta) -> String {
     if e.mancanti > 0 {
         s.push(' ');
         s.push_str(&tf("Messaggi non dati dal server: {0}.", &[&e.mancanti]));
+    }
+    if e.grandi > 0 {
+        s.push(' ');
+        s.push_str(&tf("Messaggi più grandi di {0}, non copiati: {1}.", &[&crate::analisi::misura(imap::MESSAGGIO_MASSIMO as f64), &e.grandi]));
+    }
+    if e.allegati_persi > 0 {
+        s.push(' ');
+        s.push_str(&tf("Allegati non scritti a parte: {0} (sono dentro mail.eml).", &[&e.allegati_persi]));
     }
     if e.errori > 0 {
         s.push(' ');

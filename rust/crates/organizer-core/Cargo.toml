@@ -106,7 +106,7 @@ sincronizza = ["sicuro", "impostazioni", "analisi", "spazio", "archivi", "duplic
 # --- spotify: copia di playlist e preferiti in CSV (solo lettura), a frequenza scelta ---
 spotify = ["rete", "impostazioni", "pianifica", "backup", "sicuro", "x_zip", "x_hash", "dep:getrandom", "dep:zeroize"]
 # --- servizi: gruppo Export oltre a Spotify (file scaricati, server media, Trakt, Tidal, YouTube) ---
-servizi = ["spotify", "esporta", "archivi", "dep:mail-parser", "dep:webpki-roots"]
+servizi = ["spotify", "esporta", "archivi", "dep:mail-parser", "dep:webpki-roots", "dep:ammonia", "dep:html5ever", "dep:encoding_rs"]
 # --- backup: versioni datate con hard link per i file invariati, rotazione nel Cestino, ripristino in una cartella nuova ---
 backup = ["sincronizza", "pianifica", "dep:sysinfo"]
 
@@ -156,6 +156,9 @@ chacha20poly1305 = { version = "0.11", optional = true, default-features = false
 getrandom = { version = "0.4", optional = true, default-features = false }   # browser: sale e nonce casuali dal sistema
 crc32fast = { version = "1", optional = true }                  # recupero: controllo di PNG, 7z e RAR (gia' usato da zip e flate2)
 mail-parser = { version = "1", optional = true, default-features = false, features = ["full_encoding"] }   # servizi/posta: legge i messaggi MIME (Apache-2.0/MIT, Rust puro)
+ammonia = { version = "4", optional = true }                    # servizi/posta: toglie dai messaggi HTML cio' che chiama la rete o apre file (MIT/Apache-2.0)
+html5ever = { version = "0.40", optional = true }               # servizi/posta/peso: il lettore di ammonia, stessa versione, per contare prima il costo
+encoding_rs = { version = "0.8", optional = true }              # servizi/posta: messaggi vecchi senza codifica dichiarata (gia' usata da mail-parser)
 webpki-roots = { version = "1", optional = true }               # servizi/posta: le stesse autorita' di certificazione di rete
 zeroize = { version = "1", optional = true }                    # browser: chiave e dati in chiaro azzerati dopo l'uso
 

@@ -25,6 +25,12 @@ struct Casella {
     capacita: &'static str,
     /// uid che il server non sa dare: rifiuta tutto il gruppo
     rovinato: u32,
+    /// uid che fa chiudere la connessione al server, ogni volta
+    uccide: u32,
+    /// uid che fa rifiutare l'elenco (gli altri il server li ha gia' detti)
+    illeggibile: u32,
+    /// saluti «* BYE» prima di quello buono
+    occupato: usize,
     /// cade dopo tanti messaggi dati (0 = mai)
     cade_dopo: usize,
     dati: usize,
@@ -111,9 +117,19 @@ impl Server {
             }
             "FETCH" => {
                 for (i, (uid, gm, m)) in c.cassette[self.aperta.unwrap()].posta.iter().enumerate() {
+                    if *uid == c.illeggibile {
+                        continue;
+                    }
                     let g = if resto.contains("X-GM-MSGID") { format!(" X-GM-MSGID {gm}") } else { String::new() };
                     self.di(&format!("* {} FETCH (UID {uid} RFC822.SIZE {} INTERNALDATE \" 5-Jan-2024 10:20:30 +0100\"{g})", i + 1, m.len()));
                 }
+                if c.illeggibile > 0 {
+                    return self.di(&format!("{segno} NO Some messages could not be FETCHed"));
+                }
+            }
+            "UID" if resto == "UID SEARCH ALL" => {
+                let tutti: Vec<String> = c.cassette[self.aperta.unwrap()].posta.iter().map(|(u, ..)| u.to_string()).collect();
+                self.di(&format!("* SEARCH {}", tutti.join(" ")));
             }
             "UID" => {
                 assert!(resto.starts_with("UID FETCH ") && resto.ends_with(" (UID BODY.PEEK[])"), "{resto}");
@@ -122,6 +138,11 @@ impl Server {
                 for (i, (uid, _, m)) in c.cassette[self.aperta.unwrap()].posta.clone().iter().enumerate() {
                     if !chiesti.contains(uid) || *uid == c.rovinato {
                         continue;
+                    }
+                    if *uid == c.uccide {
+                        self.di("* BYE Internal error");
+                        self.caduto = true;
+                        return;
                     }
                     if c.cade_dopo > 0 && c.dati == c.cade_dopo {
                         // cade in mezzo a un messaggio
@@ -153,6 +174,9 @@ fn casella(p: &Prova, cassette: Vec<Cassetta>) -> Arc<Mutex<Casella>> {
         password: r#"se"gr\eta"#,
         capacita: "AUTH=PLAIN X-GM-EXT-1",
         rovinato: 0,
+        uccide: 0,
+        illeggibile: 0,
+        occupato: 0,
         cade_dopo: 0,
         dati: 0,
         comandi: Vec::new(),
@@ -161,6 +185,12 @@ fn casella(p: &Prova, cassette: Vec<Cassetta>) -> Arc<Mutex<Casella>> {
     let finto: FiloFinto = Arc::new(move |host: &str, porta: u16| {
         assert_eq!((host, porta), ("imap.esempio.it", 993));
         let mut s = Server { c: c2.clone(), fuori: Vec::new(), dentro: Vec::new(), aperta: None, attesa: None, caduto: false };
+        if c2.lock().unwrap().occupato > 0 {
+            c2.lock().unwrap().occupato -= 1;
+            s.di("* BYE Too many connections");
+            s.caduto = true;
+            return Ok(Box::new(s) as Box<dyn Filo>);
+        }
         s.di("* OK pronto (ip 203.0.113.9");
         Ok(Box::new(s) as Box<dyn Filo>)
     });
@@ -254,7 +284,7 @@ fn la_casella_intera_diventa_cartelle() {
     // la pagina: niente script fuori dal riquadro chiuso, immagine interna al suo posto
     let h = fs::read_to_string(ricco.join("mail.html")).unwrap();
     assert!(h.contains("default-src 'none'") && h.contains("<iframe sandbox=\"allow-popups allow-popups-to-escape-sandbox\""), "{h}");
-    assert!(!h.contains("<script") && h.contains("&lt;script&gt;"));
+    assert!(!h.contains("<script") && !h.contains("&lt;script") && !h.contains("alert(1)"));
     assert!(h.contains("data:image/png;base64,iVBORw0KGgo=") && !h.contains("cid:logo"));
     assert!(h.contains("Società Verdi &lt;info@verdi.example&gt;") && h.contains("allegati/listino.csv"));
     let s = fs::read_to_string(dove.join("INBOX").join(posta.iter().find(|n| n.ends_with("- Ciao")).unwrap()).join("mail.html")).unwrap();
@@ -395,6 +425,209 @@ fn un_messaggio_rovinato_non_ferma_gli_altri() {
     assert!(s.contains("non dati dal server: 1"), "{s}");
 }
 
+/// Il server chiude la connessione ogni volta che si chiede un certo messaggio: si salta lui, non
+/// tutto quello che viene dopo.
+#[test]
+fn chi_fa_cadere_il_server_si_salta() {
+    let p = Prova::nuova();
+    let posta = |da: u32| (da..da + 40).map(|n| (n, 0, semplice(&format!("n{n}"), "x"))).collect::<Vec<_>>();
+    let c = casella(&p, vec![cassetta("INBOX", posta(1)), cassetta("Lavoro", posta(101))]);
+    c.lock().unwrap().uccide = 30;
+    let (a, dove) = collegata(&p);
+    let e = copia_di(&a);
+    assert_eq!((e.nuovi, e.mancanti), (79, 1), "{e:?}");
+    assert_eq!((dentro_a(&dove.join("INBOX")).len(), dentro_a(&dove.join("Lavoro")).len()), (39, 40));
+    // resta scritto che manca qualcosa, e anche che la copia c'e' stata
+    let q = account_di(&a.id, Servizio::Posta).unwrap();
+    assert!(q.ultima_ok > 0 && q.errore.contains("messaggi non copiati 1"), "{q:?}");
+    assert!(fs::read_to_string(dove.join("indice.html")).unwrap().contains("non dati dal server: 1"));
+    // guarito il server, si prende anche quello
+    c.lock().unwrap().uccide = 0;
+    assert_eq!(copia_di(&a).nuovi, 1);
+    assert_eq!(account_di(&a.id, Servizio::Posta).unwrap().errore, "");
+}
+
+#[test]
+fn elenco_rifiutato_per_un_messaggio_e_server_occupato() {
+    let p = Prova::nuova();
+    let c = casella(&p, vec![cassetta("INBOX", (1..=10).map(|n| (n, 0, semplice(&format!("n{n}"), "x"))).collect())]);
+    let (a, _) = collegata(&p);
+    c.lock().unwrap().illeggibile = 4;
+    c.lock().unwrap().occupato = 2;
+    let e = copia_di(&a);
+    assert_eq!((e.nuovi, e.mancanti, e.saltate.len()), (10, 0, 0), "il quarto si trova con la ricerca: {e:?}");
+}
+
+#[test]
+fn nomi_uguali_senza_maiuscole_e_nomi_nostri() {
+    let p = Prova::nuova();
+    let k = |nome, n: u32| cassetta(nome, vec![(1, 0, semplice(&format!("solo {n}"), "x"))]);
+    casella(&p, vec![k("Lavoro", 1), k("lavoro", 2), k("indice.html", 3), k(".organizer", 4)]);
+    let (a, dove) = collegata(&p);
+    assert_eq!(copia_di(&a).nuovi, 4);
+    assert!(fs::read_to_string(dove.join("Lavoro/indice.html")).unwrap().contains("solo 1"));
+    assert!(fs::read_to_string(dove.join("lavoro (2)/indice.html")).unwrap().contains("solo 2"));
+    assert!(fs::read_to_string(dove.join("indice.html")).unwrap().contains("lavoro (2)"));
+    assert_eq!((copia_di(&a).nuovi, copia_di(&a).gia), (0, 4), "la volta dopo ognuno ritrova la sua");
+}
+
+#[test]
+fn mail_eml_sparito_si_rimette_al_suo_posto() {
+    let p = Prova::nuova();
+    casella(&p, vec![cassetta("INBOX", vec![(1, 0, semplice("uno", "1")), (2, 0, semplice("due", "2"))])]);
+    let (a, dove) = collegata(&p);
+    copia_di(&a);
+    let q = dove.join("INBOX");
+    let nomi = dentro_a(&q);
+    fs::remove_file(q.join(&nomi[0]).join("mail.eml")).unwrap(); // l'antivirus
+    fs::write(q.join(&nomi[1]).join("mail.eml"), b"").unwrap(); // la corrente
+    assert_eq!(copia_di(&a).nuovi, 2);
+    assert_eq!(dentro_a(&q), nomi, "nessuna cartella in piu'");
+    assert!(nomi.iter().all(|n| fs::metadata(q.join(n).join("mail.eml")).unwrap().len() > 50));
+    assert_eq!(copia_di(&a).nuovi, 0);
+}
+
+#[test]
+fn una_copia_sola_per_volta() {
+    let p = Prova::nuova();
+    casella(&p, vec![cassetta("INBOX", vec![(1, 0, semplice("uno", "1"))])]);
+    let (a, _) = collegata(&p);
+    let nome = format!("posta_{}.lock", crate::spotify::impronta(&a.id));
+    let altro = crate::backup::Blocco::prendi_nome(&super::super::cartella(), &nome).unwrap().unwrap();
+    assert!(copia(&a.id, &Ferma::nuovo(), &|_| {}).unwrap_err().to_string().contains("già in corso"));
+    drop(altro);
+    assert_eq!(copia_di(&a).nuovi, 1);
+}
+
+#[test]
+fn posto_contato_anche_per_i_messaggi_archiviati() {
+    let p = Prova::nuova();
+    let mut tutti = cassetta("[Gmail]/Tutti", vec![(1, 11, semplice("uno", "1")), (2, 22, semplice("due", &"x".repeat(3_000_000)))]);
+    tutti.segni = "\\All";
+    let c = casella(&p, vec![tutti, cassetta("INBOX", vec![(1, 11, semplice("uno", "1"))])]);
+    let (a, _) = collegata(&p);
+    p.innesta("archivi.spazio_libero", MARGINE + 2_000_000);
+    let e = copia(&a.id, &Ferma::nuovo(), &|_| {}).unwrap_err().to_string();
+    assert!(e.contains("Non c'è posto"), "{e}");
+    assert_eq!(c.lock().unwrap().dati, 0);
+}
+
+#[test]
+fn nomi_lunghi_e_porta_nuova() {
+    let p = Prova::nuova();
+    let giapponese = "請".repeat(90);
+    let m = format!("From: {0} <a@b.it>\r\nSubject: {0}\r\nContent-Type: multipart/mixed; boundary=X\r\n\r\n--X\r\nContent-Type: text/plain\r\n\r\nciao\r\n--X\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"{0}.pdf\"\r\n\r\nx\r\n--X--\r\n", giapponese);
+    casella(&p, vec![cassetta("Uno abbastanza lungo da dare fastidio/Due abbastanza lungo da dare fastidio/Tre abbastanza lungo", vec![(1, 0, m.into_bytes())])]);
+    let (a, dove) = collegata(&p);
+    let e = copia_di(&a);
+    assert_eq!((e.nuovi, e.allegati, e.errori), (1, 1, 0), "{e:?}");
+    let mut pila = vec![dove.clone()];
+    while let Some(d) = pila.pop() {
+        for v in fs::read_dir(&d).unwrap().flatten() {
+            assert!(v.file_name().to_string_lossy().len() <= 220, "{:?}", v.file_name());
+            assert!(lungo(&v.path()) <= 259 || lungo(&dove) > 110, "{}", lungo(&v.path()));
+            if v.path().is_dir() {
+                pila.push(v.path());
+            }
+        }
+    }
+    // stesso server con la porta nuova: si aggiorna, non resta quella vecchia
+    metti_account(Account { indirizzo: "imap.esempio.it:9993".into(), ..a.clone() }).unwrap();
+    assert_eq!(account_di(&a.id, Servizio::Posta).unwrap().indirizzo, "imap.esempio.it:9993");
+}
+
+#[test]
+fn posta_certificata_e_inoltri_si_leggono() {
+    let _p = Prova::nuova();
+    let m = "From: posta-certificata@pec.example\r\nSubject: POSTA CERTIFICATA: Fattura\r\nContent-Type: multipart/mixed; boundary=A\r\n\r\n\
+--A\r\nContent-Type: text/plain\r\n\r\nMessaggio di posta certificata\r\n\
+--A\r\nContent-Type: message/rfc822; name=postacert.eml\r\nContent-Disposition: attachment; filename=postacert.eml\r\n\r\n\
+From: Studio Verdi <studio@verdi.example>\r\nSubject: Fattura 12\r\nContent-Type: multipart/mixed; boundary=B\r\n\r\n\
+--B\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<p>Si allega la <b>fattura</b>\r\n\
+--B\r\nContent-Type: application/pdf; name=fattura.pdf\r\nContent-Disposition: attachment; filename=fattura.pdf\r\nContent-Transfer-Encoding: base64\r\n\r\nJVBERi0=\r\n--B--\r\n\
+--A--\r\n";
+    let l = messaggio::leggi(m.as_bytes(), 5);
+    let nomi: Vec<&str> = l.allegati.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(nomi, ["postacert.eml", "fattura.pdf"]);
+    assert_eq!(l.allegati[1].1, b"%PDF-");
+    assert_eq!((l.interni.len(), l.interni[0].oggetto.as_str(), l.interni[0].da.as_str()), (1, "Fattura 12", "Studio Verdi <studio@verdi.example>"));
+    let h = messaggio::in_html(&l, "allegati");
+    assert!(h.contains("Messaggio di posta certificata") && h.contains("Messaggio contenuto: Fattura 12") && h.contains("&lt;b&gt;fattura&lt;/b&gt;"), "{h}");
+    assert!(messaggio::in_testo(&l).contains("Si allega la"));
+}
+
+#[test]
+fn la_pagina_non_chiama_nessuno() {
+    let _p = Prova::nuova();
+    let m = "Subject: x\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<html><head><link rel=preconnect href=https://spia.example><meta http-equiv=refresh content='0;url=https://spia.example'>\
+<base href=https://spia.example><style>p{color:red}</style></head><body><p style='margin:3px' bgcolor=red>ciao</p>\
+<a href='file://203.0.113.5/x'>a</a><a href='allegati/finto.html'>b</a><a href='\\\\203.0.113.5\\x'>c</a><a href='//203.0.113.5/x'>d</a><a href='data:text/html,x'>e</a><a href='https://buono.example/'>f</a>\
+<iframe src=https://spia.example></iframe><form action=https://spia.example><input></form><script>x</script></body></html>";
+    let h = messaggio::leggi(m.as_bytes(), 5).html;
+    for via in ["spia.example", "203.0.113.5", "finto.html", "data:", "<script", "<form", "<iframe", "<link", "<meta", "<base"] {
+        assert!(!h.contains(via), "{via}: {h}");
+    }
+    assert!(h.contains("https://buono.example/") && h.contains("p{color:red}") && h.contains("margin:3px") && h.contains("bgcolor"), "{h}");
+}
+
+/// La stessa immagine chiamata migliaia di volte, tag senza fine: tempo e memoria col loro tetto.
+#[test]
+fn messaggi_fatti_per_esplodere() {
+    let _p = Prova::nuova();
+    let uno = |html: &str| {
+        let m = format!("Subject: x\r\nContent-Type: multipart/related; boundary=X\r\n\r\n--X\r\nContent-Type: text/html\r\n\r\n{html}\r\n--X\r\nContent-Type: image/png\r\nContent-ID: <a>\r\n\r\n{}\r\n--X--\r\n", "p".repeat(1_000_000));
+        let inizio = Instant::now();
+        let l = messaggio::leggi(m.as_bytes(), 5);
+        assert!(l.html.len() < 70 * 1024 * 1024, "{}", l.html.len());
+        assert!(inizio.elapsed() < Duration::from_secs(20), "{:?}", inizio.elapsed());
+        l
+    };
+    assert!(uno(&"<img src=\"cid:a\">".repeat(20_000)).html.contains("data:image/png"));
+    uno(&"cid:a ".repeat(100_000));
+    for ostile in ["<div>".repeat(200_000), "<ul><li>".repeat(100_000), "<div>".repeat(30_000) + "<selectedcontent>"] {
+        let l = uno(&(ostile + "si legge lo stesso"));
+        assert!(l.html.is_empty() && l.testo.contains("si legge lo stesso"));
+    }
+    // aperti dentro un paragrafo: ognuno rinasce in tutti i paragrafi dopo
+    let aperti: String = (0..3000).map(|n| format!("<font color={n}>")).collect();
+    assert!(uno(&format!("<p>{aperti}</p>{}", "<p>x</p>".repeat(100_000))).html.is_empty());
+    uno(&(0..300_000).map(|n| format!("<b id={n}>")).collect::<String>());
+    uno(&"<span>".repeat(300_000));
+    // una pagina vera e grande resta una pagina
+    let riga = "<tr><td class=a><table><tr><td><p><font color=red><b>voce</b></font></p></td></tr></table></td></tr>";
+    assert!(uno(&format!("<div><div><div><table>{}</table></div></div></div>", riga.repeat(20_000))).html.contains("voce"));
+    uno(&"<b><p>".repeat(20_000));
+    uno(&"<table><tr><td>".repeat(50_000));
+    // messaggi dentro messaggi dentro messaggi
+    let mut m = "Subject: fondo\r\n\r\nx".to_string();
+    for n in 0..60 {
+        m = format!("Subject: {n}\r\nContent-Type: message/rfc822\r\n\r\n{m}");
+    }
+    assert!(messaggio::leggi(m.as_bytes(), 5).interni.len() <= 50);
+}
+
+#[test]
+fn codifiche_non_dichiarate_e_winmail() {
+    let _p = Prova::nuova();
+    let uno = |testa: &str, corpo: &[u8]| messaggio::leggi(&[format!("Subject: x\r\n{testa}\r\n\r\n").as_bytes(), corpo].concat(), 5);
+    assert_eq!(uno("Content-Type: text/plain", b"perch\xe9 la societ\xe0").testo.trim(), "perché la società");
+    assert_eq!(uno("Content-Type: text/plain; charset=utf-8", "perché 請 \u{e8}".as_bytes()).testo.trim(), "perché 請 è");
+    assert_eq!(uno("Content-Type: text/plain; charset=iso-8859-2", b"\xb1").testo.trim(), "ą");
+    let russo = uno("Content-Type: text/html", b"<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=windows-1251\"></head><body>\xcf\xf0\xe8\xe2\xe5\xf2</body></html>");
+    assert!(russo.html.contains("Привет") && russo.testo.contains("Привет"), "{russo:?}");
+    let l = messaggio::leggi(b"From: Societ\xe0 <a@b.it>\r\nSubject: Perch\xe9\r\nContent-Type: application/pdf; name=\"citt\xe0.pdf\"\r\n\r\nx", 5);
+    assert_eq!((l.oggetto.as_str(), l.da.as_str(), l.allegati[0].0.as_str()), ("Perché", "Società <a@b.it>", "città.pdf"));
+
+    let voce = |codice: u32, dati: &[u8]| [&[2u8][..], &codice.to_le_bytes(), &u32::try_from(dati.len()).unwrap().to_le_bytes(), dati, &[0, 0]].concat();
+    let w = [&0x223E_9F78u32.to_le_bytes()[..], &[1, 0], &voce(0x0006_9002, &[0; 14]), &voce(0x0001_8010, b"contratto.docx\0"), &voce(0x0006_800F, b"dentro")].concat();
+    let m = format!("Subject: x\r\nContent-Type: application/ms-tnef; name=winmail.dat\r\nContent-Transfer-Encoding: base64\r\n\r\n{}", base64(&w));
+    let l = messaggio::leggi(m.as_bytes(), 5);
+    assert_eq!(l.allegati.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>(), ["winmail.dat", "contratto.docx"]);
+    assert_eq!(l.allegati[1].1, b"dentro");
+    let tagliato = messaggio::leggi(m[..m.len() - 12].as_bytes(), 5);
+    assert_eq!(tagliato.allegati[0].0, "winmail.dat");
+}
+
 #[test]
 fn accesso_rifiutato_senza_password_nel_messaggio() {
     let p = Prova::nuova();
@@ -406,6 +639,41 @@ fn accesso_rifiutato_senza_password_nel_messaggio() {
     c.lock().unwrap().password = "altra";
     let e = collega("anna@esempio.it", "imap.esempio.it", "altr", &Ferma::nuovo()).unwrap_err().to_string();
     assert!(!e.contains("altr"), "{e}");
+    // …nemmeno in base64, protetta o tagliata a meta'
+    struct Eco(Vec<u8>, String, usize);
+    impl Read for Eco {
+        fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
+            let n = self.0.len().min(b.len());
+            b[..n].copy_from_slice(&self.0[..n]);
+            self.0.drain(..n);
+            Ok(n)
+        }
+    }
+    impl Write for Eco {
+        fn write(&mut self, b: &[u8]) -> io::Result<usize> {
+            let s = String::from_utf8_lossy(b).trim_end().to_string();
+            let segno = s.split(' ').next().unwrap().to_string();
+            if s.contains("CAPABILITY") {
+                self.0.extend(format!("* CAPABILITY {}\r\n{segno} OK\r\n", self.1).bytes());
+            } else if s.contains("AUTHENTICATE") {
+                self.0.extend(b"+ \r\n");
+            } else {
+                self.0.extend(format!("O2 NO {} comando ignoto: {s}\r\n", "x".repeat(self.2)).bytes());
+            }
+            Ok(b.len())
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+    let segreta = r#"Zq7"kW9\vB3xT5"#;
+    for (capacita, prima) in [("AUTH=PLAIN", 5), ("", 5), ("", 150), ("AUTH=PLAIN", 170)] {
+        let finto: FiloFinto = Arc::new(move |_: &str, _: u16| Ok(Box::new(Eco(b"* OK\r\n".to_vec(), capacita.into(), prima)) as Box<dyn Filo>));
+        p.innesta("posta.filo", finto);
+        let e = collega("anna@esempio.it", "imap.esempio.it", segreta, &Ferma::nuovo()).unwrap_err().to_string();
+        assert!(e.contains("ha rifiutato l'accesso") && !e.contains("Zq7") && !e.contains("AGFu") && !e.contains("vB3") && !e.contains("wq7"), "{e}");
+    }
+    let c = casella(&p, vec![cassetta("INBOX", vec![])]);
     // senza AUTH=PLAIN si usa LOGIN, con le virgolette protette
     c.lock().unwrap().password = r#"a"b\c"#;
     c.lock().unwrap().capacita = "";
@@ -465,6 +733,15 @@ fn risposte_ostili() {
         }
     }
     let ferma = Ferma::nuovo();
+    // tanti blocchi grandi nella stessa risposta: il tetto vale per tutti insieme
+    let mut blocchi = b"* 1 FETCH (X {10000000}\r\n".to_vec();
+    blocchi.extend(std::iter::repeat_n(b'x', 10_000_000));
+    blocchi.extend(b" Y {10000000}\r\n");
+    blocchi.extend(std::iter::repeat_n(b'x', 10_000_000));
+    blocchi.extend(b")\r\nO1 OK\r\n");
+    let finto: FiloFinto = Arc::new(move |_: &str, _: u16| Ok(Box::new(Fisso(io::Cursor::new([b"* OK\r\n", &blocchi[..]].concat()))) as Box<dyn Filo>));
+    p.innesta("posta.filo", finto);
+    assert!(matches!(Imap::apri("imap.esempio.it", 993, &ferma).unwrap().elenco(1), Err(Guasto::Altro(_))));
     let parentesi = format!("* 1 FETCH {}\r\nO1 OK\r\n", "(".repeat(100_000));
     for coda in ["* 1 FETCH (UID 1 BODY[] {99999999999999999999}\r\n", "* 1 FETCH (UID 1 BODY[] {4294967295}\r\nabc", parentesi.as_str(), "Z9 OK\r\n", "* )))((\" \\\r\nO1 OK\r\n", ""] {
         let tutto = format!("* OK ciao\r\n{coda}").into_bytes();

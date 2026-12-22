@@ -21,6 +21,10 @@ use crate::lingua::{t, tf};
 pub const MESSAGGIO_MASSIMO: u64 = 512 * 1024 * 1024;
 /// Una riga di risposta, fuori dai blocchi con la lunghezza dichiarata.
 const RIGA_MASSIMA: usize = 4 * 1024 * 1024;
+/// Una risposta intera (righe e blocchi insieme) quando non si chiedono messaggi.
+const RISPOSTA_MASSIMA: u64 = 16 * 1024 * 1024;
+/// Quanto puo' durare la stretta di mano TLS.
+const STRETTA: Duration = Duration::from_secs(30);
 /// Silenzio del server oltre il quale la connessione si da' per caduta.
 const SILENZIO: Duration = Duration::from_secs(90);
 /// Ogni quanto si guarda se chi usa il programma ha premuto «Ferma».
@@ -125,6 +129,10 @@ pub struct Imap<'a> {
     da: usize,
     numero: u32,
     capacita: Vec<String>,
+    /// quanti byte al piu' in una risposta sola
+    tetto: u64,
+    /// la password in ogni forma in cui si manda: non deve tornare fuori con le parole del server
+    segreti: Vec<Zeroizing<Vec<u8>>>,
 }
 
 /// Un testo del server per chi legge: una riga, niente caratteri invisibili, corto.
@@ -140,7 +148,34 @@ pub fn invisibile(c: char) -> bool {
         || matches!(u32::from(c), 0xAD | 0x61C | 0x200B..=0x200F | 0x2028..=0x202E | 0x2060..=0x206F | 0xFEFF | 0xFFF9..=0xFFFB | 0xE0000..=0xE007F)
 }
 
-fn collega_vero(host: &str, porta: u16) -> io::Result<Box<dyn Filo>> {
+/// Il filo TCP che si lascia fermare: `rustls` legge in un ciclo tutto suo finche' non ha un pezzo
+/// intero, e un server che manda un byte ogni tanto lo terrebbe li' per ore.
+struct Vigile {
+    tcp: TcpStream,
+    ferma: Ferma,
+    scadenza: Option<Instant>,
+}
+
+impl Read for Vigile {
+    fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
+        if self.ferma.richiesto() || self.scadenza.is_some_and(|s| Instant::now() > s) {
+            return Err(io::Error::other("fermato"));
+        }
+        self.tcp.read(b)
+    }
+}
+
+impl Write for Vigile {
+    fn write(&mut self, b: &[u8]) -> io::Result<usize> {
+        self.tcp.write(b)
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        self.tcp.flush()
+    }
+}
+
+fn collega_vero(host: &str, porta: u16, ferma: &Ferma) -> io::Result<Box<dyn Filo>> {
     let mut ultimo = io::Error::from(io::ErrorKind::AddrNotAvailable);
     for dove in (host, porta).to_socket_addrs()? {
         match TcpStream::connect_timeout(&dove, Duration::from_secs(15)) {
@@ -148,7 +183,7 @@ fn collega_vero(host: &str, porta: u16) -> io::Result<Box<dyn Filo>> {
                 tcp.set_read_timeout(Some(GIRO))?;
                 tcp.set_write_timeout(Some(Duration::from_secs(30)))?;
                 tcp.set_nodelay(true)?;
-                return in_tls(host, tcp);
+                return in_tls(host, Vigile { tcp, ferma: ferma.clone(), scadenza: Some(Instant::now() + STRETTA) });
             }
             Err(e) => ultimo = e,
         }
@@ -158,7 +193,7 @@ fn collega_vero(host: &str, porta: u16) -> io::Result<Box<dyn Filo>> {
 
 // ring: stessa scelta di `rete` (aws-lc vuole cmake e nasm)
 #[allow(deprecated)]
-fn in_tls(host: &str, mut tcp: TcpStream) -> io::Result<Box<dyn Filo>> {
+fn in_tls(host: &str, mut tcp: Vigile) -> io::Result<Box<dyn Filo>> {
     let radici = rustls::RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
     let config = rustls::ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
         .with_safe_default_protocol_versions()
@@ -168,14 +203,14 @@ fn in_tls(host: &str, mut tcp: TcpStream) -> io::Result<Box<dyn Filo>> {
     let nome = rustls::pki_types::ServerName::try_from(host.to_string()).map_err(io::Error::other)?;
     let mut tls = rustls::ClientConnection::new(Arc::new(config), nome).map_err(io::Error::other)?;
     // la stretta di mano si fa qui: un certificato sbagliato si dice subito e non si riprova
-    let inizio = Instant::now();
     while tls.is_handshaking() {
         match tls.complete_io(&mut tcp) {
             Ok(_) => {}
-            Err(e) if aspetta_ancora(&e) && inizio.elapsed() < Duration::from_secs(30) => {}
+            Err(e) if aspetta_ancora(&e) => {} // la scadenza la guarda il filo
             Err(e) => return Err(e),
         }
     }
+    tcp.scadenza = None;
     Ok(Box::new(rustls::StreamOwned::new(tls, tcp)))
 }
 
@@ -197,19 +232,25 @@ impl<'a> Imap<'a> {
         } else if crate::ambiente::senza_rete() {
             return Err(Errore::valore(tf("Rete spenta: {0} non raggiungibile.", &[&host])).into());
         } else {
-            collega_vero(host, porta)
+            collega_vero(host, porta, ferma)
         }
         .map_err(|e| {
-            if e.get_ref().is_some_and(|d| d.is::<rustls::Error>()) {
+            if ferma.richiesto() {
+                Errore::Annullato.into()
+            } else if e.get_ref().is_some_and(|d| d.is::<rustls::Error>()) {
                 Guasto::Altro(Errore::valore(tf("{0} non ha una connessione cifrata valida (certificato o protocollo): non mando la password.", &[&host])))
             } else {
                 Guasto::Rete
             }
         })?;
-        let mut i = Imap { filo, ferma, dentro: Vec::new(), da: 0, numero: 0, capacita: Vec::new() };
+        let mut i = Imap { filo, ferma, dentro: Vec::new(), da: 0, numero: 0, capacita: Vec::new(), tetto: RISPOSTA_MASSIMA, segreti: Vec::new() };
         let saluto = i.risposta()?;
         let Some(Pezzo::Scritto(riga)) = saluto.first() else { return Err(Guasto::Rete) };
-        if !riga.to_ascii_uppercase().starts_with(b"* OK") {
+        let grande = riga.to_ascii_uppercase();
+        if grande.starts_with(b"* BYE") {
+            return Err(Guasto::Rete); // occupato, o conta ancora la connessione caduta: si riprova
+        }
+        if !grande.starts_with(b"* OK") {
             return Err(Errore::valore(tf("{0} non risponde come un server IMAP.", &[&host])).into());
         }
         Ok(i)
@@ -233,6 +274,7 @@ impl<'a> Imap<'a> {
                     return Ok(());
                 }
                 Err(e) if aspetta_ancora(&e) && inizio.elapsed() < SILENZIO => {}
+                Err(_) if self.ferma.richiesto() => return Err(Errore::Annullato.into()),
                 Err(_) => return Err(Guasto::Rete),
             }
         }
@@ -281,8 +323,10 @@ impl<'a> Imap<'a> {
     /// Una risposta intera, coi suoi blocchi.
     fn risposta(&mut self) -> Fatto<Vec<Pezzo>> {
         let mut pezzi = Vec::new();
+        let mut resta = self.tetto;
         loop {
             let mut riga = self.riga()?;
+            resta = resta.checked_sub(riga.len() as u64).ok_or_else(risposta_strana)?;
             if pezzi.is_empty() && e_stato(&riga) {
                 return Ok(vec![Pezzo::Scritto(riga)]);
             }
@@ -290,6 +334,7 @@ impl<'a> Imap<'a> {
                 Some((n, taglia)) if pezzi.len() < 64 => {
                     riga.truncate(taglia);
                     pezzi.push(Pezzo::Scritto(riga));
+                    resta = resta.checked_sub(n).ok_or_else(risposta_strana)?;
                     let b = self.blocco(n)?;
                     pezzi.push(Pezzo::Blocco(b));
                 }
@@ -346,7 +391,7 @@ impl<'a> Imap<'a> {
                     }
                     ogni(&[], resto)?;
                 } else {
-                    let v = valori(&pezzi)?;
+                    let v = valori(pezzi)?;
                     ogni(v.get(1..).unwrap_or_default(), &[])?;
                 }
                 continue;
@@ -358,10 +403,42 @@ impl<'a> Imap<'a> {
                 self.prendi_capacita(resto);
                 Ok(())
             } else {
-                Err(pulito(resto.splitn(2, |&b| b == b' ').nth(1).unwrap_or_default(), 200))
+                // prima si tolgono i segreti, poi si taglia: meta' password e' ancora un segreto
+                Err(pulito(&self.senza_segreti(resto.splitn(2, |&b| b == b' ').nth(1).unwrap_or_default()), 200))
             };
             return Ok(esito);
         }
+    }
+
+    /// Le parole del server senza la password, comunque la ripeta: intera, in base64, a pezzi.
+    fn senza_segreti(&self, testo: &[u8]) -> Vec<u8> {
+        let mut fuori = testo.to_vec();
+        for s in self.segreti.iter().filter(|s| !s.is_empty()) {
+            let mut pulita = Vec::with_capacity(fuori.len());
+            let mut i = 0;
+            while i < fuori.len() {
+                if fuori[i..].starts_with(s) {
+                    pulita.extend_from_slice("…".as_bytes());
+                    i += s.len();
+                } else {
+                    pulita.push(fuori[i]);
+                    i += 1;
+                }
+            }
+            fuori = pulita;
+        }
+        let separa = |b: &u8| b" \t\"'<>()[]{},;".contains(b);
+        let pezzo = |p: &[u8]| p.len() >= 4 && self.segreti.iter().any(|s| s.windows(p.len()).any(|w| w == p));
+        let mut esito = Vec::with_capacity(fuori.len());
+        for parola in fuori.split_inclusive(separa) {
+            let (p, coda) = match parola.split_last() {
+                Some((u, p)) if separa(u) => (p, &parola[p.len()..]),
+                _ => (parola, &[][..]),
+            };
+            esito.extend_from_slice(if pezzo(p) { "…".as_bytes() } else { p });
+            esito.extend_from_slice(coda);
+        }
+        esito
     }
 
     fn prendi_capacita(&mut self, riga: &[u8]) {
@@ -395,20 +472,23 @@ impl<'a> Imap<'a> {
             return Err(Errore::valore(t("Nome utente o password con caratteri non ammessi.")).into());
         }
         self.chiedi_capacita()?;
+        let chiaro = Zeroizing::new(format!("\0{utente}\0{password}"));
+        let b64 = Zeroizing::new(base64(chiaro.as_bytes()));
+        let protetta = Zeroizing::new(fra_virgolette(password.as_bytes()));
+        self.segreti = [b64.as_bytes(), &protetta[1..protetta.len() - 1], password.as_bytes(), password.trim().as_bytes()]
+            .iter()
+            .map(|s| Zeroizing::new(s.to_vec()))
+            .collect();
         let esito = if self.sa("AUTH=PLAIN") {
-            let chiaro = Zeroizing::new(format!("\0{utente}\0{password}"));
-            let b64 = Zeroizing::new(base64(chiaro.as_bytes()));
             self.comando(b"AUTHENTICATE PLAIN", Some(b64.as_bytes()), &mut |_, _| Ok(()))?
         } else {
             let mut riga = Zeroizing::new(b"LOGIN ".to_vec());
             riga.extend(fra_virgolette(utente.as_bytes()));
             riga.push(b' ');
-            riga.extend(fra_virgolette(password.as_bytes()));
+            riga.extend_from_slice(&protetta);
             self.comando(&riga, None, &mut |_, _| Ok(()))?
         };
         if let Err(testo) = esito {
-            // un server che ripete quello che ha ricevuto non deve far uscire la password
-            let testo = if password.is_empty() { testo } else { testo.replace(password, "…") };
             return Ok(Err(testo));
         }
         self.chiedi_capacita()?; // dopo l'accesso cambiano (Gmail mostra le sue estensioni)
@@ -469,10 +549,11 @@ impl<'a> Imap<'a> {
         Ok(r.map(|()| a))
     }
 
-    /// I messaggi della cartella aperta: numero, misura, arrivo.
-    pub fn elenco(&mut self, quanti: u64) -> Fatto<Result<Vec<Voce>, String>> {
+    /// I messaggi della cartella aperta: numero, misura, arrivo. Il secondo valore e' falso se il
+    /// server non li ha dati tutti: un messaggio illeggibile fa dire di no a tutto l'elenco.
+    pub fn elenco(&mut self, quanti: u64) -> Fatto<Result<(Vec<Voce>, bool), String>> {
         if quanti == 0 {
-            return Ok(Ok(Vec::new()));
+            return Ok(Ok((Vec::new(), true)));
         }
         let mut fuori: Vec<Voce> = Vec::new();
         let testo: &[u8] =
@@ -493,16 +574,34 @@ impl<'a> Imap<'a> {
             }
             Ok(())
         })?;
+        let mut intero = true;
+        if let Err(testo) = r {
+            // la ricerca non apre i messaggi: da' i numeri di quelli rimasti fuori
+            let mut altri: Vec<u32> = Vec::new();
+            let r = self.comando(b"UID SEARCH ALL", None, &mut |v, _| {
+                if v.first().is_some_and(|p| p.e("SEARCH")) {
+                    altri.extend(v[1..].iter().filter_map(Valore::numero).filter_map(|n| u32::try_from(n).ok()).filter(|&n| n > 0).take(5_000_000));
+                }
+                Ok(())
+            })?;
+            if r.is_err() && fuori.is_empty() {
+                return Ok(Err(testo));
+            }
+            intero = r.is_ok();
+            let visti: std::collections::HashSet<u32> = fuori.iter().map(|v| v.uid).collect();
+            fuori.extend(altri.into_iter().filter(|u| !visti.contains(u)).map(|uid| Voce { uid, ..Default::default() }));
+        }
         fuori.sort_by_key(|v| v.uid);
         fuori.dedup_by_key(|v| v.uid);
-        Ok(r.map(|()| fuori))
+        Ok(Ok((fuori, intero)))
     }
 
     /// Legge i messaggi interi, uno alla volta, senza segnarli come letti.
     pub fn messaggi(&mut self, uid: &[u32], uno: &mut dyn FnMut(u32, &[u8]) -> Fatto<()>) -> Fatto<Result<(), String>> {
         let elenco: Vec<String> = uid.iter().map(u32::to_string).collect();
         let testo = format!("UID FETCH {} (UID BODY.PEEK[])", elenco.join(","));
-        self.comando(testo.as_bytes(), None, &mut |v, _| {
+        self.tetto = MESSAGGIO_MASSIMO + RISPOSTA_MASSIMA;
+        let r = self.comando(testo.as_bytes(), None, &mut |v, _| {
             let c = campi(v);
             let u = c.iter().find(|(n, _)| n == "UID").and_then(|(_, x)| x.numero()).and_then(|n| u32::try_from(n).ok());
             let corpo = c.iter().find(|(n, _)| n == "BODY[]").map(|(_, x)| *x);
@@ -512,7 +611,9 @@ impl<'a> Imap<'a> {
                 uno(u, b)?;
             }
             Ok(())
-        })
+        });
+        self.tetto = RISPOSTA_MASSIMA;
+        r
     }
 
     /// Saluta e chiude; un errore qui non conta.
@@ -549,7 +650,7 @@ fn lunghezza_blocco(riga: &[u8]) -> Option<(u64, usize)> {
 
 /// I valori di una risposta, coi blocchi al loro posto. Le liste stanno in una pila nostra: un
 /// server cattivo con mille parentesi non esaurisce quella del programma.
-fn valori(pezzi: &[Pezzo]) -> Fatto<Vec<Valore>> {
+fn valori(pezzi: Vec<Pezzo>) -> Fatto<Vec<Valore>> {
     let mut pila: Vec<Vec<Valore>> = vec![Vec::new()];
     fn metti(pila: &mut [Vec<Valore>], v: Valore) {
         if let Some(cima) = pila.last_mut() {
@@ -559,7 +660,7 @@ fn valori(pezzi: &[Pezzo]) -> Fatto<Vec<Valore>> {
     for pezzo in pezzi {
         let riga = match pezzo {
             Pezzo::Blocco(b) => {
-                metti(&mut pila, Valore::Testo(b.clone()));
+                metti(&mut pila, Valore::Testo(b)); // si sposta, non si copia: puo' essere grande
                 continue;
             }
             Pezzo::Scritto(r) => r,

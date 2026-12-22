@@ -289,6 +289,8 @@ pub fn metti_account(nuovo: Account) -> Esito<()> {
         match i.account.iter_mut().find(|a| a.id == nuovo.id) {
             Some(a) => {
                 a.nome = nuovo.nome;
+                a.utente = nuovo.utente;
+                a.indirizzo = nuovo.indirizzo; // la posta: stesso server, porta nuova
                 a.errore.clear();
             }
             None => i.account.push(nuovo),
