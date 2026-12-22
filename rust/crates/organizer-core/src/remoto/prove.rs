@@ -916,6 +916,7 @@ fn chi_tace_dopo_la_stretta_di_mano_perde_il_posto() {
 }
 
 #[test]
+#[cfg_attr(target_os = "linux", ignore = "nomi da 333 byte: Linux si ferma a 255")]
 fn un_elenco_troppo_grande_si_manda_a_pagine_piu_corte() {
     let p = Prova::nuova();
     let (_s, mut c, cond) = con_telefono(&p);

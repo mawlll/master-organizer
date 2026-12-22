@@ -14,6 +14,7 @@ use std::fmt::Write as _;
 use encoding_rs::{Encoding, ISO_2022_JP, UTF_8, WINDOWS_1252};
 use mail_parser::decoders::html::html_to_text;
 use mail_parser::{AddressList, DecodeProblems, MessageParser, MessagePart, MessageRef, PartKind};
+use unicode_normalization::UnicodeNormalization;
 
 use super::imap::{base64, invisibile};
 use super::peso;
@@ -85,11 +86,17 @@ pub fn tagliato(s: &str, caratteri: usize, byte: usize) -> &str {
     &s[..s.floor_char_boundary(fine.min(byte))]
 }
 
-/// `nome`, o `nome (2)` se c'e' gia' (senza guardare le maiuscole).
+/// Il nome come lo confronta il disco: senza maiuscole e, per il Mac, con gli accenti in una forma
+/// sola («e'» in un carattere o in due e' lo stesso file).
+pub fn uguale(nome: &str) -> String {
+    nome.nfc().collect::<String>().to_lowercase()
+}
+
+/// `nome`, o `nome (2)` se c'e' gia' (senza guardare le maiuscole ne' come sono scritti gli accenti).
 fn unico(nome: String, usati: &mut HashSet<String>) -> String {
     let mut n = nome.clone();
     let mut i = 2;
-    while !usati.insert(n.to_lowercase()) {
+    while !usati.insert(uguale(&n)) {
         n = match nome.rsplit_once('.') {
             Some((b, e)) if !b.is_empty() => format!("{b} ({i}).{e}"),
             _ => format!("{nome} ({i})"),

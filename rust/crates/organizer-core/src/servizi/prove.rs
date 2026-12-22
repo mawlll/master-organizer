@@ -735,7 +735,7 @@ fn deezer_profilo_pubblico_senza_login() {
     assert_eq!(brani[1][1], "'=Artista", "niente formule nel CSV");
     let artisti = righe(&cartella.join("deezer_artisti.csv"));
     assert_eq!(artisti[1][2], "", "solo indirizzi di deezer.com");
-    assert_eq!(righe(&cartella.join("playlist/Mia.csv")).len(), 3);
+    assert_eq!(righe(&cartella.join("playlist/mia.csv")).len(), 3);
     assert!(super::scollega(&a.id).unwrap());
 }
 
@@ -862,7 +862,7 @@ fn ytmusic_coi_cookie_del_browser() {
     assert_eq!(righe(&cartella.join("ytmusic_album.csv"))[1][2], "MPREb_abc");
     let playlist = righe(&cartella.join("ytmusic_playlist.csv"));
     assert_eq!((playlist.len(), playlist[1][1].as_str(), playlist[1][4].as_str()), (2, "2", "PL1"));
-    assert_eq!(righe(&cartella.join("playlist/Mia.csv")).len(), 3);
+    assert_eq!(righe(&cartella.join("playlist/mia.csv")).len(), 3);
     for f in std::fs::read_dir(&cartella).unwrap().flatten() {
         if f.path().is_file() {
             assert!(!String::from_utf8_lossy(&std::fs::read(f.path()).unwrap()).contains("abc123"));
@@ -972,7 +972,7 @@ fn tidal_senza_app_con_il_codice() {
     assert_eq!(brani[1], ["Brano 0", "'=Uno, Due", "Disco", "200", "2024-05-01", "IT1234567890", "https://tidal.com/browse/track/0", "0"]);
     assert_eq!(brani.len(), 102);
     assert_eq!(righe(&cartella.join("tidalapp_album.csv"))[1][3], "2020-03-04");
-    assert_eq!(righe(&cartella.join("playlist/Mia.csv")).len(), 2, "il video non e' un brano");
+    assert_eq!(righe(&cartella.join("playlist/mia.csv")).len(), 2, "il video non e' un brano");
     let pl = righe(&cartella.join("tidalapp_playlist.csv"));
     assert_eq!((pl.len(), pl[1][2].as_str()), (2, "true"), "la stessa playlist una volta sola, la strana saltata");
     *revocato.lock().unwrap() = true;

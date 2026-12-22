@@ -37,7 +37,7 @@ mod peso;
 
 use accesso::Accesso;
 use imap::{Cartella, Guasto, Imap, Voce, pulito};
-use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto, tagliato};
+use messaggio::{collegamento, data_leggibile, nome_corto, pagina, protetto, tagliato, uguale};
 
 /// Una cartella letta: validita' dei numeri, messaggi, vero se l'elenco e' completo.
 type Elenco = (u64, Vec<Voce>, bool);
@@ -392,7 +392,7 @@ impl<'a> Copia<'a> {
             }
             let Some(p) = dentro(&r.dove) else { continue };
             if let Some((su, _)) = r.dove.rsplit_once('/') {
-                c.prese.insert(su.to_lowercase());
+                c.prese.insert(uguale(su));
                 c.cartelle.entry(r.c.clone()).or_insert_with(|| su.to_string());
             }
             // tolto a mano, messo in quarantena, vuoto dopo un salto di corrente: si riprende
@@ -465,7 +465,7 @@ impl<'a> Copia<'a> {
         let nostro = |s: &str| s.rsplit('/').next() == Some(INDICE) || s.split('/').next() == Some(DATI);
         let mut dove = base.clone();
         let mut n = 2;
-        while nostro(&dove.to_lowercase()) || !self.prese.insert(dove.to_lowercase()) {
+        while nostro(&dove.to_lowercase()) || !self.prese.insert(uguale(&dove)) {
             dove = format!("{base} ({n})");
             n += 1;
         }
@@ -714,12 +714,14 @@ impl<'a> Copia<'a> {
                     let mut fatto = None;
                     for nome in [nome, semplice] {
                         let f = d.join(&nome);
-                        match fs::write(&f, &dati) {
+                        match scrivi_nuovo(&f, &dati) {
                             Ok(()) => {
                                 crate::sicuro::segna_da_fuori(&f);
                                 fatto = Some(nome);
                                 break;
                             }
+                            // c'e' gia': e' un altro allegato, non si tocca
+                            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
                             Err(e) => {
                                 let _ = fs::remove_file(&f);
                                 let e = Errore::from(e);
@@ -841,6 +843,11 @@ fn scrivi_sicuro(f: &Path, dati: &[u8]) -> Esito<()> {
     h.write_all(dati)?;
     h.sync_all()?;
     Ok(())
+}
+
+/// Scrive un file che non c'e' ancora: mai sopra un altro, comunque il disco confronti i nomi.
+fn scrivi_nuovo(f: &Path, dati: &[u8]) -> std::io::Result<()> {
+    fs::File::create_new(f)?.write_all(dati)
 }
 
 /// Un percorso relativo letto dal registro: solo se resta dentro la copia.

@@ -556,6 +556,41 @@ fn nomi_lunghi_e_porta_nuova() {
     assert_eq!(account_di(&a.id, Servizio::Posta).unwrap().indirizzo, "imap.esempio.it:9993");
 }
 
+/// Per il disco del Mac «è» in un carattere e «e» piu' accento sono lo stesso nome: niente allegati
+/// uno sopra l'altro, niente cartelle mischiate.
+#[test]
+fn accenti_scritti_in_due_modi_restano_due_file() {
+    let p = Prova::nuova();
+    let mut m = String::from("From: a@b.it\r\nSubject: accenti\r\nContent-Type: multipart/mixed; boundary=X\r\n\r\n");
+    for (nome, dentro) in [("perch\u{e9}.txt", "uno"), ("perche\u{301}.txt", "due"), ("PERCHE\u{301}.txt", "tre")] {
+        m += &format!("--X\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment; filename=\"{nome}\"\r\n\r\n{dentro}\r\n");
+    }
+    m += "--X--\r\n";
+    casella(&p, vec![cassetta("Perch&AOk-", vec![(1, 0, m.into_bytes())]), cassetta("Perche&AwE-", vec![(1, 0, semplice("altra", "x"))])]);
+    let (a, dove) = collegata(&p);
+    let e = copia_di(&a);
+    assert_eq!((e.nuovi, e.allegati, e.mancanti, e.errori), (2, 3, 0, 0), "{e:?}");
+    let cartelle: Vec<PathBuf> = fs::read_dir(&dove).unwrap().flatten().map(|v| v.path()).filter(|v| v.file_name().unwrap().to_string_lossy().starts_with("Perch")).collect();
+    assert_eq!(cartelle.len(), 2, "{cartelle:?}");
+    let mut letti = Vec::new();
+    for c in &cartelle {
+        assert_eq!(dentro_a(c).len(), 1, "{c:?}");
+        if let Ok(v) = fs::read_dir(c.join(&dentro_a(c)[0]).join("allegati")) {
+            letti.extend(v.flatten().map(|v| fs::read_to_string(v.path()).unwrap()));
+        }
+    }
+    letti.sort();
+    assert_eq!(letti, ["due", "tre", "uno"]);
+    // una seconda copia riconosce le stesse cartelle
+    assert_eq!(copia_di(&a).nuovi, 0);
+    assert_eq!(uguale("perch\u{e9}"), uguale("PERCHE\u{301}"));
+    // e comunque un file che c'e' gia' non si copre mai
+    let f = p.t.join("gia");
+    scrivi_nuovo(&f, b"primo").unwrap();
+    assert_eq!(scrivi_nuovo(&f, b"secondo").unwrap_err().kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(fs::read(&f).unwrap(), b"primo");
+}
+
 #[test]
 fn posta_certificata_e_inoltri_si_leggono() {
     let _p = Prova::nuova();
