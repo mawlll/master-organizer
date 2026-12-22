@@ -116,6 +116,18 @@ pub fn invia(testo: &str) -> Result<String, String> {
     }
 }
 
+/// Allega la schermata a una segnalazione appena mandata.
+pub fn invia_foto(numero: &str, png: Vec<u8>) -> Result<(), String> {
+    let r = Richiesta::post(&format!("{INDIRIZZO}/foto?numero={numero}"), png)
+        .intestazione("Content-Type", "image/png")
+        .intestazione("User-Agent", &format!("MasterOrganizer/{}", crate::VERSIONE))
+        .tempo(Duration::from_secs(60))
+        .tetto(10_000)
+        .rimandi(Rimandi::Nessuno);
+    let c = rete::scarica_completa(&r).map_err(|e| e.to_string())?;
+    if c.codice == 200 { Ok(()) } else { Err(tf("il sito ha risposto in modo strano ({0})", &[&c.codice])) }
+}
+
 #[cfg(test)]
 mod prove {
     use std::sync::Arc;

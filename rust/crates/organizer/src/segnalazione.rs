@@ -14,6 +14,7 @@ use organizer_core::{VERSIONE, ambiente, archivi, ffmpeg, lingua, pacchetti_linu
 use crate::diario;
 use crate::pulsanti::{Pulsante, Stile};
 use crate::scheda::Finestra;
+use crate::schermata::Schermata;
 use crate::tema::{self, Tema};
 
 /// Dove si aprono le segnalazioni.
@@ -78,6 +79,12 @@ pub struct Modulo {
     prepara: Option<Receiver<[String; 2]>>,
     invio: Option<Receiver<Result<String, String>>>,
     pub esito: Option<Result<String, String>>,
+    /// allegare la schermata della finestra; parte spento
+    pub allega: bool,
+    pub foto: Option<Schermata>,
+    /// la si sta prendendo: il modulo per quel momento non si disegna, se no coprirebbe tutto
+    cattura: Option<Receiver<egui::ColorImage>>,
+    attesa: u8,
 }
 
 /// Il risultato di un filo, se e' arrivato; `Err` se il filo si e' rotto.
@@ -112,7 +119,7 @@ impl Modulo {
             ctx.request_repaint();
         });
         let vuoti = || [String::new(), String::new()];
-        Modulo { descrizione: String::new(), contatto: String::new(), rapporti: vuoti(), pronti: vuoti(), percorsi: false, prepara: Some(ricevi), invio: None, esito: None }
+        Modulo { descrizione: String::new(), contatto: String::new(), rapporti: vuoti(), pronti: vuoti(), percorsi: false, prepara: Some(ricevi), invio: None, esito: None, allega: false, foto: None, cattura: None, attesa: 0 }
     }
 
     /// Tutto quello che parte.
@@ -143,6 +150,22 @@ impl Modulo {
             }
             self.esito = Some(esito);
         }
+        if let Some(r) = self.cattura.as_ref() {
+            if let Ok(im) = r.try_recv() {
+                self.foto = Some(Schermata::nuova(&im));
+                self.cattura = None;
+            } else {
+                // due passaggi senza il modulo prima di scattare; se non arriva si lascia perdere
+                self.attesa = self.attesa.saturating_add(1);
+                if self.attesa == 2 {
+                    self.scatta(ctx);
+                } else if self.attesa > 120 {
+                    (self.cattura, self.allega) = (None, false);
+                }
+                ctx.request_repaint();
+                return false;
+            }
+        }
         let p = f.palette();
         let mut chiudi = false;
         let modale = egui::Modal::new(egui::Id::unique("organizer.segnala")).show(ctx, |ui| {
@@ -156,7 +179,8 @@ impl Modulo {
                 return;
             }
             let libero = self.invio.is_none();
-            ui.add_enabled_ui(libero, |ui| {
+            let alta = (ui.ctx().content_rect().height() - 260.0).max(200.0);
+            egui::ScrollArea::vertical().id_salt("segnala_modulo").max_height(alta).show(ui, |ui| ui.add_enabled_ui(libero, |ui| {
                 let detto = ui.label(RichText::new(t("Che cosa è successo? Scrivi cosa stavi facendo e cosa ti aspettavi.")).color(p.testo));
                 ui.add(TextEdit::multiline(&mut self.descrizione).desired_rows(4).desired_width(f32::INFINITY).char_limit(4000)).labelled_by(detto.id);
                 ui.add_space(4.0);
@@ -172,7 +196,19 @@ impl Modulo {
                         ui.add(TextEdit::multiline(&mut self.rapporti[usize::from(self.percorsi)]).code_editor().char_limit(45_000).desired_rows(6).desired_width(f32::INFINITY)).labelled_by(detto.id);
                     });
                 }
-            });
+                if ui.checkbox(&mut self.allega, t("Allega una schermata della finestra")).changed() {
+                    self.chiedi_foto();
+                }
+                if self.allega
+                    && let Some(foto) = self.foto.as_mut()
+                {
+                    ui.label(RichText::new(t("Trascina sulla schermata per coprire di nero quello che non vuoi mandare.")).color(p.tenue));
+                    foto.disegna(ui, &t("Allega una schermata della finestra"));
+                    if ui.button(t("Scopri tutto")).clicked() {
+                        foto.ricomincia();
+                    }
+                }
+            }));
             ui.add_space(6.0);
             let spiega = t("Parte solo quello che leggi qui, verso il sito di Master Organizer: lo vede solo chi sviluppa il programma e si cancella dopo 180 giorni. Nome utente, indirizzi e codici segreti sono già tolti dal rapporto. Non scrivere password.");
             ui.label(RichText::new(spiega).color(p.muto));
@@ -202,13 +238,45 @@ impl Modulo {
         chiudi || (modale.should_close() && !scritto)
     }
 
+    /// La spunta: la prima volta si prende la schermata, togliendola si butta.
+    fn chiedi_foto(&mut self) {
+        if !self.allega {
+            self.foto = None;
+        } else if self.foto.is_none() {
+            let (_, ricevi) = mpsc::channel();
+            (self.cattura, self.attesa) = (Some(ricevi), 0);
+        }
+    }
+
+    fn scatta(&mut self, ctx: &egui::Context) {
+        let (manda, ricevi) = mpsc::channel();
+        self.cattura = Some(ricevi);
+        let sveglia = ctx.clone();
+        let richiesta = egui::ScreenshotCallback::new(move |immagine| {
+            let [w, h] = immagine.resolution();
+            let pixel = immagine.pixels().to_vec();
+            if let Some((w, h)) = usize::try_from(w).ok().zip(usize::try_from(h).ok()).filter(|(w, h)| w * h == pixel.len()) {
+                let _ = manda.send(egui::ColorImage::new([w, h], pixel));
+            }
+            sveglia.request_repaint();
+        });
+        ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(richiesta));
+    }
+
     fn invia(&mut self, ctx: &egui::Context) {
         let (manda, ricevi) = mpsc::channel();
         let (testo, ctx) = (self.testo(), ctx.clone());
+        let foto = self.foto.as_ref().filter(|_| self.allega).and_then(Schermata::png);
         self.esito = None;
         self.invio = Some(ricevi);
         std::thread::spawn(move || {
-            let _ = manda.send(segnala::invia(&testo));
+            let esito = segnala::invia(&testo).inspect(|numero| {
+                // il testo e' arrivato: se la schermata non passa, la segnalazione resta valida
+                if let Some(png) = foto {
+                    let _ = segnala::invia_foto(numero, png);
+                }
+            });
+            let _ = manda.send(esito);
             ctx.request_repaint();
         });
     }

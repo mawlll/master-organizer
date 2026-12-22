@@ -38,6 +38,10 @@ services:
     build: ./segnalazioni
     image: organizer_segnala:1
     container_name: organizer_segnala
+    # facoltativo: TELEGRAM_TOKEN e TELEGRAM_CHAT per l'avviso di una segnalazione nuova
+    env_file:
+      - path: ./segnalazioni.env
+        required: false
     read_only: true
     volumes:
       - segnalazioni:/var/segnalazioni
