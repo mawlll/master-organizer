@@ -175,6 +175,8 @@ pub struct App {
     nascosta: bool,
     /// «Esci» dall'icona: la chiusura non si trattiene piu'.
     esci_davvero: bool,
+    /// Chiusura non chiesta da chi usa il PC («alla fine del lavoro»): niente domanda.
+    senza_chiedere: bool,
     /// All'avvio col computer eframe mostra la finestra dopo il primo disegno: la si nasconde
     /// ancora per qualche passaggio.
     da_nascondere: u8,
@@ -254,6 +256,7 @@ impl App {
             nata: std::time::Instant::now(),
             nascosta: false,
             esci_davvero: false,
+            senza_chiedere: false,
             da_nascondere: 0,
         };
         // gli ultimi valori ricordati, PRIMA della cartella aperta (che vince su quella ricordata)
@@ -342,6 +345,21 @@ impl App {
         if !vassoio::disponibile() {
             return;
         }
+        match self.finestra.prendi_risposta_chiusura() {
+            Some(0) => {
+                if self.vassoio.is_none() {
+                    self.vassoio = Vassoio::nuovo(ctx);
+                }
+                if self.vassoio.is_some() {
+                    self.nascondi_finestra(ctx);
+                }
+            }
+            Some(_) => {
+                self.esci_davvero = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            None => {}
+        }
         let comandi = self.vassoio.as_ref().map(Vassoio::comandi).unwrap_or_default();
         for c in comandi {
             match c {
@@ -358,21 +376,37 @@ impl App {
         // solo nel passaggio: riaperta dall'icona, per un momento risulta ancora ridotta
         let appena_ridotta = minimizzata && !self.era_ridotta;
         self.era_ridotta = minimizzata;
-        if chiusura && automazione && !self.esci_davvero && (self.vassoio.is_some() || voluto) {
-            // la finestra si chiude ma il lavoro continua: va nell'area di notifica
-            if self.vassoio.is_none() {
-                self.vassoio = Vassoio::nuovo(ctx);
-            }
-            if self.vassoio.is_some() {
-                ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
-                self.nascondi_finestra(ctx);
-            }
+        let scelta = if impostazioni_vere() { impostazioni::generale_testo("chiusura") } else { "chiudi".into() };
+        // vale per questa richiesta soltanto
+        let da_sola = chiusura && std::mem::take(&mut self.senza_chiedere);
+        // con «chiedi» resta com'era: un'automazione accesa e l'icona voluta non fanno domande
+        let nell_icona = chiusura
+            && !self.esci_davvero
+            && !self.finestra.chiusura_confermata()
+            && ((scelta == "vassoio" && !da_sola) || (scelta != "chiudi" && automazione && (self.vassoio.is_some() || voluto)));
+        if nell_icona && self.vassoio.is_none() {
+            self.vassoio = Vassoio::nuovo(ctx);
+        }
+        if nell_icona && self.vassoio.is_some() {
+            // la finestra si chiude ma il programma continua: va nell'area di notifica
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.nascondi_finestra(ctx);
         } else if chiusura && !self.finestra.chiusura_confermata() && self.finestra.occupato() {
             // chiudere adesso lascerebbe il lavoro a meta' (file spostati senza registro)
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.esci_davvero = false;
             self.mostra_finestra(ctx);
             self.finestra.chiedi_di_chiudere(self.corrente);
+        } else if chiusura
+            && scelta == "chiedi"
+            && vassoio::nascondibile()
+            && !self.esci_davvero
+            && !da_sola
+            && !self.finestra.chiusura_confermata()
+        {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.mostra_finestra(ctx);
+            self.finestra.chiedi_cosa_chiudere(self.corrente);
         } else if appena_ridotta && voluto && !self.nascosta {
             if self.vassoio.is_none() {
                 self.vassoio = Vassoio::nuovo(ctx);
@@ -915,7 +949,10 @@ impl App {
         match azione {
             AllaFine::Suona => organizer_core::suono::fine_lavoro(),
             // come la X: con un'automazione accesa va nell'area di notifica e continua
-            AllaFine::Chiudi => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
+            AllaFine::Chiudi => {
+                self.senza_chiedere = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
             AllaFine::Computer(a) => {
                 if let Err(e) = energia::esegui(a) {
                     self.finestra.stato(tf("Non riesco a spegnere o sospendere il computer: {0}", &[&e]));
@@ -1277,6 +1314,7 @@ impl App {
         let Some(d) = self.finestra.dialogo() else { return };
         let (tipo, titolo, testo, irreversibile, segreto) = (d.tipo, d.titolo.clone(), d.testo.clone(), d.irreversibile, d.segreto);
         let scelte = d.scelte.clone();
+        let annulla_con = d.annulla.clone();
         let p = self.finestra.palette();
         let mut risposta = None;
         let mut scelta = None;
@@ -1312,7 +1350,7 @@ impl App {
                         risposta = Some(false);
                     }
                 } else if tipo == TipoDialogo::Scelta {
-                    let annulla = ui.add(Pulsante::new(t("Annulla e chiudi"), p));
+                    let annulla = ui.add(Pulsante::new(annulla_con.clone().unwrap_or_else(|| t("Annulla e chiudi")), p));
                     if !ui.memory(|m| m.focused().is_some()) {
                         annulla.request_focus(); // Invio non fa niente per sbaglio
                     }

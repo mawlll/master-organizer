@@ -811,3 +811,29 @@ fn alla_fine_suono_e_chiudi() {
     banco::ok(&mut h);
     assert_eq!(lavoro(&mut h, AllaFine::Chiudi, true, false), None, "con un errore resta aperto");
 }
+
+/// La X della finestra chiede se chiudere o restare come icona; con la scelta fissa «chiudi» no.
+#[test]
+fn la_x_chiede_se_chiudere_o_restare_come_icona() {
+    use crate::banco;
+    let _p = Prova::nuova();
+    if !crate::vassoio::disponibile() {
+        return;
+    }
+    crate::vassoio::imposta_nascondibile(true);
+    let mut h = banco::apri("Impostazioni");
+    let x = |h: &mut banco::Finestra| {
+        let radice = egui::ViewportId::ROOT;
+        h.input_mut().viewports.entry(radice).or_default().events.push(egui::ViewportEvent::Close);
+        h.step();
+        h.input_mut().viewports.entry(radice).or_default().events.clear();
+        h.run_ok();
+    };
+    x(&mut h);
+    assert!(banco::messaggio(&mut h).is_some_and(|m| m.starts_with("Vuoi chiudere")));
+    banco::premi(&mut h, "Lascia aperto");
+    assert_eq!(banco::messaggio(&mut h), None);
+    organizer_core::impostazioni::metti_generale("chiusura", "chiudi".into()).unwrap();
+    x(&mut h);
+    assert_eq!(banco::messaggio(&mut h), None);
+}

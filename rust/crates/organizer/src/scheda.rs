@@ -191,6 +191,8 @@ pub struct Dialogo {
     /// I pulsanti dei dialoghi `Scelta`, e cosa fare con quello premuto.
     pub scelte: Vec<String>,
     si_scelta: Option<RichiamoScelta>,
+    /// Il pulsante che non fa niente, se non e' il solito «Annulla e chiudi».
+    pub annulla: Option<String>,
     /// Dialogo `Testo` per una password o un segreto: il campo mostra pallini.
     pub segreto: bool,
 }
@@ -285,6 +287,7 @@ pub struct Finestra {
     dialoghi: VecDeque<Dialogo>,
     /// Si e' risposto «si'» alla domanda di chiusura a lavoro in corso.
     chiudi_appena_libero: bool,
+    risposta_chiusura: Option<usize>,
     pendenti: Vec<(usize, Richiamo)>,
     firme_al_via: Option<(u64, Vec<Firma>)>,
     chiedi_firme: Option<u64>,
@@ -330,6 +333,7 @@ impl Finestra {
             barra: Barra::Ferma,
             dialoghi: VecDeque::new(),
             chiudi_appena_libero: false,
+            risposta_chiusura: None,
             pendenti: Vec::new(),
             firme_al_via: None,
             chiedi_firme: None,
@@ -418,6 +422,24 @@ impl Finestra {
             f.chiudi_appena_libero = true;
             f.ferma();
         });
+    }
+
+    /// La X della finestra quando non c'e' una scelta fissa: icona (0), chiudi (1) o resta aperto.
+    pub fn chiedi_cosa_chiudere(&mut self, scheda: usize) {
+        let testo = t("Vuoi chiudere il programma o lasciarlo acceso come icona accanto all'orologio? La scelta fissa si mette in Impostazioni.");
+        if self.dialoghi.iter().any(|d| d.testo == testo) {
+            return;
+        }
+        self.metti_per(scheda, TipoDialogo::Scelta, "Master Organizer", testo, None);
+        if let Some(d) = self.dialoghi.back_mut() {
+            d.scelte = vec![t("Resta come icona"), t("Chiudi il programma")];
+            d.annulla = Some(t("Lascia aperto"));
+            d.si_scelta = Some(Box::new(|_: &mut dyn Scheda, i, f: &mut Finestra| f.risposta_chiusura = Some(i)));
+        }
+    }
+
+    pub(crate) fn prendi_risposta_chiusura(&mut self) -> Option<usize> {
+        self.risposta_chiusura.take()
     }
 
     pub fn chiusura_confermata(&self) -> bool {
@@ -661,6 +683,7 @@ impl Finestra {
             si_testo: None,
             scelte: Vec::new(),
             si_scelta: None,
+            annulla: None,
             segreto: false,
         });
         self.ctx.request_repaint();
@@ -705,6 +728,7 @@ impl Finestra {
             si_testo: Some(Box::new(ok)),
             scelte: Vec::new(),
             si_scelta: None,
+            annulla: None,
             segreto: false,
         });
         self.ctx.request_repaint();

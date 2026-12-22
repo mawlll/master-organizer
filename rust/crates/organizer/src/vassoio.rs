@@ -32,6 +32,11 @@ pub fn imposta_nascondibile(si: bool) {
     NASCONDIBILE.store(si, Ordering::SeqCst);
 }
 
+/// La finestra di adesso si puo' nascondere (su Linux solo se aperta con X11).
+pub fn nascondibile() -> bool {
+    !cfg!(target_os = "linux") || NASCONDIBILE.load(Ordering::SeqCst)
+}
+
 pub struct Vassoio {
     ricevi: Receiver<Comando>,
     #[cfg(any(windows, target_os = "macos"))]

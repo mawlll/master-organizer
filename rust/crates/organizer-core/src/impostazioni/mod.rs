@@ -45,6 +45,8 @@ pub const GENERALI: &[(&str, Generale)] =
         ("avvio_sistema", Generale::SiNo(false)),
         // minimizzando va nell'area di notifica (Windows e Mac)
         ("vassoio", Generale::SiNo(false)),
+        // la X della finestra: «chiedi», «chiudi» o «vassoio»
+        ("chiusura", Generale::Testo("chiedi")),
     ];
 pub const NOME_MAX: usize = 40;
 pub const VOCI_MAX: usize = 60;

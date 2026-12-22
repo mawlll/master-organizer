@@ -35,6 +35,7 @@ pub struct Impostazioni {
     avvio: bool,
     /// minimizzando va nell'area di notifica
     vassoio: bool,
+    chiusura: String,
 }
 
 /// Le voci del menu delle lingue: (codice, nome); "" = la lingua del sistema.
@@ -56,6 +57,7 @@ impl Default for Impostazioni {
             cloud: impostazioni::generale_si_no("salta_cloud"),
             avvio: impostazioni::generale_si_no("avvio_sistema"),
             vassoio: impostazioni::generale_si_no("vassoio"),
+            chiusura: impostazioni::generale_testo("chiusura"),
             menu: menu_esplora::disponibile().then(|| menu_esplora::attivo(menu_esplora::BASE)),
             profili: Vec::new(),
             profilo: String::new(),
@@ -207,6 +209,9 @@ impl Scheda for Impostazioni {
 
     fn mostrata(&mut self, _f: &mut Finestra) {
         self.elenca();
+        // cambiano anche da «Aggiornamenti automatici»
+        self.vassoio = impostazioni::generale_si_no("vassoio");
+        self.chiusura = impostazioni::generale_testo("chiusura");
         // la voce vera sta nel sistema: la si rilegge (mai nei collaudi: toccherebbe il sistema)
         if !cfg!(test) {
             self.avvio = organizer_core::avvio_sistema::attivo();
@@ -276,6 +281,17 @@ impl Impostazioni {
             nota(ui, t("Riapre i widget; resta nascosto solo se hai una sorveglianza (Osserva) accesa, altrimenti si chiude subito."));
         });
         if crate::vassoio::disponibile() {
+            ui.horizontal_wrapped(|ui| {
+                ui.add_sized([largo, 20.0], egui::Label::new(t("Chiudendo la finestra")));
+                for (valore, nome) in [("chiedi", t("chiedi ogni volta")), ("vassoio", t("Resta come icona")), ("chiudi", t("Chiudi il programma"))] {
+                    if ui.radio(self.chiusura == valore, nome).clicked() {
+                        self.chiusura = valore.into();
+                        if let Err(e) = impostazioni::metti_generale("chiusura", Value::from(valore)) {
+                            f.mostra_errore(&t("Impostazioni"), e);
+                        }
+                    }
+                }
+            });
             ui.horizontal_wrapped(|ui| {
                 ui.add_sized([largo, 20.0], egui::Label::new(t("Area di notifica")));
                 if ui.checkbox(&mut self.vassoio, t("minimizzando, vai nell'area di notifica (accanto all'orologio)")).changed() {

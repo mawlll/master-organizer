@@ -121,7 +121,7 @@ pub fn opzioni(motore: Motore, nascosta: bool) -> eframe::NativeOptions {
     // si puo': chi ha acceso l'opzione (o parte all'accensione) la apre con X11 (XWayland)
     #[cfg(target_os = "linux")]
     {
-        let voluta = nascosta || impostazioni::generale_si_no("vassoio");
+        let voluta = nascosta || impostazioni::generale_si_no("vassoio") || impostazioni::generale_testo("chiusura") == "vassoio";
         let x11 = voluta && ambiente::variabile_piena("DISPLAY").is_some();
         if x11 {
             o.event_loop_builder = Some(Box::new(|b| {

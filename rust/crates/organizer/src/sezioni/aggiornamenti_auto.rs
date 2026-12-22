@@ -37,7 +37,7 @@ impl Default for AggiornamentiAuto {
             imp: if vero { automatico::carica() } else { Impostazione::default() },
             ultimo_esito: if vero { automatico::ultimo_esito() } else { String::new() },
             ultimo: if vero { automatico::ultimo() } else { 0 },
-            vassoio: vero && organizer_core::impostazioni::generale_si_no("vassoio"),
+            vassoio: vero && resta_alla_chiusura(),
             prossimo: None,
         }
     }
@@ -56,7 +56,7 @@ impl AggiornamentiAuto {
         self.imp = automatico::carica();
         self.ultimo_esito = automatico::ultimo_esito();
         self.ultimo = automatico::ultimo();
-        self.vassoio = organizer_core::impostazioni::generale_si_no("vassoio");
+        self.vassoio = resta_alla_chiusura();
     }
 
     /// Il giro: legge cosa c'e' di nuovo, aggiorna quelli in lista, dice com'e' andata. `a_mano` =
@@ -143,7 +143,10 @@ impl Scheda for AggiornamentiAuto {
         if crate::vassoio::disponibile() {
             ui.add_space(4.0);
             if ui.checkbox(&mut self.vassoio, t("chiudendo la finestra, resta nell'area di notifica (accanto all'orologio)")).changed()
-                && let Err(e) = organizer_core::impostazioni::metti_generale("vassoio", serde_json::Value::from(self.vassoio))
+                && let Err(e) = organizer_core::impostazioni::metti_generale("vassoio", serde_json::Value::from(self.vassoio)).and_then(|_| {
+                    let chiusura = if self.vassoio { "vassoio" } else { "chiedi" };
+                    organizer_core::impostazioni::metti_generale("chiusura", serde_json::Value::from(chiusura))
+                })
             {
                 f.mostra_errore(&t("Aggiornamenti automatici"), e);
             }
@@ -197,3 +200,12 @@ impl Scheda for AggiornamentiAuto {
 #[cfg(test)]
 #[path = "prove/aggiornamenti_auto.rs"]
 mod prove;
+
+/// La X della finestra lascia il programma acceso come icona?
+fn resta_alla_chiusura() -> bool {
+    match organizer_core::impostazioni::generale_testo("chiusura").as_str() {
+        "vassoio" => true,
+        "chiudi" => false,
+        _ => organizer_core::impostazioni::generale_si_no("vassoio"),
+    }
+}
