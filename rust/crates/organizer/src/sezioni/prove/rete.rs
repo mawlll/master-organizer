@@ -109,4 +109,12 @@ fn la_prova_di_ookla_chiede_la_licenza_o_propone_di_installarla() {
     banco::si(&mut h);
     aspetta(&mut h);
     assert_eq!(banco::sezione::<Rete>(&mut h).prova, Some(finta));
+    // la prova resta nello storico, che si cancella solo col sì
+    assert_eq!(banco::sezione::<Rete>(&mut h).storico.len(), 1);
+    premi(&mut h, &t("Cancella lo storico"));
+    aspetta(&mut h);
+    assert_eq!(banco::sezione::<Rete>(&mut h).storico.len(), 1);
+    banco::si(&mut h);
+    aspetta(&mut h);
+    assert!(banco::sezione::<Rete>(&mut h).storico.is_empty());
 }

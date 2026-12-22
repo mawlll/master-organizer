@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use egui::{Align2, Color32, FontId, RichText, Sense, Stroke, Ui, pos2, vec2};
 use organizer_core::analisi::misura;
 use organizer_core::rete_pc::velocita::{self, Fase, Prova};
-use organizer_core::rete_pc::{self, CAMPIONI, Contatore, collegati, in_bit, ookla};
+use organizer_core::rete_pc::{self, CAMPIONI, Contatore, collegati, in_bit, ookla, storico};
 use organizer_core::base::Ferma;
 use organizer_core::{t, tf};
 
@@ -31,6 +31,8 @@ pub struct Rete {
     pub schede: Vec<rete_pc::Scheda>,
     pub collegati: Option<Vec<collegati::Collegato>>,
     pub prova: Option<Prova>,
+    /// le prove passate, dalla piu' vecchia
+    pub storico: Vec<storico::Voce>,
     /// la prova in corso, aggiornata dal filo che la fa
     vivo: Arc<Mutex<Option<(Fase, f64)>>>,
     arriva: Option<Receiver<(Instant, Vec<rete_pc::Scheda>)>>,
@@ -45,6 +47,7 @@ impl Default for Rete {
             schede: Vec::new(),
             collegati: None,
             prova: None,
+            storico: Vec::new(),
             vivo: Arc::default(),
             arriva: None,
             chiesto: None,
@@ -109,7 +112,7 @@ impl Rete {
                 "La prova usa Speedtest di Ookla: scambia dati con un server vicino per circa mezzo minuto e su una linea veloce può consumare più di 1 GB. Ookla riceve il tuo indirizzo IP e i dati della prova.\n\nCon Sì accetti la sua licenza (uso personale) e la sua informativa: {0}\n\nAvviare?",
                 &[&format!("{}  {}", ookla::LICENZA, ookla::INFORMATIVA)],
             );
-            f.chiedi::<Rete>(&titolo, domanda, |s, f| s.avvia_prova(f, ookla::prova));
+            f.chiedi::<Rete>(&titolo, domanda, |s, f| s.avvia_prova(f, "Ookla", ookla::prova));
         } else if organizer_core::ambiente::windows() {
             let domanda = tf(
                 "Serve Speedtest di Ookla, che su questo computer non c'è. È gratuito per uso personale; installandolo ne accetti la licenza: {0}\n\nInstallarlo adesso con winget?",
@@ -143,10 +146,10 @@ impl Rete {
             "La prova scambia dati con {0} (Cloudflare) per una ventina di secondi: può consumare fino a {1}. Il servizio vede il tuo indirizzo IP.\n\nAvviare?",
             &[&velocita::HOST, &misura(2.0 * velocita::TETTO as f64)],
         );
-        f.chiedi::<Rete>(&t("Prova della velocità"), domanda, |s, f| s.avvia_prova(f, velocita::prova));
+        f.chiedi::<Rete>(&t("Prova della velocità"), domanda, |s, f| s.avvia_prova(f, "Cloudflare", velocita::prova));
     }
 
-    fn avvia_prova(&mut self, f: &mut Finestra, prova: fn(&Ferma, velocita::Avanti) -> organizer_core::Esito<Prova>) {
+    fn avvia_prova(&mut self, f: &mut Finestra, servizio: &'static str, prova: fn(&Ferma, velocita::Avanti) -> organizer_core::Esito<Prova>) {
         let vivo = Arc::clone(&self.vivo);
         let ctx = f.ctx().clone();
         self.prova = None;
@@ -165,8 +168,12 @@ impl Rete {
                     altro => Ok(altro.map_err(|e| e.to_string())),
                 }
             },
-            |s, esito, f| match esito {
+            move |s, esito, f| match esito {
                 Ok(p) => {
+                    match storico::aggiungi(&p, chrono::Utc::now().timestamp(), servizio) {
+                        Ok(v) => s.storico = v,
+                        Err(e) => f.mostra_errore(&t("Prova della velocità"), e),
+                    }
                     f.stato(t("Prova della velocità finita."));
                     s.prova = Some(p);
                 }
@@ -228,6 +235,64 @@ impl Rete {
         ui.add(egui::Label::new(RichText::new(coda).color(p.muto)).wrap());
         if !r.pagina.is_empty() {
             ui.hyperlink_to(t("Il risultato su speedtest.net"), &r.pagina);
+        }
+    }
+}
+
+impl Rete {
+    fn cancella_storico(&mut self, f: &mut Finestra) {
+        f.chiedi::<Rete>(&t("Prova della velocità"), t("Cancellare lo storico delle prove? Non si può recuperare."), |s, f| {
+            match storico::cancella() {
+                Ok(()) => s.storico.clear(),
+                Err(e) => f.mostra_errore(&t("Prova della velocità"), e),
+            }
+        });
+    }
+
+    /// Lo storico: il grafico delle ultime prove e le ultime dieci, la piu' nuova in cima.
+    fn passate(&mut self, ui: &mut Ui, p: &Palette, f: &mut Finestra) {
+        if self.storico.is_empty() {
+            return;
+        }
+        ui.add_space(8.0);
+        titolo(ui, p, t("Prove passate"));
+        let ultime = &self.storico[self.storico.len().saturating_sub(30)..];
+        if ultime.len() > 1 {
+            let (rect, risposta) = ui.allocate_exact_size(vec2(ui.available_width(), 90.0), Sense::hover());
+            let painter = ui.painter().with_clip_rect(rect);
+            painter.rect_filled(rect, 8.0, p.carta);
+            let dentro = rect.shrink2(vec2(10.0, 12.0));
+            let massimo = ultime.iter().map(|x| x.giu.max(x.su)).fold(1.0, f64::max);
+            let punto = |i: usize, v: f64| {
+                let x = dentro.left() + dentro.width() * i as f32 / (ultime.len() - 1) as f32;
+                pos2(x, dentro.bottom() - dentro.height() * (v / massimo) as f32)
+            };
+            for (colore, quale) in [(p.accento, true), (p.testo, false)] {
+                let punti: Vec<_> = ultime.iter().enumerate().map(|(i, x)| punto(i, if quale { x.giu } else { x.su })).collect();
+                for q in &punti {
+                    painter.circle_filled(*q, 2.5, colore);
+                }
+                painter.add(egui::Shape::line(punti, Stroke::new(1.5, colore)));
+            }
+            painter.text(dentro.left_top(), Align2::LEFT_TOP, in_bit(massimo), FontId::proportional(11.5), p.tenue);
+            let detto = tf("Scaricamento e caricamento delle ultime {0} prove", &[&ultime.len()]);
+            risposta.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, &detto));
+        }
+        egui::Grid::new("rete.storico").num_columns(5).spacing([18.0, 3.0]).show(ui, |ui| {
+            for x in self.storico.iter().rev().take(10) {
+                let quando = chrono::DateTime::from_timestamp(x.quando, 0)
+                    .map(|d| d.with_timezone(&chrono::Local).format("%d/%m/%Y %H:%M").to_string())
+                    .unwrap_or_default();
+                ui.label(RichText::new(quando).color(p.tenue));
+                ui.label(RichText::new(format!("\u{2193} {}", in_bit(x.giu))).color(p.testo));
+                ui.label(RichText::new(format!("\u{2191} {}", in_bit(x.su))).color(p.testo));
+                ui.label(RichText::new(x.ritardo.map(|ms| format!("{ms:.0} ms")).unwrap_or_default()).color(p.testo));
+                ui.label(RichText::new(&x.servizio).color(p.muto));
+                ui.end_row();
+            }
+        });
+        if ui.button(t("Cancella lo storico")).clicked() {
+            self.cancella_storico(f);
         }
     }
 }
@@ -312,6 +377,11 @@ impl Scheda for Rete {
 
     crate::usa_campi!();
 
+    fn mostrata(&mut self, _f: &mut Finestra) {
+        // un file illeggibile si mostra come vuoto: la prossima prova lo rifa'
+        self.storico = storico::leggi().unwrap_or_default();
+    }
+
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         self.campiona(f.ctx());
@@ -328,6 +398,7 @@ impl Scheda for Rete {
         ui.add_space(6.0);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             self.risultato(ui, p);
+            self.passate(ui, p, f);
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
                 let c = &self.contatore;
