@@ -49,7 +49,15 @@ fn mac_scrive_l_agente() {
     imposta(true).unwrap();
     assert!(p.d.join("Library/LaunchAgents/space.multiutility.organizer.avvio.plist").is_file());
     assert!(attivo());
+    // quello di una versione vecchia si aggiorna; spento resta spento
+    let f = p.d.join("Library/LaunchAgents/space.multiutility.organizer.avvio.plist");
+    let nuovo = fs::read_to_string(&f).unwrap();
+    assert!(nuovo.contains("<key>AbandonProcessGroup</key>\n\t<true/>"));
+    fs::write(&f, nuovo.replace("AbandonProcessGroup", "Altro")).unwrap();
+    rinfresca();
+    assert_eq!(fs::read_to_string(&f).unwrap(), nuovo);
     imposta(false).unwrap();
+    rinfresca();
     assert!(!attivo());
 }
 

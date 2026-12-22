@@ -72,14 +72,14 @@ fn xml(testo: &str) -> String {
     testo.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
-/// Il testo del plist di launchd.
+/// Il testo del plist di launchd. `AbandonProcessGroup`: i widget che riapre restano quando lui se ne va.
 pub fn testo_plist(comando: &[String]) -> String {
     let mut s = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n");
     s.push_str(&format!("\t<key>Label</key>\n\t<string>{ETICHETTA}</string>\n\t<key>ProgramArguments</key>\n\t<array>\n"));
     for c in comando {
         s.push_str(&format!("\t\t<string>{}</string>\n", xml(c)));
     }
-    s.push_str("\t</array>\n\t<key>RunAtLoad</key>\n\t<true/>\n</dict>\n</plist>\n");
+    s.push_str("\t</array>\n\t<key>RunAtLoad</key>\n\t<true/>\n\t<key>AbandonProcessGroup</key>\n\t<true/>\n</dict>\n</plist>\n");
     s
 }
 
@@ -122,6 +122,22 @@ pub fn imposta(si: bool) -> Esito<()> {
         }
         Sistema::Linux => scrivi_o_togli(file_linux(), si.then(|| testo_desktop(&comando_avvio()))),
         Sistema::Mac => scrivi_o_togli(file_mac(), si.then(|| testo_plist(&comando_avvio()))),
+    }
+}
+
+/// Linux e Mac: la voce scritta da una versione di prima si riscrive com'e' adesso, se e' cambiata.
+/// Chi non l'ha accesa resta senza. Mai un errore: ci si riprova al prossimo avvio.
+pub fn rinfresca() {
+    let (file, testo) = match ambiente::sistema() {
+        Sistema::Windows => return,
+        Sistema::Linux => (file_linux(), testo_desktop(&comando_avvio())),
+        Sistema::Mac => (file_mac(), testo_plist(&comando_avvio())),
+    };
+    // solo se accende proprio questo programma: una seconda copia non ruba il posto alla prima
+    let comando = comando_avvio();
+    let mio = comando.first().map(|c| if ambiente::mac() { xml(c) } else { tra_virgolette(c) }).unwrap_or_default();
+    if fs::read_to_string(&file).is_ok_and(|t| t != testo && t.contains(&mio) && t.contains(ARGOMENTO)) {
+        let _ = scrivi_o_togli(file, Some(testo));
     }
 }
 

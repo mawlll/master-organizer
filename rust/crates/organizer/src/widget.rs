@@ -145,16 +145,46 @@ pub fn apri(quale: Option<u32>) -> io::Result<()> {
     if cfg!(test) {
         return Ok(());
     }
-    let mut comando = std::process::Command::new(std::env::current_exe()?);
-    comando.arg(ARGOMENTO);
+    // non sempre l'exe di adesso: dentro un AppImage quello sparisce quando il programma si chiude
+    let exe = organizer_core::pianifica::avvio_exe();
+    let mut comando = std::process::Command::new(exe.first().ok_or(io::ErrorKind::NotFound)?);
+    comando.args(exe.iter().skip(1)).arg(ARGOMENTO);
     if let Some(n) = quale {
         comando.arg(n.to_string());
     }
     comando.spawn().map(drop)
 }
 
-/// Chiede a quel widget di chiudersi (lo fa entro un secondo).
-pub fn chiudi(quale: Option<u32>) {
+/// Segna che quel widget lo si vuole sul desktop (o non piu'): si ricorda anche a computer spento.
+fn segna_voluto(quale: Option<u32>, si: bool) {
+    let segno = suo(quale, "voluto");
+    let _ = if si { fs::write(segno, b"") } else { fs::remove_file(segno) };
+}
+
+/// Riapre i widget che c'erano: al riavvio del programma, dopo un aggiornamento e all'accensione
+/// del computer. Quelli chiusi da chi li usa restano chiusi.
+pub fn riapri() {
+    let numeri = Targhetta::leggi().unwrap_or_default().into_iter().map(|t| Some(t.id));
+    for quale in std::iter::once(None).chain(numeri) {
+        if aperto(quale) {
+            // aperto da una versione che non lo segnava ancora
+            segna_voluto(quale, true);
+        } else if suo(quale, "voluto").exists()
+            && let Err(e) = apri(quale)
+        {
+            eprintln!("Master Organizer: widget non riaperto: {e}");
+        }
+    }
+}
+
+/// Chiude quel widget perche' chi lo usa non lo vuole piu': non torna da solo.
+pub fn togli_dal_desktop(quale: Option<u32>) {
+    segna_voluto(quale, false);
+    chiudi(quale);
+}
+
+/// Chiede a quel widget di chiudersi (lo fa entro un secondo). Per un aggiornamento: poi torna.
+fn chiudi(quale: Option<u32>) {
     let _ = fs::write(suo(quale, "chiudi"), b"");
 }
 
@@ -292,6 +322,7 @@ impl Widget {
     pub fn nuovo(ctx: &egui::Context) -> Option<Widget> {
         let mio = blocco(None)?;
         let _ = fs::remove_file(file("widget.chiudi"));
+        segna_voluto(None, true);
         crate::caratteri::installa(ctx);
         let dati = ambiente::cartella_dati();
         tema::metti_aspetto(tema::leggi_aspetto(&dati));
@@ -358,6 +389,7 @@ impl Widget {
                     let nome = t("Chiudi il widget");
                     x.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &nome));
                     if x.on_hover_text(nome.clone()).clicked() {
+                        segna_voluto(None, false);
                         ctx.send_viewport_cmd(ViewportCommand::Close);
                     }
                 });
@@ -414,6 +446,7 @@ impl Piccolo {
         let aspetto = Targhetta::tutte().into_iter().find(|t| t.id == id)?;
         let mio = blocco(Some(id))?;
         let _ = fs::remove_file(suo(Some(id), "chiudi"));
+        segna_voluto(Some(id), true);
         crate::caratteri::installa(ctx);
         Some(Piccolo {
             aspetto,
@@ -548,6 +581,7 @@ impl Piccolo {
         let nome = t("Chiudi il widget");
         x.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &nome));
         if x.on_hover_text(nome.clone()).clicked() || nascondi {
+            segna_voluto(Some(self.aspetto.id), false);
             ctx.send_viewport_cmd(ViewportCommand::Close);
         }
         if impostazioni {
@@ -616,6 +650,28 @@ mod prove {
         dentro.viewports.entry(egui::ViewportId::ROOT).or_default().focused = Some(attiva);
         let mut uscita = ctx.run_ui(dentro, |ui| w.disegna(ui));
         uscita.textures_delta.clear();
+    }
+
+    #[test]
+    fn tornano_solo_i_widget_che_si_volevano() {
+        let _p = organizer_core::prova::Prova::nuova();
+        Targhetta::salva_tutte(&[1, 2].map(|id| Targhetta { id, ..Targhetta::default() })).unwrap();
+        for q in [None, Some(1), Some(2)] {
+            segna_voluto(q, true);
+        }
+        // aggiornamento: si chiudono ma si vogliono ancora; la × invece vale per sempre
+        chiudi(Some(1));
+        togli_dal_desktop(Some(2));
+        assert!(suo(Some(1), "chiudi").exists() && suo(Some(2), "chiudi").exists());
+        riapri();
+        assert!(!suo(Some(1), "chiudi").exists() && suo(Some(1), "voluto").exists(), "riaperto");
+        assert!(suo(Some(2), "chiudi").exists() && !suo(Some(2), "voluto").exists(), "resta chiuso");
+        // uno gia' aperto da una versione vecchia si segna
+        segna_voluto(None, false);
+        let aperto = blocco(None).unwrap();
+        riapri();
+        assert!(suo(None, "voluto").exists());
+        drop(aperto);
     }
 
     #[test]

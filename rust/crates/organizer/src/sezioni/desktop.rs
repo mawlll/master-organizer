@@ -35,6 +35,8 @@ pub struct Desktop {
     aperto: bool,
     grande: bool,
     controllato: Option<Instant>,
+    /// il programma parte all'accensione del computer (la stessa scelta delle Impostazioni)
+    avvio: bool,
 }
 
 impl Default for Desktop {
@@ -52,6 +54,7 @@ impl Default for Desktop {
             aperto: false,
             grande: false,
             controllato: None,
+            avvio: false,
         }
     }
 }
@@ -133,7 +136,7 @@ impl Desktop {
     fn apri_o_chiudi(&mut self, f: &mut Finestra) {
         let Some(id) = self.elenco.get(self.scelto).map(|t| t.id) else { return };
         if self.aperto {
-            widget::chiudi(Some(id));
+            widget::togli_dal_desktop(Some(id));
             self.aperto = false;
         } else if self.salva(f) {
             match widget::apri(Some(id)) {
@@ -151,7 +154,7 @@ impl Desktop {
     fn togli(&mut self, f: &mut Finestra) {
         let Some(id) = self.elenco.get(self.scelto).map(|t| t.id) else { return };
         f.chiedi::<Desktop>("Widget", tf("Togliere il widget {0} con le sue scelte?", &[&id]), move |s, f| {
-            widget::chiudi(Some(id));
+            widget::togli_dal_desktop(Some(id));
             widget::dimentica_posto(id);
             s.elenco.retain(|t| t.id != id);
             s.scelto = 0;
@@ -162,7 +165,7 @@ impl Desktop {
 
     fn grande_apri_o_chiudi(&mut self, f: &mut Finestra) {
         if self.grande {
-            widget::chiudi(None);
+            widget::togli_dal_desktop(None);
             self.grande = false;
         } else {
             match widget::apri(None) {
@@ -183,6 +186,17 @@ impl Desktop {
         if let Some(i) = self.elenco.iter().position(|t| t.id == id) {
             self.scelto = i;
             self.controllato = None;
+        }
+    }
+
+    /// Riaprirli all'accensione: il programma parte col computer, li rimette e se non serve altro se ne va.
+    fn cambia_avvio(&mut self, f: &mut Finestra) {
+        use organizer_core::{avvio_sistema, impostazioni};
+        let esito = if cfg!(test) { Ok(()) } else { avvio_sistema::imposta(self.avvio) };
+        let esito = esito.and_then(|()| impostazioni::metti_generale("avvio_sistema", self.avvio.into()));
+        if let Err(e) = esito {
+            self.avvio = !self.avvio;
+            f.mostra_errore("Widget", e);
         }
     }
 
@@ -258,6 +272,8 @@ impl Scheda for Desktop {
     }
 
     fn mostrata(&mut self, f: &mut Finestra) {
+        // la voce vera sta nel sistema (mai nei collaudi)
+        self.avvio = if cfg!(test) { organizer_core::impostazioni::generale_si_no("avvio_sistema") } else { organizer_core::avvio_sistema::attivo() };
         if self.elenco != self.visto {
             self.salva(f);
         } else if let Ok(v) = Targhetta::leggi() {
@@ -302,6 +318,9 @@ impl Scheda for Desktop {
                 }
             }
         });
+        if ui.checkbox(&mut self.avvio, t("Riapri i widget all'accensione del computer (parte anche Master Organizer)")).changed() {
+            self.cambia_avvio(f);
+        }
         ui.add_space(8.0);
         let prima = self.elenco.clone();
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.scelte(ui, p));

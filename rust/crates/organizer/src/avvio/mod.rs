@@ -114,10 +114,17 @@ pub fn principale() -> ExitCode {
             if crate::widget::gia_aperto(cartella.as_deref(), true) {
                 return ExitCode::SUCCESS;
             }
+            organizer_core::avvio_sistema::rinfresca();
+            crate::widget::riapri();
             grafica::apri(cartella, false)
         }
-        Avvio::Sistema if crate::widget::gia_aperto(None, false) => ExitCode::SUCCESS,
-        Avvio::Sistema => grafica::apri(None, true),
+        Avvio::Sistema => {
+            crate::widget::riapri();
+            if crate::widget::gia_aperto(None, false) {
+                return ExitCode::SUCCESS;
+            }
+            grafica::apri(None, true)
+        }
         Avvio::Widget(quale) => grafica::apri_widget(quale),
     }
 }

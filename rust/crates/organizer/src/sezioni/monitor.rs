@@ -298,7 +298,7 @@ impl Scheda for Monitor {
         match Tabella::<()>::pulsanti(ui, p, &voci, true) {
             Some(0) => self.acceso = !self.acceso,
             Some(1) if self.widget => {
-                widget::chiudi(None);
+                widget::togli_dal_desktop(None);
                 self.widget = false;
             }
             Some(1) => self.apri_widget(f),

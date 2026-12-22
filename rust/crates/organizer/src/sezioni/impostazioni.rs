@@ -273,7 +273,7 @@ impl Impostazioni {
         });
         ui.horizontal_wrapped(|ui| {
             ui.add_space(largo + ui.spacing().item_spacing.x);
-            nota(ui, t("Parte nascosto solo se hai una sorveglianza (Osserva) accesa; altrimenti si chiude subito."));
+            nota(ui, t("Riapre i widget; resta nascosto solo se hai una sorveglianza (Osserva) accesa, altrimenti si chiude subito."));
         });
         if crate::vassoio::disponibile() {
             ui.horizontal_wrapped(|ui| {
