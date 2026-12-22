@@ -149,13 +149,13 @@ fn motivi_in_parole_e_codici_particolari() {
     // tecnologia diversa e nessun aggiornamento adatto: i permessi non cambiano niente
     assert!(!da_riprovare_con_permesso(c(0x8A15_008E)) && !da_riprovare_con_permesso(c(0x8A15_002B)));
     assert!(motivo(c(0x8A15_008E)).is_some() && motivo(c(0x8A15_002B)).is_some());
-    // «nessun aggiornamento applicabile» = gia' aggiornato
+    // «nessun aggiornamento applicabile» non e' un successo: WinRAR restava alla versione vecchia
     let p = Prova::nuova();
     let finto: Finto = Arc::new(|_, _| Ok(GIA_AGGIORNATO));
     p.innesta("aggiorna.coda", finto);
     let stati = Stati::default();
     esegui(&[el("A.a")], &stati, &|| false, &|_, _| {}, &|| {});
-    assert_eq!(stato(&stati, "A.a"), Passo::Fatto);
+    assert_eq!(stato(&stati, "A.a"), Passo::Fallito(GIA_AGGIORNATO));
 }
 
 #[test]

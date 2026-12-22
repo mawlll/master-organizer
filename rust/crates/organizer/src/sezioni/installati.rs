@@ -31,6 +31,8 @@ pub struct Installati {
     filtro: (String, bool),
     /// Gli id spuntati, anche quelli che il filtro adesso nasconde.
     spuntati: HashSet<String>,
+    /// gli id nella lista degli aggiornamenti automatici: spunta verde
+    pub automatici: HashSet<String>,
     caricato: bool,
     /// gli aggiornamenti da colorare (id -> perche')
     pub urgenze: HashMap<String, Urgenza>,
@@ -63,6 +65,7 @@ impl Installati {
             voci: Vec::new(),
             filtro: (String::new(), false),
             spuntati: HashSet::new(),
+            automatici: HashSet::new(),
             caricato: false,
             urgenze: HashMap::new(),
             stati: Stati::default(),
@@ -122,6 +125,11 @@ impl Installati {
         self.tab.metti_firma(self.campi.firma());
     }
 
+    /// Rilegge la lista degli aggiornamenti automatici (cambia anche dalla sua sezione).
+    fn leggi_automatici(&mut self) {
+        self.automatici = automatico::carica().voci.into_iter().map(|v| v.id).collect();
+    }
+
     fn da_aggiornare(&self) -> usize {
         self.voci.iter().filter(|v| v.nuova.is_some()).count()
     }
@@ -175,11 +183,12 @@ impl Installati {
         let mut admin = 0usize;
         {
             let mut stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-            // il gestore si e' chiuso da solo a installazione fatta (winget 1.30, 19/12/2026): se
-            // l'elenco riletto non propone piu' l'aggiornamento, il programma e' aggiornato
+            // il gestore si e' chiuso da solo a installazione fatta (winget 1.30, 19/12/2026), o dice
+            // «nessun aggiornamento adatto»: se l'elenco riletto non propone piu' l'aggiornamento, il
+            // programma e' aggiornato. Se lo propone ancora non e' stato fatto niente (WinRAR, 22/12/2026)
             for (id, passo) in stati.iter_mut() {
                 let Passo::Fallito(c) = *passo else { continue };
-                if coda::caduto(c) && !self.voci.iter().any(|v| &v.id == id && v.nuova.is_some()) {
+                if (coda::caduto(c) || c == coda::GIA_AGGIORNATO) && !self.voci.iter().any(|v| &v.id == id && v.nuova.is_some()) {
                     *passo = Passo::Fatto;
                     fatti += 1;
                 } else if coda::serve_admin(c) && !organizer_core::admin::e_admin() {
@@ -309,7 +318,6 @@ impl Installati {
                     for id in &ids {
                         let passo = match codici.get(id) {
                             Some(0) => Passo::Fatto,
-                            Some(c) if *c == coda::GIA_AGGIORNATO => Passo::Fatto,
                             Some(c) => Passo::Fallito(*c),
                             None => Passo::Fallito(1),
                         };
@@ -365,6 +373,7 @@ impl Installati {
             .collect();
         match automatico::aggiungi(&voci) {
             Ok(n) => {
+                self.leggi_automatici();
                 f.all_app(crate::scheda::Richiesta::RileggiAutomatici);
                 f.stato(tf("{0} programmi nella lista degli aggiornamenti automatici.", &[&n]));
                 // la lista sta in una sezione a parte: ci si va subito, cosi' si vede
@@ -560,6 +569,10 @@ impl Scheda for Installati {
 
     crate::usa_campi!();
 
+    fn mostrata(&mut self, _f: &mut Finestra) {
+        self.leggi_automatici();
+    }
+
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         ui.horizontal(|ui| {
@@ -611,6 +624,13 @@ impl Scheda for Installati {
             let stati = self.stati.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             self.tab.colonna_passo = 3; // «disponibile»
             self.tab.segna(|id| (self.urgenze.get(id).copied(), stati.get(id).copied()));
+        }
+        self.tab.verdi(|id| self.automatici.contains(id));
+        if !self.automatici.is_empty() {
+            ui.horizontal(|ui| {
+                crate::tabella::spunta_verde(ui, p);
+                ui.label(RichText::new(t(crate::tabella::AUTOMATICO)).color(p.tenue));
+            });
         }
         self.tab.disegna(ui, p, f);
     }

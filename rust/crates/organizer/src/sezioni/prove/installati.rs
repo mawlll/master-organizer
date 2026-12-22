@@ -351,3 +351,38 @@ fn winget_che_manca_e_un_errore_detto() {
     banco::ok(&mut h);
     assert!(banco::sezione::<Installati>(&mut h).tab.is_empty());
 }
+
+#[test]
+fn i_programmi_in_automatico_hanno_la_spunta_verde() {
+    let _p = organizer_core::prova::Prova::nuova();
+    organizer_core::aggiorna::automatico::aggiungi(&[organizer_core::aggiorna::automatico::Voce { id: "Git.Git".into(), nome: "Git".into() }]).unwrap();
+    let mut h = crate::banco::apri("Installati");
+    let s = crate::banco::sezione::<Installati>(&mut h);
+    s.tab.aggiungi("Git.Git".to_string(), vec!["Git".to_string()], crate::tabella::Come::default());
+    s.tab.aggiungi("7zip.7zip".to_string(), vec!["7-Zip".to_string()], crate::tabella::Come::default());
+    h.step();
+    let s = crate::banco::sezione::<Installati>(&mut h);
+    assert_eq!(s.tab.righe.iter().map(|r| r.verde).collect::<Vec<_>>(), [true, false]);
+}
+
+/// winget propone la versione nuova ma risponde «nessun aggiornamento adatto» (WinRAR): non e'
+/// «Fatto», si conta fra i non riusciti.
+#[test]
+fn winget_senza_installer_adatto_non_dice_fatto() {
+    use organizer_core::aggiorna::coda;
+    let p = Prova::nuova();
+    let _nere = console(&p);
+    let _ = comandi(&p, winget_finto);
+    let mut h = apri(Some("winget"));
+    let finto: coda::Finto = Arc::new(|_, _| Ok(coda::GIA_AGGIORNATO));
+    p.innesta("aggiorna.coda", finto);
+    premi(&mut h, &t("Aggiorna tutto"));
+    banco::si(&mut h);
+    aspetta(&mut h);
+    aspetta(&mut h);
+    let stato = banco::stato(&mut h);
+    assert!(stato.starts_with(&tf("Aggiornati {0} su {1}.", &[&0, &2])), "{stato}");
+    let s = banco::sezione::<Installati>(&mut h);
+    assert!(s.stati.lock().unwrap().values().all(|p| *p == Passo::Fallito(coda::GIA_AGGIORNATO)));
+    assert!(s.da_riprovare().is_empty(), "i permessi non cambiano niente");
+}

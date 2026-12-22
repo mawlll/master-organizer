@@ -258,8 +258,6 @@ pub fn esegui(
         }
         let passo = match esito {
             Ok(0) => Passo::Fatto,
-            // «nessun aggiornamento applicabile»: il programma e' gia' alla versione nuova
-            Ok(c) if c == GIA_AGGIORNATO => Passo::Fatto,
             Ok(c) => Passo::Fallito(c),
             Err(x) if x.kind() == io::ErrorKind::Interrupted => Passo::Fermato,
             Err(x) => Passo::Fallito(x.raw_os_error().unwrap_or(127)),
@@ -305,7 +303,7 @@ pub fn motivo(codice: i32) -> Option<(&'static str, &'static str)> {
         ),
         0x8A15_002B => (
             segna("nessun aggiornamento adatto"),
-            segna("L'elenco lo propone ma non esiste una versione nuova adatta a questo computer (di solito è un pacchetto di sicurezza che arriva da Windows Update). Si può ignorare."),
+            segna("L'elenco propone la versione nuova, ma winget non ha un programma di installazione adatto a quello che hai (per esempio è in un'altra lingua, o arriva da Windows Update). Non è stato aggiornato niente: scarica la versione nuova dal sito del produttore."),
         ),
         0x8A15_0101 | 0x8A15_0103 | 0x8A15_0111 => (segna("programma aperto"), segna("Il programma è aperto o in uso: chiudilo e riprova.")),
         0x8A15_0102 => (segna("altra installazione in corso"), segna("Un'altra installazione è già in corso: aspetta che finisca e riprova.")),

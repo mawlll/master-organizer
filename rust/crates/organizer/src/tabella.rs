@@ -38,7 +38,19 @@ pub enum Tag {
 
 /// Le spiegazioni dei due colori del nome (anche nella riga di legenda delle sezioni).
 pub const ROSSO: &str = segna("Rosso: aggiornamento importante (sicurezza o versione principale nuova).");
+/// La spunta verde accanto al nome.
+pub const AUTOMATICO: &str = segna("Spunta verde: si aggiorna da solo.");
 pub const ARANCIONE: &str = segna("Arancione: non aggiornato da più di 6 mesi.");
+
+/// Disegnata a mano: non dipende dai caratteri del sistema.
+pub fn spunta_verde(ui: &mut Ui, p: &Palette) {
+    let (r, risposta) = ui.allocate_exact_size(egui::vec2(14.0, 14.0), egui::Sense::hover());
+    let in_punto = |x: f32, y: f32| egui::pos2(r.left() + r.width() * x, r.top() + r.height() * y);
+    let tratti = vec![in_punto(0.12, 0.55), in_punto(0.4, 0.8), in_punto(0.9, 0.22)];
+    ui.painter().add(egui::Shape::line(tratti, egui::Stroke::new(2.2, p.ok)));
+    risposta.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, t(AUTOMATICO)));
+    risposta.on_hover_text(t(AUTOMATICO));
+}
 
 /// La barra di una riga in aggiornamento (o com'e' finita).
 fn barra_passo(ui: &mut Ui, p: &Palette, passo: Passo) {
@@ -86,6 +98,8 @@ pub struct Riga<T> {
     pub urgenza: Option<Urgenza>,
     /// l'aggiornamento di questa riga, al posto del testo della colonna [`Tabella::colonna_passo`]
     pub passo: Option<Passo>,
+    /// spunta verde davanti al nome: il programma si aggiorna da solo
+    pub verde: bool,
 }
 
 /// Le opzioni di una riga nuova (gli argomenti con nome di `aggiungi` in Python).
@@ -166,6 +180,13 @@ impl<T> Tabella<T> {
         }
     }
 
+    /// La spunta verde sulle righe per cui `di` dice si'.
+    pub fn verdi(&mut self, di: impl Fn(&T) -> bool) {
+        for r in &mut self.righe {
+            r.verde = di(&r.ogg);
+        }
+    }
+
     /// Cambia le colonne (sezioni con piu' modi, come Media).
     pub fn colonne(&mut self, colonne: &[&'static str], larghezze: &[f32]) {
         self.colonne = colonne.to_vec();
@@ -226,6 +247,7 @@ impl<T> Tabella<T> {
             fascia: come.fascia,
             urgenza: None,
             passo: None,
+            verde: false,
         });
         self.righe.len() - 1
     }
@@ -372,6 +394,9 @@ impl<T> Tabella<T> {
                                 return;
                             }
                             let testo = RichText::new(v).color(colore);
+                            if r.verde && k == 0 {
+                                spunta_verde(ui, p);
+                            }
                             if let Some(u) = r.urgenza.filter(|_| k == 0) {
                                 let (tinta, perche) = match u {
                                     Urgenza::Importante => (p.errore, ROSSO),
