@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Il widget sul desktop: una finestrella senza bordi con le misure del computer. E' un processo a
-//! parte (`organizer --widget`): resta anche se Master Organizer si chiude. Parla con la sezione
+//! parte (`organizer --widget`): vive solo finche' Master Organizer e' acceso. Parla con la sezione
 //! «Monitor hardware» con tre file nella cartella dei dati: le scelte (`widget.json`), il blocco
 //! che dice «sono aperto» e la richiesta di chiusura. Ci sono poi i widget piccoli (le targhette,
 //! `organizer --widget <numero>`), ognuno col suo blocco, la sua chiusura e il suo posto. Col
@@ -201,10 +201,32 @@ pub fn chiudi_tutti() -> bool {
     !aperti.is_empty()
 }
 
-/// Il blocco del programma con la finestra: serve al widget per sapere se deve avviarlo.
+/// Il blocco del programma acceso: i widget restano solo finche' qualcuno lo tiene.
 pub fn programma_presente() -> Option<File> {
     let preso = PRESO.lock().unwrap_or_else(PoisonError::into_inner).take();
-    preso.or_else(|| blocca(file("widget.programma")))
+    preso.or_else(prendi_programma)
+}
+
+/// Un widget che guarda se il programma c'e' tiene il blocco per un istante: si riprova.
+fn prendi_programma() -> Option<File> {
+    for _ in 0..5 {
+        if let Some(f) = blocca(file("widget.programma")) {
+            return Some(f);
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    None
+}
+
+/// Master Organizer e' acceso (finestra o icona)?
+fn programma_acceso() -> bool {
+    blocca(file("widget.programma")).is_none()
+}
+
+/// C'e' almeno un widget che chi usa il PC vuole sul desktop?
+pub fn voluti() -> bool {
+    let numeri = Targhetta::leggi().unwrap_or_default().into_iter().map(|t| Some(t.id));
+    std::iter::once(None).chain(numeri).any(|q| suo(q, "voluto").exists())
 }
 
 /// Il blocco preso all'avvio, prima che la finestra ci sia: lo ritira lei con [`programma_presente`].
@@ -218,7 +240,7 @@ const RISPOSTA: Duration = Duration::from_secs(6);
 /// bloccato e non risponde, falso: si apre la finestra. `mostra` falso = partito da solo
 /// all'accensione: quella aperta non si disturba.
 pub fn gia_aperto(cartella: Option<&Path>, mostra: bool) -> bool {
-    if let Some(mio) = blocca(file("widget.programma")) {
+    if let Some(mio) = prendi_programma() {
         *PRESO.lock().unwrap_or_else(PoisonError::into_inner) = Some(mio);
         return false;
     }
@@ -345,6 +367,11 @@ impl Widget {
             return;
         }
         self.riletto = Instant::now();
+        // chiuso il programma, il widget se ne va con lui (e torna alla prossima apertura)
+        if !programma_acceso() {
+            ctx.send_viewport_cmd(ViewportCommand::Close);
+            return;
+        }
         if file("widget.chiudi").exists() {
             let _ = fs::remove_file(file("widget.chiudi"));
             ctx.send_viewport_cmd(ViewportCommand::Close);
@@ -495,6 +522,10 @@ impl Piccolo {
             return;
         }
         self.riletto = Instant::now();
+        if !programma_acceso() {
+            ctx.send_viewport_cmd(ViewportCommand::Close);
+            return;
+        }
         let id = self.aspetto.id;
         // un attimo in cui il file non si legge non e' un widget tolto: resta com'era
         let nuovo = Targhetta::leggi().map_or_else(|_| Some(self.aspetto.clone()), |v| v.into_iter().find(|t| t.id == id));
@@ -783,6 +814,19 @@ mod prove {
         mio[1].ram = !mio[1].ram;
         assert_eq!(Targhetta::unisci(&prima, &mio).unwrap(), mio);
         assert_eq!(Targhetta::tutte(), mio);
+    }
+
+    #[test]
+    fn il_widget_sa_se_il_programma_e_acceso_e_il_programma_se_ne_vogliono() {
+        let _p = organizer_core::prova::Prova::nuova();
+        assert!(!programma_acceso());
+        let mio = programma_presente();
+        assert!(mio.is_some() && programma_acceso());
+        drop(mio);
+        assert!(!programma_acceso());
+        assert!(!voluti());
+        segna_voluto(None, true);
+        assert!(voluti());
     }
 
     #[test]

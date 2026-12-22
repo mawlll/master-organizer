@@ -1327,6 +1327,7 @@
 "Rendere B uguale ad A?\n\nB = {0}\n": "Сделать B таким же, как A?\n\nB = {0}\n",
 "Rendi ricercabili gli spuntati": "Сделать отмеченные доступными для поиска",
 "Resta come icona": "Остаться значком",
+"Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso.": "Остаётся значком, если на рабочем столе есть виджеты или включено наблюдение (Osserva), иначе сразу закрывается. Виджеты видны только пока работает Master Organizer.",
 "Rete": "Сеть",
 "Rete di casa": "Домашняя сеть",
 "Rete spenta: Spotify non raggiungibile.": "Сеть отключена: Spotify недоступен.",

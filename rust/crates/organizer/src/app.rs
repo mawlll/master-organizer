@@ -296,13 +296,13 @@ impl App {
     }
 
     /// Partenza all'accensione del computer (`--sistema`): riaccende le automazioni ricordate.
-    /// Nessuna accesa = il programma se ne va subito; se ce n'e' una resta nell'area di
+    /// Nessuna accesa e nessun widget = il programma se ne va subito; altrimenti resta nell'area di
     /// notifica, con la finestra nascosta (se l'icona non si puo' mettere, la finestra si apre).
     pub fn da_sistema(&mut self, ctx: &egui::Context) {
         for s in &mut self.schede {
             s.riaccendi_da_sistema(&mut self.finestra);
         }
-        if !self.schede.iter().any(|s| s.automazione_attiva()) {
+        if !self.schede.iter().any(|s| s.automazione_attiva()) && !crate::widget::voluti() {
             // un avviso in coda (cartella non pronta) va letto: la finestra si apre
             if self.finestra.dialoghi().next().is_some() {
                 self.mostra_finestra(ctx);
@@ -567,6 +567,7 @@ impl App {
         if let Err(e) = admin::avvia_come_admin(&exe) {
             // Windows ha negato il permesso o la copia non e' partita: niente avvio sempre come amministratore
             let _ = admin::togli_sempre_admin(&exe);
+            self.riprendi_il_posto();
             return self.finestra.mostra_errore(&titolo, e);
         }
         self.esci_davvero = true; // anche con «Osserva» accesa: niente area di notifica
@@ -590,6 +591,7 @@ impl App {
         }
         self.cedi_il_posto();
         if let Err(e) = admin::avvia_senza_admin(&exe) {
+            self.riprendi_il_posto();
             return self.finestra.mostra_errore(&titolo, e);
         }
         self.esci_davvero = true;
@@ -811,6 +813,10 @@ impl App {
         }
         let Some(esito) = fine else { return };
         self.aggiorna_arriva = None;
+        if esito.is_err() {
+            // i widget chiusi per liberare l'eseguibile tornano: il programma resta aperto
+            crate::widget::riapri();
+        }
         match esito {
             Ok(()) => {
                 self.finestra.stato(t("Aggiornamento installato: chiudo."));
@@ -936,6 +942,14 @@ impl App {
     fn cedi_il_posto(&mut self) {
         self.presente = None;
         crate::diario::chiudi();
+    }
+
+    /// La copia nuova non e' partita: questa resta, e i widget chiusi nel frattempo tornano.
+    fn riprendi_il_posto(&mut self) {
+        if impostazioni_vere() {
+            self.presente = crate::widget::programma_presente();
+        }
+        crate::widget::riapri();
     }
 
     /// Lavoro finito con una scelta «alla fine»: il suono subito, il resto dopo il tempo per ripensarci.

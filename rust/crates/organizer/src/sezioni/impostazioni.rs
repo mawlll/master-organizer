@@ -278,7 +278,7 @@ impl Impostazioni {
         });
         ui.horizontal_wrapped(|ui| {
             ui.add_space(largo + ui.spacing().item_spacing.x);
-            nota(ui, t("Riapre i widget; resta nascosto solo se hai una sorveglianza (Osserva) accesa, altrimenti si chiude subito."));
+            nota(ui, t("Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso."));
         });
         if crate::vassoio::disponibile() {
             ui.horizontal_wrapped(|ui| {

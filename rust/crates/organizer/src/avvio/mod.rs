@@ -119,10 +119,11 @@ pub fn principale() -> ExitCode {
             grafica::apri(cartella, false)
         }
         Avvio::Sistema => {
-            crate::widget::riapri();
             if crate::widget::gia_aperto(None, false) {
                 return ExitCode::SUCCESS;
             }
+            // dopo aver preso il posto: un widget riaperto deve trovare il programma acceso
+            crate::widget::riapri();
             grafica::apri(None, true)
         }
         Avvio::Widget(quale) => grafica::apri_widget(quale),

@@ -1327,6 +1327,7 @@
 "Rendere B uguale ad A?\n\nB = {0}\n": "Направити B једнаким A?\n\nB = {0}\n",
 "Rendi ricercabili gli spuntati": "Омогући претрагу за означене",
 "Resta come icona": "Остани као икона",
+"Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso.": "Остаје као икона ако имате виџете на радној површини или укључен надзор (Osserva), иначе се одмах затвара. Виџети се виде само док Master Organizer ради.",
 "Rete": "Мрежа",
 "Rete di casa": "Кућна мрежа",
 "Rete spenta: Spotify non raggiungibile.": "Мрежа искључена: Spotify није доступан.",

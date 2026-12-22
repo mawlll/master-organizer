@@ -1327,6 +1327,7 @@
 "Rendere B uguale ad A?\n\nB = {0}\n": "Teha B samaks nagu A?\n\nB = {0}\n",
 "Rendi ricercabili gli spuntati": "Tee märgitud otsitavaks",
 "Resta come icona": "Jää ikooniks",
+"Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso.": "Jääb ikooniks, kui töölaual on vidinaid või jälgimine (Osserva) on sees, muidu sulgub kohe. Vidinad on näha ainult siis, kui Master Organizer töötab.",
 "Rete": "Võrk",
 "Rete di casa": "Koduvõrk",
 "Rete spenta: Spotify non raggiungibile.": "Võrk on väljas: Spotify pole kättesaadav.",

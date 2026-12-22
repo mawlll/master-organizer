@@ -1327,6 +1327,7 @@
 "Rendere B uguale ad A?\n\nB = {0}\n": "让 B 与 A 相同？\n\nB = {0}\n",
 "Rendi ricercabili gli spuntati": "将已勾选项转为可搜索",
 "Resta come icona": "保留为图标",
+"Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso.": "如果桌面上有小组件或正在运行监视（Osserva），则以图标形式保留，否则立即关闭。只有 Master Organizer 运行时才显示小组件。",
 "Rete": "网络",
 "Rete di casa": "家庭网络",
 "Rete spenta: Spotify non raggiungibile.": "网络已断开：无法连接 Spotify。",

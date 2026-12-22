@@ -1327,6 +1327,7 @@
 "Rendere B uguale ad A?\n\nB = {0}\n": "Зробити B таким самим, як A?\n\nB = {0}\n",
 "Rendi ricercabili gli spuntati": "Зробити позначені придатними для пошуку",
 "Resta come icona": "Залишитися значком",
+"Resta come icona se hai widget sul desktop o una sorveglianza (Osserva) accesa, altrimenti si chiude subito. I widget si vedono solo con Master Organizer acceso.": "Залишається значком, якщо на робочому столі є віджети або ввімкнено стеження (Osserva), інакше одразу закривається. Віджети видно лише поки працює Master Organizer.",
 "Rete": "Мережа",
 "Rete di casa": "Домашня мережа",
 "Rete spenta: Spotify non raggiungibile.": "Мережу вимкнено: Spotify недоступний.",
