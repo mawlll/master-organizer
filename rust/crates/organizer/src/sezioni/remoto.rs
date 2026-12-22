@@ -59,6 +59,8 @@ pub struct Remoto {
     qr: Option<QrAperto>,
     pub radici: Vec<std::path::PathBuf>,
     pub dispositivi: Vec<Dispositivo>,
+    /// il backup di ogni telefono abilitato, per chiave
+    pub piani: std::collections::HashMap<String, organizer_core::remoto::telefono::Piano>,
 }
 
 /// I collaudi senza cartella dati di prova non toccano le scelte vere.
@@ -78,7 +80,7 @@ impl Default for Remoto {
             .fuori_firma(&["livello", "relay", "porta", "minuti", "cartella"])
             .non_ricordare(&["cartella"]);
         campi.metti_indice("livello", indice_di(s.livello));
-        Remoto {
+        let mut r = Remoto {
             campi,
             servizio: None,
             acceso_da: None,
@@ -86,7 +88,10 @@ impl Default for Remoto {
             qr: None,
             radici: if vero() { comandi::radici() } else { Vec::new() },
             dispositivi: if vero() { dispositivi::elenco() } else { Vec::new() },
-        }
+            piani: Default::default(),
+        };
+        r.leggi_piani();
+        r
     }
 }
 
@@ -251,6 +256,8 @@ impl Scheda for Remoto {
             self.dispositivi = dispositivi::elenco();
         }
         if self.servizio.is_some() {
+            // l'avanzamento e l'ultimo giro del backup arrivano dal telefono
+            self.leggi_piani();
             f.ctx().request_repaint_after(Duration::from_secs(1));
         }
     }
@@ -260,6 +267,7 @@ impl Scheda for Remoto {
             self.dispositivi = dispositivi::elenco();
             self.radici = comandi::radici();
         }
+        self.leggi_piani();
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
@@ -354,8 +362,12 @@ impl Scheda for Remoto {
         if let Some(i) = revoca {
             self.revoca(i, f);
         }
+        self.disegna_backup(ui, f);
     }
 }
+
+#[path = "remoto_backup.rs"]
+mod backup;
 
 #[cfg(test)]
 #[path = "prove/remoto.rs"]

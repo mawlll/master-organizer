@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Collaudi della sezione «Remoto», con la finestra vera e la cartella dei dati di prova.
 
+use egui_kittest::kittest::Queryable;
 use organizer_core::prova::Prova;
 
 use super::*;
@@ -77,4 +78,34 @@ fn le_strade_della_tendina_sono_quelle_del_nucleo() {
     for (i, _) in LIVELLI.iter().enumerate() {
         assert_eq!(indice_di(livello_di(i)), i);
     }
+}
+
+#[test]
+fn il_backup_del_telefono_si_imposta_e_si_avvia() {
+    use organizer_core::remoto::telefono;
+    let p = Prova::nuova();
+    let chiave = dispositivi::aggiungi("Telefono di prova", &[7; 32]).unwrap().chiave;
+    let dove = p.d.join("backup");
+    std::fs::create_dir_all(&dove).unwrap();
+    p.innesta("finestra.scegli_cartella", Some(dove.clone()));
+    let mut h = banco::apri("Remoto");
+    assert!(telefono::piano(&chiave).cartella.is_none());
+    premi(&mut h, &t("Scegli la cartella"));
+    assert_eq!(telefono::piano(&chiave).cartella, Some(dove));
+    h.get_by_label(&t("SMS")).click();
+    h.run_ok();
+    assert!(telefono::piano(&chiave).categorie.iter().any(|c| c == "sms"));
+    h.get_by_label(&t("Ogni giorno")).click();
+    h.run_ok();
+    assert_eq!(telefono::piano(&chiave).cadenza, "giorno");
+    // «Avvia» solo col Remoto acceso
+    let s = banco::sezione::<Remoto>(&mut h);
+    s.campi.metti_indice("livello", 3);
+    s.campi.metti_testo("relay", "127.0.0.1:9");
+    premi(&mut h, &t("Accendi"));
+    premi(&mut h, &t("Avvia il backup"));
+    assert_ne!(telefono::piano(&chiave).richiesta, 0);
+    premi(&mut h, &t("Ferma il backup"));
+    assert_eq!(telefono::piano(&chiave).richiesta, 0);
+    premi(&mut h, &t("Spegni"));
 }
