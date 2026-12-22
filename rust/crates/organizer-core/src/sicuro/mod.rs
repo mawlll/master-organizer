@@ -26,6 +26,9 @@ use crate::base::{con_nome, radice, suffisso, testo};
 use crate::lingua::{t, tf};
 
 pub use crate::ambiente::cartella_dati;
+pub(crate) use cestino::peso;
+#[cfg(target_os = "android")]
+pub(crate) use cestino::cestino_android;
 pub use cestino::{
     GiroCestino, PostoCestino, cestino, ci_sta_nel_cestino, giro_cestino, posto_cestino, scrivi_registro_cestino,
     senza_cestino, troppo_lungo_per_il_cestino,

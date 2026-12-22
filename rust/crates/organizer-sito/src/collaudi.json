@@ -434,6 +434,36 @@
      "s": "f",
      "it": "Rilanciando il programma già aperto si riapre la stessa finestra, anche se era ridotta a icona o con «Apri con Organizer» su una cartella (Windows 11)",
      "en": "Starting the program again while it is open brings back the same window, even if minimised or with “Open with Organizer” on a folder (Windows 11)"
+    },
+    {
+     "s": "f",
+     "it": "Chiusura della finestra (Windows 11): chiedi, chiudi il programma o resta come icona; i widget spariscono e tornano col programma",
+     "en": "Closing the window (Windows 11): ask, quit the program or stay as an icon; widgets disappear and come back with the program"
+    },
+    {
+     "s": "p",
+     "it": "Icona accanto all'orologio su Linux e su Mac: scritta, da provare su un desktop vero",
+     "en": "Icon next to the clock on Linux and Mac: written, to be tried on a real desktop"
+    },
+    {
+     "s": "p",
+     "it": "Widget: temperature, posizione bloccata, aggancio ai bordi, ritorno all'accensione del computer; da provare con un riavvio vero e su Mac",
+     "en": "Widgets: temperatures, locked position, snapping to the edges, coming back when the computer starts; to be tried with a real restart and on a Mac"
+    },
+    {
+     "s": "p",
+     "it": "Rete, storico delle prove di velocità: collaudato in automatico, da guardare dopo più prove vere",
+     "en": "Network, history of the speed tests: tested automatically, to be looked at after several real tests"
+    },
+    {
+     "s": "p",
+     "it": "Clic e macro: F6 e F7, esporta e importa; collaudati in automatico, da provare a mano",
+     "en": "Clicks and macros: F6 and F7, export and import; tested automatically, to be tried by hand"
+    },
+    {
+     "s": "p",
+     "it": "Segnala un problema con schermata allegata: collaudata contro un server di prova, da provare un invio vero",
+     "en": "Report a problem with a screenshot attached: tested against a test server, a real submission still to be tried"
     }
    ]
   },
@@ -535,14 +565,14 @@
      "en": "APK signature checked on every release: same certificate as the installed app"
     },
     {
-     "s": "d",
-     "it": "Abbinamento del telefono al PC completato fino in fondo (il tentativo si è fermato su «PC non raggiungibile»)",
-     "en": "Pairing the phone with the PC completed all the way (the attempt stopped at «PC unreachable»)"
+     "s": "f",
+     "it": "Abbinamento di un telefono vero (OnePlus 11) al PC; cartelle sfogliate, file scaricati e inviati con l'impronta uguale",
+     "en": "Pairing a real phone (OnePlus 11) with the PC; folders browsed, files downloaded and sent with matching checksums"
     },
     {
-     "s": "d",
-     "it": "Schermata Esporta dell'app e «Copia ora» dal telefono",
-     "en": "The app's Export screen and «Copy now» from the phone"
+     "s": "p",
+     "it": "Schermata Esporta dell'app aperta su un telefono vero; «Copia ora» dal telefono da provare",
+     "en": "The app's Export screen opened on a real phone; “Copy now” from the phone still to be tried"
     },
     {
      "s": "d",
@@ -555,29 +585,54 @@
      "en": "Resuming after network errors in the Waiting and Monitor screens"
     },
     {
-     "s": "d",
-     "it": "«Annulla l'ultimo» dalla modalità «Questo telefono»: non ha rimesso i file",
-     "en": "«Undo last» from «This phone» mode: it did not put the files back"
+     "s": "f",
+     "it": "«Annulla l'ultimo» dalla modalità «Questo telefono»: prima non rimetteva i file, corretto e riprovato su un telefono vero",
+     "en": "“Undo the last one” in “This phone” mode: it did not put the files back, fixed and tried again on a real phone"
     },
     {
      "s": "p",
-     "it": "Salute, Monitor, Controlli, Automazioni, Programmi, Browser, Sincronizza e Backup dal telefono: provati con collaudi automatici, non su un telefono abbinato",
-     "en": "Health, Monitor, Checks, Automations, Programs, Browser, Sync and Backup from the phone: tried with automatic tests, not on a paired phone"
-    },
-    {
-     "s": "p",
-     "it": "Aspetto: tema in tendina, interruttori Scuro e Come il telefono (APK 0.2.5)",
-     "en": "Appearance: theme in a dropdown, Dark and Like the phone switches (APK 0.2.5)"
-    },
-    {
-     "s": "p",
-     "it": "App Android: «Controlla versione» a mano e scelta dell'aspetto, scritte; prova su un telefono vero non registrata",
-     "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
+     "it": "Salute, Monitor, Controlli, Automazioni, Programmi, Browser, Sincronizza e Backup dal telefono: pagine lette su un telefono abbinato; le azioni che cambiano il PC (aggiornare, disinstallare, avviare) solo con collaudi automatici",
+     "en": "Health, Monitor, Checks, Automations, Apps, Browsers, Sync and Backup from the phone: pages read on a paired phone; the actions that change the PC (update, uninstall, run) only with automatic tests"
     },
     {
      "s": "f",
-     "it": "App Android: «Svuota cache» delle app scelte provata su uno Xiaomi vero (0.2.7): cache svuotata; le altre marche sono da provare",
-     "en": "Android app: “Clear cache” for the chosen apps tried on a real Xiaomi (0.2.7): cache cleared; other brands still to be tried"
+     "it": "Aspetto: tema in tendina, interruttori Scuro e Come il telefono, provati su un telefono vero",
+     "en": "Appearance: theme drop-down, Dark and Same as the phone switches, tried on a real phone"
+    },
+    {
+     "s": "f",
+     "it": "App Android: «Controlla versione» a mano, provata su un telefono vero",
+     "en": "Android app: “Check version” by hand, tried on a real phone"
+    },
+    {
+     "s": "f",
+     "it": "App Android: «Svuota cache» provata su Xiaomi (app scelte) e OnePlus (tutte le app: 44 svuotate su 45, tre tengono la loro cache anche col tasto di Android); le altre marche sono da provare",
+     "en": "Android app: “Clear cache” tried on Xiaomi (chosen apps) and OnePlus (all apps: 44 cleared out of 45, three keep their cache even with Android's own button); the other brands are still to be tried"
+    },
+    {
+     "s": "f",
+     "it": "Cestino del PC dal telefono, con «Annulla l'ultimo»: su Windows non funzionava, corretto e riprovato",
+     "en": "The PC's Recycle Bin from the phone, with “Undo the last one”: it did not work on Windows, fixed and tried again"
+    },
+    {
+     "s": "f",
+     "it": "Backup del telefono: 76 file (1,4 GB) copiati da un telefono vero, contatti, agenda e app comprese; il secondo giro non ricopia niente",
+     "en": "Phone backup: 76 files (1.4 GB) copied from a real phone, including contacts, calendar and apps; the second run copies nothing again"
+    },
+    {
+     "s": "f",
+     "it": "Backup del telefono: PC spento per 25 secondi a metà di un file da 3 GB, e «Ferma» a metà di uno da 1,5 GB: riprende da dove era, impronta uguale",
+     "en": "Phone backup: PC off for 25 seconds halfway through a 3 GB file, and “Stop” halfway through a 1.5 GB one: it resumes where it was, matching checksum"
+    },
+    {
+     "s": "p",
+     "it": "Backup del telefono: SMS e chiamate (il telefono di prova non ne aveva) e giro automatico ogni giorno o ogni settimana, da provare a lungo",
+     "en": "Phone backup: text messages and calls (the test phone had none) and the automatic daily or weekly run, still to be tried over time"
+    },
+    {
+     "s": "d",
+     "it": "Abbinamento inquadrando il QR con la fotocamera su un telefono vero (provato con il testo incollato)",
+     "en": "Pairing by scanning the QR code with the camera on a real phone (tried with the pasted text)"
     }
    ]
   }

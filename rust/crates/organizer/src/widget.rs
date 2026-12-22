@@ -547,7 +547,7 @@ impl Piccolo {
         let era = std::mem::replace(&mut self.fermo, qui);
         if qui.is_some() && qui != self.salvato && qui == era && !ctx.input(|i| i.pointer.any_down()) {
             let schermo = ctx.input(|i| i.viewport().monitor_size);
-            let agganciato = qui.zip(schermo).map(|(q, s)| aggancia(q, self.misura, s));
+            let agganciato = qui.zip(schermo).map(|(q, s)| aggancia(q, self.misura, s).map(f32::round));
             if let Some(q) = agganciato.or(qui) {
                 if Some(q) != qui {
                     ctx.send_viewport_cmd(ViewportCommand::OuterPosition(egui::pos2(q[0], q[1])));

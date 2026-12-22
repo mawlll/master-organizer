@@ -133,7 +133,7 @@
    ],
    [
     "Fjärrstyrning och Android-app",
-    "Telefonen styr Master Organizer på datorn: filer, utrymme, dubbletter, diskar, automatiseringar, säkerhetskopior. Krypterad kanal, ihopparning med en QR-kod, inga portar öppna mot internet."
+    "Telefonen styr Master Organizer på datorn: filer, utrymme, dubbletter, diskar, automatiseringar, säkerhetskopior. Krypterad kanal, ihopparning med en QR-kod, inga portar öppna mot internet. Telefonens foton, dokument och kontakter kopierade till datorn."
    ],
    [
     "Diskarnas hälsa",
@@ -357,6 +357,18 @@
   "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den."
  },
  "novita": {
+  "0.26.0": [
+   "Säkerhetskopia av telefonen: med Android-appen kopierar telefonen foton, videor, dokument, musik, kontakter, kalender, SMS, samtal och installerade appar till en mapp på datorn. Bara nya filer; om nätverket bryts fortsätter den sedan, och ingenting raderas eller skrivs över på datorn.",
+   "Fjärrstyrning: även en hel disk kan delas, utom den med Windows, och vid varje ihopparad telefon visas modellen.",
+   "Rättat: på Windows hamnade filer som togs bort från telefonen inte i datorns Papperskorg, och i appen lade ”Ångra det senaste” inte tillbaka telefonens filer.",
+   "När fönstret stängs: välj om programmet ska avslutas eller fortsätta köra som en ikon bredvid klockan.",
+   "Widgetar: temperaturer där systemet låter dem läsas, diskar med sin enhetsbokstav, låsbar position och fästning mot kanterna. De visas bara medan programmet körs. Öppna dem för hand en gång efter den här uppdateringen: sedan kommer de tillbaka av sig själva.",
+   "Klick och makron: F6 och F7 för att starta även från ett annat fönster, makron att exportera och importera.",
+   "Nätverk: historiken över hastighetstesterna, med ett diagram.",
+   "Rapportera ett problem: du kan bifoga en skärmbild, efter att du har sett den och täckt över det du inte vill skicka.",
+   "Installerade program: grön bock för dem i automatisk uppdatering; en uppdatering som winget inte kan göra visas inte längre som ”Klart”.",
+   "Android-app 0.2.9: ”Rensa cachen för alla appar” rensar dem nu verkligen en i taget (tidigare togs bara några få MB bort), går tillbaka till appen av sig själv efter behörigheten och säger till slut hur mycket utrymme som har frigjorts."
+  ],
   "0.25.0": [
    "Widgetar: Små genomskinliga widgetar på skrivbordet: nätverk, processor, minne, grafikkort och diskar, i valfria färger.",
    "Klick och makron: Automatiska klick med intervall och makron för mus och tangentbord att spela in och upprepa. F8 (Mac: Esc) stoppar allt, från alla fönster.",
@@ -593,9 +605,11 @@
      [
       "avisering om ny version: vid varje start läser programmet en liten fil från den här webbplatsen (<code>versione.json</code>) för att få veta om en nyare version finns. Det skickar inga uppgifter och inga identifierare: webbplatsen får bara IP-adressen och programmets versionsnummer, som vid vilket besök som helst, enligt villkoren ovan. Det kan stängas av i programmets Inställningar; det laddar ner och installerar den nya versionen bara om du svarar ”Ja”, från samma webbplats, och bara om den digitala signaturen stämmer;",
       "”Rapportera ett problem”, bara när du trycker på Skicka: texten framför dig (det du skriver, kontakten om du lämnar en, system, datorns delar och sessionens logg, utan sökvägar och användarnamn) når den här webbplatsens server, läses bara av ägaren för att rätta programmet och raderas efter 180 dagar. IP-adressen finns i minnet några minuter bara för att stoppa massutskick och sparas inte. Sökvägar och filnamn tas med bara om du markerar rutan;",
+      "skärmbild bifogad till ”Rapportera ett problem”, bara om du markerar rutan: det är bilden av Master Organizers fönster och kan visa sökvägar, filnamn och ditt användarnamn. Du ser den innan du skickar och kan täcka över delar av den. Den når samma server, ses bara av ägaren och raderas efter 180 dagar;",
       "delen Program: winget (Microsoft) eller apt/dnf/zypper/pacman laddar ner de appar du valt och söker efter uppdateringar, när du ber om det;",
       "gruppen Exportera, bara om du ansluter ett konto: programmet talar direkt med tjänsten du väljer (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music eller din egen Jellyfin- eller Emby-server) för att läsa dina uppgifter och spara dem som CSV på din dator; med ”Importera” för Spotify även för att skriva dem till det konto du anger. Åtkomsttoken och kakor stannar krypterade på din dator, lösenord sparas inte och den personuppgiftsansvarige tar inte emot någonting. Varje tjänst behandlar begäran enligt sin egen integritetspolicy. ”Andra tjänster” använder inofficiella vägar som kan strida mot tjänstens villkor: det får du veta innan du ansluter;",
       "Fjärrstyrning och Android-app, bara om du slår på dem: telefonen styr programmet över en krypterad kanal (Noise) ihopparad med en QR-kod som bara fungerar en gång; data går från datorn till telefonen och stannar där, ingenting når den personuppgiftsansvarige. Anslutningen går via ditt hemnätverk, via Tailscale (Tailscale Inc., som behandlar enheternas IP-adresser enligt sin egen integritetspolicy) eller via ett relä som du själv driver, som bara ser IP-adresser, tider och mängden trafik. Android-appen har inget konto, ingen reklam och ingen telemetri; den använder kameran bara för att läsa QR-koden och filåtkomsten bara för funktionerna på telefonen. Varje ihopparad telefon kan återkallas från datorn;",
+      "säkerhetskopia av telefonen, bara om du slår på den på datorn och ger behörigheterna på telefonen: foton, dokument, kontakter, kalender, SMS och samtalslogg går från telefonen till en mapp på din dator, över samma krypterade kanal som Fjärrstyrning. I den mappen är filerna inte krypterade: det är upp till dig att skydda den. Den personuppgiftsansvarige tar inte emot någonting. Behörigheterna för kontakter, kalender, SMS och samtal används bara för säkerhetskopian, den för tillgänglighet bara för ”Rensa cache”;",
       "avsnittet Nätverk, hastighetstest, när du startar det: utbyter testdata med speed.cloudflare.com (Cloudflare, Inc.), som får din IP-adress; med ”Testa hastigheten” sker utbytet med servrarna för Speedtest från Ookla (Ookla, LLC), som får din IP-adress och testets data;",
       "avsnittet Sökbara PDF:er, första gången du använder ett språk: språkfilen hämtas från GitHub (GitHub, Inc.), som får din IP-adress. Dokumenten läses på din dator och skickas ingenstans;",
       "avsnittet Musikbibliotek, om du lämnar ”sök år och omslag på nätet” markerat: artist och album kommer, tillsammans med din IP-adress, till MusicBrainz och Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Arbetet följer alltid samma mönster: först förhandsgranskning, sedan körning. Förhandsgranskningsknappen (<strong>Förhandsgranskning</strong>, <strong>Starta sökning</strong> beroende på sektion) visar i en tabell vad som skulle hända med varje fil, utan att röra något. Bara det som förblir markerat körs. Rader med ett problem (namnet är redan upptaget, filen går inte att läsa) förblir låsta och kolumnen för anteckningar säger varför. Innan något görs ber programmet om bekräftelse.",
      "Jobben körs i bakgrunden: fönstret går fortfarande att använda och fältet längst ner visar förloppet. <strong>Stoppa</strong> avbryter det pågående jobbet. Det som redan är gjort förblir gjort och hamnar i Loggen; resten rörs inte.",
      "Om ett jobb tar minst 20 sekunder och fönstret under tiden inte ligger i förgrunden, kan programmet skicka en systemavisering när det är klart. Aviseringen slås på i Inställningar (den är avstängd som standard).",
-     "Längst upp till höger i varje sektion med fält finns <strong>Förinställningar</strong>: <strong>Spara...</strong> sparar sektionens värden under ett namn, ett namn som väljs i menyn sätter tillbaka dem, <strong>Ta bort</strong> raderar den valda."
+     "Längst upp till höger i varje sektion med fält finns <strong>Förinställningar</strong>: <strong>Spara...</strong> sparar sektionens värden under ett namn, ett namn som väljs i menyn sätter tillbaka dem, <strong>Ta bort</strong> raderar den valda.",
+     "När du stänger fönstret frågar programmet om det ska avslutas eller fortsätta köra som en ikon bredvid klockan. Det fasta valet görs i Inställningar, <strong>När fönstret stängs</strong>. Där ikonen inte kan placeras (på Linux beror det på skrivbordsmiljön) förblir fönstret öppet."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Visar programmen som är installerade på datorn med den nuvarande versionen och den tillgängliga: med winget på Windows, apt, dnf, zypper eller pacman på Linux (med apt bara manuellt installerade paket), Homebrew på Mac. Tryck på <strong>Starta sökning</strong> för att läsa listan. Röd: viktig uppdatering (säkerhet eller ny huvudversion). Orange: inte uppdaterad på över 6 månader.",
      "<strong>Sök</strong> filtrerar efter namn eller id, <strong>Bara med uppdateringar</strong> döljer de andra. <strong>Uppdatera de markerade</strong> uppdaterar de valda; <strong>Uppdatera alla</strong> uppdaterar allt som har en ny version. Med winget och Homebrew körs uppdateringen utan separat fönster, med en förloppsindikator på varje rad. «Stoppa» avbryter en hämtning direkt; en påbörjad installation slutförs och de övriga hoppas över. Till sist läses listan igen.",
      "<strong>Avinstallera de markerade</strong> tar bort de markerade programmen från datorn, även de utan uppdateringar, efter en fråga med listan. På Windows öppnas avinstallationen i det separata fönstret och vissa program ställer sina egna frågor. På Linux med apt görs först en testkörning, och frågan säger också vilka andra paket som skulle försvinna eftersom de behöver de markerade; pacman och Homebrew vägrar av sig själva om ett annat program behöver det.",
-     "En rad med en ny version men ett osäkert id (winget förkortar det ibland) kan inte markeras: den uppdateras bara med <strong>Uppdatera alla</strong>."
+     "En rad med en ny version men ett osäkert id (winget förkortar det ibland) kan inte markeras: den uppdateras bara med <strong>Uppdatera alla</strong>.",
+     "En grön bock markerar programmen som du har lagt i automatisk uppdatering. Om det finns en nyare version av ett program men winget inte har något installationsprogram som passar din installation, säger raden varför och programmet visas inte som uppdaterat."
     ]
    ],
    [
     "Nätverk",
     [
      "Överst hur mycket du laddar ner och upp just nu, med diagrammet över de senaste två minuterna. Under, för varje nätverkskort: adresser, router, DNS och trafik sedan datorn slogs på. <strong>Anslutna program</strong> visar vilka program som har öppna anslutningar mot internet, och med vem.",
-     "<strong>Testa hastigheten</strong> mäter fördröjning, nedladdning och uppladdning med Speedtest (Ookla). Den startar bara om du säger ja och kan förbruka mer än 1 GB: var försiktig med mobildata. Allt annat läses från datorn, utan att gå ut på nätet. <strong>Testa med Cloudflare</strong> mäter med speed.cloudflare.com, utan extra program, och förbrukar högst 500 MB."
+     "<strong>Testa hastigheten</strong> mäter fördröjning, nedladdning och uppladdning med Speedtest (Ookla). Den startar bara om du säger ja och kan förbruka mer än 1 GB: var försiktig med mobildata. Allt annat läses från datorn, utan att gå ut på nätet. <strong>Testa med Cloudflare</strong> mäter med speed.cloudflare.com, utan extra program, och förbrukar högst 500 MB.",
+     "<strong>Tidigare tester</strong> visar de hastighetstester som redan gjorts, med ett diagram. De stannar på din dator, utan adresser; <strong>Rensa historiken</strong> tar bort dem."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "I <strong>Automatiskt</strong> provas de i den här ordningen. Aldrig portar öppna mot internet, aldrig UPnP. Kanalen är krypterad från ände till ände (Noise) med nycklarna utbytta via QR-koden: inte ens reläet kan läsa det som passerar. Datorn svarar bara på en stängd lista med förfrågningar: ingen terminal, inget fjärrskrivbord, inga filer utanför de delade mapparna.",
      "Från telefonen: mappar och filer (även till och från datorn, med kontrollsumman kontrollerad efter överföringen), utrymme, dubbletter, Papperskorgen med ångra, diskarnas hälsa (även USB-diskar, med smartmontools), övervakning, filkontroller, tillfälliga filer, program som låser en fil, automatiseringar (kör, slå på, stäng av), installerade program (uppdatera och avinstallera bara de som tas bort utan fönster på datorn), webbläsare, synkroniseringar och säkerhetskopior som redan skapats på datorn. Filer som tas bort från de delade mapparna hamnar i datorns Papperskorg; säkerhetskopiornas mapp ”_da_svuotare” töms inte från telefonen.",
+     "<strong>Säkerhetskopia av telefonen</strong>, i avsnittet Fjärr: välj en mapp på datorn, vad som ska sparas (foton och videor, dokument, musik, kontakter, kalender, SMS, samtalslogg, installerade appar, andra mappar) och hur ofta. Telefonen kopierar bara nya eller ändrade filer, med Fjärr påslaget och appen öppen; om nätverket bryts fortsätter den där den var. Ingenting raderas eller skrivs över på datorn: en ändrad fil sparas bredvid den gamla, och det du raderar från telefonen finns kvar på datorn.",
+     "Apparnas interna data och chattar kan inte läsas: Android tillåter det inte. Filerna i säkerhetskopians mapp är inte krypterade. Du kan också dela en hel disk, utom den med Windows; från en disk som delas i sin helhet kan telefonen inte skicka något till Papperskorgen.",
      "Appen kräver Android 11 eller senare. Det är en signerad APK som laddas ner från den här webbplatsen (nedladdningssidan, med certifikatets fingeravtryck) eller från GitHub; den finns inte på Play Store. Den har egna versionsnummer. Från datorns kommandorad: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgetar",
     [
      "Små genomskinliga widgetar på skrivbordet: nätverk, processor, minne, grafikkort och diskar, i valfria färger.",
-     "På widgeten: högerklicka för inställningar eller för att dölja den."
+     "På widgeten: högerklicka för inställningar eller för att dölja den.",
+     "Widgetar visas bara medan Master Organizer körs, med fönstret eller som ikon: om du avslutar programmet försvinner de, och de kommer tillbaka när du öppnar det igen. <strong>Lås positionen</strong> hindrar dig från att flytta dem av misstag; nära skärmens kant fäster de av sig själva.",
+     "Temperaturerna för grafikkort, diskar och processor visas bara där systemet låter dem läsas: på Windows saknas oftast processorns."
     ]
    ],
    [
     "Klick och makron",
     [
      "Automatiska klick med intervall och makron för mus och tangentbord att spela in och upprepa. F8 (Mac: Esc) stoppar allt, från alla fönster.",
+     "F6 startar de automatiska klicken och F7 det valda makrot, även från ett annat fönster, så länge programmet är öppet. Makron kan exporteras till en fil och importeras på en annan dator: importera bara dem du litar på.",
      "Windows tillåter inte klick eller skrivning i fönster som öppnats som administratör om inte Master Organizer också är det.",
      "Linux: Wayland tillåter inte program att göra detta: en X11-session (Xorg) behövs."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Utseende</strong>: Liquid glass (standard), Klassiskt, Hav, Solnedgång, Skog, Lavendel, Hög kontrast. Hög kontrast använder helt svart och vitt och kraftiga kanter, för personer med nedsatt syn. Ljust eller mörkt ändras med knappen längst ner till höger; från början följs systemets tema;",
       "<strong>Storlek</strong>: större eller mindre text och knappar, från 80% till 175%;",
       "<strong>Vid start</strong>: <strong>kommer ihåg de senaste värdena i varje sektion</strong> (på som standard) sätter tillbaka fälten som de var när du stängde; <strong>Glöm de sparade värdena</strong> tar bort dem, men behåller förinställningar och profiler;",
+      "<strong>När fönstret stängs</strong>: fråga varje gång, avsluta programmet eller låt det köra som en ikon bredvid klockan;",
       "<strong>Aviseringar</strong>: <strong>avisera när ett långt jobb är klart (med fönstret i bakgrunden)</strong>, av som standard;",
       "<strong>Moln</strong>: <strong>läs inte filer som bara finns i molnet (OneDrive, iCloud...): att läsa dem laddar ner dem</strong>, på som standard (se nedan);",
       "<strong>Version</strong>: <strong>avisera när en ny version kommer</strong> och <strong>Sök efter uppdatering</strong>;",
@@ -1297,6 +1320,7 @@
     "Rapportera ett problem",
     [
      "Knappen <strong>Rapportera ett problem</strong> längst ner i varje avsnitt öppnar ett formulär: skriv vad som hände, läs den bifogade rapporten och tryck på <strong>Skicka</strong>. Den når bara den som utvecklar programmet. Vill du hellre rapportera offentligt finns <strong>Kopiera information till rapporten</strong> i <strong>Information och licens</strong>, att klistra in på GitHub.",
+     "Du kan lägga till en skärmbild med <strong>Bifoga en skärmbild av fönstret</strong>: du ser den innan du skickar, och genom att dra över den täcker du med svart det du inte vill skicka. Utan bocken skickas bara texten.",
      "Den kopierade texten innehåller:",
      [
       "Master Organizer-version, system och arkitektur;",

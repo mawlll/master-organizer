@@ -133,7 +133,7 @@
    ],
    [
     "Op afstand en Android-app",
-    "De telefoon bestuurt Master Organizer op de pc: bestanden, ruimte, duplicaten, schijven, automatiseringen, back-ups. Versleuteld kanaal, koppelen met een QR-code, geen poorten open naar internet."
+    "De telefoon bestuurt Master Organizer op de pc: bestanden, ruimte, duplicaten, schijven, automatiseringen, back-ups. Versleuteld kanaal, koppelen met een QR-code, geen poorten open naar internet. De foto's, documenten en contacten van de telefoon gekopieerd naar de pc."
    ],
    [
     "Gezondheid van de schijven",
@@ -357,6 +357,18 @@
   "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.26.0": [
+   "Back-up van de telefoon: met de Android-app kopieert de telefoon foto's, video's, documenten, muziek, contacten, agenda, sms, oproepen en geïnstalleerde apps naar een map op de pc. Alleen nieuwe bestanden; valt het netwerk weg, dan gaat hij daarna verder, en op de pc wordt niets verwijderd of overschreven.",
+   "Op afstand: ook een hele schijf kan worden gedeeld, behalve die van Windows, en bij elke gekoppelde telefoon staat het model.",
+   "Opgelost: op Windows kwamen bestanden die vanaf de telefoon werden verwijderd niet in de Prullenbak van de pc terecht, en in de app zette “Laatste ongedaan maken” de bestanden van de telefoon niet terug.",
+   "Venster sluiten: kies of het programma wordt afgesloten of als pictogram naast de klok blijft draaien.",
+   "Widgets: temperaturen waar het systeem ze laat uitlezen, schijven met hun letter, vergrendelbare positie en vastklikken aan de randen. Ze zijn alleen te zien zolang het programma draait. Open ze na deze update één keer met de hand: daarna komen ze vanzelf terug.",
+   "Klikken en macro's: F6 en F7 om ook vanuit een ander venster te starten, macro's om te exporteren en te importeren.",
+   "Netwerk: de geschiedenis van de snelheidstests, met een grafiek.",
+   "Een probleem melden: je kunt een schermafbeelding bijvoegen, nadat je hem hebt bekeken en hebt afgedekt wat je niet wilt verzenden.",
+   "Geïnstalleerde programma's: groen vinkje bij de programma's in de automatische update; een update die winget niet kan uitvoeren, wordt niet meer als “Klaar” getoond.",
+   "Android-app 0.2.9: “Cache van alle apps wissen” schoont ze nu echt één voor één op (voorheen werden maar een paar MB verwijderd), keert na de machtiging vanzelf terug naar de app en zegt aan het eind hoeveel ruimte er is vrijgekomen."
+  ],
   "0.25.0": [
    "Widgets: Kleine doorzichtige widgets op het bureaublad: netwerk, processor, geheugen, videokaart en schijven, in jouw kleuren.",
    "Klikken en macro's: Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster.",
@@ -593,9 +605,11 @@
      [
       "melding van een nieuwe versie: bij elke start leest het programma een klein bestand van deze site (<code>versione.json</code>) om te weten of er een nieuwere versie is. Het verstuurt geen gegevens en geen identificatiecodes: de site ontvangt alleen het IP-adres en het versienummer van het programma, zoals bij elk bezoek, onder de hierboven beschreven voorwaarden. Het kan worden uitgezet in de Instellingen van het programma; het downloadt en installeert de nieuwe versie alleen als je “Ja” antwoordt, van dezelfde site, en alleen als de digitale handtekening klopt;",
       "'Een probleem melden', alleen als je op Verzenden drukt: de tekst die je voor je hebt (wat je schrijft, het contact als je dat invult, systeem, onderdelen van de computer en sessielogboek, zonder paden of gebruikersnaam) komt op de server van deze site, wordt alleen door de eigenaar gelezen om het programma te verbeteren en na 180 dagen gewist. Het IP-adres blijft enkele minuten in het geheugen, alleen om reeksen verzendingen te stoppen, en wordt niet opgeslagen. Paden en bestandsnamen worden alleen meegestuurd als je het vakje aanvinkt;",
+      "schermafbeelding bij 'Een probleem melden', alleen als je het vakje aanvinkt: het is de afbeelding van het venster van Master Organizer en kan paden, bestandsnamen en je gebruikersnaam tonen. Je ziet hem voor het verzenden en kunt delen ervan afdekken. Hij komt op dezelfde server, wordt alleen door de eigenaar bekeken en na 180 dagen gewist;",
       "onderdeel Apps: winget (Microsoft) of apt/dnf/zypper/pacman downloaden de apps die je hebt gekozen en zoeken naar updates, wanneer je erom vraagt;",
       "groep Exporteren, alleen als je een account koppelt: het programma praat rechtstreeks met de dienst die je kiest (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, of je eigen Jellyfin- of Emby-server) om je gegevens te lezen en ze als CSV op je computer op te slaan; met “Importeren” van Spotify ook om ze naar het account te schrijven dat je opgeeft. Toegangstokens en cookies blijven versleuteld op je computer, wachtwoorden worden niet opgeslagen en de verwerkingsverantwoordelijke ontvangt niets. Elke dienst verwerkt het verzoek volgens zijn eigen privacyverklaring. “Andere diensten” gebruikt niet-officiële wegen, die in strijd kunnen zijn met de voorwaarden van de dienst: het programma zegt je dat voordat je koppelt;",
       "Op afstand en Android-app, alleen als je ze aanzet: de telefoon bestuurt het programma over een versleuteld kanaal (Noise) dat is gekoppeld met een QR-code die één keer werkt; de gegevens gaan van de pc naar de telefoon en blijven daar, er komt niets bij de verwerkingsverantwoordelijke. De verbinding loopt via je thuisnetwerk, via Tailscale (Tailscale Inc., die de IP-adressen van de apparaten verwerkt volgens haar eigen privacyverklaring) of via een relay die je zelf host, die alleen IP-adressen, tijdstippen en de hoeveelheid verkeer ziet. De Android-app heeft geen account, advertenties of telemetrie; hij gebruikt de camera alleen om de QR-code te lezen en de toegang tot bestanden alleen voor de functies op de telefoon. Elke gekoppelde telefoon kan vanaf de pc worden ingetrokken;",
+      "back-up van de telefoon, alleen als je die op de pc aanzet en op de telefoon de machtigingen geeft: foto's, documenten, contacten, agenda, sms en oproepgeschiedenis gaan van de telefoon naar een map op je pc, over hetzelfde versleutelde kanaal als Op afstand. In die map zijn de bestanden niet versleuteld: het is aan jou om die te beveiligen. De verwerkingsverantwoordelijke ontvangt niets. De machtigingen voor contacten, agenda, sms en oproepen worden alleen voor de back-up gebruikt, die voor toegankelijkheid alleen voor 'Cache wissen';",
       "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt; met ‘Snelheid testen’ gaat de uitwisseling met de servers van Speedtest van Ookla (Ookla, LLC), dat je IP-adres en de testgegevens ontvangt;",
       "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
       "sectie Muziekbibliotheek, als je „zoek jaar en cover op internet” aangevinkt laat: artiest en album komen, samen met je IP-adres, bij MusicBrainz en Cover Art Archive (Internet Archive) terecht;",
@@ -692,7 +706,8 @@
      "Het werk volgt altijd hetzelfde patroon: eerst de voorvertoning, dan uitvoeren. De knop voor de voorvertoning (<strong>Voorvertoning</strong>, <strong>Zoeken starten</strong>, afhankelijk van de sectie) toont in een tabel wat er met elk bestand zou gebeuren, zonder iets aan te raken. Alleen wat aangevinkt blijft, wordt uitgevoerd. Rijen met een probleem (naam al in gebruik, onleesbaar bestand) blijven vergrendeld en de kolom met opmerkingen zegt waarom. Voordat het programma iets doet, vraagt het om bevestiging.",
      "Taken lopen op de achtergrond: het venster blijft bruikbaar en de balk onderaan toont de voortgang. <strong>Stoppen</strong> onderbreekt de lopende taak. Wat al gedaan is, blijft gedaan en komt in het Logboek; de rest wordt niet aangeraakt.",
      "Als een taak minstens 20 seconden duurt en het venster intussen niet op de voorgrond staat, kan het programma een systeemmelding sturen als hij klaar is. De melding zet je aan in Instellingen (standaard staat hij uit).",
-     "Rechtsboven in elke sectie met velden staat <strong>Voorinstellingen</strong>: <strong>Opslaan...</strong> onthoudt de waarden van de sectie onder een naam, een naam kiezen in het menu zet ze terug, <strong>Verwijderen</strong> wist de gekozen voorinstelling."
+     "Rechtsboven in elke sectie met velden staat <strong>Voorinstellingen</strong>: <strong>Opslaan...</strong> onthoudt de waarden van de sectie onder een naam, een naam kiezen in het menu zet ze terug, <strong>Verwijderen</strong> wist de gekozen voorinstelling.",
+     "Als je het venster sluit, vraagt het programma of het moet afsluiten of als pictogram naast de klok moet blijven draaien. De vaste keuze staat in Instellingen, <strong>Bij het sluiten van het venster</strong>. Waar het pictogram niet kan worden geplaatst (op Linux hangt dat af van het bureaublad), blijft het venster open."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Toont de programma's die op de computer zijn geïnstalleerd, met de huidige versie en de beschikbare: met winget op Windows, apt, dnf, zypper of pacman op Linux (met apt alleen handmatig geïnstalleerde pakketten), Homebrew op de Mac. Druk op <strong>Zoeken starten</strong> om de lijst te lezen. Rood: belangrijke update (beveiliging of nieuwe hoofdversie). Oranje: al meer dan 6 maanden niet bijgewerkt.",
      "<strong>Zoeken</strong> filtert op naam of id, <strong>Alleen met updates</strong> verbergt de andere. <strong>Aangevinkte bijwerken</strong> werkt de gekozen bij; <strong>Alles bijwerken</strong> werkt alles bij wat een nieuwe versie heeft. Met winget en Homebrew gaat het bijwerken zonder apart venster, met een voortgangsbalk op elke regel. «Stoppen» breekt een download meteen af; een begonnen installatie wordt afgemaakt en de andere worden overgeslagen. Aan het eind wordt de lijst opnieuw gelezen.",
      "<strong>Aangevinkte de-installeren</strong> haalt de aangevinkte programma's van de computer, ook die zonder updates, na een vraag met de lijst. Op Windows opent de de-installatie in het aparte venster en sommige programma's stellen hun eigen vragen. Op Linux met apt wordt eerst een proefrun gedaan, en de vraag zegt ook welke andere pakketten mee zouden gaan omdat ze de aangevinkte nodig hebben; pacman en Homebrew weigeren uit zichzelf als een ander programma het nodig heeft.",
-     "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>."
+     "Een rij met een nieuwe versie maar een onzekere id (winget kort die soms in) kan niet worden aangevinkt: die wordt alleen bijgewerkt met <strong>Alles bijwerken</strong>.",
+     "Een groen vinkje markeert de programma's die je in de automatische update hebt gezet. Als er van een programma een nieuwere versie is, maar winget geen installatieprogramma heeft dat bij jouw installatie past, zegt de regel waarom en wordt het programma niet als bijgewerkt getoond."
     ]
    ],
    [
     "Netwerk",
     [
      "Bovenaan hoeveel je op dit moment downloadt en uploadt, met de grafiek van de laatste twee minuten. Daaronder, per netwerkadapter: adressen, router, DNS en verkeer sinds het aanzetten van de computer. <strong>Verbonden programma's</strong> toont welke programma's open verbindingen met internet hebben, en met wie.",
-     "<strong>Snelheid testen</strong> meet vertraging, download en upload met Speedtest (Ookla). Hij start alleen als je ja zegt en kan meer dan 1 GB verbruiken: pas op met mobiele data. Al het andere wordt van de computer gelezen, zonder online te gaan. <strong>Testen met Cloudflare</strong> meet met speed.cloudflare.com, zonder extra programma's, en verbruikt hoogstens 500 MB."
+     "<strong>Snelheid testen</strong> meet vertraging, download en upload met Speedtest (Ookla). Hij start alleen als je ja zegt en kan meer dan 1 GB verbruiken: pas op met mobiele data. Al het andere wordt van de computer gelezen, zonder online te gaan. <strong>Testen met Cloudflare</strong> meet met speed.cloudflare.com, zonder extra programma's, en verbruikt hoogstens 500 MB.",
+     "<strong>Eerdere tests</strong> toont de snelheidstests die al zijn gedaan, met een grafiek. Ze blijven op je computer, zonder adressen; <strong>Geschiedenis wissen</strong> verwijdert ze."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Bij <strong>Automatisch</strong> worden ze in deze volgorde geprobeerd. Nooit poorten open naar internet, nooit UPnP. Het kanaal is end-to-end versleuteld (Noise) met de sleutels die via de QR-code worden uitgewisseld: zelfs de relay kan niet lezen wat er doorgaat. De pc beantwoordt alleen een gesloten lijst met verzoeken: geen terminal, geen extern bureaublad, geen bestanden buiten de gedeelde mappen.",
      "Vanaf de telefoon: mappen en bestanden (ook naar en van de pc, met de vingerafdruk gecontroleerd aan het eind van de overdracht), ruimte, duplicaten, Prullenbak met ongedaan maken, gezondheid van schijven (ook USB-schijven, met smartmontools), monitor, bestandscontroles, tijdelijke bestanden, programma's die een bestand vergrendelen, automatiseringen (uitvoeren, inschakelen, uitschakelen), geïnstalleerde programma's (bijwerken en verwijderen alleen van die zonder vensters op de pc te verwijderen zijn), browsers, synchronisaties en back-ups die al op de pc zijn aangemaakt. Bestanden die uit de gedeelde mappen worden verwijderd, gaan naar de Prullenbak van de pc; de map “_da_svuotare” van de back-ups wordt niet vanaf de telefoon geleegd.",
+     "<strong>Back-up van de telefoon</strong>, in het onderdeel Op afstand: kies een map op de pc, wat er bewaard moet worden (foto's en video's, documenten, muziek, contacten, agenda, sms, oproepgeschiedenis, geïnstalleerde apps, andere mappen) en hoe vaak. De telefoon kopieert alleen nieuwe of gewijzigde bestanden, met Op afstand ingeschakeld en de app open; valt het netwerk weg, dan gaat hij verder waar hij was. Op de pc wordt niets verwijderd of overschreven: een gewijzigd bestand wordt naast het oude opgeslagen, en wat je van de telefoon verwijdert, blijft op de pc staan.",
+     "De interne gegevens van de apps en de chats kunnen niet worden gelezen: Android staat dat niet toe. De bestanden in de back-upmap zijn niet versleuteld. Je kunt ook een hele schijf delen, behalve die van Windows; vanaf een schijf die als geheel is gedeeld, kan de telefoon niets naar de Prullenbak sturen.",
      "De app heeft Android 11 of nieuwer nodig. Het is een ondertekende APK die je downloadt van deze site (downloadpagina, met de vingerafdruk van het certificaat) of van GitHub; hij staat niet in de Play Store. Hij heeft eigen versienummers. Vanaf de opdrachtregel van de pc: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgets",
     [
      "Kleine doorzichtige widgets op het bureaublad: netwerk, processor, geheugen, videokaart en schijven, in jouw kleuren.",
-     "Op de widget: rechtsklik voor de instellingen of om te verbergen."
+     "Op de widget: rechtsklik voor de instellingen of om te verbergen.",
+     "Widgets zijn alleen te zien zolang Master Organizer draait, met het venster of als pictogram: sluit je het programma af, dan verdwijnen ze, en ze komen terug als je het weer opent. <strong>Positie vergrendelen</strong> voorkomt dat je ze per ongeluk verplaatst; dicht bij de rand van het scherm klikken ze vanzelf vast.",
+     "De temperaturen van videokaart, schijven en processor verschijnen alleen waar het systeem ze laat uitlezen: op Windows ontbreekt die van de processor meestal."
     ]
    ],
    [
     "Klikken en macro's",
     [
      "Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster.",
+     "F6 start de automatische klikken en F7 de gekozen macro, ook vanuit een ander venster, zolang het programma open is. Macro's kun je naar een bestand exporteren en op een andere computer importeren: importeer alleen macro's die je vertrouwt.",
      "Windows laat niet klikken of typen in vensters die als administrator zijn geopend, als Master Organizer dat niet is.",
      "Linux: Wayland staat dit programma's niet toe: er is een X11-sessie (Xorg) nodig."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Uiterlijk</strong>: Vloeibaar glas (de standaard), Klassiek, Oceaan, Zonsondergang, Bos, Lavendel, Hoog contrast. Hoog contrast gebruikt effen zwart en wit en sterke randen, voor slechtzienden. Licht of donker wissel je met de knop rechtsonder; in het begin wordt het thema van het systeem gevolgd;",
       "<strong>Grootte</strong>: grotere of kleinere tekst en knoppen, van 80% tot 175%;",
       "<strong>Bij het opstarten</strong>: <strong>onthoudt de laatste waarden van elke sectie</strong> (standaard aan) zet de velden terug zoals ze waren toen je afsloot; <strong>Onthouden waarden vergeten</strong> wist ze, maar bewaart voorinstellingen en profielen;",
+      "<strong>Bij het sluiten van het venster</strong>: elke keer vragen, het programma afsluiten of als pictogram naast de klok laten draaien;",
       "<strong>Meldingen</strong>: <strong>waarschuwen als een lange taak klaar is (met het venster op de achtergrond)</strong>, standaard uit;",
       "<strong>Cloud</strong>: <strong>bestanden die alleen in de cloud staan (OneDrive, iCloud...) niet lezen: lezen downloadt ze</strong>, standaard aan (zie hieronder);",
       "<strong>Versie</strong>: <strong>waarschuwt als er een nieuwe versie uitkomt</strong> en <strong>Zoeken naar update</strong>;",
@@ -1297,6 +1320,7 @@
     "Een probleem melden",
     [
      "De knop <strong>Een probleem melden</strong> onderaan elke sectie opent een formulier: schrijf wat er is gebeurd, lees het bijgevoegde rapport en druk op <strong>Verzenden</strong>. Het komt alleen bij wie het programma ontwikkelt. Wil je liever openbaar melden, dan staat in <strong>Info en licentie</strong> de knop <strong>Informatie kopiëren voor de melding</strong>, om op GitHub te plakken.",
+     "Je kunt een schermafbeelding toevoegen met <strong>Een schermafbeelding van het venster bijvoegen</strong>: je ziet hem voor het verzenden, en door eroverheen te slepen maak je zwart wat je niet wilt verzenden. Zonder het vinkje wordt alleen de tekst verzonden.",
      "De gekopieerde tekst bevat:",
      [
       "versie van Master Organizer, systeem en architectuur;",

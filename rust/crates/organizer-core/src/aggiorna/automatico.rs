@@ -142,7 +142,10 @@ impl Riepilogo {
             ));
         }
         if !self.falliti.is_empty() {
-            let elenco: Vec<String> = self.falliti.iter().map(|(i, c)| format!("{i} ({c})")).collect();
+            let elenco: Vec<String> = self.falliti.iter().map(|(i, c)| match coda::motivo(*c) {
+                Some((breve, _)) => format!("{i} ({})", t(breve)),
+                None => format!("{i} ({c})"),
+            }).collect();
             p.push(tf("Non riusciti {0}: {1}.", &[&self.falliti.len(), &elenco.join(", ")]));
         }
         if self.fermato {

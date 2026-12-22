@@ -133,7 +133,7 @@
    ],
    [
     "Nuotolinė prieiga ir Android programėlė",
-    "Telefonas valdo Master Organizer kompiuteryje: failus, vietą, dublikatus, diskus, automatizavimus, atsargines kopijas. Šifruotas kanalas, susiejimas QR kodu, jokių į internetą atvirų prievadų."
+    "Telefonas valdo Master Organizer kompiuteryje: failus, vietą, dublikatus, diskus, automatizavimus, atsargines kopijas. Šifruotas kanalas, susiejimas QR kodu, jokių į internetą atvirų prievadų. Telefono nuotraukos, dokumentai ir kontaktai, nukopijuoti į kompiuterį."
    ],
    [
     "Diskų būklė",
@@ -357,6 +357,18 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.26.0": [
+   "Telefono atsarginė kopija: su Android programėle telefonas į kompiuterio aplanką kopijuoja nuotraukas, vaizdo įrašus, dokumentus, muziką, kontaktus, kalendorių, SMS žinutes, skambučius ir įdiegtas programėles. Tik naujus failus; jei ryšys nutrūksta, kopijavimas tęsiamas, o kompiuteryje niekas netrinama ir neperrašoma.",
+   "Nuotolinė prieiga: galima bendrinti ir visą diską, išskyrus Windows diską, o prie kiekvieno susieto telefono rodomas jo modelis.",
+   "Pataisyta: Windows sistemoje iš telefono pašalinti failai nepatekdavo į kompiuterio šiukšlinę, o programėlėje „Atšaukti paskutinį“ negrąžindavo telefono failų.",
+   "Lango uždarymas: pasirinkite, ar uždaryti programą, ar palikti ją įjungtą kaip piktogramą šalia laikrodžio.",
+   "Valdikliai: temperatūros ten, kur sistema leidžia jas nuskaityti, diskai su savo raide, užrakinama padėtis ir pritraukimas prie kraštų. Jie matomi tik veikiant programai. Po šio atnaujinimo vieną kartą atidarykite juos rankiniu būdu: paskui jie sugrįžta patys.",
+   "Spustelėjimai ir makrokomandos: F6 ir F7 paleidžia ir iš kito lango, makrokomandas galima eksportuoti ir importuoti.",
+   "Tinklas: greičio bandymų istorija su grafiku.",
+   "Pranešti apie problemą: galite pridėti ekrano kopiją, prieš tai ją peržiūrėję ir uždengę, ko nenorite siųsti.",
+   "Įdiegtos programos: žalia varnelė prie automatiškai atnaujinamų programų; atnaujinimas, kurio winget negali atlikti, neberodomas kaip „Atlikta“.",
+   "Android programėlė 0.2.9: „Išvalyti visų programėlių podėlį“ dabar iš tikrųjų išvalo jas po vieną (anksčiau pašalindavo tik kelis MB), gavus leidimą pati grįžta į programėlę ir pabaigoje pasako, kiek vietos atlaisvinta."
+  ],
   "0.25.0": [
    "Valdikliai: Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis.",
    "Spustelėjimai ir makrokomandos: Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
@@ -593,9 +605,11 @@
      [
       "pranešimas apie naują versiją: kiekvieno paleidimo metu programa perskaito mažą šios svetainės failą (<code>versione.json</code>), kad sužinotų, ar išleista naujesnė versija. Nesiunčia duomenų ar identifikatorių: svetainė gauna tik IP adresą ir programos versijos numerį, kaip per bet kurį apsilankymą, aukščiau nurodytomis sąlygomis. Galima išjungti programos Nustatymuose; naują versiją atsisiunčia ir įdiegia tik jei atsakai „Taip“, iš tos pačios svetainės, ir tik jei skaitmeninis parašas sutampa;",
       "„Pranešti apie problemą“, tik paspaudus Siųsti: priešais esantis tekstas (tai, ką parašote, kontaktas, jei jį paliekate, sistema, kompiuterio dalys ir seanso žurnalas, be kelių ir naudotojo vardo) patenka į šios svetainės serverį, jį skaito tik savininkas, kad pataisytų programą, ir po 180 dienų ištrinama. IP adresas kelias minutes laikomas atmintyje tik masiniam siuntimui sustabdyti ir nėra įrašomas. Keliai ir failų pavadinimai įtraukiami tik pažymėjus langelį;",
+      "prie „Pranešti apie problemą“ pridėta ekrano kopija, tik pažymėjus langelį: tai Master Organizer lango vaizdas, kuriame gali matytis keliai, failų pavadinimai ir jūsų naudotojo vardas. Matote ją prieš siųsdami ir galite uždengti jos dalis. Ji patenka į tą patį serverį, ją žiūri tik savininkas, ir po 180 dienų ji ištrinama;",
       "skyrius Programos: winget (Microsoft) arba apt/dnf/zypper/pacman, jums paprašius, atsisiunčia jūsų pasirinktas programas ir ieško naujinimų;",
       "grupė Eksportas, tik jei susiejate paskyrą: programa tiesiogiai bendrauja su jūsų pasirinkta paslauga (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music arba jūsų pačių Jellyfin ar Emby serveriu), kad perskaitytų jūsų duomenis ir išsaugotų juos CSV formatu jūsų kompiuteryje; naudojant Spotify „Importuoti“, taip pat kad įrašytų juos į jūsų nurodytą paskyrą. Prieigos tokenai ir slapukai lieka užšifruoti jūsų kompiuteryje, slaptažodžiai neišsaugomi, o duomenų valdytojas nieko negauna. Kiekviena paslauga užklausą tvarko pagal savo privatumo pranešimą. „Kitos paslaugos“ naudoja neoficialius kelius, kurie gali prieštarauti paslaugos sąlygoms: programa tai pasako prieš susiejant;",
       "Nuotolinė prieiga ir Android programėlė, tik jei jas įjungiate: telefonas valdo programą šifruotu kanalu (Noise), susietu QR kodu, kuris galioja tik vieną kartą; duomenys keliauja iš kompiuterio į telefoną ir ten lieka, valdytojui nepatenka nieko. Ryšys eina per jūsų namų tinklą, per Tailscale (Tailscale Inc., kuri tvarko įrenginių IP adresus pagal savo privatumo politiką) arba per jūsų pačių laikomą retransliatorių, kuris mato tik IP adresus, laiką ir srauto kiekį. Android programėlė neturi paskyros, reklamų ar telemetrijos; kamerą naudoja tik QR kodui nuskaityti, o prieigą prie failų tik funkcijoms telefone. Kiekvieną susietą telefoną galima atšaukti iš kompiuterio;",
+      "telefono atsarginė kopija, tik jei ją įjungiate kompiuteryje ir suteikiate leidimus telefone: nuotraukos, dokumentai, kontaktai, kalendorius, SMS žinutės ir skambučių žurnalas keliauja iš telefono į jūsų kompiuterio aplanką tuo pačiu šifruotu kanalu, kurį naudoja Nuotolinė prieiga. Tame aplanke failai nėra šifruoti: jį apsaugoti turite jūs. Duomenų valdytojas nieko negauna. Kontaktų, kalendoriaus, SMS žinučių ir skambučių leidimai naudojami tik atsarginei kopijai, pritaikomumo leidimas – tik funkcijai „Išvalyti podėlį“;",
       "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą; pasirinkus „Išbandyti greitį“ duomenimis keičiamasi su „Ookla“ (Ookla, LLC) Speedtest serveriais, ir „Ookla“ gauna jūsų IP adresą bei bandymo duomenis;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
       "skyrius Muzikos biblioteka, jei paliekate varnelę „ieškoti metų ir viršelio tinkle“: atlikėjas ir albumas kartu su jūsų IP adresu pasiekia MusicBrainz ir Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Darbas visada vyksta pagal tą pačią tvarką: pirmiausia peržiūra, tada vykdymas. Peržiūros mygtukas (<strong>Peržiūra</strong>, <strong>Pradėti paiešką</strong>, priklausomai nuo skyriaus) lentelėje parodo, kas nutiktų kiekvienam failui, nieko nekeičiant. Vykdoma tik tai, kas lieka pažymėta. Eilutės su problema (pavadinimas jau užimtas, neperskaitomas failas) lieka užrakintos, o pastabų stulpelyje parašyta kodėl. Prieš veikdama programa prašo patvirtinimo.",
      "Darbai vyksta fone: langu galima naudotis toliau, o juosta apačioje rodo eigą. <strong>Stabdyti</strong> nutraukia esamą darbą. Kas jau padaryta, lieka padaryta ir patenka į Žurnalą; likusi dalis nekeičiama.",
      "Jei darbas trunka bent 20 sekundžių, o langas tuo metu nėra priekiniame plane, programa baigusi gali parodyti sistemos pranešimą. Pranešimas įjungiamas Nustatymuose (numatytai jis išjungtas).",
-     "Kiekvieno skyriaus su laukais viršuje dešinėje yra <strong>Išankstinės nuostatos</strong>: <strong>Įrašyti...</strong> įsimena skyriaus reikšmes tam tikru pavadinimu, pasirinkus pavadinimą meniu jos grąžinamos, <strong>Pašalinti</strong> ištrina pasirinktą."
+     "Kiekvieno skyriaus su laukais viršuje dešinėje yra <strong>Išankstinės nuostatos</strong>: <strong>Įrašyti...</strong> įsimena skyriaus reikšmes tam tikru pavadinimu, pasirinkus pavadinimą meniu jos grąžinamos, <strong>Pašalinti</strong> ištrina pasirinktą.",
+     "Kai uždarote langą, programa paklausia, ar užsidaryti, ar likti įjungta kaip piktograma šalia laikrodžio. Nuolatinis pasirinkimas daromas Nustatymuose: <strong>Uždarant langą</strong>. Kur piktogramos padėti negalima (Linux sistemoje tai priklauso nuo darbalaukio aplinkos), langas lieka atidarytas."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Parodo kompiuteryje įdiegtas programas su esama ir prieinama versija: su winget Windows, apt, dnf, zypper arba pacman Linux (su apt tik rankiniu būdu įdiegti paketai), Homebrew Mac. Sąrašui nuskaityti paspauskite <strong>Pradėti paiešką</strong>. Raudona: svarbus naujinys (saugumas arba nauja pagrindinė versija). Oranžinė: neatnaujinta daugiau nei 6 mėnesius.",
      "<strong>Ieškoti</strong> filtruoja pagal pavadinimą arba id, <strong>Tik su naujinimais</strong> paslepia kitas. <strong>Atnaujinti pažymėtus</strong> atnaujina pasirinktas; <strong>Atnaujinti viską</strong> atnaujina viską, kas turi naują versiją. Su winget ir Homebrew atnaujinama be atskiro lango, kiekvienoje eilutėje rodoma eigos juosta. «Stabdyti» iškart nutraukia atsisiuntimą; pradėtas diegimas užbaigiamas, o kiti praleidžiami. Pabaigoje sąrašas perskaitomas iš naujo.",
      "<strong>Pašalinti pažymėtus</strong> pašalina iš kompiuterio pažymėtas programas, taip pat ir tas, kurios neturi naujinimų, po klausimo su jų sąrašu. Windows sistemoje šalinimas atsidaro atskirame lange, o kai kurios programos užduoda savo klausimus. Linux su apt pirmiausia atliekamas bandomasis paleidimas, ir klausime nurodoma, kokie kiti paketai būtų pašalinti, nes jiems reikia pažymėtųjų; pacman ir Homebrew patys atsisako, jei jų reikia kitai programai.",
-     "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>."
+     "Eilutės su nauja versija, bet neaiškiu id (winget kartais jį sutrumpina) pažymėti negalima: ji atnaujinama tik su <strong>Atnaujinti viską</strong>.",
+     "Žalia varnelė žymi programas, kurias įtraukėte į automatinį atnaujinimą. Jei yra naujesnė programos versija, bet winget neturi jūsų įdiegčiai tinkamos diegimo programos, eilutėje nurodoma priežastis ir programa nerodoma kaip atnaujinta."
     ]
    ],
    [
     "Tinklas",
     [
      "Viršuje: kiek dabar atsisiunčiate ir išsiunčiate, su paskutinių dviejų minučių grafiku. Žemiau, kiekvienai tinklo plokštei: adresai, maršrutizatorius, DNS ir srautas nuo kompiuterio įjungimo. <strong>Prisijungusios programos</strong> išvardija, kurios programos turi atvirus ryšius su internetu ir su kuo.",
-     "<strong>Išbandyti greitį</strong> išmatuoja vėlinimą, atsisiuntimą ir išsiuntimą su Speedtest (Ookla). Paleidžiama tik jums pasakius taip ir gali sunaudoti daugiau nei 1 GB: atsargiai su mobiliaisiais duomenimis. Visa kita skaitoma iš kompiuterio, neprisijungiant prie interneto. <strong>Tikrinti su Cloudflare</strong> matuoja su speed.cloudflare.com, be papildomų programų, ir sunaudoja ne daugiau kaip 500 MB."
+     "<strong>Išbandyti greitį</strong> išmatuoja vėlinimą, atsisiuntimą ir išsiuntimą su Speedtest (Ookla). Paleidžiama tik jums pasakius taip ir gali sunaudoti daugiau nei 1 GB: atsargiai su mobiliaisiais duomenimis. Visa kita skaitoma iš kompiuterio, neprisijungiant prie interneto. <strong>Tikrinti su Cloudflare</strong> matuoja su speed.cloudflare.com, be papildomų programų, ir sunaudoja ne daugiau kaip 500 MB.",
+     "<strong>Ankstesni testai</strong> rodo jau atliktus greičio bandymus su grafiku. Jie lieka jūsų kompiuteryje, be adresų; <strong>Išvalyti istoriją</strong> juos pašalina."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Režimu <strong>Automatiškai</strong> jie bandomi šia tvarka. Niekada jokių į internetą atvirų prievadų, niekada UPnP. Kanalas šifruotas nuo galo iki galo (Noise), raktais pasikeičiama per QR kodą: net retransliatorius negali perskaityti, kas perduodama. Kompiuteris atsako tik į uždarą užklausų sąrašą: jokio terminalo, jokio nuotolinio darbalaukio, jokių failų už bendrinamų aplankų ribų.",
      "Iš telefono: aplankai ir failai (taip pat į kompiuterį ir iš jo, perdavimo pabaigoje patikrinant kontrolinę sumą), vieta, dublikatai, Šiukšlinė su atšaukimu, diskų būklė (ir USB diskų, su smartmontools), stebėjimas, failų patikros, laikinieji failai, failą užrakinusios programos, automatizavimai (vykdyti, įjungti, išjungti), įdiegtos programos (atnaujinti ir pašalinti tik tas, kurios šalinamos be langų kompiuteryje), naršyklės, sinchronizavimai ir jau kompiuteryje sukurtos atsarginės kopijos. Iš bendrinamų aplankų pašalinti failai keliauja į kompiuterio Šiukšlinę; atsarginių kopijų aplankas „_da_svuotare“ iš telefono neištuštinamas.",
+     "<strong>Telefono atsarginė kopija</strong>, skyriuje Nuotolinė prieiga: pasirinkite kompiuterio aplanką, ką išsaugoti (nuotraukas ir vaizdo įrašus, dokumentus, muziką, kontaktus, kalendorių, SMS žinutes, skambučių žurnalą, įdiegtas programėles, kitus aplankus) ir kaip dažnai. Telefonas kopijuoja tik naujus arba pakeistus failus, kai Nuotolinė prieiga įjungta, o programėlė atidaryta; jei ryšys nutrūksta, tęsia nuo ten, kur sustojo. Kompiuteryje niekas netrinama ir neperrašoma: pakeistas failas išsaugomas šalia senojo, o tai, ką ištrinate telefone, kompiuteryje lieka.",
+     "Programėlių vidinių duomenų ir pokalbių perskaityti negalima: Android to neleidžia. Atsarginės kopijos aplanke esantys failai nėra šifruoti. Galite bendrinti ir visą diską, išskyrus Windows diską; jei bendrinamas visas diskas, telefonas iš jo negali nieko perkelti į šiukšlinę.",
      "Programėlei reikia Android 11 ar naujesnės. Tai pasirašytas APK, atsisiunčiamas iš šios svetainės (atsisiuntimo puslapis, su sertifikato kontroline suma) arba iš GitHub; jo nėra Play Store. Ji turi savo versijų numerius. Iš kompiuterio komandinės eilutės: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Valdikliai",
     [
      "Maži permatomi valdikliai darbalaukyje: tinklas, procesorius, atmintis, vaizdo plokštė ir diskai norimomis spalvomis.",
-     "Ant valdiklio: dešinysis paspaudimas atveria nustatymus arba jį paslepia."
+     "Ant valdiklio: dešinysis paspaudimas atveria nustatymus arba jį paslepia.",
+     "Valdikliai matomi tik veikiant Master Organizer, lange arba kaip piktograma: jei programą uždarote, jie dingsta, o kai vėl ją atidarote, sugrįžta. <strong>Užrakinti padėtį</strong> neleidžia jų netyčia perkelti; prie ekrano krašto jie patys prisitraukia.",
+     "Vaizdo plokštės, diskų ir procesoriaus temperatūra rodoma tik ten, kur sistema leidžia ją nuskaityti: Windows sistemoje procesoriaus temperatūros paprastai nėra."
     ]
    ],
    [
     "Spustelėjimai ir makrokomandos",
     [
      "Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
+     "F6 paleidžia automatinius spustelėjimus, o F7 pasirinktą makrokomandą, ir iš kito lango, kol programa atidaryta. Makrokomandas galima eksportuoti į failą ir importuoti kitame kompiuteryje: importuokite tik tas, kuriomis pasitikite.",
      "Windows neleidžia spustelėti ir rašyti languose, atidarytuose administratoriaus teisėmis, jei Master Organizer jų neturi.",
      "Linux: Wayland to programoms neleidžia: reikia X11 (Xorg) seanso."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Išvaizda</strong>: Skystas stiklas (numatyta), Klasikinis, Vandenynas, Saulėlydis, Miškas, Levanda, Didelis kontrastas. Didelis kontrastas naudoja grynai juodą ir baltą bei ryškius rėmelius, silpnaregiams. Šviesi ar tamsi tema keičiama mygtuku apačioje dešinėje; iš pradžių laikomasi sistemos temos;",
       "<strong>Dydis</strong>: didesnis ar mažesnis tekstas ir mygtukai, nuo 80% iki 175%;",
       "<strong>Paleidžiant</strong>: <strong>prisiminti paskutines kiekvieno skyriaus reikšmes</strong> (numatytai įjungta) grąžina laukus tokius, kokie buvo uždarant; <strong>Pamiršti įsimintas reikšmes</strong> jas ištrina, palikdama išankstines nuostatas ir profilius;",
+      "<strong>Uždarant langą</strong>: klausti kaskart, uždaryti programą arba likti piktograma šalia laikrodžio;",
       "<strong>Pranešimai</strong>: <strong>pranešti, kai baigiasi ilgas darbas (kai langas fone)</strong>, numatytai išjungta;",
       "<strong>Debesis</strong>: <strong>neskaityti tik debesyje esančių failų (OneDrive, iCloud...): skaitymas juos atsisiunčia</strong>, numatytai įjungta (žr. toliau);",
       "<strong>Versija</strong>: <strong>praneša, kai išeina nauja versija</strong> ir <strong>Tikrinti, ar yra naujinys</strong>;",
@@ -1297,6 +1320,7 @@
     "Pranešti apie problemą",
     [
      "Mygtukas <strong>Pranešti apie problemą</strong> kiekvieno skyriaus apačioje atveria formą: parašykite, kas nutiko, perskaitykite pridėtą ataskaitą ir paspauskite <strong>Siųsti</strong>. Ją gauna tik programos kūrėjas. Jei norite pranešti viešai, skyriuje <strong>Informacija ir licencija</strong> yra <strong>Kopijuoti informaciją pranešimui</strong>, kurį įklijuosite į „GitHub“.",
+     "Galite pridėti ekrano kopiją pasirinkę <strong>Pridėti lango ekrano kopiją</strong>: matote ją prieš siųsdami, o vilkdami per ją užjuodinate tai, ko nenorite siųsti. Be varnelės išsiunčiamas tik tekstas.",
      "Nukopijuotame tekste yra:",
      [
       "Master Organizer versija, sistema ir architektūra;",

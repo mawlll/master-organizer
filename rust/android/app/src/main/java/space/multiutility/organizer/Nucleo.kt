@@ -24,9 +24,12 @@ object Nucleo {
     }
 }
 
+/** Un percorso di Windows come lo si scrive: senza il prefisso `\\?\` che gli mette il sistema. */
+fun leggibile(testo: String) = testo.replace("\\\\?\\UNC\\", "\\\\").replace("\\\\?\\", "")
+
 class Problema(messaggio: String) : Exception(messaggio)
 
-/** Marca e nome commerciale del telefono, con la sigla: «OnePlus 11 5G (CPH2449)». */
+/** Marca e nome commerciale del telefono, con la sigla: «Marca Modello 5 (ABC1234)». */
 fun modelloTelefono(): String {
     fun prop(nome: String) = runCatching {
         Runtime.getRuntime().exec(arrayOf("/system/bin/getprop", nome)).inputStream.bufferedReader().use { it.readText().trim() }

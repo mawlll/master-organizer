@@ -133,7 +133,7 @@
    ],
    [
     "Remote und Android-App",
-    "Das Handy steuert Master Organizer auf dem PC: Dateien, Platz, Duplikate, Laufwerke, Automatisierungen, Backups. Verschlüsselter Kanal, Kopplung per QR-Code, keine offenen Ports ins Internet."
+    "Das Handy steuert Master Organizer auf dem PC: Dateien, Platz, Duplikate, Laufwerke, Automatisierungen, Backups. Verschlüsselter Kanal, Kopplung per QR-Code, keine offenen Ports ins Internet. Fotos, Dokumente und Kontakte des Handys, auf den PC kopiert."
    ],
    [
     "Datenträgerzustand",
@@ -357,6 +357,18 @@
   "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
  },
  "novita": {
+  "0.26.0": [
+   "Telefon-Sicherung: Mit der Android-App kopiert das Handy Fotos, Videos, Dokumente, Musik, Kontakte, Kalender, SMS, Anrufe und installierte Apps in einen Ordner auf dem PC. Nur neue Dateien; bricht das Netzwerk ab, geht es danach weiter, und auf dem PC wird nichts gelöscht oder überschrieben.",
+   "Remote: Auch ein ganzes Laufwerk lässt sich teilen, außer dem von Windows, und neben jedem gekoppelten Handy steht das Modell.",
+   "Behoben: Unter Windows kamen vom Handy aus entfernte Dateien nicht im Papierkorb des PCs an, und in der App legte „Letzte Aktion rückgängig machen“ die Dateien des Handys nicht zurück.",
+   "Schließen des Fensters: Wähle, ob das Programm beendet wird oder als Symbol neben der Uhr weiterläuft.",
+   "Widgets: Temperaturen, wo das System sie auslesen lässt, Laufwerke mit ihrem Buchstaben, sperrbare Position und Einrasten an den Rändern. Sie sind nur zu sehen, solange das Programm läuft. Öffne sie nach dieser Aktualisierung einmal von Hand: Danach kommen sie von selbst zurück.",
+   "Klicks und Makros: F6 und F7 zum Starten auch aus einem anderen Fenster, Makros zum Exportieren und Importieren.",
+   "Netzwerk: der Verlauf der Geschwindigkeitstests, mit Diagramm.",
+   "Ein Problem melden: Du kannst ein Bildschirmfoto anhängen, nachdem du es gesehen und abgedeckt hast, was du nicht senden willst.",
+   "Installierte Programme: grüner Haken bei denen in der automatischen Aktualisierung; eine Aktualisierung, die winget nicht durchführen kann, erscheint nicht mehr als „Fertig“.",
+   "Android-App 0.2.9: „Cache aller Apps leeren“ bereinigt sie jetzt wirklich eine nach der anderen (vorher wurden nur wenige MB entfernt), kehrt nach der Berechtigung von selbst zur App zurück und sagt am Ende, wie viel Speicherplatz frei geworden ist."
+  ],
   "0.25.0": [
    "Widgets: Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.",
    "Klicks und Makros: Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.",
@@ -593,9 +605,11 @@
      [
       "Hinweis auf eine neue Version: bei jedem Start liest das Programm eine kleine Datei dieser Website (<code>versione.json</code>), um zu erfahren, ob eine neuere Version erschienen ist. Es sendet keine Daten und keine Kennungen: Die Website erhält nur die IP-Adresse und die Versionsnummer des Programms, wie bei jedem Besuch, zu den oben beschriebenen Bedingungen. Der Hinweis lässt sich in den Einstellungen des Programms abschalten; die neue Version wird nur heruntergeladen und installiert, wenn Sie „Ja“ antworten, von derselben Website und nur, wenn die digitale Signatur stimmt;",
       "„Ein Problem melden“, nur wenn du auf Senden drückst: Der angezeigte Text (was du schreibst, der Kontakt, falls angegeben, System, Bauteile des Computers und Sitzungsprotokoll, ohne Pfade und Benutzername) gelangt zum Server dieser Website, wird nur vom Inhaber gelesen, um das Programm zu korrigieren, und nach 180 Tagen gelöscht. Die IP-Adresse bleibt nur wenige Minuten im Arbeitsspeicher, um Massensendungen zu stoppen, und wird nicht gespeichert. Pfade und Dateinamen sind nur enthalten, wenn du das Häkchen setzt;",
+      "Bildschirmfoto als Anhang zu „Ein Problem melden“, nur wenn du das Häkchen setzt: Es ist das Bild des Fensters von Master Organizer und kann Pfade, Dateinamen und deinen Benutzernamen zeigen. Du siehst es vor dem Senden und kannst Teile davon abdecken. Es gelangt zum selben Server, wird nur vom Inhaber angesehen und nach 180 Tagen gelöscht;",
       "Bereich Programme: winget (Microsoft) oder apt/dnf/zypper/pacman laden die von dir gewählten Programme herunter und suchen nach Updates, wenn du es verlangst;",
       "Gruppe Export, nur wenn du ein Konto verbindest: Das Programm spricht direkt mit dem Dienst, den du wählst (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music oder dein eigener Jellyfin- oder Emby-Server), um deine Daten zu lesen und sie als CSV auf deinem Computer zu speichern; mit „Importieren“ von Spotify auch, um sie in das Konto zu schreiben, das du angibst. Zugriffstoken und Cookies bleiben verschlüsselt auf deinem Computer, Passwörter werden nicht gespeichert, und der Verantwortliche erhält nichts. Jeder Dienst verarbeitet die Anfrage nach seiner eigenen Datenschutzerklärung. „Andere Dienste“ nutzt inoffizielle Wege, die gegen die Nutzungsbedingungen des Dienstes verstoßen können: Das Programm sagt es dir vor dem Verbinden;",
       "Remote und Android-App, nur wenn du sie einschaltest: Das Handy steuert das Programm über einen verschlüsselten Kanal (Noise), gekoppelt per QR-Code, der nur einmal gilt; die Daten gehen vom PC zum Handy und bleiben dort, beim Verantwortlichen kommt nichts an. Die Verbindung läuft über dein Heimnetz, über Tailscale (Tailscale Inc., die die IP-Adressen der Geräte nach ihrer eigenen Datenschutzerklärung verarbeitet) oder über ein Relay, das du selbst betreibst und das nur IP-Adressen, Uhrzeiten und Datenmenge sieht. Die Android-App hat kein Konto, keine Werbung und keine Telemetrie; sie nutzt die Kamera nur zum Lesen des QR-Codes und den Dateizugriff nur für die Funktionen auf dem Handy. Jedes gekoppelte Handy kann am PC widerrufen werden;",
+      "Telefon-Sicherung, nur wenn du sie am PC einschaltest und auf dem Handy die Berechtigungen erteilst: Fotos, Dokumente, Kontakte, Kalender, SMS und Anrufliste gehen vom Handy in einen Ordner auf deinem PC, über denselben verschlüsselten Kanal wie Remote. In diesem Ordner sind die Dateien nicht verschlüsselt: Ihn zu schützen ist deine Sache. Der Verantwortliche erhält nichts. Die Berechtigungen für Kontakte, Kalender, SMS und Anrufe dienen nur der Sicherung, die für Bedienungshilfen nur „Cache leeren“;",
       "Bereich Netzwerk, Geschwindigkeitstest, wenn du ihn startest: Er tauscht Testdaten mit speed.cloudflare.com (Cloudflare, Inc.) aus, das deine IP-Adresse erhält; mit „Geschwindigkeit testen“ läuft der Austausch mit den Servern von Speedtest von Ookla (Ookla, LLC), das deine IP-Adresse und die Testdaten erhält;",
       "Bereich Durchsuchbare PDFs, beim ersten Mal, wenn du eine Sprache nutzt: Die Sprachdatei wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse erhält. Die Dokumente werden auf deinem Computer gelesen und nirgendwohin gesendet;",
       "Bereich Musikbibliothek, wenn du das Häkchen bei „Jahr und Cover im Netz suchen“ lässt: Interpret und Album gelangen zusammen mit deiner IP-Adresse an MusicBrainz und Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Die Arbeit folgt immer demselben Muster: zuerst die Vorschau, dann die Ausführung. Die Vorschau-Schaltfläche (<strong>Vorschau</strong>, <strong>Suche starten</strong>, je nach Bereich) zeigt in einer Tabelle, was mit jeder Datei passieren würde, ohne etwas anzufassen. Ausgeführt wird nur, was markiert bleibt. Zeilen mit einem Problem (Name schon vergeben, unlesbare Datei) bleiben gesperrt, und die Spalte mit den Hinweisen sagt, warum. Bevor es handelt, bittet das Programm um Bestätigung.",
      "Aufgaben laufen im Hintergrund: Das Fenster bleibt benutzbar, und die Leiste unten zeigt den Fortschritt. <strong>Anhalten</strong> unterbricht die laufende Aufgabe. Was schon erledigt ist, bleibt erledigt und kommt ins Protokoll; der Rest wird nicht angefasst.",
      "Wenn eine Aufgabe mindestens 20 Sekunden dauert und das Fenster in der Zwischenzeit nicht im Vordergrund ist, kann das Programm am Ende eine Systembenachrichtigung senden. Die Benachrichtigung wird in den Einstellungen eingeschaltet (standardmäßig ist sie aus).",
-     "Oben rechts in jedem Bereich mit Feldern gibt es <strong>Voreinstellungen</strong>: <strong>Speichern...</strong> merkt sich die Werte des Bereichs unter einem Namen, die Wahl eines Namens im Menü stellt sie wieder her, <strong>Entfernen</strong> löscht die gewählte."
+     "Oben rechts in jedem Bereich mit Feldern gibt es <strong>Voreinstellungen</strong>: <strong>Speichern...</strong> merkt sich die Werte des Bereichs unter einem Namen, die Wahl eines Namens im Menü stellt sie wieder her, <strong>Entfernen</strong> löscht die gewählte.",
+     "Wenn du das Fenster schließt, fragt das Programm, ob es beendet werden oder als Symbol neben der Uhr weiterlaufen soll. Die feste Wahl steht in den Einstellungen, <strong>Beim Schließen des Fensters</strong>. Wo das Symbol nicht angezeigt werden kann (unter Linux hängt das vom Desktop ab), bleibt das Fenster offen."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Zeigt die auf dem Computer installierten Programme mit der aktuellen und der verfügbaren Version: mit winget unter Windows, apt, dnf, zypper oder pacman unter Linux (bei apt nur von Hand installierte Pakete), Homebrew auf dem Mac. Drücke <strong>Suche starten</strong>, um die Liste zu lesen. Rot: wichtiges Update (Sicherheit oder neue Hauptversion). Orange: seit mehr als 6 Monaten nicht aktualisiert.",
      "<strong>Suchen</strong> filtert nach Name oder ID, <strong>Nur mit Updates</strong> blendet die anderen aus. <strong>Markierte aktualisieren</strong> aktualisiert die gewählten; <strong>Alle aktualisieren</strong> aktualisiert alles, was eine neue Version hat. Mit winget und Homebrew läuft das Update ohne eigenes Fenster, mit einem Fortschrittsbalken in jeder Zeile. «Stopp» bricht einen Download sofort ab; eine begonnene Installation wird zu Ende geführt, die übrigen werden übersprungen. Am Ende wird die Liste neu gelesen.",
      "<strong>Markierte deinstallieren</strong> entfernt die markierten Programme vom Computer, auch die ohne Updates, nach einer Frage mit der Liste. Unter Windows öffnet sich die Deinstallation im separaten Fenster, und manche Programme stellen eigene Fragen. Unter Linux mit apt gibt es zuerst einen Probelauf, und die Frage nennt auch, welche anderen Pakete mitgehen würden, weil sie die markierten brauchen; pacman und Homebrew verweigern es von selbst, wenn ein anderes Programm es braucht.",
-     "Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert."
+     "Eine Zeile mit neuer Version, aber unsicherer ID (winget kürzt sie manchmal) kann nicht markiert werden: Sie wird nur mit <strong>Alle aktualisieren</strong> aktualisiert.",
+     "Ein grüner Haken kennzeichnet die Programme, die du in die automatische Aktualisierung aufgenommen hast. Gibt es für ein Programm eine neuere Version, aber winget hat kein Installationsprogramm, das zu deiner Installation passt, nennt die Zeile den Grund, und das Programm wird nicht als aktualisiert angezeigt."
     ]
    ],
    [
     "Netzwerk",
     [
      "Oben, wie viel du gerade herunter- und hochlädst, mit dem Diagramm der letzten zwei Minuten. Darunter, für jeden Netzwerkadapter: Adressen, Router, DNS und Datenverkehr seit dem Einschalten des Computers. <strong>Verbundene Programme</strong> listet auf, welche Programme offene Verbindungen ins Internet haben, und mit wem.",
-     "<strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit Speedtest (Ookla). Startet nur, wenn du Ja sagst, und kann mehr als 1 GB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen. <strong>Mit Cloudflare testen</strong> misst mit speed.cloudflare.com, ohne zusätzliche Programme, und verbraucht höchstens 500 MB."
+     "<strong>Geschwindigkeit testen</strong> misst Latenz, Download und Upload mit Speedtest (Ookla). Startet nur, wenn du Ja sagst, und kann mehr als 1 GB verbrauchen: Vorsicht bei mobilen Daten. Alles andere wird vom Computer gelesen, ohne ins Netz zu gehen. <strong>Mit Cloudflare testen</strong> misst mit speed.cloudflare.com, ohne zusätzliche Programme, und verbraucht höchstens 500 MB.",
+     "<strong>Frühere Tests</strong> zeigt die bereits durchgeführten Geschwindigkeitstests mit einem Diagramm. Sie bleiben auf deinem Computer, ohne Adressen; <strong>Verlauf löschen</strong> entfernt sie."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Bei <strong>Automatisch</strong> werden sie in dieser Reihenfolge versucht. Nie offene Ports ins Internet, nie UPnP. Der Kanal ist Ende-zu-Ende verschlüsselt (Noise), mit den Schlüsseln, die über den QR-Code ausgetauscht werden: Nicht einmal das Relay kann lesen, was durchgeht. Der PC beantwortet nur eine geschlossene Liste von Anfragen: kein Terminal, kein Remote-Desktop, keine Dateien außerhalb der geteilten Ordner.",
      "Vom Handy aus: Ordner und Dateien (auch zum und vom PC, mit Prüfsummen-Kontrolle am Ende der Übertragung), Platz, Duplikate, Papierkorb mit Rückgängig, Zustand der Laufwerke (auch USB-Laufwerke, mit smartmontools), Monitor, Dateiprüfungen, temporäre Dateien, Programme, die eine Datei sperren, Automatisierungen (ausführen, einschalten, ausschalten), installierte Programme (aktualisieren und deinstallieren nur die, die sich ohne Fenster auf dem PC entfernen lassen), Browser, Synchronisierungen und Backups, die schon auf dem PC angelegt sind. Aus den geteilten Ordnern entfernte Dateien kommen in den Papierkorb des PCs; der Ordner „_da_svuotare“ der Backups wird nicht vom Handy aus geleert.",
+     "<strong>Telefon-Sicherung</strong>, im Bereich Remote: Wähle einen Ordner auf dem PC, was gesichert werden soll (Fotos und Videos, Dokumente, Musik, Kontakte, Kalender, SMS, Anrufliste, installierte Apps, andere Ordner) und wie oft. Das Handy kopiert nur neue oder geänderte Dateien, bei eingeschaltetem Remote und geöffneter App; bricht das Netzwerk ab, macht es dort weiter, wo es war. Auf dem PC wird nichts gelöscht oder überschrieben: Eine geänderte Datei wird neben der alten gespeichert, und was du auf dem Handy löschst, bleibt auf dem PC.",
+     "Die internen Daten der Apps und die Chats können nicht gelesen werden: Android erlaubt es nicht. Die Dateien im Sicherungsordner sind nicht verschlüsselt. Du kannst auch ein ganzes Laufwerk teilen, außer dem von Windows; von einem komplett geteilten Laufwerk kann das Handy nichts in den Papierkorb legen.",
      "Die App braucht Android 11 oder neuer. Sie ist eine signierte APK von dieser Seite (Download-Seite, mit dem Fingerabdruck des Zertifikats) oder von GitHub; sie ist nicht im Play Store. Sie hat eigene Versionsnummern. Über die Befehlszeile des PCs: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgets",
     [
      "Kleine transparente Widgets auf dem Desktop: Netzwerk, Prozessor, Speicher, Grafikkarte und Laufwerke, in deinen Farben.",
-     "Auf dem Widget: Rechtsklick für die Einstellungen oder zum Ausblenden."
+     "Auf dem Widget: Rechtsklick für die Einstellungen oder zum Ausblenden.",
+     "Widgets sind nur zu sehen, solange Master Organizer läuft, mit Fenster oder als Symbol: Beendest du das Programm, verschwinden sie, öffnest du es wieder, kommen sie zurück. <strong>Position sperren</strong> verhindert, dass du sie versehentlich verschiebst; nahe am Bildschirmrand rasten sie von selbst ein.",
+     "Die Temperaturen von Grafikkarte, Laufwerken und Prozessor erscheinen nur dort, wo das System sie auslesen lässt: Unter Windows fehlt die des Prozessors meistens."
     ]
    ],
    [
     "Klicks und Makros",
     [
      "Automatische Klicks in Abständen sowie Maus- und Tastaturmakros zum Aufnehmen und Wiederholen. F8 (Mac: Esc) stoppt alles, aus jedem Fenster.",
+     "F6 startet die automatischen Klicks und F7 das gewählte Makro, auch aus einem anderen Fenster, solange das Programm offen ist. Makros lassen sich in eine Datei exportieren und auf einem anderen Computer importieren: Importiere nur die, denen du vertraust.",
      "Windows erlaubt kein Klicken oder Tippen in als Administrator geöffneten Fenstern, wenn Master Organizer es nicht ist.",
      "Linux: Wayland erlaubt das Programmen nicht: Es braucht eine X11-Sitzung (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Aussehen</strong>: Liquid glass (Standard), Klassisch, Ozean, Sonnenuntergang, Wald, Lavendel, Hoher Kontrast. Hoher Kontrast verwendet reines Schwarz und Weiß und kräftige Rahmen, für Menschen mit Sehschwäche. Hell oder dunkel wird mit der Schaltfläche unten rechts gewechselt; anfangs wird das Design des Systems übernommen;",
       "<strong>Größe</strong>: größere oder kleinere Texte und Schaltflächen, von 80% bis 175%;",
       "<strong>Beim Start</strong>: <strong>merkt sich die letzten Werte jedes Bereichs</strong> (standardmäßig an) stellt die Felder so wieder her, wie sie beim Schließen waren; <strong>Gemerkte Werte vergessen</strong> löscht sie und behält Voreinstellungen und Profile;",
+      "<strong>Beim Schließen des Fensters</strong>: jedes Mal fragen, das Programm beenden oder als Symbol neben der Uhr weiterlaufen lassen;",
       "<strong>Benachrichtigungen</strong>: <strong>benachrichtigen, wenn eine lange Aufgabe fertig ist (bei Fenster im Hintergrund)</strong>, standardmäßig aus;",
       "<strong>Cloud</strong>: <strong>reine Cloud-Dateien (OneDrive, iCloud...) nicht lesen: Lesen lädt sie herunter</strong>, standardmäßig an (siehe unten);",
       "<strong>Version</strong>: <strong>benachrichtigt, wenn eine neue Version erscheint</strong> und <strong>Nach Update suchen</strong>;",
@@ -1297,6 +1320,7 @@
     "Ein Problem melden",
     [
      "Die Schaltfläche <strong>Ein Problem melden</strong> unten in jedem Bereich öffnet ein Formular: Schreib, was passiert ist, lies den angehängten Bericht und drück auf <strong>Senden</strong>. Er erreicht nur, wer das Programm entwickelt. Wenn du lieber öffentlich meldest, findest du unter <strong>Info und Lizenz</strong> die Schaltfläche <strong>Informationen für die Meldung kopieren</strong> zum Einfügen auf GitHub.",
+     "Du kannst mit <strong>Bildschirmfoto des Fensters anhängen</strong> ein Bildschirmfoto hinzufügen: Du siehst es vor dem Senden, und indem du darüberziehst, schwärzt du, was du nicht senden willst. Ohne das Häkchen wird nur der Text gesendet.",
      "Der kopierte Text enthält:",
      [
       "Version von Master Organizer, System und Architektur;",

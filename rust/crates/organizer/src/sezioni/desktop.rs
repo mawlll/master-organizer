@@ -323,7 +323,7 @@ impl Scheda for Desktop {
                 }
             }
         });
-        if ui.checkbox(&mut self.avvio, t("Riapri i widget all'accensione del computer (parte anche Master Organizer)")).changed() {
+        if ui.checkbox(&mut self.avvio, t("avvia Master Organizer all'accensione del computer")).changed() {
             self.cambia_avvio(f);
         }
         ui.add_space(8.0);

@@ -133,7 +133,7 @@
    ],
    [
     "Attālā piekļuve un Android lietotne",
-    "Tālrunis vada Master Organizer datorā: failus, vietu, dublikātus, diskus, automatizācijas, dublējumus. Šifrēts kanāls, savienošana pārī ar QR kodu, neviens ports nav atvērts internetam."
+    "Tālrunis vada Master Organizer datorā: failus, vietu, dublikātus, diskus, automatizācijas, dublējumus. Šifrēts kanāls, savienošana pārī ar QR kodu, neviens ports nav atvērts internetam. Tālruņa fotoattēli, dokumenti un kontakti, nokopēti datorā."
    ],
    [
     "Disku stāvoklis",
@@ -357,6 +357,18 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.26.0": [
+   "Tālruņa rezerves kopija: ar Android lietotni tālrunis datora mapē kopē fotoattēlus, video, dokumentus, mūziku, kontaktus, kalendāru, SMS, zvanus un instalētās lietotnes. Tikai jaunos failus; ja tīkls pārtrūkst, kopēšana turpinās, un datorā nekas netiek dzēsts vai pārrakstīts.",
+   "Attālā piekļuve: var koplietot arī visu disku, izņemot Windows disku, un pie katra pārī savienotā tālruņa redzams tā modelis.",
+   "Labots: sistēmā Windows no tālruņa noņemtie faili nenonāca datora atkritnē, un lietotnē „Atsaukt pēdējo” neatgrieza tālruņa failus.",
+   "Loga aizvēršana: izvēlieties, vai aizvērt programmu, vai atstāt to ieslēgtu kā ikonu blakus pulkstenim.",
+   "Logrīki: temperatūras tur, kur sistēma ļauj tās nolasīt, diski ar savu burtu, bloķējama pozīcija un pievilkšanās malām. Tie redzami tikai tad, kad programma darbojas. Pēc šī atjauninājuma vienreiz manuāli atveriet tos no jauna: pēc tam tie atgriežas paši.",
+   "Klikšķi un makro: F6 un F7 palaišanai arī no cita loga, makro var eksportēt un importēt.",
+   "Tīkls: ātruma testu vēsture ar grafiku.",
+   "Ziņot par problēmu: varat pievienot ekrānuzņēmumu pēc tam, kad esat to apskatījis un aizklājis to, ko nevēlaties sūtīt.",
+   "Instalētās programmas: zaļa atzīme tām, kas tiek atjauninātas automātiski; atjauninājums, ko winget nevar veikt, vairs netiek rādīts kā „Gatavs”.",
+   "Android lietotne 0.2.9: „Iztīrīt visu lietotņu kešatmiņu” tagad tiešām iztīra tās pa vienai (iepriekš noņēma tikai dažus MB), pēc atļaujas piešķiršanas pati atgriežas lietotnē un beigās pasaka, cik daudz vietas atbrīvots."
+  ],
   "0.25.0": [
    "Logrīki: Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās.",
    "Klikšķi un makro: Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
@@ -593,9 +605,11 @@
      [
       "paziņojums par jaunu versiju: katrā palaišanas reizē programma nolasa nelielu failu no šīs vietnes (<code>versione.json</code>), lai uzzinātu, vai ir iznākusi jaunāka versija. Tā nenosūta nekādus datus un identifikatorus: vietne saņem tikai IP adresi un programmas versijas numuru, tāpat kā pie jebkura apmeklējuma, augstāk rakstītajos noteikumos. To var izslēgt programmas Iestatījumos; jauno versiju tā lejupielādē un instalē tikai tad, ja atbildi „Jā”, no tās pašas vietnes, un tikai tad, ja digitālais paraksts sakrīt;",
       "“Ziņot par problēmu”, tikai nospiežot Sūtīt: teksts jūsu priekšā (jūsu rakstītais, kontaktinformācija, ja to atstājat, sistēma, datora daļas un sesijas žurnāls, bez ceļiem un lietotājvārda) nonāk šīs vietnes serverī, to lasa tikai īpašnieks, lai labotu programmu, un pēc 180 dienām tas tiek dzēsts. IP adrese dažas minūtes paliek atmiņā tikai masveida sūtījumu apturēšanai un netiek saglabāta. Ceļi un failu nosaukumi tiek iekļauti tikai tad, ja atzīmējat rūtiņu;",
+      "ziņojumam „Ziņot par problēmu” pievienots ekrānuzņēmums, tikai tad, ja atzīmējat rūtiņu: tas ir Master Organizer loga attēls, un tajā var būt redzami ceļi, failu nosaukumi un jūsu lietotājvārds. To redzat pirms sūtīšanas un varat aizklāt tā daļas. Tas nonāk tajā pašā serverī, to skatās tikai īpašnieks, un pēc 180 dienām tas tiek dzēsts;",
       "sadaļa Programmas: winget (Microsoft) vai apt/dnf/zypper/pacman lejupielādē jūsu izvēlētās lietotnes un meklē atjauninājumus, kad to pieprasāt;",
       "grupa Eksports, tikai tad, ja piesaistāt kontu: programma tieši sazinās ar jūsu izvēlēto pakalpojumu (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vai jūsu pašu Jellyfin vai Emby serveri), lai nolasītu jūsu datus un saglabātu tos CSV formātā jūsu datorā; ar Spotify funkciju „Importēt” arī tādēļ, lai ierakstītu tos jūsu norādītajā kontā. Piekļuves tokeni un sīkdatnes paliek šifrēti jūsu datorā, paroles netiek saglabātas, un pārzinis nesaņem neko. Katrs pakalpojums apstrādā pieprasījumu saskaņā ar savu privātuma paziņojumu. „Citi pakalpojumi” izmanto neoficiālus ceļus, kas var būt pretrunā ar pakalpojuma noteikumiem: programma to pasaka pirms piesaistīšanas;",
       "Attālā piekļuve un Android lietotne, tikai ja tās ieslēdzat: tālrunis vada programmu pa šifrētu kanālu (Noise), kas savienots pārī ar QR kodu, kurš derīgs tikai vienu reizi; dati iet no datora uz tālruni un paliek tur, pārzinim nenonāk nekas. Savienojums iet caur jūsu mājas tīklu, caur Tailscale (Tailscale Inc., kas apstrādā ierīču IP adreses saskaņā ar savu privātuma politiku) vai caur jūsu paša uzturētu retranslatoru, kas redz tikai IP adreses, laikus un datplūsmas apjomu. Android lietotnei nav konta, reklāmu vai telemetrijas; tā izmanto kameru tikai QR koda nolasīšanai un piekļuvi failiem tikai funkcijām tālrunī. Katru pārī savienotu tālruni var atsaukt no datora;",
+      "tālruņa rezerves kopija, tikai tad, ja to ieslēdzat datorā un piešķirat atļaujas tālrunī: fotoattēli, dokumenti, kontakti, kalendārs, SMS un zvanu žurnāls no tālruņa nonāk jūsu datora mapē pa to pašu šifrēto kanālu, ko izmanto Attālā piekļuve. Šajā mapē faili nav šifrēti: tās aizsardzība ir jūsu ziņā. Pārzinis nesaņem neko. Kontaktu, kalendāra, SMS un zvanu atļaujas tiek izmantotas tikai rezerves kopijai, pieejamības atļauja – tikai funkcijai „Iztīrīt kešatmiņu”;",
       "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi; ar „Pārbaudīt ātrumu” apmaiņa notiek ar Ookla (Ookla, LLC) Speedtest serveriem, un Ookla saņem jūsu IP adresi un testa datus;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
       "sadaļa Mūzikas bibliotēka, ja atstājat ķeksi «meklēt gadu un vāciņu tīklā»: izpildītājs un albums kopā ar jūsu IP adresi nonāk pie MusicBrainz un Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Darbs vienmēr notiek pēc viena parauga: vispirms priekšskatījums, tad izpilde. Priekšskatījuma poga (<strong>Priekšskatījums</strong>, <strong>Sākt meklēšanu</strong> atkarībā no sadaļas) tabulā parāda, kas notiktu ar katru failu, neko neaiztiekot. Tiek izpildīts tikai tas, kas paliek atzīmēts. Rindas ar problēmu (nosaukums jau aizņemts, fails nav nolasāms) paliek bloķētas, un piezīmju kolonna paskaidro, kāpēc. Pirms darbības programma lūdz apstiprinājumu.",
      "Darbi notiek fonā: logu var turpināt lietot, un josla apakšā rāda progresu. <strong>Apturēt</strong> pārtrauc pašreizējo darbu. Tas, kas jau izdarīts, paliek izdarīts un tiek ierakstīts Žurnālā; pārējais netiek aiztikts.",
      "Ja darbs ilgst vismaz 20 sekundes un tikmēr logs nav priekšplānā, programma, darbu pabeidzot, var nosūtīt sistēmas paziņojumu. Paziņojumu ieslēdz sadaļā Iestatījumi (pēc noklusējuma tas ir izslēgts).",
-     "Katras sadaļas ar laukiem augšējā labajā stūrī ir <strong>Sagataves</strong>: <strong>Saglabāt...</strong> atceras sadaļas vērtības ar nosaukumu, nosaukuma izvēle izvēlnē tās atjauno, <strong>Noņemt</strong> izdzēš izvēlēto."
+     "Katras sadaļas ar laukiem augšējā labajā stūrī ir <strong>Sagataves</strong>: <strong>Saglabāt...</strong> atceras sadaļas vērtības ar nosaukumu, nosaukuma izvēle izvēlnē tās atjauno, <strong>Noņemt</strong> izdzēš izvēlēto.",
+     "Kad aizverat logu, programma jautā, vai aizvērties, vai palikt ieslēgtai kā ikonai blakus pulkstenim. Pastāvīgo izvēli izdara sadaļā Iestatījumi: <strong>Aizverot logu</strong>. Kur ikonu nevar novietot (sistēmā Linux tas atkarīgs no darbvirsmas vides), logs paliek atvērts."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Parāda datorā instalētās programmas ar pašreizējo un pieejamo versiju: ar winget sistēmā Windows, apt, dnf, zypper vai pacman sistēmā Linux (ar apt tikai manuāli instalētās pakotnes), Homebrew Mac datorā. Lai nolasītu sarakstu, nospiediet <strong>Sākt meklēšanu</strong>. Sarkans: svarīgs atjauninājums (drošība vai jauna galvenā versija). Oranžs: nav atjaunināts vairāk nekā 6 mēnešus.",
      "<strong>Meklēt</strong> filtrē pēc nosaukuma vai identifikatora, <strong>Tikai ar atjauninājumiem</strong> paslēpj pārējās. <strong>Atjaunināt atzīmētos</strong> atjaunina izvēlētās; <strong>Atjaunināt visu</strong> atjaunina visu, kam ir jauna versija. Ar winget un Homebrew atjaunināšana notiek bez atsevišķa loga, katrā rindā ir norises josla. «Apturēt» uzreiz atceļ lejupielādi; sākta instalēšana tiek pabeigta, pārējās izlaiž. Beigās saraksts tiek nolasīts vēlreiz.",
      "<strong>Atinstalēt atzīmētās</strong> noņem no datora atzīmētās programmas, arī tās, kurām nav atjauninājumu, pēc jautājuma ar to sarakstu. Windows sistēmā atinstalēšana atveras atsevišķā logā, un dažas programmas uzdod savus jautājumus. Linux sistēmā ar apt vispirms tiek veikts izmēģinājums, un jautājums pasaka arī, kuras citas pakotnes tiktu noņemtas, jo tām vajag atzīmētās; pacman un Homebrew paši atsakās, ja kādai citai programmai tās vajag.",
-     "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>."
+     "Rindu ar jaunu versiju, bet neskaidru identifikatoru (winget to dažreiz saīsina) nevar atzīmēt: to atjaunina tikai ar <strong>Atjaunināt visu</strong>.",
+     "Zaļa atzīme norāda programmas, kuras esat ielicis automātiskajā atjaunināšanā. Ja programmai ir jaunāka versija, bet winget nav jūsu instalācijai piemērota instalētāja, rindā norādīts iemesls un programma netiek rādīta kā atjaunināta."
     ]
    ],
    [
     "Tīkls",
     [
      "Augšā: cik pašlaik lejupielādējat un augšupielādējat, ar pēdējo divu minūšu grafiku. Zemāk katrai tīkla kartei: adreses, maršrutētājs, DNS un datplūsma kopš datora ieslēgšanas. <strong>Pieslēgtās programmas</strong> uzskaita, kurām programmām ir atvērti savienojumi ar internetu un ar ko.",
-     "<strong>Pārbaudīt ātrumu</strong> izmēra aizkavi, lejupielādi un augšupielādi ar Speedtest (Ookla). Sākas tikai tad, ja sakāt jā, un var patērēt vairāk nekā 1 GB: uzmanīgi ar mobilajiem datiem. Viss pārējais tiek nolasīts no datora, neejot tīklā. <strong>Pārbaudīt ar Cloudflare</strong> mēra ar speed.cloudflare.com, bez papildu programmām, un patērē ne vairāk kā 500 MB."
+     "<strong>Pārbaudīt ātrumu</strong> izmēra aizkavi, lejupielādi un augšupielādi ar Speedtest (Ookla). Sākas tikai tad, ja sakāt jā, un var patērēt vairāk nekā 1 GB: uzmanīgi ar mobilajiem datiem. Viss pārējais tiek nolasīts no datora, neejot tīklā. <strong>Pārbaudīt ar Cloudflare</strong> mēra ar speed.cloudflare.com, bez papildu programmām, un patērē ne vairāk kā 500 MB.",
+     "<strong>Iepriekšējie testi</strong> rāda jau veiktos ātruma testus ar grafiku. Tie paliek jūsu datorā, bez adresēm; <strong>Notīrīt vēsturi</strong> tos noņem."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Režīmā <strong>Automātiski</strong> tos mēģina šādā secībā. Nekad nav portu, kas atvērti internetam, nekad UPnP. Kanāls ir šifrēts no gala līdz galam (Noise) ar atslēgām, kas apmainītas caur QR kodu: pat retranslators nevar nolasīt, kas tiek pārsūtīts. Dators atbild tikai uz slēgtu pieprasījumu sarakstu: nav termināļa, nav attālās darbvirsmas, nav failu ārpus koplietotajām mapēm.",
      "No tālruņa: mapes un faili (arī uz datoru un no tā, pārsūtīšanas beigās pārbaudot kontrolsummu), vieta, dublikāti, Atkritne ar atsaukšanu, disku veselība (arī USB diskiem, ar smartmontools), monitors, failu pārbaudes, pagaidu faili, programmas, kas bloķē failu, automatizācijas (izpildīt, ieslēgt, izslēgt), instalētās programmas (atjaunināt un atinstalēt tikai tās, kuras noņem bez logiem datorā), pārlūkprogrammas, sinhronizācijas un datorā jau izveidotie dublējumi. No koplietotajām mapēm noņemtie faili nonāk datora Atkritnē; dublējumu mapi „_da_svuotare” no tālruņa neiztukšo.",
+     "<strong>Tālruņa rezerves kopija</strong>, sadaļā Attālā piekļuve: izvēlieties mapi datorā, ko saglabāt (fotoattēlus un video, dokumentus, mūziku, kontaktus, kalendāru, SMS, zvanu žurnālu, instalētās lietotnes, citas mapes) un cik bieži. Tālrunis kopē tikai jaunos vai mainītos failus, kad Attālā piekļuve ir ieslēgta un lietotne atvērta; ja tīkls pārtrūkst, tas turpina no vietas, kur palika. Datorā nekas netiek dzēsts vai pārrakstīts: mainīts fails tiek saglabāts blakus vecajam, un tas, ko izdzēšat tālrunī, datorā paliek.",
+     "Lietotņu iekšējos datus un tērzēšanas sarakstes nevar nolasīt: Android to neatļauj. Rezerves kopijas mapē esošie faili nav šifrēti. Varat koplietot arī visu disku, izņemot Windows disku; no diska, kas koplietots pilnībā, tālrunis nevar neko pārvietot uz atkritni.",
      "Lietotnei vajag Android 11 vai jaunāku. Tas ir parakstīts APK, ko lejupielādē no šīs vietnes (lejupielādes lapa, ar sertifikāta pirkstu nospiedumu) vai no GitHub; tā nav Play Store. Tai ir savi versiju numuri. No datora komandrindas: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Logrīki",
     [
      "Mazi caurspīdīgi logrīki uz darbvirsmas: tīkls, procesors, atmiņa, videokarte un diski jūsu izvēlētās krāsās.",
-     "Uz logrīka: labais klikšķis atver iestatījumus vai paslēpj to."
+     "Uz logrīka: labais klikšķis atver iestatījumus vai paslēpj to.",
+     "Logrīki redzami tikai tad, kad darbojas Master Organizer, ar logu vai kā ikona: ja aizverat programmu, tie pazūd, un, kad to atkal atverat, tie atgriežas. <strong>Bloķēt pozīciju</strong> neļauj tos nejauši pārvietot; ekrāna malas tuvumā tie paši pievelkas malai.",
+     "Videokartes, disku un procesora temperatūra parādās tikai tur, kur sistēma ļauj to nolasīt: sistēmā Windows procesora temperatūras parasti nav."
     ]
    ],
    [
     "Klikšķi un makro",
     [
      "Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
+     "F6 palaiž automātiskos klikšķus un F7 izvēlēto makro arī no cita loga, kamēr programma ir atvērta. Makro var eksportēt failā un importēt citā datorā: importējiet tikai tos, kuriem uzticaties.",
      "Windows neļauj klikšķināt un rakstīt logos, kas atvērti kā administratoram, ja Master Organizer tāds nav.",
      "Linux: Wayland to programmām neatļauj: vajadzīga X11 (Xorg) sesija."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Izskats</strong>: Šķidrais stikls (noklusējums), Klasisks, Okeāns, Saulriets, Mežs, Lavanda, Augsts kontrasts. Augsts kontrasts izmanto tīri melnu un baltu krāsu un izteiktas malas cilvēkiem ar vāju redzi. Gaišo vai tumšo režīmu maina ar pogu apakšējā labajā stūrī; sākumā tiek ievērota sistēmas tēma;",
       "<strong>Izmērs</strong>: lielāks vai mazāks teksts un pogas, no 80% līdz 175%;",
       "<strong>Startējot</strong>: <strong>atcerēties katras sadaļas pēdējās vērtības</strong> (pēc noklusējuma ieslēgts) atjauno laukus tādus, kādi tie bija aizverot; <strong>Aizmirst atcerētās vērtības</strong> tās izdzēš, paturot sagataves un profilus;",
+      "<strong>Aizverot logu</strong>: jautāt katru reizi, aizvērt programmu vai palikt kā ikona blakus pulkstenim;",
       "<strong>Paziņojumi</strong>: <strong>paziņot, kad beidzas ilgs darbs (ja logs ir fonā)</strong>, pēc noklusējuma izslēgts;",
       "<strong>Mākonis</strong>: <strong>nelasīt tikai mākonī esošos failus (OneDrive, iCloud...): lasīšana tos lejupielādē</strong>, pēc noklusējuma ieslēgts (skatiet zemāk);",
       "<strong>Versija</strong>: <strong>paziņo, kad iznāk jauna versija</strong> un <strong>Meklēt atjauninājumu</strong>;",
@@ -1297,6 +1320,7 @@
     "Ziņot par problēmu",
     [
      "Poga <strong>Ziņot par problēmu</strong> katras sadaļas apakšā atver veidlapu: uzrakstiet, kas notika, izlasiet pievienoto ziņojumu un nospiediet <strong>Sūtīt</strong>. To saņem tikai programmas izstrādātājs. Ja vēlaties ziņot publiski, sadaļā <strong>Informācija un licence</strong> ir <strong>Kopēt informāciju ziņojumam</strong>, ko ielīmēt GitHub vietnē.",
+     "Varat pievienot ekrānuzņēmumu, atzīmējot <strong>Pievienot loga ekrānuzņēmumu</strong>: to redzat pirms sūtīšanas un, velkot pār to, aizkrāsojat melnu to, ko nevēlaties sūtīt. Bez atzīmes tiek nosūtīts tikai teksts.",
      "Nokopētais teksts satur:",
      [
       "Master Organizer versiju, sistēmu un arhitektūru;",

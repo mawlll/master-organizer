@@ -133,7 +133,7 @@
    ],
    [
     "Vzdálený přístup a aplikace pro Android",
-    "Telefon ovládá Master Organizer na PC: soubory, místo, duplicity, disky, automatizace, zálohy. Šifrovaný kanál, spárování QR kódem, žádné porty otevřené do internetu."
+    "Telefon ovládá Master Organizer na PC: soubory, místo, duplicity, disky, automatizace, zálohy. Šifrovaný kanál, spárování QR kódem, žádné porty otevřené do internetu. Fotky, dokumenty a kontakty z telefonu zkopírované do PC."
    ],
    [
     "Zdraví disků",
@@ -357,6 +357,18 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.26.0": [
+   "Záloha telefonu: s aplikací pro Android telefon kopíruje do složky v PC fotky, videa, dokumenty, hudbu, kontakty, kalendář, SMS, hovory a nainstalované aplikace. Jen nové soubory; když síť vypadne, pokračuje, a v PC se nic nemaže ani nepřepisuje.",
+   "Vzdálený přístup: sdílet lze i celý disk, kromě disku s Windows, a u každého spárovaného telefonu je vidět jeho model.",
+   "Opraveno: ve Windows se soubory odebrané z telefonu nedostaly do Koše v PC a v aplikaci „Vrátit poslední“ nevracelo soubory telefonu.",
+   "Zavření okna: zvolte, zda program ukončit, nebo ho nechat spuštěný jako ikonu vedle hodin.",
+   "Widgety: teploty tam, kde je systém dovolí číst, disky označené písmenem, uzamykatelná pozice a přichycení k okrajům. Jsou vidět, jen když je program spuštěný. Po této aktualizaci je jednou otevřete ručně: potom se vracejí samy.",
+   "Kliknutí a makra: F6 a F7 ke spuštění i z jiného okna, makra k exportu a importu.",
+   "Síť: historie testů rychlosti, s grafem.",
+   "Nahlásit problém: můžete přiložit snímek obrazovky, když si ho prohlédnete a zakryjete to, co nechcete poslat.",
+   "Nainstalované programy: zelená fajfka u těch v automatické aktualizaci; aktualizace, kterou winget nemůže provést, se už neukazuje jako „Hotovo“.",
+   "Aplikace pro Android 0.2.9: „Vymazat mezipaměť všech aplikací“ je teď opravdu vyčistí jednu po druhé (dříve odstranilo jen pár MB), po udělení oprávnění se samo vrátí do aplikace a na konci řekne, kolik místa se uvolnilo."
+  ],
   "0.25.0": [
    "Widgety: Malé průhledné widgety na ploše: síť, procesor, paměť, grafická karta a disky, v barvách podle vás.",
    "Kliknutí a makra: Automatická kliknutí v intervalech a makra myši a klávesnice k nahrání a opakování. F8 (Mac: Esc) zastaví vše z kteréhokoli okna.",
@@ -593,9 +605,11 @@
      [
       "oznámení nové verze: při každém spuštění program načte z tohoto webu malý soubor (<code>versione.json</code>), aby zjistil, zda vyšla novější verze. Neodesílá žádné údaje ani identifikátory: web dostane jen IP adresu a číslo verze programu, jako při jakékoli návštěvě, za podmínek uvedených výše. Lze vypnout v Nastavení programu; novou verzi stáhne a nainstaluje jen tehdy, když odpovíte „Ano“, ze stejného webu a jen pokud digitální podpis sedí;",
       "„Nahlásit problém“, jen když stisknete Odeslat: text před vámi (co napíšete, kontakt, pokud ho uvedete, systém, součásti počítače a záznam relace, bez cest a uživatelského jména) dorazí na server tohoto webu, čte ho jen vlastník kvůli opravě programu a po 180 dnech se smaže. IP adresa zůstává několik minut v paměti jen kvůli zastavení hromadného odesílání a neukládá se. Cesty a názvy souborů se přiloží, jen pokud zaškrtnete políčko;",
+      "snímek obrazovky přiložený k „Nahlásit problém“, jen pokud zaškrtnete políčko: je to obrázek okna programu Master Organizer a může ukazovat cesty, názvy souborů a vaše uživatelské jméno. Před odesláním ho vidíte a můžete zakrýt jeho části. Dorazí na stejný server, prohlíží si ho jen vlastník a po 180 dnech se smaže;",
       "sekce Aplikace: winget (Microsoft) nebo apt/dnf/zypper/pacman stahují aplikace, které jste vybrali, a hledají aktualizace, když o to požádáte;",
       "skupina Export, jen pokud připojíte účet: program komunikuje přímo se službou, kterou si zvolíte (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music nebo váš server Jellyfin či Emby), aby přečetl vaše data a uložil je v CSV do vašeho počítače; při volbě „Importovat“ u Spotify také proto, aby je zapsal do účtu, který určíte. Přístupové tokeny a cookies zůstávají zašifrované ve vašem počítači, hesla se neukládají a správce nedostává nic. Každá služba zpracovává požadavek podle vlastních zásad. „Další služby“ používá neoficiální cesty, které mohou být v rozporu s podmínkami služby: program to řekne před připojením;",
       "Vzdálený přístup a aplikace pro Android, jen pokud je zapnete: telefon ovládá program šifrovaným kanálem (Noise) spárovaným QR kódem, který platí jen jednou; data jdou z PC do telefonu a zůstávají tam, ke správci se nic nedostane. Spojení vede přes vaši domácí síť, přes Tailscale (Tailscale Inc., která zpracovává IP adresy zařízení podle svých vlastních zásad ochrany osobních údajů) nebo přes relay, který si hostujete sami a který vidí jen IP adresy, časy a objem provozu. Aplikace pro Android nemá účet, reklamy ani telemetrii; fotoaparát používá jen ke čtení QR kódu a přístup k souborům jen pro funkce v telefonu. Každý spárovaný telefon lze z PC odvolat;",
+      "záloha telefonu, jen pokud ji zapnete na PC a udělíte oprávnění v telefonu: fotky, dokumenty, kontakty, kalendář, SMS a historie hovorů jdou z telefonu do složky ve vašem PC, stejným šifrovaným kanálem jako Vzdálený přístup. V této složce soubory nejsou šifrované: jejich ochrana je na vás. Správce nedostane nic. Oprávnění ke kontaktům, kalendáři, SMS a hovorům slouží jen k záloze, oprávnění k přístupnosti jen k „Vymazat mezipaměť“;",
       "sekce Síť, test rychlosti, když ho spustíš: vyměňuje testovací data se speed.cloudflare.com (Cloudflare, Inc.), který dostane tvou IP adresu; při volbě „Otestovat rychlost“ probíhá výměna se servery Speedtest od Ookla (Ookla, LLC), která dostane tvou IP adresu a data testu;",
       "sekce Prohledávatelná PDF, když poprvé použiješ jazyk: soubor jazyka se stáhne z GitHubu (GitHub, Inc.), který dostane tvou IP adresu. Dokumenty se čtou v tvém počítači a nikam se neposílají;",
       "sekce Hudební knihovna, když necháš zaškrtnuto „hledat rok a obal na internetu“: interpret a album spolu s tvou IP adresou se dostanou k MusicBrainz a Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Práce má vždy stejný postup: nejdřív náhled, potom provedení. Tlačítko náhledu (<strong>Náhled</strong>, <strong>Spustit hledání</strong> podle sekce) ukáže v tabulce, co by se stalo s každým souborem, aniž by se čehokoli dotklo. Provede se jen to, co zůstane zaškrtnuté. Řádky s problémem (název už je obsazený, soubor nelze přečíst) zůstanou zamčené a sloupec poznámek říká proč. Před provedením program žádá o potvrzení.",
      "Úlohy běží na pozadí: okno zůstává použitelné a lišta dole ukazuje průběh. <strong>Zastavit</strong> přeruší aktuální úlohu. Co už bylo hotové, zůstává hotové a zapíše se do Protokolu; zbytku se program nedotkne.",
      "Pokud úloha trvá aspoň 20 sekund a okno mezitím není v popředí, program může po dokončení poslat systémové oznámení. Oznámení se zapíná v Nastavení (ve výchozím stavu je vypnuté).",
-     "Vpravo nahoře v každé sekci s poli jsou <strong>Předvolby</strong>: <strong>Uložit...</strong> si zapamatuje hodnoty sekce pod názvem, výběr názvu z nabídky je vrátí zpět, <strong>Odebrat</strong> smaže zvolenou předvolbu."
+     "Vpravo nahoře v každé sekci s poli jsou <strong>Předvolby</strong>: <strong>Uložit...</strong> si zapamatuje hodnoty sekce pod názvem, výběr názvu z nabídky je vrátí zpět, <strong>Odebrat</strong> smaže zvolenou předvolbu.",
+     "Když zavřete okno, program se zeptá, zda se má ukončit, nebo zůstat spuštěný jako ikona vedle hodin. Trvalou volbu nastavíte v Nastavení, <strong>Při zavření okna</strong>. Tam, kde ikonu nelze umístit (v Linuxu to závisí na pracovním prostředí), okno zůstane otevřené."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Ukáže programy nainstalované v počítači se současnou a dostupnou verzí: pomocí winget ve Windows, apt, dnf, zypper nebo pacman v Linuxu (u apt jen ručně nainstalované balíčky), Homebrew na Macu. Seznam načtete tlačítkem <strong>Spustit hledání</strong>. Červená: důležitá aktualizace (zabezpečení nebo nová hlavní verze). Oranžová: neaktualizováno déle než 6 měsíců.",
      "<strong>Hledat</strong> filtruje podle názvu nebo id, <strong>Jen s aktualizacemi</strong> skryje ostatní. <strong>Aktualizovat zaškrtnuté</strong> aktualizuje zvolené; <strong>Aktualizovat vše</strong> aktualizuje vše, co má novou verzi. S winget a Homebrew proběhne aktualizace bez zvláštního okna, s ukazatelem průběhu na každém řádku. «Zastavit» okamžitě zruší stahování; zahájená instalace se dokončí a ostatní se přeskočí. Na konci se seznam načte znovu.",
      "<strong>Odinstalovat zaškrtnuté</strong> odebere z počítače zaškrtnuté programy, i ty bez aktualizací, po otázce s jejich seznamem. Ve Windows se odinstalace otevře v samostatném okně a některé programy kladou vlastní otázky. V Linuxu s apt se nejprve provede zkouška naprázdno a otázka řekne i to, které další balíčky by zmizely, protože potřebují zaškrtnuté; pacman a Homebrew samy odmítnou, pokud je potřebuje jiný program.",
-     "Řádek s novou verzí, ale nejistým id (winget ho někdy zkracuje) nelze zaškrtnout: aktualizuje se jen pomocí <strong>Aktualizovat vše</strong>."
+     "Řádek s novou verzí, ale nejistým id (winget ho někdy zkracuje) nelze zaškrtnout: aktualizuje se jen pomocí <strong>Aktualizovat vše</strong>.",
+     "Zelená fajfka označuje programy, které jste zařadili do automatické aktualizace. Pokud existuje novější verze programu, ale winget nemá instalátor vhodný pro vaši instalaci, řádek uvede důvod a program se neukáže jako aktualizovaný."
     ]
    ],
    [
     "Síť",
     [
      "Nahoře je vidět, kolik právě stahuješ a odesíláš, s grafem posledních dvou minut. Pod tím pro každou síťovou kartu: adresy, router, DNS a provoz od zapnutí počítače. <strong>Připojené programy</strong> vypíše, které programy mají otevřená spojení s internetem, a s kým.",
-     "<strong>Otestovat rychlost</strong> změří odezvu, stahování a odesílání přes Speedtest (Ookla). Spustí se jen když řekneš ano a může spotřebovat přes 1 GB: pozor na data v telefonu. Vše ostatní se čte z počítače, bez přístupu na internet. <strong>Otestovat s Cloudflare</strong> měří přes speed.cloudflare.com, bez dalších programů, a spotřebuje nejvýše 500 MB."
+     "<strong>Otestovat rychlost</strong> změří odezvu, stahování a odesílání přes Speedtest (Ookla). Spustí se jen když řekneš ano a může spotřebovat přes 1 GB: pozor na data v telefonu. Vše ostatní se čte z počítače, bez přístupu na internet. <strong>Otestovat s Cloudflare</strong> měří přes speed.cloudflare.com, bez dalších programů, a spotřebuje nejvýše 500 MB.",
+     "<strong>Předchozí testy</strong> ukáže už provedené testy rychlosti, s grafem. Zůstávají ve vašem počítači, bez adres; <strong>Vymazat historii</strong> je odstraní."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "V režimu <strong>Automaticky</strong> se zkoušejí v tomto pořadí. Nikdy porty otevřené do internetu, nikdy UPnP. Kanál je šifrovaný mezi koncovými body (Noise) s klíči vyměněnými přes QR kód: ani relay nemůže přečíst, co jím prochází. PC odpovídá jen na uzavřený seznam požadavků: žádný terminál, žádná vzdálená plocha, žádné soubory mimo sdílené složky.",
      "Z telefonu: složky a soubory (i do PC a z PC, s kontrolním součtem ověřeným na konci přenosu), místo, duplicity, Koš s vrácením zpět, stav disků (i USB, se smartmontools), monitor, kontroly souborů, dočasné soubory, programy, které zamykají soubor, automatizace (spustit, zapnout, vypnout), nainstalované programy (aktualizace a odinstalace jen těch, které se odebírají bez oken na PC), prohlížeče, synchronizace a zálohy už vytvořené na PC. Soubory odebrané ze sdílených složek jdou do Koše na PC; složka „_da_svuotare“ záloh se z telefonu nevyprazdňuje.",
+     "<strong>Záloha telefonu</strong>, v sekci Vzdálený přístup: zvolte složku v PC, co se má ukládat (fotky a videa, dokumenty, hudba, kontakty, kalendář, SMS, historie hovorů, nainstalované aplikace, další složky) a jak často. Telefon kopíruje jen nové nebo změněné soubory, se zapnutým Vzdáleným přístupem a otevřenou aplikací; když síť vypadne, pokračuje tam, kde přestal. V PC se nic nemaže ani nepřepisuje: změněný soubor se uloží vedle starého a to, co smažete z telefonu, v PC zůstane.",
+     "Vnitřní data aplikací a chaty nelze číst: Android to nedovoluje. Soubory ve složce zálohy nejsou šifrované. Sdílet můžete i celý disk, kromě disku s Windows; z disku sdíleného jako celek telefon nemůže nic přesunout do Koše.",
      "Aplikace potřebuje Android 11 nebo novější. Je to podepsaný APK stažený z tohoto webu (stránka ke stažení, s otiskem certifikátu) nebo z GitHub; v Play Store není. Má vlastní čísla verzí. Z příkazového řádku na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgety",
     [
      "Malé průhledné widgety na ploše: síť, procesor, paměť, grafická karta a disky, v barvách podle vás.",
-     "Na widgetu: pravé tlačítko otevře nastavení nebo ho skryje."
+     "Na widgetu: pravé tlačítko otevře nastavení nebo ho skryje.",
+     "Widgety jsou vidět, jen když je Master Organizer spuštěný, s oknem nebo jako ikona: když program ukončíte, zmizí, a když ho znovu otevřete, vrátí se. <strong>Uzamknout pozici</strong> zabrání tomu, abyste je omylem přesunuli; u okraje obrazovky se samy přichytí.",
+     "Teploty grafické karty, disků a procesoru se zobrazí jen tam, kde je systém dovolí číst: ve Windows obvykle chybí teplota procesoru."
     ]
    ],
    [
     "Kliknutí a makra",
     [
      "Automatická kliknutí v intervalech a makra myši a klávesnice k nahrání a opakování. F8 (Mac: Esc) zastaví vše z kteréhokoli okna.",
+     "F6 spustí automatická kliknutí a F7 vybrané makro, i z jiného okna, dokud je program otevřený. Makra lze exportovat do souboru a importovat na jiném počítači: importujte jen ta, kterým důvěřujete.",
      "Windows nedovolí klikat ani psát v oknech otevřených jako správce, pokud jím není i Master Organizer.",
      "Linux: Wayland to programům neumožňuje: je potřeba relace X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Vzhled</strong>: Tekuté sklo (výchozí), Klasický, Oceán, Západ slunce, Les, Levandule, Vysoký kontrast. Vysoký kontrast používá plnou černou a bílou a výrazné okraje, pro lidi se slabým zrakem. Světlé nebo tmavé téma se mění tlačítkem vpravo dole; na začátku se řídí tématem systému;",
       "<strong>Velikost</strong>: větší nebo menší text a tlačítka, od 80 % do 175 %;",
       "<strong>Při spuštění</strong>: <strong>pamatuje si poslední hodnoty každé sekce</strong> (ve výchozím stavu zapnuto) vrátí pole tak, jak byla při zavření; <strong>Zapomenout zapamatované hodnoty</strong> je smaže a ponechá předvolby a profily;",
+      "<strong>Při zavření okna</strong>: pokaždé se zeptat, ukončit program, nebo zůstat jako ikona vedle hodin;",
       "<strong>Oznámení</strong>: <strong>upozornit, až skončí dlouhá úloha (když je okno na pozadí)</strong>, ve výchozím stavu vypnuto;",
       "<strong>Cloud</strong>: <strong>nečíst soubory pouze v cloudu (OneDrive, iCloud...): čtení je stáhne</strong>, ve výchozím stavu zapnuto (viz níže);",
       "<strong>Verze</strong>: <strong>upozornit, když vyjde nová verze</strong> a <strong>Zkontrolovat aktualizaci</strong>;",
@@ -1297,6 +1320,7 @@
     "Nahlásit problém",
     [
      "Tlačítko <strong>Nahlásit problém</strong> dole v každé sekci otevře formulář: napište, co se stalo, přečtěte si přiložené hlášení a stiskněte <strong>Odeslat</strong>. Dostane ho jen vývojář programu. Pokud chcete raději hlásit veřejně, v <strong>Informace a licence</strong> je <strong>Kopírovat informace pro nahlášení</strong> k vložení na GitHub.",
+     "Můžete přidat snímek obrazovky pomocí <strong>Přiložit snímek okna</strong>: před odesláním ho vidíte a tažením přes něj začerníte to, co nechcete poslat. Bez zaškrtnutí se odešle jen text.",
      "Zkopírovaný text obsahuje:",
      [
       "verzi Master Organizeru, systém a architekturu;",

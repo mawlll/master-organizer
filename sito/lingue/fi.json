@@ -133,7 +133,7 @@
    ],
    [
     "Etäkäyttö ja Android-sovellus",
-    "Puhelin ohjaa Master Organizeria tietokoneella: tiedostot, tila, kaksoiskappaleet, levyt, automaatiot, varmuuskopiot. Salattu kanava, yhdistäminen QR-koodilla, ei avoimia portteja internetiin."
+    "Puhelin ohjaa Master Organizeria tietokoneella: tiedostot, tila, kaksoiskappaleet, levyt, automaatiot, varmuuskopiot. Salattu kanava, yhdistäminen QR-koodilla, ei avoimia portteja internetiin. Puhelimen kuvat, asiakirjat ja yhteystiedot kopioituna tietokoneelle."
    ],
    [
     "Levyjen kunto",
@@ -357,6 +357,18 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.26.0": [
+   "Puhelimen varmuuskopio: Android-sovelluksella puhelin kopioi tietokoneen kansioon kuvat, videot, asiakirjat, musiikin, yhteystiedot, kalenterin, tekstiviestit, puhelut ja asennetut sovellukset. Vain uudet tiedostot; jos verkko katkeaa, kopiointi jatkuu, eikä tietokoneelta poisteta eikä siellä ylikirjoiteta mitään.",
+   "Etäkäyttö: myös koko levyn voi jakaa, paitsi Windowsin levyn, ja jokaisen yhdistetyn puhelimen kohdalla näkyy sen malli.",
+   "Korjattu: Windowsissa puhelimesta poistetut tiedostot eivät päätyneet tietokoneen roskakoriin, ja sovelluksessa ”Kumoa viimeisin” ei palauttanut puhelimen tiedostoja.",
+   "Ikkunan sulkeminen: valitse, suljetaanko ohjelma vai jätetäänkö se päälle kuvakkeeksi kellon viereen.",
+   "Widgetit: lämpötilat siellä, missä järjestelmä antaa lukea ne, levyt asematunnuksineen, lukittava paikka ja kiinnittyminen reunoihin. Ne näkyvät vain, kun ohjelma on käynnissä. Avaa ne tämän päivityksen jälkeen kerran käsin: sen jälkeen ne palaavat itsestään.",
+   "Napsautukset ja makrot: F6 ja F7 käynnistävät myös toisesta ikkunasta, makrot voi viedä ja tuoda.",
+   "Verkko: nopeustestien historia kaavion kanssa.",
+   "Ilmoita ongelmasta: voit liittää näyttökuvan, kun olet ensin katsonut sen ja peittänyt sen, mitä et halua lähettää.",
+   "Asennetut ohjelmat: vihreä valintamerkki automaattisesti päivitettäville ohjelmille; päivitystä, jota winget ei voi tehdä, ei enää näytetä tilassa ”Valmis”.",
+   "Android-sovellus 0.2.9: ”Tyhjennä kaikkien sovellusten välimuisti” puhdistaa ne nyt todella yksitellen (aiemmin se poisti vain muutaman megatavun), palaa itse sovellukseen käyttöoikeuden antamisen jälkeen ja kertoo lopuksi, kuinka paljon tilaa vapautui."
+  ],
   "0.25.0": [
    "Widgetit: Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä.",
    "Napsautukset ja makrot: Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
@@ -593,9 +605,11 @@
      [
       "ilmoitus uudesta versiosta: jokaisella käynnistyskerralla ohjelma lukee tältä sivustolta pienen tiedoston (<code>versione.json</code>) saadakseen selville, onko uudempi versio ilmestynyt. Se ei lähetä tietoja eikä tunnisteita: sivusto saa vain IP-osoitteen ja ohjelman versionumeron, kuten jokaisesta vierailusta, edellä kirjoitetuin ehdoin. Sen voi kytkeä pois ohjelman Asetuksissa; se lataa ja asentaa uuden version vain, jos vastaat ”Kyllä”, samalta sivustolta, ja vain jos digitaalinen allekirjoitus täsmää;",
       "”Ilmoita ongelmasta”, vain kun painat Lähetä: näkemäsi teksti (kirjoittamasi viesti, yhteystieto jos annat sen, järjestelmä, tietokoneen osat ja istunnon loki, ilman polkuja ja käyttäjänimeä) tulee tämän sivuston palvelimelle, sen lukee vain omistaja ohjelman korjaamiseksi ja se poistetaan 180 päivän kuluttua. IP-osoite on muistissa muutaman minuutin vain massalähetysten estämiseksi, eikä sitä tallenneta. Polut ja tiedostonimet ovat mukana vain, jos valitset ruudun;",
+      "”Ilmoita ongelmasta” -viestiin liitetty näyttökuva, vain jos valitset ruudun: se on kuva Master Organizerin ikkunasta, ja siinä voi näkyä polkuja, tiedostonimiä ja käyttäjänimesi. Näet sen ennen lähettämistä ja voit peittää siitä osia. Se tulee samalle palvelimelle, sitä katsoo vain omistaja ja se poistetaan 180 päivän kuluttua;",
       "Ohjelmat-osio: winget (Microsoft) tai apt/dnf/zypper/pacman lataa valitsemasi sovellukset ja etsii päivityksiä, kun pyydät;",
       "Vienti-ryhmä, vain jos yhdistät tilin: ohjelma on suoraan yhteydessä valitsemaasi palveluun (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music tai oma Jellyfin- tai Emby-palvelimesi) lukeakseen tietosi ja tallentaakseen ne CSV-muodossa tietokoneellesi; Spotifyn ”Tuo”-toiminnolla myös kirjoittaakseen ne osoittamallesi tilille. Käyttöoikeustokenit ja evästeet pysyvät salattuina tietokoneellasi, salasanoja ei tallenneta eikä rekisterinpitäjä saa mitään. Kukin palvelu käsittelee pyynnön oman tietosuojaselosteensa mukaisesti. ”Muut palvelut” käyttää epävirallisia reittejä, jotka voivat olla palvelun ehtojen vastaisia: ohjelma kertoo sen ennen yhdistämistä;",
       "Etäkäyttö ja Android-sovellus, vain jos otat ne käyttöön: puhelin ohjaa ohjelmaa salattua kanavaa (Noise) pitkin, joka yhdistetään kerran toimivalla QR-koodilla; tiedot kulkevat tietokoneelta puhelimeen ja jäävät sinne, rekisterinpitäjälle ei tule mitään. Yhteys kulkee kotiverkkosi kautta, Tailscalen kautta (Tailscale Inc., joka käsittelee laitteiden IP-osoitteita oman tietosuojakäytäntönsä mukaisesti) tai itse ylläpitämäsi välityspalvelimen kautta, joka näkee vain IP-osoitteet, ajat ja liikenteen määrän. Android-sovelluksessa ei ole tiliä, mainoksia eikä telemetriaa; se käyttää kameraa vain QR-koodin lukemiseen ja tiedostojen käyttöoikeutta vain puhelimen toimintoihin. Jokaisen yhdistetyn puhelimen voi perua tietokoneelta;",
+      "puhelimen varmuuskopio, vain jos otat sen käyttöön tietokoneella ja annat käyttöoikeudet puhelimessa: kuvat, asiakirjat, yhteystiedot, kalenteri, tekstiviestit ja puheluloki siirtyvät puhelimesta tietokoneesi kansioon samaa salattua kanavaa pitkin kuin Etäkäytössä. Siinä kansiossa tiedostoja ei ole salattu: sen suojaaminen on sinun vastuullasi. Rekisterinpitäjä ei saa mitään. Yhteystietojen, kalenterin, tekstiviestien ja puheluiden käyttöoikeuksia käytetään vain varmuuskopioon, esteettömyyden käyttöoikeutta vain toimintoon ”Tyhjennä välimuisti”;",
       "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi; valinnalla ”Testaa nopeus” tiedot vaihdetaan Ooklan (Ookla, LLC) Speedtest-palvelimien kanssa, ja Ookla saa IP-osoitteesi ja testin tiedot;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
       "Musiikkikirjasto-osio, jos jätät valinnan ”hae vuosi ja kansikuva verkosta” päälle: artisti ja albumi päätyvät IP-osoitteesi kanssa MusicBrainziin ja Cover Art Archiveen (Internet Archive);",
@@ -692,7 +706,8 @@
      "Työ etenee aina samalla tavalla: ensin esikatselu, sitten suoritus. Esikatselupainike (<strong>Esikatselu</strong>, <strong>Aloita haku</strong> osiosta riippuen) näyttää taulukossa, mitä kullekin tiedostolle tapahtuisi, koskematta mihinkään. Vain valituksi jäänyt suoritetaan. Rivit, joissa on ongelma (nimi on jo käytössä, tiedostoa ei voi lukea), pysyvät lukittuina ja huomautussarake kertoo syyn. Ennen toimintaa ohjelma pyytää vahvistuksen.",
      "Työt tehdään taustalla: ikkunaa voi käyttää koko ajan ja alhaalla oleva palkki näyttää edistymisen. <strong>Pysäytä</strong> keskeyttää meneillään olevan työn. Jo tehty pysyy tehtynä ja menee Lokiin; muuhun ei kosketa.",
      "Jos työ kestää vähintään 20 sekuntia eikä ikkuna ole sillä välin etualalla, ohjelma voi lähettää järjestelmäilmoituksen, kun työ valmistuu. Ilmoitus otetaan käyttöön asetuksissa (oletuksena se on pois päältä).",
-     "Jokaisen kentällisen osion oikeassa yläkulmassa on <strong>Esiasetukset</strong>: <strong>Tallenna...</strong> muistaa osion arvot nimellä, nimen valitseminen valikosta palauttaa ne ja <strong>Poista</strong> poistaa valitun."
+     "Jokaisen kentällisen osion oikeassa yläkulmassa on <strong>Esiasetukset</strong>: <strong>Tallenna...</strong> muistaa osion arvot nimellä, nimen valitseminen valikosta palauttaa ne ja <strong>Poista</strong> poistaa valitun.",
+     "Kun suljet ikkunan, ohjelma kysyy, suljetaanko se vai jääkö se päälle kuvakkeeksi kellon viereen. Pysyvä valinta tehdään asetuksissa: <strong>Kun ikkuna suljetaan</strong>. Jos kuvaketta ei voi asettaa (Linuxissa se riippuu työpöydästä), ikkuna pysyy auki."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Näyttää tietokoneelle asennetut ohjelmat nykyisen ja saatavilla olevan version kanssa: wingetillä Windowsissa, aptilla tai pacmanilla Linuxissa (aptilla vain käsin asennetut paketit), Homebrew’lla Macissa. Lue luettelo painamalla <strong>Aloita haku</strong>. Punainen: tärkeä päivitys (turvallisuus tai uusi pääversio). Oranssi: ei päivitetty yli 6 kuukauteen.",
      "<strong>Hae</strong> suodattaa nimen tai tunnuksen mukaan, <strong>Vain päivitettävät</strong> piilottaa muut. <strong>Päivitä valitut</strong> päivittää valitsemasi; <strong>Päivitä kaikki</strong> päivittää kaiken, jolle on uusi versio. wingetillä ja Homebrew'lla päivitys tehdään ilman erillistä ikkunaa, ja joka rivillä on edistymispalkki. «Pysäytä» keskeyttää latauksen heti; jo alkanut asennus viedään loppuun ja muut ohitetaan. Lopuksi luettelo luetaan uudelleen.",
      "<strong>Poista valittujen asennus</strong> poistaa valitut ohjelmat tietokoneelta, myös ne, joille ei ole päivityksiä, kysymyksen jälkeen, jossa on niiden luettelo. Windowsissa asennuksen poisto avautuu erilliseen ikkunaan, ja jotkin ohjelmat esittävät omia kysymyksiään. Linuxissa aptilla tehdään ensin kuivaharjoitus, ja kysymys kertoo myös, mitkä muut paketit poistuisivat, koska ne tarvitsevat valittuja; pacman ja Homebrew kieltäytyvät itse, jos jokin muu ohjelma tarvitsee niitä.",
-     "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>."
+     "Riviä, jolla on uusi versio mutta epävarma tunnus (winget lyhentää sen joskus), ei voi valita: se päivitetään vain painikkeella <strong>Päivitä kaikki</strong>.",
+     "Vihreä valintamerkki osoittaa ohjelmat, jotka olet lisännyt automaattiseen päivitykseen. Jos ohjelmasta on uudempi versio mutta wingetillä ei ole sinun asennukseesi sopivaa asennusohjelmaa, rivi kertoo syyn eikä ohjelmaa näytetä päivitettynä."
     ]
    ],
    [
     "Verkko",
     [
      "Ylhäällä kuinka paljon lataat ja lähetät juuri nyt, viimeisen kahden minuutin kaaviolla. Alla, jokaiselle verkkokortille: osoitteet, reititin, DNS ja liikenne tietokoneen käynnistyksestä lähtien. <strong>Yhdistetyt ohjelmat</strong> luettelee, millä ohjelmilla on avoimia yhteyksiä internetiin, ja keiden kanssa.",
-     "<strong>Testaa nopeus</strong> mittaa viiveen, latauksen ja lähetyksen palvelulla Speedtest (Ookla). Se alkaa vain, jos sanot kyllä, ja voi kuluttaa yli 1 Gt: varo mobiilidataa. Kaikki muu luetaan tietokoneelta menemättä verkkoon. <strong>Testaa Cloudflarella</strong> mittaa palvelulla speed.cloudflare.com ilman lisäohjelmia ja kuluttaa enintään 500 Mt."
+     "<strong>Testaa nopeus</strong> mittaa viiveen, latauksen ja lähetyksen palvelulla Speedtest (Ookla). Se alkaa vain, jos sanot kyllä, ja voi kuluttaa yli 1 Gt: varo mobiilidataa. Kaikki muu luetaan tietokoneelta menemättä verkkoon. <strong>Testaa Cloudflarella</strong> mittaa palvelulla speed.cloudflare.com ilman lisäohjelmia ja kuluttaa enintään 500 Mt.",
+     "<strong>Aiemmat testit</strong> näyttää jo tehdyt nopeustestit kaavion kanssa. Ne pysyvät tietokoneellasi ilman osoitteita; <strong>Tyhjennä historia</strong> poistaa ne."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Tilassa <strong>Automaattinen</strong> niitä kokeillaan tässä järjestyksessä. Ei koskaan avoimia portteja internetiin, ei koskaan UPnP:tä. Kanava on päästä päähän salattu (Noise), ja avaimet vaihdetaan QR-koodin kautta: edes välityspalvelin ei voi lukea, mitä kulkee läpi. Tietokone vastaa vain suljettuun pyyntöjen luetteloon: ei pääteikkunaa, ei etätyöpöytää, ei tiedostoja jaettujen kansioiden ulkopuolelta.",
      "Puhelimesta: kansiot ja tiedostot (myös tietokoneelle ja sieltä, tarkistussumma tarkistetaan siirron lopuksi), tila, kaksoiskappaleet, Roskakori kumoamisen kera, levyjen kunto (myös USB-levyt, smartmontoolsilla), valvonta, tiedostojen tarkistukset, tilapäiset tiedostot, tiedostoa lukitsevat ohjelmat, automaatiot (suorita, ota käyttöön, poista käytöstä), asennetut ohjelmat (päivitä ja poista vain ne, jotka poistuvat ilman ikkunoita tietokoneella), selaimet, synkronoinnit ja tietokoneella jo luodut varmuuskopiot. Jaetuista kansioista poistetut tiedostot menevät tietokoneen Roskakoriin; varmuuskopioiden kansiota ”_da_svuotare” ei tyhjennetä puhelimesta.",
+     "<strong>Puhelimen varmuuskopio</strong>, Etäkäyttö-osiossa: valitse tietokoneen kansio, mitä tallennetaan (kuvat ja videot, asiakirjat, musiikki, yhteystiedot, kalenteri, tekstiviestit, puheluloki, asennetut sovellukset, muut kansiot) ja kuinka usein. Puhelin kopioi vain uudet tai muuttuneet tiedostot, kun Etäkäyttö on päällä ja sovellus auki; jos verkko katkeaa, se jatkaa siitä, mihin jäi. Tietokoneelta ei poisteta eikä siellä ylikirjoiteta mitään: muuttunut tiedosto tallennetaan vanhan viereen, ja se, minkä poistat puhelimesta, säilyy tietokoneella.",
+     "Sovellusten sisäisiä tietoja ja keskusteluja ei voi lukea: Android ei salli sitä. Varmuuskopiokansiossa olevia tiedostoja ei ole salattu. Voit jakaa myös koko levyn, paitsi Windowsin levyn; kokonaan jaetulta levyltä puhelin ei voi siirtää mitään roskakoriin.",
      "Sovellus vaatii Android 11:n tai uudemman. Se on allekirjoitettu APK, joka ladataan tältä sivustolta (lataussivu, jossa on varmenteen sormenjälki) tai GitHubista; se ei ole Play Storessa. Sillä on omat versionumeronsa. Tietokoneen komentoriviltä: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgetit",
     [
      "Pienet läpinäkyvät widgetit työpöydällä: verkko, suoritin, muisti, näytönohjain ja levyt haluamissasi väreissä.",
-     "Widgetissä: oikea painike avaa asetukset tai piilottaa sen."
+     "Widgetissä: oikea painike avaa asetukset tai piilottaa sen.",
+     "Widgetit näkyvät vain, kun Master Organizer on käynnissä joko ikkunana tai kuvakkeena: jos suljet ohjelman, ne katoavat, ja kun avaat sen uudelleen, ne palaavat. <strong>Lukitse paikka</strong> estää siirtämästä niitä vahingossa; näytön reunan lähellä ne kiinnittyvät paikoilleen itsestään.",
+     "Näytönohjaimen, levyjen ja suorittimen lämpötilat näkyvät vain siellä, missä järjestelmä antaa lukea ne: Windowsissa suorittimen lämpötila yleensä puuttuu."
     ]
    ],
    [
     "Napsautukset ja makrot",
     [
      "Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
+     "F6 käynnistää automaattiset napsautukset ja F7 valitun makron, myös toisesta ikkunasta, kun ohjelma on auki. Makrot voi viedä tiedostoon ja tuoda toiselle tietokoneelle: tuo vain ne, joihin luotat.",
      "Windows ei salli napsauttaa tai kirjoittaa järjestelmänvalvojana avattuihin ikkunoihin, ellei Master Organizer ole sellainen.",
      "Linux: Wayland ei salli tätä ohjelmille: tarvitaan X11-istunto (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Ulkoasu</strong>: Nestemäinen lasi (oletus), Perinteinen, Valtameri, Auringonlasku, Metsä, Laventeli, Suuri kontrasti. Suuri kontrasti käyttää puhdasta mustaa ja valkoista sekä vahvoja reunoja heikkonäköisille. Vaalea tai tumma vaihdetaan oikean alakulman painikkeella; aluksi noudatetaan järjestelmän teemaa;",
       "<strong>Koko</strong>: suurempi tai pienempi teksti ja painikkeet, 80 %:sta 175 %:iin;",
       "<strong>Käynnistyksessä</strong>: <strong>muistaa kunkin osion viimeisimmät arvot</strong> (oletuksena päällä) palauttaa kentät sellaisiksi kuin ne olivat sulkiessasi; <strong>Unohda muistetut arvot</strong> poistaa ne mutta säilyttää esiasetukset ja profiilit;",
+      "<strong>Kun ikkuna suljetaan</strong>: kysy joka kerta, sulje ohjelma tai jää kuvakkeeksi kellon viereen;",
       "<strong>Ilmoitukset</strong>: <strong>ilmoita, kun pitkä työ valmistuu (kun ikkuna on taustalla)</strong>, oletuksena pois päältä;",
       "<strong>Pilvi</strong>: <strong>älä lue vain pilvessä olevia tiedostoja (OneDrive, iCloud...): lukeminen lataa ne</strong>, oletuksena päällä (katso alta);",
       "<strong>Versio</strong>: <strong>ilmoita, kun uusi versio ilmestyy</strong> ja <strong>Tarkista päivitys</strong>;",
@@ -1297,6 +1320,7 @@
     "Ilmoita ongelmasta",
     [
      "Painike <strong>Ilmoita ongelmasta</strong> jokaisen osion alareunassa avaa lomakkeen: kirjoita, mitä tapahtui, lue liitetty raportti ja paina <strong>Lähetä</strong>. Se tulee vain ohjelman kehittäjälle. Jos haluat ilmoittaa julkisesti, kohdassa <strong>Tietoja ja lisenssi</strong> on <strong>Kopioi tiedot ilmoitusta varten</strong>, jonka voit liittää GitHubiin.",
+     "Voit lisätä näyttökuvan valinnalla <strong>Liitä ikkunan näyttökuva</strong>: näet sen ennen lähettämistä, ja vetämällä sen yli peität mustalla sen, mitä et halua lähettää. Ilman valintaa lähetetään vain teksti.",
      "Kopioitu teksti sisältää:",
      [
       "Master Organizerin version, järjestelmän ja arkkitehtuurin;",

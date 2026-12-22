@@ -133,7 +133,7 @@
    ],
    [
     "Zdalny dostęp i aplikacja Android",
-    "Telefon steruje programem Master Organizer na PC: pliki, miejsce, duplikaty, dyski, automatyzacje, kopie zapasowe. Szyfrowany kanał, parowanie kodem QR, żadnych portów otwartych do internetu."
+    "Telefon steruje programem Master Organizer na PC: pliki, miejsce, duplikaty, dyski, automatyzacje, kopie zapasowe. Szyfrowany kanał, parowanie kodem QR, żadnych portów otwartych do internetu. Zdjęcia, dokumenty i kontakty z telefonu skopiowane na PC."
    ],
    [
     "Stan dysków",
@@ -357,6 +357,18 @@
   "a_avv": "Odcisk SHA-256 certyfikatu, którym podpisano APK, to <code class=\"impronta\">{c}</code>. Narzędziami Androida: <code>apksigner verify --print-certs {f}</code>. Aktualizacje aplikacji mają zawsze ten sam certyfikat: Android odmówi zainstalowania na niej APK podpisanego przez kogoś innego."
  },
  "novita": {
+  "0.26.0": [
+   "Kopia zapasowa telefonu: dzięki aplikacji Android telefon kopiuje do folderu na PC zdjęcia, filmy, dokumenty, muzykę, kontakty, kalendarz, SMS-y, połączenia i zainstalowane aplikacje. Tylko nowe pliki; jeśli połączenie się zerwie, kopiowanie jest wznawiane, a na PC nic nie jest usuwane ani nadpisywane.",
+   "Zdalny dostęp: można udostępnić także cały dysk, oprócz dysku z Windows, a przy każdym sparowanym telefonie widać jego model.",
+   "Naprawiono: w Windows pliki usunięte z telefonu nie trafiały do Kosza na PC, a w aplikacji „Cofnij ostatnie” nie przywracało plików telefonu.",
+   "Zamykanie okna: wybierz, czy zamknąć program, czy zostawić go włączonego jako ikonę obok zegara.",
+   "Widżety: temperatury tam, gdzie system pozwala je odczytać, dyski oznaczone literą, blokowana pozycja i przyciąganie do krawędzi. Widać je tylko, gdy program jest włączony. Po tej aktualizacji otwórz je raz ręcznie: potem wracają same.",
+   "Kliknięcia i makra: F6 i F7 do uruchamiania także z innego okna, makra do eksportu i importu.",
+   "Sieć: historia testów szybkości, z wykresem.",
+   "Zgłoś problem: możesz dołączyć zrzut ekranu, po obejrzeniu go i zakryciu tego, czego nie chcesz wysyłać.",
+   "Zainstalowane programy: zielony znacznik przy tych z automatyczną aktualizacją; aktualizacja, której winget nie może wykonać, nie jest już pokazywana jako „Gotowe”.",
+   "Aplikacja Android 0.2.9: „Wyczyść pamięć podręczną wszystkich aplikacji” teraz naprawdę czyści je jedna po drugiej (wcześniej usuwało tylko kilka MB), po przyznaniu uprawnienia samo wraca do aplikacji, a na końcu podaje, ile miejsca zwolniono."
+  ],
   "0.25.0": [
    "Widżety: Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.",
    "Kliknięcia i makra: Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.",
@@ -593,9 +605,11 @@
      [
       "powiadomienie o nowej wersji: przy każdym uruchomieniu program czyta z tej strony mały plik (<code>versione.json</code>), aby sprawdzić, czy jest nowsza wersja. Nie wysyła żadnych danych ani identyfikatorów: strona otrzymuje tylko adres IP i numer wersji programu, jak przy każdej wizycie, na zasadach opisanych powyżej. Można to wyłączyć w Ustawieniach programu; nową wersję pobiera i instaluje tylko wtedy, gdy odpowiesz „Tak”, z tej samej strony, i tylko jeśli podpis cyfrowy się zgadza;",
       "„Zgłoś problem”, tylko po naciśnięciu Wyślij: tekst, który masz przed sobą (to, co napiszesz, kontakt, jeśli go podasz, system, podzespoły komputera i dziennik sesji, bez ścieżek i nazwy użytkownika) trafia na serwer tej strony, czyta go tylko właściciel, aby poprawić program, i jest usuwany po 180 dniach. Adres IP pozostaje w pamięci kilka minut tylko po to, by zatrzymać masowe wysyłki, i nie jest zapisywany. Ścieżki i nazwy plików są dołączane tylko po zaznaczeniu pola;",
+      "zrzut ekranu dołączony do „Zgłoś problem”, tylko jeśli zaznaczysz pole: to obraz okna programu Master Organizer i może pokazywać ścieżki, nazwy plików oraz Twoją nazwę użytkownika. Widzisz go przed wysłaniem i możesz zakryć jego części. Trafia na ten sam serwer, ogląda go tylko właściciel i jest usuwany po 180 dniach;",
       "sekcja Programy: winget (Microsoft) lub apt/dnf/zypper/pacman pobierają wybrane aplikacje i szukają aktualizacji, gdy o to poprosisz;",
       "grupa Eksport, tylko jeśli połączysz konto: program komunikuje się bezpośrednio z wybraną przez Ciebie usługą (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music albo Twój serwer Jellyfin lub Emby), aby odczytać Twoje dane i zapisać je w CSV na Twoim komputerze; przy „Importuj” w Spotify także po to, aby zapisać je na wskazanym przez Ciebie koncie. Tokeny dostępu i pliki cookie pozostają zaszyfrowane na Twoim komputerze, hasła nie są zapisywane, a administrator niczego nie otrzymuje. Każda usługa przetwarza żądanie zgodnie z własną polityką prywatności. „Inne usługi” korzysta z dróg nieoficjalnych, które mogą być sprzeczne z warunkami usługi: program mówi o tym przed połączeniem;",
       "Zdalny dostęp i aplikacja Android, tylko jeśli je włączysz: telefon steruje programem szyfrowanym kanałem (Noise) sparowanym kodem QR ważnym jeden raz; dane trafiają z PC na telefon i tam zostają, nic nie trafia do administratora. Połączenie przechodzi przez Twoją sieć domową, przez Tailscale (Tailscale Inc., która przetwarza adresy IP urządzeń zgodnie z własną polityką prywatności) lub przez przekaźnik, który hostujesz sam i który widzi tylko adresy IP, godziny i ilość ruchu. Aplikacja Android nie ma konta, reklam ani telemetrii; używa aparatu tylko do odczytania kodu QR, a dostępu do plików tylko do funkcji na telefonie. Każdy sparowany telefon można odwołać z PC;",
+      "kopia zapasowa telefonu, tylko jeśli włączysz ją na PC i przyznasz uprawnienia w telefonie: zdjęcia, dokumenty, kontakty, kalendarz, SMS-y i rejestr połączeń trafiają z telefonu do folderu na Twoim PC, tym samym szyfrowanym kanałem co Zdalny dostęp. W tym folderze pliki nie są zaszyfrowane: ich ochrona należy do Ciebie. Administrator nic nie otrzymuje. Uprawnienia do kontaktów, kalendarza, SMS-ów i połączeń służą tylko do kopii zapasowej, a uprawnienie do ułatwień dostępu tylko do „Wyczyść pamięć podręczną”;",
       "sekcja Sieć, test szybkości, gdy go uruchamiasz: wymienia dane testowe z speed.cloudflare.com (Cloudflare, Inc.), który otrzymuje Twój adres IP; przy „Testuj szybkość” wymiana odbywa się z serwerami Speedtest firmy Ookla (Ookla, LLC), która otrzymuje Twój adres IP i dane testu;",
       "sekcja Przeszukiwalne pliki PDF, za pierwszym razem, gdy używasz języka: plik języka jest pobierany z GitHub (GitHub, Inc.), który otrzymuje Twój adres IP. Dokumenty są odczytywane na Twoim komputerze i nigdzie nie są wysyłane;",
       "sekcja Biblioteka muzyczna, jeśli zostawisz zaznaczone „szukaj roku i okładki w sieci”: wykonawca i album, razem z Twoim adresem IP, trafiają do MusicBrainz i Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Praca zawsze przebiega tak samo: najpierw podgląd, potem wykonanie. Przycisk podglądu (<strong>Podgląd</strong>, <strong>Rozpocznij wyszukiwanie</strong> zależnie od sekcji) pokazuje w tabeli, co stałoby się z każdym plikiem, niczego nie zmieniając. Wykonywane jest tylko to, co pozostaje zaznaczone. Wiersze z problemem (nazwa już zajęta, nieczytelny plik) pozostają zablokowane, a kolumna uwag wyjaśnia dlaczego. Przed działaniem program prosi o potwierdzenie.",
      "Zadania działają w tle: z okna można dalej korzystać, a pasek na dole pokazuje postęp. <strong>Stop</strong> przerywa bieżące zadanie. To, co już zostało zrobione, pozostaje zrobione i trafia do Dziennika; reszta nie jest ruszana.",
      "Jeśli zadanie trwa co najmniej 20 sekund, a w tym czasie okno nie jest na pierwszym planie, program może po jego zakończeniu wysłać powiadomienie systemowe. Powiadomienie włącza się w Ustawieniach (domyślnie jest wyłączone).",
-     "W prawym górnym rogu każdej sekcji z polami są <strong>Ustawienia wstępne</strong>: <strong>Zapisz...</strong> zapamiętuje wartości sekcji pod nazwą, wybranie nazwy z menu je przywraca, <strong>Usuń z listy</strong> kasuje wybrane."
+     "W prawym górnym rogu każdej sekcji z polami są <strong>Ustawienia wstępne</strong>: <strong>Zapisz...</strong> zapamiętuje wartości sekcji pod nazwą, wybranie nazwy z menu je przywraca, <strong>Usuń z listy</strong> kasuje wybrane.",
+     "Gdy zamykasz okno, program pyta, czy ma zakończyć działanie, czy pozostać włączony jako ikona obok zegara. Stały wybór ustawia się w Ustawieniach, <strong>Przy zamykaniu okna</strong>. Tam, gdzie ikony nie można umieścić (w Linuksie zależy to od środowiska graficznego), okno pozostaje otwarte."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Pokazuje programy zainstalowane na komputerze z obecną i dostępną wersją: za pomocą winget w Windows, apt, dnf, zypper lub pacman w Linuksie (z apt tylko pakiety zainstalowane ręcznie), Homebrew na Macu. Naciśnij <strong>Rozpocznij wyszukiwanie</strong>, aby wczytać listę. Czerwony: ważna aktualizacja (bezpieczeństwo lub nowa wersja główna). Pomarańczowy: brak aktualizacji od ponad 6 miesięcy.",
      "<strong>Szukaj</strong> filtruje według nazwy lub identyfikatora, <strong>Tylko z aktualizacjami</strong> ukrywa pozostałe. <strong>Zaktualizuj zaznaczone</strong> aktualizuje wybrane; <strong>Aktualizuj wszystko</strong> aktualizuje wszystko, co ma nową wersję. Z winget i Homebrew aktualizacja przebiega bez osobnego okna, z paskiem postępu w każdym wierszu. «Zatrzymaj» od razu przerywa pobieranie; rozpoczęta instalacja zostanie dokończona, a pozostałe pominięte. Na końcu lista jest wczytywana ponownie.",
      "<strong>Odinstaluj zaznaczone</strong> usuwa z komputera zaznaczone programy, także te bez aktualizacji, po pytaniu z ich listą. W Windows odinstalowanie otwiera się w osobnym oknie, a niektóre programy zadają własne pytania. W Linuksie z apt najpierw wykonywana jest próba na sucho, a pytanie podaje też, które inne pakiety zostałyby usunięte, bo potrzebują zaznaczonych; pacman i Homebrew same odmawiają, jeśli inny program ich potrzebuje.",
-     "Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>."
+     "Wiersza z nową wersją, ale niepewnym identyfikatorem (winget czasem go skraca) nie można zaznaczyć: jest aktualizowany tylko przyciskiem <strong>Aktualizuj wszystko</strong>.",
+     "Zielony znacznik wskazuje programy dodane do automatycznej aktualizacji. Jeśli istnieje nowsza wersja programu, ale winget nie ma instalatora pasującego do Twojej instalacji, wiersz podaje przyczynę, a program nie jest pokazywany jako zaktualizowany."
     ]
    ],
    [
     "Sieć",
     [
      "U góry widać, ile teraz pobierasz i wysyłasz, z wykresem ostatnich dwóch minut. Niżej, dla każdej karty sieciowej: adresy, router, DNS i ruch od włączenia komputera. <strong>Połączone programy</strong> wypisuje, które programy mają otwarte połączenia z internetem, i z kim.",
-     "<strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez Speedtest (Ookla). Rusza tylko po Twoim „tak” i może zużyć ponad 1 GB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci. <strong>Testuj z Cloudflare</strong> mierzy przez speed.cloudflare.com, bez dodatkowych programów, i zużywa najwyżej 500 MB."
+     "<strong>Testuj szybkość</strong> mierzy opóźnienie, pobieranie i wysyłanie przez Speedtest (Ookla). Rusza tylko po Twoim „tak” i może zużyć ponad 1 GB: uwaga na dane w telefonie. Wszystko inne jest odczytywane z komputera, bez wychodzenia do sieci. <strong>Testuj z Cloudflare</strong> mierzy przez speed.cloudflare.com, bez dodatkowych programów, i zużywa najwyżej 500 MB.",
+     "<strong>Poprzednie testy</strong> pokazuje wykonane już testy szybkości, z wykresem. Pozostają na Twoim komputerze, bez adresów; <strong>Wyczyść historię</strong> je usuwa."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "W trybie <strong>Automatycznie</strong> są próbowane w tej kolejności. Nigdy porty otwarte do internetu, nigdy UPnP. Kanał jest szyfrowany od końca do końca (Noise) kluczami wymienionymi przez kod QR: nawet przekaźnik nie może odczytać tego, co przez niego przechodzi. PC odpowiada tylko na zamkniętą listę żądań: bez terminala, bez zdalnego pulpitu, bez plików spoza udostępnionych folderów.",
      "Z telefonu: foldery i pliki (także do PC i z PC, z sumą kontrolną sprawdzaną na końcu przesyłania), miejsce, duplikaty, Kosz z cofaniem, stan dysków (także USB, ze smartmontools), monitor, kontrole plików, pliki tymczasowe, programy blokujące plik, automatyzacje (uruchom, włącz, wyłącz), zainstalowane programy (aktualizacja i odinstalowanie tylko tych, które usuwają się bez okien na PC), przeglądarki, synchronizacje i kopie zapasowe już utworzone na PC. Pliki usunięte z udostępnionych folderów trafiają do Kosza na PC; folder „_da_svuotare” kopii zapasowych nie jest opróżniany z telefonu.",
+     "<strong>Kopia zapasowa telefonu</strong>, w sekcji Zdalny dostęp: wybierz folder na PC, co zapisywać (zdjęcia i filmy, dokumenty, muzykę, kontakty, kalendarz, SMS-y, rejestr połączeń, zainstalowane aplikacje, inne foldery) i jak często. Telefon kopiuje tylko nowe lub zmienione pliki, przy włączonym Zdalnym dostępie i otwartej aplikacji; jeśli połączenie się zerwie, wznawia od miejsca, w którym przerwał. Na PC nic nie jest usuwane ani nadpisywane: zmieniony plik zapisuje się obok starego, a to, co usuniesz z telefonu, zostaje na PC.",
+     "Wewnętrznych danych aplikacji i czatów nie da się odczytać: Android na to nie pozwala. Pliki w folderze kopii zapasowej nie są zaszyfrowane. Możesz udostępnić także cały dysk, oprócz dysku z Windows; z dysku udostępnionego w całości telefon nie może niczego przenieść do Kosza.",
      "Aplikacja wymaga Androida 11 lub nowszego. To podpisany APK pobierany z tej strony (strona pobierania, z odciskiem certyfikatu) lub z GitHub; nie ma go w Play Store. Ma własne numery wersji. Z wiersza poleceń na PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widżety",
     [
      "Małe przezroczyste widżety na pulpicie: sieć, procesor, pamięć, karta graficzna i dyski, w wybranych kolorach.",
-     "Na widżecie: prawy przycisk otwiera ustawienia lub go ukrywa."
+     "Na widżecie: prawy przycisk otwiera ustawienia lub go ukrywa.",
+     "Widżety widać tylko wtedy, gdy Master Organizer jest włączony, z oknem lub jako ikona: jeśli zamkniesz program, znikają, a gdy otworzysz go ponownie, wracają. <strong>Zablokuj pozycję</strong> chroni przed przypadkowym przesunięciem; blisko krawędzi ekranu same się do niej przyciągają.",
+     "Temperatury karty graficznej, dysków i procesora pojawiają się tylko tam, gdzie system pozwala je odczytać: w Windows zwykle brakuje temperatury procesora."
     ]
    ],
    [
     "Kliknięcia i makra",
     [
      "Automatyczne kliknięcia co pewien czas oraz makra myszy i klawiatury do nagrania i powtarzania. F8 (Mac: Esc) zatrzymuje wszystko z dowolnego okna.",
+     "F6 uruchamia automatyczne kliknięcia, a F7 wybrane makro, także z innego okna, dopóki program jest otwarty. Makra można wyeksportować do pliku i zaimportować na innym komputerze: importuj tylko te, którym ufasz.",
      "Windows nie pozwala klikać ani pisać w oknach otwartych jako administrator, jeśli Master Organizer nim nie jest.",
      "Linux: Wayland nie pozwala na to programom: potrzebna jest sesja X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Wygląd</strong>: Liquid glass (domyślny), Klasyczny, Ocean, Zachód słońca, Las, Lawenda, Wysoki kontrast. Wysoki kontrast używa jednolitej czerni i bieli oraz wyraźnych krawędzi, dla osób słabowidzących. Jasny lub ciemny motyw zmienia się przyciskiem w prawym dolnym rogu; na początku stosowany jest motyw systemu;",
       "<strong>Rozmiar</strong>: większy lub mniejszy tekst i przyciski, od 80% do 175%;",
       "<strong>Przy uruchomieniu</strong>: <strong>pamięta ostatnie wartości każdej sekcji</strong> (domyślnie włączone) przywraca pola do stanu z chwili zamknięcia; <strong>Zapomnij zapamiętane wartości</strong> je kasuje, zachowując ustawienia wstępne i profile;",
+      "<strong>Przy zamykaniu okna</strong>: pytaj za każdym razem, zamknij program albo zostaw go jako ikonę obok zegara;",
       "<strong>Powiadomienia</strong>: <strong>powiadom, gdy skończy się długie zadanie (gdy okno jest w tle)</strong>, domyślnie wyłączone;",
       "<strong>Chmura</strong>: <strong>nie czytaj plików tylko w chmurze (OneDrive, iCloud...): odczyt je pobiera</strong>, domyślnie włączone (zobacz niżej);",
       "<strong>Wersja</strong>: <strong>powiadom, gdy wyjdzie nowa wersja</strong> i <strong>Sprawdź aktualizację</strong>;",
@@ -1297,6 +1320,7 @@
     "Zgłoś problem",
     [
      "Przycisk <strong>Zgłoś problem</strong> na dole każdej sekcji otwiera formularz: napisz, co się stało, przeczytaj dołączony raport i naciśnij <strong>Wyślij</strong>. Trafia tylko do twórcy programu. Jeśli wolisz zgłoszenie publiczne, w <strong>Informacje i licencja</strong> jest <strong>Kopiuj informacje do zgłoszenia</strong>, do wklejenia na GitHubie.",
+     "Możesz dodać zrzut ekranu za pomocą <strong>Dołącz zrzut okna</strong>: widzisz go przed wysłaniem, a przeciągając po nim, zaczerniasz to, czego nie chcesz wysyłać. Bez zaznaczenia wysyłany jest tylko tekst.",
      "Skopiowany tekst zawiera:",
      [
       "wersję Master Organizer, system i architekturę;",

@@ -291,22 +291,35 @@ fn dentro(p: &Path, sopra: &Path) -> bool {
     p.ancestors().skip(1).filter(|a| !a.as_os_str().is_empty()).any(|a| norm(a) == cercato)
 }
 
+/// Nel Cestino «proprio» (collaudi e Android): il posto annotato, se c'e' ancora e sta li' dentro.
+fn nel_cestino_proprio(dove: &str, cestino: &Path) -> Option<Trovato> {
+    let d = PathBuf::from(dove);
+    (!dove.is_empty() && occupato(&d) && dentro(&d, cestino)).then_some((d, None))
+}
+
 /// Dove sta nel Cestino il file che era in `orig`.
 pub fn trova(orig: &Path, byte: i64, dove: &str, quando: Option<f64>) -> io::Result<Option<Trovato>> {
     if let Some(finta) = crate::innesto!("ripristino.trova", TrovaFinta) {
         return finta(orig, byte, dove, quando);
     }
     if let Some(prova) = ambiente::variabile_piena("ORGANIZER_CESTINO_PROVA") {
-        if dove.is_empty() {
-            return Ok(None);
-        }
-        let d = PathBuf::from(dove);
-        return Ok(if occupato(&d) && dentro(&d, Path::new(&prova)) { Some((d, None)) } else { None });
+        return Ok(nel_cestino_proprio(dove, Path::new(&prova)));
     }
-    if ambiente::windows() {
-        return windows(orig, byte, quando);
-    }
-    if ambiente::mac() { Ok(mac(orig, dove)) } else { linux(orig, quando) }
+    // Android non ha il Cestino di Linux: vale il posto annotato, dentro la cartella dell'app
+    #[cfg(target_os = "android")]
+    let trovato = {
+        let _ = (orig, byte, quando);
+        Ok(nel_cestino_proprio(dove, &crate::sicuro::cestino_android()))
+    };
+    #[cfg(not(target_os = "android"))]
+    let trovato = if ambiente::windows() {
+        windows(orig, byte, quando)
+    } else if ambiente::mac() {
+        Ok(mac(orig, dove))
+    } else {
+        linux(orig, quando)
+    };
+    trovato
 }
 
 /// Una voce del registro: (percorso, byte, dove, ora del cestino). Tollerante: un registro

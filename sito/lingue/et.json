@@ -133,7 +133,7 @@
    ],
    [
     "Kaugjuhtimine ja Androidi rakendus",
-    "Telefon juhib arvutis olevat Master Organizerit: failid, ruum, duplikaadid, kettad, automaatika, varukoopiad. Krüpteeritud kanal, sidumine QR-koodiga, internetti avatud porte ei ole."
+    "Telefon juhib arvutis olevat Master Organizerit: failid, ruum, duplikaadid, kettad, automaatika, varukoopiad. Krüpteeritud kanal, sidumine QR-koodiga, internetti avatud porte ei ole. Telefoni fotod, dokumendid ja kontaktid arvutisse kopeeritud."
    ],
    [
     "Ketaste seisukord",
@@ -357,6 +357,18 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.26.0": [
+   "Telefoni varundus: Androidi rakendusega kopeerib telefon arvuti kausta fotod, videod, dokumendid, muusika, kontaktid, kalendri, SMS-id, kõned ja paigaldatud rakendused. Ainult uued failid; kui võrk katkeb, jätkab see sealt, kus pooleli jäi, ja arvutis ei kustutata ega kirjutata üle midagi.",
+   "Kaugjuhtimine: jagada saab ka tervet ketast, välja arvatud Windowsi oma, ja iga seotud telefoni juures on näha selle mudel.",
+   "Parandatud: Windowsis ei jõudnud telefonist eemaldatud failid arvuti prügikasti ja rakenduses ei pannud „Võta viimane tagasi” telefoni faile tagasi.",
+   "Akna sulgemine: vali, kas sulgeda programm või jätta see tööle ikoonina kella kõrvale.",
+   "Vidinad: temperatuurid seal, kus süsteem laseb neid lugeda, kettad kettatähega, lukustatav asukoht ja haakumine servadega. Need on näha ainult siis, kui programm töötab. Pärast seda uuendust ava need üks kord käsitsi uuesti: edaspidi tulevad need ise tagasi.",
+   "Klõpsud ja makrod: F6 ja F7 käivitamiseks ka teisest aknast, makrosid saab eksportida ja importida.",
+   "Võrk: kiirustestide ajalugu koos graafikuga.",
+   "Teata probleemist: saad lisada kuvatõmmise, kui oled selle üle vaadanud ja kinni katnud selle, mida sa ei soovi saata.",
+   "Paigaldatud programmid: roheline linnuke automaatselt uuendatavatel; uuendust, mida winget teha ei saa, ei näidata enam olekuga „Valmis”.",
+   "Androidi rakendus 0.2.9: „Tühjenda kõigi rakenduste vahemälu” puhastab need nüüd tõesti ükshaaval (varem eemaldas see ainult mõne MB), tuleb pärast loa andmist ise rakendusse tagasi ja ütleb lõpus, kui palju ruumi vabanes."
+  ],
   "0.25.0": [
    "Vidinad: Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides.",
    "Klõpsud ja makrod: Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
@@ -593,9 +605,11 @@
      [
       "teade uuest versioonist: igal käivitamisel loeb programm sellelt saidilt väikese faili (<code>versione.json</code>), et teada saada, kas uuem versioon on ilmunud. See ei saada andmeid ega identifikaatoreid: sait saab ainult IP-aadressi ja programmi versiooninumbri, nagu iga külastuse puhul, ülal kirjutatud tingimustel. Selle saab programmi Seadetes välja lülitada; uue versiooni laeb see alla ja paigaldab ainult siis, kui vastad „Jah”, samalt saidilt ja ainult siis, kui digiallkiri klapib;",
       "„Teata probleemist“, ainult kui vajutad Saada: sinu ees olev tekst (mida kirjutad, kontakt, kui selle jätad, süsteem, arvuti osad ja seansi logi, ilma teede ja kasutajanimeta) jõuab selle veebisaidi serverisse, seda loeb ainult omanik programmi parandamiseks ja see kustutatakse 180 päeva pärast. IP-aadress on mälus mõne minuti, ainult massisaatmiste peatamiseks, ja seda ei salvestata. Teed ja failinimed lisatakse ainult siis, kui märgid ruudu;",
+      "teatele „Teata probleemist” lisatud kuvatõmmis, ainult siis, kui märgid ruudu: see on pilt Master Organizeri aknast ja sellel võivad näha olla teed, failinimed ja sinu kasutajanimi. Näed seda enne saatmist ja saad osa sellest kinni katta. See jõuab samasse serverisse, seda vaatab ainult omanik ja see kustutatakse 180 päeva pärast;",
       "jaotis Programmid: winget (Microsoft) või apt/dnf/zypper/pacman laadivad alla sinu valitud rakendused ja otsivad uuendusi, kui seda palud;",
       "rühm Eksport, ainult siis, kui ühendad konto: programm suhtleb otse sinu valitud teenusega (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music või sinu enda Jellyfini või Emby server), et lugeda sinu andmeid ja salvestada need CSV-na sinu arvutisse; Spotify käsuga „Impordi“ ka selleks, et kirjutada need sinu näidatud kontole. Juurdepääsutokenid ja küpsised jäävad krüpteeritult sinu arvutisse, paroole ei salvestata ja vastutav töötleja ei saa midagi. Iga teenus töötleb päringut oma privaatsusteate järgi. „Muud teenused“ kasutab mitteametlikke teid, mis võivad olla teenuse tingimustega vastuolus: programm ütleb seda enne ühendamist;",
       "Kaugjuhtimine ja Androidi rakendus, ainult kui need sisse lülitad: telefon juhib programmi krüpteeritud kanalis (Noise), mis seotakse ainult üks kord kehtiva QR-koodiga; andmed liiguvad arvutist telefoni ja jäävad sinna, vastutavale töötlejale ei jõua midagi. Ühendus käib sinu koduvõrgu kaudu, Tailscale'i kaudu (Tailscale Inc., mis töötleb seadmete IP-aadresse oma privaatsuspoliitika järgi) või ise majutatud releeserveri kaudu, mis näeb ainult IP-aadresse, kellaaegu ja liikluse mahtu. Androidi rakendusel pole kontot, reklaame ega telemeetriat; see kasutab kaamerat ainult QR-koodi lugemiseks ja failidele juurdepääsu ainult telefonis olevate funktsioonide jaoks. Iga seotud telefoni saab arvutist tühistada;",
+      "telefoni varundus, ainult siis, kui lülitad selle arvutis sisse ja annad telefonis load: fotod, dokumendid, kontaktid, kalender, SMS-id ja kõnelogi liiguvad telefonist sinu arvuti kausta samas krüpteeritud kanalis, mida kasutab Kaugjuhtimine. Selles kaustas ei ole failid krüpteeritud: selle kaitsmine on sinu hooleks. Vastutav töötleja ei saa midagi. Kontaktide, kalendri, SMS-ide ja kõnede lube kasutatakse ainult varunduseks, hõlbustusfunktsioonide luba ainult toimingu „Tühjenda vahemälu” jaoks;",
       "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi; valikuga „Testi kiirust“ toimub vahetus Ookla (Ookla, LLC) Speedtesti serveritega ning Ookla saab sinu IP-aadressi ja testi andmed;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
       "jaotis Muusikaraamatukogu, kui jätad linnukese «otsi aastat ja kaanepilti võrgust»: esitaja ja album koos sinu IP-aadressiga jõuavad MusicBrainzi ja Cover Art Archive'i (Internet Archive);",
@@ -692,7 +706,8 @@
      "Töö käib alati sama mustri järgi: kõigepealt eelvaade, siis käivitamine. Eelvaate nupp (<strong>Eelvaade</strong>, <strong>Alusta otsingut</strong> sõltuvalt jaotisest) näitab tabelis, mis iga failiga juhtuks, midagi puudutamata. Käivitatakse ainult see, mis jääb märgituks. Probleemiga read (nimi juba võetud, loetamatu fail) jäävad lukku ja märkuste veerg ütleb, miks. Enne tegutsemist küsib programm kinnitust.",
      "Tööd käivad taustal: aken jääb kasutatavaks ja all olev riba näitab edenemist. <strong>Peata</strong> katkestab käimasoleva töö. Juba tehtu jääb tehtuks ja läheb Logisse; ülejäänut ei puudutata.",
      "Kui töö kestab vähemalt 20 sekundit ja aken pole vahepeal esiplaanil, saab programm lõppedes saata süsteemiteavituse. Teavituse saab sisse lülitada Seadetes (vaikimisi on see väljas).",
-     "Iga väljadega jaotise paremas ülanurgas on <strong>Eelseadistused</strong>: <strong>Salvesta...</strong> jätab jaotise väärtused nime all meelde, nime valimine menüüst paneb need tagasi, <strong>Eemalda</strong> kustutab valitu."
+     "Iga väljadega jaotise paremas ülanurgas on <strong>Eelseadistused</strong>: <strong>Salvesta...</strong> jätab jaotise väärtused nime all meelde, nime valimine menüüst paneb need tagasi, <strong>Eemalda</strong> kustutab valitu.",
+     "Kui sulged akna, küsib programm, kas sulguda või jääda tööle ikoonina kella kõrvale. Püsiva valiku saab teha seadetes: <strong>Akna sulgemisel</strong>. Kus ikooni panna ei saa (Linuxis sõltub see töölauakeskkonnast), jääb aken avatuks."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Näitab arvutisse paigaldatud programme koos praeguse ja saadaoleva versiooniga: Windowsis wingetiga, Linuxis apt-i, dnf-i, zypperi või pacmaniga (apt-i puhul ainult käsitsi paigaldatud paketid), Macis Homebrew'ga. Loendi lugemiseks vajutage <strong>Alusta otsingut</strong>. Punane: oluline uuendus (turvalisus või uus põhiversioon). Oranž: pole uuendatud üle 6 kuu.",
      "<strong>Otsi</strong> filtreerib nime või id järgi, <strong>Ainult uuendustega</strong> peidab ülejäänud. <strong>Uuenda märgitud</strong> uuendab valitud; <strong>Uuenda kõik</strong> uuendab kõik, millel on uus versioon. wingeti ja Homebrew'ga käib uuendamine eraldi aknata, igal real on edenemisriba. «Peata» katkestab allalaadimise kohe; alanud paigaldus viiakse lõpule ja ülejäänud jäetakse vahele. Lõpus loetakse loend uuesti.",
      "<strong>Eemalda märgitud</strong> eemaldab arvutist märgitud programmid, ka need, millel uuendusi pole, pärast küsimust nende loendiga. Windowsis avaneb eemaldamine eraldi aknas ja mõned programmid esitavad oma küsimusi. Linuxis apt-iga tehakse enne proovijooks ning küsimus ütleb ka, millised teised paketid kaoksid, kuna need vajavad märgituid; pacman ja Homebrew keelduvad ise, kui mõni teine programm neid vajab.",
-     "Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>."
+     "Rida, millel on uus versioon, aga ebakindel id (winget lühendab seda mõnikord), ei saa märkida: seda uuendatakse ainult nupuga <strong>Uuenda kõik</strong>.",
+     "Roheline linnuke märgib programme, mille oled lisanud automaatsesse uuendusse. Kui programmist on olemas uuem versioon, kuid wingetil pole sinu paigaldusega sobivat paigaldajat, ütleb rida põhjuse ja programmi ei näidata uuendatuna."
     ]
    ],
    [
     "Võrk",
     [
      "Üleval on näha, kui palju praegu alla ja üles laed, viimase kahe minuti graafikuga. Allpool iga võrgukaardi kohta: aadressid, ruuter, DNS ja liiklus arvuti sisselülitamisest saadik. <strong>Ühendatud programmid</strong> loetleb, millistel programmidel on internetti avatud ühendused ja kellega.",
-     "<strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist programmiga Speedtest (Ookla). Käivitub ainult siis, kui ütled jah, ja võib kulutada üle 1 GB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata. <strong>Testi Cloudflare'iga</strong> mõõdab aadressiga speed.cloudflare.com, ilma lisaprogrammideta, ja kulutab kuni 500 MB."
+     "<strong>Testi kiirust</strong> mõõdab viidet, allalaadimist ja üleslaadimist programmiga Speedtest (Ookla). Käivitub ainult siis, kui ütled jah, ja võib kulutada üle 1 GB: ettevaatust mobiilse andmesidega. Kõik muu loetakse arvutist, võrku minemata. <strong>Testi Cloudflare'iga</strong> mõõdab aadressiga speed.cloudflare.com, ilma lisaprogrammideta, ja kulutab kuni 500 MB.",
+     "<strong>Varasemad testid</strong> näitab juba tehtud kiirusteste koos graafikuga. Need jäävad sinu arvutisse, ilma aadressideta; <strong>Kustuta ajalugu</strong> eemaldab need."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Režiimis <strong>Automaatne</strong> proovitakse neid selles järjekorras. Mitte kunagi internetti avatud porte, mitte kunagi UPnP-d. Kanal on otspunktkrüpteeritud (Noise) ja võtmed vahetatakse QR-koodi kaudu: isegi relee ei saa lugeda, mis läbi läheb. Arvuti vastab ainult suletud päringute loendile: ei terminali, ei kaugtöölauda, ei faile väljaspool jagatud kaustu.",
      "Telefonist: kaustad ja failid (ka arvutisse ja arvutist, kontrollsumma kontrollitakse ülekande lõpus), ruum, duplikaadid, Prügikast koos tagasivõtmisega, ketaste tervis (ka USB-kettad, smartmontoolsiga), jälgimine, failide kontroll, ajutised failid, faili lukustavad programmid, automaatika (käivita, lülita sisse, lülita välja), paigaldatud programmid (uuenda ja eemalda ainult neid, mis eemalduvad arvutis ilma akendeta), brauserid, sünkroonimised ja arvutis juba loodud varukoopiad. Jagatud kaustadest eemaldatud failid lähevad arvuti Prügikasti; varukoopiate kausta „_da_svuotare“ telefonist ei tühjendata.",
+     "<strong>Telefoni varundus</strong>, jaotises Kaugjuhtimine: vali arvutis kaust, mida salvestada (fotod ja videod, dokumendid, muusika, kontaktid, kalender, SMS-id, kõnelogi, paigaldatud rakendused, muud kaustad) ja kui sageli. Telefon kopeerib ainult uued või muutunud failid, kui Kaugjuhtimine on sees ja rakendus avatud; kui võrk katkeb, jätkab see sealt, kus pooleli jäi. Arvutis ei kustutata ega kirjutata üle midagi: muutunud fail salvestatakse vana kõrvale ja see, mille telefonist kustutad, jääb arvutisse alles.",
+     "Rakenduste siseandmeid ja vestlusi ei saa lugeda: Android ei luba seda. Varukoopia kaustas olevad failid ei ole krüpteeritud. Jagada saab ka tervet ketast, välja arvatud Windowsi oma; tervenisti jagatud kettalt ei saa telefon midagi prügikasti saata.",
      "Rakendus vajab Android 11 või uuemat. See on allkirjastatud APK, mis laaditakse alla sellelt saidilt (allalaadimisleht, kus on sertifikaadi sõrmejälg) või GitHubist; seda ei ole Play Store'is. Sellel on oma versiooninumbrid. Arvuti käsurealt: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Vidinad",
     [
      "Väikesed läbipaistvad vidinad töölaual: võrk, protsessor, mälu, videokaart ja kettad, sinu valitud värvides.",
-     "Vidinal: paremklõps avab seaded või peidab selle."
+     "Vidinal: paremklõps avab seaded või peidab selle.",
+     "Vidinad on näha ainult siis, kui Master Organizer töötab, kas aknaga või ikoonina: kui sulged programmi, need kaovad, ja kui selle uuesti avad, tulevad tagasi. <strong>Lukusta asukoht</strong> ei lase neid kogemata liigutada; ekraani serva lähedal haakuvad need ise paika.",
+     "Videokaardi, ketaste ja protsessori temperatuuri kuvatakse ainult seal, kus süsteem laseb seda lugeda: Windowsis protsessori oma tavaliselt puudub."
     ]
    ],
    [
     "Klõpsud ja makrod",
     [
      "Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
+     "F6 käivitab automaatsed klõpsud ja F7 valitud makro, ka teisest aknast, kui programm on avatud. Makrosid saab faili eksportida ja teises arvutis importida: impordi ainult neid, mida usaldad.",
      "Windows ei luba klõpsata ega kirjutada administraatorina avatud akendes, kui Master Organizer seda ise pole.",
      "Linux: Wayland ei luba seda programmidele: vaja on X11 (Xorg) seanssi."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Välimus</strong>: Vedel klaas (vaikimisi), Klassikaline, Ookean, Päikeseloojang, Mets, Lavendel, Kõrge kontrast. Kõrge kontrast kasutab puhast musta ja valget ning tugevaid ääriseid, nõrgema nägemisega inimestele. Heledat või tumedat vahetatakse all paremal oleva nupuga; alguses järgitakse süsteemi teemat;",
       "<strong>Suurus</strong>: suurem või väiksem tekst ja nupud, 80%-st 175%-ni;",
       "<strong>Käivitamisel</strong>: <strong>jäta meelde iga jaotise viimased väärtused</strong> (vaikimisi sees) paneb väljad tagasi nii, nagu need olid sulgemisel; <strong>Unusta meelde jäetud väärtused</strong> kustutab need, jättes alles eelseadistused ja profiilid;",
+      "<strong>Akna sulgemisel</strong>: küsi iga kord, sulge programm või jää ikooniks kella kõrvale;",
       "<strong>Teavitused</strong>: <strong>teavita, kui pikk töö on lõppenud (kui aken on taustal)</strong>, vaikimisi väljas;",
       "<strong>Pilv</strong>: <strong>ära loe ainult pilves olevaid faile (OneDrive, iCloud...): lugemine laadib need alla</strong>, vaikimisi sees (vt allpool);",
       "<strong>Versioon</strong>: <strong>teavitab, kui ilmub uus versioon</strong> ja <strong>Otsi uuendust</strong>;",
@@ -1297,6 +1320,7 @@
     "Teata probleemist",
     [
      "Nupp <strong>Teata probleemist</strong> iga jaotise allosas avab vormi: kirjuta, mis juhtus, loe lisatud aruannet ja vajuta <strong>Saada</strong>. See jõuab ainult programmi arendajani. Kui eelistad avalikku teadet, on jaotises <strong>Teave ja litsents</strong> nupp <strong>Kopeeri teave aruande jaoks</strong>, mille saad GitHubi kleepida.",
+     "Valikuga <strong>Lisa akna kuvatõmmis</strong> saad lisada kuvatõmmise: näed seda enne saatmist ja sellest üle lohistades mustad ära selle, mida sa ei soovi saata. Ilma linnukeseta saadetakse ainult tekst.",
      "Kopeeritud tekst sisaldab:",
      [
       "Master Organizeri versioon, süsteem ja arhitektuur;",

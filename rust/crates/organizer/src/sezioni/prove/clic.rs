@@ -141,6 +141,20 @@ fn una_macro_non_salvata_resta_e_la_scelta_non_salta() {
 }
 
 #[test]
+fn la_macro_scelta_resta_quella_dopo_un_riavvio() {
+    let p = Prova::nuova();
+    innesta(&p);
+    let una = |nome: &str, ms| Macro { nome: nome.into(), sistema: clic::questo_sistema().into(), passi: vec![Passo::Aspetta(ms)] };
+    Archivio { macro_: vec![una("A", 1), una("B", 2)], ..Archivio::default() }.salva().unwrap();
+    let mut h = banco::apri("Clic");
+    let mut f = Finestra::new(egui::Context::default(), crate::tema::Tema::Scuro);
+    let s = banco::sezione::<Clic>(&mut h);
+    s.scelta = 1;
+    s.salva(&mut f);
+    assert_eq!(Clic::default().scelta, 1, "F7 deve far partire la stessa");
+}
+
+#[test]
 fn f6_avvia_l_autoclick_una_volta_sola() {
     let p = Prova::nuova();
     let fatto = innesta(&p);

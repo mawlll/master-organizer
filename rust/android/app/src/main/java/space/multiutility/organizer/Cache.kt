@@ -37,9 +37,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /*
- * La cache delle app. Android non lascia a un'app svuotare quella delle altre: tutte insieme si fa
- * con la finestra di Android (ACTION_CLEAR_APP_CACHE), quelle scelte aprendo la loro pagina nelle
- * Impostazioni e toccando «Svuota cache» col servizio di accessibilita', se l'utente lo accende.
+ * La cache delle app. Android non lascia a un'app svuotare quella delle altre: si apre la pagina di
+ * ognuna nelle Impostazioni e si tocca «Svuota cache» col servizio di accessibilita', se l'utente lo accende.
  */
 
 /** Un'app installata; [cache] e' null senza il permesso di leggere quanto occupano. */
@@ -64,6 +63,9 @@ object CacheApp {
             Misura(s.appBytes, s.dataBytes, s.cacheBytes)
         }.getOrNull()
     }
+
+    /** Le cartelle vuote contano qualche KB: e' gia' vuota. */
+    const val NIENTE = 64L * 1024
 
     /** Oltre questo peso «Scegli le grandi» la prende. */
     const val GRANDE = 100L * 1024 * 1024
@@ -113,6 +115,10 @@ data class EsitoCache(
     val senzaTasto: Boolean,
     /** i pacchetti sistemati (svuotati o gia' vuoti): non serve piu' averli scelti */
     val sistemati: Set<String>,
+    /** quanto si e' liberato davvero, misurato prima e dopo; null senza il permesso delle misure */
+    val liberati: Long?,
+    /** svuotate secondo Android, ma con la cache ancora li' (succede con Chrome): riprovare non serve */
+    val rimaste: List<String>,
 )
 
 /**
@@ -135,6 +141,12 @@ class PulisciCache : AccessibilityService() {
     override fun onServiceConnected() {
         servizio = this
         acceso = true
+        // acceso per una pulizia chiesta dall'app: si torna li' da soli, invece di restare nelle Impostazioni
+        if (chiesto != 0L && SystemClock.elapsedRealtime() - chiesto < ATTESA) {
+            pronto = true
+            torna()
+        }
+        chiesto = 0L
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
@@ -177,6 +189,8 @@ class PulisciCache : AccessibilityService() {
             val vuote = mutableListOf<String>()
             val nonRiuscite = mutableListOf<String>()
             val sistemati = mutableSetOf<String>()
+            var liberati: Long? = null
+            val rimaste = mutableListOf<String>()
             var uscito = false
             var maiViste = 0
             var senzaTasto = 0
@@ -184,7 +198,7 @@ class PulisciCache : AccessibilityService() {
                 for ((i, a) in app.withIndex()) {
                     avanti = Triple(i + 1, app.size, a.nome)
                     val prima = misura(a.pacchetto)
-                    if (prima != null && prima.cache <= NIENTE) {
+                    if (prima != null && prima.cache <= CacheApp.NIENTE) {
                         vuote.add(a.nome)
                         sistemati.add(a.pacchetto)
                         continue
@@ -197,6 +211,12 @@ class PulisciCache : AccessibilityService() {
                         Uno.Uscito -> Unit
                     }
                     if (com == Uno.Svuotata || com == Uno.Vuota) sistemati.add(a.pacchetto)
+                    if (com == Uno.Svuotata && prima != null) {
+                        dopoPulizia(a.pacchetto)?.let { dopo ->
+                            liberati = (liberati ?: 0L) + (prima.cache - dopo.cache).coerceAtLeast(0)
+                            if (dopo.cache > RESTA && dopo.cache >= prima.cache / 10 * 9) rimaste.add(a.nome)
+                        }
+                    }
                     maiViste = if (com == Uno.MaiVista) maiViste + 1 else 0
                     senzaTasto = if (com == Uno.SenzaTasto) senzaTasto + 1 else 0
                     // l'utente e' andato altrove (anche subito dopo il tocco), o la pagina di questo
@@ -214,7 +234,7 @@ class PulisciCache : AccessibilityService() {
             } finally {
                 avanti = null
                 val fatte = svuotate.size + vuote.size + nonRiuscite.size
-                esito = EsitoCache(svuotate, vuote, nonRiuscite, (fatte < app.size), davanti, (senzaTasto > 0), sistemati)
+                esito = EsitoCache(svuotate, vuote, nonRiuscite, (fatte < app.size), davanti, (senzaTasto > 0), sistemati, liberati, rimaste)
             }
             // chi e' andato a fare altro non va riportato qui
             if (!uscito) torna()
@@ -223,6 +243,19 @@ class PulisciCache : AccessibilityService() {
 
     private fun torna() {
         startActivity(Intent(this, Principale::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+    }
+
+    /** La misura quando ha smesso di scendere: una cache grande Android la cancella un po' per volta. */
+    private suspend fun dopoPulizia(pacchetto: String): CacheApp.Misura? {
+        var dopo = misura(pacchetto) ?: return null
+        repeat(8) {
+            if (dopo.cache <= CacheApp.NIENTE) return dopo
+            delay(400)
+            val poi = misura(pacchetto) ?: return dopo
+            if (poi.cache >= dopo.cache) return poi
+            dopo = poi
+        }
+        return dopo
     }
 
     private suspend fun misura(pacchetto: String): CacheApp.Misura? =
@@ -437,7 +470,7 @@ class PulisciCache : AccessibilityService() {
             delay(400)
             if (prima == null) return true
             val adesso = misura(pacchetto) ?: return true
-            if (adesso.cache <= NIENTE || adesso.cache < prima.cache / 2) return true
+            if (adesso.cache <= CacheApp.NIENTE || adesso.cache < prima.cache / 2) return true
         }
         return false
     }
@@ -525,10 +558,23 @@ class PulisciCache : AccessibilityService() {
         /** Coi pesi gia' noti: la cache c'e', e le Impostazioni possono metterci parecchio a contarla. */
         private const val CONTEGGIO_LUNGO = 14_000L
 
-        /** Le cartelle vuote contano qualche KB: e' gia' vuota. */
-        private const val NIENTE = 64L * 1024
+        /** Sotto questo peso una cache rimasta non si fa notare. */
+        private const val RESTA = 5L * 1024 * 1024
+
+        /** Quanto si aspetta chi e' andato nelle Impostazioni ad accendere il servizio. */
+        private const val ATTESA = 10 * 60_000L
 
         private var servizio: PulisciCache? = null
+
+        /** Quando l'app ha mandato l'utente ad accendere il servizio (0 = non l'ha fatto). */
+        private var chiesto = 0L
+
+        /** Il servizio si e' appena acceso per una pulizia chiesta: l'app puo' riprenderla. */
+        var pronto by mutableStateOf(false)
+
+        fun aspetta() {
+            chiesto = SystemClock.elapsedRealtime()
+        }
 
         /** Il servizio e' acceso nelle Impostazioni. */
         var acceso by mutableStateOf(false)

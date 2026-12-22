@@ -133,7 +133,7 @@
    ],
    [
     "Remoto e app Android",
-    "Il telefono comanda Master Organizer sul PC: file, spazio, doppioni, dischi, automazioni, backup. Canale cifrato, abbinamento con un QR, niente porte aperte su internet."
+    "Il telefono comanda Master Organizer sul PC: file, spazio, doppioni, dischi, automazioni, backup. Canale cifrato, abbinamento con un QR, niente porte aperte su internet. Foto, documenti e contatti del telefono copiati sul PC."
    ],
    [
     "Salute dei dischi",
@@ -357,6 +357,18 @@
   "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
  },
  "novita": {
+  "0.26.0": [
+   "Backup del telefono: con l'app Android il telefono copia in una cartella del PC foto, video, documenti, musica, contatti, agenda, SMS, chiamate e app installate. Solo i file nuovi; se la rete cade riprende, e sul PC non cancella e non sovrascrive niente.",
+   "Remoto: si può condividere anche un disco intero, tranne quello di Windows, e accanto a ogni telefono abbinato si legge il modello.",
+   "Corretto: su Windows i file tolti dal telefono non arrivavano nel Cestino del PC, e nell'app «Annulla l'ultimo» non rimetteva i file del telefono.",
+   "Chiusura della finestra: scegli se chiudere il programma o lasciarlo acceso come icona accanto all'orologio.",
+   "Widget: temperature dove il sistema le fa leggere, dischi con la loro lettera, posizione bloccabile e aggancio ai bordi. Si vedono solo con il programma acceso. Dopo questo aggiornamento riaprili a mano una volta: poi tornano da soli.",
+   "Clic e macro: F6 e F7 per avviare anche da un'altra finestra, macro da esportare e importare.",
+   "Rete: lo storico delle prove di velocità, con un grafico.",
+   "Segnala un problema: puoi allegare una schermata, dopo averla vista e coperto quello che non vuoi mandare.",
+   "Programmi installati: spunta verde per quelli in aggiornamento automatico; un aggiornamento che winget non può fare non risulta più «Fatto».",
+   "App Android 0.2.9: «Svuota la cache di tutte le app» ora le pulisce davvero una per una (prima toglieva solo pochi MB), torna da sola all'app dopo il permesso e alla fine dice quanto spazio si è liberato."
+  ],
   "0.25.0": [
    "Widget: Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
    "Clic e macro: Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
@@ -593,9 +605,11 @@
      [
       "avviso di versione nuova: a ogni avvio il programma legge da questo sito un piccolo file (<code>versione.json</code>) per sapere se è uscita una versione più recente. Non invia dati né identificativi: il sito riceve solo l'indirizzo IP e il numero di versione del programma, come per ogni visita, alle condizioni scritte sopra. Si spegne dalle Impostazioni del programma; scarica e installa la versione nuova solo se rispondi «Sì», dallo stesso sito, e solo se la firma digitale torna;",
       "«Segnala un problema», solo quando premi Invia: il testo che hai davanti (quello che scrivi, il contatto se lo lasci, sistema, componenti del computer e registro della sessione, senza percorsi né nome utente) arriva al server di questo sito, lo legge solo il titolare per correggere il programma e si cancella dopo 180 giorni. L'indirizzo IP sta in memoria qualche minuto solo per fermare gli invii a raffica e non viene salvato. Percorsi e nomi dei file ci sono solo se metti la spunta;",
+      "schermata allegata a «Segnala un problema», solo se metti la spunta: è l'immagine della finestra di Master Organizer e può mostrare percorsi, nomi dei file e il tuo nome utente. La vedi prima di inviarla e puoi coprirne delle parti. Arriva allo stesso server, la guarda solo il titolare e si cancella dopo 180 giorni;",
       "scheda Programmi: winget (Microsoft) oppure apt/dnf/zypper/pacman scaricano i programmi scelti e cercano gli aggiornamenti, quando lo chiedi;",
       "gruppo Export, solo se colleghi un account: il programma parla direttamente con il servizio che scegli (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, oppure il tuo server Jellyfin o Emby) per leggere i tuoi dati e salvarli in CSV sul tuo computer; con «Importa» di Spotify, anche per scriverli nell'account che indichi. Token di accesso e cookie restano cifrati sul tuo computer, le password non si salvano e il titolare non riceve niente. Ogni servizio tratta la richiesta secondo la propria informativa. «Altri servizi» usa strade non ufficiali, che possono essere contro le condizioni del servizio: te lo dice prima di collegare;",
       "Remoto e app Android, solo se li attivi: il telefono comanda il programma su un canale cifrato (Noise) abbinato con un QR che vale una volta sola; i dati vanno dal PC al telefono e restano lì, il titolare non riceve niente. La connessione passa dalla rete di casa, da Tailscale (Tailscale Inc., che tratta gli indirizzi IP dei dispositivi secondo la propria informativa) o da un relay ospitato da te, che vede solo indirizzi IP, orari e quantità di traffico. L'app Android non ha account, pubblicità né telemetria; usa la fotocamera solo per leggere il QR e l'accesso ai file solo per le funzioni sul telefono. Ogni telefono abbinato si revoca dal PC;",
+      "Backup del telefono, solo se lo accendi sul PC e dai i permessi sul telefono: foto, documenti, contatti, agenda, SMS e registro chiamate vanno dal telefono a una cartella del tuo PC, sullo stesso canale cifrato del Remoto. In quella cartella i file non sono cifrati: proteggerla spetta a te. Il titolare non riceve niente. I permessi per contatti, agenda, SMS e chiamate servono solo al backup, quello di accessibilità solo a «Svuota cache»;",
       "sezione Rete, prova della velocità, quando la avvii: il programma Speedtest di Ookla (Ookla, LLC), che si installa a parte, scambia dati di prova coi suoi server e riceve il tuo indirizzo IP e i dati della prova secondo la sua informativa; con «Prova con Cloudflare» lo scambio è invece con speed.cloudflare.com (Cloudflare, Inc.), che riceve il tuo indirizzo IP;",
       "sezione PDF ricercabili, la prima volta che usi una lingua: il file della lingua si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP. I documenti si leggono sul tuo computer e non vengono inviati;",
       "sezione Libreria musicale, se lasci la spunta «cerca anno e copertina in rete»: artista e album, insieme al tuo indirizzo IP, arrivano a MusicBrainz e Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Il lavoro segue sempre lo stesso schema: prima l'anteprima, poi l'esecuzione. Il pulsante di anteprima (<strong>Anteprima</strong>, <strong>Avvia ricerca</strong> a seconda della sezione) mostra in una tabella cosa succederebbe a ogni file, senza toccare niente. Si esegue solo quello che resta spuntato. Le righe con un problema (nome già preso, file illeggibile) restano bloccate e la colonna delle note dice perché. Prima di agire il programma chiede conferma.",
      "I lavori girano in sottofondo: la finestra resta usabile e la barra in basso mostra l'avanzamento. <strong>Ferma</strong> interrompe il lavoro in corso. Quello che è già stato fatto resta fatto e finisce nel Registro, il resto non si tocca.",
      "Se un lavoro dura almeno 20 secondi e nel frattempo la finestra non è in primo piano, il programma può mandare un avviso del sistema quando finisce. L'avviso si accende nelle Impostazioni (di fabbrica è spento).",
-     "In alto a destra di ogni sezione con campi c'è <strong>Preimpostazioni</strong>: <strong>Salva...</strong> ricorda i valori della sezione con un nome, scegliere un nome dal menu li rimette, <strong>Togli</strong> cancella quello scelto."
+     "In alto a destra di ogni sezione con campi c'è <strong>Preimpostazioni</strong>: <strong>Salva...</strong> ricorda i valori della sezione con un nome, scegliere un nome dal menu li rimette, <strong>Togli</strong> cancella quello scelto.",
+     "Quando chiudi la finestra il programma chiede se chiudersi o restare acceso come icona accanto all'orologio. La scelta fissa si mette in Impostazioni, <strong>Chiudendo la finestra</strong>. Dove l'icona non si può mettere (su Linux dipende dal desktop) la finestra resta aperta."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Mostra i programmi installati sul computer con la versione attuale e quella disponibile: con winget su Windows, apt, dnf, zypper o pacman su Linux (su apt solo i pacchetti installati a mano), Homebrew sul Mac. Premi <strong>Avvia ricerca</strong> per leggere l'elenco. Rosso: aggiornamento importante (sicurezza o versione principale nuova). Arancione: non aggiornato da più di 6 mesi.",
      "<strong>Cerca</strong> filtra per nome o id, <strong>Solo con aggiornamenti</strong> nasconde gli altri. <strong>Aggiorna gli spuntati</strong> aggiorna quelli scelti; <strong>Aggiorna tutto</strong> aggiorna tutto quello che ha una versione nuova. Con winget e Homebrew l'aggiornamento avviene senza finestre a parte, con una barra di avanzamento su ogni riga. «Ferma» annulla subito lo scaricamento; a installazione iniziata finisce quel programma e salta gli altri. Alla fine l'elenco si rilegge.",
      "<strong>Disinstalla gli spuntati</strong> toglie dal computer i programmi spuntati, anche quelli senza aggiornamenti, dopo una domanda con l'elenco. Su Windows la disinstallazione si apre nella finestra a parte e alcuni programmi fanno le loro domande. Su Linux con apt prima si prova a vuoto, e la domanda dice anche quali altri pacchetti se ne andrebbero perché hanno bisogno di quelli spuntati; pacman e Homebrew si rifiutano da soli se un altro programma ne ha bisogno.",
-     "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>."
+     "Una riga con una versione nuova ma un id incerto (winget a volte lo accorcia) non si può spuntare: si aggiorna solo con <strong>Aggiorna tutto</strong>.",
+     "Una spunta verde segna i programmi messi nell'aggiornamento automatico. Se per un programma esiste una versione nuova ma winget non ha un'installazione adatta alla tua, la riga dice il motivo e il programma non risulta aggiornato."
     ]
    ],
    [
     "Rete",
     [
      "In alto quanto stai scaricando e caricando in questo momento, con il grafico degli ultimi due minuti. Sotto, per ogni scheda di rete: indirizzi, router, DNS e traffico da quando il computer è acceso. <strong>Programmi collegati</strong> elenca quali programmi hanno collegamenti aperti verso internet, e con chi.",
-     "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con Speedtest (Ookla). Parte solo se dici di sì e può consumare più di 1 GB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete. <strong>Prova con Cloudflare</strong> fa la misura con speed.cloudflare.com, senza programmi in più, e consuma al massimo 500 MB."
+     "<strong>Prova la velocità</strong> misura ritardo, scaricamento e caricamento con Speedtest (Ookla). Parte solo se dici di sì e può consumare più di 1 GB: attenzione con i dati del telefono. Tutto il resto si legge dal computer, senza andare in rete. <strong>Prova con Cloudflare</strong> fa la misura con speed.cloudflare.com, senza programmi in più, e consuma al massimo 500 MB.",
+     "<strong>Prove passate</strong> mostra le prove di velocità fatte, con un grafico. Restano sul tuo computer, senza indirizzi; <strong>Cancella lo storico</strong> le toglie."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "In <strong>Automatico</strong> si provano in quest'ordine. Mai porte aperte su internet, mai UPnP. Il canale è cifrato da capo a capo (Noise) con le chiavi scambiate dal QR: nemmeno il relay legge quello che passa. Il PC risponde solo a un elenco chiuso di richieste: niente terminale, niente desktop remoto, niente file fuori dalle cartelle condivise.",
      "Dal telefono: cartelle e file (anche da e verso il PC, con l'impronta controllata a fine trasferimento), spazio, doppioni, Cestino con annulla, salute dei dischi (anche USB, con smartmontools), monitor, controlli dei file, temporanei, programmi che bloccano un file, automazioni (avvia, accendi, spegni), programmi installati (aggiorna e disinstalla solo quelli che si tolgono senza finestre sul PC), browser, sincronizzazioni e backup già creati sul PC. I file tolti dalle cartelle condivise vanno nel Cestino del PC; «_da_svuotare» dei backup non si svuota dal telefono.",
+     "<strong>Backup del telefono</strong>, nella sezione Remoto: scegli una cartella del PC, cosa salvare (foto e video, documenti, musica, contatti, agenda, SMS, registro chiamate, app installate, altre cartelle) e ogni quanto. Il telefono copia solo i file nuovi o cambiati, con il Remoto acceso e l'app aperta; se la rete cade riprende da dove era. Sul PC non cancella e non sovrascrive niente: un file cambiato si salva accanto a quello vecchio, e quello che cancelli dal telefono sul PC resta.",
+     "I dati interni delle app e le chat non si possono leggere: Android non lo permette. I file nella cartella del backup non sono cifrati. Puoi condividere anche un disco intero, tranne quello di Windows; dalle cartelle di un disco intero il telefono non può mandare niente nel Cestino.",
      "L'app chiede Android 11 o successivo. È un APK firmato che si scarica da questo sito (pagina dei download, con l'impronta del certificato) o da GitHub; non c'è nel Play Store. Ha numeri di versione suoi. Dalla riga di comando del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widget",
     [
      "Widget piccoli e trasparenti sul desktop: rete, processore, memoria, scheda video e dischi, coi colori che vuoi.",
-     "Sul widget: tasto destro per le impostazioni o per nasconderlo."
+     "Sul widget: tasto destro per le impostazioni o per nasconderlo.",
+     "I widget si vedono solo con Master Organizer acceso, con la finestra o come icona: se chiudi il programma spariscono, quando lo riapri tornano. <strong>Blocca la posizione</strong> evita di spostarli per sbaglio; vicino al bordo dello schermo si agganciano da soli.",
+     "Le temperature di scheda video, dischi e processore compaiono solo dove il sistema le fa leggere: su Windows quella del processore di solito manca."
     ]
    ],
    [
     "Clic e macro",
     [
      "Clic automatici a intervalli, e macro di mouse e tastiera da registrare e ripetere. F8 (Mac: Esc) ferma tutto, da qualunque finestra.",
+     "F6 avvia i clic automatici e F7 la macro scelta, anche da un'altra finestra, finché il programma è aperto. Le macro si esportano in un file e si importano su un altro computer: importa solo quelle di cui ti fidi.",
      "Windows non lascia cliccare né scrivere nelle finestre aperte come amministratore, se Master Organizer non lo è.",
      "Linux: Wayland non lo permette ai programmi: serve una sessione X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Aspetto</strong>: Vetro liquido (quello di partenza), Classico, Oceano, Tramonto, Bosco, Lavanda, Contrasto alto. Contrasto alto usa bianco e nero pieni e bordi marcati, per chi vede poco. Chiaro o scuro si cambia col pulsante in basso a destra; all'inizio si segue il tema del sistema;",
       "<strong>Dimensione</strong>: testo e pulsanti più grandi o più piccoli, da 80% a 175%;",
       "<strong>All'avvio</strong>: <strong>ricorda gli ultimi valori di ogni sezione</strong> (acceso di fabbrica) rimette i campi com'erano alla chiusura; <strong>Dimentica i valori ricordati</strong> li cancella, lasciando preimpostazioni e profili;",
+      "<strong>Chiudendo la finestra</strong>: chiedi ogni volta, chiudi il programma oppure resta come icona accanto all'orologio;",
       "<strong>Avvisi</strong>: <strong>avvisa quando finisce un lavoro lungo (con la finestra in secondo piano)</strong>, spento di fabbrica;",
       "<strong>Cloud</strong>: <strong>non leggere i file solo cloud (OneDrive, iCloud...): leggerli li scarica</strong>, acceso di fabbrica (vedi sotto);",
       "<strong>Versione</strong>: <strong>avvisa quando esce una versione nuova</strong> e <strong>Cerca aggiornamento</strong>;",
@@ -1297,6 +1320,7 @@
     "Segnala un problema",
     [
      "Il pulsante <strong>Segnala un problema</strong>, in basso in ogni sezione, apre un modulo: scrivi cosa è successo, leggi il rapporto allegato e premi <strong>Invia</strong>. Arriva solo a chi sviluppa il programma. Se preferisci una segnalazione pubblica, in <strong>Informazioni e licenza</strong> c'è <strong>Copia informazioni per la segnalazione</strong>, da incollare su GitHub.",
+     "Puoi aggiungere una schermata con <strong>Allega una schermata della finestra</strong>: la vedi prima di inviarla e trascinandoci sopra copri di nero quello che non vuoi mandare. Senza la spunta parte solo il testo.",
      "Il testo copiato contiene:",
      [
       "versione di Master Organizer, sistema e architettura;",

@@ -133,7 +133,7 @@
    ],
    [
     "Oddaljeni dostop in aplikacija za Android",
-    "Telefon upravlja Master Organizer na računalniku: datoteke, prostor, dvojniki, diski, avtomatizacije, varnostne kopije. Šifriran kanal, seznanjanje s kodo QR, nobenih vrat, odprtih v internet."
+    "Telefon upravlja Master Organizer na računalniku: datoteke, prostor, dvojniki, diski, avtomatizacije, varnostne kopije. Šifriran kanal, seznanjanje s kodo QR, nobenih vrat, odprtih v internet. Fotografije, dokumenti in stiki s telefona, kopirani na računalnik."
    ],
    [
     "Zdravje diskov",
@@ -357,6 +357,18 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.26.0": [
+   "Varnostna kopija telefona: z aplikacijo za Android telefon v mapo na računalniku kopira fotografije, videe, dokumente, glasbo, stike, koledar, SMS-e, klice in nameščene aplikacije. Samo nove datoteke; če se povezava prekine, nadaljuje, na računalniku pa se nič ne izbriše in ne prepiše.",
+   "Oddaljeni dostop: v skupno rabo lahko daste tudi cel disk, razen tistega z Windows, pri vsakem seznanjenem telefonu pa je naveden model.",
+   "Popravljeno: v Windows datoteke, odstranjene s telefona, niso prišle v Koš računalnika, v aplikaciji pa »Razveljavi zadnje« ni vrnilo datotek telefona.",
+   "Zapiranje okna: izberite, ali naj se program zapre ali ostane vklopljen kot ikona ob uri.",
+   "Pripomočki: temperature, kjer jih sistem dovoli prebrati, diski s svojo črko, zaklepanje položaja in pripenjanje na robove. Vidni so samo, ko je program vklopljen. Po tej posodobitvi jih enkrat odprite ročno: potem se vračajo sami.",
+   "Kliki in makri: F6 in F7 za zagon tudi iz drugega okna, makri za izvoz in uvoz.",
+   "Omrežje: zgodovina preizkusov hitrosti, z grafom.",
+   "Prijavi težavo: priložite lahko posnetek zaslona, potem ko ga pogledate in prekrijete, česar ne želite poslati.",
+   "Nameščeni programi: zelena kljukica pri tistih v samodejnem posodabljanju; posodobitev, ki je winget ne more izvesti, ni več prikazana kot »Končano«.",
+   "Aplikacija za Android 0.2.9: »Počisti predpomnilnik vseh aplikacij« jih zdaj res počisti eno za drugo (prej je odstranilo le nekaj MB), se po dovoljenju samo vrne v aplikacijo in na koncu pove, koliko prostora se je sprostilo."
+  ],
   "0.25.0": [
    "Pripomočki: Mali prosojni pripomočki na namizju: omrežje, procesor, pomnilnik, grafična kartica in diski, v poljubnih barvah.",
    "Kliki in makri: Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna.",
@@ -593,9 +605,11 @@
      [
       "obvestilo o novi različici: ob vsakem zagonu program prebere majhno datoteko s te strani (<code>versione.json</code>), da izve, ali je izšla novejša različica. Ne pošilja podatkov ali identifikatorjev: stran prejme samo naslov IP in številko različice programa, kot pri vsakem obisku, pod zgoraj navedenimi pogoji. Izklopi se lahko v Nastavitvah programa; novo različico prenese in namesti samo, če odgovorite „Da“, z iste strani in samo, če se digitalni podpis ujema;",
       "»Prijavi težavo«, samo ko pritisnete Pošlji: besedilo pred vami (kar napišete, kontakt, če ga pustite, sistem, deli računalnika in dnevnik seje, brez poti in uporabniškega imena) prispe na strežnik tega spletnega mesta, bere ga samo lastnik zaradi popravka programa in se po 180 dneh izbriše. Naslov IP ostane nekaj minut v pomnilniku samo za ustavitev množičnega pošiljanja in se ne shrani. Poti in imena datotek so vključeni samo, če označite polje;",
+      "posnetek zaslona, priložen k »Prijavi težavo«, samo če označite polje: to je slika okna programa Master Organizer in lahko prikazuje poti, imena datotek in vaše uporabniško ime. Pred pošiljanjem ga vidite in lahko prekrijete njegove dele. Prispe na isti strežnik, gleda ga samo lastnik in se po 180 dneh izbriše;",
       "razdelek Programi: winget (Microsoft) ali apt/dnf/zypper/pacman prenesejo programe, ki ste jih izbrali, in poiščejo posodobitve, ko to zahtevate;",
       "skupina Izvoz, samo če povežete račun: program se pogovarja neposredno s storitvijo, ki jo izberete (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music ali vaš strežnik Jellyfin ali Emby), da prebere vaše podatke in jih shrani v CSV v vašem računalniku; z možnostjo „Uvozi“ pri Spotify tudi zato, da jih zapiše v račun, ki ga določite. Dostopni tokeni in piškotki ostanejo šifrirani v vašem računalniku, gesla se ne shranjujejo in upravljavec ne prejme ničesar. Vsaka storitev zahtevo obravnava po svojem pravilniku o zasebnosti. „Druge storitve“ uporablja neuradne poti, ki so lahko v nasprotju s pogoji storitve: program to pove pred povezavo;",
       "Oddaljeni dostop in aplikacija za Android, samo če ju vklopite: telefon upravlja program po šifriranem kanalu (Noise), seznanjenem s kodo QR, ki velja samo enkrat; podatki gredo z računalnika na telefon in ostanejo tam, do upravljavca ne pride nič. Povezava poteka prek vašega domačega omrežja, prek Tailscale (Tailscale Inc., ki obdeluje naslove IP naprav v skladu s svojim pravilnikom o zasebnosti) ali prek posrednika, ki ga gostite sami in ki vidi samo naslove IP, čase in količino prometa. Aplikacija za Android nima računa, oglasov ali telemetrije; kamero uporablja samo za branje kode QR, dostop do datotek pa samo za funkcije na telefonu. Vsak seznanjeni telefon lahko prekličete z računalnika;",
+      "varnostna kopija telefona, samo če jo vklopite na računalniku in daste dovoljenja na telefonu: fotografije, dokumenti, stiki, koledar, SMS-i in dnevnik klicev gredo s telefona v mapo na vašem računalniku, po istem šifriranem kanalu kot Oddaljeni dostop. V tej mapi datoteke niso šifrirane: za njihovo zaščito poskrbite sami. Upravljavec ne prejme ničesar. Dovoljenja za stike, koledar, SMS-e in klice se uporabljajo samo za varnostno kopijo, dovoljenje za dostopnost pa samo za »Počisti predpomnilnik«;",
       "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP; pri »Preizkusi hitrost« poteka izmenjava s strežniki Speedtest podjetja Ookla (Ookla, LLC), ki prejme tvoj naslov IP in podatke preizkusa;",
       "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
       "razdelek Glasbena knjižnica, če pustiš kljukico pri „poišči leto in naslovnico v omrežju“: izvajalec in album skupaj z tvojim naslovom IP prideta do MusicBrainz in Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Delo vedno poteka po istem vzorcu: najprej predogled, nato izvedba. Gumb za predogled (<strong>Predogled</strong>, <strong>Začni iskanje</strong>, odvisno od razdelka) v tabeli pokaže, kaj bi se zgodilo z vsako datoteko, ne da bi se česar koli dotaknil. Izvede se samo tisto, kar ostane označeno. Vrstice s težavo (ime je že zasedeno, datoteke ni mogoče prebrati) ostanejo zaklenjene, stolpec opomb pa pove zakaj. Pred dejanjem program prosi za potrditev.",
      "Opravila tečejo v ozadju: okno ostane uporabno, vrstica spodaj pa kaže napredek. <strong>Ustavi</strong> prekine trenutno opravilo. Kar je že narejeno, ostane narejeno in gre v Dnevnik; preostalega se ne dotakne.",
      "Če opravilo traja vsaj 20 sekund in okno medtem ni v ospredju, lahko program ob koncu pošlje sistemsko obvestilo. Obvestilo se vklopi v Nastavitvah (privzeto je izklopljeno).",
-     "Zgoraj desno v vsakem razdelku s polji so <strong>Prednastavitve</strong>: <strong>Shrani...</strong> si zapomni vrednosti razdelka pod imenom, izbira imena v meniju jih vrne, <strong>Odstrani</strong> izbriše izbrano."
+     "Zgoraj desno v vsakem razdelku s polji so <strong>Prednastavitve</strong>: <strong>Shrani...</strong> si zapomni vrednosti razdelka pod imenom, izbira imena v meniju jih vrne, <strong>Odstrani</strong> izbriše izbrano.",
+     "Ko zaprete okno, program vpraša, ali naj se zapre ali ostane vklopljen kot ikona ob uri. Stalno izbiro nastavite v Nastavitvah, <strong>Ob zapiranju okna</strong>. Kjer ikone ni mogoče postaviti (v Linuxu je to odvisno od namizja), okno ostane odprto."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Pokaže programe, nameščene v računalniku, s trenutno in razpoložljivo različico: z winget v Windows, apt, dnf, zypper ali pacman v Linuxu (z apt samo ročno nameščeni paketi), Homebrew na Macu. Seznam preberete z gumbom <strong>Začni iskanje</strong>. Rdeča: pomembna posodobitev (varnost ali nova glavna različica). Oranžna: ni posodobljeno več kot 6 mesecev.",
      "<strong>Išči</strong> filtrira po imenu ali id, <strong>Samo s posodobitvami</strong> skrije druge. <strong>Posodobi označene</strong> posodobi izbrane; <strong>Posodobi vse</strong> posodobi vse, kar ima novo različico. Z winget in Homebrew posodobitev teče brez posebnega okna, z vrstico napredka v vsaki vrstici seznama. «Ustavi» takoj prekine prenos; začeta namestitev se dokonča, druge pa se preskočijo. Na koncu se seznam znova prebere.",
      "<strong>Odstrani označene</strong> odstrani z računalnika označene programe, tudi tiste brez posodobitev, po vprašanju s seznamom. V Windows se odstranitev odpre v ločenem oknu in nekateri programi postavljajo svoja vprašanja. V Linuxu z apt se najprej izvede poskus na prazno, vprašanje pa pove tudi, kateri drugi paketi bi odšli, ker potrebujejo označene; pacman in Homebrew sama zavrneta, če program potrebuje drug program.",
-     "Vrstice z novo različico, a negotovim id (winget ga včasih skrajša), ni mogoče označiti: posodobi se samo s <strong>Posodobi vse</strong>."
+     "Vrstice z novo različico, a negotovim id (winget ga včasih skrajša), ni mogoče označiti: posodobi se samo s <strong>Posodobi vse</strong>.",
+     "Zelena kljukica označuje programe, ki ste jih dodali v samodejno posodabljanje. Če obstaja novejša različica programa, winget pa nima namestitve, ki bi ustrezala vaši, je v vrstici naveden razlog in program ni prikazan kot posodobljen."
     ]
    ],
    [
     "Omrežje",
     [
      "Zgoraj je videti, koliko trenutno prenašaš in nalagaš, z grafom zadnjih dveh minut. Spodaj za vsako omrežno kartico: naslovi, usmerjevalnik, DNS in promet od vklopa računalnika. <strong>Povezani programi</strong> izpiše, kateri programi imajo odprte povezave z internetom, in s kom.",
-     "<strong>Preizkusi hitrost</strong> izmeri zakasnitev, prenašanje in nalaganje prek Speedtest (Ookla). Začne se samo, če rečeš da, in lahko porabi več kot 1 GB: pozor na mobilne podatke. Vse drugo se bere iz računalnika, brez dostopa do omrežja. <strong>Preizkusi s Cloudflare</strong> meri prek speed.cloudflare.com, brez dodatnih programov, in porabi največ 500 MB."
+     "<strong>Preizkusi hitrost</strong> izmeri zakasnitev, prenašanje in nalaganje prek Speedtest (Ookla). Začne se samo, če rečeš da, in lahko porabi več kot 1 GB: pozor na mobilne podatke. Vse drugo se bere iz računalnika, brez dostopa do omrežja. <strong>Preizkusi s Cloudflare</strong> meri prek speed.cloudflare.com, brez dodatnih programov, in porabi največ 500 MB.",
+     "<strong>Prejšnji preizkusi</strong> pokaže že opravljene preizkuse hitrosti, z grafom. Ostanejo v vašem računalniku, brez naslovov; <strong>Počisti zgodovino</strong> jih odstrani."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "V načinu <strong>Samodejno</strong> se poskusijo v tem vrstnem redu. Nikoli vrata, odprta v internet, nikoli UPnP. Kanal je šifriran od konca do konca (Noise) s ključi, izmenjanimi prek kode QR: niti posrednik ne more prebrati, kaj gre skozi. Računalnik odgovarja samo na zaprt seznam zahtev: brez terminala, brez oddaljenega namizja, brez datotek zunaj map v skupni rabi.",
      "S telefona: mape in datoteke (tudi na računalnik in z njega, s kontrolno vsoto, preverjeno ob koncu prenosa), prostor, dvojniki, Koš z razveljavitvijo, zdravje diskov (tudi USB, s smartmontools), nadzor, preverjanje datotek, začasne datoteke, programi, ki zaklepajo datoteko, avtomatizacije (zaženi, vklopi, izklopi), nameščeni programi (posodobitev in odstranitev samo tistih, ki se odstranijo brez oken na računalniku), brskalniki, sinhronizacije in varnostne kopije, že ustvarjene na računalniku. Datoteke, odstranjene iz map v skupni rabi, gredo v Koš računalnika; mapa „_da_svuotare“ varnostnih kopij se s telefona ne prazni.",
+     "<strong>Varnostna kopija telefona</strong>, v razdelku Oddaljeni dostop: izberite mapo na računalniku, kaj naj se shrani (fotografije in videi, dokumenti, glasba, stiki, koledar, SMS-i, dnevnik klicev, nameščene aplikacije, druge mape) in kako pogosto. Telefon kopira samo nove ali spremenjene datoteke, ko je Oddaljeni dostop vklopljen in aplikacija odprta; če se povezava prekine, nadaljuje, kjer je ostal. Na računalniku se nič ne izbriše in ne prepiše: spremenjena datoteka se shrani poleg stare, kar izbrišete s telefona, pa na računalniku ostane.",
+     "Notranjih podatkov aplikacij in klepetov ni mogoče prebrati: Android tega ne dovoli. Datoteke v mapi varnostne kopije niso šifrirane. V skupno rabo lahko daste tudi cel disk, razen tistega z Windows; z diska, ki je v celoti v skupni rabi, telefon ne more ničesar premakniti v Koš.",
      "Aplikacija potrebuje Android 11 ali novejši. Je podpisan APK, prenesen s tega spletnega mesta (stran za prenos, s prstnim odtisom potrdila) ali z GitHub; v Play Store ga ni. Ima svoje številke različic. Iz ukazne vrstice na računalniku: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Pripomočki",
     [
      "Mali prosojni pripomočki na namizju: omrežje, procesor, pomnilnik, grafična kartica in diski, v poljubnih barvah.",
-     "Na pripomočku: desni klik za nastavitve ali skritje."
+     "Na pripomočku: desni klik za nastavitve ali skritje.",
+     "Pripomočki so vidni samo, ko je Master Organizer vklopljen, z oknom ali kot ikona: če program zaprete, izginejo, ko ga znova odprete, pa se vrnejo. <strong>Zakleni položaj</strong> prepreči, da bi jih po pomoti premaknili; ob robu zaslona se sami pripnejo.",
+     "Temperature grafične kartice, diskov in procesorja se pokažejo samo tam, kjer jih sistem dovoli prebrati: v Windows temperatura procesorja običajno manjka."
     ]
    ],
    [
     "Kliki in makri",
     [
      "Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna.",
+     "F6 zažene samodejne klike, F7 pa izbrani makro, tudi iz drugega okna, dokler je program odprt. Makre lahko izvozite v datoteko in uvozite v drug računalnik: uvozite samo tiste, ki jim zaupate.",
      "Windows ne dovoli klikanja in pisanja v oknih, odprtih kot skrbnik, če Master Organizer ni tak.",
      "Linux: Wayland tega programom ne dovoli: potrebna je seja X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Videz</strong>: Tekoče steklo (privzeto), Klasičen, Ocean, Sončni zahod, Gozd, Sivka, Visok kontrast. Visok kontrast uporablja čisto črno in belo ter močne obrobe, za slabovidne. Svetlo ali temno se spremeni z gumbom spodaj desno; na začetku se upošteva tema sistema;",
       "<strong>Velikost</strong>: večje ali manjše besedilo in gumbi, od 80 % do 175 %;",
       "<strong>Ob zagonu</strong>: <strong>si zapomni zadnje vrednosti vsakega razdelka</strong> (privzeto vklopljeno) vrne polja, kot so bila ob zaprtju; <strong>Pozabi shranjene vrednosti</strong> jih izbriše, prednastavitve in profili pa ostanejo;",
+      "<strong>Ob zapiranju okna</strong>: vsakič vprašaj, zapri program ali ostani kot ikona ob uri;",
       "<strong>Obvestila</strong>: <strong>obvesti, ko se dolgo opravilo konča (ko je okno v ozadju)</strong>, privzeto izklopljeno;",
       "<strong>Oblak</strong>: <strong>ne beri datotek, ki so samo v oblaku (OneDrive, iCloud...): branje jih prenese</strong>, privzeto vklopljeno (glejte spodaj);",
       "<strong>Različica</strong>: <strong>obvesti, ko izide nova različica</strong> in <strong>Preveri posodobitev</strong>;",
@@ -1297,6 +1320,7 @@
     "Prijavi težavo",
     [
      "Gumb <strong>Prijavi težavo</strong> na dnu vsakega razdelka odpre obrazec: napišite, kaj se je zgodilo, preberite priloženo poročilo in pritisnite <strong>Pošlji</strong>. Prejme ga samo razvijalec programa. Če želite raje javno prijavo, je v <strong>Podatki in licenca</strong> gumb <strong>Kopiraj podatke za prijavo</strong> za lepljenje na GitHub.",
+     "Posnetek zaslona lahko dodate z možnostjo <strong>Priloži posnetek okna</strong>: pred pošiljanjem ga vidite, z vlečenjem čez njega pa počrnite, česar ne želite poslati. Brez kljukice se pošlje samo besedilo.",
      "Kopirano besedilo vsebuje:",
      [
       "različico Master Organizer, sistem in arhitekturo;",

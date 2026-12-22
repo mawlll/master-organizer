@@ -133,7 +133,7 @@
    ],
    [
     "Remoto e aplicação Android",
-    "O telemóvel controla o Master Organizer no PC: ficheiros, espaço, duplicados, discos, automatizações, cópias de segurança. Canal cifrado, emparelhamento com código QR, nenhuma porta aberta para a internet."
+    "O telemóvel controla o Master Organizer no PC: ficheiros, espaço, duplicados, discos, automatizações, cópias de segurança. Canal cifrado, emparelhamento com código QR, nenhuma porta aberta para a internet. As fotografias, os documentos e os contactos do telemóvel copiados para o PC."
    ],
    [
     "Saúde dos discos",
@@ -357,6 +357,18 @@
   "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
  },
  "novita": {
+  "0.26.0": [
+   "Cópia do telefone: com a app Android, o telemóvel copia para uma pasta do PC fotografias, vídeos, documentos, música, contactos, agenda, SMS, chamadas e aplicações instaladas. Só os ficheiros novos; se a rede cair, retoma, e no PC nada é apagado nem substituído.",
+   "Remoto: também se pode partilhar uma unidade inteira, exceto a do Windows, e ao lado de cada telemóvel emparelhado lê-se o modelo.",
+   "Corrigido: no Windows, os ficheiros removidos a partir do telemóvel não chegavam à Reciclagem do PC, e na app «Anular a última ação» não repunha os ficheiros do telemóvel.",
+   "Fecho da janela: escolha se quer fechar o programa ou deixá-lo ativo como ícone junto ao relógio.",
+   "Widgets: temperaturas onde o sistema permite lê-las, discos com a sua letra, posição bloqueável e encaixe nas margens. Só se veem com o programa em execução. Depois desta atualização, reabra-os à mão uma vez: a partir daí voltam sozinhos.",
+   "Cliques e macros: F6 e F7 para iniciar também a partir de outra janela, macros para exportar e importar.",
+   "Rede: o histórico dos testes de velocidade, com um gráfico.",
+   "Comunicar um problema: pode anexar uma captura de ecrã, depois de a ver e de tapar o que não quer enviar.",
+   "Programas instalados: visto verde para os que estão na atualização automática; uma atualização que o winget não consegue fazer já não aparece como «Feito».",
+   "App Android 0.2.9: «Limpar a cache de todas as apps» agora limpa-as mesmo uma a uma (antes só removia alguns MB), volta automaticamente à app depois da permissão e no fim diz quanto espaço foi libertado."
+  ],
   "0.25.0": [
    "Widgets: Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser.",
    "Cliques e macros: Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela.",
@@ -593,9 +605,11 @@
      [
       "aviso de versão nova: a cada arranque o programa lê um pequeno ficheiro deste site (<code>versione.json</code>) para saber se saiu uma versão mais recente. Não envia dados nem identificadores: o site recebe apenas o endereço IP e o número de versão do programa, como em qualquer visita, nos termos escritos acima. Pode ser desativado nas Definições do programa; só transfere e instala a versão nova se responder “Sim”, a partir do mesmo site, e só se a assinatura digital coincidir;",
       "«Comunicar um problema», só quando prime Enviar: o texto à sua frente (o que escreve, o contacto se o deixar, sistema, componentes do computador e registo da sessão, sem caminhos nem nome de utilizador) chega ao servidor deste site, é lido só pelo titular para corrigir o programa e é apagado após 180 dias. O endereço IP fica em memória alguns minutos apenas para travar envios em rajada e não é guardado. Os caminhos e nomes de ficheiros só são incluídos se marcar a caixa;",
+      "captura de ecrã anexada a «Comunicar um problema», só se marcar a caixa: é a imagem da janela do Master Organizer e pode mostrar caminhos, nomes de ficheiros e o seu nome de utilizador. Vê-a antes de enviar e pode tapar partes dela. Chega ao mesmo servidor, é vista só pelo titular e é apagada após 180 dias;",
       "secção Programas: o winget (Microsoft) ou apt/dnf/zypper/pacman transferem as aplicações que escolheu e procuram atualizações, quando o pede;",
       "grupo Exportar, só se ligar uma conta: o programa fala diretamente com o serviço que escolher (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou o seu servidor Jellyfin ou Emby) para ler os seus dados e guardá-los em CSV no seu computador; com «Importar» do Spotify, também para os escrever na conta que indicar. Os tokens de acesso e os cookies ficam cifrados no seu computador, as palavras-passe não são guardadas e o responsável pelo tratamento não recebe nada. Cada serviço trata o pedido segundo a sua própria política de privacidade. «Outros serviços» usa vias não oficiais, que podem ser contrárias às condições do serviço: o programa avisa antes de ligar;",
       "Remoto e aplicação Android, só se os ativar: o telemóvel controla o programa por um canal cifrado (Noise) emparelhado com um código QR que vale uma única vez; os dados vão do PC para o telemóvel e ficam lá, nada chega ao responsável. A ligação passa pela sua rede de casa, pelo Tailscale (Tailscale Inc., que trata os endereços IP dos dispositivos segundo a sua própria política de privacidade) ou por um retransmissor alojado por si, que só vê endereços IP, horas e quantidade de tráfego. A aplicação Android não tem conta, publicidade nem telemetria; usa a câmara só para ler o código QR e o acesso aos ficheiros só para as funções no telemóvel. Cada telemóvel emparelhado pode ser revogado a partir do PC;",
+      "Cópia do telefone, só se a ativar no PC e der as permissões no telemóvel: fotografias, documentos, contactos, agenda, SMS e registo de chamadas vão do telemóvel para uma pasta do seu PC, pelo mesmo canal cifrado do Remoto. Nessa pasta os ficheiros não estão cifrados: protegê-la cabe-lhe a si. O responsável não recebe nada. As permissões de contactos, agenda, SMS e chamadas servem só para a cópia, a de acessibilidade só para «Limpar cache»;",
       "secção Rede, teste de velocidade, quando o inicia: troca dados de teste com speed.cloudflare.com (Cloudflare, Inc.), que recebe o seu endereço IP; com «Testar a velocidade» a troca é com os servidores do Speedtest da Ookla (Ookla, LLC), que recebe o seu endereço IP e os dados do teste;",
       "secção PDF pesquisáveis, à primeira vez que usa um idioma: o ficheiro do idioma transfere-se do GitHub (GitHub, Inc.), que recebe o seu endereço IP. Os documentos leem-se no seu computador e não são enviados para lado nenhum;",
       "secção Biblioteca de música, se deixar a marca «procurar ano e capa na rede»: artista e álbum, juntamente com o seu endereço IP, chegam ao MusicBrainz e ao Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "O trabalho segue sempre o mesmo esquema: primeiro a pré-visualização, depois a execução. O botão de pré-visualização (<strong>Pré-visualização</strong>, <strong>Iniciar pesquisa</strong>, conforme a secção) mostra numa tabela o que aconteceria a cada ficheiro, sem mexer em nada. Só é executado o que fica assinalado. As linhas com um problema (nome já ocupado, ficheiro ilegível) ficam bloqueadas e a coluna das notas diz porquê. Antes de agir, o programa pede confirmação.",
      "Os trabalhos correm em segundo plano: a janela continua utilizável e a barra em baixo mostra o progresso. <strong>Parar</strong> interrompe o trabalho em curso. O que já foi feito fica feito e entra no Registo; no resto não se mexe.",
      "Se um trabalho durar pelo menos 20 segundos e entretanto a janela não estiver em primeiro plano, o programa pode enviar uma notificação do sistema quando terminar. A notificação ativa-se nas Definições (está desligada por predefinição).",
-     "No canto superior direito de cada secção com campos há <strong>Predefinições</strong>: <strong>Guardar...</strong> memoriza os valores da secção com um nome, escolher um nome no menu repõe-nos, <strong>Retirar</strong> apaga o escolhido."
+     "No canto superior direito de cada secção com campos há <strong>Predefinições</strong>: <strong>Guardar...</strong> memoriza os valores da secção com um nome, escolher um nome no menu repõe-nos, <strong>Retirar</strong> apaga o escolhido.",
+     "Quando fecha a janela, o programa pergunta se deve fechar-se ou ficar ativo como ícone junto ao relógio. A escolha fixa define-se em Definições, <strong>Ao fechar a janela</strong>. Onde não é possível colocar o ícone (no Linux depende do ambiente de trabalho), a janela fica aberta."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Mostra os programas instalados no computador com a versão atual e a disponível: com o winget no Windows, apt, dnf, zypper ou pacman no Linux (com o apt só os pacotes instalados manualmente), Homebrew no Mac. Prima <strong>Iniciar pesquisa</strong> para ler a lista. Vermelho: atualização importante (segurança ou nova versão principal). Laranja: sem atualização há mais de 6 meses.",
      "<strong>Pesquisar</strong> filtra por nome ou id, <strong>Só com atualizações</strong> esconde os outros. <strong>Atualizar os assinalados</strong> atualiza os escolhidos; <strong>Atualizar tudo</strong> atualiza tudo o que tem uma versão nova. Com winget e Homebrew a atualização faz-se sem janela à parte, com uma barra de progresso em cada linha. «Parar» cancela logo a transferência; se a instalação já começou, esse programa é concluído e os outros são ignorados. No fim a lista é lida de novo.",
      "<strong>Desinstalar os assinalados</strong> retira do computador os programas assinalados, também os que não têm atualizações, depois de uma pergunta com a lista. No Windows a desinstalação abre-se na janela à parte e alguns programas fazem as suas próprias perguntas. No Linux com apt primeiro faz-se uma simulação, e a pergunta diz também que outros pacotes sairiam porque precisam dos assinalados; o pacman e o Homebrew recusam sozinhos se outro programa precisar dele.",
-     "Uma linha com uma versão nova mas um id incerto (o winget às vezes encurta-o) não pode ser assinalada: só é atualizada com <strong>Atualizar tudo</strong>."
+     "Uma linha com uma versão nova mas um id incerto (o winget às vezes encurta-o) não pode ser assinalada: só é atualizada com <strong>Atualizar tudo</strong>.",
+     "Um visto verde assinala os programas que pôs na atualização automática. Se existir uma versão mais recente de um programa mas o winget não tiver um instalador adequado à sua instalação, a linha diz o motivo e o programa não aparece como atualizado."
     ]
    ],
    [
     "Rede",
     [
      "Em cima, quanto está a transferir e a enviar neste momento, com o gráfico dos últimos dois minutos. Em baixo, para cada placa de rede: endereços, router, DNS e tráfego desde que o computador foi ligado. <strong>Programas ligados</strong> lista que programas têm ligações abertas para a internet, e com quem.",
-     "<strong>Testar a velocidade</strong> mede latência, descarga e envio com Speedtest (Ookla). Só arranca se disser que sim e pode consumir mais de 1 GB: atenção aos dados móveis. Tudo o resto lê-se do computador, sem ir à rede. <strong>Testar com Cloudflare</strong> mede com speed.cloudflare.com, sem programas adicionais, e consome no máximo 500 MB."
+     "<strong>Testar a velocidade</strong> mede latência, descarga e envio com Speedtest (Ookla). Só arranca se disser que sim e pode consumir mais de 1 GB: atenção aos dados móveis. Tudo o resto lê-se do computador, sem ir à rede. <strong>Testar com Cloudflare</strong> mede com speed.cloudflare.com, sem programas adicionais, e consome no máximo 500 MB.",
+     "<strong>Testes anteriores</strong> mostra os testes de velocidade já feitos, com um gráfico. Ficam no seu computador, sem endereços; <strong>Apagar o histórico</strong> remove-os."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "Em <strong>Automático</strong> são tentadas por esta ordem. Nunca portas abertas para a internet, nunca UPnP. O canal é cifrado ponta a ponta (Noise) com as chaves trocadas através do código QR: nem o retransmissor consegue ler o que passa. O PC só responde a uma lista fechada de pedidos: nada de terminal, nada de ambiente de trabalho remoto, nada de ficheiros fora das pastas partilhadas.",
      "A partir do telemóvel: pastas e ficheiros (também para e a partir do PC, com a impressão digital verificada no fim da transferência), espaço, duplicados, Reciclagem com anular, saúde dos discos (também discos USB, com smartmontools), monitor, verificação de ficheiros, ficheiros temporários, programas que bloqueiam um ficheiro, automatizações (executar, ligar, desligar), programas instalados (atualizar e desinstalar só os que se removem sem janelas no PC), navegadores, sincronizações e cópias de segurança já criadas no PC. Os ficheiros removidos das pastas partilhadas vão para a Reciclagem do PC; a pasta «_da_svuotare» das cópias de segurança não se esvazia a partir do telemóvel.",
+     "<strong>Cópia do telefone</strong>, na secção Remoto: escolha uma pasta do PC, o que guardar (fotografias e vídeos, documentos, música, contactos, agenda, SMS, registo de chamadas, aplicações instaladas, outras pastas) e com que frequência. O telemóvel copia só os ficheiros novos ou alterados, com o Remoto ligado e a aplicação aberta; se a rede cair, retoma de onde estava. No PC nada é apagado nem substituído: um ficheiro alterado guarda-se ao lado do antigo, e o que apagar do telemóvel fica no PC.",
+     "Os dados internos das aplicações e as conversas não podem ser lidos: o Android não o permite. Os ficheiros na pasta da cópia não estão cifrados. Também pode partilhar uma unidade inteira, exceto a do Windows; a partir de uma unidade partilhada por inteiro, o telemóvel não pode enviar nada para a Reciclagem.",
      "A aplicação precisa do Android 11 ou posterior. É um APK assinado transferido deste site (página de transferência, com a impressão digital do certificado) ou do GitHub; não está na Play Store. Tem os seus próprios números de versão. Na linha de comandos do PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgets",
     [
      "Widgets pequenos e transparentes no ambiente de trabalho: rede, processador, memória, placa gráfica e discos, com as cores que quiser.",
-     "No widget: clique direito para as definições ou para o ocultar."
+     "No widget: clique direito para as definições ou para o ocultar.",
+     "Os widgets só se veem com o Master Organizer em execução, com a janela ou como ícone: se fechar o programa desaparecem, e voltam quando o reabrir. <strong>Bloquear a posição</strong> evita que os mova por engano; perto da margem do ecrã, encaixam-se sozinhos.",
+     "As temperaturas da placa gráfica, dos discos e do processador só aparecem onde o sistema permite lê-las: no Windows, a do processador costuma faltar."
     ]
    ],
    [
     "Cliques e macros",
     [
      "Cliques automáticos em intervalos e macros de rato e teclado para gravar e repetir. F8 (Mac: Esc) para tudo, a partir de qualquer janela.",
+     "F6 inicia os cliques automáticos e F7 a macro escolhida, também a partir de outra janela, enquanto o programa estiver aberto. As macros exportam-se para um ficheiro e importam-se noutro computador: importe só aquelas em que confia.",
      "O Windows não deixa clicar nem escrever nas janelas abertas como administrador se o Master Organizer não o for.",
      "Linux: O Wayland não o permite aos programas: é necessária uma sessão X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Aspeto</strong>: Vidro líquido (o predefinido), Clássico, Oceano, Pôr do sol, Floresta, Lavanda, Alto contraste. O Alto contraste usa preto e branco sólidos e contornos fortes, para pessoas com baixa visão. Claro ou escuro muda-se com o botão em baixo à direita; ao início segue-se o tema do sistema;",
       "<strong>Tamanho</strong>: texto e botões maiores ou mais pequenos, de 80% a 175%;",
       "<strong>No arranque</strong>: <strong>memoriza os últimos valores de cada secção</strong> (ligado por predefinição) repõe os campos como estavam quando fechou; <strong>Esquecer os valores memorizados</strong> apaga-os, mantendo predefinições e perfis;",
+      "<strong>Ao fechar a janela</strong>: perguntar sempre, fechar o programa ou ficar como ícone junto ao relógio;",
       "<strong>Avisos</strong>: <strong>avisar quando um trabalho longo terminar (com a janela em segundo plano)</strong>, desligado por predefinição;",
       "<strong>Nuvem</strong>: <strong>não ler os ficheiros só na nuvem (OneDrive, iCloud...): lê-los descarrega-os</strong>, ligado por predefinição (ver abaixo);",
       "<strong>Versão</strong>: <strong>avisa quando sai uma versão nova</strong> e <strong>Procurar atualização</strong>;",
@@ -1297,6 +1320,7 @@
     "Comunicar um problema",
     [
      "O botão <strong>Comunicar um problema</strong>, em baixo em cada secção, abre um formulário: escreva o que aconteceu, leia o relatório anexado e prima <strong>Enviar</strong>. Chega só a quem desenvolve o programa. Se preferir um relatório público, em <strong>Informações e licença</strong> há <strong>Copiar informações para o relatório</strong>, para colar no GitHub.",
+     "Pode adicionar uma captura de ecrã com <strong>Anexar uma captura da janela</strong>: vê-a antes de enviar e, arrastando sobre ela, tapa a preto o que não quer enviar. Sem marcar a caixa, só é enviado o texto.",
      "O texto copiado contém:",
      [
       "versão do Master Organizer, sistema e arquitetura;",

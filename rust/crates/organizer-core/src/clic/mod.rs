@@ -138,6 +138,8 @@ pub struct Archivio {
     /// F6 avvia l'autoclick e F7 la macro scelta, da qualunque finestra
     pub rapidi: bool,
     pub macro_: Vec<Macro>,
+    /// il nome della macro scelta: dopo un riavvio F7 deve far partire la stessa
+    pub scelta: String,
 }
 
 fn file() -> PathBuf {
@@ -166,7 +168,7 @@ impl Archivio {
             quanti: numero("quanti").unwrap_or(0),
         };
         let macro_ = v["macro"].as_array().into_iter().flatten().filter_map(Macro::da_json);
-        Ok(Archivio { autoclick, rapidi: v["rapidi"].as_bool().unwrap_or(false), macro_: macro_.collect() })
+        Ok(Archivio { autoclick, rapidi: v["rapidi"].as_bool().unwrap_or(false), macro_: macro_.collect(), scelta: v["scelta"].as_str().unwrap_or_default().to_string() })
     }
 
     /// Scrive l'archivio cosi' com'e'.
@@ -194,6 +196,7 @@ impl Archivio {
                 autoclick: if mio.autoclick == prima.autoclick { disco.autoclick } else { mio.autoclick },
                 rapidi: if mio.rapidi == prima.rapidi { disco.rapidi } else { mio.rapidi },
                 macro_: condiviso::fondi(&disco.macro_, &prima.macro_, &mio.macro_, |m| m.nome.clone()),
+                scelta: if mio.scelta == prima.scelta { disco.scelta } else { mio.scelta },
             };
             fuso.scrivi()?;
             Ok(fuso)
@@ -208,6 +211,7 @@ impl Archivio {
                 "punto": [a.punto.0, a.punto.1], "quanti": a.quanti,
             },
             "rapidi": self.rapidi,
+            "scelta": self.scelta,
             "macro": self.macro_.iter().map(Macro::a_json).collect::<Vec<_>>(),
         });
         // dentro puo' esserci tutto quello che si e' scritto registrando: lo legge solo chi lo possiede

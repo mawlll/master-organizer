@@ -61,6 +61,8 @@ pub struct Remoto {
     pub dispositivi: Vec<Dispositivo>,
     /// il backup di ogni telefono abilitato, per chiave
     pub piani: std::collections::HashMap<String, organizer_core::remoto::telefono::Piano>,
+    /// i telefoni con la cartella del backup dentro una condivisa
+    pub backup_visti: std::collections::HashSet<String>,
 }
 
 /// I collaudi senza cartella dati di prova non toccano le scelte vere.
@@ -89,8 +91,10 @@ impl Default for Remoto {
             radici: if vero() { comandi::radici() } else { Vec::new() },
             dispositivi: if vero() { dispositivi::elenco() } else { Vec::new() },
             piani: Default::default(),
+            backup_visti: Default::default(),
         };
         r.leggi_piani();
+        r.vedi_condivisi();
         r
     }
 }
@@ -174,6 +178,8 @@ impl Remoto {
         match comandi::aggiungi_radice(&c) {
             Ok(()) => {
                 self.radici = comandi::radici();
+                self.leggi_piani();
+                self.vedi_condivisi();
                 self.campi.metti_testo("cartella", "");
                 f.stato(tf("Condivisa con il telefono: {0}", &[&c.display()]));
             }
@@ -186,7 +192,9 @@ impl Remoto {
         match comandi::togli_radice(&r) {
             Ok(()) => {
                 self.radici = comandi::radici();
-                f.stato(tf("Non più condivisa: {0}", &[&r.display()]));
+                self.leggi_piani();
+                self.vedi_condivisi();
+                f.stato(tf("Non più condivisa: {0}", &[&organizer_core::nomi::corto(&r.display().to_string())]));
             }
             Err(e) => f.mostra_errore(&t(TITOLO), e),
         }
@@ -268,6 +276,7 @@ impl Scheda for Remoto {
             self.radici = comandi::radici();
         }
         self.leggi_piani();
+        self.vedi_condivisi();
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
@@ -335,7 +344,7 @@ impl Scheda for Remoto {
                 if ui.add(Pulsante::new(t("Togli"), p)).clicked() {
                     via = Some(i);
                 }
-                ui.add(egui::Label::new(RichText::new(r.display().to_string()).color(p.testo)).truncate());
+                ui.add(egui::Label::new(RichText::new(organizer_core::nomi::corto(&r.display().to_string())).color(p.testo)).truncate());
             });
         }
         if let Some(i) = via {

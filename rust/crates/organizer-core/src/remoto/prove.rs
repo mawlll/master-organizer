@@ -942,6 +942,27 @@ fn un_elenco_troppo_grande_si_manda_a_pagine_piu_corte() {
 }
 
 #[test]
+fn dal_telefono_si_cestina_solo_quello_che_ci_sta() {
+    let p = Prova::nuova();
+    let (_s, mut c, cond) = con_telefono(&p);
+    let mut percorsi = Vec::new();
+    for n in ["uno.bin", "due.bin", "tre.bin"] {
+        std::fs::write(cond.join(n), vec![7u8; 60]).unwrap();
+        percorsi.push(cond.join(n).to_string_lossy().into_owned());
+    }
+    // ognuno da solo ci starebbe, tutti insieme no: Windows butterebbe via i primi in silenzio
+    p.innesta("cestino.capacita", Some(130u64));
+    let Risposta::Cestinati { fatti, errori } = chiedi(&mut c, &Richiesta::Cestina { percorsi: percorsi.clone() }) else { panic!() };
+    assert_eq!((fatti, errori.len()), (2, 1), "{errori:?}");
+    assert!(cond.join("tre.bin").exists());
+    // non si sa quanto posto c'e': non si tocca niente
+    p.innesta("cestino.capacita", None::<u64>);
+    let Risposta::Cestinati { fatti, .. } = chiedi(&mut c, &Richiesta::Cestina { percorsi: vec![percorsi[2].clone()] }) else { panic!() };
+    assert_eq!(fatti, 0);
+    assert!(cond.join("tre.bin").exists());
+}
+
+#[test]
 fn troppi_errori_del_cestino_si_riassumono() {
     let p = Prova::nuova();
     let (_s, mut c, cond) = con_telefono(&p);
@@ -1778,6 +1799,108 @@ fn il_telefono_copia_solo_quello_che_manca() {
     std::fs::write(tel.join("c.txt"), b"nuovo").unwrap();
     let fermato = copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| true, &|_| {}).unwrap();
     assert!(fermato.fermato && fermato.fatti == 0);
+}
+
+/// Un canale che cade dopo un certo numero di invii.
+struct Cade<K> {
+    k: K,
+    /// perde la prima conferma «ricevuto»: il PC ha gia' il file, il telefono non lo sa
+    perde: std::rc::Rc<std::cell::Cell<bool>>,
+    resta: std::rc::Rc<std::cell::Cell<u32>>,
+}
+
+impl<K: Flusso> Flusso for Cade<K> {
+    fn invia(&mut self, tipo: u8, dati: &[u8]) -> std::io::Result<()> {
+        if self.resta.get() == 0 {
+            return Err(std::io::ErrorKind::ConnectionReset.into());
+        }
+        self.resta.set(self.resta.get() - 1);
+        self.k.invia(tipo, dati)
+    }
+    fn ricevi(&mut self) -> std::io::Result<(u8, Vec<u8>)> {
+        let r = self.k.ricevi()?;
+        if self.perde.get() && String::from_utf8_lossy(&r.1).contains("\"ricevuto\"") {
+            self.perde.set(false);
+            return Err(std::io::ErrorKind::ConnectionReset.into());
+        }
+        Ok(r)
+    }
+}
+
+#[test]
+fn una_conferma_persa_non_fa_un_doppione() {
+    use super::telefono;
+    use super::telefono_invio::{Origine, copia};
+    let p = Prova::nuova();
+    p.innesta("telefono.pausa", Duration::from_millis(5));
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let tel = p.d.join("memoria");
+    std::fs::create_dir_all(&tel).unwrap();
+    std::fs::write(tel.join("a.mp4"), vec![3u8; 300_000]).unwrap();
+    let origini = [Origine { percorso: tel, nome: "Video".into() }];
+    let resta = std::rc::Rc::new(std::cell::Cell::new(u32::MAX));
+    let perde = std::rc::Rc::new(std::cell::Cell::new(true));
+    let e = copia(
+        || Ok(Cade { k: collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string())?, perde: perde.clone(), resta: resta.clone() }),
+        &origini,
+        &|| false,
+        &|_| {},
+    )
+    .unwrap();
+    assert!(!perde.get(), "la conferma e' stata persa davvero");
+    assert_eq!((e.fatti, e.totali, e.errori), (1, 1, 0));
+    let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap().join("Video");
+    assert_eq!(std::fs::read_dir(&base).unwrap().count(), 1, "niente «a (2).mp4» ne' parziali");
+}
+
+#[test]
+fn il_backup_del_telefono_aspetta_il_pc_e_riprende_lo_stesso_file() {
+    use super::telefono;
+    use super::telefono_invio::{Origine, copia};
+    let p = Prova::nuova();
+    p.innesta("telefono.pausa", Duration::from_millis(5));
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let tel = p.d.join("memoria");
+    std::fs::create_dir_all(&tel).unwrap();
+    let dati: Vec<u8> = (0..1_000_000u32).map(|i| (i % 251) as u8).collect();
+    std::fs::write(tel.join("a.mp4"), &dati).unwrap();
+    std::fs::write(tel.join("b.txt"), b"dopo").unwrap();
+    let origini = [Origine { percorso: tel, nome: "Video".into() }];
+    let resta = std::rc::Rc::new(std::cell::Cell::new(8));
+    let mut volte = 0;
+    let e = copia(
+        || {
+            volte += 1;
+            // il PC non risponde per un po', poi torna
+            if (2..5).contains(&volte) {
+                return Err("il PC non risponde".to_string());
+            }
+            if volte > 1 {
+                resta.set(u32::MAX);
+            }
+            Ok(Cade { k: collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string())?, perde: Default::default(), resta: resta.clone() })
+        },
+        &origini,
+        &|| false,
+        &|_| {},
+    )
+    .unwrap();
+    assert_eq!((e.fatti, e.totali, e.errori, e.fermato), (2, 2, 0, false));
+    assert_eq!(volte, 5);
+    let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap();
+    assert_eq!(std::fs::read(base.join("Video/a.mp4")).unwrap(), dati);
 }
 
 #[test]

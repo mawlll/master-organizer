@@ -142,15 +142,34 @@ pub fn ci_sta_nel_cestino(dove: &Path, quanti: usize, byte: u64) -> Result<(), S
     if quanti == 0 {
         return Ok(());
     }
-    match posto_cestino(dove) {
-        PostoCestino::Nessuno => Err(t("su questo disco il Cestino non c'è (rete, chiavetta o Cestino spento)")),
-        PostoCestino::Ignoto => Err(t("non so quanto posto resta nel Cestino di questo disco")),
-        PostoCestino::Libero(l) if byte > l => Err(tf(
-            "il Cestino di questo disco è troppo piccolo: servono {0}, ci stanno ancora {1}",
-            &[&crate::analisi::misura(byte as f64), &crate::analisi::misura(l as f64)],
-        )),
-        PostoCestino::Libero(_) => Ok(()),
+    posto_cestino(dove).basta(byte)
+}
+
+impl PostoCestino {
+    /// Ci stanno altri `byte`? Err = il motivo.
+    pub fn basta(self, byte: u64) -> Result<(), String> {
+        match self {
+            PostoCestino::Nessuno => Err(t("su questo disco il Cestino non c'è (rete, chiavetta o Cestino spento)")),
+            PostoCestino::Ignoto => Err(t("non so quanto posto resta nel Cestino di questo disco")),
+            PostoCestino::Libero(l) if byte > l => Err(tf(
+                "il Cestino di questo disco è troppo piccolo: servono {0}, ci stanno ancora {1}",
+                &[&crate::analisi::misura(byte as f64), &crate::analisi::misura(l as f64)],
+            )),
+            PostoCestino::Libero(_) => Ok(()),
+        }
     }
+}
+
+/// Quanto pesa quello che si sta per cestinare: un file, o tutti quelli dentro una cartella.
+pub(crate) fn peso(percorso: &Path) -> io::Result<u64> {
+    if !percorso.is_dir() {
+        return Ok(fs::metadata(percorso)?.len());
+    }
+    Ok(super::tutti(percorso, true, None)
+        .filter_map(|f| fs::metadata(f).ok())
+        .filter(|m| m.is_file())
+        .map(|m| m.len())
+        .fold(0u64, u64::saturating_add))
 }
 
 /// Un percorso che il Cestino di Windows non prende (260 caratteri o piu'): Windows lo
@@ -189,16 +208,7 @@ pub(crate) fn cestino_spento_o_piccolo(percorso: &Path, volume: &str) -> io::Res
     let Some(massimo) = valori.get("MaxCapacity") else {
         return Ok(false);
     };
-    let byte: u64 = if percorso.is_dir() {
-        super::tutti(percorso, true, None)
-            .filter_map(|f| fs::metadata(f).ok())
-            .filter(|m| m.is_file())
-            .map(|m| m.len())
-            .fold(0u64, u64::saturating_add)
-    } else {
-        fs::metadata(percorso)?.len()
-    };
-    Ok(byte > massimo.saturating_mul(1024 * 1024))
+    Ok(peso(percorso)? > massimo.saturating_mul(1024 * 1024))
 }
 
 #[cfg(windows)]
@@ -298,6 +308,12 @@ pub fn scrivi_registro_cestino(voci: &[Value], descrizione: &str) -> io::Result<
 /// `ORGANIZER_CESTINO_PROVA=<cartella>`: i collaudi spostano li' invece che nel Cestino vero.
 /// `ripristinabile = false`: non va nel registro (il file e' stato sostituito sullo stesso percorso).
 pub fn cestino(percorso: &Path, ripristinabile: bool) -> io::Result<()> {
+    // `\\?\C:\…` (cosi' arrivano i percorsi risolti, per esempio dal telefono): il Cestino di Windows
+    // lo rifiuta, e nel registro il ripristino non lo riconoscerebbe
+    #[cfg(windows)]
+    let corto = senza_prefisso(percorso);
+    #[cfg(windows)]
+    let percorso = corto.as_path();
     if percorso_storto(percorso) {
         return Err(io::Error::other(tf(
             "nome con punto o spazio in fondo, Windows lo confonderebbe con un altro: {0}",
@@ -325,6 +341,24 @@ pub fn cestino(percorso: &Path, ripristinabile: bool) -> io::Result<()> {
         });
     }
     Ok(())
+}
+
+#[cfg(windows)]
+fn senza_prefisso(p: &Path) -> PathBuf {
+    let Some(resto) = p.to_str().and_then(|s| s.strip_prefix(r"\\?\")) else { return p.to_path_buf() };
+    match resto.strip_prefix(r"UNC\") {
+        Some(rete) => PathBuf::from(format!(r"\\{rete}")),
+        // solo `X:\…`: un volume (`Volume{…}`) senza prefisso non vuol dire niente
+        None if resto.as_bytes().get(1) == Some(&b':') => PathBuf::from(resto),
+        None => p.to_path_buf(),
+    }
+}
+
+/// La cartella che su Android fa da Cestino.
+#[cfg(target_os = "android")]
+pub(crate) fn cestino_android() -> PathBuf {
+    ambiente::variabile_piena("ORGANIZER_CESTINO_ANDROID")
+        .map_or_else(|| ambiente::casa().join(".Cestino-Organizer"), PathBuf::from)
 }
 
 fn metti_dove(voce: Option<&mut Vec<Value>>, dove: &str) {
@@ -374,9 +408,7 @@ fn cestino_interno(p: &Path, voce: Option<&mut Vec<Value>>) -> io::Result<()> {
     {
         // Android non ha un Cestino di sistema: l'app ne tiene uno suo (la cartella la da' l'app
         // con ORGANIZER_CESTINO_ANDROID, altrimenti sta nella cartella di casa)
-        let cartella = ambiente::variabile_piena("ORGANIZER_CESTINO_ANDROID")
-            .map_or_else(|| ambiente::casa().join(".Cestino-Organizer"), PathBuf::from);
-        sposta_nel_cestino_proprio(&assoluto, &cartella, voce)
+        sposta_nel_cestino_proprio(&assoluto, &cestino_android(), voce)
     }
     #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
     {
@@ -403,4 +435,28 @@ fn sposta_nel_cestino_proprio(p: &Path, cartella: &Path, voce: Option<&mut Vec<V
     }
     metti_dove(voce, &testo(&dove));
     Ok(())
+}
+
+#[cfg(all(test, windows))]
+mod prove_prefisso {
+    use super::*;
+
+    #[test]
+    fn il_cestino_riceve_percorsi_senza_prefisso() {
+        let via = |s: &str| senza_prefisso(Path::new(s)).display().to_string();
+        assert_eq!(via(r"\\?\C:\a\b.txt"), r"C:\a\b.txt");
+        assert_eq!(via(r"\\?\UNC\pc\c\b.txt"), r"\\pc\c\b.txt");
+        assert_eq!(via(r"C:\a"), r"C:\a");
+        assert_eq!(via(r"\\?\Volume{1}\a"), r"\\?\Volume{1}\a");
+    }
+
+    /// Il Cestino vero di Windows: `cargo test -- --ignored`, lascia un file di prova nel Cestino.
+    #[test]
+    #[ignore = "usa il Cestino vero"]
+    fn il_cestino_vero_prende_un_percorso_risolto() {
+        let f = std::env::temp_dir().join("organizer_prova_cestino.txt");
+        std::fs::write(&f, b"prova").unwrap();
+        cestino(&std::fs::canonicalize(&f).unwrap(), false).unwrap();
+        assert!(!f.exists());
+    }
 }

@@ -133,7 +133,7 @@
    ],
    [
     "Távoli elérés és Android alkalmazás",
-    "A telefon vezérli a számítógépen futó Master Organizert: fájlok, hely, ismétlődések, lemezek, automatizálások, mentések. Titkosított csatorna, párosítás QR-kóddal, nincs internet felé nyitott port."
+    "A telefon vezérli a számítógépen futó Master Organizert: fájlok, hely, ismétlődések, lemezek, automatizálások, mentések. Titkosított csatorna, párosítás QR-kóddal, nincs internet felé nyitott port. A telefon fényképei, dokumentumai és névjegyei a számítógépre másolva."
    ],
    [
     "Lemezek állapota",
@@ -357,6 +357,18 @@
   "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.26.0": [
+   "Telefon biztonsági mentése: az Android-alkalmazással a telefon a számítógép egyik mappájába másolja a fényképeket, videókat, dokumentumokat, zenéket, névjegyeket, a naptárat, az SMS-eket, a hívásokat és a telepített alkalmazásokat. Csak az új fájlokat; ha a hálózat megszakad, folytatja, és a számítógépen semmit nem töröl és nem ír felül.",
+   "Távoli elérés: teljes meghajtó is megosztható, a Windowsé kivételével, és minden párosított telefon mellett látszik a típusa.",
+   "Javítva: Windowson a telefonról eltávolított fájlok nem kerültek a számítógép Lomtárába, az alkalmazásban pedig a „Legutóbbi visszavonása” nem tette vissza a telefon fájljait.",
+   "Az ablak bezárása: válaszd ki, hogy a program bezáruljon, vagy ikonként az óra mellett fusson tovább.",
+   "Widgetek: hőmérsékletek ott, ahol a rendszer engedi kiolvasni őket, lemezek betűjellel, rögzíthető pozíció és illeszkedés a képernyő széleihez. Csak a program futása közben látszanak. E frissítés után egyszer nyisd meg őket újra kézzel: utána maguktól visszatérnek.",
+   "Kattintások és makrók: F6 és F7 az indításhoz másik ablakból is, exportálható és importálható makrók.",
+   "Hálózat: a sebességtesztek előzményei, grafikonnal.",
+   "Hiba jelentése: képernyőképet csatolhatsz, miután megnézted, és kitakartad, amit nem akarsz elküldeni.",
+   "Telepített programok: zöld pipa az automatikusan frissülő programoknál; az a frissítés, amelyet a winget nem tud elvégezni, többé nem jelenik meg „Kész” állapottal.",
+   "Android-alkalmazás 0.2.9: az „Összes alkalmazás gyorsítótárának ürítése” most már valóban egyenként megtisztítja őket (korábban csak néhány MB-ot távolított el), az engedély megadása után magától visszatér az alkalmazásba, és a végén megmondja, mennyi hely szabadult fel."
+  ],
   "0.25.0": [
    "Widgetek: Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel.",
    "Kattintások és makrók: Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít.",
@@ -593,9 +605,11 @@
      [
       "új verzió értesítése: minden indításkor a program letölt egy kis fájlt erről az oldalról (<code>versione.json</code>), hogy megtudja, megjelent-e újabb verzió. Nem küld adatot és azonosítót: az oldal csak az IP-címet és a program verziószámát kapja meg, mint bármely látogatásnál, a fent leírt feltételekkel. A program Beállításaiban kikapcsolható; az új verziót csak akkor tölti le és telepíti, ha „Igen” választ adsz, ugyanarról az oldalról, és csak akkor, ha a digitális aláírás egyezik;",
       "„Hiba jelentése”, csak amikor megnyomja: Küldés. Az Ön előtt lévő szöveg (amit ír, az elérhetőség, ha megadja, a rendszer, a számítógép részei és a munkamenet naplója, elérési utak és felhasználónév nélkül) a webhely kiszolgálójára érkezik, csak a tulajdonos olvassa a program javításához, és 180 nap után törlődik. Az IP-cím néhány percig a memóriában marad, kizárólag a tömeges küldés megállítására, és nem kerül mentésre. Az elérési utak és a fájlnevek csak akkor kerülnek bele, ha bejelöli a négyzetet;",
+      "a „Hiba jelentése” űrlaphoz csatolt képernyőkép, csak ha bejelölöd a négyzetet: ez a Master Organizer ablakának képe, és elérési utak, fájlnevek, valamint a felhasználóneved is látszhatnak rajta. Küldés előtt látod, és egyes részeit kitakarhatod. Ugyanarra a kiszolgálóra érkezik, csak a tulajdonos nézi meg, és 180 nap után törlődik;",
       "Alkalmazások szakasz: a winget (Microsoft) vagy az apt/dnf/zypper/pacman letölti a kiválasztott alkalmazásokat és frissítéseket keres, amikor kéred;",
       "Exportálás csoport, csak ha fiókot kapcsol össze: a program közvetlenül a kiválasztott szolgáltatással (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music vagy a saját Jellyfin- vagy Emby-kiszolgálója) kommunikál, hogy beolvassa az adatait, és CSV-ben a számítógépére mentse; a Spotify „Importálás” funkciójával azért is, hogy a megadott fiókba írja őket. A hozzáférési tokenek és a sütik titkosítva a számítógépén maradnak, a jelszavakat a program nem menti, az adatkezelő pedig semmit sem kap. Minden szolgáltatás a saját adatvédelmi tájékoztatója szerint kezeli a kérést. Az „Egyéb szolgáltatások” nem hivatalos utakat használ, amelyek ellentétesek lehetnek a szolgáltatás feltételeivel: a program ezt az összekapcsolás előtt jelzi;",
       "Távoli elérés és Android alkalmazás, csak ha bekapcsolod őket: a telefon egy csak egyszer használható QR-kóddal párosított titkosított csatornán (Noise) vezérli a programot; az adatok a számítógépről a telefonra mennek és ott maradnak, az adatkezelőhöz semmi nem jut el. A kapcsolat az otthoni hálózatodon, a Tailscale-en (Tailscale Inc., amely az eszközök IP-címeit a saját adatvédelmi tájékoztatója szerint kezeli) vagy egy általad üzemeltetett továbbítón keresztül megy, amely csak IP-címeket, időpontokat és a forgalom mennyiségét látja. Az Android alkalmazásnak nincs fiókja, hirdetése és telemetriája; a kamerát csak a QR-kód beolvasására, a fájlhozzáférést csak a telefonon futó funkciókhoz használja. Minden párosított telefon visszavonható a számítógépről;",
+      "a telefon biztonsági mentése, csak ha bekapcsolod a számítógépen, és megadod az engedélyeket a telefonon: a fényképek, dokumentumok, névjegyek, a naptár, az SMS-ek és a hívásnapló a telefonról a számítógéped egyik mappájába kerülnek, ugyanazon a titkosított csatornán, mint a Távoli elérés. Ebben a mappában a fájlok nincsenek titkosítva: a védelme a te feladatod. Az adatkezelő semmit sem kap. A névjegyekre, a naptárra, az SMS-ekre és a hívásokra vonatkozó engedélyek csak a mentéshez kellenek, a kisegítő lehetőségekre vonatkozó engedély csak a „Gyorsítótár ürítése” funkcióhoz;",
       "Hálózat rész, sebességteszt, amikor elindítod: tesztadatokat cserél a speed.cloudflare.com címmel (Cloudflare, Inc.), amely megkapja az IP-címedet; a „Sebességteszt indítása” gombbal az adatcsere az Ookla (Ookla, LLC) Speedtest szervereivel történik, és az Ookla megkapja az IP-címedet és a teszt adatait;",
       "Kereshető PDF-ek rész, amikor először használsz egy nyelvet: a nyelvi fájl a GitHubról (GitHub, Inc.) töltődik le, amely megkapja az IP-címedet. A dokumentumokat a számítógéped olvassa be, és nem küldi el sehová;",
       "Zenei gyűjtemény rész, ha bejelölve hagyod az «év és borító keresése a hálózaton» opciót: az előadó és az album az IP-címeddel együtt eljut a MusicBrainzhez és a Cover Art Archive-hoz (Internet Archive);",
@@ -692,7 +706,8 @@
      "A munka mindig ugyanígy megy: előbb előnézet, aztán végrehajtás. Az előnézet gombja (szakasztól függően <strong>Előnézet</strong>, <strong>Keresés indítása</strong>) táblázatban mutatja, mi történne az egyes fájlokkal, anélkül hogy bármihez hozzányúlna. Csak az hajtódik végre, ami bejelölve marad. A problémás sorok (már foglalt név, olvashatatlan fájl) zárolva maradnak, és a megjegyzések oszlopa megmondja, miért. Mielőtt cselekszik, a program megerősítést kér.",
      "A feladatok a háttérben futnak: az ablak használható marad, alul a sáv mutatja a haladást. A <strong>Leállítás</strong> megszakítja a folyamatban lévő feladatot. Ami már elkészült, az kész marad, és bekerül a Naplóba; a többihez nem nyúl.",
      "Ha egy feladat legalább 20 másodpercig tart, és közben az ablak nincs előtérben, a program a végén rendszerértesítést küldhet. Az értesítés a Beállításokban kapcsolható be (alapból ki van kapcsolva).",
-     "Minden mezőkkel rendelkező szakasz jobb felső sarkában ott vannak az <strong>Előbeállítások</strong>: a <strong>Mentés...</strong> egy név alatt megjegyzi a szakasz értékeit, ha a menüből kiválasztasz egy nevet, visszaállnak, az <strong>Eltávolítás</strong> törli a kiválasztottat."
+     "Minden mezőkkel rendelkező szakasz jobb felső sarkában ott vannak az <strong>Előbeállítások</strong>: a <strong>Mentés...</strong> egy név alatt megjegyzi a szakasz értékeit, ha a menüből kiválasztasz egy nevet, visszaállnak, az <strong>Eltávolítás</strong> törli a kiválasztottat.",
+     "Amikor bezárod az ablakot, a program megkérdezi, hogy kilépjen-e, vagy ikonként az óra mellett fusson tovább. Az állandó választás a Beállításokban adható meg: <strong>Az ablak bezárásakor</strong>. Ahol az ikon nem helyezhető el (Linuxon ez az asztali környezettől függ), az ablak nyitva marad."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Megmutatja a számítógépre telepített programokat az aktuális és az elérhető verzióval: Windowson wingettel, Linuxon apt, dnf, zypper vagy pacman segítségével (apt esetén csak a kézzel telepített csomagokat), Macen Homebrew-val. A lista beolvasásához nyomja meg ezt: <strong>Keresés indítása</strong>. Piros: fontos frissítés (biztonság vagy új főverzió). Narancs: több mint 6 hónapja nem frissült.",
      "A <strong>Keresés</strong> név vagy azonosító szerint szűr, a <strong>Csak frissítéssel</strong> elrejti a többit. A <strong>Bejelöltek frissítése</strong> a kiválasztottakat frissíti; az <strong>Összes frissítése</strong> mindent frissít, aminek van új verziója. A winget és a Homebrew frissítése külön ablak nélkül fut, minden sorban folyamatjelzővel. A «Leállítás» a letöltést azonnal megszakítja; a már elindult telepítés befejeződik, a többi kimarad. A végén a lista újra beolvasódik.",
      "A <strong>Bejelöltek eltávolítása</strong> eltávolítja a számítógépről a bejelölt programokat, azokat is, amelyekhez nincs frissítés, egy kérdés után, amely felsorolja őket. Windowson az eltávolítás külön ablakban nyílik meg, és egyes programok saját kérdéseket tesznek fel. Linuxon apt esetén először próbafuttatás történik, és a kérdés azt is megmondja, mely más csomagok tűnnének el, mert szükségük van a bejelöltekre; a pacman és a Homebrew maguktól megtagadják, ha egy másik programnak szüksége van rájuk.",
-     "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti."
+     "Az új verzióval rendelkező, de bizonytalan azonosítójú sor (a winget néha lerövidíti) nem jelölhető be: csak az <strong>Összes frissítése</strong> frissíti.",
+     "Zöld pipa jelöli azokat a programokat, amelyeket az automatikus frissítésbe tettél. Ha egy programnak van újabb verziója, de a wingetnek nincs a te telepítésedhez illő telepítője, a sor megmondja az okát, és a program nem jelenik meg frissítettként."
     ]
    ],
    [
     "Hálózat",
     [
      "Fent látszik, mennyit töltesz le és fel most, az utolsó két perc grafikonjával. Alatta hálózati kártyánként: címek, router, DNS és a forgalom a számítógép bekapcsolása óta. A <strong>Csatlakozó programok</strong> felsorolja, mely programoknak van nyitott kapcsolata az internet felé, és kivel.",
-     "A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a Speedtest (Ookla) segítségével. Csak akkor indul, ha igent mondasz, és 1 GB-nál többet is fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül. A <strong>Teszt a Cloudflare-rel</strong> a speed.cloudflare.com segítségével mér, további programok nélkül, és legfeljebb 500 MB-ot fogyaszt."
+     "A <strong>Sebességteszt indítása</strong> megméri a késleltetést, a letöltést és a feltöltést a Speedtest (Ookla) segítségével. Csak akkor indul, ha igent mondasz, és 1 GB-nál többet is fogyaszthat: vigyázz a mobiladattal. Minden más a számítógépről olvasható, internet nélkül. A <strong>Teszt a Cloudflare-rel</strong> a speed.cloudflare.com segítségével mér, további programok nélkül, és legfeljebb 500 MB-ot fogyaszt.",
+     "A <strong>Korábbi tesztek</strong> a már elvégzett sebességteszteket mutatja, grafikonnal. A számítógépeden maradnak, címek nélkül; az <strong>Előzmények törlése</strong> eltávolítja őket."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "<strong>Automatikus</strong> módban ebben a sorrendben próbálja őket. Soha nincs internet felé nyitott port, soha nincs UPnP. A csatorna végponttól végpontig titkosított (Noise), a kulcsokat a QR-kód cseréli ki: még a továbbító sem tudja elolvasni, mi halad át rajta. A számítógép csak a kérések zárt listájára válaszol: nincs terminál, nincs távoli asztal, nincsenek fájlok a megosztott mappákon kívül.",
      "A telefonról: mappák és fájlok (a számítógépre és onnan is, az átvitel végén ellenőrzött ellenőrzőösszeggel), hely, ismétlődések, Lomtár visszavonással, lemezállapot (USB-lemezeké is, smartmontools-szal), figyelő, fájlellenőrzések, ideiglenes fájlok, fájlt zároló programok, automatizálások (futtatás, be- és kikapcsolás), telepített programok (frissíteni és eltávolítani csak azokat, amelyek ablakok nélkül távolíthatók el a számítógépen), böngészők, és a számítógépen már létrehozott szinkronizálások és mentések. A megosztott mappákból eltávolított fájlok a számítógép Lomtárába kerülnek; a mentések „_da_svuotare” mappáját a telefonról nem lehet üríteni.",
+     "<strong>Telefon biztonsági mentése</strong>, a Távoli szakaszban: válassz egy mappát a számítógépen, add meg, mit mentsen (fényképek és videók, dokumentumok, zene, névjegyek, naptár, SMS-ek, hívásnapló, telepített alkalmazások, egyéb mappák) és milyen gyakran. A telefon csak az új vagy módosult fájlokat másolja, bekapcsolt Távoli elérés mellett és nyitott alkalmazással; ha a hálózat megszakad, onnan folytatja, ahol tartott. A számítógépen semmit nem töröl és semmit nem ír felül: a módosult fájl a régi mellé kerül, és amit a telefonról törölsz, a számítógépen megmarad.",
+     "Az alkalmazások belső adatai és a csevegések nem olvashatók: az Android nem engedi. A mentés mappájában lévő fájlok nincsenek titkosítva. Teljes meghajtót is megoszthatsz, a Windowsé kivételével; teljesen megosztott meghajtóról a telefon semmit sem tehet a Lomtárba.",
      "Az alkalmazáshoz Android 11 vagy újabb kell. Aláírt APK, erről az oldalról (letöltési oldal, a tanúsítvány ujjlenyomatával) vagy a GitHubról tölthető le; a Play Store-ban nincs fent. Saját verziószámai vannak. A számítógép parancssorából: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgetek",
     [
      "Kis átlátszó widgetek az asztalon: hálózat, processzor, memória, videokártya és lemezek, tetszés szerinti színekkel.",
-     "A widgeten: jobb kattintás a beállításokhoz vagy az elrejtéshez."
+     "A widgeten: jobb kattintás a beállításokhoz vagy az elrejtéshez.",
+     "A widgetek csak a futó Master Organizer mellett látszanak, akár ablakban, akár ikonként fut: ha kilépsz a programból, eltűnnek, és amikor újra megnyitod, visszatérnek. A <strong>Pozíció rögzítése</strong> megakadályozza, hogy véletlenül elmozdítsd őket; a képernyő széle közelében maguktól a helyükre illeszkednek.",
+     "A videokártya, a lemezek és a processzor hőmérséklete csak ott jelenik meg, ahol a rendszer engedi kiolvasni: Windowson a processzoré általában hiányzik."
     ]
    ],
    [
     "Kattintások és makrók",
     [
      "Automatikus kattintások időközönként, valamint rögzíthető és ismételhető egér- és billentyűzetmakrók. Az F8 (Mac: Esc) bármelyik ablakból mindent leállít.",
+     "Az F6 elindítja az automatikus kattintásokat, az F7 a kiválasztott makrót, másik ablakból is, amíg a program nyitva van. A makrók fájlba exportálhatók és egy másik számítógépen importálhatók: csak azokat importáld, amelyekben megbízol.",
      "A Windows nem enged kattintani és írni a rendszergazdaként megnyitott ablakokban, ha a Master Organizer nem az.",
      "Linux: A Wayland ezt nem engedi a programoknak: X11 (Xorg) munkamenet kell."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Megjelenés</strong>: Folyékony üveg (az alapértelmezett), Klasszikus, Óceán, Naplemente, Erdő, Levendula, Magas kontraszt. A Magas kontraszt tömör feketét és fehéret, valamint erős kereteket használ, gyengénlátóknak. A világos vagy sötét módot a jobb alsó gombbal váltod; kezdetben a rendszer témáját követi;",
       "<strong>Méret</strong>: nagyobb vagy kisebb szöveg és gombok, 80%-tól 175%-ig;",
       "<strong>Indításkor</strong>: a <strong>megjegyzi minden szakasz utolsó értékeit</strong> (alapból bekapcsolva) úgy állítja vissza a mezőket, ahogy bezáráskor voltak; a <strong>Megjegyzett értékek elfelejtése</strong> törli őket, az előbeállításokat és a profilokat megtartva;",
+      "<strong>Az ablak bezárásakor</strong>: kérdezzen mindig, lépjen ki a programból, vagy maradjon ikonként az óra mellett;",
       "<strong>Értesítések</strong>: <strong>értesítés, ha egy hosszú feladat befejeződik (háttérben lévő ablaknál)</strong>, alapból kikapcsolva;",
       "<strong>Felhő</strong>: <strong>ne olvassa a csak felhőben lévő fájlokat (OneDrive, iCloud...): az olvasás letölti őket</strong>, alapból bekapcsolva (lásd lent);",
       "<strong>Verzió</strong>: <strong>értesít, ha új verzió jelenik meg</strong> és <strong>Frissítés keresése</strong>;",
@@ -1297,6 +1320,7 @@
     "Hiba jelentése",
     [
      "A <strong>Hiba jelentése</strong> gomb minden szakasz alján űrlapot nyit: írja le, mi történt, olvassa el a csatolt jelentést, és nyomja meg: <strong>Küldés</strong>. Csak a program fejlesztőjéhez jut el. Ha inkább nyilvánosan jelentené, itt: <strong>Névjegy és licenc</strong> található a <strong>Információk másolása a hibajelentéshez</strong>, amelyet a GitHubra illeszthet be.",
+     "Képernyőképet is mellékelhetsz: <strong>Képernyőkép csatolása az ablakról</strong>. Küldés előtt látod, és az egeret rajta húzva feketével kitakarod, amit nem akarsz elküldeni. A pipa nélkül csak a szöveg megy el.",
      "A kimásolt szöveg tartalmazza:",
      [
       "a Master Organizer verzióját, a rendszert és az architektúrát;",

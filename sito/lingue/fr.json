@@ -133,7 +133,7 @@
    ],
    [
     "À distance et application Android",
-    "Le téléphone pilote Master Organizer sur le PC : fichiers, espace, doublons, disques, automatisations, sauvegardes. Canal chiffré, association par code QR, aucun port ouvert vers internet."
+    "Le téléphone pilote Master Organizer sur le PC : fichiers, espace, doublons, disques, automatisations, sauvegardes. Canal chiffré, association par code QR, aucun port ouvert vers internet. Les photos, documents et contacts du téléphone copiés sur le PC."
    ],
    [
     "Santé des disques",
@@ -357,6 +357,18 @@
   "a_avv": "L'empreinte SHA-256 du certificat avec lequel l'APK est signé est <code class=\"impronta\">{c}</code>. Avec les outils Android : <code>apksigner verify --print-certs {f}</code>. Les mises à jour de l'application ont toujours le même certificat : Android refuse d'installer par-dessus un APK signé par quelqu'un d'autre."
  },
  "novita": {
+  "0.26.0": [
+   "Sauvegarde du téléphone : avec l'appli Android, le téléphone copie dans un dossier du PC photos, vidéos, documents, musique, contacts, agenda, SMS, appels et applications installées. Uniquement les nouveaux fichiers ; si le réseau tombe, la copie reprend, et rien n'est supprimé ni écrasé sur le PC.",
+   "À distance : un lecteur entier peut aussi être partagé, sauf celui de Windows, et le modèle s'affiche à côté de chaque téléphone associé.",
+   "Corrigé : sous Windows, les fichiers supprimés depuis le téléphone n'arrivaient pas dans la Corbeille du PC, et dans l'appli « Annuler la dernière action » ne remettait pas en place les fichiers du téléphone.",
+   "Fermeture de la fenêtre : choisissez de quitter le programme ou de le laisser actif en icône à côté de l'horloge.",
+   "Widgets : températures là où le système permet de les lire, disques avec leur lettre, position verrouillable et accrochage aux bords. Ils ne sont visibles que lorsque le programme est en marche. Après cette mise à jour, rouvrez-les une fois à la main : ensuite, ils reviennent tout seuls.",
+   "Clics et macros : F6 et F7 pour lancer aussi depuis une autre fenêtre, macros à exporter et à importer.",
+   "Réseau : l'historique des tests de débit, avec un graphique.",
+   "Signaler un problème : vous pouvez joindre une capture d'écran, après l'avoir vue et avoir couvert ce que vous ne voulez pas envoyer.",
+   "Programmes installés : coche verte pour ceux en mise à jour automatique ; une mise à jour que winget ne peut pas faire n'est plus indiquée comme « Terminé ».",
+   "Appli Android 0.2.9 : « Vider le cache de toutes les applis » les nettoie maintenant vraiment une par une (avant, seuls quelques Mo étaient supprimés), revient automatiquement à l'appli après l'autorisation et indique à la fin combien d'espace a été libéré."
+  ],
   "0.25.0": [
    "Widgets : Petits widgets transparents sur le bureau : réseau, processeur, mémoire, carte graphique et disques, aux couleurs de votre choix.",
    "Clics et macros : Clics automatiques à intervalles, et macros de souris et de clavier à enregistrer et répéter. F8 (Mac: Esc) arrête tout, depuis n'importe quelle fenêtre.",
@@ -593,9 +605,11 @@
      [
       "avis de nouvelle version : à chaque démarrage, le programme lit un petit fichier de ce site (<code>versione.json</code>) pour savoir si une version plus récente existe. Il n'envoie aucune donnée ni aucun identifiant : le site reçoit seulement l'adresse IP et le numéro de version du programme, comme pour toute visite, dans les conditions décrites plus haut. Il peut être désactivé dans les Paramètres du programme ; il ne télécharge et n'installe la nouvelle version que si vous répondez « Oui », depuis le même site, et seulement si la signature numérique correspond ;",
       "« Signaler un problème », seulement quand vous appuyez sur Envoyer : le texte affiché (ce que vous écrivez, le contact si vous en laissez un, système, composants de l'ordinateur et journal de la session, sans chemins ni nom d'utilisateur) arrive au serveur de ce site, n'est lu que par le titulaire pour corriger le programme et est supprimé après 180 jours. L'adresse IP reste en mémoire quelques minutes, uniquement pour arrêter les envois en rafale, et n'est pas enregistrée. Les chemins et noms de fichiers ne sont inclus que si vous cochez la case ;",
+      "capture d'écran jointe à « Signaler un problème », seulement si vous cochez la case : c'est l'image de la fenêtre de Master Organizer et elle peut montrer des chemins, des noms de fichiers et votre nom d'utilisateur. Vous la voyez avant l'envoi et pouvez en couvrir des parties. Elle arrive au même serveur, n'est regardée que par le titulaire et est supprimée après 180 jours ;",
       "section Applications : winget (Microsoft) ou apt/dnf/zypper/pacman téléchargent les applications que vous avez choisies et cherchent les mises à jour, quand vous le demandez ;",
       "groupe Export, uniquement si vous connectez un compte : le programme parle directement avec le service que vous choisissez (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music, ou votre serveur Jellyfin ou Emby) pour lire vos données et les enregistrer en CSV sur votre ordinateur ; avec « Importer » de Spotify, aussi pour les écrire dans le compte que vous indiquez. Les tokens d’accès et les cookies restent chiffrés sur votre ordinateur, les mots de passe ne sont pas enregistrés et le responsable du traitement ne reçoit rien. Chaque service traite la demande selon sa propre politique de confidentialité. « Autres services » emprunte des voies non officielles, qui peuvent être contraires aux conditions du service : le programme vous le dit avant la connexion ;",
       "À distance et application Android, seulement si vous les activez : le téléphone pilote le programme par un canal chiffré (Noise) associé avec un code QR valable une seule fois ; les données vont du PC au téléphone et y restent, rien n'arrive au responsable du traitement. La connexion passe par votre réseau domestique, par Tailscale (Tailscale Inc., qui traite les adresses IP des appareils selon sa propre politique de confidentialité) ou par un relais que vous hébergez vous-même, qui ne voit que les adresses IP, les horaires et la quantité de trafic. L'application Android n'a ni compte, ni publicité, ni télémétrie ; elle utilise l'appareil photo uniquement pour lire le code QR et l'accès aux fichiers uniquement pour les fonctions sur le téléphone. Chaque téléphone associé peut être révoqué depuis le PC ;",
+      "Sauvegarde du téléphone, seulement si vous l'activez sur le PC et donnez les autorisations sur le téléphone : photos, documents, contacts, agenda, SMS et journal d'appels vont du téléphone à un dossier de votre PC, par le même canal chiffré que À distance. Dans ce dossier, les fichiers ne sont pas chiffrés : c'est à vous de le protéger. Le responsable du traitement ne reçoit rien. Les autorisations pour les contacts, l'agenda, les SMS et les appels ne servent qu'à la sauvegarde, celle d'accessibilité ne sert qu'à « Vider le cache » ;",
       "section Réseau, test de débit, quand vous le lancez : il échange des données de test avec speed.cloudflare.com (Cloudflare, Inc.), qui reçoit votre adresse IP ; avec « Tester le débit », l'échange se fait avec les serveurs de Speedtest d'Ookla (Ookla, LLC), qui reçoit votre adresse IP et les données du test ;",
       "section PDF recherchables, la première fois que vous utilisez une langue : le fichier de la langue est téléchargé depuis GitHub (GitHub, Inc.), qui reçoit votre adresse IP. Les documents sont lus sur votre ordinateur et ne sont envoyés nulle part ;",
       "section Bibliothèque musicale, si vous laissez la case « chercher l'année et la pochette en ligne » cochée : l'artiste et l'album, avec votre adresse IP, parviennent à MusicBrainz et Cover Art Archive (Internet Archive) ;",
@@ -692,7 +706,8 @@
      "Le travail suit toujours le même schéma : d'abord l'aperçu, ensuite l'exécution. Le bouton d'aperçu (<strong>Aperçu</strong>, <strong>Lancer la recherche</strong> selon la section) montre dans un tableau ce qui arriverait à chaque fichier, sans rien toucher. Seul ce qui reste coché est exécuté. Les lignes avec un problème (nom déjà pris, fichier illisible) restent bloquées et la colonne des notes en donne la raison. Avant d'agir, le programme demande une confirmation.",
      "Les tâches tournent en arrière-plan : la fenêtre reste utilisable et la barre du bas montre la progression. <strong>Arrêter</strong> interrompt la tâche en cours. Ce qui est déjà fait reste fait et va dans le Journal ; le reste n'est pas touché.",
      "Si une tâche dure au moins 20 secondes et que la fenêtre n'est pas au premier plan pendant ce temps, le programme peut envoyer une notification du système à la fin. La notification s'active dans les Paramètres (elle est désactivée au départ).",
-     "En haut à droite de chaque section avec des champs se trouve <strong>Préréglages</strong> : <strong>Enregistrer...</strong> mémorise les valeurs de la section sous un nom, choisir un nom dans le menu les remet, <strong>Retirer</strong> supprime celui choisi."
+     "En haut à droite de chaque section avec des champs se trouve <strong>Préréglages</strong> : <strong>Enregistrer...</strong> mémorise les valeurs de la section sous un nom, choisir un nom dans le menu les remet, <strong>Retirer</strong> supprime celui choisi.",
+     "Quand vous fermez la fenêtre, le programme demande s'il doit se fermer ou rester actif en icône à côté de l'horloge. Le choix permanent se règle dans Paramètres, <strong>À la fermeture de la fenêtre</strong>. Là où l'icône ne peut pas être placée (sous Linux, cela dépend du bureau), la fenêtre reste ouverte."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Montre les programmes installés sur l'ordinateur avec la version actuelle et celle disponible : avec winget sous Windows, apt, dnf, zypper ou pacman sous Linux (avec apt, seulement les paquets installés à la main), Homebrew sur Mac. Appuyez sur <strong>Lancer la recherche</strong> pour lire la liste. Rouge : mise à jour importante (sécurité ou nouvelle version majeure). Orange : pas mis à jour depuis plus de 6 mois.",
      "<strong>Rechercher</strong> filtre par nom ou id, <strong>Seulement avec mises à jour</strong> cache les autres. <strong>Mettre à jour les cochés</strong> met à jour ceux choisis ; <strong>Tout mettre à jour</strong> met à jour tout ce qui a une nouvelle version. Avec winget et Homebrew la mise à jour se fait sans fenêtre à part, avec une barre de progression sur chaque ligne. « Arrêter » annule tout de suite le téléchargement ; une installation commencée se termine et les autres sont ignorées. À la fin, la liste est relue.",
      "<strong>Désinstaller les cochés</strong> retire de l'ordinateur les programmes cochés, même ceux sans mises à jour, après une question avec la liste. Sous Windows, la désinstallation s'ouvre dans la fenêtre à part et certains programmes posent leurs propres questions. Sous Linux avec apt, il y a d'abord un essai à vide, et la question dit aussi quels autres paquets partiraient parce qu'ils ont besoin de ceux cochés ; pacman et Homebrew refusent d'eux-mêmes si un autre programme en a besoin.",
-     "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>."
+     "Une ligne avec une nouvelle version mais un id incertain (winget le raccourcit parfois) ne peut pas être cochée : elle n'est mise à jour qu'avec <strong>Tout mettre à jour</strong>.",
+     "Une coche verte signale les programmes que vous avez ajoutés à la mise à jour automatique. Si une version plus récente d'un programme existe mais que winget n'a pas d'installateur adapté à votre installation, la ligne en donne la raison et le programme n'est pas indiqué comme à jour."
     ]
    ],
    [
     "Réseau",
     [
      "En haut, ce que vous téléchargez et envoyez en ce moment, avec le graphique des deux dernières minutes. En dessous, pour chaque carte réseau : adresses, routeur, DNS et trafic depuis l'allumage de l'ordinateur. <strong>Programmes connectés</strong> liste les programmes qui ont des connexions ouvertes vers internet, et avec qui.",
-     "<strong>Tester le débit</strong> mesure le délai, le téléchargement et l'envoi avec Speedtest (Ookla). Il ne démarre que si vous dites oui et peut consommer plus de 1 Go : attention aux données mobiles. Tout le reste est lu depuis l'ordinateur, sans aller sur le réseau. <strong>Tester avec Cloudflare</strong> mesure avec speed.cloudflare.com, sans programme en plus, et consomme au maximum 500 Mo."
+     "<strong>Tester le débit</strong> mesure le délai, le téléchargement et l'envoi avec Speedtest (Ookla). Il ne démarre que si vous dites oui et peut consommer plus de 1 Go : attention aux données mobiles. Tout le reste est lu depuis l'ordinateur, sans aller sur le réseau. <strong>Tester avec Cloudflare</strong> mesure avec speed.cloudflare.com, sans programme en plus, et consomme au maximum 500 Mo.",
+     "<strong>Tests précédents</strong> montre les tests de débit déjà faits, avec un graphique. Ils restent sur votre ordinateur, sans adresses ; <strong>Effacer l'historique</strong> les supprime."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "En <strong>Automatique</strong>, elles sont essayées dans cet ordre. Jamais de ports ouverts vers internet, jamais d'UPnP. Le canal est chiffré de bout en bout (Noise) avec les clés échangées par le code QR : même le relais ne peut pas lire ce qui passe. Le PC ne répond qu'à une liste fermée de demandes : pas de terminal, pas de bureau à distance, pas de fichiers hors des dossiers partagés.",
      "Depuis le téléphone : dossiers et fichiers (aussi vers et depuis le PC, avec l'empreinte vérifiée à la fin du transfert), espace, doublons, Corbeille avec annulation, santé des disques (disques USB aussi, avec smartmontools), moniteur, contrôles de fichiers, fichiers temporaires, programmes qui verrouillent un fichier, automatisations (lancer, activer, désactiver), programmes installés (mise à jour et désinstallation seulement de ceux qui se retirent sans fenêtres sur le PC), navigateurs, synchronisations et sauvegardes déjà créées sur le PC. Les fichiers retirés des dossiers partagés vont dans la Corbeille du PC ; le dossier « _da_svuotare » des sauvegardes ne se vide pas depuis le téléphone.",
+     "<strong>Sauvegarde du téléphone</strong>, dans la section À distance : choisissez un dossier du PC, ce qu'il faut sauvegarder (photos et vidéos, documents, musique, contacts, agenda, SMS, journal d'appels, applications installées, autres dossiers) et à quelle fréquence. Le téléphone ne copie que les fichiers nouveaux ou modifiés, avec À distance activé et l'application ouverte ; si le réseau tombe, il reprend là où il en était. Sur le PC, rien n'est supprimé ni écrasé : un fichier modifié est enregistré à côté de l'ancien, et ce que vous supprimez du téléphone reste sur le PC.",
+     "Les données internes des applications et les discussions ne peuvent pas être lues : Android ne le permet pas. Les fichiers du dossier de sauvegarde ne sont pas chiffrés. Vous pouvez aussi partager un lecteur entier, sauf celui de Windows ; depuis un lecteur partagé en entier, le téléphone ne peut rien envoyer à la Corbeille.",
      "L'application demande Android 11 ou plus récent. C'est un APK signé téléchargé sur ce site (page de téléchargement, avec l'empreinte du certificat) ou sur GitHub ; il n'est pas sur le Play Store. Elle a ses propres numéros de version. En ligne de commande sur le PC : <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgets",
     [
      "Petits widgets transparents sur le bureau : réseau, processeur, mémoire, carte graphique et disques, aux couleurs de votre choix.",
-     "Sur le widget : clic droit pour ses réglages ou pour le masquer."
+     "Sur le widget : clic droit pour ses réglages ou pour le masquer.",
+     "Les widgets ne sont visibles que lorsque Master Organizer est en marche, avec sa fenêtre ou en icône : si vous quittez le programme, ils disparaissent, et ils reviennent quand vous le rouvrez. <strong>Verrouiller la position</strong> évite de les déplacer par erreur ; près du bord de l'écran, ils s'accrochent tout seuls.",
+     "Les températures de la carte graphique, des disques et du processeur n'apparaissent que là où le système permet de les lire : sous Windows, celle du processeur manque en général."
     ]
    ],
    [
     "Clics et macros",
     [
      "Clics automatiques à intervalles, et macros de souris et de clavier à enregistrer et répéter. F8 (Mac: Esc) arrête tout, depuis n'importe quelle fenêtre.",
+     "F6 lance les clics automatiques et F7 la macro choisie, même depuis une autre fenêtre, tant que le programme est ouvert. Les macros s'exportent dans un fichier et s'importent sur un autre ordinateur : n'importez que celles auxquelles vous faites confiance.",
      "Windows ne laisse ni cliquer ni écrire dans les fenêtres ouvertes en administrateur si Master Organizer ne l'est pas.",
      "Linux : Wayland ne le permet pas aux programmes : il faut une session X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Apparence</strong> : Verre liquide (celle de départ), Classique, Océan, Coucher de soleil, Forêt, Lavande, Contraste élevé. Contraste élevé utilise du noir et blanc pleins et des bords marqués, pour les personnes qui voient mal. Clair ou sombre se change avec le bouton en bas à droite ; au départ, le thème du système est suivi ;",
       "<strong>Taille</strong> : texte et boutons plus grands ou plus petits, de 80% à 175% ;",
       "<strong>Au démarrage</strong> : <strong>mémorise les dernières valeurs de chaque section</strong> (activé au départ) remet les champs comme ils étaient à la fermeture ; <strong>Oublier les valeurs mémorisées</strong> les efface, en gardant préréglages et profils ;",
+      "<strong>À la fermeture de la fenêtre</strong> : demander à chaque fois, quitter le programme ou rester en icône à côté de l'horloge ;",
       "<strong>Notifications</strong> : <strong>prévenir quand une longue tâche se termine (fenêtre en arrière-plan)</strong>, désactivé au départ ;",
       "<strong>Cloud</strong> : <strong>ne pas lire les fichiers uniquement dans le cloud (OneDrive, iCloud...) : les lire les télécharge</strong>, activé au départ (voir plus bas) ;",
       "<strong>Version</strong> : <strong>avertit quand une nouvelle version sort</strong> et <strong>Rechercher une mise à jour</strong> ;",
@@ -1297,6 +1320,7 @@
     "Signaler un problème",
     [
      "Le bouton <strong>Signaler un problème</strong>, en bas de chaque section, ouvre un formulaire : écrivez ce qui s'est passé, lisez le rapport joint et appuyez sur <strong>Envoyer</strong>. Il n'arrive qu'au développeur du programme. Si vous préférez un signalement public, dans <strong>Informations et licence</strong> se trouve <strong>Copier les informations pour le signalement</strong>, à coller sur GitHub.",
+     "Vous pouvez ajouter une capture d'écran avec <strong>Joindre une capture de la fenêtre</strong> : vous la voyez avant l'envoi et, en faisant glisser la souris dessus, vous noircissez ce que vous ne voulez pas envoyer. Si la case n'est pas cochée, seul le texte est envoyé.",
      "Le texte copié contient :",
      [
       "version de Master Organizer, système et architecture ;",

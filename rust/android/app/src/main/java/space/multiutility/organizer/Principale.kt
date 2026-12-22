@@ -7,7 +7,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.os.storage.StorageManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -88,7 +87,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 
@@ -244,7 +242,7 @@ private fun Pagina(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(titolo, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(leggibile(titolo), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     if (pila != null && pila.schermi.size > 1) {
                         IconButton(onClick = { pila.indietro() }) {
@@ -265,7 +263,7 @@ private fun Messaggio(testo: String?, chiudi: () -> Unit) {
     AlertDialog(
         onDismissRequest = chiudi,
         confirmButton = { TextButton(onClick = chiudi) { Text(stringResource(R.string.ok)) } },
-        text = { Text(testo) },
+        text = { Text(leggibile(testo)) },
     )
 }
 
@@ -291,7 +289,7 @@ private fun Riga(titolo: String, sotto: String? = null, clic: (() -> Unit)? = nu
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(titolo, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(leggibile(titolo), maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (sotto != null) {
                 Text(sotto, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -633,7 +631,7 @@ private fun Attesa(pila: Pila, s: Schermo.Attesa) {
     Pagina(stringResource(titoloDi(s.dopo)), pila) { p ->
         Column(Modifier.padding(p).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val v = info
-            Text(v?.optString("cartella") ?: "")
+            Text(leggibile(v?.optString("cartella") ?: ""))
             if (v == null || v.optString("fase") == "in_corso") {
                 val tot = v?.optLong("totale") ?: 0
                 if (tot > 0) {
@@ -760,7 +758,8 @@ private fun Doppi(pila: Pila, s: Schermo.Doppi) {
         TextButton(onClick = {
             scope.nucleo({ errore = it }) {
                 val r = s.dove.cmd("annulla_ultimo")
-                avviso = annullato + " " + r.optInt("rimessi")
+                val problemi = r.optJSONArray("problemi")?.testi().orEmpty()
+                avviso = (listOf(annullato + " " + r.optInt("rimessi")) + problemi.take(5)).joinToString("\n")
             }
         }) { Text(stringResource(R.string.annulla_ultimo)) }
     }) { p ->
@@ -808,7 +807,7 @@ private fun Doppi(pila: Pila, s: Schermo.Doppi) {
                         file.firstOrNull()?.let { Text(peso(it.optLong("byte")), fontWeight = FontWeight.Medium) }
                         for (f in file) {
                             Text(
-                                (if (f.optBoolean("tieni")) "✓ " else "   ") + f.optString("percorso"),
+                                (if (f.optBoolean("tieni")) "✓ " else "   ") + leggibile(f.optString("percorso")),
                                 style = MaterialTheme.typography.bodySmall,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
@@ -888,7 +887,7 @@ private fun Scegli(pila: Pila, s: Schermo.Scegli) {
             .sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
     }
     val inviato = stringResource(R.string.inviato)
-    Pagina(s.cartella.name.ifEmpty { s.cartella.path }, pila) { p ->
+    Pagina(if (s.cartella == memoria()) stringResource(R.string.questo_telefono) else s.cartella.name, pila) { p ->
         LazyColumn(contentPadding = p) {
             if (s.scopo is Scopo.NuovaCartella) {
                 item {
@@ -1720,11 +1719,20 @@ private fun CacheDelleApp(pila: Pila) {
     LaunchedEffect(PulisciCache.esito) {
         PulisciCache.esito?.let { scelte.removeAll(it.sistemati) }
     }
-    val nonCe = stringResource(R.string.cache_tutte_no)
-    fun apri(i: Intent) {
-        runCatching { ctx.startActivity(i) }.onFailure { errore = it.message ?: it.toString() }
+    // acceso il servizio dalle Impostazioni si riprende da dove si era: la domanda, poi la pulizia
+    LaunchedEffect(PulisciCache.pronto) {
+        if (PulisciCache.pronto) {
+            PulisciCache.pronto = false
+            spiega = false
+            domanda = scelte.isNotEmpty()
+        }
     }
-    val tutte = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { giro++ }
+    val niente = stringResource(R.string.cache_niente)
+    // in un compito a parte: aperte dentro il nostro, le Impostazioni resterebbero sopra l'app e
+    // riaprendola si ritroverebbero loro
+    fun apri(i: Intent) {
+        runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) }.onFailure { errore = it.message ?: it.toString() }
+    }
     val trovate = (app ?: emptyList())
         .filter { sistema || !it.sistema }
         .filter { cerca.isBlank() || it.nome.contains(cerca, ignoreCase = true) || it.pacchetto.contains(cerca, ignoreCase = true) }
@@ -1734,11 +1742,16 @@ private fun CacheDelleApp(pila: Pila) {
         LazyColumn(contentPadding = p) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        try {
-                            tutte.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE))
-                        } catch (_: Exception) {
-                            errore = nonCe
+                    // non la finestra di Android (ACTION_CLEAR_APP_CACHE): toglie solo la cache sulla memoria
+                    // condivisa, pochi MB, e su qualche telefono si chiude da sola senza dire niente
+                    Button(enabled = app != null && PulisciCache.avanti == null, onClick = {
+                        val piene = trovate.filter { it.cache == null || it.cache > CacheApp.NIENTE }.map { it.pacchetto }
+                        if (piene.isEmpty()) {
+                            errore = niente
+                        } else {
+                            scelte.clear()
+                            scelte.addAll(piene)
+                            if (PulisciCache.acceso) domanda = true else spiega = true
                         }
                     }) { Text(stringResource(R.string.cache_tutte)) }
                     Text(stringResource(R.string.cache_tutte_spiega), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1828,7 +1841,7 @@ private fun CacheDelleApp(pila: Pila) {
     if (spiega) {
         AlertDialog(
             onDismissRequest = { spiega = false },
-            confirmButton = { TextButton(onClick = { spiega = false; apri(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) { Text(stringResource(R.string.cache_accendi)) } },
+            confirmButton = { TextButton(onClick = { spiega = false; PulisciCache.aspetta(); apri(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) { Text(stringResource(R.string.cache_accendi)) } },
             dismissButton = { TextButton(onClick = { spiega = false }) { Text(stringResource(R.string.annulla)) } },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -1845,6 +1858,8 @@ private fun CacheDelleApp(pila: Pila) {
         val righe = listOfNotNull(
             if (e.fermato) stringResource(R.string.cache_fermata) else null,
             stringResource(R.string.cache_esito, e.svuotate.size, e.vuote.size, e.nonRiuscite.size),
+            e.liberati?.let { stringResource(R.string.cache_liberati, peso(it)) },
+            if (e.rimaste.isNotEmpty()) stringResource(R.string.cache_rimaste, e.rimaste.take(20).joinToString(", ")) else null,
             if (e.nonRiuscite.isNotEmpty()) stringResource(R.string.cache_a_mano, e.nonRiuscite.take(20).joinToString(", ")) else null,
             if (e.senzaTasto) stringResource(R.string.cache_senza_tasto) else null,
             if (e.davanti != null && (e.fermato || e.nonRiuscite.isNotEmpty())) stringResource(R.string.cache_davanti, e.davanti) else null,

@@ -133,7 +133,7 @@
    ],
    [
     "La distanță și aplicația Android",
-    "Telefonul controlează Master Organizer de pe PC: fișiere, spațiu, duplicate, discuri, automatizări, backupuri. Canal criptat, asociere cu un cod QR, niciun port deschis spre internet."
+    "Telefonul controlează Master Organizer de pe PC: fișiere, spațiu, duplicate, discuri, automatizări, backupuri. Canal criptat, asociere cu un cod QR, niciun port deschis spre internet. Fotografiile, documentele și contactele telefonului, copiate pe PC."
    ],
    [
     "Starea discurilor",
@@ -357,6 +357,18 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.26.0": [
+   "Copia telefonului: cu aplicația Android, telefonul copiază într-un dosar de pe PC fotografii, videoclipuri, documente, muzică, contacte, agendă, SMS-uri, apeluri și aplicații instalate. Doar fișierele noi; dacă rețeaua cade, reia, iar pe PC nu se șterge și nu se suprascrie nimic.",
+   "La distanță: se poate partaja și o unitate întreagă, în afară de cea cu Windows, iar lângă fiecare telefon asociat apare modelul.",
+   "Corectat: pe Windows, fișierele șterse cu ajutorul telefonului nu ajungeau în Coșul de reciclare al PC-ului, iar în aplicație „Anulează ultima acțiune” nu punea la loc fișierele telefonului.",
+   "Închiderea ferestrei: alege dacă închizi programul sau îl lași pornit ca pictogramă lângă ceas.",
+   "Widgeturi: temperaturi acolo unde sistemul permite citirea lor, discuri cu litera lor, poziție care se poate bloca și fixare la margini. Se văd doar cât timp programul este pornit. După această actualizare redeschide-le manual o dată: apoi revin singure.",
+   "Clicuri și macrocomenzi: F6 și F7 pentru pornire și din altă fereastră, macrocomenzi de exportat și importat.",
+   "Rețea: istoricul testelor de viteză, cu un grafic.",
+   "Raportează o problemă: poți atașa o captură de ecran, după ce o vezi și acoperi ce nu vrei să trimiți.",
+   "Programe instalate: bifă verde pentru cele din actualizarea automată; o actualizare pe care winget nu o poate face nu mai apare ca „Gata”.",
+   "Aplicația Android 0.2.9: „Golește memoria cache a tuturor aplicațiilor” le curăță acum cu adevărat una câte una (înainte elimina doar câțiva MB), revine automat în aplicație după permisiune și la final spune cât spațiu s-a eliberat."
+  ],
   "0.25.0": [
    "Widgeturi: Widgeturi mici și transparente pe desktop: rețea, procesor, memorie, placă video și discuri, în culorile dorite.",
    "Clicuri și macrocomenzi: Clicuri automate la intervale și macrocomenzi de mouse și tastatură de înregistrat și repetat. F8 (Mac: Esc) oprește totul, din orice fereastră.",
@@ -593,9 +605,11 @@
      [
       "notificarea unei versiuni noi: la fiecare pornire programul citește un fișier mic de pe acest site (<code>versione.json</code>) ca să afle dacă a apărut o versiune mai nouă. Nu trimite date și nici identificatori: site-ul primește doar adresa IP și numărul versiunii programului, ca la orice vizită, în condițiile scrise mai sus. Poate fi oprită din Setările programului; descarcă și instalează versiunea nouă doar dacă răspunzi „Da”, de pe același site, și doar dacă semnătura digitală se potrivește;",
       "„Raportează o problemă”, doar când apeși Trimite: textul din fața ta (ce scrii, contactul dacă îl lași, sistemul, componentele computerului și jurnalul sesiunii, fără căi și nume de utilizator) ajunge la serverul acestui site, este citit doar de titular pentru a corecta programul și se șterge după 180 de zile. Adresa IP rămâne în memorie câteva minute doar pentru a opri trimiterile în rafală și nu este salvată. Căile și numele fișierelor sunt incluse doar dacă bifezi caseta;",
+      "captura de ecran atașată la „Raportează o problemă”, doar dacă bifezi caseta: este imaginea ferestrei Master Organizer și poate arăta căi, nume de fișiere și numele tău de utilizator. O vezi înainte de trimitere și poți acoperi părți din ea. Ajunge la același server, este văzută doar de titular și se șterge după 180 de zile;",
       "secțiunea Aplicații: winget (Microsoft) sau apt/dnf/zypper/pacman descarcă aplicațiile alese de tine și caută actualizări, atunci când ceri;",
       "grupul Export, doar dacă conectezi un cont: programul comunică direct cu serviciul pe care îl alegi (Spotify, Tidal, YouTube, Trakt, Plex, Deezer, YouTube Music sau serverul tău Jellyfin ori Emby) pentru a-ți citi datele și a le salva în CSV pe computerul tău; cu „Importă” de la Spotify, și pentru a le scrie în contul pe care îl indici. Tokenurile de acces și cookie-urile rămân criptate pe computerul tău, parolele nu se salvează, iar operatorul nu primește nimic. Fiecare serviciu prelucrează cererea conform propriei politici de confidențialitate. „Alte servicii” folosește căi neoficiale, care pot încălca condițiile serviciului: programul îți spune asta înainte de conectare;",
       "La distanță și aplicația Android, doar dacă le pornești: telefonul controlează programul pe un canal criptat (Noise) asociat cu un cod QR valabil o singură dată; datele merg de pe PC pe telefon și rămân acolo, la operator nu ajunge nimic. Conexiunea trece prin rețeaua ta de acasă, prin Tailscale (Tailscale Inc., care prelucrează adresele IP ale dispozitivelor conform propriei politici de confidențialitate) sau printr-un releu găzduit chiar de tine, care vede doar adrese IP, ore și cantitatea de trafic. Aplicația Android nu are cont, reclame sau telemetrie; folosește camera doar pentru a citi codul QR și accesul la fișiere doar pentru funcțiile de pe telefon. Orice telefon asociat poate fi revocat de pe PC;",
+      "Copia telefonului, doar dacă o pornești pe PC și dai permisiunile pe telefon: fotografiile, documentele, contactele, agenda, SMS-urile și jurnalul de apeluri merg de pe telefon într-un dosar de pe PC-ul tău, prin același canal criptat ca La distanță. În acel dosar fișierele nu sunt criptate: protejarea lui îți revine ție. Operatorul nu primește nimic. Permisiunile pentru contacte, agendă, SMS-uri și apeluri sunt folosite doar pentru copie, iar cea de accesibilitate doar pentru „Golește memoria cache”;",
       "secțiunea Rețea, test de viteză, când îl pornești: schimbă date de test cu speed.cloudflare.com (Cloudflare, Inc.), care primește adresa ta IP; cu „Testează viteza” schimbul se face cu serverele Speedtest de la Ookla (Ookla, LLC), care primește adresa ta IP și datele testului;",
       "secțiunea PDF-uri căutabile, prima dată când folosești o limbă: fișierul limbii se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP. Documentele se citesc pe computerul tău și nu sunt trimise nicăieri;",
       "secțiunea Bibliotecă muzicală, dacă lași bifa «caută anul și coperta în rețea»: artistul și albumul, împreună cu adresa ta IP, ajung la MusicBrainz și Cover Art Archive (Internet Archive);",
@@ -692,7 +706,8 @@
      "Lucrul urmează mereu același tipar: întâi previzualizarea, apoi execuția. Butonul de previzualizare (<strong>Previzualizare</strong>, <strong>Pornește căutarea</strong> după secțiune) arată într-un tabel ce s-ar întâmpla cu fiecare fișier, fără să atingă nimic. Se execută doar ce rămâne bifat. Rândurile cu o problemă (nume deja ocupat, fișier care nu se poate citi) rămân blocate, iar coloana de note spune de ce. Înainte să acționeze, programul cere confirmare.",
      "Lucrările rulează în fundal: fereastra rămâne utilizabilă, iar bara de jos arată progresul. <strong>Oprește</strong> întrerupe lucrarea în curs. Ce s-a făcut deja rămâne făcut și intră în Jurnal; restul nu este atins.",
      "Dacă o lucrare durează cel puțin 20 de secunde și între timp fereastra nu este în prim-plan, programul poate trimite o notificare de sistem când termină. Notificarea se activează din Setări (implicit este oprită).",
-     "Sus în dreapta, în fiecare secțiune cu câmpuri, este <strong>Presetări</strong>: <strong>Salvează...</strong> ține minte valorile secțiunii sub un nume, alegerea unui nume din meniu le pune înapoi, <strong>Scoate</strong> îl șterge pe cel ales."
+     "Sus în dreapta, în fiecare secțiune cu câmpuri, este <strong>Presetări</strong>: <strong>Salvează...</strong> ține minte valorile secțiunii sub un nume, alegerea unui nume din meniu le pune înapoi, <strong>Scoate</strong> îl șterge pe cel ales.",
+     "Când închizi fereastra, programul întreabă dacă să se închidă sau să rămână pornit ca pictogramă lângă ceas. Alegerea permanentă se face în Setări, <strong>La închiderea ferestrei</strong>. Acolo unde pictograma nu se poate pune (pe Linux depinde de mediul desktop), fereastra rămâne deschisă."
     ]
    ],
    [
@@ -1089,14 +1104,16 @@
      "Arată programele instalate pe calculator cu versiunea actuală și cea disponibilă: cu winget pe Windows, apt, dnf, zypper sau pacman pe Linux (cu apt doar pachetele instalate manual), Homebrew pe Mac. Apasă <strong>Pornește căutarea</strong> pentru a citi lista. Roșu: actualizare importantă (securitate sau versiune majoră nouă). Portocaliu: neactualizat de peste 6 luni.",
      "<strong>Caută</strong> filtrează după nume sau id, <strong>Doar cu actualizări</strong> le ascunde pe celelalte. <strong>Actualizează cele bifate</strong> le actualizează pe cele alese; <strong>Actualizează tot</strong> actualizează tot ce are o versiune nouă. Cu winget și Homebrew actualizarea se face fără fereastră separată, cu o bară de progres pe fiecare rând. «Oprește» anulează imediat descărcarea; o instalare începută se termină, iar celelalte sunt sărite. La final lista este citită din nou.",
      "<strong>Dezinstalează cele bifate</strong> elimină de pe calculator programele bifate, chiar și cele fără actualizări, după o întrebare cu lista lor. Pe Windows dezinstalarea se deschide în fereastra separată și unele programe pun propriile întrebări. Pe Linux cu apt se face mai întâi o încercare în gol, iar întrebarea spune și ce alte pachete ar fi eliminate pentru că au nevoie de cele bifate; pacman și Homebrew refuză singure dacă un alt program are nevoie de ele.",
-     "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>."
+     "Un rând cu o versiune nouă dar cu un id nesigur (winget îl scurtează uneori) nu poate fi bifat: este actualizat doar cu <strong>Actualizează tot</strong>.",
+     "O bifă verde marchează programele pe care le-ai pus în actualizarea automată. Dacă există o versiune mai nouă a unui program, dar winget nu are un program de instalare potrivit pentru instalarea ta, rândul spune motivul, iar programul nu apare ca actualizat."
     ]
    ],
    [
     "Rețea",
     [
      "Sus, cât descarci și încarci în acest moment, cu graficul ultimelor două minute. Dedesubt, pentru fiecare placă de rețea: adrese, router, DNS și traficul de când este pornit computerul. <strong>Programe conectate</strong> listează ce programe au conexiuni deschise spre internet și cu cine.",
-     "<strong>Testează viteza</strong> măsoară latența, descărcarea și încărcarea cu Speedtest (Ookla). Pornește doar dacă spui da și poate consuma peste 1 GB: atenție la datele mobile. Tot restul se citește de pe computer, fără a merge pe internet. <strong>Testează cu Cloudflare</strong> măsoară cu speed.cloudflare.com, fără programe suplimentare, și consumă cel mult 500 MB."
+     "<strong>Testează viteza</strong> măsoară latența, descărcarea și încărcarea cu Speedtest (Ookla). Pornește doar dacă spui da și poate consuma peste 1 GB: atenție la datele mobile. Tot restul se citește de pe computer, fără a merge pe internet. <strong>Testează cu Cloudflare</strong> măsoară cu speed.cloudflare.com, fără programe suplimentare, și consumă cel mult 500 MB.",
+     "<strong>Teste anterioare</strong> arată testele de viteză deja făcute, cu un grafic. Rămân pe computerul tău, fără adrese; <strong>Șterge istoricul</strong> le șterge."
     ]
    ],
    [
@@ -1111,6 +1128,8 @@
      ],
      "În modul <strong>Automat</strong> sunt încercate în această ordine. Niciodată porturi deschise spre internet, niciodată UPnP. Canalul este criptat de la un capăt la altul (Noise), cu cheile schimbate prin codul QR: nici măcar releul nu poate citi ce trece. PC-ul răspunde doar la o listă închisă de cereri: niciun terminal, niciun desktop la distanță, niciun fișier din afara dosarelor partajate.",
      "De pe telefon: dosare și fișiere (și spre și dinspre PC, cu suma de control verificată la sfârșitul transferului), spațiu, duplicate, Coș de reciclare cu anulare, sănătatea discurilor (și a discurilor USB, cu smartmontools), monitor, verificări de fișiere, fișiere temporare, programe care blochează un fișier, automatizări (rulare, pornire, oprire), programe instalate (actualizare și dezinstalare doar pentru cele care se elimină fără ferestre pe PC), browsere, sincronizări și backupuri deja create pe PC. Fișierele eliminate din dosarele partajate ajung în Coșul de reciclare al PC-ului; dosarul „_da_svuotare” al backupurilor nu se golește de pe telefon.",
+     "<strong>Copia telefonului</strong>, în secțiunea La distanță: alege un dosar de pe PC, ce să se salveze (fotografii și videoclipuri, documente, muzică, contacte, agendă, SMS-uri, jurnal de apeluri, aplicații instalate, alte dosare) și cât de des. Telefonul copiază doar fișierele noi sau modificate, cu La distanță pornit și aplicația deschisă; dacă rețeaua cade, reia de unde a rămas. Pe PC nu se șterge și nu se suprascrie nimic: un fișier modificat se salvează lângă cel vechi, iar ce ștergi de pe telefon rămâne pe PC.",
+     "Datele interne ale aplicațiilor și conversațiile nu pot fi citite: Android nu permite acest lucru. Fișierele din dosarul copiei nu sunt criptate. Poți partaja și o unitate întreagă, în afară de cea cu Windows; de pe o unitate partajată în întregime telefonul nu poate trimite nimic în Coșul de reciclare.",
      "Aplicația are nevoie de Android 11 sau mai nou. Este un APK semnat, descărcat de pe acest site (pagina de descărcare, cu amprenta certificatului) sau de pe GitHub; nu este în Play Store. Are propriile numere de versiune. Din linia de comandă a PC-ului: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
     ]
    ],
@@ -1134,13 +1153,16 @@
     "Widgeturi",
     [
      "Widgeturi mici și transparente pe desktop: rețea, procesor, memorie, placă video și discuri, în culorile dorite.",
-     "Pe widget: clic dreapta pentru setări sau pentru a-l ascunde."
+     "Pe widget: clic dreapta pentru setări sau pentru a-l ascunde.",
+     "Widgeturile se văd doar cât timp Master Organizer este pornit, cu fereastra sau ca pictogramă: dacă închizi programul, dispar, iar când îl redeschizi, revin. <strong>Blochează poziția</strong> te împiedică să le muți din greșeală; lângă marginea ecranului se fixează singure.",
+     "Temperaturile plăcii video, ale discurilor și ale procesorului apar doar acolo unde sistemul permite citirea lor: pe Windows, cea a procesorului lipsește de obicei."
     ]
    ],
    [
     "Clicuri și macrocomenzi",
     [
      "Clicuri automate la intervale și macrocomenzi de mouse și tastatură de înregistrat și repetat. F8 (Mac: Esc) oprește totul, din orice fereastră.",
+     "F6 pornește clicurile automate, iar F7 macrocomanda aleasă, și din altă fereastră, cât timp programul este deschis. Macrocomenzile se exportă într-un fișier și se importă pe alt computer: importă doar pe cele în care ai încredere.",
      "Windows nu lasă să se dea clic sau să se scrie în ferestrele deschise ca administrator dacă Master Organizer nu este și el.",
      "Linux: Wayland nu permite acest lucru programelor: este nevoie de o sesiune X11 (Xorg)."
     ]
@@ -1213,6 +1235,7 @@
       "<strong>Aspect</strong>: Sticlă lichidă (implicit), Clasic, Ocean, Apus, Pădure, Lavandă, Contrast ridicat. Contrastul ridicat folosește negru și alb plin și margini puternice, pentru persoanele cu vedere slabă. Modul deschis sau închis se schimbă cu butonul din dreapta jos; la început se urmează tema sistemului;",
       "<strong>Dimensiune</strong>: text și butoane mai mari sau mai mici, de la 80% la 175%;",
       "<strong>La pornire</strong>: <strong>ține minte ultimele valori ale fiecărei secțiuni</strong> (activată implicit) pune câmpurile înapoi cum erau la închidere; <strong>Uită valorile reținute</strong> le șterge, păstrând presetările și profilurile;",
+      "<strong>La închiderea ferestrei</strong>: întreabă de fiecare dată, închide programul sau rămâne ca pictogramă lângă ceas;",
       "<strong>Notificări</strong>: <strong>notifică la terminarea unei lucrări lungi (cu fereastra în fundal)</strong>, oprită implicit;",
       "<strong>Cloud</strong>: <strong>nu citi fișierele doar în cloud (OneDrive, iCloud...): citirea le descarcă</strong>, activată implicit (vezi mai jos);",
       "<strong>Versiune</strong>: <strong>avertizează când iese o versiune nouă</strong> și <strong>Caută actualizare</strong>;",
@@ -1297,6 +1320,7 @@
     "Raportează o problemă",
     [
      "Butonul <strong>Raportează o problemă</strong>, jos în fiecare secțiune, deschide un formular: scrie ce s-a întâmplat, citește raportul atașat și apasă <strong>Trimite</strong>. Ajunge doar la cine dezvoltă programul. Dacă preferi un raport public, în <strong>Informații și licență</strong> există <strong>Copiază informațiile pentru raportare</strong>, de lipit pe GitHub.",
+     "Poți adăuga o captură de ecran cu <strong>Atașează o captură a ferestrei</strong>: o vezi înainte de trimitere și, trăgând peste ea, acoperi cu negru ce nu vrei să trimiți. Fără bifă se trimite doar textul.",
      "Textul copiat conține:",
      [
       "versiunea Master Organizer, sistemul și arhitectura;",

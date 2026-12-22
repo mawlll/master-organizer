@@ -14,7 +14,7 @@ use crate::base::{Errore, Esito};
 use crate::lingua::{t, tf};
 use crate::spazio::disco::{dentro_sistema, intoccabile, unita};
 
-use crate::sicuro::{self, annulla_registro, elenco_registri, giro_cestino};
+use crate::sicuro::{self, PostoCestino, annulla_registro, elenco_registri, giro_cestino};
 use crate::spazio::disco::{Albero, Tipo};
 
 use super::canale::{Flusso, JSON, MASSIMO_PEZZO};
@@ -1087,6 +1087,9 @@ fn cestina(percorsi: &[String]) -> Risposta {
     let radici: Vec<PathBuf> = radici().iter().filter_map(|r| fs::canonicalize(r).ok()).collect();
     let mut errori = Vec::new();
     let mut fatti = 0u32;
+    // sul PC non c'e' nessuno a rispondere: quello che non sta nel Cestino non si tocca, o Windows
+    // butterebbe via in silenzio i file piu' vecchi (anche quelli appena mandati)
+    let mut posti: std::collections::HashMap<std::ffi::OsString, PostoCestino> = std::collections::HashMap::new();
     giro_cestino(&descrizione_giro(), || {
         for testo in percorsi {
             let p = Path::new(testo);
@@ -1104,8 +1107,29 @@ fn cestina(percorsi: &[String]) -> Risposta {
                 errori.push(tf("in un disco intero condiviso dal telefono non si cestina: {0}", &[testo]));
                 continue;
             }
+            let corto = senza_verbatim(&reale);
+            if sicuro::troppo_lungo_per_il_cestino(&corto) {
+                errori.push(format!("{testo}: {}", t("percorso troppo lungo per il Cestino: non lo tocco")));
+                continue;
+            }
+            let disco = corto.components().next().map(|c| c.as_os_str().to_os_string()).unwrap_or_default();
+            let posto = posti.entry(disco).or_insert_with(|| sicuro::posto_cestino(&corto));
+            // senza limite (Linux, Mac) pesare le cartelle non serve
+            let peso = match posto {
+                PostoCestino::Libero(u64::MAX) => 0,
+                _ => sicuro::peso(&reale).unwrap_or(u64::MAX),
+            };
+            if let Err(no) = posto.basta(peso) {
+                errori.push(format!("{testo}: {no}"));
+                continue;
+            }
             match sicuro::cestino(&reale, true) {
-                Ok(()) => fatti += 1,
+                Ok(()) => {
+                    fatti += 1;
+                    if let PostoCestino::Libero(l) = posto {
+                        *l = l.saturating_sub(peso);
+                    }
+                }
                 Err(e) => errori.push(format!("{testo}: {e}")),
             }
         }

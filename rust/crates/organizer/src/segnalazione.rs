@@ -6,6 +6,8 @@
 //! esterni trovati ed errori di questa sessione; mai percorsi personali (la cartella di casa e il
 //! nome utente diventano `~` e `<utente>`).
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 use egui::{RichText, TextEdit};
@@ -79,6 +81,8 @@ pub struct Modulo {
     prepara: Option<Receiver<[String; 2]>>,
     invio: Option<Receiver<Result<String, String>>>,
     pub esito: Option<Result<String, String>>,
+    /// il testo e' arrivato ma la schermata no
+    foto_persa: Arc<AtomicBool>,
     /// allegare la schermata della finestra; parte spento
     pub allega: bool,
     pub foto: Option<Schermata>,
@@ -119,7 +123,7 @@ impl Modulo {
             ctx.request_repaint();
         });
         let vuoti = || [String::new(), String::new()];
-        Modulo { descrizione: String::new(), contatto: String::new(), rapporti: vuoti(), pronti: vuoti(), percorsi: false, prepara: Some(ricevi), invio: None, esito: None, allega: false, foto: None, cattura: None, attesa: 0 }
+        Modulo { descrizione: String::new(), contatto: String::new(), rapporti: vuoti(), pronti: vuoti(), percorsi: false, prepara: Some(ricevi), invio: None, esito: None, allega: false, foto_persa: Arc::default(), foto: None, cattura: None, attesa: 0 }
     }
 
     /// Tutto quello che parte.
@@ -174,6 +178,9 @@ impl Modulo {
             ui.add_space(6.0);
             if let Some(Ok(numero)) = &self.esito {
                 ui.label(RichText::new(tf("Segnalazione inviata, grazie. Il suo numero: {0}", &[numero])).color(p.testo));
+                if self.foto_persa.load(Ordering::SeqCst) {
+                    ui.label(RichText::new(t("La schermata non è partita: è arrivato solo il testo.")).color(p.avviso()));
+                }
                 ui.add_space(10.0);
                 chiudi = ui.add(Pulsante::new("OK", p).stile(Stile::Accento)).clicked();
                 return;
@@ -269,11 +276,13 @@ impl Modulo {
         let foto = self.foto.as_ref().filter(|_| self.allega).and_then(Schermata::png);
         self.esito = None;
         self.invio = Some(ricevi);
+        let persa = Arc::clone(&self.foto_persa);
+        persa.store(self.allega && foto.is_none(), Ordering::SeqCst);
         std::thread::spawn(move || {
             let esito = segnala::invia(&testo).inspect(|numero| {
                 // il testo e' arrivato: se la schermata non passa, la segnalazione resta valida
                 if let Some(png) = foto {
-                    let _ = segnala::invia_foto(numero, png);
+                    persa.store(segnala::invia_foto(numero, png).is_err(), Ordering::SeqCst);
                 }
             });
             let _ = manda.send(esito);

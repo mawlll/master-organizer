@@ -352,6 +352,8 @@ impl App {
                 }
                 if self.vassoio.is_some() {
                     self.nascondi_finestra(ctx);
+                } else {
+                    self.finestra.attenzione("Master Organizer", t("Qui l'icona accanto all'orologio non si può mettere: la finestra resta aperta. Su GNOME serve l'estensione AppIndicator."));
                 }
             }
             Some(_) => {

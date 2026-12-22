@@ -22,6 +22,7 @@ MINUTI_FOTO = 10
 QUANTE = 5000
 AL_GIORNO = 500  # un giorno di spazzatura non deve occupare tutto
 BYTE = 200 * 1024 * 1024
+BYTE_FOTO = 400 * 1024 * 1024  # a parte: le schermate non tolgono il posto ai testi
 GIORNI = 180
 LETTERE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # senza quelle che si confondono dettandole
 BLOCCO = threading.Lock()
@@ -39,17 +40,18 @@ def pulito(testo):
     return "".join(c for c in testo if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Co"))
 
 
-def pota():
-    """Toglie quelle piu' vecchie di GIORNI e i resti di una scrittura interrotta; vero se c'e' posto."""
+def pota(foto=False):
+    """Toglie quelle piu' vecchie di GIORNI e i resti di una scrittura interrotta; vero se c'e' posto
+    per un altro testo (o per un'altra schermata)."""
     ora, quante, oggi, byte = time.time(), 0, 0, 0
     for f in CARTELLA.iterdir():
         s = f.stat()
         eta = ora - s.st_mtime
         if eta > GIORNI * 86400 or (f.name.startswith(".") and eta > 3600):
             f.unlink(missing_ok=True)
-        else:
+        elif (f.suffix == ".png") == foto:
             quante, oggi, byte = quante + 1, oggi + (eta < 86400), byte + s.st_size
-    return quante < QUANTE and oggi < AL_GIORNO and byte < BYTE
+    return quante < QUANTE and oggi < AL_GIORNO and byte < (BYTE_FOTO if foto else BYTE)
 
 
 def ogni_giorno():
@@ -88,7 +90,10 @@ def salva_foto(numero, png):
         return False
     with BLOCCO:
         testi = list(CARTELLA.glob(f"*_{numero}.txt"))
-        if not testi or time.time() - testi[0].stat().st_mtime > MINUTI_FOTO * 60 or not pota():
+        if not testi or time.time() - testi[0].stat().st_mtime > MINUTI_FOTO * 60:
+            return False
+        if not pota(foto=True):
+            print("ERRORE: schermata rifiutata, non c'e' piu' posto", flush=True)
             return False
         foto = testi[0].with_suffix(".png")
         if foto.exists():

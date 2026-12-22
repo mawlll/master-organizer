@@ -276,6 +276,12 @@ pub(super) fn ricevi_in(
     let Some(_occupato) = occupa(&parziale) else {
         return rispondi(f, &Risposta::errore("occupato", "questo file sta già arrivando"));
     };
+    // arrivato tutto, ma il canale e' caduto prima della risposta: rimandarlo ne farebbe un doppione
+    if let Some(m) = modificato
+        && super::telefono::presente(c, &[nome.to_string()], byte, m)
+    {
+        return rispondi(f, &Risposta::Ricevuto { percorso: c.join(nome).to_string_lossy().into_owned() });
+    }
     // un parziale vecchio piu' lungo del file annunciato non e' di questo file: si riparte
     let gia = fs::metadata(&parziale).map(|m| m.len()).unwrap_or(0);
     let da_byte = if gia <= byte { gia } else { 0 };
@@ -291,6 +297,15 @@ pub(super) fn ricevi_in(
         Ok(x) => x,
         Err(e) => return rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string())),
     };
+    // un disco FAT32 non tiene file da 4 GB: si dice subito, senza far cadere il canale a meta'.
+    // Solo su Windows: altrove allungare un file puo' voler dire scrivere giga di zeri
+    if cfg!(windows)
+        && byte > u64::from(u32::MAX)
+        && let Err(e) = out.set_len(byte)
+    {
+        let _ = out.set_len(da_byte);
+        return rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string()));
+    }
     out.set_len(da_byte)?;
     out.seek(SeekFrom::Start(da_byte))?;
     rispondi(f, &Risposta::Pronto { da_byte })?;

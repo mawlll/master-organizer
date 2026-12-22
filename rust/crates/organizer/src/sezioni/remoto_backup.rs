@@ -53,6 +53,19 @@ impl Remoto {
         };
     }
 
+    /// Quali backup stanno dentro una cartella condivisa. Tocca i dischi (uno di rete spento puo'
+    /// bloccare): solo quando cambia qualcosa, mai a ogni giro.
+    pub(super) fn vedi_condivisi(&mut self) {
+        let vero_percorso = |p: &std::path::Path| std::fs::canonicalize(p).ok();
+        let radici: Vec<_> = self.radici.iter().filter_map(|r| vero_percorso(r)).collect();
+        self.backup_visti = self
+            .piani
+            .iter()
+            .filter(|(_, x)| x.cartella.as_deref().and_then(vero_percorso).is_some_and(|c| radici.iter().any(|r| c.starts_with(r))))
+            .map(|(k, _)| k.clone())
+            .collect();
+    }
+
     pub(super) fn disegna_backup(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         let telefoni: Vec<Dispositivo> = self.dispositivi.iter().filter(|d| !d.revocato).cloned().collect();
@@ -91,6 +104,9 @@ impl Remoto {
                 None => ui.label(RichText::new(t("Nessuna cartella: il backup è spento.")).color(p.muto)),
             };
         });
+        if self.backup_visti.contains(&d.chiave) {
+            ui.label(RichText::new(t("Questa cartella sta dentro una condivisa: anche gli altri telefoni abbinati possono vedere il backup.")).color(p.avviso()));
+        }
         ui.horizontal_wrapped(|ui| {
             for c in CATEGORIE {
                 let mut accesa = piano.categorie.iter().any(|x| x == c);
@@ -136,6 +152,7 @@ impl Remoto {
                 f.mostra_errore(&t(TITOLO), e);
             }
             self.leggi_piani();
+            self.vedi_condivisi();
         }
     }
 }

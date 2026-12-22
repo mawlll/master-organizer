@@ -303,6 +303,12 @@ impl Impostazioni {
                     ui.add_space(largo + ui.spacing().item_spacing.x);
                     nota(ui, t("Su Linux vale dal prossimo avvio; su GNOME serve l'estensione AppIndicator."));
                 });
+                if self.chiusura == "chiedi" && !crate::vassoio::nascondibile() {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.add_space(largo + ui.spacing().item_spacing.x);
+                        nota(ui, t("Con Wayland la finestra non si può nascondere: con «chiedi ogni volta» la X chiude il programma."));
+                    });
+                }
             }
         }
         ui.horizontal_wrapped(|ui| {

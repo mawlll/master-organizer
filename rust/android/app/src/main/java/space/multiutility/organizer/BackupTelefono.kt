@@ -334,6 +334,8 @@ fun PaginaBackupTelefono(pc: SuPc, indietro: () -> Unit) {
     val ctx = LocalContext.current
     var piano by remember { mutableStateOf<JSONObject?>(null) }
     var errore by remember { mutableStateOf<String?>(null) }
+    // a parte: sparisce da solo quando il PC torna a rispondere
+    var errorePc by remember { mutableStateOf<String?>(null) }
     var fatti by remember { mutableIntStateOf(0) }
     var totale by remember { mutableIntStateOf(0) }
     var giro by remember { mutableIntStateOf(0) }
@@ -354,8 +356,9 @@ fun PaginaBackupTelefono(pc: SuPc, indietro: () -> Unit) {
                     } else {
                         piano = BackupTelefono.piano(pc)
                     }
+                    errorePc = null
                 } catch (e: Exception) {
-                    errore = e.message
+                    errorePc = e.message
                 }
             }
             delay(2_000)
@@ -407,7 +410,7 @@ fun PaginaBackupTelefono(pc: SuPc, indietro: () -> Unit) {
                 Text(stringResource(R.string.copia_esito, it.optInt("fatti"), peso(it.optLong("byte")), it.optInt("errori")))
                 if (it.optBoolean("fermato")) Text(stringResource(R.string.copia_fermato))
             }
-            (BackupTelefono.errore ?: errore)?.let { Text(it) }
+            (BackupTelefono.errore ?: errorePc ?: errore)?.let { Text(it) }
         }
     }
     if (scegli) SceltaCartelle { scegli = false }

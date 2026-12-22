@@ -158,7 +158,8 @@ impl Targhetta {
             ram: si("ram", d.ram),
             gpu: si("gpu", d.gpu),
             dischi: si("dischi", d.dischi),
-            temperature: si("temperature", d.temperature),
+            // un widget salvato prima che ci fossero le temperature resta com'era
+            temperature: si("temperature", d.temperature && v.get("id").is_none()),
             reti: testi("reti"),
             volumi: testi("volumi"),
             byte: si("byte", d.byte),
@@ -419,6 +420,13 @@ mod prove {
         t.volumi = vec!["D:".into()];
         assert_eq!(nomi(&t), ["Ethernet", "Wi-Fi", "CPU", "RAM", "D:", "HDD"]);
         assert_eq!((t.voci_di_rete(2), t.voci_di_rete(0)), (2, 1));
+    }
+
+    #[test]
+    fn un_widget_salvato_prima_delle_temperature_resta_com_era() {
+        assert!(!Targhetta::da_json(&json!({"id": 2, "rete": true})).temperature);
+        assert!(Targhetta::da_json(&json!({"id": 2, "temperature": true})).temperature);
+        assert!(Targhetta::da_json(&Value::Null).temperature, "uno nuovo le ha");
     }
 
     #[test]

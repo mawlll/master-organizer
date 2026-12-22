@@ -104,6 +104,7 @@ impl Clic {
         let dove = |si: &dyn Fn(&Macro) -> bool| self.archivio.macro_.iter().position(si);
         self.scelta = guardata
             .and_then(|m| dove(&|x| *x == m).or_else(|| dove(&|x| x.passi == m.passi)).or_else(|| dove(&|x| x.nome == m.nome)))
+            .or_else(|| dove(&|x| x.nome == self.archivio.scelta))
             .unwrap_or(0);
     }
 
@@ -112,6 +113,7 @@ impl Clic {
         if self.guasto.is_some() {
             return;
         }
+        self.archivio.scelta = self.archivio.macro_.get(self.scelta).map(|m| m.nome.clone()).unwrap_or_default();
         match self.archivio.unisci(&self.visto) {
             Ok(a) => self.carica(a),
             Err(e) => f.mostra_errore(&t("Clic e macro"), e),
@@ -350,6 +352,7 @@ impl Clic {
             for (i, m) in self.archivio.macro_.iter().enumerate() {
                 if ui.selectable_label(i == self.scelta, &m.nome).clicked() {
                     self.scelta = i;
+                    self.da_salvare = true;
                 }
             }
         });

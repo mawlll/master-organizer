@@ -79,7 +79,8 @@ mod sistema {
                 std::ptr::null_mut(),
             )
         };
-        (ok != 0).then_some(uscita[1])
+        // 7 = FILE_DEVICE_DISK: un lettore ottico ha una numerazione sua, che riparte da 0
+        (ok != 0 && uscita[0] == 7).then_some(uscita[1])
     }
 
     pub fn apri(numero: u32) -> Option<File> {
