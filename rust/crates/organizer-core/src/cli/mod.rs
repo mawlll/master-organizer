@@ -952,7 +952,7 @@ fn servizi() -> Command {
                 .arg(Arg::new("valore").value_name("CLIENT_ID").required(true)),
         )
         .subcommand(
-            con_aiuto(comando("segreto"), "il client secret della tua app (YouTube desktop, Trakt, Gmail): si chiede e si salva cifrato")
+            con_aiuto(comando("segreto"), "il client secret della tua app (YouTube desktop, Trakt, Gmail): si chiede e si salva su questo PC")
                 .arg(Arg::new("servizio").value_name("SERVIZIO").required(true).value_parser(["youtube", "trakt", "gmail"])),
         )
         .subcommand(con_aiuto(comando("copia"), "fa adesso la copia di un account").arg(id()))
@@ -1109,7 +1109,7 @@ fn cmd_servizi(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             let app = app_di(testo_di(s, "servizio"))?;
             let segreto = leggi_password(&t("Client secret:"))?;
             sv::oauth::metti_segreto(app, &segreto)?;
-            u.riga(&t("Client secret salvato, cifrato."));
+            u.riga(&t("Client secret salvato."));
             Ok(OK)
         }
         "scollega" => {

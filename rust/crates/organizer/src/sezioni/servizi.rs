@@ -248,7 +248,7 @@ impl ServiziApi {
 
     /// YouTube Music: i cookie del browser, chiesti come una password e salvati solo cifrati.
     pub fn collega_ytmusic(&mut self, f: &mut Finestra) {
-        let testo = t("Cookie di music.youtube.com (valgono come la password: restano cifrati su questo PC, non incollarli mai altrove):");
+        let testo = t("Cookie di music.youtube.com (valgono come la password: restano su questo PC, non incollarli mai altrove):");
         f.chiedi_segreto::<ServiziApi>("YouTube Music", testo, |_, cookie, f| {
             let cookie = zeroize::Zeroizing::new(cookie);
             if let Err(e) = sv::ytmusic::pulisci_cookie(&cookie) {
@@ -453,7 +453,7 @@ impl ServiziApi {
             s.ricarica();
             // Trakt: le app nuove non hanno secret; quello delle app vecchie si mette da «export segreto trakt»
             if matches!(app, "YouTube" | "Gmail") {
-                f.chiedi_segreto::<ServiziApi>(app, t("Client secret (si salva cifrato; vuoto = lascia quello di prima):"), move |_, segreto, f| {
+                f.chiedi_segreto::<ServiziApi>(app, t("Client secret (resta su questo PC; vuoto = lascia quello di prima):"), move |_, segreto, f| {
                     let segreto = zeroize::Zeroizing::new(segreto);
                     if !segreto.trim().is_empty()
                         && let Err(e) = sv::oauth::metti_segreto(app, &segreto)
@@ -510,7 +510,7 @@ impl Scheda for ServiziApi {
                 // la frase che dice cosa fa la sezione e' gia' la guida in cima: qui solo il resto
                 RichText::new(match self.gruppo {
                     Gruppo::Altri => t("Non ufficiali: questi servizi non offrono un'API con login a chi non è loro socio. Possono smettere di funzionare da un giorno all'altro; il tutorial di ognuno dice cosa rischi."),
-                    Gruppo::Api => t("Password mai salvate; i token restano su questo PC, cifrati. Netflix, Disney+ e simili non hanno API: usa «File scaricati»."),
+                    Gruppo::Api => t("Password mai salvate; i token restano su questo PC. Netflix, Disney+ e simili non hanno API: usa «File scaricati»."),
                     Gruppo::Posta => t("La posta sul server non cambia: niente si cancella, si sposta o si segna come letto. La copia non è cifrata: chi apre la cartella la legge. I messaggi tolti dalla casella restano nella copia."),
                 })
                 .color(if self.gruppo == Gruppo::Altri { p.avviso() } else { p.tenue }),

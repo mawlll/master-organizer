@@ -88,7 +88,7 @@ pub static GMAIL: Tutorial = Tutorial {
         passo(segna("Qui entri con Google nel browser, senza password per le app. Serve una volta sola una tua app gratuita su Google Cloud: vale solo per te. Se hai già la verifica in due passaggi, è più rapido «Collega E-mail» con una password per le app."), &[]),
         passo(segna("Apri questa pagina ed entra con lo stesso account Gmail da copiare: Google la chiama «modalità personale», e l'app funziona solo per l'account che la crea."), &[Pagina("https://console.cloud.google.com/auth/overview/personal")]),
         passo(segna("Come tipo di applicazione scegli «App desktop» e vai avanti. Tieni aperta la finestra con «Client ID» e «Client secret»: il secret poi non si rivede."), &[]),
-        passo(segna("Scrivi in Organizer prima il Client ID, poi il Client secret (se Google te ne dà uno). Il secret si salva cifrato su questo PC."), &[IMPOSTA]),
+        passo(segna("Scrivi in Organizer prima il Client ID, poi il Client secret (se Google te ne dà uno). Il secret resta su questo PC (cifrato su Windows)."), &[IMPOSTA]),
         passo(segna("Premi «Collega adesso», scrivi l'indirizzo e accetta nel browser. Google dà un permesso solo, quello completo sulla posta: Organizer legge soltanto, non cancella e non invia niente."), &[COLLEGA]),
         passo(ORA_COPIA_POSTA, &[]),
     ],
@@ -147,7 +147,7 @@ pub static YOUTUBE: Tutorial = Tutorial {
         passo(segna("Configura la schermata di consenso: nome dell'app a piacere, la tua email, pubblico «Esterno»."), &[Pagina("https://console.cloud.google.com/auth/overview")]),
         passo(segna("Nella pagina «Pubblico» premi «Pubblica app». Se l'app resta «In fase di test», Google fa scadere l'accesso dopo 7 giorni e devi ricollegarti ogni volta."), &[Pagina("https://console.cloud.google.com/auth/audience")]),
         passo(segna("Nella pagina «Client» crea un client di tipo «App desktop». Tieni aperta la finestra con «Client ID» e «Client secret»: il secret poi non si rivede."), &[Pagina("https://console.cloud.google.com/auth/clients")]),
-        passo(segna("Scrivi in Organizer prima il Client ID, poi il Client secret. Il secret si salva cifrato su questo PC."), &[IMPOSTA]),
+        passo(segna("Scrivi in Organizer prima il Client ID, poi il Client secret. Il secret resta su questo PC (cifrato su Windows)."), &[IMPOSTA]),
         passo(segna("Premi «Collega adesso» e accedi. Google avvisa che l'app non è verificata: è la tua, quindi premi «Avanzate», poi «Vai a…», e accetta la sola lettura di YouTube."), &[COLLEGA]),
         passo(ORA_COPIA, &[]),
         passo(segna("La cronologia e «Guarda più tardi» Google non le dà con l'API: si prendono col Takeout, tutorial «YouTube» nella sezione «File scaricati»."), &[]),
@@ -169,7 +169,7 @@ pub static YTMUSIC: Tutorial = Tutorial {
     nome: "YouTube Music",
     passi: &[
         passo(
-            segna("Attenzione: qui servono i cookie del tuo account Google, che valgono come la password. Restano cifrati su questo PC e vanno solo a music.youtube.com, in sola lettura. Leggere il sito così è contro le condizioni di YouTube e può smettere di funzionare; Google potrebbe anche limitare l'account. Se preferisci la strada sicura usa YouTube in «Servizi con API» o Google Takeout in «File scaricati»."),
+            segna("Attenzione: qui servono i cookie del tuo account Google, che valgono come la password. Restano su questo PC (cifrati su Windows) e vanno solo a music.youtube.com, in sola lettura. Leggere il sito così è contro le condizioni di YouTube e può smettere di funzionare; Google potrebbe anche limitare l'account. Se preferisci la strada sicura usa YouTube in «Servizi con API» o Google Takeout in «File scaricati»."),
             &[],
         ),
         passo(segna("Apri YouTube Music nel browser ed entra col tuo account. Se nel browser hai più account Google, si legge il primo."), &[Pagina("https://music.youtube.com/")]),
