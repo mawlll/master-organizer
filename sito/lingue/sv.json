@@ -363,7 +363,7 @@
    "Nätverk: hastigheten mäts med Ooklas officiella program Speedtest, efter ditt Ja; testet med Cloudflare finns kvar.",
    "Om programmet: Klicka på ett kortkommando: det körs. Klicka på ett kommando: det kopieras, att klistra in i terminalen.",
    "Rapportera ett problem: knappen längst ner i varje avsnitt skickar webbplatsen en text med det du skriver, systemuppgifterna och sessionens logg. Du läser och ändrar den innan du skickar.",
-   "Android-app 0.2.6: tömmer cacheminnet för alla appar på en gång, eller för dem du väljer i listan.",
+   "Android-app 0.2.7: tömmer cacheminnet för alla appar på en gång, eller för dem du väljer i listan.",
    "Mac: vid analys av hela disken räknas mappar som Users inte längre två gånger."
   ],
   "0.24.0": [

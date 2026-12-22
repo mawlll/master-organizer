@@ -363,7 +363,7 @@
    "Netværk: hastigheden måles med Ooklas officielle program Speedtest, efter dit Ja; testen med Cloudflare er der stadig.",
    "Om programmet: Klik på en genvej: den udføres. Klik på en kommando: den kopieres, så den kan indsættes i terminalen.",
    "Rapportér et problem: knappen nederst i hver sektion sender webstedet en tekst med det, du skriver, systemoplysningerne og sessionens log. Du læser og ændrer den, før du sender.",
-   "Android-app 0.2.6: rydder cachen for alle apps på én gang eller for dem, du vælger på listen.",
+   "Android-app 0.2.7: rydder cachen for alle apps på én gang eller for dem, du vælger på listen.",
    "Mac: ved analyse af hele disken tælles mapper som Users ikke længere to gange."
   ],
   "0.24.0": [

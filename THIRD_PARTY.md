@@ -22,6 +22,11 @@ download page. Each one keeps its own license.
 | MediaInfo | media details | BSD-2-Clause | https://mediaarea.net/MediaInfo |
 | Speedtest CLI (Ookla) | connection speed test | proprietary (free for personal, non-commercial use) | https://www.speedtest.net/apps/cli |
 
+## Studied for the Android app
+
+The names of the system resources and the differences between phone brands used by “Clear cache” come from
+studying SD Maid SE (GPL-3.0, https://github.com/d4rken-org/sdmaid-se). No code was copied.
+
 ## Rust libraries compiled into the program
 
 Generated from `cargo metadata` (all platforms; the Windows, macOS and Linux builds each use a subset).

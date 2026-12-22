@@ -198,7 +198,7 @@
     <string name="cache_nessuna">Clear selection</string>
     <string name="cache_pulisci">Clean the cache of %1$d apps</string>
     <string name="cache_pagina">Open</string>
-    <string name="cache_servizio">To clean the apps you picked, Android wants you to turn on an accessibility service: Organizer will open each app\'s page in Settings and tap “Clear cache” for you.\n\nIt is a powerful permission: it allows reading and tapping the screen. Organizer uses it only while cleaning and only in Settings, never taps “Clear data” and sends nothing to anyone. Some banking apps complain while it is on: you can turn it off from here afterwards.\n\nIn the settings that open: Downloaded apps, Organizer, turn on.</string>
+    <string name="cache_servizio">To clean the apps you picked, Android wants you to turn on an accessibility service: Organizer will open each app\'s page in Settings and tap “Clear cache” for you.\n\nIt is a powerful permission: it allows reading and tapping the screen. Organizer uses it only while cleaning and only in the app info pages, never deletes app data (on Xiaomi phones it opens the “Clear data” menu only to pick “Clear cache”) and sends nothing to anyone. Some banking apps complain while it is on: you can turn it off from here afterwards.\n\nIn the settings that open: Downloaded apps, Organizer, turn on.</string>
     <string name="cache_limitata">If Android says “Restricted setting”: open Organizer\'s app info, tap the three dots at the top, then “Allow restricted settings”.</string>
     <string name="cache_info_app">Organizer app info</string>
     <string name="cache_accendi">Open Accessibility</string>
@@ -210,5 +210,7 @@
     <string name="cache_a_mano">Failed (tap them in the list to do it by hand): %1$s</string>
     <string name="cache_spegni">Turn off the accessibility service</string>
     <string name="servizio_cache">Organizer: clear cache</string>
-    <string name="servizio_cache_spiega">When you ask, it opens the page of the apps you picked in Settings and taps “Clear cache”. It reads no other app, never taps “Clear data” and sends no data.</string>
+    <string name="servizio_cache_spiega">When you ask, it opens the page of the apps you picked in Settings and taps “Clear cache”. It reads the screen only while cleaning, never deletes app data and sends no data.</string>
+    <string name="cache_davanti">Screen found: %1$s</string>
+    <string name="cache_senza_tasto">This phone does not show the “Clear cache” button to other apps: use “Clear the cache of all apps”, or Open next to the app and tap it yourself.</string>
 </resources>

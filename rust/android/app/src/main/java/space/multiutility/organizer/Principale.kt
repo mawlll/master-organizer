@@ -1819,6 +1819,8 @@ private fun CacheDelleApp(pila: Pila) {
             if (e.fermato) stringResource(R.string.cache_fermata) else null,
             stringResource(R.string.cache_esito, e.svuotate.size, e.vuote.size, e.nonRiuscite.size),
             if (e.nonRiuscite.isNotEmpty()) stringResource(R.string.cache_a_mano, e.nonRiuscite.take(20).joinToString(", ")) else null,
+            if (e.senzaTasto) stringResource(R.string.cache_senza_tasto) else null,
+            if (e.davanti != null && (e.fermato || e.nonRiuscite.isNotEmpty())) stringResource(R.string.cache_davanti, e.davanti) else null,
         )
         Messaggio(righe.joinToString("\n\n")) { PulisciCache.esito = null }
     }

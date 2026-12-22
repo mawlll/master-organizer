@@ -363,7 +363,7 @@
    "Tīkls: ātrumu mēra ar oficiālo Ookla programmu Speedtest pēc jūsu piekrišanas; tests ar Cloudflare paliek.",
    "Par programmu: Klikšķis uz saīsnes: tā tiek izpildīta. Klikšķis uz komandas: tā tiek kopēta, lai ielīmētu terminālī.",
    "Ziņot par problēmu: poga katras sadaļas apakšā nosūta vietnei tekstu ar jūsu rakstīto, sistēmas datiem un sesijas žurnālu. Pirms sūtīšanas to izlasāt un mainiet.",
-   "Android lietotne 0.2.6: iztīra visu lietotņu kešatmiņu uzreiz vai tikai sarakstā izvēlēto.",
+   "Android lietotne 0.2.7: iztīra visu lietotņu kešatmiņu uzreiz vai tikai sarakstā izvēlēto.",
    "Mac: analizējot visu disku, tādas mapes kā Users vairs netiek skaitītas divreiz."
   ],
   "0.24.0": [

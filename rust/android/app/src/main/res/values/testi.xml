@@ -199,7 +199,7 @@
     <string name="cache_nessuna">Togli la scelta</string>
     <string name="cache_pulisci">Pulisci la cache di %1$d app</string>
     <string name="cache_pagina">Apri</string>
-    <string name="cache_servizio">Per pulire le app scelte, Android vuole che tu accenda un servizio di accessibilità: Organizer aprirà la pagina di ogni app nelle Impostazioni e toccherà «Svuota cache» al posto tuo.\n\nÈ un permesso forte: permette di leggere e toccare lo schermo. Organizer lo usa solo durante la pulizia e solo nelle Impostazioni, non tocca mai «Cancella dati» e non manda niente a nessuno. Alcune app di banche protestano finché è acceso: dopo puoi spegnerlo da qui.\n\nNelle impostazioni che si aprono: App scaricate, Organizer, accendi.</string>
+    <string name="cache_servizio">Per pulire le app scelte, Android vuole che tu accenda un servizio di accessibilità: Organizer aprirà la pagina di ogni app nelle Impostazioni e toccherà «Svuota cache» al posto tuo.\n\nÈ un permesso forte: permette di leggere e toccare lo schermo. Organizer lo usa solo durante la pulizia e solo nelle informazioni delle app, non cancella mai i dati delle app (sugli Xiaomi apre il menu «Cancella dati» solo per scegliere «Svuota cache») e non manda niente a nessuno. Alcune app di banche protestano finché è acceso: dopo puoi spegnerlo da qui.\n\nNelle impostazioni che si aprono: App scaricate, Organizer, accendi.</string>
     <string name="cache_limitata">Se Android dice «Impostazione con limitazioni»: apri le informazioni di Organizer, tocca i tre puntini in alto e poi «Consenti impostazioni con limitazioni».</string>
     <string name="cache_info_app">Informazioni di Organizer</string>
     <string name="cache_accendi">Apri Accessibilità</string>
@@ -211,5 +211,7 @@
     <string name="cache_a_mano">Non riuscite (toccale nell\'elenco per farle a mano): %1$s</string>
     <string name="cache_spegni">Spegni il servizio di accessibilità</string>
     <string name="servizio_cache">Organizer: svuota cache</string>
-    <string name="servizio_cache_spiega">Quando lo chiedi tu, apre nelle Impostazioni la pagina delle app scelte e tocca «Svuota cache». Non legge altre app, non tocca «Cancella dati» e non manda dati.</string>
+    <string name="servizio_cache_spiega">Quando lo chiedi tu, apre nelle Impostazioni la pagina delle app scelte e tocca «Svuota cache». Legge lo schermo solo durante la pulizia, non cancella i dati delle app e non manda dati.</string>
+    <string name="cache_davanti">Schermata trovata: %1$s</string>
+    <string name="cache_senza_tasto">Questo telefono non fa vedere il tasto «Svuota cache» alle altre app: usa «Svuota la cache di tutte le app», oppure Apri accanto all\'app e toccalo tu.</string>
 </resources>

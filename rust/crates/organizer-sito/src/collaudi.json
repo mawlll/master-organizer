@@ -575,9 +575,9 @@
      "en": "Android app: manual \"Check version\" and choice of appearance, written; no recorded trial on a real phone"
     },
     {
-     "s": "d",
-     "it": "App Android: «Svuota cache» di tutte le app e di quelle scelte, scritta; da provare su un telefono vero",
-     "en": "Android app: “Clear cache” for all apps and for the chosen ones, written; to be tried on a real phone"
+     "s": "p",
+     "it": "App Android: «Svuota cache»: elenco e pesi visti su uno Xiaomi vero; la pulizia delle app scelte lì non riusciva con la 0.2.6, riscritta marca per marca con la 0.2.7, da riprovare",
+     "en": "Android app: “Clear cache”: list and sizes seen on a real Xiaomi; cleaning the chosen apps failed there with 0.2.6, rewritten brand by brand in 0.2.7, to be tried again"
     }
    ]
   }

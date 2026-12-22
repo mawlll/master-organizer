@@ -363,7 +363,7 @@
    "Síť: rychlost se po vašem souhlasu měří oficiálním programem Speedtest od Ookly; test s Cloudflare zůstává.",
    "O programu: Kliknutí na zkratku: spustí se. Kliknutí na příkaz: zkopíruje se, vložte ho do terminálu.",
    "Nahlásit problém: tlačítko dole v každé sekci odešle webu text s tím, co napíšete, údaji o systému a záznamem relace. Před odesláním si ho přečtete a upravíte.",
-   "Aplikace pro Android 0.2.6: vymaže mezipaměť všech aplikací najednou, nebo jen těch, které vyberete v seznamu.",
+   "Aplikace pro Android 0.2.7: vymaže mezipaměť všech aplikací najednou, nebo jen těch, které vyberete v seznamu.",
    "Mac: při analýze celého disku se složky jako Users už nepočítají dvakrát."
   ],
   "0.24.0": [
