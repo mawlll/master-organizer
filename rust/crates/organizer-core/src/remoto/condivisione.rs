@@ -109,13 +109,18 @@ impl Drop for Occupato {
 /// Aspetta un attimo: dopo una caduta chi riceveva se ne accorge subito dopo la riconnessione.
 fn occupa(p: &Path) -> Option<Occupato> {
     let chiave = p.to_string_lossy().to_lowercase();
-    for _ in 0..40 {
+    // a tempo e non a giri: su una macchina lenta 40 sonni da 50 ms durano molto piu' di 2 secondi,
+    // e chi aspetta la risposta intanto rinuncia
+    let inizio = std::time::Instant::now();
+    loop {
         if IN_ARRIVO.lock().unwrap_or_else(|e| e.into_inner()).insert(chiave.clone()) {
             return Some(Occupato(chiave));
         }
+        if inizio.elapsed() >= Duration::from_secs(2) {
+            return None;
+        }
         std::thread::sleep(Duration::from_millis(50));
     }
-    None
 }
 
 /// Peso e impronta annunciati dal telefono: se non vanno, la risposta da dargli.
