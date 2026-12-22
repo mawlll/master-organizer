@@ -499,7 +499,7 @@ fn messaggi_storti() {
 #[ignore = "serve il contenitore con Dovecot"]
 fn dovecot_vero() {
     let p = Prova::nuova();
-    let v = std::env::var("ORGANIZER_DOVECOT").unwrap();
+    let v = crate::ambiente::variabile_piena("ORGANIZER_DOVECOT").unwrap();
     let v: Vec<&str> = v.split('|').collect();
     let porta: u16 = v[0].parse().unwrap();
     let finto: FiloFinto = Arc::new(move |_: &str, _: u16| {
@@ -543,7 +543,7 @@ fn tls_vero() {
 #[ignore = "serve una casella vera"]
 fn posta_vera() {
     let p = Prova::nuova();
-    let v = std::env::var("ORGANIZER_POSTA").unwrap();
+    let v = crate::ambiente::variabile_piena("ORGANIZER_POSTA").unwrap();
     let mut v = v.split('|');
     let (utente, server, password) = (v.next().unwrap(), v.next().unwrap(), v.next().unwrap());
     let copie = p.t.join("copie").display().to_string();

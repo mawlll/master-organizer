@@ -47,6 +47,9 @@ impl From<io::Error> for Guasto {
 
 pub type Fatto<T> = Result<T, Guasto>;
 
+/// Chi riceve le risposte del server mentre arrivano: i valori della riga e la riga com'e'.
+type PerRisposta<'a> = dyn FnMut(&[Valore], &[u8]) -> Fatto<()> + 'a;
+
 /// Il filo col server: TLS vero, o una coppia finta nei collaudi.
 pub trait Filo: Read + Write + Send {}
 impl<T: Read + Write + Send> Filo for T {}
@@ -311,7 +314,7 @@ impl<'a> Imap<'a> {
         &mut self,
         testo: &[u8],
         continua: Option<&[u8]>,
-        ogni: &mut dyn FnMut(&[Valore], &[u8]) -> Fatto<()>,
+        ogni: &mut PerRisposta<'_>,
     ) -> Fatto<Result<(), String>> {
         self.numero += 1;
         let segno = format!("O{}", self.numero);
@@ -440,7 +443,7 @@ impl<'a> Imap<'a> {
             }
             Ok(())
         })?;
-        r.map_err(|e| Errore::valore(tf("Il server non da' l'elenco delle cartelle: {0}", &[&e])))?;
+        r.map_err(|e| Errore::valore(tf("Il server non dà l'elenco delle cartelle: {0}", &[&e])))?;
         // le raccolte di doppioni per ultime: i messaggi stanno prima nella loro cartella vera
         fuori.sort_by_key(|c| c.doppia);
         Ok(fuori)
@@ -630,7 +633,7 @@ fn campi(v: &[Valore]) -> Vec<(String, &Valore)> {
     if !tipo.e("FETCH") {
         return Vec::new();
     }
-    dentro.lista().chunks_exact(2).map(|c| (String::from_utf8_lossy(c[0].byte()).to_uppercase(), &c[1])).collect()
+    dentro.lista().as_chunks::<2>().0.iter().map(|[k, v]| (String::from_utf8_lossy(k.byte()).to_uppercase(), v)).collect()
 }
 
 /// `"17-Jul-1996 02:44:25 -0700"`, col giorno anche di una cifra sola.
@@ -712,6 +715,6 @@ fn da_utf7(codice: &str) -> Option<String> {
             byte.push(u8::try_from((acc >> bit) & 0xFF).ok()?);
         }
     }
-    let u: Vec<u16> = byte.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).collect();
+    let u: Vec<u16> = byte.as_chunks::<2>().0.iter().map(|c| u16::from_be_bytes(*c)).collect();
     String::from_utf16(&u).ok()
 }
