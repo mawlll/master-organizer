@@ -40,6 +40,8 @@ pub struct Targhetta {
     pub ram: bool,
     pub gpu: bool,
     pub dischi: bool,
+    /// le temperature che il sistema fa leggere: processore, scheda video, ogni disco
+    pub temperature: bool,
     /// le reti da mostrare una per una; nessuna = il totale di quelle che portano a internet
     pub reti: Vec<String>,
     /// i dischi da mostrare; nessuno = tutti
@@ -73,6 +75,7 @@ impl Default for Targhetta {
             ram: false,
             gpu: false,
             dischi: false,
+            temperature: true,
             reti: Vec::new(),
             volumi: Vec::new(),
             byte: false,
@@ -88,6 +91,16 @@ impl Default for Targhetta {
             sopra: true,
         }
     }
+}
+
+/// Il colore di una temperatura, con la scala delle percentuali: verde, arancione da `caldo`, rosso da `troppo`.
+fn calore(gradi: f64, caldo: f64, troppo: f64) -> f64 {
+    if gradi >= troppo { 100.0 } else if gradi >= caldo { 80.0 } else { 0.0 }
+}
+
+/// Il modello di un disco abbastanza corto per il widget («WDC WD60EFAX-68JH4N1» diventa «WDC WD60EFAX»).
+fn nome_corto(nome: &str) -> String {
+    nome.split('-').next().unwrap_or(nome).chars().take(16).collect::<String>().trim().to_string()
 }
 
 /// Il nome di un volume come si legge («C:\» diventa «C:»).
@@ -147,6 +160,7 @@ impl Targhetta {
             ram: si("ram", d.ram),
             gpu: si("gpu", d.gpu),
             dischi: si("dischi", d.dischi),
+            temperature: si("temperature", d.temperature),
             reti: testi("reti"),
             volumi: testi("volumi"),
             byte: si("byte", d.byte),
@@ -169,7 +183,7 @@ impl Targhetta {
             "dischi": self.dischi, "reti": self.reti, "volumi": self.volumi, "byte": self.byte,
             "righe": self.righe, "corpo": self.corpo, "fondo": self.fondo, "testo": self.testo,
             "etichette": self.etichette, "opacita": self.opacita, "passante": self.passante,
-            "sopra": self.sopra, "giu": self.giu, "su": self.su,
+            "sopra": self.sopra, "giu": self.giu, "su": self.su, "temperature": self.temperature,
         })
     }
 
@@ -221,7 +235,7 @@ impl Targhetta {
 
     /// Servono le misure del computer, oltre alla rete?
     pub fn vuole_sensori(&self) -> bool {
-        self.cpu || self.ram || self.gpu || self.dischi
+        self.cpu || self.ram || self.gpu || self.dischi || self.temperature
     }
 
     /// Le voci da scrivere: prima la rete, poi il resto. `reti` = le velocita' delle reti scelte.
@@ -261,19 +275,30 @@ impl Targhetta {
                 let quanto = percento(d.totale.saturating_sub(d.libero), d.totale);
                 v.push((nome.to_string(), format!("{quanto:.0}%"), Some(quanto)));
             }
-            if let Some(g) = l.dischi.iter().map(|d| d.gradi).max() {
+            if let Some(g) = l.dischi.iter().map(|d| d.gradi).max().filter(|_| !self.temperature) {
                 v.push(("HDD".into(), format!("{g}°"), None));
             }
+        }
+        if self.temperature {
+            // quelle gia' scritte accanto a processore e scheda video non si ripetono
+            let chip = |nome: &str, g: f32| (nome.to_string(), format!("{g:.0}°"), Some(calore(f64::from(g), 75.0, 85.0)));
+            if let Some(g) = l.cpu_gradi.filter(|_| !self.cpu) {
+                v.push(chip("CPU", g));
+            }
+            if !self.gpu {
+                v.extend(l.gpu.iter().filter_map(|x| x.gradi).map(|g| chip("GPU", g)));
+            }
+            v.extend(l.dischi.iter().map(|d| (nome_corto(&d.nome), format!("{}°", d.gradi), Some(calore(d.gradi as f64, 50.0, 60.0)))));
         }
         v
     }
 
     /// Quanto e' alta la sua finestra, a occhio, col margine per quella sopra.
     pub fn alta(&self) -> f32 {
-        let altre = [self.cpu, self.ram, self.gpu, self.dischi].into_iter().filter(|x| *x).count();
+        let altre = [self.cpu, self.ram, self.gpu, self.dischi, self.temperature].into_iter().filter(|x| *x).count();
         let voci = self.voci_di_rete(self.reti.len()) + altre;
         // i dischi e le schede video possono essere piu' d'uno
-        let righe = if self.dischi || self.gpu { self.righe } else { self.righe.min(voci.clamp(1, 12) as u8) };
+        let righe = if self.dischi || self.gpu || self.temperature { self.righe } else { self.righe.min(voci.clamp(1, 12) as u8) };
         f32::from(righe) * (f32::from(self.corpo) * 1.4 + 2.0) + 20.0
     }
 
@@ -351,6 +376,26 @@ mod prove {
     }
 
     #[test]
+    fn le_temperature_si_colorano_e_non_si_ripetono() {
+        let gpu = organizer_core::sensori::Gpu { gradi: Some(86.0), ..Default::default() };
+        let l = Lettura {
+            cpu_gradi: Some(40.0),
+            gpu: vec![gpu],
+            dischi: vec![Caldo { nome: "WDC WD60EFAX-68JH4N1".into(), gradi: 52 }],
+            ..Lettura::default()
+        };
+        let mut t = Targhetta { rete: false, ..Targhetta::default() };
+        let v = |t: &Targhetta| t.voci(Some(&l), Passaggio::default(), &[]);
+        let atteso = |nome: &str, valore: &str, colore: f64| (nome.to_string(), valore.to_string(), Some(colore));
+        assert_eq!(v(&t), [atteso("CPU", "40°", 0.0), atteso("GPU", "86°", 100.0), atteso("WDC WD60EFAX", "52°", 80.0)]);
+        // processore e scheda video gia' in elenco: la loro temperatura sta li'
+        (t.cpu, t.gpu) = (true, true);
+        assert_eq!(v(&t).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["CPU", "GPU", "WDC WD60EFAX"]);
+        (t.cpu, t.gpu, t.temperature) = (false, false, false);
+        assert!(v(&t).is_empty());
+    }
+
+    #[test]
     fn scrive_le_voci_scelte_con_reti_e_dischi_scelti() {
         let volume = |n: &str| Volume { nome: n.into(), totale: 100, libero: 40, ..Volume::default() };
         let l = Lettura {
@@ -361,7 +406,7 @@ mod prove {
             dischi: vec![Caldo { nome: "a".into(), gradi: 33 }, Caldo { nome: "b".into(), gradi: 41 }],
             ..Lettura::default()
         };
-        let mut t = Targhetta { cpu: true, ram: true, dischi: true, ..Targhetta::default() };
+        let mut t = Targhetta { cpu: true, ram: true, dischi: true, temperature: false, ..Targhetta::default() };
         let reti = [("Ethernet".to_string(), Passaggio::default()), ("Wi-Fi".to_string(), Passaggio::default())];
         let nomi = |t: &Targhetta| -> Vec<String> {
             t.voci(Some(&l), Passaggio::default(), &reti).into_iter().map(|v| v.0).collect()

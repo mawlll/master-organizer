@@ -210,6 +210,7 @@ impl Desktop {
             ui.checkbox(&mut w.ram, "RAM");
             ui.checkbox(&mut w.gpu, "GPU");
             ui.checkbox(&mut w.dischi, t("Dischi"));
+            ui.checkbox(&mut w.temperature, t("Temperature"));
         });
         if w.rete {
             ui.horizontal_wrapped(|ui| {
@@ -221,6 +222,9 @@ impl Desktop {
             let nomi = self.reti.schede.iter().filter(|s| s.attiva && s.ricevuti.saturating_add(s.inviati) > 0);
             let nomi = nomi.map(|s| s.nome.clone()).collect();
             caselle(ui, p, t("Reti separate (nessuna spunta: il totale):"), nomi, &mut w.reti);
+        }
+        if w.temperature && cfg!(windows) {
+            ui.label(RichText::new(t("La temperatura del processore qui non si può leggere senza un driver di sistema.")).color(p.muto));
         }
         if w.dischi {
             let nomi = self.letture.ultima.iter().flat_map(|l| l.volumi.iter());
