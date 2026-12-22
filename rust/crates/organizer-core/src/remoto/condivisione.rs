@@ -213,7 +213,10 @@ pub(super) fn ricevi_in(
     if byte > MASSIMO_CARICA {
         return rispondi(f, &Risposta::errore("troppo_grande", "file troppo grande"));
     }
-    togli_parziali_vecchi(c);
+    // nel backup del telefono i parziali si riprendono, e rileggere la cartella a ogni foto costa
+    if modificato.is_none() {
+        togli_parziali_vecchi(c);
+    }
     let parziale = parziale_di(c, nome);
     // un parziale vecchio piu' lungo del file annunciato non e' di questo file: si riparte
     let gia = fs::metadata(&parziale).map(|m| m.len()).unwrap_or(0);

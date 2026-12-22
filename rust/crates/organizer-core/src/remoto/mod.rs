@@ -46,6 +46,8 @@ pub mod server;
 pub mod strade;
 #[cfg(feature = "remoto")]
 pub mod telefono;
+#[cfg(feature = "remoto")]
+pub mod telefono_invio;
 
 #[cfg(all(test, feature = "remoto"))]
 mod prove;

@@ -1742,3 +1742,40 @@ fn il_backup_del_telefono_salva_solo_con_la_cartella_scelta_e_non_sovrascrive() 
     assert_eq!(telefono::in_corso(&chiave), None);
     assert!(telefono::piano(&chiave).ultimo.is_some_and(|g| g.finito && g.byte == 3));
 }
+
+#[test]
+fn il_telefono_copia_solo_quello_che_manca() {
+    use super::telefono;
+    use super::telefono_invio::{Origine, copia};
+    let p = Prova::nuova();
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let tel = p.d.join("memoria/DCIM");
+    std::fs::create_dir_all(tel.join("Camera")).unwrap();
+    std::fs::create_dir_all(tel.join(".thumbnails")).unwrap();
+    std::fs::write(tel.join("Camera/a.jpg"), vec![1u8; 200_000]).unwrap();
+    std::fs::write(tel.join("b.mp4"), b"video").unwrap();
+    std::fs::write(tel.join(".thumbnails/x.jpg"), b"miniatura").unwrap();
+    let origini = [Origine { percorso: tel.clone(), nome: "DCIM".into() }];
+    let giro = || copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| false, &|_| {}).unwrap();
+    let primo = giro();
+    assert_eq!((primo.fatti, primo.totali, primo.byte, primo.errori), (2, 2, 200_005, 0));
+    let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap();
+    assert_eq!(std::fs::read(base.join("DCIM/Camera/a.jpg")).unwrap(), vec![1u8; 200_000]);
+    assert!(!base.join("DCIM/_.thumbnails").exists());
+    assert_eq!(giro().totali, 0, "niente di nuovo");
+    // cancellato sul telefono: sul PC resta
+    std::fs::remove_file(tel.join("b.mp4")).unwrap();
+    giro();
+    assert!(base.join("DCIM/b.mp4").exists());
+    assert!(telefono::piano(&chiave).ultimo.is_some_and(|g| g.finito));
+    // fermato: non manda niente e lo dice
+    std::fs::write(tel.join("c.txt"), b"nuovo").unwrap();
+    let fermato = copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| true, &|_| {}).unwrap();
+    assert!(fermato.fermato && fermato.fatti == 0);
+}
