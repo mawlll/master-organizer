@@ -32,11 +32,21 @@ pub struct Presentazione {
     /// il codice dell'invito in esadecimale, vuoto se il telefono e' gia' abilitato
     #[serde(default)]
     pub invito: String,
+    /// marca e modello del telefono, da mostrare sul PC (vuoto nelle versioni di prima)
+    #[serde(default)]
+    pub modello: String,
+}
+
+static MODELLO: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+/// Il modello che questo telefono dichiara a ogni collegamento.
+pub fn imposta_modello(modello: &str) {
+    *MODELLO.lock().unwrap_or_else(|e| e.into_inner()) = modello.chars().take(80).collect();
 }
 
 impl Presentazione {
     pub fn nuova(nome: &str, invito: &str) -> Self {
-        Presentazione { v: VERSIONE, nome: nome.to_string(), invito: invito.to_string() }
+        Presentazione { v: VERSIONE, nome: nome.to_string(), invito: invito.to_string(), modello: MODELLO.lock().unwrap_or_else(|e| e.into_inner()).clone() }
     }
 }
 
@@ -44,6 +54,10 @@ impl Presentazione {
 pub trait Flusso {
     fn invia(&mut self, tipo: u8, dati: &[u8]) -> io::Result<()>;
     fn ricevi(&mut self) -> io::Result<(u8, Vec<u8>)>;
+    /// Quanto aspettare la prossima risposta (una verifica di un file grande dura piu' del solito).
+    fn attesa(&mut self, _tempo: Duration) -> io::Result<()> {
+        Ok(())
+    }
 }
 
 pub struct Canale<S: Read + Write + Tempo> {
@@ -193,6 +207,10 @@ impl<S: Read + Write + Tempo> Canale<S> {
 }
 
 impl<S: Read + Write + Tempo> Flusso for Canale<S> {
+    fn attesa(&mut self, tempo: Duration) -> io::Result<()> {
+        self.s.tempo_lettura(Some(tempo))
+    }
+
     fn invia(&mut self, tipo: u8, dati: &[u8]) -> io::Result<()> {
         if dati.len() > MASSIMO_PEZZO {
             return Err(io::Error::new(io::ErrorKind::InvalidInput, "pezzo troppo grande"));

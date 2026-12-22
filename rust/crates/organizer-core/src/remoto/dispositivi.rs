@@ -30,6 +30,23 @@ pub struct Dispositivo {
     pub ultimo: u64,
     #[serde(default)]
     pub revocato: bool,
+    /// marca e modello detti dal telefono. Il nome resta quello dell'abbinamento: da' il nome alla
+    /// cartella del backup.
+    #[serde(default)]
+    pub modello: String,
+}
+
+impl Dispositivo {
+    /// Come mostrarlo a chi usa il PC: il modello, con il nome se dice qualcosa in piu'.
+    pub fn etichetta(&self) -> String {
+        if self.modello.is_empty() {
+            self.nome.clone()
+        } else if self.modello.contains(&self.nome) {
+            self.modello.clone()
+        } else {
+            format!("{}  ·  {}", self.nome, self.modello)
+        }
+    }
 }
 
 fn ora() -> u64 {
@@ -39,16 +56,20 @@ fn ora() -> u64 {
 /// Il nome che il telefono dice di avere: senza caratteri di controllo e di direzione, corto.
 /// Lo sceglie chi scansiona il QR: si mostra a chi usa il PC, quindi non e' fidato.
 pub fn nome_pulito(nome: &str) -> String {
-    let p: String = nome
+    let p = senza_trucchi(nome, LUNGHEZZA_NOME);
+    if p.is_empty() { t("Telefono") } else { p }
+}
+
+fn senza_trucchi(testo: &str, quanti: usize) -> String {
+    let p: String = testo
         .chars()
         .filter(|c| {
             let n = *c as u32;
             !c.is_control() && !matches!(n, 0x200b..=0x200f | 0x2028..=0x202e | 0x2066..=0x2069 | 0x061c | 0xfeff)
         })
-        .take(LUNGHEZZA_NOME)
+        .take(quanti)
         .collect();
-    let p = p.trim().to_string();
-    if p.is_empty() { t("Telefono") } else { p }
+    p.trim().to_string()
 }
 
 fn file() -> std::io::Result<std::path::PathBuf> {
@@ -101,7 +122,7 @@ pub fn aggiungi(nome: &str, chiave: &[u8]) -> Esito<Dispositivo> {
     if v.iter().filter(|d| !d.revocato).count() >= MASSIMO {
         return Err(Errore::valore(t("Troppi telefoni abilitati: revocane uno prima.")));
     }
-    let d = Dispositivo { nome: nome_pulito(nome), chiave: hex, aggiunto: ora(), ultimo: ora(), revocato: false };
+    let d = Dispositivo { nome: nome_pulito(nome), chiave: hex, aggiunto: ora(), ultimo: ora(), revocato: false, modello: String::new() };
     v.push(d.clone());
     scrivi(&v)?;
     Ok(d)
@@ -123,11 +144,15 @@ pub fn revoca(chiave_esadecimale: &str) -> Esito<bool> {
 }
 
 /// Annota l'ultima volta che il telefono si e' collegato (non e' un errore se non riesce).
-pub fn visto(chiave_esadecimale: &str) {
+pub fn visto(chiave_esadecimale: &str, modello: &str) {
     let _t = UNA_ALLA_VOLTA.lock().unwrap_or_else(|e| e.into_inner());
     if let Ok(mut v) = leggi() {
         if let Some(d) = v.iter_mut().find(|d| d.chiave == chiave_esadecimale) {
             d.ultimo = ora();
+            let modello = senza_trucchi(modello, 80);
+            if !modello.is_empty() {
+                d.modello = modello;
+            }
         }
         let _ = scrivi(&v);
     }

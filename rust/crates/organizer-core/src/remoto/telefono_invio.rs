@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, UNIX_EPOCH};
 
 use super::canale::{DATI, Flusso, JSON, MASSIMO_PEZZO};
-use super::condivisione::impronta_file;
+use super::condivisione::impronta_con;
 use super::protocollo::{Richiesta, Risposta, VoceTelefono};
 use super::telefono::MASSIMO_VOCI;
 
@@ -20,6 +20,12 @@ const PROFONDITA: usize = 24;
 const PESO_DOMANDA: usize = 40_000;
 /// Errori di canale di fila oltre i quali il giro si arrende.
 const CADUTE: usize = 3;
+/// Mentre si calcola l'impronta di un file grande si dice al PC che il telefono c'e' ancora.
+const BATTITO: Duration = Duration::from_secs(30);
+/// L'attesa normale di una risposta, e quella in piu' per ogni tanti byte che il PC deve ricontrollare.
+const ATTESA: Duration = Duration::from_secs(10);
+const ATTESA_VERIFICA: Duration = Duration::from_secs(60);
+const BYTE_AL_SECONDO: u64 = 4 * 1024 * 1024;
 
 /// Una cartella (o un file solo) da salvare, con il nome che avra' sul PC.
 #[derive(Debug, Clone)]
@@ -102,8 +108,30 @@ fn messaggio(r: Risposta) -> String {
 }
 
 /// Manda un file. `Ok(false)` = il PC ha detto di no (il canale resta buono).
-fn manda(k: &mut dyn Flusso, t: &Trovato, ferma: &dyn Fn() -> bool) -> io::Result<bool> {
-    let Ok(sha256) = impronta_file(&t.file) else { return Ok(false) };
+fn manda(k: &mut dyn Flusso, t: &Trovato, stato: &Richiesta, ferma: &dyn Fn() -> bool) -> io::Result<bool> {
+    let fermo = || io::Error::from(io::ErrorKind::Interrupted);
+    let mut battito = Instant::now();
+    let mut canale: Option<io::Error> = None;
+    let impronta = impronta_con(&t.file, &mut || {
+        let mut esito = if ferma() { Err(fermo()) } else { Ok(()) };
+        if esito.is_ok() && battito.elapsed() >= BATTITO {
+            battito = Instant::now();
+            esito = match chiedi(k, stato) {
+                Ok(Risposta::TelPiano { ferma: true, .. }) => Err(fermo()),
+                Ok(_) => Ok(()),
+                Err(e) => Err(e),
+            };
+        }
+        esito.map_err(|e| {
+            let tipo = e.kind();
+            canale = Some(e);
+            io::Error::from(tipo)
+        })
+    });
+    if let Some(e) = canale {
+        return Err(e);
+    }
+    let Ok(sha256) = impronta else { return Ok(false) };
     let Ok(mut f) = File::open(&t.file) else { return Ok(false) };
     let v = &t.voce;
     let r = chiedi(k, &Richiesta::TelSalva { percorso: v.percorso.clone(), byte: v.byte, modificato: v.modificato, sha256 })?;
@@ -124,7 +152,10 @@ fn manda(k: &mut dyn Flusso, t: &Trovato, ferma: &dyn Fn() -> bool) -> io::Resul
         k.invia(DATI, buf.get(..n).unwrap_or_default())?;
         mandati += n as u64;
     }
+    // il PC rilegge tutto il file prima di rispondere: l'attesa cresce con il peso
+    k.attesa(ATTESA_VERIFICA + Duration::from_secs(v.byte / BYTE_AL_SECONDO))?;
     let (_, dati) = k.ricevi()?;
+    k.attesa(ATTESA)?;
     Ok(matches!(serde_json::from_slice(&dati), Ok(Risposta::Ricevuto { .. })))
 }
 
@@ -181,25 +212,38 @@ pub fn copia<K: Flusso>(
                 break;
             }
         }
-        match manda(&mut k, t, ferma) {
+        // «Ferma» premuto sul PC a meta' di un file arriva come rifiuto o come canale caduto
+        let detto_fermo = |k: &mut K, e: &Esito| matches!(chiedi(k, &stato(e, false)), Ok(Risposta::TelPiano { ferma: true, .. }));
+        match manda(&mut k, t, &stato(&e, false), ferma) {
             Ok(true) => {
                 e.fatti += 1;
                 e.byte += t.voce.byte;
                 cadute = 0;
             }
-            Ok(false) => e.errori += 1,
+            Ok(false) => {
+                if detto_fermo(&mut k, &e) {
+                    e.fermato = true;
+                    break;
+                }
+                e.errori += 1;
+            }
             Err(x) if x.kind() == io::ErrorKind::Interrupted => {
                 e.fermato = true;
                 k = connetti()?;
                 break;
             }
             Err(x) => {
-                e.errori += 1;
                 cadute += 1;
                 if cadute >= CADUTE {
                     return Err(x.to_string());
                 }
                 k = connetti()?;
+                if detto_fermo(&mut k, &e) {
+                    e.fermato = true;
+                    break;
+                }
+                e.errori += 1;
+                ultimo = Some(Instant::now());
             }
         }
         avanza(&e);

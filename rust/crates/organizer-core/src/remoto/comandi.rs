@@ -59,7 +59,7 @@ pub fn radici() -> Vec<PathBuf> {
 
 /// Controlla una cartella prima di farne una radice.
 pub(super) fn controlla(p: &Path) -> Esito<()> {
-    let male = |x: &Path| !percorso_locale(x) || intoccabile(x) || dentro_sistema(x);
+    let male = |x: &Path| !percorso_locale(x) || (!disco_dei_dati(x) && (intoccabile(x) || dentro_sistema(x)));
     // il testo scritto e poi il percorso vero (forma corta, giunzioni, \\?\ tolto): tutti e due
     if male(p) || fs::canonicalize(p).is_ok_and(|v| male(&senza_verbatim(&v))) {
         return Err(Errore::valore(tf(
@@ -68,6 +68,31 @@ pub(super) fn controlla(p: &Path) -> Esito<()> {
         )));
     }
     Ok(())
+}
+
+/// Un disco intero che non e' quello di Windows (`N:\`): si puo' condividere o usare per il backup.
+/// Il disco di Windows mai.
+fn disco_dei_dati(p: &Path) -> bool {
+    if !cfg!(windows) || !percorso_locale(p) {
+        return false;
+    }
+    let p = senza_verbatim(p);
+    let testo = p.to_string_lossy().to_lowercase();
+    let sistema = crate::ambiente::variabile_piena("SystemDrive").unwrap_or_else(|| "C:".into()).to_lowercase();
+    // solo «X:\»: lettera, due punti, barra
+    testo.len() == 3 && testo.ends_with(":\\") && !testo.starts_with(&sistema) && !disco_con_il_profilo(&testo)
+}
+
+/// Un disco diverso da quello di Windows puo' avere il profilo di chi usa il PC, i dati dei programmi,
+/// quelli di Organizer o un altro Windows: intero non si condivide.
+fn disco_con_il_profilo(disco: &str) -> bool {
+    let sta_li = |p: &Path| senza_verbatim(p).to_string_lossy().to_lowercase().starts_with(disco);
+    ["USERPROFILE", "APPDATA", "LOCALAPPDATA", "ProgramData", "ProgramFiles", "SystemRoot"]
+        .iter()
+        .filter_map(|v| crate::ambiente::variabile_piena(v))
+        .any(|v| sta_li(Path::new(&v)))
+        || super::cartella().is_ok_and(|c| sta_li(&c))
+        || Path::new(&format!("{disco}windows\\system32")).is_dir()
 }
 
 /// Un percorso su un disco di questo PC. Su Windows solo `C:\…` (anche `\\?\C:\…`): niente percorsi
@@ -212,15 +237,33 @@ impl Gestore for GestoreBase {
             Richiesta::AnnullaUltimo => rispondi(f, &annulla_ultimo()),
             Richiesta::Elenca { cartella, da } => condivisione::elenca(f, &cartella, da),
             Richiesta::Scarica { percorso, da_byte } => condivisione::scarica(f, &percorso, da_byte, &ancora),
-            Richiesta::TelPiano => rispondi(f, &piano_telefono(&telefono::piano(&d.chiave))),
+            Richiesta::TelPiano => rispondi(f, &piano_telefono(&telefono::domanda(&d.chiave))),
             Richiesta::TelMancanti { voci } => rispondi(f, &mancanti(d, &voci)),
             Richiesta::TelSalva { percorso, byte, modificato, sha256 } => {
                 let piano = telefono::piano(&d.chiave);
-                let Some(base) = telefono::cartella_del_telefono(&piano, d) else { return rispondi(f, &non_attivo()) };
+                // la cartella scelta deve esserci ancora: cancellata o su un disco staccato non si ricrea
+                let scelta = piano.cartella.clone().filter(|c| c.is_dir());
+                let (Some(scelta), Some(base)) = (scelta, telefono::cartella_del_telefono(&piano, d)) else {
+                    return rispondi(f, &non_attivo());
+                };
+                if piano.ferma {
+                    return rispondi(f, &Risposta::errore("fermato", "fermato dal PC"));
+                }
+                // prima di creare cartelle
+                if let Some(no) = condivisione::annuncio_sbagliato(byte, &sha256) {
+                    return rispondi(f, &no);
+                }
+                condivisione::ripassa_parziali(&base);
                 let Some((dove, nome)) = telefono::pezzi(&percorso).and_then(|p| telefono::posto(&base, &p)) else {
                     return rispondi(f, &Risposta::errore("nome_non_valido", "percorso non valido"));
                 };
-                condivisione::ricevi_in(f, &dove, &nome, byte, &sha256, Some(modificato), &ancora)
+                // «Ferma» o «Non fare più il backup» premuti sul PC interrompono anche il file che sta arrivando
+                let continua = || {
+                    telefono::vivo(&d.chiave);
+                    let p = telefono::piano(&d.chiave);
+                    ancora() && !p.ferma && p.cartella.as_ref() == Some(&scelta)
+                };
+                condivisione::ricevi_in(f, &dove, &nome, byte, &sha256, Some(modificato), &continua)
             }
             Richiesta::TelStato { fatti, totali, byte, errori, finito } => {
                 let giro = telefono::Giro { quando: 0, fatti, totali, byte, errori, finito };
@@ -1057,6 +1100,10 @@ fn cestina(percorsi: &[String]) -> Risposta {
                 errori.push(tf("non si può togliere: {0}", &[testo]));
                 continue;
             }
+            if solo_disco_intero(&reale, &radici) {
+                errori.push(tf("in un disco intero condiviso dal telefono non si cestina: {0}", &[testo]));
+                continue;
+            }
             match sicuro::cestino(&reale, true) {
                 Ok(()) => fatti += 1,
                 Err(e) => errori.push(format!("{testo}: {e}")),
@@ -1064,6 +1111,12 @@ fn cestina(percorsi: &[String]) -> Risposta {
         }
     });
     Risposta::Cestinati { fatti, errori: pochi_errori(errori) }
+}
+
+/// Contro le cancellazioni per sbaglio: dove si e' condiviso un disco intero il telefono legge e copia,
+/// non cestina. Una cartella condivisa apposta dentro quel disco torna a permetterlo.
+fn solo_disco_intero(reale: &Path, radici: &[PathBuf]) -> bool {
+    radici.iter().filter(|r| reale.starts_with(r)).all(|r| r.parent().is_none())
 }
 
 /// Al telefono vanno i primi errori, corti, e quanti altri ce ne sono.
@@ -1095,5 +1148,20 @@ fn annulla_ultimo() -> Risposta {
             Risposta::Annullato { rimessi: u32::try_from(rimessi).unwrap_or(u32::MAX), problemi }
         }
         Err(e) => Risposta::errore("annulla_fallito", &e.to_string()),
+    }
+}
+
+#[cfg(all(test, windows))]
+mod prove_disco_intero {
+    use super::*;
+
+    #[test]
+    fn in_un_disco_intero_non_si_cestina() {
+        let disco = PathBuf::from(r"\\?\N:\");
+        let film = PathBuf::from(r"\\?\N:\film");
+        let file = film.join("a.mkv");
+        assert!(solo_disco_intero(&file, std::slice::from_ref(&disco)));
+        assert!(!solo_disco_intero(&file, &[disco, film.clone()]), "cartella condivisa apposta");
+        assert!(!solo_disco_intero(&file, &[film]));
     }
 }

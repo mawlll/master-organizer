@@ -26,6 +26,21 @@ object Nucleo {
 
 class Problema(messaggio: String) : Exception(messaggio)
 
+/** Marca e nome commerciale del telefono, con la sigla: «OnePlus 11 5G (CPH2449)». */
+fun modelloTelefono(): String {
+    fun prop(nome: String) = runCatching {
+        Runtime.getRuntime().exec(arrayOf("/system/bin/getprop", nome)).inputStream.bufferedReader().use { it.readText().trim() }
+    }.getOrDefault("")
+    // il nome commerciale ogni marca lo scrive in un posto suo; chi non lo scrive resta con la sigla
+    val commerciale = sequenceOf("ro.product.marketname", "ro.vendor.oplus.market.name", "ro.oplus.market.name", "ro.config.marketing_name")
+        .map(::prop).firstOrNull { it.isNotEmpty() }
+    val sigla = android.os.Build.MODEL.orEmpty()
+    val marca = android.os.Build.MANUFACTURER.orEmpty().replaceFirstChar { it.uppercase() }
+    val nome = commerciale ?: sigla
+    val conMarca = if (nome.startsWith(marca, ignoreCase = true)) nome else "$marca $nome"
+    return if (commerciale == null) conMarca else "$conMarca ($sigla)"
+}
+
 /** Dove si lavora: un PC abbinato o questo telefono. Stessi comandi per tutti e due. */
 sealed interface Dove {
     val titolo: String

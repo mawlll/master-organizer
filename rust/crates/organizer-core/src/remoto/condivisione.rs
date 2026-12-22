@@ -11,11 +11,13 @@
 //!   interrotto riprende dal parziale. Sul PC Windows il file ricevuto e' segnato «scaricato da
 //!   internet», cosi' Windows avvisa prima di aprire un programma. Niente si apre da solo.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use sha2::{Digest, Sha256};
 
@@ -66,6 +68,62 @@ fn togli_parziali_vecchi(c: &Path) {
             let _ = fs::remove_file(v.path());
         }
     }
+}
+
+/// Ogni quanto si ripassa la cartella di un backup in cerca di parziali abbandonati.
+const RIPASSO: Duration = Duration::from_secs(24 * 3600);
+
+/// Nel backup del telefono i parziali stanno in tutto l'albero: si ripassa al massimo una volta al
+/// giorno per cartella, da parte, senza seguire i collegamenti.
+pub(super) fn ripassa_parziali(base: &Path) {
+    static FATTI: Mutex<BTreeMap<PathBuf, Instant>> = Mutex::new(BTreeMap::new());
+    fn giu(c: &Path, profondita: usize) {
+        togli_parziali_vecchi(c);
+        let Ok(it) = fs::read_dir(c) else { return };
+        for v in it.flatten() {
+            if profondita < 40 && v.file_type().is_ok_and(|t| t.is_dir()) {
+                giu(&v.path(), profondita + 1);
+            }
+        }
+    }
+    let mut fatti = FATTI.lock().unwrap_or_else(|e| e.into_inner());
+    if fatti.get(base).is_some_and(|q| q.elapsed() < RIPASSO) {
+        return;
+    }
+    fatti.insert(base.to_path_buf(), Instant::now());
+    let base = base.to_path_buf();
+    std::thread::spawn(move || giu(&base, 0));
+}
+
+/// I parziali che qualcuno sta scrivendo adesso: due ricezioni non toccano lo stesso file.
+static IN_ARRIVO: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+
+struct Occupato(String);
+
+impl Drop for Occupato {
+    fn drop(&mut self) {
+        IN_ARRIVO.lock().unwrap_or_else(|e| e.into_inner()).remove(&self.0);
+    }
+}
+
+/// Aspetta un attimo: dopo una caduta chi riceveva se ne accorge subito dopo la riconnessione.
+fn occupa(p: &Path) -> Option<Occupato> {
+    let chiave = p.to_string_lossy().to_lowercase();
+    for _ in 0..40 {
+        if IN_ARRIVO.lock().unwrap_or_else(|e| e.into_inner()).insert(chiave.clone()) {
+            return Some(Occupato(chiave));
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    None
+}
+
+/// Peso e impronta annunciati dal telefono: se non vanno, la risposta da dargli.
+pub(super) fn annuncio_sbagliato(byte: u64, sha256: &str) -> Option<Risposta> {
+    if sha256.len() != 64 || !sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Some(Risposta::errore("impronta_non_valida", "impronta non valida"));
+    }
+    (byte > MASSIMO_CARICA).then(|| Risposta::errore("troppo_grande", "file troppo grande"))
 }
 
 fn fuori() -> Risposta {
@@ -207,17 +265,17 @@ pub(super) fn ricevi_in(
     modificato: Option<u64>,
     ancora: &dyn Fn() -> bool,
 ) -> io::Result<()> {
-    if sha256.len() != 64 || !sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return rispondi(f, &Risposta::errore("impronta_non_valida", "impronta non valida"));
-    }
-    if byte > MASSIMO_CARICA {
-        return rispondi(f, &Risposta::errore("troppo_grande", "file troppo grande"));
+    if let Some(no) = annuncio_sbagliato(byte, sha256) {
+        return rispondi(f, &no);
     }
     // nel backup del telefono i parziali si riprendono, e rileggere la cartella a ogni foto costa
     if modificato.is_none() {
         togli_parziali_vecchi(c);
     }
     let parziale = parziale_di(c, nome);
+    let Some(_occupato) = occupa(&parziale) else {
+        return rispondi(f, &Risposta::errore("occupato", "questo file sta già arrivando"));
+    };
     // un parziale vecchio piu' lungo del file annunciato non e' di questo file: si riparte
     let gia = fs::metadata(&parziale).map(|m| m.len()).unwrap_or(0);
     let da_byte = if gia <= byte { gia } else { 0 };
@@ -280,6 +338,11 @@ pub(super) fn ricevi_in(
 
 /// L'impronta SHA-256 di un file, in esadecimale.
 pub fn impronta_file(p: &Path) -> io::Result<String> {
+    impronta_con(p, &mut || Ok(()))
+}
+
+/// Come [`impronta_file`], chiamando `intanto` a ogni blocco letto (per tenere vivo il collegamento).
+pub(super) fn impronta_con(p: &Path, intanto: &mut dyn FnMut() -> io::Result<()>) -> io::Result<String> {
     let mut file = File::open(p)?;
     let mut h = Sha256::new();
     let mut buf = vec![0u8; 1 << 16];
@@ -289,6 +352,7 @@ pub fn impronta_file(p: &Path) -> io::Result<String> {
             break;
         }
         h.update(buf.get(..n).unwrap_or_default());
+        intanto()?;
     }
     Ok(in_esadecimale(&h.finalize()))
 }

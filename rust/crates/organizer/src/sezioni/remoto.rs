@@ -194,10 +194,10 @@ impl Remoto {
 
     pub fn revoca(&mut self, i: usize, f: &mut Finestra) {
         let Some(d) = self.dispositivi.get(i).cloned() else { return };
-        let domanda = tf("Revocare «{0}»? Non potrà più collegarsi finché non lo abbini di nuovo con il QR.", &[&d.nome]);
+        let domanda = tf("Revocare «{0}»? Non potrà più collegarsi finché non lo abbini di nuovo con il QR.", &[&d.etichetta()]);
         f.chiedi::<Remoto>(&t(TITOLO), domanda, move |s, f| {
             match dispositivi::revoca(&d.chiave) {
-                Ok(_) => f.stato(tf("Telefono revocato: {0}", &[&d.nome])),
+                Ok(_) => f.stato(tf("Telefono revocato: {0}", &[&d.etichetta()])),
                 Err(e) => f.mostra_errore(&t(TITOLO), e),
             }
             s.dispositivi = dispositivi::elenco();
@@ -356,7 +356,7 @@ impl Scheda for Remoto {
                 let quando = chrono::DateTime::from_timestamp(i64::try_from(d.ultimo).unwrap_or(0), 0)
                     .map(|x| x.with_timezone(&chrono::Local).format("%d/%m/%Y %H:%M").to_string())
                     .unwrap_or_default();
-                ui.label(RichText::new(format!("{}  ·  {}", d.nome, tf("ultimo collegamento {0}", &[&quando]))).color(p.testo));
+                ui.label(RichText::new(format!("{}  ·  {}", d.etichetta(), tf("ultimo collegamento {0}", &[&quando]))).color(p.testo));
             });
         }
         if let Some(i) = revoca {

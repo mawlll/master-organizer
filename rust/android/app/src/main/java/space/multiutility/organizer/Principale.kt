@@ -106,6 +106,7 @@ class Principale : ComponentActivity() {
             "avvia",
             "dati" to File(filesDir, "organizer").path,
             "casa" to memoria().path,
+            "modello" to modelloTelefono(),
             "lingua" to java.util.Locale.getDefault().language,
         )
         Aspetti.carica(this)

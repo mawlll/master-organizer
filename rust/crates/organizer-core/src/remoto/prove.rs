@@ -1779,3 +1779,94 @@ fn il_telefono_copia_solo_quello_che_manca() {
     let fermato = copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| true, &|_| {}).unwrap();
     assert!(fermato.fermato && fermato.fatti == 0);
 }
+
+#[test]
+fn il_backup_del_telefono_accorcia_i_nomi_lunghi_sempre_allo_stesso_modo() {
+    use super::telefono::pezzi;
+    let lungo = format!("Download/{}.pdf", "è".repeat(300));
+    let a = pezzi(&lungo).unwrap();
+    assert_eq!(a, pezzi(&lungo).unwrap());
+    assert!(a[1].encode_utf16().count() <= 200 && a[1].ends_with(".pdf"), "{}", a[1]);
+    let altro = format!("Download/{}x.pdf", "è".repeat(300));
+    assert_ne!(a, pezzi(&altro).unwrap(), "due nomi diversi restano diversi");
+}
+
+#[test]
+fn il_ferma_e_la_cartella_del_backup_del_telefono() {
+    use super::telefono;
+    let p = Prova::nuova();
+    let (_s, mut c, _cond) = con_telefono(&p);
+    let chiave = dispositivi::elenco()[0].chiave.clone();
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let salva = |c: &mut Canale<TcpStream>, sha256: String| {
+        chiedi(c, &Richiesta::TelSalva { percorso: "a/b/c.txt".into(), byte: 1, modificato: 1, sha256 })
+    };
+    let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap();
+    // impronta sbagliata: nessuna cartella creata
+    assert_eq!(codice(&salva(&mut c, "no".into())), "impronta_non_valida");
+    assert!(!base.exists());
+    // «Ferma» di un ordine non ancora preso: arriva al telefono al primo messaggio
+    telefono::avvia(&chiave).unwrap();
+    telefono::ferma(&chiave).unwrap();
+    assert_eq!(codice(&salva(&mut c, sha(b"x"))), "fermato");
+    // al giro dopo (nuova domanda del piano) non vale piu'
+    assert!(matches!(chiedi(&mut c, &Richiesta::TelPiano), Risposta::TelPiano { ferma: false, .. }));
+    // cartella cancellata: non si ricrea
+    std::fs::remove_dir_all(&dove).unwrap();
+    assert_eq!(codice(&salva(&mut c, sha(b"x"))), "non_attivo");
+    assert!(!dove.exists());
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::togli_cartella(&chiave).unwrap();
+    assert_eq!(codice(&salva(&mut c, sha(b"x"))), "non_attivo");
+}
+
+#[test]
+fn il_modello_del_telefono_si_vede_e_il_nome_non_cambia() {
+    let p = Prova::nuova();
+    let (_s, mut c, _cond) = con_telefono(&p);
+    let prima = dispositivi::elenco()[0].clone();
+    assert_eq!(prima.etichetta(), prima.nome, "senza modello resta il nome");
+    let _ = chiedi(&mut c, &Richiesta::TelPiano);
+    dispositivi::visto(&prima.chiave, "Marca Uno (AB12)\u{202e}\n");
+    let d = dispositivi::elenco()[0].clone();
+    assert_eq!((d.nome.as_str(), d.modello.as_str()), (prima.nome.as_str(), "Marca Uno (AB12)"));
+    assert!(d.etichetta().ends_with("Marca Uno (AB12)"));
+    dispositivi::visto(&d.chiave, "");
+    assert_eq!(dispositivi::elenco()[0].modello, d.modello, "una versione vecchia non lo cancella");
+}
+
+#[test]
+fn due_ricezioni_non_scrivono_lo_stesso_file() {
+    use super::telefono;
+    let p = Prova::nuova();
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let ordine = Richiesta::TelSalva { percorso: "a.txt".into(), byte: 3, modificato: 1, sha256: sha(b"abc") };
+    let mut primo = collega(&s, &mie, &pc, &[]).unwrap();
+    assert!(matches!(chiedi(&mut primo, &ordine), Risposta::Pronto { .. }));
+    let mut secondo = collega(&s, &mie, &pc, &[]).unwrap();
+    assert_eq!(codice(&chiedi(&mut secondo, &ordine)), "occupato");
+    primo.invia(DATI, b"abc").unwrap();
+    assert!(matches!(primo.ricevi_json::<Risposta>().unwrap(), Risposta::Ricevuto { .. }));
+}
+
+#[cfg(windows)]
+#[test]
+fn i_dischi_interi_si_tranne_quello_di_windows() {
+    use std::path::Path;
+    let _p = Prova::nuova();
+    let sistema = crate::ambiente::variabile_piena("SystemDrive").unwrap_or_else(|| "C:".into());
+    for x in [format!("{sistema}\\"), format!("\\\\?\\{sistema}\\")] {
+        assert!(comandi::controlla(Path::new(&x)).is_err(), "{x}");
+    }
+    for x in ["N:\\", "\\\\?\\N:\\"] {
+        assert!(comandi::controlla(Path::new(x)).is_ok(), "{x}");
+    }
+}

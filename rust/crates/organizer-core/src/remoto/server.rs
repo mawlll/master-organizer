@@ -285,7 +285,7 @@ fn servi(s: TcpStream, da: Fonte, stato: &Stato, ferma: &Ferma) {
             _ => false,
         }
     });
-    let Ok((mut canale, _)) = esito else {
+    let Ok((mut canale, presentazione)) = esito else {
         stato.limite.fallito(da);
         return;
     };
@@ -309,7 +309,7 @@ fn servi(s: TcpStream, da: Fonte, stato: &Stato, ferma: &Ferma) {
         }
         if primo {
             primo = false;
-            dispositivi::visto(&chiave);
+            dispositivi::visto(&chiave, &presentazione.modello);
             // da qui ogni pezzo intero ha TEMPO_FERMO
             canale.limita(Some(TEMPO_FERMO));
         }

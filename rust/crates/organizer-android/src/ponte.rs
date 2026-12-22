@@ -126,6 +126,11 @@ fn esegui(v: &Value) -> Esito {
         "carica" => carica(testo(v, "pc")?, Path::new(testo(v, "file")?), testo(v, "cartella")?),
         "backup" => backup(testo(v, "pc")?, v.get("origini").and_then(Value::as_array).ok_or("manca origini")?),
         "avanzamento" => Ok(json!({"fatti": FATTI.load(Ordering::SeqCst), "totale": TOTALE.load(Ordering::SeqCst)})),
+        // il giro di backup azzera «ferma» all'inizio, non dopo aver preparato i dati
+        "backup_inizio" => {
+            FERMA.store(false, Ordering::SeqCst);
+            Ok(json!({}))
+        }
         "ferma" => {
             FERMA.store(true, Ordering::SeqCst);
             Ok(json!({}))
@@ -146,6 +151,9 @@ fn avvia(v: &Value) -> Esito {
     // la «casa» e' la memoria del telefono: il Cestino dell'app sta li' (spostare e' un attimo)
     if let Some(c) = v.get("casa").and_then(Value::as_str) {
         ambiente::forza_casa(Some(Path::new(c)));
+    }
+    if let Some(m) = v.get("modello").and_then(Value::as_str) {
+        organizer_core::remoto::canale::imposta_modello(m);
     }
     let lingua = organizer_core::lingua::imposta(v.get("lingua").and_then(Value::as_str));
     Ok(json!({"versione": organizer_core::VERSIONE, "lingua": lingua}))
@@ -272,7 +280,7 @@ fn locale(r: Richiesta) -> Esito {
     if trasferimento(&r) {
         return Err("non serve sul telefono".into());
     }
-    let d = Dispositivo { nome: "Questo telefono".into(), chiave: String::new(), aggiunto: 0, ultimo: 0, revocato: false };
+    let d = Dispositivo { nome: "Questo telefono".into(), chiave: String::new(), aggiunto: 0, ultimo: 0, revocato: false, modello: String::new() };
     let mut m = Memoria::default();
     GestoreBase.gestisci(&d, r, &mut m).map_err(err)?;
     let risposta = m.uscita.into_iter().next().ok_or("nessuna risposta")?;
@@ -373,7 +381,8 @@ fn backup(id: &str, origini: &[Value]) -> Esito {
         .map(|o| Ok(Origine { percorso: testo(o, "percorso")?.into(), nome: testo(o, "nome")?.to_string() }))
         .collect::<Result<Vec<_>, String>>()?;
     let pc = trova_pc(id)?;
-    inizia_trasferimento(0, 0);
+    TOTALE.store(0, Ordering::SeqCst);
+    FATTI.store(0, Ordering::SeqCst);
     let e = copia(
         || apri(&pc),
         &origini,

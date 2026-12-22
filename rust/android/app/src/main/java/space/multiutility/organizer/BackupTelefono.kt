@@ -104,6 +104,17 @@ object BackupTelefono {
     var esito by mutableStateOf<JSONObject?>(null)
         private set
     var errore by mutableStateOf<String?>(null)
+    /** «Ferma» (o Android che chiude il lavoro): vale anche per i PC che vengono dopo. */
+    @Volatile
+    var fermato = false
+    /** Quando un giro verso un PC e' fallito: l'ordine non si ritenta subito. */
+    val fallito = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private var saltate = 0
+
+    fun ferma() {
+        fermato = true
+        runCatching { Nucleo.op("ferma") }
+    }
 
     private fun preferenze(ctx: Context) = ctx.getSharedPreferences("backup", Context.MODE_PRIVATE)
 
@@ -123,15 +134,21 @@ object BackupTelefono {
         }
         esito = null
         errore = null
+        saltate = 0
+        fermato = false
+        fallito.remove(pc.id)
         try {
+            Nucleo.op("backup_inizio")
             val p = piano(pc)
             if (!p.optBoolean("pronto")) return
             val origini = prepara(ctx, p.getJSONArray("categorie").testi().toSet())
             val r = Nucleo.op("backup", "pc" to pc.id, "origini" to origini)
+            if (saltate > 0) r.put("errori", r.optInt("errori") + saltate)
             esito = r
             if (!r.optBoolean("fermato")) preferenze(ctx).edit().putLong("ultimo_${pc.id}", System.currentTimeMillis()).apply()
         } catch (e: Exception) {
             errore = e.message ?: e.toString()
+            fallito[pc.id] = System.currentTimeMillis()
         } finally {
             inCorso = false
         }
@@ -164,10 +181,13 @@ object BackupTelefono {
         fun salva(voce: String, nome: String, testo: () -> String) {
             if (voce !in voci || !concesso(ctx, voce)) return
             val f = File(dati, nome)
-            val nuovo = testo().toByteArray()
-            // uguale a prima: non si riscrive, cosi' la data resta e il PC lo riconosce
-            if (!f.isFile || !f.readBytes().contentEquals(nuovo)) f.writeBytes(nuovo)
-            aggiungi(f, "Dati del telefono/$nome")
+            // una voce che il telefono non lascia leggere non ferma le foto e il resto
+            runCatching {
+                val nuovo = testo().toByteArray()
+                // uguale a prima: non si riscrive, cosi' la data resta e il PC lo riconosce
+                if (!f.isFile || !f.readBytes().contentEquals(nuovo)) f.writeBytes(nuovo)
+                aggiungi(f, "Dati del telefono/$nome")
+            }.onFailure { saltate++ }
         }
         salva("contatti", "contatti.vcf") { contatti(ctx) }
         salva("agenda", "agenda.ics") { agenda(ctx) }
@@ -184,7 +204,7 @@ object BackupTelefono {
             }
             tutto.toString(1)
         }
-        if ("app" in voci) {
+        if ("app" in voci) runCatching {
             val pm = ctx.packageManager
             val elenco = JSONArray()
             val app = pm.getInstalledApplications(0)
@@ -199,7 +219,7 @@ object BackupTelefono {
                 }
             }
             salva("app", "app.json") { elenco.toString(1) }
-        }
+        }.onFailure { saltate++ }
         return origini
     }
 
@@ -272,10 +292,15 @@ fun AscoltaOrdiniDelPc() {
                         for (x in pcs) {
                             val pc = SuPc(x.getString("id"), x.getString("nome"))
                             runCatching {
-                                if (BackupTelefono.piano(pc).optBoolean("avvia")) {
-                                    avviaInDisparte(ctx.applicationContext, pc)
-                                } else if (giri == 0) {
-                                    BackupTelefono.seTocca(ctx.applicationContext, pc)
+                                val piano = BackupTelefono.piano(pc)
+                                if (piano.optBoolean("avvia") && piano.optBoolean("pronto")) {
+                                    // dopo un fallimento si aspetta, non si ripete ogni 8 secondi
+                                    if (System.currentTimeMillis() - (BackupTelefono.fallito[pc.id] ?: 0L) > 300_000L) {
+                                        avviaInDisparte(ctx.applicationContext, pc)
+                                    }
+                                } else if (!piano.optBoolean("avvia")) {
+                                    BackupTelefono.fallito.remove(pc.id)
+                                    if (giri == 0) BackupTelefono.seTocca(ctx.applicationContext, pc)
                                 }
                             }
                         }
@@ -373,7 +398,7 @@ fun PaginaBackupTelefono(pc: SuPc, indietro: () -> Unit) {
                         Text(stringResource(R.string.copia_cerco))
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                     }
-                    OutlinedButton(onClick = { Nucleo.op("ferma") }) { Text(stringResource(R.string.ferma)) }
+                    OutlinedButton(onClick = { BackupTelefono.ferma() }) { Text(stringResource(R.string.ferma)) }
                 } else {
                     Button(onClick = { avviaInDisparte(ctx.applicationContext, pc) }) { Text(stringResource(R.string.copia_avvia)) }
                 }
@@ -424,16 +449,19 @@ private fun SceltaCartelle(chiudi: () -> Unit) {
 class BackupAutomatico : JobService() {
     override fun onStartJob(p: JobParameters): Boolean {
         val ctx = applicationContext
+        BackupTelefono.fermato = false
         disparte.launch {
             runCatching {
                 Nucleo.op(
                     "avvia",
                     "dati" to File(ctx.filesDir, "organizer").path,
                     "casa" to Environment.getExternalStorageDirectory().path,
+                    "modello" to modelloTelefono(),
                     "lingua" to java.util.Locale.getDefault().language,
                 )
                 if (Environment.isExternalStorageManager()) {
                     for (x in Nucleo.op("pc").getJSONArray("pc").oggetti()) {
+                        if (BackupTelefono.fermato) break
                         runCatching { BackupTelefono.seTocca(ctx, SuPc(x.getString("id"), x.getString("nome"))) }
                     }
                 }
@@ -444,7 +472,7 @@ class BackupAutomatico : JobService() {
     }
 
     override fun onStopJob(p: JobParameters): Boolean {
-        runCatching { Nucleo.op("ferma") }
+        BackupTelefono.ferma()
         return true
     }
 

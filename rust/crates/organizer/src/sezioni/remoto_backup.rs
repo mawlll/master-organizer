@@ -75,13 +75,16 @@ impl Remoto {
         let p = f.palette();
         let mut esito = None;
         ui.add_space(6.0);
-        ui.label(RichText::new(&d.nome).strong().color(p.testo));
+        ui.label(RichText::new(d.etichetta()).strong().color(p.testo));
         ui.horizontal(|ui| {
             if ui.add(Pulsante::new(t("Scegli la cartella"), p)).clicked() {
                 let iniziale = piano.cartella.as_ref().map(|c| c.display().to_string()).unwrap_or_default();
                 if let Some(c) = scegli_cartella(&iniziale) {
                     esito = Some(telefono::metti_cartella(&d.chiave, &c));
                 }
+            }
+            if piano.cartella.is_some() && ui.add(Pulsante::new(t("Non fare più il backup"), p)).clicked() {
+                esito = Some(telefono::togli_cartella(&d.chiave));
             }
             match &piano.cartella {
                 Some(c) => ui.add(egui::Label::new(RichText::new(c.display().to_string()).color(p.testo)).truncate()),
@@ -109,7 +112,7 @@ impl Remoto {
                 if ui.add(Pulsante::new(t("Ferma il backup"), p)).clicked() {
                     esito = Some(telefono::ferma(&d.chiave));
                 }
-            } else if ui.add_enabled(piano.cartella.is_some() && self.acceso(), Pulsante::new(t("Avvia il backup"), p)).clicked() {
+            } else if ui.add_enabled(piano.cartella.as_ref().is_some_and(|c| c.is_dir()) && self.acceso(), Pulsante::new(t("Avvia il backup"), p)).clicked() {
                 esito = Some(telefono::avvia(&d.chiave));
             }
             if let Some(dove) = telefono::cartella_del_telefono(piano, d).filter(|c| c.is_dir())

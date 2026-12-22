@@ -15,13 +15,14 @@ use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 
 use crate::base::{Errore, Esito};
 use crate::lingua::t;
 use crate::sicuro::problema_nome;
 
 use super::dispositivi::Dispositivo;
-use super::{cartella, scrivi_intero};
+use super::{cartella, in_esadecimale, scrivi_intero};
 
 /// Cosa si puo' salvare (lista chiusa, l'ordine e' quello della finestra).
 pub const CATEGORIE: [&str; 10] =
@@ -110,7 +111,7 @@ fn cambia(chiave: &str, via: impl FnOnce(&mut Piano)) -> Esito<Piano> {
     Ok(fatto)
 }
 
-/// La cartella sul PC dove salvare (stessi limiti delle cartelle condivise: niente dischi interi, casa, sistema).
+/// La cartella sul PC dove salvare (stessi limiti delle cartelle condivise).
 pub fn metti_cartella(chiave: &str, p: &Path) -> Esito<()> {
     super::comandi::controlla(p)?;
     if !p.is_dir() {
@@ -118,6 +119,27 @@ pub fn metti_cartella(chiave: &str, p: &Path) -> Esito<()> {
     }
     let p = p.to_path_buf();
     cambia(chiave, |x| x.cartella = Some(p)).map(drop)
+}
+
+/// «Non fare più il backup»: senza cartella il telefono non scrive più niente. I file restano.
+pub fn togli_cartella(chiave: &str) -> Esito<()> {
+    cambia(chiave, |x| {
+        x.cartella = None;
+        x.richiesta = 0;
+        // anche il giro in corso si ferma
+        x.ferma = true;
+    })
+    .map(drop)
+}
+
+/// Il telefono chiede il piano (lo fa all'inizio di ogni giro): un «Ferma» rimasto da prima, senza
+/// giro in corso, non vale per quello che sta per partire.
+pub fn domanda(chiave: &str) -> Piano {
+    let p = piano(chiave);
+    if p.ferma && p.richiesta == 0 && in_corso(chiave).is_none() {
+        return cambia(chiave, |x| x.ferma = false).unwrap_or(p);
+    }
+    p
 }
 
 pub fn metti_categoria(chiave: &str, categoria: &str, accesa: bool) -> Esito<()> {
@@ -165,12 +187,19 @@ pub fn in_corso(chiave: &str) -> Option<Giro> {
     m.as_ref()?.get(chiave).filter(|g| adesso().saturating_sub(g.quando) < FERMO_DOPO).cloned()
 }
 
+/// Arrivano ancora pezzi di un file: il giro e' vivo anche se il telefono non manda notizie.
+pub fn vivo(chiave: &str) {
+    let mut m = IN_CORSO.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(g) = m.as_mut().and_then(|m| m.get_mut(chiave)) {
+        g.quando = adesso();
+    }
+}
+
 /// Il telefono racconta a che punto e'. Restituisce il piano (per sapere se deve fermarsi).
 pub fn avanzamento(chiave: &str, mut giro: Giro) -> Esito<Piano> {
     giro.quando = adesso();
     let mut m = IN_CORSO.lock().unwrap_or_else(|e| e.into_inner());
     let m = m.get_or_insert_with(HashMap::new);
-    let nuovo = !m.contains_key(chiave);
     if giro.finito {
         m.remove(chiave);
         return cambia(chiave, |x| {
@@ -180,11 +209,37 @@ pub fn avanzamento(chiave: &str, mut giro: Giro) -> Esito<Piano> {
         });
     }
     m.insert(chiave.to_string(), giro);
-    if nuovo {
-        // il giro e' partito: l'ordine non serve piu'
+    let p = piano(chiave);
+    if p.richiesta != 0 {
+        // il giro e' partito: l'ordine non serve piu' (anche se quello di prima era caduto a meta')
         return cambia(chiave, |x| x.richiesta = 0);
     }
-    Ok(piano(chiave))
+    Ok(p)
+}
+
+/// Quanto puo' essere lungo un nome (unita' UTF-16): resta posto per « (999)» e per il parziale.
+const NOME_LUNGO: usize = 200;
+
+/// Accorcia un nome troppo lungo sempre allo stesso modo: inizio, impronta del nome intero, estensione.
+fn accorcia(n: String) -> String {
+    // Windows conta le unita' UTF-16, Linux e macOS i byte
+    let lungo = |c: char| if cfg!(windows) { c.len_utf16() } else { c.len_utf8() };
+    if n.chars().map(lungo).sum::<usize>() <= NOME_LUNGO {
+        return n;
+    }
+    let coda = n.rfind('.').map(|i| &n[i..]).filter(|c| c.len() <= 20).unwrap_or("");
+    let mut sigla = in_esadecimale(&Sha256::digest(n.as_bytes()));
+    sigla.truncate(8);
+    let mut resta = NOME_LUNGO - coda.chars().map(lungo).sum::<usize>() - 9;
+    let radice: String = n
+        .chars()
+        .take_while(|c| {
+            let sta = lungo(*c) <= resta;
+            resta = resta.saturating_sub(lungo(*c));
+            sta
+        })
+        .collect();
+    format!("{radice}~{sigla}{coda}")
 }
 
 /// Un pezzo di percorso scritto da Android reso valido anche per Windows.
@@ -213,7 +268,7 @@ fn ripulisci(pezzo: &str) -> Option<String> {
     if n.starts_with('.') || problema_nome(&n).is_some() {
         n.insert(0, '_');
     }
-    super::condivisione::nome_accettabile(&n)
+    super::condivisione::nome_accettabile(&accorcia(n))
 }
 
 /// I pezzi puliti di un percorso relativo «DCIM/Camera/foto.jpg»; `None` se non si puo' usare.
