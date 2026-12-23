@@ -361,6 +361,13 @@
   "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
  },
  "novita": {
+  "0.27.1": [
+   "Behoben (Windows): Mit aktiviertem „Als Administrator starten“ liefen geplante Aufgaben nicht mehr an. Die Berechtigung wird jetzt nur noch beim Öffnen des Fensters abgefragt, und die Aufgaben laufen mit normalen Rechten. Deine Wahl bleibt erhalten: Beim ersten Öffnen wird alles von selbst richtiggestellt.",
+   "Behoben: Wenn die Grafikkarte ausfällt (Treiber aktualisiert oder hängengeblieben), schließt sich das Programm nicht mehr mitten in einer Arbeit. Es lässt sie fertig werden und öffnet das Fenster von selbst wieder.",
+   "Windows: Wenn du die Administratorberechtigung nicht erteilst, kannst du über eine Schaltfläche auf der Startseite die Nachfrage abschalten.",
+   "Planen: Wenn Windows eine Aufgabe nicht ausschalten oder entfernen lässt, sagt es das Programm. Vorher schien sie ausgeschaltet, lief aber weiter.",
+   "Automatische Updates: Was wegen fehlender Rechte liegen blieb, wird nachgeholt, sobald du das Programm als Administrator öffnest."
+  ],
   "0.27.0": [
    "Neuer Bereich E-Mail in der Gruppe Export: kopiert ein ganzes Postfach (IMAP) in Ordner auf dem Computer. Jede Nachricht hat die vollständige .eml-Datei, eine Seite zum Lesen und die Anhänge; spätere Sicherungen holen nur die neuen Nachrichten.",
    "E-Mail: Gmail und Outlook auch mit Anmeldung im Browser, ohne dem Programm das Passwort zu geben. Dafür brauchst du ein einziges Mal eine eigene App, die du bei Google oder Microsoft erstellst: Das Tutorial erklärt es Schritt für Schritt.",

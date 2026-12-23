@@ -361,6 +361,13 @@
   "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.27.1": [
+   "Opgelost (Windows): met ‘Als administrator starten’ aan startten geplande taken niet meer. De toestemming wordt nu alleen gevraagd als je het venster opent en de taken draaien met normale rechten. Je keuze blijft: bij de eerste keer openen komt alles vanzelf goed.",
+   "Opgelost: als de videokaart uitvalt (stuurprogramma bijgewerkt of vastgelopen), sluit het programma niet meer midden in een taak. Het laat de taak afmaken en opent het venster vanzelf weer.",
+   "Windows: geef je geen beheerderstoestemming, dan kun je met een knop op de startpagina instellen dat er niet meer om gevraagd wordt.",
+   "Plannen: als Windows een taak niet laat uitzetten of verwijderen, zegt het programma dat. Eerst leek de taak uit te staan, maar bleef die draaien.",
+   "Automatische updates: wat bleef liggen door ontbrekende rechten, wordt opnieuw gedaan zodra je het programma als administrator opent."
+  ],
   "0.27.0": [
    "Nieuwe sectie E-mail, in de groep Exporteren: kopieert een hele mailbox (IMAP) naar mappen op de computer. Elk bericht heeft het volledige .eml-bestand, een pagina om te lezen en de bijlagen; latere kopieën halen alleen de nieuwe berichten op.",
    "E-mail: Gmail en Outlook ook met inloggen in de browser, zonder het programma je wachtwoord te geven. Daarvoor heb je één keer een eigen app nodig, gemaakt bij Google of Microsoft: de handleiding legt het stap voor stap uit.",

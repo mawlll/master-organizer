@@ -361,6 +361,13 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.27.1": [
+   "Parandatud (Windows): kui „Käivita administraatorina“ oli sees, ei käivitunud ajastatud ülesanded enam. Nüüd küsitakse luba ainult akna avamisel ja ülesanded töötavad tavaliste õigustega. Sinu valik jääb alles: esimesel avamisel saab kõik ise korda.",
+   "Parandatud: kui graafikakaardi töö katkeb (draiverit uuendatakse või see hangub), ei sulgu programm enam poole töö pealt. See laseb tööl lõpuni minna ja avab akna ise uuesti.",
+   "Windows: kui sa administraatori luba ei anna, saab avalehe nupuga selle küsimise välja lülitada.",
+   "Ajasta: kui Windows ei lase ülesannet välja lülitada või eemaldada, ütleb programm seda. Varem paistis see väljas olevat, kuid töötas edasi.",
+   "Automaatsed uuendused: puuduvate õiguste tõttu tegemata jäänud uuendused tehakse uuesti kohe, kui avad programmi administraatorina."
+  ],
   "0.27.0": [
    "Uus jaotis E-post rühmas Eksport: kopeerib terve postkasti (IMAP) arvutisse kaustadesse. Igal kirjal on täielik .eml-fail, loetav leht ja manused; järgmised koopiad võtavad ainult uued kirjad.",
    "E-post: Gmail ja Outlook ka brauseris sisselogimisega, ilma programmile parooli andmata. Ühe korra on vaja sinu enda rakendust, mis on loodud Google'is või Microsoftis: juhend selgitab seda samm-sammult.",

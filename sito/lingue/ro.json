@@ -361,6 +361,13 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.27.1": [
+   "Corectat (Windows): cu „Pornește ca administrator” activ, sarcinile programate nu mai porneau. Acum permisiunea se cere doar când deschizi fereastra, iar sarcinile rulează cu permisiuni normale. Alegerea ta rămâne: totul se rezolvă singur la prima deschidere.",
+   "Corectat: dacă placa video se întrerupe (driver actualizat sau blocat), programul nu se mai închide la jumătatea unei operații. O lasă să se termine și redeschide singur fereastra.",
+   "Windows: dacă nu dai permisiunea de administrator, un buton de pe pagina de start îți permite să nu mai fie cerută.",
+   "Planificare: dacă Windows nu lasă o sarcină să fie oprită sau eliminată, programul o spune. Înainte părea oprită, dar continua să ruleze.",
+   "Actualizări automate: cele rămase nefăcute din lipsa permisiunilor se refac imediat ce deschizi programul ca administrator."
+  ],
   "0.27.0": [
    "Secțiune nouă E-mail, în grupul Export: copiază o căsuță de e-mail întreagă (IMAP) în dosare pe computer. Fiecare mesaj are fișierul complet .eml, o pagină de citit și atașamentele; copiile următoare iau doar mesajele noi.",
    "E-mail: Gmail și Outlook și cu autentificare în browser, fără a da parola programului. Ai nevoie, o singură dată, de o aplicație a ta creată la Google sau la Microsoft: ghidul o explică pas cu pas.",

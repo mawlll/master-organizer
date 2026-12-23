@@ -361,6 +361,13 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.27.1": [
+   "Popravljeno (Windows): z vklopljeno možnostjo »Zaženi kot skrbnik« se načrtovana opravila niso več zagnala. Zdaj program za dovoljenje vpraša le, ko odprete okno, opravila pa tečejo z običajnimi dovoljenji. Vaša izbira ostane: ob prvem odprtju se vse uredi samo.",
+   "Popravljeno: če se grafična kartica prekine (gonilnik posodobljen ali zamrznjen), se program ne zapre več sredi dela. Pusti, da se delo konča, in sam znova odpre okno.",
+   "Windows: če skrbniškega dovoljenja ne date, lahko z gumbom na začetni strani izklopite to vprašanje.",
+   "Načrtovanje: če Windows ne dovoli izklopiti ali odstraniti opravila, program to pove. Prej je bilo videti izklopljeno, a je teklo naprej.",
+   "Samodejne posodobitve: tiste, ki so jim manjkala dovoljenja, se ponovijo takoj, ko program odprete kot skrbnik."
+  ],
   "0.27.0": [
    "Nov razdelek Pošta v skupini Izvoz: kopira cel poštni predal (IMAP) v mape v računalniku. Vsako sporočilo ima celotno datoteko .eml, stran za branje in priloge; naslednje kopije vzamejo samo nova sporočila.",
    "Pošta: Gmail in Outlook tudi s prijavo v brskalniku, ne da bi programu dali geslo. Samo enkrat potrebujete svojo aplikacijo, ustvarjeno pri Googlu ali Microsoftu: vodnik to razloži korak za korakom.",

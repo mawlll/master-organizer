@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-22",
+ "aggiornato": "2026-12-23",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -464,6 +464,26 @@
      "s": "p",
      "it": "Segnala un problema con schermata allegata: collaudata contro un server di prova, da provare un invio vero",
      "en": "Report a problem with a screenshot attached: tested against a test server, a real submission still to be tried"
+    },
+    {
+     "s": "f",
+     "it": "Scheda video persa durante un lavoro (Windows): simulata con Vulkan e tolta davvero al programma con DirectX 12; il lavoro finisce, la finestra si riapre da sola e dice com'è andato",
+     "en": "Graphics card lost during a job (Windows): simulated with Vulkan and really removed from the program with DirectX 12; the job finishes, the window reopens by itself and says how it went"
+    },
+    {
+     "s": "d",
+     "it": "Scheda video persa per un guasto vero del driver, e su Linux e Mac",
+     "en": "Graphics card lost through a real driver failure, and on Linux and Mac"
+    },
+    {
+     "s": "f",
+     "it": "Osserva col disco che sparisce e poi torna (Windows): i file di prima non si toccano, quelli nuovi si smistano, e la cartella si riaccende da sola",
+     "en": "Watch with a disk that disappears and then comes back (Windows): the files from before are not touched, the new ones are sorted, and the folder turns itself back on"
+    },
+    {
+     "s": "p",
+     "it": "Attività pianificate con «sempre come amministratore» attivo: corretto dopo un guasto visto su un PC vero; il passaggio dalla vecchia scelta alla nuova è provato con l'installatore, resta da vedere un'attività partire all'ora giusta",
+     "en": "Scheduled tasks with “always as administrator” turned on: fixed after a failure seen on a real PC; moving from the old choice to the new one was tried with the installer, a task starting on time is still to be seen"
     }
    ]
   },

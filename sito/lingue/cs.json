@@ -361,6 +361,13 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.27.1": [
+   "Opraveno (Windows): se zapnutou volbou „Spustit jako správce“ se přestaly spouštět naplánované úlohy. O oprávnění se teď žádá jen při otevření okna a úlohy běží s běžnými právy. Vaše volba zůstává: při prvním otevření se vše napraví samo.",
+   "Opraveno: když grafická karta přestane reagovat (aktualizovaný nebo zaseknutý ovladač), program se už nezavře uprostřed práce. Nechá ji doběhnout a okno sám znovu otevře.",
+   "Windows: pokud oprávnění správce neudělíte, tlačítkem na úvodní stránce lze dotaz vypnout.",
+   "Plánování: pokud Windows nedovolí úlohu vypnout nebo odebrat, program to řekne. Dříve vypadala jako vypnutá, ale běžela dál.",
+   "Automatické aktualizace: ty, kterým chyběla oprávnění, se zopakují, jakmile program otevřete jako správce."
+  ],
   "0.27.0": [
    "Nová sekce Pošta ve skupině Export: zkopíruje celou schránku (IMAP) do složek v počítači. Každá zpráva má úplný soubor .eml, stránku ke čtení a přílohy; další kopie berou jen nové zprávy.",
    "Pošta: Gmail a Outlook také s přihlášením v prohlížeči, aniž byste programu dávali heslo. Jen jednou je potřeba vaše vlastní aplikace vytvořená u Google nebo Microsoftu: návod to vysvětluje krok za krokem.",

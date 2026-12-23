@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-22",
+ "aggiornato_iso": "2026-12-23",
  "mesi": {
   "it": [
    "gennaio",
@@ -33,6 +33,24 @@
   ]
  },
  "versioni": [
+  {
+   "versione": "0.27.1",
+   "data": "2026-12-23",
+   "it": [
+    "Corretto (Windows): con «Avvia come amministratore» attivo le attività pianificate non partivano più. Ora il permesso si chiede solo quando apri la finestra e le attività girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.",
+    "Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude più a metà di un lavoro. Lo lascia finire e riapre la finestra da solo.",
+    "Windows: se non dai il permesso di amministratore, nella pagina iniziale un pulsante permette di non farselo più chiedere.",
+    "Pianifica: se Windows non lascia spegnere o togliere un'attività, il programma lo dice. Prima risultava spenta ma continuava a girare.",
+    "Aggiornamenti automatici: quelli fermi per mancanza di permessi si rifanno appena apri il programma come amministratore."
+   ],
+   "en": [
+    "Fixed (Windows): with “Run as administrator” turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.",
+    "Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.",
+    "Windows: if you do not give administrator permission, a button on the start page lets you stop being asked.",
+    "Schedule: if Windows does not let a task be turned off or removed, the program says so. Before, it looked turned off but kept running.",
+    "Automatic updates: those held back by missing permissions are done again as soon as you open the program as administrator."
+   ]
+  },
   {
    "versione": "0.27.0",
    "data": "2026-12-22",

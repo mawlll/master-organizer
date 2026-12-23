@@ -3293,7 +3293,7 @@ dependencies = [
 
 [[package]]
 name = "organizer"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "chrono",
  "eframe",
@@ -3319,7 +3319,7 @@ dependencies = [
 
 [[package]]
 name = "organizer-android"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "jni 0.21.1",
  "organizer-core",
@@ -3329,7 +3329,7 @@ dependencies = [
 
 [[package]]
 name = "organizer-core"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "ab_glyph",
  "ammonia",
@@ -3383,14 +3383,14 @@ dependencies = [
 
 [[package]]
 name = "organizer-relay"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "organizer-core",
 ]
 
 [[package]]
 name = "organizer-sito"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "organizer-core",
  "serde",
@@ -5869,7 +5869,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.27.0"
+version = "0.27.1"
 dependencies = [
  "organizer-core",
  "ring",

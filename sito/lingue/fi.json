@@ -361,6 +361,13 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.27.1": [
+   "Korjattu (Windows): kun ”Käynnistä järjestelmänvalvojana” oli käytössä, ajoitetut tehtävät eivät enää käynnistyneet. Nyt lupaa pyydetään vain, kun avaat ikkunan, ja tehtävät toimivat tavallisilla oikeuksilla. Valintasi säilyy: asia korjautuu itsestään ensimmäisellä avauskerralla.",
+   "Korjattu: jos näytönohjain keskeytyy (ajuri päivittyy tai jumiutuu), ohjelma ei enää sulkeudu kesken työn. Se antaa työn valmistua ja avaa ikkunan itse uudelleen.",
+   "Windows: jos et anna järjestelmänvalvojan lupaa, aloitussivun painikkeella voit estää sen kysymisen jatkossa.",
+   "Ajoita: jos Windows ei anna poistaa tehtävää tai kytkeä sitä pois, ohjelma kertoo sen. Aiemmin tehtävä näytti olevan pois päältä, mutta jatkoi toimintaansa.",
+   "Automaattiset päivitykset: puuttuvien oikeuksien vuoksi tekemättä jääneet tehdään uudelleen heti, kun avaat ohjelman järjestelmänvalvojana."
+  ],
   "0.27.0": [
    "Uusi Sähköposti-osio Vienti-ryhmässä: kopioi koko postilaatikon (IMAP) tietokoneen kansioihin. Jokaisella viestillä on täydellinen .eml-tiedosto, luettava sivu ja liitteet; myöhemmät kopiot hakevat vain uudet viestit.",
    "Sähköposti: Gmail ja Outlook myös kirjautumalla selaimessa, antamatta salasanaa ohjelmalle. Siihen tarvitaan vain kerran oma, Googlella tai Microsoftilla luotu sovellus: opas selittää sen vaihe vaiheelta.",

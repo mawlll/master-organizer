@@ -361,6 +361,13 @@
   "a_avv": "L'empreinte SHA-256 du certificat avec lequel l'APK est signé est <code class=\"impronta\">{c}</code>. Avec les outils Android : <code>apksigner verify --print-certs {f}</code>. Les mises à jour de l'application ont toujours le même certificat : Android refuse d'installer par-dessus un APK signé par quelqu'un d'autre."
  },
  "novita": {
+  "0.27.1": [
+   "Corrigé (Windows) : avec « Lancer en tant qu'administrateur » activé, les tâches planifiées ne démarraient plus. L'autorisation n'est désormais demandée qu'à l'ouverture de la fenêtre et les tâches s'exécutent avec les droits normaux. Votre choix est conservé : tout se règle tout seul à la première ouverture.",
+   "Corrigé : si la carte graphique s'interrompt (pilote mis à jour ou bloqué), le programme ne se ferme plus au milieu d'un travail. Il le laisse se terminer et rouvre la fenêtre tout seul.",
+   "Windows : si vous ne donnez pas l'autorisation d'administrateur, un bouton sur la page d'accueil permet de ne plus se la voir demander.",
+   "Planifier : si Windows ne laisse pas désactiver ou supprimer une tâche, le programme le dit. Avant, elle paraissait désactivée mais continuait à s'exécuter.",
+   "Mises à jour automatiques : celles restées bloquées faute de droits sont refaites dès que vous ouvrez le programme en tant qu'administrateur."
+  ],
   "0.27.0": [
    "Nouvelle section E-mail, dans le groupe Export : copie une boîte mail entière (IMAP) dans des dossiers sur l'ordinateur. Chaque message a le fichier .eml complet, une page à lire et les pièces jointes ; les copies suivantes ne prennent que les nouveaux messages.",
    "E-mail : Gmail et Outlook aussi avec la connexion dans le navigateur, sans donner le mot de passe au programme. Il faut, une seule fois, une application à vous créée chez Google ou chez Microsoft : le tutoriel l'explique pas à pas.",

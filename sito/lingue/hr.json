@@ -361,6 +361,13 @@
   "a_avv": "SHA-256 otisak certifikata kojim je APK potpisan je <code class=\"impronta\">{c}</code>. Alatima za Android: <code>apksigner verify --print-certs {f}</code>. Ažuriranja aplikacije uvijek imaju isti certifikat: Android odbija preko nje instalirati APK koji je potpisao netko drugi."
  },
  "novita": {
+  "0.27.1": [
+   "Ispravljeno (Windows): uz uključeno „Pokreni kao administrator” zakazani zadaci više se nisu pokretali. Dopuštenje se sada traži samo kad otvoriš prozor, a zadaci rade s uobičajenim dopuštenjima. Tvoj izbor ostaje: pri prvom otvaranju sve se samo sredi.",
+   "Ispravljeno: ako se grafička kartica prekine (upravljački program ažuriran ili zaglavljen), program se više ne zatvara usred posla. Pusti ga da završi i sam ponovno otvori prozor.",
+   "Windows: ako ne daš dopuštenje administratora, gumbom na početnoj stranici možeš isključiti to pitanje.",
+   "Zakazivanje: ako Windows ne dopušta isključiti ili ukloniti zadatak, program to kaže. Prije je izgledao isključen, a i dalje je radio.",
+   "Automatska ažuriranja: ona kojima su nedostajala dopuštenja ponavljaju se čim otvoriš program kao administrator."
+  ],
   "0.27.0": [
    "Novi odjeljak Pošta u grupi Izvoz: kopira cijeli sandučić (IMAP) u mape na računalu. Svaka poruka ima cjelovitu .eml datoteku, stranicu za čitanje i privitke; sljedeće kopije uzimaju samo nove poruke.",
    "Pošta: Gmail i Outlook i s prijavom u pregledniku, bez davanja lozinke programu. Samo jednom treba vaša vlastita aplikacija izrađena kod Googlea ili Microsofta: vodič to objašnjava korak po korak.",

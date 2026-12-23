@@ -361,6 +361,13 @@
   "a_avv": "A impressão digital SHA-256 do certificado com que o APK está assinado é <code class=\"impronta\">{c}</code>. Com as ferramentas do Android: <code>apksigner verify --print-certs {f}</code>. As atualizações da aplicação têm sempre o mesmo certificado: o Android recusa instalar por cima um APK assinado por outra pessoa."
  },
  "novita": {
+  "0.27.1": [
+   "Corrigido (Windows): com «Iniciar como administrador» ativo, as tarefas agendadas deixavam de arrancar. Agora a permissão só é pedida quando abre a janela e as tarefas correm com permissões normais. A sua escolha mantém-se: corrige-se sozinha na primeira abertura.",
+   "Corrigido: se a placa gráfica se interromper (controlador atualizado ou bloqueado), o programa já não se fecha a meio de um trabalho. Deixa-o terminar e reabre a janela sozinho.",
+   "Windows: se não der a permissão de administrador, um botão na página inicial permite que não volte a ser pedida.",
+   "Agendar: se o Windows não deixar desligar ou remover uma tarefa, o programa di-lo. Antes parecia desligada, mas continuava a correr.",
+   "Atualizações automáticas: as que ficaram paradas por falta de permissões repetem-se assim que abre o programa como administrador."
+  ],
   "0.27.0": [
    "Nova secção Correio, no grupo Exportar: copia uma caixa de correio inteira (IMAP) para pastas no computador. Cada mensagem tem o ficheiro completo .eml, uma página para ler e os anexos; as cópias seguintes trazem só as mensagens novas.",
    "Correio: Gmail e Outlook também com início de sessão no navegador, sem dar a palavra-passe ao programa. É precisa, uma única vez, uma aplicação sua criada na Google ou na Microsoft: o tutorial explica-a passo a passo.",

@@ -361,6 +361,13 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.27.1": [
+   "Izlabots (Windows): ja bija ieslēgts “Palaist kā administratoru”, ieplānotie uzdevumi vairs nesākās. Tagad atļauja tiek prasīta tikai, atverot logu, un uzdevumi darbojas ar parastām tiesībām. Jūsu izvēle paliek: viss sakārtojas pats pirmajā atvēršanas reizē.",
+   "Izlabots: ja videokarte pārtrauc darbību (draiveris atjaunināts vai iestrēdzis), programma vairs neaizveras darba vidū. Tā ļauj darbam pabeigties un pati atkal atver logu.",
+   "Windows: ja nedodat administratora atļauju, ar pogu sākumlapā var panākt, ka to vairs neprasa.",
+   "Plānot: ja Windows neļauj izslēgt vai noņemt uzdevumu, programma to pasaka. Agrāk tas izskatījās izslēgts, bet turpināja darboties.",
+   "Automātiskie atjauninājumi: tie, kam trūka atļauju, tiek veikti vēlreiz, tiklīdz atverat programmu kā administrators."
+  ],
   "0.27.0": [
    "Jauna sadaļa E-pasts grupā Eksports: nokopē visu pastkasti (IMAP) mapēs datorā. Katrai vēstulei ir pilns .eml fails, lasāma lapa un pielikumi; nākamās kopijas paņem tikai jaunās vēstules.",
    "E-pasts: Gmail un Outlook arī ar pieteikšanos pārlūkprogrammā, nedodot programmai paroli. Vienu reizi vajadzīga sava lietotne, kas izveidota pie Google vai Microsoft: pamācība to izskaidro soli pa solim.",

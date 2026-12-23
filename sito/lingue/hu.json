@@ -361,6 +361,13 @@
   "a_avv": "Annak a tanúsítványnak az SHA-256 ujjlenyomata, amellyel az APK alá van írva: <code class=\"impronta\">{c}</code>. Az Android eszközeivel: <code>apksigner verify --print-certs {f}</code>. Az alkalmazás frissítéseinek mindig ugyanaz a tanúsítványa: az Android nem telepít fölé más által aláírt APK-t."
  },
  "novita": {
+  "0.27.1": [
+   "Javítva (Windows): bekapcsolt „Indítás rendszergazdaként” mellett az ütemezett feladatok már nem indultak el. Az engedélyt most csak az ablak megnyitásakor kéri, a feladatok pedig normál jogosultsággal futnak. A választásod megmarad: az első megnyitáskor minden magától helyreáll.",
+   "Javítva: ha a videokártya működése megszakad (frissült vagy lefagyott illesztőprogram), a program már nem záródik be munka közben. Megvárja, hogy befejeződjön, és magától újra megnyitja az ablakot.",
+   "Windows: ha nem adod meg a rendszergazdai engedélyt, a kezdőlapon egy gombbal kikapcsolhatod a kérdést.",
+   "Ütemezés: ha a Windows nem engedi kikapcsolni vagy eltávolítani a feladatot, a program jelzi. Korábban kikapcsoltnak látszott, de tovább futott.",
+   "Automatikus frissítések: amelyek jogosultság hiányában elmaradtak, újra megtörténnek, amint rendszergazdaként nyitod meg a programot."
+  ],
   "0.27.0": [
    "Új Levelezés szakasz az Exportálás csoportban: egy teljes postafiókot (IMAP) másol mappákba a számítógépen. Minden üzenethez tartozik a teljes .eml fájl, egy olvasható oldal és a mellékletek; a későbbi másolatok csak az új üzeneteket hozzák le.",
    "Levelezés: a Gmail és az Outlook böngészős bejelentkezéssel is működik, anélkül hogy a jelszót megadnád a programnak. Egyetlen alkalommal kell hozzá egy saját, a Google-nál vagy a Microsoftnál létrehozott alkalmazás: az útmutató lépésről lépésre elmagyarázza.",

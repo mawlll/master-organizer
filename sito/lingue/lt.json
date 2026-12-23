@@ -361,6 +361,13 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.27.1": [
+   "Pataisyta („Windows“): įjungus „Paleisti kaip administratorių“, suplanuotos užduotys nebepasileisdavo. Dabar leidimo prašoma tik atidarant langą, o užduotys vykdomos įprastomis teisėmis. Jūsų pasirinkimas išlieka: viskas susitvarko savaime pirmą kartą atidarius.",
+   "Pataisyta: jei vaizdo plokštės darbas nutrūksta (tvarkyklė atnaujinta arba užstrigo), programa nebeužsidaro darbo viduryje. Ji leidžia darbui pasibaigti ir pati vėl atidaro langą.",
+   "„Windows“: jei nesuteikiate administratoriaus leidimo, pradžios puslapio mygtuku galima nurodyti jo nebeprašyti.",
+   "Planavimas: jei „Windows“ neleidžia išjungti ar pašalinti užduoties, programa tai pasako. Anksčiau ji atrodė išjungta, bet veikė toliau.",
+   "Automatiniai naujinimai: dėl teisių trūkumo neatlikti naujinimai pakartojami, kai tik atidarote programą kaip administratorius."
+  ],
   "0.27.0": [
    "Naujas skyrius El. paštas grupėje Eksportas: nukopijuoja visą pašto dėžutę (IMAP) į aplankus kompiuteryje. Kiekvienas laiškas turi visą .eml failą, skaitomą puslapį ir priedus; vėlesnės kopijos paima tik naujus laiškus.",
    "El. paštas: Gmail ir Outlook taip pat prisijungiant naršyklėje, neduodant programai slaptažodžio. Vieną kartą reikia savo programėlės, sukurtos Google arba Microsoft: vadovas tai paaiškina žingsnis po žingsnio.",

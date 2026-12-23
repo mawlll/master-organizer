@@ -361,6 +361,13 @@
   "a_avv": "SHA-256-fingeravtrykket til sertifikatet APK-en er signert med, er <code class=\"impronta\">{c}</code>. Med Android-verktøyene: <code>apksigner verify --print-certs {f}</code>. Oppdateringer av appen har alltid samme sertifikat: Android nekter å installere en APK signert av noen andre over den."
  },
  "novita": {
+  "0.27.1": [
+   "Rettet (Windows): med «Start som administrator» slått på startet ikke planlagte oppgaver lenger. Nå spørres det bare om tillatelse når du åpner vinduet, og oppgavene kjører med vanlige tillatelser. Valget ditt beholdes: det ordner seg selv første gang du åpner programmet.",
+   "Rettet: hvis skjermkortet blir avbrutt (driveren oppdateres eller henger), lukkes ikke programmet lenger midt i en jobb. Det lar jobben bli ferdig og åpner vinduet igjen av seg selv.",
+   "Windows: hvis du ikke gir administratortillatelse, kan du med en knapp på startsiden slippe å bli spurt igjen.",
+   "Planlegg: hvis Windows ikke lar en oppgave slås av eller fjernes, sier programmet fra. Før så den ut til å være av, men fortsatte å kjøre.",
+   "Automatiske oppdateringer: de som manglet tillatelser, gjøres på nytt så snart du åpner programmet som administrator."
+  ],
   "0.27.0": [
    "Ny del E-post i gruppen Eksport: kopierer en hel postkasse (IMAP) til mapper på datamaskinen. Hver melding har den komplette .eml-filen, en side du kan lese og vedleggene; senere kopier henter bare de nye meldingene.",
    "E-post: Gmail og Outlook også med innlogging i nettleseren, uten å gi programmet passordet. Det krever, bare én gang, din egen app opprettet hos Google eller Microsoft: veiledningen forklarer det trinn for trinn.",

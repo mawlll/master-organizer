@@ -361,6 +361,13 @@
   "a_avv": "Odcisk SHA-256 certyfikatu, którym podpisano APK, to <code class=\"impronta\">{c}</code>. Narzędziami Androida: <code>apksigner verify --print-certs {f}</code>. Aktualizacje aplikacji mają zawsze ten sam certyfikat: Android odmówi zainstalowania na niej APK podpisanego przez kogoś innego."
  },
  "novita": {
+  "0.27.1": [
+   "Naprawiono (Windows): przy włączonym „Uruchom jako administrator” zaplanowane zadania przestawały się uruchamiać. Teraz zgoda jest potrzebna tylko przy otwieraniu okna, a zadania działają ze zwykłymi uprawnieniami. Twój wybór zostaje: przy pierwszym otwarciu wszystko naprawia się samo.",
+   "Naprawiono: jeśli karta graficzna przestanie działać (sterownik zaktualizowany lub zawieszony), program nie zamyka się już w połowie pracy. Pozwala jej się zakończyć i sam ponownie otwiera okno.",
+   "Windows: jeśli nie udzielisz zgody administratora, przycisk na stronie startowej pozwala wyłączyć to pytanie.",
+   "Planowanie: jeśli Windows nie pozwala wyłączyć lub usunąć zadania, program o tym informuje. Wcześniej wyglądało na wyłączone, ale nadal działało.",
+   "Automatyczne aktualizacje: te wstrzymane z powodu braku uprawnień są ponawiane, gdy tylko otworzysz program jako administrator."
+  ],
   "0.27.0": [
    "Nowa sekcja Poczta w grupie Eksport: kopiuje całą skrzynkę (IMAP) do folderów na komputerze. Każda wiadomość ma pełny plik .eml, stronę do czytania i załączniki; następne kopie pobierają tylko nowe wiadomości.",
    "Poczta: Gmail i Outlook także z logowaniem w przeglądarce, bez podawania hasła programowi. Potrzebna jest, tylko raz, Twoja własna aplikacja utworzona w Google lub Microsoft: samouczek wyjaśnia to krok po kroku.",
