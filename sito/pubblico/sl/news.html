@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Kaj je novega</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Popravljeno (Windows): z vklopljeno možnostjo »Zaženi kot skrbnik« se načrtovana opravila niso več zagnala. Zdaj program za dovoljenje vpraša le, ko odprete okno, opravila pa tečejo z običajnimi dovoljenji. Vaša izbira ostane: ob prvem odprtju se vse uredi samo.</li>
+        <li>Popravljeno: če se grafična kartica prekine (gonilnik posodobljen ali zamrznjen), se program ne zapre več sredi dela. Pusti, da se delo konča, in sam znova odpre okno.</li>
+        <li>Windows: če skrbniškega dovoljenja ne date, lahko z gumbom na začetni strani izklopite to vprašanje.</li>
+        <li>Načrtovanje: če Windows ne dovoli izklopiti ali odstraniti opravila, program to pove. Prej je bilo videti izklopljeno, a je teklo naprej.</li>
+        <li>Samodejne posodobitve: tiste, ki so jim manjkala dovoljenja, se ponovijo takoj, ko program odprete kot skrbnik.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Nov razdelek Pošta v skupini Izvoz: kopira cel poštni predal (IMAP) v mape v računalniku. Vsako sporočilo ima celotno datoteko .eml, stran za branje in priloge; naslednje kopije vzamejo samo nova sporočila.</li>
         <li>Pošta: Gmail in Outlook tudi s prijavo v brskalniku, ne da bi programu dali geslo. Samo enkrat potrebujete svojo aplikacijo, ustvarjeno pri Googlu ali Microsoftu: vodnik to razloži korak za korakom.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
+  <div class="giro">Master Organizer 0.27.1 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
     <p>Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.</p>
     <p><a href="/sl/docs.html">Dokumentacija</a> · <a href="/sl/privacy.html">Zasebnost in piškotki</a> · <a href="/sl/legal.html">Pravno obvestilo</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

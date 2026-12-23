@@ -1,38 +1,38 @@
 {
- "versione": "0.27.0",
+ "versione": "0.27.1",
  "sha256": {
-  "windows": "aad1ca087cc6de64af081bc7c1ea973740b4b7c4ec6c37474744380fc3a7e85b",
-  "linux": "38a722353adbc53b81831d0308dd89ae8a065b2e032821ccc67e2c956c519c76",
-  "mac-arm64": "b3b4d04fe97ac8a06a9a1769a056ec9d37c25f58196020a30ad3362134690db9",
-  "mac-x86_64": "6b487930a3d058fb7540334ce0d107de6045a85a7424e8a87cad70a7fd4b1f5e"
+  "windows": "6b1356ec8f3387119004efee6e53a1e91e10eb7eb3542a0ede2721c478fd4eca",
+  "linux": "08aee27fb08ab0600f6b13503c9745334847d3029f7b43463caaa3463d38a7a4",
+  "mac-arm64": "509d21b9542332702c9e9cb46e831c6f10e69962d70a4bb676a95a778ae275a7",
+  "mac-x86_64": "068c1fc456856aa8c4da5bbcdbe5f042f525f427567eafbe333e8ce55f306b21"
  },
  "firme": {
-  "windows-setup": "5df5ff4cace1221f1ec5f2be105f621d394140904a9b78840f3d3c3d14d9341bbeb8e8a06556581bb7b2be35c15f9105ffde738b71e6323456fd590a55aaa909",
-  "windows-portatile": "7dad0a8b727967fc5845b5cd8daee8e2b7c143ac6a5a30eeffc4dc8a13a615efe6fde41a9759b143bbf7b54a0f23e5a9e07a7e5d409600b78d51afc92369de0f",
-  "linux-appimage": "717b429bde4bf4dfc2b9d15d1fe4756ede805d5dfd1f8a64105dcd6fe26620a7ead1af4b82bbdb93e2e7ef1c668fa3046879dc2bb3261b4a301855f41d7ae50f",
-  "linux-binario": "34edc6733d75319ae87d7c0dd13e6644ef80e867ac4313a4a29e5f11b91d85c12b8ac1254a766468b938bdba12aa7bb33b327c19e0ea82cc24ecb63bd8bd0508",
-  "linux-deb": "08c6f37c4d1496f0a05945a09e5aa14aca9fe4aa986ec3d9c0d8255a65c915d9261bad3bb1c8082b57da13a5f2c2333af44963739a4be9b2ba9f218c58edaf0e",
-  "linux-arch": "4b1f749eac9bfc6e56b32285ff9283f32bfc4dd8e26b258c7dbbe7ae514fbc453c0d2c1659d34c79c9baaa5a7b15d394058003b5783bd106a0e06dda02dbf109",
-  "linux-rpm": "43faa80bbf39ead77bfd8e04bc7d6074826cb7e3a6f3346cedd902b55b200978acd8f112edce82de4e6d882791e3ed35dc9675f181be17c62dcd3f4781bb8f08",
-  "mac-arm64": "201b33bb7bb32cbacc5b8623316f9f61e457899c36be54f28185d2811dbfd427c1c99ce61dddb10e8f8a0af8ee7bd6b25642eb7917cbe95fb791ae16fd8e8f0e",
-  "mac-x86_64": "62874e9a161b1bf9407c2c407e269ef7cd66668f379f13e34632494e9c435e8a0d0498981373dd6f63462176807d1c34000a0eedd17876844917ce4f9ad8c70f"
+  "windows-setup": "e051a7a8307a62e9b51e8282bdec905db5981e8b80b7209b9f01cb57ea113b3e6b71b2efdf4c62c4ab7a5473cd250fc97ad3b60f29f8aa02245ffd28de70f906",
+  "windows-portatile": "45584cd3bea684e6ebef989db89fed0190dbe8588c50fc06219647ce81360f5992386fda4001f823e8a02dd62efb74dc3c86752682403eb04c75e7db28e4740b",
+  "linux-appimage": "18d05723381aa4a78e3ef5f360f2372be3f7daddabd2014430ab0e64d93304df926018533f0d9d11c081fcc337717d338a95409713eb1996273462dd44b08b07",
+  "linux-binario": "cda4242b94089ae1007b6d5c31af94639c5d28dac6830e2eb44c1eb97cbf8849cacdf2001f65cb3145a969e4f69797ba2023e800dd8111095853616f8746c802",
+  "linux-deb": "6599794853bad8e3819dfea97ed909a0e0e1abe4a6abe466f2b81d103e170cc66d8d656d12f1ff31fc8f7f852997ab03b1d4455ed42ff3ecf0048481dc03e108",
+  "linux-arch": "40098e7a07b0d291e21889225f65350c3c5941b5fbac252cc347355d9724f1de8206ca4a110b319ae408dbe1251159b6ced5a2d2d45f23bb93907b30c4d6c400",
+  "linux-rpm": "6fbb92ca03e3193c4fd8ceb151125e08181c006c9cd45c7c02a92d5daf9855cd4e67f88145c9221e66eb70aa0e09aa144cc27bf2b062cf662aae9f00e162280d",
+  "mac-arm64": "d24a2c44b76198990ea5cece7951a5efad8d47ece27a729028c4b63b99820e30e92feadc2564409f9b325fa191abb6a1aa4b47c6565f892dbd572b8d12ffe705",
+  "mac-x86_64": "c33261ea0efc21461399b2761ef54e2af49e69a1f2d1089737ac9a959b8aa13c1b41d30b65f84285e9bbf69680fbbb813018e288f532633e9c729a65c3484c01"
  },
  "novita": {
   "it": {
    "voci": [
-    "Nuova sezione Posta, nel gruppo Export: copia un'intera casella (IMAP) in cartelle sul computer. Ogni messaggio ha il file completo .eml, una pagina da leggere e gli allegati; le copie dopo prendono solo i messaggi nuovi.",
-    "Posta: Gmail e Outlook anche col login nel browser, senza dare la password al programma. Serve una volta sola una tua app creata da Google o da Microsoft: il tutorial la spiega passo passo.",
-    "Posta: sul server si legge soltanto. Niente si cancella, si sposta o si segna come letto."
+    "Corretto (Windows): con \u00abAvvia come amministratore\u00bb attivo le attivit\u00e0 pianificate non partivano pi\u00f9. Ora il permesso si chiede solo quando apri la finestra e le attivit\u00e0 girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.",
+    "Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude pi\u00f9 a met\u00e0 di un lavoro. Lo lascia finire e riapre la finestra da solo.",
+    "Windows: se non dai il permesso di amministratore, nella pagina iniziale un pulsante permette di non farselo pi\u00f9 chiedere."
    ],
-   "totale": 6
+   "totale": 5
   },
   "en": {
    "voci": [
-    "New Mail section, in the Export group: copies a whole mailbox (IMAP) into folders on your computer. Each message has the complete .eml file, a page to read and the attachments; later copies take only the new messages.",
-    "Mail: Gmail and Outlook also by signing in through the browser, without giving the program your password. It needs, just once, an app of your own created at Google or Microsoft: the tutorial explains it step by step.",
-    "Mail: the server is only read. Nothing is deleted, moved or marked as read."
+    "Fixed (Windows): with \u201cRun as administrator\u201d turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.",
+    "Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.",
+    "Windows: if you do not give administrator permission, a button on the start page lets you stop being asked."
    ],
-   "totale": 6
+   "totale": 5
   }
  }
 }

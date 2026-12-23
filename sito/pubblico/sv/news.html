@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Åtgärdat (Windows): med ”Starta som administratör” påslaget startade schemalagda aktiviteter inte längre. Nu efterfrågas behörighet bara när du öppnar fönstret, och aktiviteterna körs med normal behörighet. Ditt val finns kvar: det rättas till av sig självt första gången du öppnar programmet.</li>
+        <li>Åtgärdat: om grafikkortet avbryts (drivrutinen uppdateras eller hänger sig) stängs programmet inte längre mitt i ett jobb. Det låter jobbet bli klart och öppnar fönstret igen av sig självt.</li>
+        <li>Windows: om du inte ger administratörsbehörighet kan du med en knapp på startsidan slippa att bli tillfrågad igen.</li>
+        <li>Schemalägg: om Windows inte låter en aktivitet stängas av eller tas bort säger programmet det. Tidigare såg den avstängd ut men fortsatte att köras.</li>
+        <li>Automatiska uppdateringar: de som saknade behörighet görs om så snart du öppnar programmet som administratör.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Nytt avsnitt E-post i gruppen Exportera: kopierar en hel brevlåda (IMAP) till mappar på datorn. Varje meddelande har den kompletta .eml-filen, en sida att läsa och bilagorna; senare kopior hämtar bara de nya meddelandena.</li>
         <li>E-post: Gmail och Outlook även med inloggning i webbläsaren, utan att ge programmet lösenordet. Det kräver, en enda gång, en egen app skapad hos Google eller Microsoft: guiden förklarar det steg för steg.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.27.1 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

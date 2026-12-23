@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Uutta</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Korjattu (Windows): kun ”Käynnistä järjestelmänvalvojana” oli käytössä, ajoitetut tehtävät eivät enää käynnistyneet. Nyt lupaa pyydetään vain, kun avaat ikkunan, ja tehtävät toimivat tavallisilla oikeuksilla. Valintasi säilyy: asia korjautuu itsestään ensimmäisellä avauskerralla.</li>
+        <li>Korjattu: jos näytönohjain keskeytyy (ajuri päivittyy tai jumiutuu), ohjelma ei enää sulkeudu kesken työn. Se antaa työn valmistua ja avaa ikkunan itse uudelleen.</li>
+        <li>Windows: jos et anna järjestelmänvalvojan lupaa, aloitussivun painikkeella voit estää sen kysymisen jatkossa.</li>
+        <li>Ajoita: jos Windows ei anna poistaa tehtävää tai kytkeä sitä pois, ohjelma kertoo sen. Aiemmin tehtävä näytti olevan pois päältä, mutta jatkoi toimintaansa.</li>
+        <li>Automaattiset päivitykset: puuttuvien oikeuksien vuoksi tekemättä jääneet tehdään uudelleen heti, kun avaat ohjelman järjestelmänvalvojana.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Uusi Sähköposti-osio Vienti-ryhmässä: kopioi koko postilaatikon (IMAP) tietokoneen kansioihin. Jokaisella viestillä on täydellinen .eml-tiedosto, luettava sivu ja liitteet; myöhemmät kopiot hakevat vain uudet viestit.</li>
         <li>Sähköposti: Gmail ja Outlook myös kirjautumalla selaimessa, antamatta salasanaa ohjelmalle. Siihen tarvitaan vain kerran oma, Googlella tai Microsoftilla luotu sovellus: opas selittää sen vaihe vaiheelta.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
+  <div class="giro">Master Organizer 0.27.1 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
     <p>Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.</p>
     <p><a href="/fi/docs.html">Ohjeet</a> · <a href="/fi/privacy.html">Tietosuoja ja evästeet</a> · <a href="/fi/legal.html">Oikeudellinen huomautus</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

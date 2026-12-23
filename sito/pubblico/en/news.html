@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 22 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 23 December 2026</h3></summary>
+      <ul>
+        <li>Fixed (Windows): with “Run as administrator” turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.</li>
+        <li>Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.</li>
+        <li>Windows: if you do not give administrator permission, a button on the start page lets you stop being asked.</li>
+        <li>Schedule: if Windows does not let a task be turned off or removed, the program says so. Before, it looked turned off but kept running.</li>
+        <li>Automatic updates: those held back by missing permissions are done again as soon as you open the program as administrator.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 22 December 2026</h3></summary>
       <ul>
         <li>New Mail section, in the Export group: copies a whole mailbox (IMAP) into folders on your computer. Each message has the complete .eml file, a page to read and the attachments; later copies take only the new messages.</li>
         <li>Mail: Gmail and Outlook also by signing in through the browser, without giving the program your password. It needs, just once, an app of your own created at Google or Microsoft: the tutorial explains it step by step.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

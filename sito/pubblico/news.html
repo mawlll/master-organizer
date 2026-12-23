@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novità</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 22 dicembre 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 23 dicembre 2026</h3></summary>
+      <ul>
+        <li>Corretto (Windows): con «Avvia come amministratore» attivo le attività pianificate non partivano più. Ora il permesso si chiede solo quando apri la finestra e le attività girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.</li>
+        <li>Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude più a metà di un lavoro. Lo lascia finire e riapre la finestra da solo.</li>
+        <li>Windows: se non dai il permesso di amministratore, nella pagina iniziale un pulsante permette di non farselo più chiedere.</li>
+        <li>Pianifica: se Windows non lascia spegnere o togliere un&#x27;attività, il programma lo dice. Prima risultava spenta ma continuava a girare.</li>
+        <li>Aggiornamenti automatici: quelli fermi per mancanza di permessi si rifanno appena apri il programma come amministratore.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 22 dicembre 2026</h3></summary>
       <ul>
         <li>Nuova sezione Posta, nel gruppo Export: copia un&#x27;intera casella (IMAP) in cartelle sul computer. Ogni messaggio ha il file completo .eml, una pagina da leggere e gli allegati; le copie dopo prendono solo i messaggi nuovi.</li>
         <li>Posta: Gmail e Outlook anche col login nel browser, senza dare la password al programma. Serve una volta sola una tua app creata da Google o da Microsoft: il tutorial la spiega passo passo.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · open source (GPL-3.0) · fatto con Claude, di Anthropic
+  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · fatto con Claude, di Anthropic
     <p>Software gratuito fornito «così com'è», senza garanzie. Non affiliato a Microsoft, alle distribuzioni Linux né alle fonti di dati citate; i marchi sono dei rispettivi titolari.</p>
     <p><a href="/docs.html">Documentazione</a> · <a href="/privacy.html">Privacy e cookie</a> · <a href="/note-legali.html">Note legali</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

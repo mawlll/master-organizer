@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novedades</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Corregido (Windows): con «Ejecutar como administrador» activado, las tareas programadas ya no se iniciaban. Ahora el permiso se pide solo al abrir la ventana y las tareas se ejecutan con permisos normales. Tu elección se mantiene: se arregla sola la primera vez que lo abres.</li>
+        <li>Corregido: si la tarjeta gráfica se interrumpe (controlador actualizado o bloqueado), el programa ya no se cierra a mitad de un trabajo. Lo deja terminar y vuelve a abrir la ventana solo.</li>
+        <li>Windows: si no das el permiso de administrador, un botón en la página de inicio permite que no se vuelva a pedir.</li>
+        <li>Programar: si Windows no deja apagar o quitar una tarea, el programa lo dice. Antes parecía apagada, pero seguía ejecutándose.</li>
+        <li>Actualizaciones automáticas: las que quedaron pendientes por falta de permisos se repiten en cuanto abres el programa como administrador.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Nueva sección Correo, en el grupo Exportar: copia un buzón entero (IMAP) en carpetas del ordenador. Cada mensaje tiene el archivo .eml completo, una página para leer y los adjuntos; las copias siguientes solo toman los mensajes nuevos.</li>
         <li>Correo: Gmail y Outlook también con el inicio de sesión en el navegador, sin dar la contraseña al programa. Hace falta, una sola vez, una aplicación tuya creada en Google o en Microsoft: el tutorial lo explica paso a paso.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
+  <div class="giro">Master Organizer 0.27.1 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
     <p>Software libre ofrecido «tal cual», sin garantía. Sin vínculo con Microsoft, las distribuciones de Linux ni las fuentes de datos mencionadas; las marcas pertenecen a sus propietarios.</p>
     <p><a href="/es/docs.html">Documentación</a> · <a href="/es/privacy.html">Privacidad y cookies</a> · <a href="/es/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

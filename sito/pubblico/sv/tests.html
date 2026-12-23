@@ -100,7 +100,7 @@
     <div class="giro">
       <h2>Tester</h2>
       <p class="sotto">Vad som verkligen har provats och vad som inte har det, uppdaterat vid varje version. Klart: provat under verkliga förhållanden. Delvis: provat bara delvis eller med testdata. Återstår: inte provat än.</p>
-      <p class="riepilogo-collaudi">Uppdaterad 2026-12-22</p>
+      <p class="riepilogo-collaudi">Uppdaterad 2026-12-23</p>
       <p class="requisiti">Punkterna i listan är på italienska och engelska: på det här språket visas engelskan.</p>
       <h2 id="in-arrivo">Coming up: not released yet</h2>
       <p class="sotto">New features that no downloadable version contains yet. There is no release date.</p>
@@ -113,7 +113,7 @@
         <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Återstår</span><span class="voce">Recover files: speed and results compared with Recuva on a real disk</span></li>
       </ul>
       <h2 id="usciti">In the versions already released</h2>
-      <p class="riepilogo-collaudi"><strong>64 Klart · 37 Delvis · 15 Återstår</strong></p>
+      <p class="riepilogo-collaudi"><strong>66 Klart · 38 Delvis · 16 Återstår</strong></p>
       <h3>Automatic checks on every version <span class="conta">8/8</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">About 1,200 automatic tests, green twice in a row on every change</span></li>
@@ -143,7 +143,7 @@
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Docker: image with noVNC tried, all green on every release</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Android: app installed and started on a real phone with no errors</span></li>
       </ul>
-      <h3>PC features tried by hand <span class="conta">24/58</span></h3>
+      <h3>PC features tried by hand <span class="conta">26/62</span></h3>
       <ul class="collaudi">
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Blu-ray disc titles: real film converted, with chapters, languages and tracks</span></li>
         <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Schedule and Watch on screen on Linux; real run of a scheduled task with deletion</span></li>
@@ -203,6 +203,10 @@
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delvis</span><span class="voce">Network, history of the speed tests: tested automatically, to be looked at after several real tests</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delvis</span><span class="voce">Clicks and macros: F6 and F7, export and import; tested automatically, to be tried by hand</span></li>
         <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delvis</span><span class="voce">Report a problem with a screenshot attached: tested against a test server, a real submission still to be tried</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Graphics card lost during a job (Windows): simulated with Vulkan and really removed from the program with DirectX 12; the job finishes, the window reopens by itself and says how it went</span></li>
+        <li class="da-fare"><span class="segno" aria-hidden="true">☐</span><span class="stato">Återstår</span><span class="voce">Graphics card lost through a real driver failure, and on Linux and Mac</span></li>
+        <li class="fatto"><span class="segno" aria-hidden="true">☑</span><span class="stato">Klart</span><span class="voce">Watch with a disk that disappears and then comes back (Windows): the files from before are not touched, the new ones are sorted, and the folder turns itself back on</span></li>
+        <li class="parziale"><span class="segno" aria-hidden="true">◐</span><span class="stato">Delvis</span><span class="voce">Scheduled tasks with “always as administrator” turned on: fixed after a failure seen on a real PC; with 0.27.1 installed on that PC the old choice moved to the new one and the same task, started from the Windows scheduler, finished well; it is still to be seen starting by itself at its time</span></li>
       </ul>
       <h3>Export: Spotify <span class="conta">2/4</span></h3>
       <ul class="collaudi">
@@ -259,7 +263,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.27.1 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

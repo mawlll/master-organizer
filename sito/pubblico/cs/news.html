@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novinky</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Opraveno (Windows): se zapnutou volbou „Spustit jako správce“ se přestaly spouštět naplánované úlohy. O oprávnění se teď žádá jen při otevření okna a úlohy běží s běžnými právy. Vaše volba zůstává: při prvním otevření se vše napraví samo.</li>
+        <li>Opraveno: když grafická karta přestane reagovat (aktualizovaný nebo zaseknutý ovladač), program se už nezavře uprostřed práce. Nechá ji doběhnout a okno sám znovu otevře.</li>
+        <li>Windows: pokud oprávnění správce neudělíte, tlačítkem na úvodní stránce lze dotaz vypnout.</li>
+        <li>Plánování: pokud Windows nedovolí úlohu vypnout nebo odebrat, program to řekne. Dříve vypadala jako vypnutá, ale běžela dál.</li>
+        <li>Automatické aktualizace: ty, kterým chyběla oprávnění, se zopakují, jakmile program otevřete jako správce.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Nová sekce Pošta ve skupině Export: zkopíruje celou schránku (IMAP) do složek v počítači. Každá zpráva má úplný soubor .eml, stránku ke čtení a přílohy; další kopie berou jen nové zprávy.</li>
         <li>Pošta: Gmail a Outlook také s přihlášením v prohlížeči, aniž byste programu dávali heslo. Jen jednou je potřeba vaše vlastní aplikace vytvořená u Google nebo Microsoftu: návod to vysvětluje krok za krokem.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
+  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
     <p>Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.</p>
     <p><a href="/cs/docs.html">Dokumentace</a> · <a href="/cs/privacy.html">Soukromí a cookies</a> · <a href="/cs/legal.html">Právní upozornění</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

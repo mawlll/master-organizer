@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novidades</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Corrigido (Windows): com «Iniciar como administrador» ativo, as tarefas agendadas deixavam de arrancar. Agora a permissão só é pedida quando abre a janela e as tarefas correm com permissões normais. A sua escolha mantém-se: corrige-se sozinha na primeira abertura.</li>
+        <li>Corrigido: se a placa gráfica se interromper (controlador atualizado ou bloqueado), o programa já não se fecha a meio de um trabalho. Deixa-o terminar e reabre a janela sozinho.</li>
+        <li>Windows: se não der a permissão de administrador, um botão na página inicial permite que não volte a ser pedida.</li>
+        <li>Agendar: se o Windows não deixar desligar ou remover uma tarefa, o programa di-lo. Antes parecia desligada, mas continuava a correr.</li>
+        <li>Atualizações automáticas: as que ficaram paradas por falta de permissões repetem-se assim que abre o programa como administrador.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Nova secção Correio, no grupo Exportar: copia uma caixa de correio inteira (IMAP) para pastas no computador. Cada mensagem tem o ficheiro completo .eml, uma página para ler e os anexos; as cópias seguintes trazem só as mensagens novas.</li>
         <li>Correio: Gmail e Outlook também com início de sessão no navegador, sem dar a palavra-passe ao programa. É precisa, uma única vez, uma aplicação sua criada na Google ou na Microsoft: o tutorial explica-a passo a passo.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.27.1 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

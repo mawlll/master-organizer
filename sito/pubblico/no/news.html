@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nytt</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>Rettet (Windows): med «Start som administrator» slått på startet ikke planlagte oppgaver lenger. Nå spørres det bare om tillatelse når du åpner vinduet, og oppgavene kjører med vanlige tillatelser. Valget ditt beholdes: det ordner seg selv første gang du åpner programmet.</li>
+        <li>Rettet: hvis skjermkortet blir avbrutt (driveren oppdateres eller henger), lukkes ikke programmet lenger midt i en jobb. Det lar jobben bli ferdig og åpner vinduet igjen av seg selv.</li>
+        <li>Windows: hvis du ikke gir administratortillatelse, kan du med en knapp på startsiden slippe å bli spurt igjen.</li>
+        <li>Planlegg: hvis Windows ikke lar en oppgave slås av eller fjernes, sier programmet fra. Før så den ut til å være av, men fortsatte å kjøre.</li>
+        <li>Automatiske oppdateringer: de som manglet tillatelser, gjøres på nytt så snart du åpner programmet som administrator.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>Ny del E-post i gruppen Eksport: kopierer en hel postkasse (IMAP) til mapper på datamaskinen. Hver melding har den komplette .eml-filen, en side du kan lese og vedleggene; senere kopier henter bare de nye meldingene.</li>
         <li>E-post: Gmail og Outlook også med innlogging i nettleseren, uten å gi programmet passordet. Det krever, bare én gang, din egen app opprettet hos Google eller Microsoft: veiledningen forklarer det trinn for trinn.</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.27.1 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
     <p>Fri programvare levert «som den er», uten garanti. Ingen tilknytning til Microsoft, Linux-distribusjoner eller de nevnte datakildene; varemerker tilhører sine eiere.</p>
     <p><a href="/no/docs.html">Dokumentasjon</a> · <a href="/no/privacy.html">Personvern og informasjonskapsler</a> · <a href="/no/legal.html">Juridisk informasjon</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

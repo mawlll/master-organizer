@@ -99,7 +99,15 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
-      <details class="ver" open><summary><h3>0.27.0 · 2026-12-22</h3></summary>
+      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <ul>
+        <li>已修复（Windows）：开启“以管理员身份运行”后，计划任务不再启动。现在只有在打开窗口时才请求权限，计划任务以普通权限运行。你的选择会保留：首次打开时会自动修正。</li>
+        <li>已修复：显卡中断时（驱动更新或卡死），程序不再在任务进行到一半时关闭，而是让任务完成，然后自动重新打开窗口。</li>
+        <li>Windows：如果不授予管理员权限，可以用起始页上的按钮让程序不再询问。</li>
+        <li>计划：如果 Windows 不允许关闭或删除某个任务，程序会提示。以前它看起来已关闭，但仍在运行。</li>
+        <li>自动更新：因缺少权限而未完成的更新，会在你以管理员身份打开程序后立即重做。</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.0 · 2026-12-22</h3></summary>
       <ul>
         <li>“导出”分组中的新板块“邮件”：把整个邮箱（IMAP）备份到电脑上的文件夹。每封邮件都有完整的 .eml 文件、可阅读的页面和附件；之后的备份只获取新邮件。</li>
         <li>邮件：Gmail 和 Outlook 也可以在浏览器中登录，无需把密码交给程序。需要一个你自己在 Google 或 Microsoft 创建的应用，只需一次：教程会一步一步说明。</li>
@@ -345,7 +353,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.27.1 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

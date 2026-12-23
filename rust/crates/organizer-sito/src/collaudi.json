@@ -482,8 +482,8 @@
     },
     {
      "s": "p",
-     "it": "Attività pianificate con «sempre come amministratore» attivo: corretto dopo un guasto visto su un PC vero; il passaggio dalla vecchia scelta alla nuova è provato con l'installatore, resta da vedere un'attività partire all'ora giusta",
-     "en": "Scheduled tasks with “always as administrator” turned on: fixed after a failure seen on a real PC; moving from the old choice to the new one was tried with the installer, a task starting on time is still to be seen"
+     "it": "Attività pianificate con «sempre come amministratore» attivo: corretto dopo un guasto visto su un PC vero; installata la 0.27.1 su quel PC, la vecchia scelta è passata alla nuova e la stessa attività, lanciata dal pianificatore di Windows, è finita bene; resta da vederla partire da sola alla sua ora",
+     "en": "Scheduled tasks with “always as administrator” turned on: fixed after a failure seen on a real PC; with 0.27.1 installed on that PC the old choice moved to the new one and the same task, started from the Windows scheduler, finished well; it is still to be seen starting by itself at its time"
     }
    ]
   },
