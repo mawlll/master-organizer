@@ -52,7 +52,7 @@ Regenerate with `cargo run -p xtask -- terzi` from `rust/`.
 | alloc-no-stdlib | 2.0.4 | BSD-3-Clause |
 | alloc-stdlib | 0.2.4 | BSD-3-Clause |
 | allocator-api2 | 0.2.22 | MIT OR Apache-2.0 |
-| ammonia | 4.2.6 | MIT OR Apache-2.0 |
+| ammonia | 4.2.7 | MIT OR Apache-2.0 |
 | android-activity | 0.6.1 | MIT OR Apache-2.0 |
 | android-properties | 0.2.2 | MIT |
 | android_system_properties | 0.1.7 | MIT OR Apache-2.0 |
