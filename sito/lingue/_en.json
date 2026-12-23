@@ -361,6 +361,13 @@
   "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
  },
  "novita": {
+  "0.27.1": [
+   "Fixed (Windows): with “Run as administrator” turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.",
+   "Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.",
+   "Windows: if you do not give administrator permission, a button on the start page lets you stop being asked.",
+   "Schedule: if Windows does not let a task be turned off or removed, the program says so. Before, it looked turned off but kept running.",
+   "Automatic updates: those held back by missing permissions are done again as soon as you open the program as administrator."
+  ],
   "0.27.0": [
    "New Mail section, in the Export group: copies a whole mailbox (IMAP) into folders on your computer. Each message has the complete .eml file, a page to read and the attachments; later copies take only the new messages.",
    "Mail: Gmail and Outlook also by signing in through the browser, without giving the program your password. It needs, just once, an app of your own created at Google or Microsoft: the tutorial explains it step by step.",

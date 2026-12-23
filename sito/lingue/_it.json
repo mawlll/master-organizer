@@ -361,6 +361,13 @@
   "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
  },
  "novita": {
+  "0.27.1": [
+   "Corretto (Windows): con «Avvia come amministratore» attivo le attività pianificate non partivano più. Ora il permesso si chiede solo quando apri la finestra e le attività girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.",
+   "Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude più a metà di un lavoro. Lo lascia finire e riapre la finestra da solo.",
+   "Windows: se non dai il permesso di amministratore, nella pagina iniziale un pulsante permette di non farselo più chiedere.",
+   "Pianifica: se Windows non lascia spegnere o togliere un'attività, il programma lo dice. Prima risultava spenta ma continuava a girare.",
+   "Aggiornamenti automatici: quelli fermi per mancanza di permessi si rifanno appena apri il programma come amministratore."
+  ],
   "0.27.0": [
    "Nuova sezione Posta, nel gruppo Export: copia un'intera casella (IMAP) in cartelle sul computer. Ogni messaggio ha il file completo .eml, una pagina da leggere e gli allegati; le copie dopo prendono solo i messaggi nuovi.",
    "Posta: Gmail e Outlook anche col login nel browser, senza dare la password al programma. Serve una volta sola una tua app creata da Google o da Microsoft: il tutorial la spiega passo passo.",
