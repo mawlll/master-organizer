@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
-use super::{cartella_dati, come_pathlib, esadecimale, rinomina_esclusiva, sposta_file, stesso_disco};
+use super::{cartella_dati, come_pathlib, esadecimale, rimessi, rinomina_esclusiva, sposta_file, stesso_disco, tra_dischi};
 use crate::base::{con_nome, nome, suffisso, testo};
 use crate::lingua::{t, tf};
 use crate::{Avanzamento, Errore, Esito, Ferma};
@@ -373,6 +373,9 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
     let mut fatte: Vec<(PathBuf, PathBuf)> = Vec::new();
     let mut insieme = !annidate && !inverse.is_empty() && inverse.iter().all(|(a, b)| stesso_disco(a, b));
     if insieme {
+        if let Err(e) = rimessi::segna(inverse.iter().map(|(a, b)| (a.as_path(), b.as_path()))) {
+            problemi.push(format!("rimessi.jsonl: {e}"));
+        }
         match sposta_a_due_fasi(&inverse, None, None) {
             Ok(f) => fatte = f,
             Err(e) if ripristino_incompleto(&e).is_some() => return Err(Errore::Io(e)),
@@ -398,6 +401,9 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
                     continue;
                 }
             }
+            if let Err(e) = rimessi::segna([(a.as_path(), b.as_path())]) {
+                problemi.push(format!("rimessi.jsonl: {e}"));
+            }
             let esito = (|| -> io::Result<()> {
                 if let Some(sopra) = b.parent()
                     && !sopra.as_os_str().is_empty()
@@ -406,14 +412,19 @@ pub fn annulla_registro(file_registro: &Path) -> Esito<(usize, Vec<String>)> {
                 }
                 if stesso_disco(a, b) {
                     // regge anche il cambio di sole maiuscole
-                    sposta_a_due_fasi(&[(a.clone(), b.clone())], None, None)?;
-                } else {
-                    sposta_file(a, b, false)?;
+                    match sposta_a_due_fasi(&[(a.clone(), b.clone())], None, None) {
+                        // lo stesso disco montato in due posti (contenitori): rinominare non si puo'
+                        Err(e) if tra_dischi(&e) => {}
+                        esito => return esito.map(|_| ()),
+                    }
                 }
-                Ok(())
+                sposta_file(a, b, false)
             })();
             match esito {
-                Ok(()) => fatte.push((a.clone(), b.clone())),
+                Ok(()) => {
+                    let _ = rimessi::segna([(b.as_path(), b.as_path())]); // una copia fra dischi puo' durare ore: l'ora giusta e' questa
+                    fatte.push((a.clone(), b.clone()));
+                }
                 Err(e) => {
                     problemi.push(format!("{}: {e}", a.display()));
                     saltate.push((b.clone(), a.clone()));

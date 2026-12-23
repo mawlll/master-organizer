@@ -16,6 +16,11 @@ pub const PROGRAMMI: &[(&str, &str, &str)] = &[
     ("cyanrip", "LGPL-2.1", "https://github.com/cyanreg/cyanrip"),
     ("FLAC", "BSD-3-Clause / GPL-2.0", "https://xiph.org/flac"),
     ("MediaInfo", "BSD-2-Clause", "https://mediaarea.net/MediaInfo"),
+    ("Stuttometer", "GPL-3.0", "https://github.com/xdr0p/stuttometer"),
+    ("OptiScaler", "GPL-3.0", "https://github.com/optiscaler/OptiScaler"),
+    ("fakenvapi", "MIT", "https://github.com/optiscaler/fakenvapi"),
+    ("AMD FidelityFX SDK", "MIT", "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"),
+    ("UnityUpscalerBridge", "GPL-3.0", "https://github.com/cdozdil/UnityUpscalerBridge"),
     ("Speedtest CLI (Ookla)", "proprietary", "https://www.speedtest.net/apps/cli"),
 ];
 

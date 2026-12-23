@@ -8,7 +8,7 @@
 //! Il parser e' clap senza abbreviazioni delle opzioni («--appl» non vale «--applica»: la
 //! pianificazione controlla i nomi esatti), come `allow_abbrev=False` di argparse.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::ffi::OsString;
 use std::fs;
 use std::io::{self, IsTerminal, Write};
@@ -22,6 +22,7 @@ use serde_json::{Map, Value, json};
 use crate::ambiente::cartella_dati;
 use crate::base::{Avanzamento, AvanzamentoMb, Errore, Esito, Ferma};
 use crate::lingua::{t, tf};
+use crate::sicuro::rimessi::Firma;
 use crate::{
     analisi, archivi, confronto, duplicati, ebook, foto, immagini, impronte, integrita, nomi, osserva, pulizia, sicuro,
     spazio, sposta,
@@ -2426,7 +2427,10 @@ fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write
         .and_then(|v| serde_json::from_value(v).ok());
     let mut nuovo = letto.is_none();
     let mut stato = letto.unwrap_or_default();
+    stato.riporta(&cartella);
     let mut annunciati: HashSet<PathBuf> = HashSet::new();
+    // quelli che con questa regola non hanno un posto, e com'erano quando lo si è visto
+    let mut senza_posto: HashMap<PathBuf, Option<Firma>> = HashMap::new();
     let (mut totale, mut sbagli) = (0usize, 0usize);
     let avviso = if automatico {
         "Osservo {0} (automatico). Ctrl+C per fermare."
@@ -2434,10 +2438,23 @@ fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write
         "Osservo {0} (solo avvisi). Ctrl+C per fermare."
     };
     let _ = writeln!(err, "{}", tf(avviso, &[&cartella.display()]));
-    let mut manca = false;
+    // `lontana`: perche' non si arriva a dove si smista, come lo si e' gia' detto
+    let (mut manca, mut lontana) = (false, String::new());
+    let salva = |stato: &osserva::Stato| {
+        let Ok(testo) = serde_json::to_string(stato) else { return };
+        let tmp = stato_file.with_extension(format!("{}.tmp", std::process::id()));
+        if fs::write(&tmp, testo).is_ok() {
+            // os.replace: qui sovrascrivere il vecchio stato e' proprio quello che serve
+            let _ = fs::rename(&tmp, &stato_file);
+        }
+    };
     loop {
         let Some(mut pronti) = osserva::leggi(&cartella, &mut stato, None, stabile, nuovo, &ext) else {
-            // disco staccato o rete caduta: quello che si sa resta (niente da salvare) e si riprova
+            // disco staccato o rete caduta: quello che si sa resta e si riprova. Mai letta: niente da
+            // salvare, se no al prossimo avvio i file di prima sembrerebbero arrivati
+            if !nuovo {
+                salva(&stato);
+            }
             if !manca {
                 let _ = writeln!(err, "{}", tf("{0} non raggiungibile", &[&cartella.display()]));
             }
@@ -2451,20 +2468,45 @@ fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write
             continue;
         };
         (nuovo, manca) = (false, false);
-        pronti.truncate(massimo);
-        let mosse = if pronti.is_empty() {
-            Vec::new()
-        } else {
-            match osserva::piano(&pronti, &regola, &destinazione) {
-                Ok(x) => x,
+        // il disco e' un altro, o lo stato lo ha svuotato la 0.27.1
+        if stato.messi_da_parte > 0 {
+            let _ = writeln!(err, "{}", tf("{0} file c'erano già e restano dove sono: per smistarli usa Sposta.", &[&stato.messi_da_parte]));
+        }
+        // quelli già detti, o che non hanno un posto, non lo tolgono agli altri
+        let firma = |p: &Path| stato.file.get(&p.display().to_string()).map(|v| v.firma);
+        annunciati.retain(|p| firma(p).is_some());
+        senza_posto.retain(|p, com_era| firma(p) == *com_era);
+        pronti.retain(|p| !annunciati.contains(p) && !senza_posto.contains_key(p));
+        let mut mosse = Vec::new();
+        for gruppo in pronti.chunks(massimo) {
+            match osserva::piano(gruppo, &regola, &destinazione) {
+                Ok(x) => mosse = x,
                 Err(e) => {
                     u.riga(&tf("errore: {0}", &[&e]));
                     sbagli += 1;
-                    Vec::new()
+                    break;
                 }
             }
+            let fuori = gruppo.iter().filter(|p| !mosse.iter().any(|m| m.0 == **p) && osserva::senza_posto(p, &regola, &destinazione));
+            senza_posto.extend(fuori.map(|p| (p.clone(), firma(p))));
+            if !mosse.is_empty() || c.ferma.richiesto() {
+                break;
+            }
+        }
+        let arrivo = if automatico && !mosse.is_empty() {
+            osserva::disco_c_e(&destinazione).and_then(|()| osserva::si_arriva_a(&mut stato.verso, &destinazione))
+        } else {
+            Ok(())
         };
-        if automatico && !mosse.is_empty() {
+        if let Err(perche) = arrivo {
+            // staccato il disco dove si smista: i file aspettano dove sono
+            if lontana != perche || una_volta {
+                let _ = writeln!(err, "{perche}");
+            }
+            lontana = perche;
+            sbagli += usize::from(una_volta);
+        } else if automatico && !mosse.is_empty() {
+            lontana.clear();
             let r = sposta::esegui(&mosse, false, None, Some(&c.ferma), None);
             totale += r.fatti;
             let mut riga = tf("spostati {0}", &[&r.fatti]);
@@ -2481,13 +2523,7 @@ fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write
                 }
             }
         }
-        if let Ok(testo) = serde_json::to_string(&stato) {
-            let tmp = stato_file.with_extension("tmp");
-            if fs::write(&tmp, testo).is_ok() {
-                // os.replace: qui sovrascrivere il vecchio stato e' proprio quello che serve
-                let _ = fs::rename(&tmp, &stato_file);
-            }
-        }
+        salva(&stato);
         if una_volta || aspetta(&c.ferma, ogni) {
             break;
         }

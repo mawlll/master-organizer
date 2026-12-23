@@ -11,6 +11,7 @@ use egui::{Align, Frame, Id, Layout, Margin, RichText, Ui};
 use std::sync::mpsc;
 
 use organizer_core::energia::{self, Azione};
+use organizer_core::lingua::segna;
 use organizer_core::versione::aggiorna::{self, Problema, Tipo};
 use organizer_core::versione::{self, Risposta};
 use organizer_core::{VERSIONE, ambiente, impostazioni, menu_esplora, processo, t, tf};
@@ -53,6 +54,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
     ("Automatico", &[("Osserva", "eye"), ("Scadenze", "hrg"), ("Aggiornamenti automatici", "agg"), ("Pianifica", "clk"), ("Clic e macro", "mac")]),
     ("Media", &[("Media", "med"), ("Tag", "tag"), ("Immagini", "img"), ("Converti video", "vid"), ("Converti audio", "aud"), ("PDF e fumetti", "pdf"), ("PDF ricercabili", "ocr"), ("Filigrana", "wat"), ("Libreria musicale", "mus")]),
     ("Export", &[("Posta", "bus"), ("Spotify", "ond"), ("File scaricati", "scr"), ("Servizi con API", "spi"), ("Altri servizi", "nuv")]),
+    ("Videogiochi", &[("Giochi installati", "gio"), ("Giochi gratis", "fre"), ("Prestazioni nei giochi", "prz"), ("DLSS e FSR", "fsr"), ("Scatti nei giochi", "sct")]),
     (
         "Computer",
         &[
@@ -76,7 +78,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
 ];
 
 // i testi qui sopra si traducono a video: segnati per chi controlla i cataloghi
-const _GRUPPI: [&str; 9] = [
+const _GRUPPI: [&str; 10] = [
     organizer_core::lingua::segna("Panoramica"),
     organizer_core::lingua::segna("Inizio"),
     organizer_core::lingua::segna("Strumenti file"),
@@ -84,6 +86,7 @@ const _GRUPPI: [&str; 9] = [
     organizer_core::lingua::segna("Automatico"),
     organizer_core::lingua::segna("Media"),
     organizer_core::lingua::segna("Export"),
+    organizer_core::lingua::segna("Videogiochi"),
     organizer_core::lingua::segna("Computer"),
     organizer_core::lingua::segna("Sistema"),
 ];
@@ -115,6 +118,12 @@ pub const INFORMAZIONI: &str = concat!(
 
 /// La parte sulla rete delle sezioni arrivate con la 0.16 (a parte: il testo sopra e' gia' tradotto).
 pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova della velocità (sezione Rete) parla con Speedtest di Ookla o, se scegli quella, con speed.cloudflare.com, che riceve il tuo indirizzo IP. Le lingue per i PDF ricercabili si scaricano da GitHub. Tutte e due solo dopo il tuo Sì.");
+
+/// Da dove viene l'elenco dei giochi gratis (a parte: i testi sopra sono gia' tradotti).
+pub const INFORMAZIONI_GRATIS: &str = organizer_core::lingua::segna("L'elenco della sezione «Giochi gratis» viene da Epic Games, Steam, IndieGala e GamerPower: ricevono il tuo indirizzo IP, e i primi due anche il tuo Paese. Solo quando lo chiedi.");
+
+/// Quello che le sezioni dei videogiochi scaricano, e cosa chiedono dei giochi installati.
+pub const INFORMAZIONI_GIOCHI: &str = organizer_core::lingua::segna("Stuttometer, OptiScaler e i file che gli servono si scaricano da GitHub, che riceve il tuo indirizzo IP. In «Giochi installati» il pulsante «Controlla online» chiede a Steam quali si giocano online: riceve il tuo indirizzo IP e i nomi dei giochi, non il tuo account. L'elenco degli anti-cheat arriva da GitHub. Solo dopo il tuo Sì.");
 
 /// Il titolo della finestra.
 pub fn titolo_finestra() -> String {
@@ -535,11 +544,12 @@ impl App {
             && organizer_core::remoto::lavori::vivi() == 0
     }
 
-    fn stato_da_riprendere(&self) -> crate::ripresa::Stato {
+    pub(crate) fn stato_da_riprendere(&self) -> crate::ripresa::Stato {
         crate::ripresa::Stato {
             sezione: self.scheda_corrente().map(|s| s.sezione().to_string()).unwrap_or_default(),
             osserva: self.schede.iter().any(|s| s.sezione() == "Osserva" && s.automazione_attiva()),
-            remoto: self.schede.iter().any(|s| s.si_perde_ripartendo()),
+            remoto: self.schede.iter().any(|s| s.sezione() == "Remoto" && s.si_perde_ripartendo()),
+            scatti: self.schede.iter().any(|s| s.sezione() == "Scatti" && s.si_perde_ripartendo()),
             ..Default::default()
         }
     }
@@ -548,12 +558,12 @@ impl App {
         self.schede.iter_mut().find_map(|s| crate::scheda::come(s.as_mut()))
     }
 
-    /// Per la copia che prende il posto di questa: anche i messaggi non letti e i file gia' visti da
-    /// «Osserva» (possono essere tanti: non a ogni giro).
+    /// Per la copia che prende il posto di questa: anche i messaggi non letti e quello che sa
+    /// «Osserva» (i file possono essere tanti: non a ogni giro).
     fn stato_completo(&mut self) -> crate::ripresa::Stato {
-        let gia = self.osserva().map(|o| o.gia_visti());
+        let visti = self.osserva().map(|o| o.visti());
         let cartella = self.cartella_chiesta.as_ref().map(|c| c.display().to_string()).unwrap_or_default();
-        crate::ripresa::Stato { gia, cartella, messaggi: self.messaggi_da_leggere(), ..self.stato_da_riprendere() }
+        crate::ripresa::Stato { visti, cartella, messaggi: self.messaggi_da_leggere(), ..self.stato_da_riprendere() }
     }
 
     /// I messaggi che nessuno ha ancora letto (non le domande), senza ripetere quello di [`riprendi`](Self::riprendi).
@@ -608,8 +618,9 @@ impl App {
         } else {
             t("La scheda video si è interrotta: il programma continua accanto all'orologio. Clic sull'icona per riaprire la finestra.")
         };
-        if self.schede.iter().any(|s| s.si_perde_ripartendo()) {
-            testo = format!("{testo} {}", t("Riaprendola, il Remoto si spegne."));
+        for s in self.schede.iter().filter(|s| s.si_perde_ripartendo()) {
+            let cosa = if s.sezione() == "Scatti" { segna("Riaprendola, la registrazione degli scatti si ferma.") } else { segna("Riaprendola, il Remoto si spegne.") };
+            testo = format!("{testo} {}", t(cosa));
         }
         avvisa_fuori(&testo);
     }
@@ -681,12 +692,13 @@ impl App {
     /// Questa copia se ne va, e con `riparti` ne parte una nuova. Non passa dalla chiusura di eframe:
     /// disfare la grafica di una scheda persa va in panico.
     fn lascia(&mut self, riparti: bool) -> ! {
+        let scatti = self.stato_da_riprendere().scatti; // chiudendo si ferma
         self.chiudi();
         self.vassoio = None;
         self.presente = None;
         if riparti {
             let lavoro = if self.lavoro_interrotto { self.finestra.testo_stato().to_string() } else { String::new() };
-            crate::ripresa::riparti_o_avvisa(&crate::ripresa::Stato { lavoro, scheda: true, ..self.stato_completo() });
+            crate::ripresa::riparti_o_avvisa(&crate::ripresa::Stato { lavoro, scatti, scheda: true, ..self.stato_completo() });
         } else {
             crate::diario::chiudi();
         }
@@ -703,8 +715,8 @@ impl App {
             for s in &mut self.schede {
                 s.riaccendi_da_sistema(&mut self.finestra);
             }
-            if let (Some(gia), Some(o)) = (&prima.gia, self.osserva()) {
-                o.restano_nuovi(gia);
+            if let (Some(visti), Some(o)) = (&prima.visti, self.osserva()) {
+                o.continua_da(visti);
             }
         }
         if !prima.cartella.is_empty() {
@@ -724,6 +736,10 @@ impl App {
         if prima.remoto {
             testo.push_str("\n\n");
             testo.push_str(&t("Il Remoto era acceso e adesso è spento: riaccendilo dalla sua sezione."));
+        }
+        if prima.scatti {
+            testo.push_str("\n\n");
+            testo.push_str(&t("La registrazione degli scatti si è fermata: riavviala dalla sua sezione."));
         }
         if !prima.messaggi.is_empty() {
             testo.push_str("\n\n");
@@ -966,9 +982,18 @@ impl App {
         }
     }
 
-    /// Alla chiusura si ricordano i campi di ogni sezione (se scelto nelle Impostazioni). Non
-    /// ricordare non deve impedire di chiudere.
+    /// Il programma si chiude: ogni sezione ferma quello che ha lasciato in corso, e i campi si ricordano.
     pub fn chiudi(&mut self) {
+        for s in &mut self.schede {
+            // l'errore di una sezione non deve impedire di chiudere
+            let _ = catch_unwind(AssertUnwindSafe(|| s.alla_chiusura()));
+        }
+        self.ricorda();
+    }
+
+    /// Ricorda i campi di ogni sezione (se scelto nelle Impostazioni). Non ricordare non deve impedire di
+    /// chiudere.
+    fn ricorda(&mut self) {
         if impostazioni_vere() && impostazioni::generale_si_no("ricorda") && !self.dimenticati {
             let _ = impostazioni::salva_ultime(&in_lista(self.tutte_le_sezioni(true)));
         }
@@ -1250,7 +1275,7 @@ impl App {
         }
         let occupata = self.finestra.occupato();
         if occupata && !self.era_occupata {
-            self.chiudi(); // i valori ricordati si salvano adesso: a scheda video persa puo' non esserci modo
+            self.ricorda(); // i valori ricordati si salvano adesso: a scheda video persa puo' non esserci modo
         }
         self.era_occupata = occupata;
         self.esegui_richieste(ctx);
@@ -1813,6 +1838,10 @@ impl App {
             ui.label(RichText::new(tf(INFORMAZIONI, &[&VERSIONE])).color(p.testo));
             ui.add_space(6.0);
             ui.label(RichText::new(t(INFORMAZIONI_RETE)).color(p.testo));
+            ui.add_space(6.0);
+            ui.label(RichText::new(t(INFORMAZIONI_GRATIS)).color(p.testo));
+            ui.add_space(6.0);
+            ui.label(RichText::new(t(INFORMAZIONI_GIOCHI)).color(p.testo));
             ui.add_space(6.0);
             egui::CollapsingHeader::new(t("Programmi di terzi e licenze")).id_salt("organizer.terzi").show(ui, |ui| {
                 ui.label(RichText::new(t("Non inclusi: Organizer li trova sul sistema o li installa quando lo chiedi. Ognuno ha la sua licenza.")).color(p.tenue));

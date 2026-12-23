@@ -19,7 +19,7 @@ use serde_json::Value;
 use crate::ambiente;
 use crate::base::testo;
 use crate::lingua::tf;
-use crate::sicuro::{assoluto, come_pathlib, occupato, rinomina_esclusiva, sposta_file};
+use crate::sicuro::{assoluto, come_pathlib, occupato, rimessi, rinomina_esclusiva, sposta_file};
 
 /// (file nel Cestino, file di metadati del Cestino se c'e').
 pub type Trovato = (PathBuf, Option<PathBuf>);
@@ -365,11 +365,17 @@ pub fn ripristina(voci: &[Value]) -> (Vec<usize>, Vec<String>) {
             {
                 fs::create_dir_all(sopra)?;
             }
+            if let Err(e) = rimessi::segna([(fr.as_path(), orig.as_path())]) {
+                problemi.push(format!("rimessi.jsonl: {e}"));
+            }
             // stesso disco: un colpo solo, mai sopra (anche Linux)
             match rinomina_esclusiva(&fr, &orig) {
                 Ok(()) => {}
                 Err(e) if e.kind() == ErrorKind::AlreadyExists => return Err(e),
-                Err(_) => sposta_file(&fr, &orig, false)?,
+                Err(_) => {
+                    sposta_file(&fr, &orig, false)?;
+                    let _ = rimessi::segna([(orig.as_path(), orig.as_path())]); // la copia puo' essere durata molto
+                }
             }
             if let Some(fi) = fi
                 && !occupato(&fr)

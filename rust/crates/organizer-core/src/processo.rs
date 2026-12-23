@@ -58,6 +58,11 @@ pub fn apri(percorso: &Path) -> io::Result<()> {
     if let Some(finto) = crate::innesto!("processo.apri", ApriFinto) {
         return finto(percorso);
     }
+    apri_da(percorso, None)
+}
+
+/// Come [`apri`]; `cartella`: quella da cui parte il programma.
+fn apri_da(percorso: &Path, cartella: Option<&Path>) -> io::Result<()> {
     let programma = match ambiente::sistema() {
         ambiente::Sistema::Windows => "explorer",
         ambiente::Sistema::Mac => "open",
@@ -65,6 +70,9 @@ pub fn apri(percorso: &Path) -> io::Result<()> {
     };
     let mut c = Command::new(programma);
     c.arg(percorso).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    if let Some(d) = cartella {
+        c.current_dir(d);
+    }
     let mut figlio = c.spawn()?;
     // raccolto in un filo a parte: niente processi morti appesi, e la finestra non aspetta
     std::thread::spawn(move || figlio.wait());
@@ -98,6 +106,91 @@ pub fn apri_indirizzo(url: &str) -> io::Result<()> {
     let mut figlio = c.spawn()?;
     std::thread::spawn(move || figlio.wait());
     Ok(())
+}
+
+/// Apre l'indirizzo di un programma (`steam://...`, `ms-settings:...`) o di un'app di Windows
+/// (`shell:AppsFolder\...`). Quali sono ammessi lo decide chi chiama.
+pub fn apri_schema(uri: &str) -> io::Result<()> {
+    if let Some(finto) = crate::innesto!("processo.apri", ApriFinto) {
+        return finto(Path::new(uri));
+    }
+    #[cfg(windows)]
+    {
+        // con i permessi di amministratore li avrebbe anche il programma aperto: lo fa partire Esplora risorse, che
+        // gira con quelli normali. Separa i suoi argomenti anche su `=` e `,`: l'indirizzo va intero fra virgolette
+        if crate::admin::e_admin() {
+            use std::os::windows::process::CommandExt;
+            if uri.contains('"') {
+                return Err(io::Error::new(io::ErrorKind::InvalidInput, "indirizzo non valido"));
+            }
+            let mut c = Command::new("explorer");
+            c.raw_arg(format!("\"{uri}\"")).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+            let mut figlio = c.spawn()?;
+            std::thread::spawn(move || figlio.wait());
+            return Ok(());
+        }
+        esplora(Path::new(uri), None)
+    }
+    #[cfg(not(windows))]
+    apri(Path::new(uri))
+}
+
+/// Quello che fa Esplora risorse con un doppio clic.
+#[cfg(windows)]
+fn esplora(cosa: &Path, cartella: Option<&Path>) -> io::Result<()> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::UI::Shell::ShellExecuteW;
+    use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+    let largo = |s: &std::ffi::OsStr| -> Vec<u16> { s.encode_wide().chain(std::iter::once(0)).collect() };
+    let (verbo, dove, cartella) = (largo("open".as_ref()), largo(cosa.as_os_str()), cartella.map(|c| largo(c.as_os_str())));
+    let niente = std::ptr::null();
+    // SAFETY: testi chiusi da zero che vivono fino alla fine; il resto e' facoltativo
+    let esito = unsafe {
+        ShellExecuteW(std::ptr::null_mut(), verbo.as_ptr(), dove.as_ptr(), niente, cartella.as_ref().map_or(niente, |c| c.as_ptr()), SW_SHOWNORMAL)
+    };
+    if esito as isize > 32 { Ok(()) } else { Err(io::Error::last_os_error()) }
+}
+
+/// Chiede al desktop, che gira coi permessi normali, di aprire `PROGRAMMA` in `CARTELLA`.
+#[cfg(windows)]
+const DAL_DESKTOP: &str = "$ErrorActionPreference='Stop';$h=0;\
+$w=(New-Object -ComObject Shell.Application).Windows().FindWindowSW(0,0,8,[ref]$h,1);\
+$w.Document.Application.ShellExecute($env:PROGRAMMA,'',$env:CARTELLA,'open',1)";
+
+/// Fa partire un programma scelto dall'utente, dalla sua cartella: tanti giochi cercano i loro file li'. Non
+/// aspetta. Su Windows parte coi permessi normali anche quando qui ci sono quelli di amministratore.
+pub fn apri_programma(programma: &Path) -> io::Result<()> {
+    if let Some(finto) = crate::innesto!("processo.apri", ApriFinto) {
+        return finto(programma);
+    }
+    let cartella = programma.parent().unwrap_or(Path::new("."));
+    #[cfg(windows)]
+    {
+        if !crate::admin::e_admin() {
+            return esplora(programma, Some(cartella));
+        }
+        let comando = [&*powershell().to_string_lossy(), "-NoProfile", "-NonInteractive", "-Command", DAL_DESKTOP].map(String::from);
+        let di = |nome: &str, p: &Path| (nome.to_string(), Some(p.to_string_lossy().into_owned()));
+        let ambiente = vec![di("PROGRAMMA", programma), di("CARTELLA", cartella)];
+        let esito = esegui_con(&comando, &Opzioni { attesa: Some(Duration::from_secs(20)), ambiente, ..Default::default() })?;
+        if esito.riuscito() { Ok(()) } else { Err(io::Error::other(esito.err.trim().to_string())) }
+    }
+    #[cfg(not(windows))]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        // un'app del Mac e' una cartella; un programma per Windows lo apre chi sa farlo (Wine), e il permesso non
+        // dice niente: su un disco NTFS o exFAT ce l'hanno tutti i file
+        let di_windows = matches!(crate::base::suffisso_minuscolo(programma).as_str(), ".exe" | ".bat" | ".cmd" | ".msi");
+        if di_windows || !std::fs::metadata(programma).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0) {
+            return apri_da(programma, Some(cartella));
+        }
+        let mut c = Command::new(programma);
+        c.current_dir(cartella).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        std::os::unix::process::CommandExt::process_group(&mut c, 0); // resta aperto anche se qui si chiude
+        let mut figlio = c.spawn()?;
+        std::thread::spawn(move || figlio.wait());
+        Ok(())
+    }
 }
 
 /// Il lancio finto in una finestra nera dei collaudi: riceve il comando.
@@ -495,6 +588,12 @@ pub fn cartella_di_sistema() -> PathBuf {
         .join("System32")
 }
 
+/// Una cartella dove un utente normale non scrive: chi parte da li' non trova file messi apposta.
+#[cfg(all(not(windows), feature = "scatti"))]
+pub(crate) fn cartella_di_sistema() -> PathBuf {
+    PathBuf::from("/")
+}
+
 /// Come `trova`, ma su Mac e Linux guarda anche i posti dove si mettono di solito i programmi
 /// installati a mano o con Homebrew: un'app aperta dal Finder o dal menu ha un PATH corto
 /// (/usr/bin:/bin...) e non vedrebbe `gs`, `7z` e simili (Ghostscript «non funziona su Mac»).
@@ -621,6 +720,77 @@ pub(crate) fn base64_utf16(s: &str) -> String {
     out
 }
 
+/// Il percorso del programma con questo numero. Si chiede solo il nome, come fa Gestione attivita': niente accesso
+/// alla sua memoria, e dove il sistema dice di no non si insiste.
+#[cfg(all(windows, any(feature = "scatti", feature = "giochi")))]
+pub(crate) fn percorso_di(pid: u32) -> Option<PathBuf> {
+    use std::os::windows::ffi::OsStringExt;
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW};
+    let mut testo = [0u16; 1024];
+    let mut n = 1024u32;
+    // SAFETY: il riferimento si chiude qui; `testo` ha i posti che si dichiarano in `n`
+    let fatto = unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if h.is_null() {
+            return None;
+        }
+        let fatto = QueryFullProcessImageNameW(h, 0, testo.as_mut_ptr(), &raw mut n) != 0;
+        CloseHandle(h);
+        fatto
+    };
+    let scritto = testo.get(..n as usize).filter(|_| fatto)?;
+    Some(std::ffi::OsString::from_wide(scritto).into())
+}
+
+/// I percorsi dei programmi aperti; quelli che il sistema non dice mancano.
+#[cfg(all(windows, feature = "giochi"))]
+pub(crate) fn aperti() -> Vec<PathBuf> {
+    use windows_sys::Win32::System::ProcessStatus::K32EnumProcesses;
+    let mut numeri = vec![0u32; 2048];
+    loop {
+        let posto = u32::try_from(numeri.len() * 4).unwrap_or(u32::MAX);
+        let mut scritti = 0u32;
+        // SAFETY: `numeri` ha i byte che si dichiarano in `posto`
+        if unsafe { K32EnumProcesses(numeri.as_mut_ptr(), posto, &raw mut scritti) } == 0 {
+            return Vec::new();
+        }
+        // pieno fino in fondo: forse ce n'erano altri
+        if scritti == posto && numeri.len() < 1 << 20 {
+            numeri.resize(numeri.len() * 2, 0);
+            continue;
+        }
+        return numeri.iter().take(scritti as usize / 4).filter_map(|pid| percorso_di(*pid)).collect();
+    }
+}
+
+/// I percorsi dei programmi aperti; quelli che il sistema non dice mancano. Un gioco di Windows aperto con Wine e'
+/// il file `.exe` scritto nel suo comando.
+#[cfg(all(not(windows), feature = "giochi"))]
+pub(crate) fn aperti() -> Vec<PathBuf> {
+    use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
+    let Ok(mut s) = System::new() else { return Vec::new() };
+    let cosa = ProcessRefreshKind::nothing().without_tasks().with_exe(UpdateKind::Always).with_cmd(UpdateKind::Always);
+    s.refresh_processes_specifics(ProcessesToUpdate::All, true, cosa);
+    let di_wine = |p: &sysinfo::Process| p.cmd().iter().take(4).filter_map(|x| di_windows(&x.to_string_lossy())).collect::<Vec<_>>();
+    s.processes().values().flat_map(|p| p.exe().map(Path::to_path_buf).into_iter().chain(di_wine(p))).collect()
+}
+
+/// `Z:\home\x\gioco.exe` come lo chiama Linux: `Z:` di Wine e' la radice. Quelli sugli altri dischi restano come
+/// li chiama Wine, in minuscolo e con le barre dritte (`c:/giochi/gioco.exe`).
+#[cfg(all(not(windows), feature = "giochi"))]
+fn di_windows(argomento: &str) -> Option<PathBuf> {
+    if !argomento.to_lowercase().ends_with(".exe") {
+        return None;
+    }
+    let vero = match argomento.strip_prefix("Z:").or_else(|| argomento.strip_prefix("z:")) {
+        Some(x) => x.replace('\\', "/"),
+        None if argomento.get(1..3) == Some(":\\") => return Some(argomento.to_lowercase().replace('\\', "/").into()),
+        None => argomento.to_string(),
+    };
+    vero.starts_with('/').then(|| vero.into())
+}
+
 #[cfg(test)]
 mod prove {
     use super::*;
@@ -739,5 +909,24 @@ mod prove {
     fn decodifica_utf8_e_non() {
         assert_eq!(decodifica("città".as_bytes()), "città");
         assert!(!decodifica(&[b'a', 0xE8, b'b']).is_empty());
+    }
+
+    #[cfg(feature = "giochi")]
+    #[test]
+    fn fra_i_programmi_aperti_c_e_questo() {
+        let mio = std::fs::canonicalize(std::env::current_exe().unwrap()).unwrap();
+        let v = aperti();
+        assert!(v.iter().any(|p| std::fs::canonicalize(p).is_ok_and(|p| p == mio)), "{} programmi", v.len());
+    }
+
+    #[cfg(all(not(windows), feature = "giochi"))]
+    #[test]
+    fn un_gioco_di_windows_aperto_con_wine() {
+        assert_eq!(di_windows(r"Z:\home\x\Un gioco\G.EXE"), Some("/home/x/Un gioco/G.EXE".into()));
+        assert_eq!(di_windows("/home/x/g.exe"), Some("/home/x/g.exe".into()));
+        assert_eq!(di_windows(r"C:\Giochi\G.exe"), Some("c:/giochi/g.exe".into()));
+        for x in ["/home/x/g.txt", "g.exe", ""] {
+            assert_eq!(di_windows(x), None, "{x}");
+        }
     }
 }

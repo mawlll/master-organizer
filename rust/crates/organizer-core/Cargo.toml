@@ -30,7 +30,7 @@ tutto = [
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
     "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
     "filigrana", "scadenze", "musica", "rapporto", "sensori", "remoto", "browser",
-    "sincronizza", "backup", "spotify", "servizi", "recupero", "dispositivi",
+    "sincronizza", "backup", "spotify", "servizi", "recupero", "dispositivi", "scatti", "giochi",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -67,7 +67,7 @@ duplicati = ["sicuro", "pulizia", "integrita", "x_hash", "x_immagini"]        # 
 confronto = ["duplicati"]
 rinomina = ["sicuro", "documenti", "x_immagini", "x_audio"]
 sposta = ["rinomina"]
-osserva = ["sposta"]
+osserva = ["sposta", "dep:libc"]
 tag = ["sicuro", "copertina", "documenti", "x_audio", "x_hash"]
 pdf_cbz = ["sicuro", "archivi", "x_pdf", "x_zip", "dep:ring"]
 raccolte = ["media", "pdf_cbz", "rinomina", "x_immagini", "x_audio", "x_zip"]
@@ -116,6 +116,11 @@ recupero = ["sicuro", "archivi", "analisi", "spazio", "integrita", "dep:crc32fas
 # --- driver e controller: dispositivi, firme, velocita' dei collegamenti (sola lettura) ---
 dispositivi = ["sicuro", "archivi", "scheda_pc"]
 
+# --- giochi: perche' un gioco scatta (Stuttometer, programma esterno solo per Windows) ---
+scatti = ["video"]
+# --- giochi installati (sola lettura dei file dei negozi), giochi gratis, impostazioni di Windows per i giochi ---
+giochi = ["sicuro", "rete", "spazio", "impostazioni", "sensori", "sposta_programmi", "archivi", "analisi", "ffmpeg", "video", "dep:sha2", "dep:sha1", "dep:sevenz-rust2"]
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
@@ -135,6 +140,7 @@ ring = { version = "0.17", optional = true, default-features = false, features =
 blake2 = { version = "0.11", optional = true }
 md-5 = { version = "0.11", optional = true }
 sha1 = { version = "0.11", optional = true }
+sevenz-rust2 = { version = "0.25", optional = true, default-features = false }  # giochi: OptiScaler esce solo in 7z
 clap = { version = "4", optional = true, default-features = false, features = ["std", "help", "usage", "error-context"] }
 ctrlc = { version = "3", optional = true }
 ureq = { version = "3", optional = true, default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
@@ -174,7 +180,8 @@ windows-sys = { version = "0.101", features = [
     "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
     "Win32_Media_Audio", "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
     "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_System_Diagnostics_Debug",
-    "Win32_System_Performance", "Wdk_Graphics_Direct3D", "Win32_Security_Cryptography",
+    "Win32_System_Performance", "Win32_System_ProcessStatus", "Win32_System_JobObjects", "Wdk_Graphics_Direct3D", "Win32_Security_Cryptography",
+    "Win32_System_Power", "Win32_System_TpmBaseServices", "Wdk_System_SystemInformation", "Wdk_Storage_FileSystem",
 ] }
 
 [target.'cfg(unix)'.dependencies]
@@ -190,3 +197,4 @@ objc2-foundation = { version = "0.3", features = ["NSFileManager", "NSURL", "NSS
 
 [dev-dependencies]
 tempfile = "3"
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["compress"] }  # un archivio finto di OptiScaler

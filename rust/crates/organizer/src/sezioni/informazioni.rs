@@ -10,7 +10,7 @@ use organizer_core::{ambiente, scorciatoie, t, tf};
 
 use super::impostazioni::donazioni;
 use organizer_core::VERSIONE;
-use crate::app::{APRI_RICERCA, INFORMAZIONI, INFORMAZIONI_RETE};
+use crate::app::{APRI_RICERCA, INFORMAZIONI, INFORMAZIONI_GIOCHI, INFORMAZIONI_GRATIS, INFORMAZIONI_RETE};
 use crate::scheda::{Finestra, Scheda};
 
 /// Il codice sorgente.
@@ -46,6 +46,10 @@ impl Scheda for Informazioni {
             ui.label(RichText::new(tf(INFORMAZIONI, &[&VERSIONE])).color(p.testo));
             ui.add_space(6.0);
             ui.label(RichText::new(t(INFORMAZIONI_RETE)).color(p.testo));
+            ui.add_space(6.0);
+            ui.label(RichText::new(t(INFORMAZIONI_GRATIS)).color(p.testo));
+            ui.add_space(6.0);
+            ui.label(RichText::new(t(INFORMAZIONI_GIOCHI)).color(p.testo));
             ui.add_space(10.0);
             ui.separator();
             ui.label(grande(t("Programmi di terzi e licenze")));

@@ -8,6 +8,7 @@
 
 pub mod analisi;
 pub mod archivi;
+pub mod avviso_giochi;
 pub mod avvio_programmi;
 pub mod backup;
 pub mod bloccati;
@@ -46,6 +47,10 @@ pub mod rete;
 pub mod rinomina;
 pub mod salute;
 pub mod scadenze;
+pub mod giochi;
+pub mod gratis;
+pub mod prestazioni;
+pub mod scatti;
 pub mod scheda_pc;
 pub mod segnaposto;
 pub mod sincronizza;
@@ -54,6 +59,7 @@ pub mod servizi;
 pub mod spotify;
 pub mod sposta;
 pub mod uguali;
+pub mod upscaler;
 pub mod sposta_programmi;
 pub mod tag;
 pub mod temporanei;
@@ -121,6 +127,11 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Scadenze", "Scadenze"),
         ("Aggiornamenti automatici", "AggiornamentiAuto"),
         ("Clic e macro", "Clic"),
+        ("Giochi installati", "Giochi"),
+        ("Giochi gratis", "Gratis"),
+        ("Prestazioni nei giochi", "Prestazioni"),
+        ("DLSS e FSR", "Upscaler"),
+        ("Scatti nei giochi", "Scatti"),
         ("Rapporto mensile", "Rapporto"),
         ("Scheda del PC", "SchedaPc"),
         ("Rete", "Rete"),
@@ -186,6 +197,11 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Scadenze" => Box::new(scadenze::Scadenze::default()),
         "AggiornamentiAuto" => Box::new(aggiornamenti_auto::AggiornamentiAuto::default()),
         "Clic" => Box::new(clic::Clic::default()),
+        "Giochi" => Box::new(giochi::Giochi::default()),
+        "Gratis" => Box::new(gratis::Gratis::default()),
+        "Prestazioni" => Box::new(prestazioni::Prestazioni::default()),
+        "Upscaler" => Box::new(upscaler::Upscaler::default()),
+        "Scatti" => Box::new(scatti::Scatti::default()),
         "Rapporto" => Box::new(rapporto::RapportoMensile::default()),
         "SchedaPc" => Box::new(scheda_pc::SchedaPc::default()),
         "Rete" => Box::new(rete::Rete::default()),

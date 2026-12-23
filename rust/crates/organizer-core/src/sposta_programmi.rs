@@ -11,6 +11,8 @@
 //! cancella: va nel Cestino. Qualunque intoppo rimette tutto com'era.
 
 mod sistema;
+#[cfg(feature = "giochi")]
+pub(crate) use sistema::{disco_adatto, piu_nomi};
 
 use std::fs;
 use std::io::{self, Read, Write};
@@ -211,7 +213,7 @@ fn servizi() -> Vec<String> {
 }
 
 /// Un programma di quella cartella e' in esecuzione.
-fn in_uso(cartella: &Path) -> bool {
+pub(crate) fn in_uso(cartella: &Path) -> bool {
     let dentro = minuscolo(cartella);
     // se i processi non si leggono, decide la rinomina della cartella (riesce solo se niente e' aperto)
     let Ok(mut s) = sysinfo::System::new() else { return false };

@@ -19,6 +19,8 @@ pub struct Gpu {
 
 #[cfg(windows)]
 pub use windows::Schede;
+#[cfg(all(windows, feature = "giochi"))]
+pub use windows::pianificazione;
 
 #[cfg(windows)]
 mod windows {
@@ -28,7 +30,7 @@ mod windows {
         D3DKMT_ADAPTER_PERFDATA, D3DKMT_ADAPTERINFO, D3DKMT_ADAPTERREGISTRYINFO, D3DKMT_CLOSEADAPTER,
         D3DKMT_ENUMADAPTERS2, D3DKMT_QUERYADAPTERINFO, D3DKMT_SEGMENTSIZEINFO, D3DKMTCloseAdapter,
         D3DKMTEnumAdapters2, D3DKMTQueryAdapterInfo, KMTQAITYPE_ADAPTERPERFDATA,
-        KMTQAITYPE_ADAPTERREGISTRYINFO, KMTQAITYPE_GETSEGMENTSIZE, KMTQUERYADAPTERINFOTYPE,
+        KMTQAITYPE_ADAPTERREGISTRYINFO, KMTQAITYPE_GETSEGMENTSIZE, KMTQAITYPE_WDDM_2_7_CAPS, KMTQUERYADAPTERINFOTYPE,
     };
     use windows_sys::Win32::System::Performance::{
         PDH_FMT_COUNTERVALUE_ITEM_W, PDH_FMT_DOUBLE, PDH_HCOUNTER, PDH_HQUERY, PDH_MORE_DATA, PdhAddEnglishCounterW,
@@ -135,6 +137,45 @@ mod windows {
         String::from_utf16_lossy(t.get(..fine).unwrap_or_default()).trim().to_string()
     }
 
+    /// Una scheda aperta con D3DKMT, che si chiude da sola.
+    struct Aperta(D3DKMT_ADAPTERINFO);
+
+    impl Drop for Aperta {
+        fn drop(&mut self) {
+            let chiusura = D3DKMT_CLOSEADAPTER { hAdapter: self.0.hAdapter };
+            // SAFETY: handle restituito dall'elenco, chiuso una volta.
+            unsafe { D3DKMTCloseAdapter(&chiusura) };
+        }
+    }
+
+    /// Le schede video vere, col loro nome: quella «software» di Windows non lo e'.
+    fn aperte() -> Vec<(Aperta, String)> {
+        // SAFETY: struttura di soli numeri.
+        let mut lista: [D3DKMT_ADAPTERINFO; 16] = unsafe { std::mem::zeroed() };
+        let mut elenco = D3DKMT_ENUMADAPTERS2 { NumAdapters: 16, pAdapters: lista.as_mut_ptr() };
+        // SAFETY: `lista` ha i 16 posti dichiarati.
+        if unsafe { D3DKMTEnumAdapters2(&mut elenco) } < 0 {
+            return Vec::new();
+        }
+        lista
+            .iter()
+            .take(elenco.NumAdapters as usize)
+            .map(|a| {
+                let nome = chiedi::<D3DKMT_ADAPTERREGISTRYINFO>(a.hAdapter, KMTQAITYPE_ADAPTERREGISTRYINFO);
+                (Aperta(*a), nome.map(|i| testo(&i.AdapterString)).unwrap_or_default())
+            })
+            .filter(|(_, nome)| !nome.is_empty() && !nome.contains("Microsoft Basic"))
+            .collect()
+    }
+
+    /// Per ogni scheda: il nome e se sa fare, e se fa, la pianificazione con accelerazione hardware.
+    #[cfg(feature = "giochi")]
+    pub fn pianificazione() -> Vec<(String, Option<(bool, bool)>)> {
+        // i bit di `D3DKMT_WDDM_2_7_CAPS`: 0 = la sa fare, 1 = e' accesa
+        let stato = |a: &Aperta| chiedi::<u32>(a.0.hAdapter, KMTQAITYPE_WDDM_2_7_CAPS).map(|v| (*v & 1 != 0, *v & 2 != 0));
+        aperte().iter().map(|(a, nome)| (nome.clone(), stato(a))).collect()
+    }
+
     impl Schede {
         pub fn leggi(&mut self) -> Vec<Gpu> {
             // l'uso di una scheda e' il motore piu' occupato, sommando i programmi (come Gestione attivita')
@@ -152,30 +193,14 @@ mod windows {
                     }
                 }
             }
-            // SAFETY: struttura di soli numeri.
-            let mut lista: [D3DKMT_ADAPTERINFO; 16] = unsafe { std::mem::zeroed() };
-            let mut elenco = D3DKMT_ENUMADAPTERS2 { NumAdapters: 16, pAdapters: lista.as_mut_ptr() };
-            // SAFETY: `lista` ha i 16 posti dichiarati.
-            if unsafe { D3DKMTEnumAdapters2(&mut elenco) } < 0 {
-                return Vec::new();
-            }
             let mut out = Vec::new();
-            for a in lista.iter().take(elenco.NumAdapters as usize) {
+            for (aperta, nome) in aperte() {
+                let a = &aperta.0;
                 let codice = (a.AdapterLuid.HighPart.cast_unsigned(), a.AdapterLuid.LowPart);
-                let nome = chiedi::<D3DKMT_ADAPTERREGISTRYINFO>(a.hAdapter, KMTQAITYPE_ADAPTERREGISTRYINFO)
-                    .map(|i| testo(&i.AdapterString))
-                    .unwrap_or_default();
                 let memoria = chiedi::<D3DKMT_SEGMENTSIZEINFO>(a.hAdapter, KMTQAITYPE_GETSEGMENTSIZE)
                     .map(|m| m.DedicatedVideoMemorySize)
                     .filter(|m| *m > 0);
                 let stato = chiedi::<D3DKMT_ADAPTER_PERFDATA>(a.hAdapter, KMTQAITYPE_ADAPTERPERFDATA);
-                let chiusura = D3DKMT_CLOSEADAPTER { hAdapter: a.hAdapter };
-                // SAFETY: handle restituito dall'elenco, chiuso una volta.
-                unsafe { D3DKMTCloseAdapter(&chiusura) };
-                // la scheda «software» di Windows non e' una scheda video
-                if nome.is_empty() || nome.contains("Microsoft Basic") {
-                    continue;
-                }
                 let uso = motori.iter().filter(|((s, _), _)| *s == codice).map(|(_, v)| *v).fold(None, |m: Option<f64>, v| {
                     Some(m.map_or(v, |m| m.max(v)))
                 });

@@ -114,7 +114,18 @@ fn posti() -> Vec<Posto> {
         v.push(posto(
             t("Cache della scheda video"),
             t("i giochi ci mettono di più al primo avvio"),
-            l(&["D3DSCache", "NVIDIA/DXCache", "NVIDIA/GLCache", "AMD/DxCache", "AMD/DxcCache"]),
+            l(&[
+                "D3DSCache", "NVIDIA/DXCache", "NVIDIA/GLCache", "AMD/DxCache", "AMD/DxcCache", "AMD/Dx9Cache", "AMD/VkCache",
+                "AMD/OglCache",
+            ])
+            .into_iter()
+            // i driver di oggi la tengono anche qui
+            .chain(
+                ["AMD/DxCache", "NVIDIA/DXCache", "NVIDIA/PerDriverVersion/DXCache", "Intel/ShaderCache"]
+                    .iter()
+                    .map(|c| casa.join("AppData/LocalLow").join(c)),
+            )
+            .collect(),
             false,
         ));
         v.push(posto(

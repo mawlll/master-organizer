@@ -177,3 +177,7 @@ pub mod temporanei;
 pub mod trasloco;
 #[cfg(feature = "sposta_programmi")]
 pub mod sposta_programmi;
+#[cfg(feature = "giochi")]
+pub mod giochi;
+#[cfg(feature = "scatti")]
+pub mod scatti;

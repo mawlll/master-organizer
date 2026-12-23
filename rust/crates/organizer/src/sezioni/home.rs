@@ -6,6 +6,7 @@
 use std::sync::Arc;
 
 use egui::{Align2, CornerRadius, Frame, Galley, Margin, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
+use organizer_core::lingua::segna;
 use organizer_core::{Errore, admin, t, tf};
 
 use crate::app::GRUPPI_MENU;
@@ -16,6 +17,9 @@ use crate::tema;
 
 /// Il titolo della pagina (anche voce del menu).
 pub const TITOLO: &str = "Inizio";
+
+/// La domanda prima di ripartire come amministratore, da ogni sezione che lo propone.
+pub const DOMANDA_ADMIN: &str = segna("Il programma si chiude e riparte con i permessi di amministratore: Windows chiede la conferma. Da ora, ogni volta che lo apri, parte così e Windows chiede la conferma (partito da solo all'accensione, la chiede quando apri la finestra). Continuare?");
 
 const LARGHEZZA_MINIMA: f32 = 290.0;
 const ALTEZZA_TESSERA: f32 = 104.0;
@@ -91,7 +95,7 @@ impl Scheda for Home {
                             if ui.button(t("Avvia come amministratore")).clicked() {
                                 f.chiedi::<Home>(
                                     &t("Avvia come amministratore"),
-                                    t("Il programma si chiude e riparte con i permessi di amministratore: Windows chiede la conferma. Da ora, ogni volta che lo apri, parte così e Windows chiede la conferma (partito da solo all'accensione, la chiede quando apri la finestra). Continuare?"),
+                                    t(DOMANDA_ADMIN),
                                     |_, f| f.all_app(Richiesta::RiavviaAdmin),
                                 );
                             }

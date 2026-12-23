@@ -229,6 +229,8 @@ pub struct Esiti {
     pub errori: Vec<String>,
     /// il registro per annullare (nessuno con `copia`)
     pub registro: Option<PathBuf>,
+    /// i file andati, da dov'erano
+    pub andati: Vec<PathBuf>,
 }
 
 /// Cosa fare di un file identico, byte per byte, a quello che a destinazione ha il suo nome.
@@ -371,6 +373,7 @@ pub fn esegui_sostituendo(
         }
     }
     esiti.fatti = fatte.len();
+    esiti.andati = fatte.into_iter().map(|(da, _)| da).collect();
     esiti
 }
 

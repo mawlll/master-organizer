@@ -47,6 +47,8 @@ pub const GENERALI: &[(&str, Generale)] =
         ("vassoio", Generale::SiNo(false)),
         // la X della finestra: «chiedi», «chiudi» o «vassoio»
         ("chiusura", Generale::Testo("chiedi")),
+        // la versione dell'avviso sui giochi online e gli anti-cheat che e' stata accettata
+        ("avviso_giochi", Generale::Testo("")),
     ];
 pub const NOME_MAX: usize = 40;
 pub const VOCI_MAX: usize = 60;

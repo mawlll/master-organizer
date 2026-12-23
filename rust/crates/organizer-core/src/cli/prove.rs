@@ -198,6 +198,64 @@ fn test_osserva_una_volta_avviso_e_automatico() {
     assert!(p.d.join("gia.txt").exists()); // il vecchio mai toccato
 }
 
+/// `annulla` da riga di comando, e poi un altro giro di `osserva --automatico`: il file resta dov'e' tornato.
+#[test]
+fn osserva_non_rifa_quello_che_si_e_annullato() {
+    let p = Prova::nuova();
+    let (dest, stato) = (p.t.join("ordinati"), p.t.join("stato.json"));
+    let base =
+        ["osserva", &s(&p.d), &s(&dest), "--una-volta", "--stabile", "0", "--automatico", "--stato", &s(&stato)].map(String::from);
+    let base: Vec<&str> = base.iter().map(String::as_str).collect();
+    let vecchio = p.file("vecchio.txt", "v");
+    esegui(&base);
+    let nuovo = p.file("nuovo.txt", "n");
+    esegui(&base);
+    esegui(&base);
+    assert!(!nuovo.exists());
+    let registro = sicuro::elenco_registri().remove(0);
+    assert_eq!(esegui(&["annulla", registro["file"].as_str().unwrap()]).0, 0);
+    p.file("vecchio.txt", "modificato");
+    for _ in 0..4 {
+        assert_eq!(esegui(&base).0, 0);
+    }
+    assert!(nuovo.is_file() && vecchio.is_file());
+    // la stessa cartella scritta in un altro modo
+    let storta = s(&p.d.join("sotto").join(".."));
+    std::fs::create_dir(p.d.join("sotto")).unwrap();
+    let base: Vec<&str> = base.iter().map(|a| if *a == s(&p.d) { storta.as_str() } else { *a }).collect();
+    for _ in 0..3 {
+        assert_eq!(esegui(&base).0, 0);
+    }
+    assert!(nuovo.is_file() && vecchio.is_file());
+}
+
+/// Lo stato vuoto della 0.27.1 su un disco a parte: i file che ci sono restano dove sono, e una volta lo si dice.
+#[test]
+fn osserva_dice_se_i_file_c_erano_gia() {
+    let p = Prova::nuova();
+    let finto: osserva::MontaggioFinto = std::sync::Arc::new(|_| "/home|1".into());
+    p.innesta("osserva.montaggio", finto);
+    let (dest, stato) = (p.t.join("ordinati"), p.t.join("stato.json"));
+    fs::write(&stato, "{}").unwrap();
+    p.file("arrivato.txt", "x");
+    let base =
+        ["osserva", &s(&p.d), &s(&dest), "--una-volta", "--stabile", "0", "--automatico", "--stato", &s(&stato)].map(String::from);
+    let base: Vec<&str> = base.iter().map(String::as_str).collect();
+    let frase = tf("{0} file c'erano già e restano dove sono: per smistarli usa Sposta.", &[&1]);
+    let (codice, _, err) = esegui(&base);
+    assert!(codice == 0 && err.contains(&frase), "{err}");
+    let (_, _, err) = esegui(&base);
+    assert!(!err.contains(&frase) && !dest.exists());
+    // un altro disco nello stesso posto: i file arrivati dall'ultimo giro restano li', e non in silenzio
+    let nuovo = p.file("nuovo.txt", "x");
+    let finto: osserva::MontaggioFinto = std::sync::Arc::new(|_| "/home|2".into());
+    p.innesta("osserva.montaggio", finto);
+    let (codice, _, err) = esegui(&base);
+    assert!(codice == 0 && err.contains(&frase), "{err}");
+    let (_, _, err) = esegui(&base);
+    assert!(!err.contains(&frase) && nuovo.is_file() && !dest.exists());
+}
+
 /// Il disco non c'e': quello che si sapeva resta, e non e' un successo. E un file che non si legge mai (`nul`,
 /// su Windows) alla prima lettura non rende nuovi i vecchi.
 #[test]
@@ -799,4 +857,114 @@ fn una_pianificazione_spenta_non_gira() {
     let (codice, _, err) = esegui(&["giro", &id]);
     assert!(codice != 0 && err.contains(&t("la pianificazione è spenta")), "{codice} {err}");
     assert!(crate::pianifica::ultimo(&id).is_none(), "non ha girato");
+}
+
+/// Sempre acceso: prima il disco dove si smista manca, poi al suo posto ce n'e' un altro, vuoto. Si dicono tutti
+/// e due i motivi, una volta sola.
+#[test]
+fn osserva_dice_anche_il_secondo_motivo() {
+    let p = Prova::nuova();
+    let (dentro, nas) = (p.d.join("in"), p.d.join("nas"));
+    p.file("in/arrivo.txt", "x");
+    fs::create_dir(&nas).unwrap();
+    let posto = s(&nas);
+    let quale = std::sync::Arc::new(std::sync::Mutex::new(format!("{posto}|2")));
+    let (q, n) = (quale.clone(), nas.clone());
+    let finto: osserva::MontaggioFinto = std::sync::Arc::new(move |c| if c.starts_with(&n) { q.lock().unwrap().clone() } else { "/|1".into() });
+    p.innesta("osserva.montaggio", finto);
+    let stato = p.t.join("stato.json");
+    fs::write(&stato, json!({ "verso": format!("{posto}|2"), "disco": "/|1", "letto": 1.0 }).to_string()).unwrap();
+    let argomenti = ["osserva", &s(&dentro), &posto, "--ogni", "0.2", "--stabile", "0", "--automatico", "--stato", &s(&stato)].map(String::from);
+    *quale.lock().unwrap() = format!("{}|1", s(&p.d));
+    let ferma = Ferma::nuovo();
+    let f = ferma.clone();
+    let filo = std::thread::spawn(move || {
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        esegui_con(&argomenti, &mut out, &mut err, &f, false);
+        String::from_utf8_lossy(&err).into_owned()
+    });
+    std::thread::sleep(Duration::from_millis(1500));
+    *quale.lock().unwrap() = format!("{posto}|3");
+    std::thread::sleep(Duration::from_millis(1500));
+    ferma.ferma();
+    let err = filo.join().unwrap();
+    let volte = |frase: &str| err.matches(frase).count();
+    assert_eq!((volte("non raggiungibile"), volte("è cambiato")), (1, 1), "{err}");
+    assert!(dentro.join("arrivo.txt").is_file());
+}
+
+/// Solo avvisi, sempre acceso: i primi già detti non tolgono il posto agli altri.
+#[test]
+fn osserva_avvisa_di_tutti_anche_oltre_il_massimo() {
+    let p = Prova::nuova();
+    for n in ["a", "b", "c", "d", "e"] {
+        p.file(&format!("in/{n}.txt"), n);
+    }
+    let stato = p.t.join("stato.json");
+    fs::write(&stato, json!({ "letto": 1.0 }).to_string()).unwrap();
+    let argomenti = [
+        "osserva", &s(&p.d.join("in")), &s(&p.d.join("fuori")), "--ogni", "0.2", "--stabile", "0", "--massimo", "2", "--stato", &s(&stato),
+    ]
+    .map(String::from);
+    let ferma = Ferma::nuovo();
+    let f = ferma.clone();
+    let filo = std::thread::spawn(move || {
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        esegui_con(&argomenti, &mut out, &mut err, &f, false);
+        String::from_utf8_lossy(&out).into_owned()
+    });
+    std::thread::sleep(Duration::from_millis(2500));
+    ferma.ferma();
+    let out = filo.join().unwrap();
+    for n in ["a", "b", "c", "d", "e"] {
+        assert_eq!(out.matches(&s(&p.d.join("in").join(format!("{n}.txt")))).count(), 1, "{n}: {out}");
+    }
+}
+
+/// Chi non ha un posto non ferma gli altri, nemmeno se da solo riempie il gruppo.
+#[test]
+fn osserva_chi_non_ha_un_posto_non_ferma_gli_altri() {
+    let p = Prova::nuova();
+    let finto: crate::sposta::DataImpossibile = std::sync::Arc::new(|q: &Path| crate::base::nome(q).starts_with("storto"));
+    p.innesta("sposta.data_impossibile", finto);
+    let (dentro, dest, stato) = (p.d.join("in"), p.d.join("fuori"), p.t.join("stato.json"));
+    for n in ["in/storto1.txt", "in/storto2.txt", "in/zeta.txt"] {
+        p.file(n, n);
+    }
+    fs::write(&stato, json!({ "letto": 1.0 }).to_string()).unwrap();
+    let base = [
+        "osserva", &s(&dentro), &s(&dest), "--una-volta", "--stabile", "0", "--regola", "data", "--massimo", "1", "--automatico", "--stato",
+        &s(&stato),
+    ]
+    .map(String::from);
+    let base: Vec<&str> = base.iter().map(String::as_str).collect();
+    esegui(&base);
+    esegui(&base);
+    assert!(!dentro.join("zeta.txt").exists() && dentro.join("storto1.txt").is_file());
+}
+
+/// Un file detto, portato via, e poi un altro con lo stesso nome: si dice anche quello.
+#[test]
+fn osserva_dice_anche_quello_nuovo_con_lo_stesso_nome() {
+    let p = Prova::nuova();
+    let f = p.file("in/scan.pdf", "uno");
+    let stato = p.t.join("stato.json");
+    fs::write(&stato, json!({ "letto": 1.0 }).to_string()).unwrap();
+    let argomenti =
+        ["osserva", &s(&p.d.join("in")), &s(&p.d.join("fuori")), "--ogni", "0.2", "--stabile", "0", "--stato", &s(&stato)].map(String::from);
+    let ferma = Ferma::nuovo();
+    let ferma_filo = ferma.clone();
+    let filo = std::thread::spawn(move || {
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        esegui_con(&argomenti, &mut out, &mut err, &ferma_filo, false);
+        String::from_utf8_lossy(&out).into_owned()
+    });
+    std::thread::sleep(Duration::from_millis(1200));
+    fs::remove_file(&f).unwrap();
+    std::thread::sleep(Duration::from_millis(1200));
+    p.file("in/scan.pdf", "un altro");
+    std::thread::sleep(Duration::from_millis(1200));
+    ferma.ferma();
+    let out = filo.join().unwrap();
+    assert_eq!(out.matches("da spostare").count(), 2, "{out}");
 }

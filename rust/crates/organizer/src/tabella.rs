@@ -32,6 +32,8 @@ pub enum Tag {
     #[default]
     Nessuno,
     Problema,
+    /// da guardare, ma non e' un guasto
+    Attenzione,
     Tieni,
     Spento,
 }
@@ -323,6 +325,7 @@ impl<T> Tabella<T> {
             match tag {
                 Tag::Nessuno => p.testo,
                 Tag::Problema => p.errore,
+                Tag::Attenzione => p.avviso(),
                 Tag::Tieni => p.ok,
                 Tag::Spento => p.muto,
             }
@@ -508,7 +511,7 @@ pub fn salva_file(nome: &str, tipo: &str, estensione: &str) -> Option<PathBuf> {
     rfd::FileDialog::new().set_file_name(nome).add_filter(tipo, &[estensione]).save_file()
 }
 
-/// La finestra «apri file» del sistema; `None` = annullata.
+/// La finestra «apri file» del sistema; `None` = annullata. Senza estensioni si vede ogni file.
 pub fn apri_file(tipo: &str, estensioni: &[&str]) -> Option<PathBuf> {
     if let Some(finta) = organizer_core::innesto!("finestra.apri_file", Option<PathBuf>) {
         return finta;
@@ -516,7 +519,8 @@ pub fn apri_file(tipo: &str, estensioni: &[&str]) -> Option<PathBuf> {
     if cfg!(test) {
         return None;
     }
-    rfd::FileDialog::new().add_filter(tipo, estensioni).pick_file()
+    let d = rfd::FileDialog::new();
+    if estensioni.is_empty() { d.pick_file() } else { d.add_filter(tipo, estensioni).pick_file() }
 }
 
 #[cfg(test)]

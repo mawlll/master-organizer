@@ -12,6 +12,7 @@ use organizer_core::clic::{self, Archivio, Autoclick, Macro, Mani, Passo, TASTO_
 use organizer_core::lingua::segna;
 use organizer_core::{t, tf};
 
+use super::avviso_giochi;
 use crate::scheda::{Avanza, Finestra, Scheda};
 use crate::tabella::Tabella;
 use crate::tema::Palette;
@@ -313,7 +314,7 @@ impl Clic {
         }
         self.da_salvare |= *a != prima;
         match scelto {
-            Some(1) => self.avvia_autoclick(ATTESA, f),
+            Some(1) => avviso_giochi::poi(self, f, |s, f| s.avvia_autoclick(ATTESA, f)),
             Some(0) => self.prendi_punto(f),
             _ => {}
         }
@@ -325,10 +326,11 @@ impl Clic {
         let c_e = self.scelta < self.archivio.macro_.len();
         match scelto {
             Some(4) => self.importa(f),
-            Some(2) => self.registra(f),
+            // legge mouse e tastiera in ogni finestra, anche dentro un gioco
+            Some(2) => avviso_giochi::poi(self, f, |s, f| s.registra(f)),
             Some(_) if !c_e => f.stato(t("Prima registra una macro.")),
             Some(5) => self.esporta(f),
-            Some(3) => self.esegui(ATTESA, f),
+            Some(3) => avviso_giochi::poi(self, f, |s, f| s.esegui(ATTESA, f)),
             Some(1) => self.rinomina(f),
             Some(0) => self.togli(f),
             _ => {}
@@ -432,6 +434,12 @@ impl Scheda for Clic {
         if f.occupato() || f.dialogo().is_some() {
             return;
         }
+        // chi preme il tasto puo' essere dentro un gioco: senza l'avviso accettato non parte niente, e
+        // non gli si apre una domanda sopra (si fa tornando qui)
+        if (premuti[0] || premuti[1]) && !avviso_giochi::accettato() {
+            f.stato(t("F6 e F7 aspettano: apri «Clic e macro» e leggi l'avviso sui giochi online."));
+            return;
+        }
         // chi preme il tasto e' gia' sulla finestra giusta: niente conto alla rovescia
         if premuti[0] {
             self.avvia_autoclick(0, f);
@@ -446,6 +454,9 @@ impl Scheda for Clic {
             self.salva(f);
         } else if !f.occupato() {
             self.rileggi();
+        }
+        if self.archivio.rapidi && self.guasto.is_none() && f.dialogo().is_none() {
+            avviso_giochi::poi::<Clic>(self, f, |_, _| {});
         }
     }
 
@@ -462,10 +473,15 @@ impl Scheda for Clic {
         if cfg!(windows) && !organizer_core::admin::e_admin() {
             ui.label(RichText::new(t("Windows non lascia cliccare né scrivere nelle finestre aperte come amministratore, se Master Organizer non lo è.")).color(p.muto));
         }
+        avviso_giochi::riga_macro(ui, self, f);
         let rapidi = t("F6 avvia l'autoclick e F7 la macro scelta, anche da un'altra finestra, finché il programma è aperto");
         if ui.checkbox(&mut self.archivio.rapidi, rapidi).changed() {
             self.senza_mani = false;
             self.da_salvare = true;
+            if self.archivio.rapidi && !avviso_giochi::accettato() {
+                self.archivio.rapidi = false; // si accendono col «si'»
+                avviso_giochi::poi(self, f, |s, _| (s.archivio.rapidi, s.da_salvare) = (true, true));
+            }
         }
         if cfg!(target_os = "macos") && self.archivio.rapidi {
             ui.label(RichText::new(t("Sul Mac premi Fn insieme al tasto.")).color(p.muto));

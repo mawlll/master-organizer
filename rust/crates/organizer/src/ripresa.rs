@@ -24,7 +24,7 @@ use std::thread::ThreadId;
 use std::time::{Duration, Instant};
 
 use eframe::wgpu;
-use organizer_core::{ambiente, condiviso, notifica, pianifica, remoto, t, versione};
+use organizer_core::{ambiente, condiviso, notifica, osserva, pianifica, remoto, t, versione};
 use serde_json::{Value, json};
 
 /// I panici di chi disegna a dispositivo perso o a memoria video finita (testi loro): egui-wgpu
@@ -51,7 +51,7 @@ static ULTIMO: Mutex<Option<Stato>> = Mutex::new(None);
 static NATO: OnceLock<Instant> = OnceLock::new();
 
 /// Quello che la copia nuova ritrova.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Stato {
     /// la sezione aperta (nome di salvataggio)
     pub sezione: String,
@@ -59,11 +59,12 @@ pub struct Stato {
     pub cartella: String,
     /// «Osserva» era acceso
     pub osserva: bool,
-    /// per ogni cartella di «Osserva» i file che c'erano gia': gli altri aspettano ancora. Di una
-    /// cartella che non c'e', come con `None`, non si sa niente
-    pub gia: Option<BTreeMap<String, Vec<String>>>,
+    /// quello che «Osserva» sa di ogni cartella. Di una che non c'e', come con `None`, non si sa niente
+    pub visti: Option<BTreeMap<String, osserva::Stato>>,
     /// il Remoto era acceso (la copia nuova non lo riaccende)
     pub remoto: bool,
+    /// si registravano gli scatti di un gioco (la copia nuova non ricomincia)
+    pub scatti: bool,
     /// com'e' finito il lavoro che era in corso, se ce n'era uno
     pub lavoro: String,
     /// i messaggi che nessuno ha fatto in tempo a leggere
@@ -190,8 +191,9 @@ pub fn lascia(stato: &Stato) -> io::Result<()> {
         "sezione": stato.sezione,
         "cartella": stato.cartella,
         "osserva": stato.osserva,
-        "gia": stato.gia,
+        "visti": stato.visti,
         "remoto": stato.remoto,
+        "scatti": stato.scatti,
         "lavoro": stato.lavoro,
         "messaggi": stato.messaggi,
         "scheda": stato.scheda,
@@ -210,8 +212,9 @@ pub fn prendi() -> Option<Stato> {
         sezione: testo("sezione"),
         cartella: testo("cartella"),
         osserva: si("osserva"),
-        gia: v.get("gia").and_then(|g| serde_json::from_value(g.clone()).ok()).flatten(),
+        visti: v.get("visti").and_then(|g| serde_json::from_value(g.clone()).ok()).flatten(),
         remoto: si("remoto"),
+        scatti: si("scatti"),
         lavoro: testo("lavoro"),
         messaggi: testo("messaggi"),
         scheda: si("scheda"),
@@ -293,6 +296,11 @@ fn al_lavoro() -> bool {
     LAVORI.load(Ordering::SeqCst) > 0 || remoto::lavori::vivi() > 0
 }
 
+#[cfg(test)]
+pub fn quanti_lavori() -> usize {
+    LAVORI.load(Ordering::SeqCst)
+}
+
 /// Aspetta che i lavori in corso finiscano, per quanto ci vuole.
 pub fn aspetta_lavori() {
     while al_lavoro() {
@@ -303,6 +311,7 @@ pub fn aspetta_lavori() {
 /// La finestra non risponde piu' (o non c'e' piu'): finiti i lavori in corso, una copia nuova al posto
 /// di questa. Dopo si esce.
 pub fn finisci_e_riparti() {
+    organizer_core::scatti::ferma_e_aspetta();
     if al_lavoro() {
         notifica::manda("Master Organizer", &t("La scheda video si è interrotta: il lavoro continua e la finestra si riapre appena finisce."));
         aspetta_lavori();
@@ -373,13 +382,21 @@ mod prove {
 
     use super::*;
 
+    fn arrivi() -> osserva::Stato {
+        let visto = osserva::Visto { firma: (5, 6), visto: 7.5, gia: true, manca: Some(8.0), sparito: true, lasciato: false };
+        let mut stato = osserva::Stato::coi_dischi(["/mnt/a|1f".into(), String::new()]);
+        stato.file.insert("C:\\Arrivi\\a.pdf".into(), visto);
+        stato
+    }
+
     fn stato() -> Stato {
         Stato {
             sezione: "Sposta".into(),
             cartella: "C:\\Arrivi".into(),
             osserva: true,
-            gia: Some([("C:\\Arrivi".to_string(), vec!["C:\\Arrivi\\a.pdf".to_string()]), ("D:\\Vuota".to_string(), Vec::new())].into()),
+            visti: Some([("C:\\Arrivi".to_string(), arrivi()), ("D:\\Vuota".to_string(), osserva::Stato::default())].into()),
             remoto: true,
+            scatti: true,
             lavoro: "Spostati 12 file.".into(),
             messaggi: "Sposta: accesso negato".into(),
             scheda: true,
@@ -407,7 +424,7 @@ mod prove {
         assert_eq!(prendi(), Some(stato()));
         assert_eq!(prendi(), None, "la seconda volta non c'e' piu'");
         assert_eq!(recenti(&leggi()).len(), 1, "il conto resta");
-        let admin = Stato { scheda: false, gia: None, ..stato() };
+        let admin = Stato { scheda: false, visti: None, ..stato() };
         lascia(&admin).unwrap();
         assert_eq!(prendi(), Some(admin));
         assert_eq!(recenti(&leggi()).len(), 1, "i permessi di amministratore non si contano");

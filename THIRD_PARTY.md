@@ -20,7 +20,52 @@ download page. Each one keeps its own license.
 | cyanrip | audio CD ripping | LGPL-2.1 | https://github.com/cyanreg/cyanrip |
 | FLAC | lossless audio | BSD-3-Clause (library), GPL-2.0 (tools) | https://xiph.org/flac |
 | MediaInfo | media details | BSD-2-Clause | https://mediaarea.net/MediaInfo |
+| Stuttometer | why games stutter (Windows) | GPL-3.0 | https://github.com/xdr0p/stuttometer |
+| OptiScaler | FSR in games made for DLSS, FSR 2 or XeSS (only its free files: see below) | GPL-3.0 | https://github.com/optiscaler/OptiScaler |
+| fakenvapi | part of OptiScaler, for cards that are not NVIDIA | MIT | https://github.com/optiscaler/fakenvapi |
+| AMD FidelityFX SDK 1.1.4 | FSR 3.1, used by OptiScaler | MIT | https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK |
+| UnityUpscalerBridge | FSR in Unity games that have no upscaler | GPL-3.0 | https://github.com/cdozdil/UnityUpscalerBridge |
 | Speedtest CLI (Ookla) | connection speed test | proprietary (free for personal, non-commercial use) | https://www.speedtest.net/apps/cli |
+
+## What is left out of the OptiScaler archive
+
+The archive also holds closed libraries (Intel XeSS and XeLL, Microsoft's DirectX Agility SDK), AMD's FSR 4, whose
+source is not public, and a build of dlssg-to-fsr3 marked “all rights reserved”. “DLSS and FSR” extracts only
+`OptiScaler.dll`, `OptiScaler.ini`, `fakenvapi.dll` and `fakenvapi.ini`; the rest is never written to disk.
+NVIDIA's DLSS is closed too: the program never downloads or copies it.
+
+## Data read online: free games
+
+“Free games” reads the public pages of Epic Games, Steam and IndieGala, and the free API of
+GamerPower (https://www.gamerpower.com/api-read), credited with a link in the program as its terms ask.
+
+## Data in the program: anti-cheat names
+
+The list used by “Installed games” to recognise an anti-cheat (`organizer-core/src/giochi/anticheat.tsv`) is derived from:
+
+- AreWeAntiCheatYet (MIT, Copyright (c) 2021 Starz0r, Curve): https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet
+
+“Check online” downloads today's list from the same project, and asks Steam (store search and store categories) which
+of the installed games are played online. Only when the user asks for it.
+- SteamDatabase FileDetectionRuleSets (MIT, Copyright (c) 2021 SteamDB): https://github.com/SteamDatabase/FileDetectionRuleSets
+
+Both are distributed under the MIT License:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+> documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+> rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+> persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+> Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+> WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+> COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+> OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The idea of compressing game folders with the Windows file system comes from CompactGUI
+(GPL-3.0, https://github.com/IridiumIO/CompactGUI). The code was written from the Microsoft documentation.
 
 ## Studied for the Android app
 

@@ -59,6 +59,21 @@ const SONDA_IN_CORSO: u8 = 0;
 const SONDA_NO: u8 = 1;
 const SONDA_SI: u8 = 2;
 
+/// Un file arrivato e non ancora spostato.
+#[derive(Clone, PartialEq)]
+struct Fermo {
+    file: PathBuf,
+    /// Su che disco sta (vuoto = non si sa).
+    disco: String,
+    /// La prima volta che si e' visto (secondi).
+    visto: f64,
+}
+
+/// Quel che si ricorda del disco `disco` vale adesso che se ne vede uno che si chiama `ora`?
+fn e_il_suo(disco: &str, ora: &str) -> bool {
+    disco.is_empty() || disco == ora
+}
+
 /// Una cartella sorvegliata.
 struct Attiva {
     cfg: Cfg,
@@ -71,11 +86,22 @@ struct Attiva {
     manca: bool,
     /// Mai letta da quando e' accesa: alla prima lettura riuscita i file che ci sono sono «già presenti».
     da_leggere: bool,
-    /// Per quella prima lettura: i «già presenti» della copia che ha lasciato il posto a questa.
-    gia: Option<HashSet<String>>,
-    /// I file che aspettavano l'ok in una cartella che all'accensione non si vedeva.
-    attesa: Vec<Mossa>,
+    /// I file che aspettavano l'ok e adesso non si vedono, col loro disco: finche' al suo posto c'e' altro,
+    /// aspettano.
+    attesa: Vec<(String, Mossa)>,
+    /// Arrivati ma non ancora spostati (staccato il disco dove si smista, errori, il gruppo dopo): aspettano
+    /// dove sono, anche se si riavvia o se il loro disco se ne va.
+    fermi: Vec<Fermo>,
     sonda: Option<Arc<AtomicU8>>,
+}
+
+/// Com'e' andato un giro che ha spostato.
+struct Fatto {
+    r: Esiti,
+    /// restano dove sono, e non si ripropongono finche' non cambiano
+    lasciati: Vec<PathBuf>,
+    verso: String,
+    fermi: Vec<Fermo>,
 }
 
 /// Lo stesso percorso, guardando solo com'e' scritto.
@@ -119,12 +145,12 @@ impl Attiva {
     }
 }
 
-/// Restano «già presenti» solo i file in elenco: gli altri aspettavano ancora, o sono arrivati mentre
-/// non guardava nessuno.
-fn solo_questi(visti: &mut Stato, gia: &HashSet<String>) {
-    for (k, v) in visti {
-        v.gia = v.gia && gia.contains(k);
-    }
+/// Quello che si ricordava di una cartella accesa: il suo disco e quello dove smista, e i file che lo aspettavano.
+#[derive(Default)]
+struct DiPrima {
+    /// di quella osservata e di dove si smista
+    dischi: [String; 2],
+    fermi: Vec<Fermo>,
 }
 
 pub struct Osserva {
@@ -137,8 +163,11 @@ pub struct Osserva {
     attive: Vec<Attiva>,
 
     /// Riaccesa da sola all'avvio del computer: la domanda «sposto senza chiedere?» l'utente
-    /// l'aveva gia' avuta quando l'ha accesa.
+    /// l'aveva gia' avuta quando l'ha accesa. Intanto il ricordo non si riscrive: sarebbe a meta'.
     senza_domanda: bool,
+    /// Della cartella che si sta riaccendendo: il suo disco e quello dove smista, l'ultima volta, e i
+    /// file che aspettavano quest'ultimo.
+    di_prima: DiPrima,
 }
 
 impl Default for Osserva {
@@ -160,6 +189,7 @@ impl Default for Osserva {
             adesso: None,
             attive: Vec::new(),
             senza_domanda: false,
+            di_prima: Default::default(),
         }
     }
 }
@@ -169,6 +199,21 @@ impl Default for Osserva {
 fn file_acceso() -> Option<PathBuf> {
     let vero = !cfg!(test) || organizer_core::ambiente::variabile_piena("ORGANIZER_DATI").is_some();
     vero.then(|| organizer_core::ambiente::cartella_dati().join("autostart_watch.json"))
+}
+
+/// I fermi del disco che si vede adesso non sono «già presenti».
+fn riprendi(fermi: &[Fermo], visti: &mut Stato) {
+    let disco = visti.disco.clone();
+    visti.riprendi(fermi.iter().filter(|x| e_il_suo(&x.disco, &disco)).map(|x| (x.file.as_path(), x.visto)));
+}
+
+/// Questi non sono «già presenti»: sono arrivati, o si e' chiesto di smistarli.
+fn arrivati(file: &[PathBuf], visti: &mut Stato) {
+    for p in file {
+        if let Some(v) = visti.file.get_mut(&p.display().to_string()) {
+            v.gia = false;
+        }
+    }
 }
 
 fn nome(p: &Path) -> String {
@@ -184,19 +229,28 @@ impl Osserva {
     /// Scrive (o toglie) il ricordo «accesa»: i campi di ogni cartella e i file in lista.
     /// Un errore qui non ferma niente: al peggio non riparte.
     fn ricorda_accesa(&self) {
-        let Some(file) = file_acceso() else { return };
+        let Some(file) = file_acceso().filter(|_| !self.senza_domanda) else { return };
         if self.attive.is_empty() && self.tab.is_empty() {
             let _ = std::fs::remove_file(&file);
             return;
         }
-        let voci: Vec<Value> = self.attive.iter().map(|a| json!({ "campi": a.valori })).collect();
-        let in_lista = self.tab.righe.iter().map(|r| &r.ogg);
-        let lista: Vec<[String; 2]> = in_lista
-            .chain(self.attive.iter().flat_map(|a| &a.attesa))
-            .map(|(da, a)| [da.display().to_string(), a.display().to_string()])
+        let voce = |a: &Attiva| {
+            let fermi: Vec<Value> = a.fermi.iter().map(|x| json!([x.file.display().to_string(), x.disco, x.visto])).collect();
+            json!({ "campi": a.valori, "disco": a.visti.disco, "verso": a.visti.verso, "fermi": fermi })
+        };
+        let voci: Vec<Value> = self.attive.iter().map(voce).collect();
+        // le righe che si vedono stanno sul disco di adesso, le altre sul loro
+        let di_adesso = |m: &Mossa| {
+            let sua = self.attive.iter().find(|a| m.0.parent() == Some(&a.cfg.cartella));
+            sua.map_or("", |a| a.visti.disco.as_str())
+        };
+        let in_lista = self.tab.righe.iter().map(|r| (di_adesso(&r.ogg), &r.ogg));
+        let lista: Vec<[String; 3]> = in_lista
+            .chain(self.attive.iter().flat_map(|a| a.attesa.iter().map(|(disco, m)| (disco.as_str(), m))))
+            .map(|(disco, (da, a))| [da.display().to_string(), a.display().to_string(), disco.to_string()])
             .collect();
         if let Ok(testo) = serde_json::to_string(&json!({ "osservazioni": voci, "lista": lista })) {
-            let _ = std::fs::write(&file, testo);
+            let _ = organizer_core::condiviso::scrivi(&file, &testo);
         }
     }
 
@@ -210,6 +264,15 @@ impl Osserva {
             .collect()
     }
 
+    /// Al posto del disco `disco` adesso si vede altro: le righe di quella cartella lo aspettano fuori dalla lista.
+    /// Anche quelle che sembrano esserci ancora: e' un altro file con lo stesso nome.
+    fn da_parte(&mut self, i: usize, disco: &str) {
+        let Some(a) = self.attive.get_mut(i).filter(|_| !disco.is_empty()) else { return };
+        let sua = |m: &Mossa| m.0.parent() == Some(&a.cfg.cartella);
+        a.attesa.extend(self.tab.righe.iter().map(|r| &r.ogg).filter(|m| sua(m)).map(|m| (disco.to_string(), m.clone())));
+        self.tab.togli(sua);
+    }
+
     /// All'avvio del computer: riaccende le sorveglianze che erano accese, con gli stessi campi. Una
     /// cartella che adesso non si vede si riaccende lo stesso, e aspetta che torni.
     pub fn riaccendi(&mut self, f: &mut Finestra) {
@@ -217,67 +280,83 @@ impl Osserva {
         let Ok(testo) = std::fs::read_to_string(&file) else { return };
         let Ok(Value::Object(dati)) = serde_json::from_str::<Value>(&testo) else { return };
         // fino alla 0.16 il file erano i campi di una cartella sola
-        let voci: Vec<Map<String, Value>> = match dati.get("osservazioni").and_then(Value::as_array) {
+        let di_prima = |v: &Value| {
+            let di = |k: &str| v.get(k).and_then(Value::as_str).unwrap_or_default().to_string();
+            let fermo = |x: &Value| {
+                Some(Fermo { file: PathBuf::from(x[0].as_str()?), disco: x[1].as_str()?.to_string(), visto: x[2].as_f64()? })
+            };
+            let fermi = v.get("fermi").and_then(Value::as_array).into_iter().flatten();
+            DiPrima { dischi: ["disco", "verso"].map(di), fermi: fermi.filter_map(fermo).collect() }
+        };
+        let voci: Vec<(Map<String, Value>, DiPrima)> = match dati.get("osservazioni").and_then(Value::as_array) {
             Some(elenco) => elenco
                 .iter()
-                .filter_map(|v| v.get("campi")?.as_object().cloned())
+                .filter_map(|v| Some((v.get("campi")?.as_object().cloned()?, di_prima(v))))
                 .collect(),
-            None => vec![dati.clone()],
+            None => vec![(dati.clone(), Default::default())],
         };
-        // prima i file in lista (accendendo una cartella il ricordo si riscrive)
-        let mut non_visti: Vec<Mossa> = Vec::new();
-        if let Some(lista) = dati.get("lista").and_then(Value::as_array) {
-            for coppia in lista {
-                if let (Some(da), Some(a)) = (coppia[0].as_str(), coppia[1].as_str()) {
-                    let mossa = (PathBuf::from(da), PathBuf::from(a));
-                    if !self.aggiungi(mossa.clone()) {
-                        non_visti.push(mossa);
-                    }
-                }
-            }
-        }
+        let riga = |r: &Value| {
+            let mossa = (PathBuf::from(r[0].as_str()?), PathBuf::from(r[1].as_str()?));
+            Some((r[2].as_str().unwrap_or_default().to_string(), mossa))
+        };
+        let lista = dati.get("lista").and_then(Value::as_array).into_iter().flatten();
+        let mut lista: Vec<(String, Mossa)> = lista.filter_map(riga).collect();
         self.senza_domanda = true;
-        for campi in &voci {
-            self.campi.metti_valori(campi, false);
+        for (campi, di_prima) in voci {
+            self.campi.metti_valori(&campi, false);
             if self.gia_accesa().is_none() {
+                self.di_prima = di_prima;
                 self.alterna(f);
             }
         }
-        self.senza_domanda = false;
+        self.di_prima = Default::default();
+        // le righe aspettano la lettura della loro cartella; quelle delle cartelle spente tornano in lista subito
         let mut mancano = Vec::new();
-        for a in self.attive.iter_mut().filter(|a| a.da_leggere) {
-            a.attesa.extend(non_visti.extract_if(.., |m| m.0.parent() == Some(&a.cfg.cartella)));
-            mancano.push(a.cfg.cartella.display().to_string());
+        for i in 0..self.attive.len() {
+            let Some(a) = self.attive.get_mut(i) else { continue };
+            let madri: HashSet<PathBuf> = lista.iter().filter_map(|(_, m)| Some(m.0.parent()?.to_path_buf())).collect();
+            let sue: Vec<PathBuf> = madri.into_iter().filter(|c| a.stessa(c, &a.cfg.cartella)).collect();
+            for (disco, (da, verso)) in lista.extract_if(.., |(_, m)| m.0.parent().is_some_and(|c| sue.iter().any(|s| s == c))) {
+                let da = da.file_name().map_or(da.clone(), |n| a.cfg.cartella.join(n)); // scritta com'e' adesso
+                a.attesa.push((disco, (da, verso)));
+            }
+            if a.da_leggere {
+                mancano.push(a.cfg.cartella.display().to_string());
+            } else {
+                self.prima_lettura(i);
+            }
+        }
+        for (_, mossa) in lista {
+            self.aggiungi(mossa);
+        }
+        self.senza_domanda = false;
+        if !self.attive.is_empty() {
+            self.ricorda_accesa();
         }
         if !mancano.is_empty() {
-            self.ricorda_accesa();
             f.stato(tf("{0} non raggiungibile", &[&mancano.join(", ")]));
+        } else if !self.tab.is_empty() {
+            f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
         }
     }
 
-    /// Per ogni cartella, i file che c'erano gia' quando la sorveglianza si e' accesa (mai proposti):
-    /// li passa alla copia nuova quella che le lascia il posto. Una cartella mai letta non c'e'.
-    pub fn gia_visti(&self) -> BTreeMap<String, Vec<String>> {
-        let di = |a: &Attiva| -> Option<Vec<String>> {
-            if a.da_leggere {
-                return a.gia.as_ref().map(|g| g.iter().cloned().collect());
-            }
-            Some(a.visti.iter().filter(|(_, v)| v.gia).map(|(k, _)| k.clone()).collect())
-        };
-        self.attive.iter().filter_map(|a| Some((a.cfg.cartella.display().to_string(), di(a)?))).collect()
+    /// Quello che si sa di ogni cartella: lo passa alla copia nuova quella che le lascia il posto. Una mai
+    /// letta non c'e'.
+    pub fn visti(&self) -> BTreeMap<String, Stato> {
+        let letta = self.attive.iter().filter(|a| !a.da_leggere);
+        letta.map(|a| (a.cfg.cartella.display().to_string(), a.visti.clone())).collect()
     }
 
-    /// Appena riaccesa dalla copia nuova: i file fuori da `gia` aspettavano ancora, o sono arrivati
-    /// mentre non guardava nessuno. Contano come nuovi. Vale solo per le cartelle in elenco: delle
-    /// altre la copia di prima non sapeva niente.
-    pub fn restano_nuovi(&mut self, gia: &BTreeMap<String, Vec<String>>) {
-        for a in &mut self.attive {
-            let Some(gia) = gia.get(&a.cfg.cartella.display().to_string()) else { continue };
-            let gia: HashSet<String> = gia.iter().cloned().collect();
-            if a.da_leggere {
-                a.gia = Some(gia);
-            } else {
-                solo_questi(&mut a.visti, &gia);
+    /// Appena riaccesa dalla copia nuova: si va avanti da quello che sapeva l'altra. Chi aspettava ancora, o
+    /// e' arrivato mentre non guardava nessuno, conta come nuovo. Le cartelle che non sono in elenco restano
+    /// come si sono riaccese.
+    pub fn continua_da(&mut self, visti: &BTreeMap<String, Stato>) {
+        for i in 0..self.attive.len() {
+            let Some(a) = self.attive.get_mut(i) else { continue };
+            let Some(v) = visti.get(&a.cfg.cartella.display().to_string()) else { continue };
+            let di_ora = std::mem::replace(&mut a.visti, v.clone()).disco;
+            if !std::mem::take(&mut a.da_leggere) && di_ora != v.disco {
+                self.da_parte(i, &di_ora); // l'altra vedeva un altro disco: queste righe non sono sue
             }
         }
     }
@@ -366,7 +445,11 @@ impl Osserva {
     }
 
     fn accendi(&mut self, cfg: Cfg, f: &mut Finestra) {
-        let mut visti = Stato::new();
+        let DiPrima { dischi, fermi } = std::mem::take(&mut self.di_prima);
+        let mut visti = Stato::coi_dischi(dischi);
+        if !self.senza_domanda {
+            let _ = osserva::si_arriva_a(&mut visti.verso, &cfg.destinazione); // si ricorda su che disco sta
+        }
         // i file che ci sono adesso sono «già presenti»: non si propongono mai...
         let manca = osserva::leggi(&cfg.cartella, &mut visti, self.adesso, cfg.stabile, true, &cfg.est[..]).is_none();
         let cartella = cfg.cartella.clone();
@@ -375,8 +458,9 @@ impl Osserva {
             let attesa: Vec<PathBuf> = self.in_attesa(&cartella).into_iter().filter(|p| p.is_file()).collect();
             self.tab.togli(|m| m.0.parent().is_some_and(|c| sposta::stessa_cartella(c, &cartella)));
             self.aspettavano(&attesa, &mut visti, &cfg);
+            riprendi(&fermi, &mut visti);
         }
-        let gia: Vec<PathBuf> = visti.iter().filter(|(_, v)| v.gia).map(|(k, _)| PathBuf::from(k)).collect();
+        let gia = visti.gia_presenti();
         let (cartella, sposta_da_solo) = (cfg.cartella.clone(), cfg.auto);
         let prossimo = Instant::now() + Duration::from_secs_f64(cfg.ogni);
         self.attive.push(Attiva {
@@ -386,8 +470,8 @@ impl Osserva {
             prossimo,
             manca,
             da_leggere: manca,
-            gia: None,
             attesa: Vec::new(),
+            fermi,
             sonda: None,
         });
         self.attiva = true;
@@ -415,26 +499,26 @@ impl Osserva {
 
     /// I file che aspettavano gia' l'ok non sono «già presenti»: tornano in lista.
     fn aspettavano(&mut self, file: &[PathBuf], visti: &mut Stato, cfg: &Cfg) {
-        for p in file {
-            if let Some(v) = visti.get_mut(&p.display().to_string()) {
-                v.gia = false;
-            }
-        }
+        arrivati(file, visti);
         self.in_lista(file, cfg);
     }
 
-    /// La prima lettura riuscita di una cartella che all'accensione non si vedeva.
+    /// La prima lettura riuscita di una cartella che all'accensione non si vedeva, o il ritorno del suo disco.
     fn prima_lettura(&mut self, i: usize) {
         let Some(a) = self.attive.get_mut(i) else { return };
         a.da_leggere = false;
         let mut visti = std::mem::take(&mut a.visti);
-        if let Some(gia) = a.gia.take() {
-            solo_questi(&mut visti, &gia);
-        }
-        let attesa: Vec<PathBuf> = std::mem::take(&mut a.attesa).into_iter().map(|m| m.0).filter(|p| p.is_file()).collect();
+        // solo quelle del disco che si vede: un file con quel nome su un altro disco e' un altro file
+        let sue: Vec<(String, Mossa)> = a.attesa.extract_if(.., |(disco, _)| e_il_suo(disco, &visti.disco)).collect();
+        let (presenti, assenti): (Vec<_>, Vec<_>) = sue.into_iter().partition(|(_, m)| m.0.is_file());
+        // appena letto e gia' non si vede piu': il disco se n'e' andato adesso
+        let letto = |p: &Path| visti.file.get(&p.display().to_string()).is_some_and(|v| v.manca.is_none());
+        a.attesa.extend(assenti.into_iter().filter(|(_, m)| letto(&m.0)));
+        let attesa: Vec<PathBuf> = presenti.into_iter().map(|(_, m)| m.0).collect();
         let cfg = a.cfg.clone();
         self.aspettavano(&attesa, &mut visti, &cfg);
         if let Some(a) = self.attive.get_mut(i) {
+            riprendi(&a.fermi, &mut visti);
             a.visti = visti;
         }
         self.ricorda_accesa();
@@ -445,11 +529,7 @@ impl Osserva {
         let Some(a) = self.attive.iter_mut().find(|a| sposta::stessa_cartella(&a.cfg.cartella, cartella)) else {
             return;
         };
-        for p in file {
-            if let Some(v) = a.visti.get_mut(&p.display().to_string()) {
-                v.gia = false;
-            }
-        }
+        arrivati(file, &mut a.visti);
         // chi sposta da solo li prende al prossimo giro; gli altri li vedono subito in lista
         if !a.cfg.auto {
             let cfg = a.cfg.clone();
@@ -462,6 +542,9 @@ impl Osserva {
 
     /// Mette in lista (ad aspettare l'ok) i file che non ci sono gia'.
     fn in_lista(&mut self, file: &[PathBuf], cfg: &Cfg) {
+        if file.iter().all(|p| self.tab.righe.iter().any(|r| r.ogg.0 == *p)) {
+            return; // il piano guarda la destinazione: a rete spenta terrebbe ferma la finestra a ogni giro
+        }
         let Ok(mosse) = osserva::piano(file, cfg.regola, &cfg.destinazione) else { return };
         for mossa in mosse {
             self.aggiungi(mossa);
@@ -518,14 +601,32 @@ impl Osserva {
             return;
         }
         let cfg = a.cfg.clone();
+        let disco = a.visti.disco.clone();
         let letti = osserva::leggi(&cfg.cartella, &mut a.visti, adesso, cfg.stabile, a.da_leggere, &cfg.est[..]);
         a.manca = letti.is_none();
         let Some(pronti) = letti else {
             a.prossimo = Instant::now() + RIPROVA;
             return;
         };
-        if a.da_leggere {
+        let cambiato = a.visti.disco != disco;
+        if a.visti.messi_da_parte > 0 {
+            f.stato(tf("{0} file c'erano già e restano dove sono: per smistarli usa Sposta.", &[&a.visti.messi_da_parte]));
+        }
+        if cambiato {
+            self.da_parte(i, &disco);
+        }
+        let Some(a) = self.attive.get_mut(i) else { return };
+        let suo = |disco: &str| e_il_suo(disco, &a.visti.disco);
+        if a.da_leggere || a.attesa.iter().any(|(d, _)| suo(d)) || (cambiato && a.fermi.iter().any(|x| suo(&x.disco))) {
             self.prima_lettura(i);
+        } else {
+            // spostati, cancellati o rimessi da altri: non aspettano piu' (col loro disco al suo posto, se no non si sa)
+            let quanti = a.fermi.len();
+            let ancora = |p: &Path| a.visti.file.get(&p.display().to_string()).is_some_and(|v| !v.gia);
+            a.fermi.retain(|x| !suo(&x.disco) || ancora(&x.file));
+            if cambiato || a.fermi.len() != quanti {
+                self.ricorda_accesa(); // al prossimo avvio si sa se manca
+            }
         }
         // spostato o cancellato da altri: via dalla lista. Solo in questa cartella, appena letta: le
         // altre potrebbero non vedersi, e le guarda il loro giro
@@ -539,50 +640,88 @@ impl Osserva {
         if pronti.is_empty() {
             return;
         }
-        let primi = &pronti[..pronti.len().min(50)];
+        // al mio ok: quelli gia' in lista non tolgono il posto agli altri
+        let in_lista: HashSet<&Path> = if cfg.auto { HashSet::new() } else { self.tab.righe.iter().map(|r| r.ogg.0.as_path()).collect() };
+        let primi: Vec<PathBuf> = pronti.iter().filter(|p| !in_lista.contains(p.as_path())).take(50).cloned().collect();
         if !cfg.auto {
             let prima = self.tab.len();
-            self.in_lista(primi, &cfg);
+            self.in_lista(&primi, &cfg);
+            // chi non ha un posto non si richiede a ogni giro, finche' non cambia
+            let in_lista: HashSet<&Path> = self.tab.righe.iter().map(|r| r.ogg.0.as_path()).collect();
+            let fuori = primi.iter().filter(|p| !in_lista.contains(p.as_path()) && osserva::senza_posto(p, cfg.regola, &cfg.destinazione));
+            let fuori: Vec<String> = fuori.map(|p| p.display().to_string()).collect();
+            if let Some(a) = self.attive.get_mut(i) {
+                fuori.iter().for_each(|k| _ = a.visti.file.get_mut(k).map(|v| v.lasciato = true));
+            }
             if self.tab.len() != prima {
                 self.ricorda_accesa();
                 f.stato(tf("Osserva: {0} file in attesa del tuo ok.", &[&self.tab.len()]));
             }
             return;
         }
-        let mosse = match osserva::piano(primi, cfg.regola, &cfg.destinazione) {
-            Ok(m) => m,
-            Err(e) => {
-                self.stato_testo = tf("Errore: {0}", &[&e]);
-                return;
-            }
-        };
-        if mosse.is_empty() {
-            return;
+        let (scelta, cartella) = (cfg.uguali, cfg.cartella.clone());
+        let Some(a) = self.attive.get_mut(i) else { return };
+        let (mut verso, disco, mut fermi) = (a.visti.verso.clone(), a.visti.disco.clone(), a.fermi.clone());
+        // tutti quelli arrivati e non ancora spostati: anche quelli del gruppo dopo, se ci si ferma prima
+        let gia: HashSet<&Path> = a.fermi.iter().filter(|x| e_il_suo(&x.disco, &disco)).map(|x| x.file.as_path()).collect(); // possono essere migliaia
+        fermi.extend(pronti.iter().filter(|p| !gia.contains(p.as_path())).map(|p| {
+            let visto = a.visti.file.get(&p.display().to_string()).map_or(0.0, |v| v.visto);
+            Fermo { file: p.clone(), disco: disco.clone(), visto }
+        }));
+        // scritti prima di cominciare: se il computer si spegne a meta', al riavvio non sono «già presenti»
+        if a.fermi != fermi {
+            a.fermi = fermi.clone();
+            self.ricorda_accesa();
         }
-        let scelta = cfg.uguali;
-        f.in_fondo::<Osserva, (Esiti, Vec<PathBuf>)>(
+        f.in_fondo::<Osserva, Result<Fatto, (String, Vec<Fermo>)>>(
             &t("Sposta (cartella osservata)"),
             true,
             move |ferma, av| {
+                let arrivo = osserva::disco_c_e(&cfg.destinazione).and_then(|()| osserva::si_arriva_a(&mut verso, &cfg.destinazione));
+                if let Err(perche) = arrivo {
+                    return Ok(Err((perche, fermi)));
+                }
+                let mosse = osserva::piano(&primi, cfg.regola, &cfg.destinazione)?;
+                // chi non ha un posto (data illeggibile) resta dov'e', senza richiederlo a ogni giro. Chi adesso non
+                // si legge proprio (disco staccato, rete caduta) no: si riprova
+                let senza_posto = |p: &PathBuf| !mosse.iter().any(|m| m.0 == *p) && osserva::senza_posto(p, cfg.regola, &cfg.destinazione);
+                let mut lasciati: Vec<PathBuf> = primi.iter().filter(|p| senza_posto(p)).cloned().collect();
                 let g = av.come_fn();
                 let doppi = if scelta == Uguali::Affianca { Vec::new() } else { sposta::identici(&mosse, Some(ferma)) };
-                let lasciati: Vec<PathBuf> = if scelta == Uguali::Lascia {
-                    doppi.iter().filter_map(|&i| mosse.get(i).map(|m| m.0.clone())).collect()
-                } else {
-                    Vec::new()
-                };
+                if scelta == Uguali::Lascia {
+                    lasciati.extend(doppi.iter().filter_map(|&i| mosse.get(i).map(|m| m.0.clone())));
+                }
                 let (mosse, sostituire) = sposta::con_uguali(mosse, &doppi, scelta);
                 let r = sposta::esegui_sostituendo(&mosse, &sostituire, false, None, Some(ferma), Some(&g));
-                Ok((r, lasciati))
+                // si dimentica solo chi e' andato davvero: uno che non si vede piu' puo' essere su un disco appena tolto
+                fermi.retain(|x| !e_il_suo(&x.disco, &disco) || (!lasciati.contains(&x.file) && !r.andati.contains(&x.file)));
+                Ok(Ok(Fatto { r, lasciati, verso, fermi }))
             },
-            |s, (r, lasciati), f| {
-                // quelli lasciati dove sono non si ripropongono
-                for p in &lasciati {
-                    let k = p.display().to_string();
-                    for a in &mut s.attive {
-                        if let Some(v) = a.visti.get_mut(&k) {
-                            v.gia = true;
+            move |s, esito, f| {
+                let a = s.attive.iter_mut().find(|a| a.cfg.cartella == cartella);
+                let Fatto { r, lasciati, verso, fermi } = match esito {
+                    Ok(fatto) => fatto,
+                    Err((perche, fermi)) => {
+                        // staccato il disco dove si smista: i file aspettano dove sono
+                        if let Some(a) = a {
+                            a.prossimo = Instant::now() + RIPROVA;
+                            a.fermi = fermi;
                         }
+                        s.ricorda_accesa();
+                        f.stato(perche);
+                        return;
+                    }
+                };
+                if let Some(a) = a {
+                    // quelli lasciati dove sono non si ripropongono, finche' non cambiano
+                    for p in &lasciati {
+                        if let Some(v) = a.visti.file.get_mut(&p.display().to_string()) {
+                            v.lasciato = true;
+                        }
+                    }
+                    if a.visti.verso != verso || a.fermi != fermi {
+                        (a.visti.verso, a.fermi) = (verso, fermi);
+                        s.ricorda_accesa();
                     }
                 }
                 let mut stato = tf("Osserva: spostati {0}.", &[&r.fatti]);
@@ -603,9 +742,18 @@ impl Osserva {
         if mosse.is_empty() {
             return;
         }
+        // staccato il disco dove si smista: le righe aspettano
+        for a in &mut self.attive {
+            let sua = |m: &Mossa| m.0.parent() == Some(&a.cfg.cartella) && m.1.starts_with(&a.cfg.destinazione);
+            if mosse.iter().any(sua)
+                && let Err(perche) = osserva::si_arriva_a(&mut a.visti.verso, &a.cfg.destinazione)
+            {
+                f.attenzione(&t("Osserva"), format!("{perche}\n\n{}", t("Le righe restano in lista: quando è a posto premi di nuovo «Sposta gli spuntati».")));
+                return;
+            }
+        }
         // le righe sono nate in momenti diversi: due non devono avere lo stesso posto
         let mosse = sposta::piano(mosse);
-        let fatte: Vec<PathBuf> = mosse.iter().map(|m| m.0.clone()).collect();
         uguali::esegui::<Osserva>(
             f,
             &t("Sposta"),
@@ -622,7 +770,7 @@ impl Osserva {
                     let primi: Vec<&str> = r.errori.iter().take(20).map(String::as_str).collect();
                     f.attenzione(&t("Osserva"), primi.join("\n"));
                 }
-                s.tab.togli(|m| fatte.contains(&m.0));
+                s.tab.togli(|m| r.andati.contains(&m.0)); // gli altri aspettano ancora
                 s.ricorda_accesa();
             },
         );

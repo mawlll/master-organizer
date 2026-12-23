@@ -125,6 +125,11 @@ fn test_finestra_e_schede() {
             "Scadenze",
             "Aggiornamenti automatici",
             "Clic e macro",
+            "Giochi installati",
+            "Giochi gratis",
+            "Prestazioni nei giochi",
+            "DLSS e FSR",
+            "Scatti nei giochi",
             "Rapporto mensile",
             "Scheda del PC",
             "Rete",
@@ -156,9 +161,9 @@ fn test_finestra_e_schede() {
     );
     assert_eq!(
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
-        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Export", "Computer", "Sistema", "Prova"]
+        ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Export", "Videogiochi", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 56);
+    assert_eq!(app.menu.chiavi().len(), 61);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
@@ -1094,8 +1099,9 @@ fn i_messaggi_non_letti_passano_alla_copia_nuova() {
     let mut h = finestra(None);
     h.run_ok();
     let app = h.state_mut().app();
-    app.riprendi(&crate::ripresa::Stato { scheda: true, remoto: true, messaggi: "Sposta: disco pieno".into(), ..Default::default() });
+    app.riprendi(&crate::ripresa::Stato { scheda: true, remoto: true, scatti: true, messaggi: "Sposta: disco pieno".into(), ..Default::default() });
     let testo = app.finestra.dialogo().map(|d| d.testo.clone()).unwrap_or_default();
+    assert!(testo.contains("La registrazione degli scatti si è fermata"), "{testo}");
     assert!(testo.contains("Il Remoto era acceso") && testo.ends_with("\n\nSposta: disco pieno"), "{testo}");
     app.finestra.errore("Converti", "file negato");
     app.finestra.chiedi_per(0, "Converti", "Continuare?", |_, _| {});

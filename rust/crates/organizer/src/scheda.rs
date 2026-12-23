@@ -92,6 +92,9 @@ pub trait Scheda: Any {
         false
     }
 
+    /// Il programma si chiude davvero: la sezione ferma quello che non deve restare acceso senza di lui.
+    fn alla_chiusura(&mut self) {}
+
     /// Partenza col computer: la sezione riaccende da sola quello che era acceso.
     fn riaccendi_da_sistema(&mut self, _f: &mut Finestra) {}
 

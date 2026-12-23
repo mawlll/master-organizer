@@ -4,7 +4,7 @@
 //! permessi di amministratore e senza driver. Quello che non si puo' sapere cosi' (per esempio la
 //! temperatura del processore su Windows) resta `None`: non si inventa.
 
-mod gpu;
+pub(crate) mod gpu;
 
 use std::time::Instant;
 
