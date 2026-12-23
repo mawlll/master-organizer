@@ -902,8 +902,7 @@ pub fn metti_in_corso_con_chiave(chiave: &str, libero: Arc<std::sync::atomic::At
     })
 }
 
-/// Solo per i collaudi: i fili dei lavori ancora vivi.
-#[cfg(test)]
+/// I fili dei lavori ancora vivi (il programma non riparte da solo finche' ce n'e' uno).
 pub fn vivi() -> usize {
     VIVI.load(Ordering::SeqCst)
 }

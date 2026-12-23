@@ -237,7 +237,7 @@ fn test_crea_e_togli_nel_mac() {
     let f = p.t.join("Library/LaunchAgents/space.multiutility.organizer.ab12cd34.plist");
     assert!(f.exists());
     assert_eq!(chiamate.lock().unwrap().last().unwrap()[..3], ["launchctl", "bootstrap", "gui/501"]);
-    sistema_togli("ab12cd34");
+    sistema_togli("ab12cd34").unwrap();
     assert!(!f.exists());
     assert_eq!(
         *chiamate.lock().unwrap().last().unwrap(),
@@ -264,6 +264,31 @@ fn test_schtasks_che_fallisce_e_un_errore_pulito() {
     let e = sistema_crea(&job("abcd1234", "03:00")).unwrap_err();
     assert!(matches!(e, Errore::Io(_)));
     assert!(e.to_string().contains("troppo lungo"));
+}
+
+/// Windows che non toglie l'attivita' (creata da amministratore): il lavoro non risulta ne' spento ne'
+/// tolto, perche' continua a girare. Se invece non c'era gia' piu', va bene.
+#[test]
+fn attivita_che_windows_non_toglie_non_risulta_spenta() {
+    let p = Prova::nuova();
+    p.sistema(Sistema::Windows);
+    let c_e = Arc::new(Mutex::new(true));
+    let c = c_e.clone();
+    p.innesta(
+        "processo.esegui",
+        Arc::new(move |cmd: &[String], _: &processo::Opzioni| {
+            let riuscito = cmd[1] == "/Query" && *c.lock().unwrap();
+            Ok(processo::Uscita { codice: Some(i32::from(!riuscito)), out: String::new(), err: "Accesso negato.".into() })
+        }) as processo::EseguiFinto,
+    );
+    salva(&[job("abcd1234", "03:00")]).unwrap();
+    assert!(accendi("abcd1234", false).is_err());
+    assert!(!carica()[0].spenta);
+    assert!(togli("abcd1234").is_err());
+    assert_eq!(carica().len(), 1);
+    *c_e.lock().unwrap() = false;
+    assert!(accendi("abcd1234", false).unwrap() && carica()[0].spenta);
+    assert!(togli("abcd1234").unwrap() && carica().is_empty());
 }
 
 #[test]
@@ -300,7 +325,7 @@ fn test_linux_scrive_le_unita() {
     let d = p.t.join(".config/systemd/user");
     assert!(d.join("organizer-abcd1234.service").exists() && d.join("organizer-abcd1234.timer").exists());
     assert_eq!(chiamate.lock().unwrap().last().unwrap()[2..], ["enable", "--now", "organizer-abcd1234.timer"]);
-    sistema_togli("abcd1234");
+    sistema_togli("abcd1234").unwrap();
     assert!(!d.join("organizer-abcd1234.service").exists());
 }
 

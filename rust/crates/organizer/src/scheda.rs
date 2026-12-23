@@ -86,6 +86,12 @@ pub trait Scheda: Any {
         false
     }
 
+    /// C'e' qualcosa di acceso che una copia nuova del programma non riprenderebbe (il Remoto: un
+    /// telefono puo' starlo usando): non si riparte senza che lo chieda chi usa il PC.
+    fn si_perde_ripartendo(&self) -> bool {
+        false
+    }
+
     /// Partenza col computer: la sezione riaccende da sola quello che era acceso.
     fn riaccendi_da_sistema(&mut self, _f: &mut Finestra) {}
 
@@ -169,6 +175,8 @@ pub enum Richiesta {
     RileggiAutomatici,
     /// «Torna senza permessi admin» (dopo il «si'»): toglie la scelta, riavvia come utente normale e si chiude.
     SenzaAdmin,
+    /// Riporta la finestra davanti.
+    Mostra,
 }
 
 type Richiamo = Box<dyn FnOnce(&mut dyn Scheda, &mut Finestra)>;
@@ -358,11 +366,8 @@ impl Finestra {
 
     /// Riporta la finestra davanti (dopo un passaggio nel browser, come il consenso di
     /// Spotify). Se il sistema non lascia prendere il fuoco, almeno la finestra lampeggia.
-    pub fn in_primo_piano(&self) {
-        self.ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
-        self.ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
-        self.ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
-        self.ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Informational));
+    pub fn in_primo_piano(&mut self) {
+        self.all_app(Richiesta::Mostra); // lo fa la finestra intera, che sa se era nascosta
     }
 
     pub fn tema(&self) -> Tema {
@@ -419,9 +424,14 @@ impl Finestra {
             return;
         }
         self.chiedi_per(scheda, "Master Organizer", testo, |_, f| {
-            f.chiudi_appena_libero = true;
+            f.conferma_chiusura(true);
             f.ferma();
         });
+    }
+
+    /// Si chiude appena il lavoro fermato ha finito: intanto non ne partono altri.
+    pub(crate) fn conferma_chiusura(&mut self, si: bool) {
+        self.chiudi_appena_libero = si;
     }
 
     /// La X della finestra quando non c'e' una scelta fissa: icona (0), chiudi (1) o resta aperto.
@@ -495,7 +505,9 @@ impl Finestra {
         self.in_uscita = None;
         let ferma = self.ferma.clone();
         let ctx = self.ctx.clone();
+        let conto = crate::ripresa::InCorso::nuovo();
         let filo = std::thread::Builder::new().name(format!("organizer: {nome}")).spawn(move || {
+            let _conto = conto; // fino alla fine del lavoro
             // anche un errore insolito libera la finestra (mai "occupato" per sempre)
             let esito = match catch_unwind(AssertUnwindSafe(|| lavoro(&ferma, &avanza))) {
                 Ok(Ok(r)) => Ok(Box::new(r) as Box<dyn Any + Send>),

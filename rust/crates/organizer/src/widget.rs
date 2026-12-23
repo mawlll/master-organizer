@@ -232,6 +232,12 @@ pub fn voluti() -> bool {
 /// Il blocco preso all'avvio, prima che la finestra ci sia: lo ritira lei con [`programma_presente`].
 static PRESO: Mutex<Option<File>> = Mutex::new(None);
 
+/// Il blocco preso all'avvio si lascia a un'altra copia (quella coi permessi di amministratore).
+pub fn lascia_il_posto() {
+    PRESO.lock().unwrap_or_else(PoisonError::into_inner).take();
+}
+
+
 /// Quanto si aspetta che la finestra gia' aperta risponda.
 const RISPOSTA: Duration = Duration::from_secs(6);
 
@@ -438,8 +444,13 @@ impl Widget {
 }
 
 impl eframe::App for Widget {
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+    fn logic(&mut self, _ctx: &egui::Context, frame: &mut eframe::Frame) {
+        crate::ripresa::sostituisci_widget(frame, &self._mio, None);
+    }
+
+    fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
         self.disegna(ui);
+        crate::ripresa::sostituisci_widget(frame, &self._mio, None); // persa mentre si disegnava
     }
 }
 
@@ -705,8 +716,13 @@ impl eframe::App for Piccolo {
         [0.0; 4]
     }
 
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+    fn logic(&mut self, _ctx: &egui::Context, frame: &mut eframe::Frame) {
+        crate::ripresa::sostituisci_widget(frame, &self._mio, Some(self.aspetto.id));
+    }
+
+    fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
         self.disegna(ui);
+        crate::ripresa::sostituisci_widget(frame, &self._mio, Some(self.aspetto.id)); // persa mentre si disegnava
     }
 }
 

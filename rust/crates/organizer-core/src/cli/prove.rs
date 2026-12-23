@@ -198,6 +198,42 @@ fn test_osserva_una_volta_avviso_e_automatico() {
     assert!(p.d.join("gia.txt").exists()); // il vecchio mai toccato
 }
 
+/// Il disco non c'e': quello che si sapeva resta, e non e' un successo. E un file che non si legge mai (`nul`,
+/// su Windows) alla prima lettura non rende nuovi i vecchi.
+#[test]
+fn osserva_disco_che_sparisce_e_file_illeggibile() {
+    let p = Prova::nuova();
+    let (dest, stato) = (p.t.join("ordinati"), p.t.join("stato.json"));
+    let base =
+        ["osserva", &s(&p.d), &s(&dest), "--una-volta", "--stabile", "0", "--automatico", "--stato", &s(&stato)].map(String::from);
+    let base: Vec<&str> = base.iter().map(String::as_str).collect();
+    let vecchio = p.file("vecchio.txt", "v");
+    let nul = PathBuf::from(format!(r"\\?\{}\nul", p.d.display()));
+    if cfg!(windows) {
+        fs::write(&nul, "x").unwrap();
+    }
+    for _ in 0..3 {
+        assert_eq!(esegui(&base).0, 0);
+    }
+    let via = p.t.join("staccata");
+    fs::rename(&p.d, &via).unwrap();
+    let prima = fs::read_to_string(&stato).unwrap();
+    assert_ne!(esegui(&base).0, 0);
+    assert_eq!(fs::read_to_string(&stato).unwrap(), prima);
+    // mai vista prima: non si ricorda «vuota»
+    fs::remove_file(&stato).unwrap();
+    esegui(&base);
+    assert!(!stato.exists());
+    fs::rename(&via, &p.d).unwrap();
+    for _ in 0..3 {
+        assert_eq!(esegui(&base).0, 0);
+    }
+    assert!(vecchio.is_file() && !dest.exists());
+    if cfg!(windows) {
+        fs::remove_file(&nul).unwrap();
+    }
+}
+
 // lo stato di osserva senza --stato: nella cartella dei dati, col nome di Python
 #[test]
 fn test_osserva_stato_nella_cartella_dati() {
@@ -747,4 +783,20 @@ fn spotify_dalla_riga_di_comando() {
     assert!(crate::pianifica::carica().iter().all(|j| j.id != job.id));
     let (codice, _, _) = esegui(&["spotify", "esegui", &imp]);
     assert_ne!(codice, 0);
+}
+
+/// Un'attivita' rimasta nel sistema non fa girare una pianificazione spenta.
+#[cfg(feature = "pianifica")]
+#[test]
+fn una_pianificazione_spenta_non_gira() {
+    let p = Prova::nuova();
+    p.innesta("pianifica.crea", std::sync::Arc::new(|_: &crate::pianifica::Job| Ok(())) as crate::pianifica::CreaFinto);
+    p.innesta("pianifica.togli", std::sync::Arc::new(|_: &str| {}) as crate::pianifica::TogliFinto);
+    let (codice, _, err) = esegui(&["pianifica", "aggiungi", "--ora", "03:00", "--", "duplicati", "contenuto", &s(&p.d)]);
+    assert_eq!(codice, 0, "{err}");
+    let id = crate::pianifica::carica()[0].id.clone();
+    crate::pianifica::accendi(&id, false).unwrap();
+    let (codice, _, err) = esegui(&["giro", &id]);
+    assert!(codice != 0 && err.contains(&t("la pianificazione è spenta")), "{codice} {err}");
+    assert!(crate::pianifica::ultimo(&id).is_none(), "non ha girato");
 }

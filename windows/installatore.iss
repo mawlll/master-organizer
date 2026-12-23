@@ -92,7 +92,7 @@ Type: files; Name: "{autoprograms}\Organizer.lnk"
 Type: files; Name: "{autodesktop}\Organizer.lnk"
 
 [Files]
-Source: "{#Sorgente}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "{#Sorgente}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion; AfterInstall: PortaSempreAdmin
 
 [Icons]
 Name: "{autoprograms}\Master Organizer"; Filename: "{app}\Organizer.exe"
@@ -123,12 +123,41 @@ begin
       RegDeleteKeyIncludingSubkeys(HKCU, Chiave);
 end;
 
+// Fino alla 0.27.0 «sempre come amministratore» era la voce di Windows RUNASADMIN su questo exe, che
+// ferma i lavori pianificati e l'avvio a fine installazione (errore 740). Diventa la scelta del
+// programma, come fa lui alla prima apertura (core/admin.rs): prima si scrive, poi si toglie la voce.
+// Dopo ogni file copiato, quindi appena c'e' l'exe nuovo e prima di [Run]: se l'installazione si
+// interrompe prima, la versione vecchia tiene la sua voce. Ripeterla non cambia niente.
+procedure PortaSempreAdmin;
+var
+  Exe, Layers, Valore: String;
+begin
+  if Pos('ORGANIZER.EXE', Uppercase(CurrentFileName)) = 0 then Exit;
+  Exe := ExpandConstant('{app}\Organizer.exe');
+  Layers := 'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers';
+  if not RegQueryStringValue(HKCU, Layers, Exe, Valore) then Exit;
+  if Pos('RUNASADMIN', Valore) = 0 then Exit;
+  if not RegWriteStringValue(HKCU, 'Software\Master Organizer\SempreAdmin', Exe, '1') then Exit;
+  StringChangeEx(Valore, 'RUNASADMIN', '', True);
+  StringChangeEx(Valore, '  ', ' ', True);
+  Valore := Trim(Valore);
+  if (Valore = '') or (Valore = '~') then
+    RegDeleteValue(HKCU, Layers, Exe)
+  else
+    RegWriteStringValue(HKCU, Layers, Exe, Valore);
+end;
+
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
   begin
     TogliVoceDiMenu('Software\Classes\Directory\shell\Organizer');
     TogliVoceDiMenu('Software\Classes\Directory\Background\shell\Organizer');
+    // la scelta «sempre come amministratore» di questo exe (un'altra copia tiene la sua)
+    RegDeleteValue(HKCU, 'Software\Master Organizer\SempreAdmin', ExpandConstant('{app}\Organizer.exe'));
+    RegDeleteKeyIfEmpty(HKCU, 'Software\Master Organizer\SempreAdmin');
+    RegDeleteKeyIfEmpty(HKCU, 'Software\Master Organizer');
   end;
 end;
 

@@ -25,6 +25,8 @@ pub struct Prova {
     pub passi: usize,
     pub pausa: Duration,
     pub colorata: usize,
+    /// `ORGANIZER_PROVA_LAVORO=<secondi>`: il lavoro di prova parte da solo, una volta.
+    pub da_solo: Option<u64>,
 }
 
 impl Default for Prova {
@@ -36,6 +38,7 @@ impl Default for Prova {
             passi: 40,
             pausa: Duration::from_millis(40),
             colorata: 0,
+            da_solo: organizer_core::ambiente::variabile_piena("ORGANIZER_PROVA_LAVORO").and_then(|s| s.parse().ok()),
         }
     }
 }
@@ -106,6 +109,13 @@ impl Scheda for Prova {
 
     fn firma(&self) -> Vec<(String, String)> {
         vec![("cartella".to_string(), self.cartella.clone())]
+    }
+
+    fn tic(&mut self, f: &mut Finestra) {
+        if let Some(secondi) = self.da_solo.take() {
+            (self.passi, self.pausa) = (secondi as usize * 10, Duration::from_millis(100));
+            self.lavoro(f);
+        }
     }
 
     fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {

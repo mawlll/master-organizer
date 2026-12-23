@@ -535,10 +535,12 @@ pub fn sistema_crea(job: &Job) -> Esito<()> {
     }
 }
 
-pub fn sistema_togli(job_id: &str) {
+/// Toglie l'attivita' dal sistema. Errore solo se c'e' ancora: Windows puo' rifiutare a chi non e'
+/// amministratore quelle create da amministratore, e un lavoro «spento» continuerebbe a girare.
+pub fn sistema_togli(job_id: &str) -> Esito<()> {
     if let Some(finto) = crate::innesto!("pianifica.togli", TogliFinto) {
         finto(job_id);
-        return;
+        return Ok(());
     }
     match ambiente::sistema() {
         Sistema::Mac => {
@@ -547,7 +549,13 @@ pub fn sistema_togli(job_id: &str) {
             let _ = fs::remove_file(agenti_dir().join(format!("{}.plist", etichetta_launchd(job_id))));
         }
         Sistema::Windows => {
-            let _ = lancia(&comando(&["schtasks", "/Delete", "/TN", &format!("Organizer\\{job_id}"), "/F"]));
+            let attivita = format!("Organizer\\{job_id}");
+            let riuscito = |pezzi: &[&str]| lancia(&comando(pezzi)).is_ok_and(|u| u.riuscito());
+            if !riuscito(&["schtasks", "/Delete", "/TN", &attivita, "/F"]) && riuscito(&["schtasks", "/Query", "/TN", &attivita]) {
+                return Err(Errore::esecuzione(t(
+                    "Windows non ha tolto l'attività pianificata: apri Master Organizer come amministratore e riprova.",
+                )));
+            }
         }
         Sistema::Linux => {
             let systemctl = processo::trova("systemctl").is_some();
@@ -563,6 +571,7 @@ pub fn sistema_togli(job_id: &str) {
             }
         }
     }
+    Ok(())
 }
 
 // --- elenco --------------------------------------------------------------------------------------
@@ -604,7 +613,7 @@ pub fn togli(job_id: &str) -> Esito<bool> {
     }
     let jobs = carica();
     let resto: Vec<Job> = jobs.iter().filter(|j| j.id != job_id).cloned().collect();
-    sistema_togli(job_id);
+    sistema_togli(job_id)?; // prima il sistema: se rifiuta, resta nell'elenco
     salva(&resto)?;
     let _ = fs::remove_file(anteprime().join(format!("{job_id}.json")));
     Ok(resto.len() != jobs.len())
@@ -635,7 +644,7 @@ pub fn accendi_se(job_id: &str, accesa: bool, ammesso: &dyn Fn(&Job) -> Esito<()
         job.spenta = false;
         sistema_crea(job)?; // prima il sistema: se fallisce, resta spenta
     } else {
-        sistema_togli(job_id);
+        sistema_togli(job_id)?; // se rifiuta, non risulta spenta
         job.spenta = true;
     }
     salva(&jobs)?;

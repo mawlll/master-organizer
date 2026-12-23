@@ -134,6 +134,15 @@ fn attesa_uscita(a: AllaFine) -> std::time::Duration {
     })
 }
 
+/// A scheda video persa (vedi `ripresa`): cosa fare a questo passaggio.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Mossa {
+    Aspetta,
+    /// una copia nuova prende il posto di questa
+    Riparti,
+    Esci,
+}
+
 pub struct App {
     pub schede: Vec<Box<dyn Scheda>>,
     pub finestra: Finestra,
@@ -180,6 +189,55 @@ pub struct App {
     /// All'avvio col computer eframe mostra la finestra dopo il primo disegno: la si nasconde
     /// ancora per qualche passaggio.
     da_nascondere: u8,
+    /// La scheda video si e' interrotta: non si disegna piu'.
+    scheda_persa: bool,
+    /// A scheda persa: la finestra si riapre appena non c'e' piu' niente in corso. Falso = resta
+    /// nell'area di notifica finche' non la si chiede.
+    da_riaprire: bool,
+    /// Il lavoro che era in corso quando la scheda si e' interrotta.
+    lavoro_interrotto: bool,
+    /// Il conto alla rovescia per sospendere o spegnere, che a scheda persa non si vede, e' stato detto.
+    uscita_detta: bool,
+    /// Al giro prima c'era un lavoro in corso.
+    era_occupata: bool,
+    /// La finestra si e' gia' vista: riaprendola non si chiedono i permessi di amministratore, che la
+    /// farebbero ripartire vuota.
+    vista: bool,
+    /// La cartella chiesta («Apri con Organizer») a scheda persa: la apre la copia nuova.
+    cartella_chiesta: Option<PathBuf>,
+    /// Si esce: lo scarico dell'aggiornamento si ferma.
+    ferma_scarico: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+
+/// Tanto testo passa al massimo alla copia nuova: deve stare in una finestrella.
+const MESSAGGI_MASSIMI: usize = 1500;
+
+fn testo_riaperta() -> String {
+    t("La scheda video si è interrotta e la finestra si è riaperta da sola. Gli elenchi che erano sullo schermo vanno rifatti.")
+}
+
+/// A scheda persa la finestra non si vede: si dice con un avviso del sistema.
+fn avvisa_fuori(testo: &str) {
+    if !cfg!(test) {
+        organizer_core::notifica::manda("Master Organizer", testo);
+    }
+}
+
+/// Uscire a scheda persa con un lavoro in corso: la domanda la fa una finestra del sistema.
+fn conferma_uscita() -> bool {
+    cfg!(test)
+        || rfd::MessageDialog::new()
+            .set_level(rfd::MessageLevel::Warning)
+            .set_title("Master Organizer")
+            .set_description(t("C'è un lavoro in corso: lo fermo e chiudo?"))
+            .set_buttons(rfd::MessageButtons::YesNo)
+            .show()
+            == rfd::MessageDialogResult::Yes
+}
+
+/// La X della finestra: «chiudi», «vassoio» o «chiedi».
+fn scelta_chiusura() -> String {
+    if impostazioni_vere() { impostazioni::generale_testo("chiusura") } else { "chiudi".into() }
 }
 
 /// {sezione: valori} come lo vogliono `impostazioni` (lista in ordine).
@@ -258,6 +316,14 @@ impl App {
             esci_davvero: false,
             senza_chiedere: false,
             da_nascondere: 0,
+            scheda_persa: false,
+            da_riaprire: false,
+            lavoro_interrotto: false,
+            uscita_detta: false,
+            era_occupata: false,
+            vista: true,
+            cartella_chiesta: None,
+            ferma_scarico: std::sync::Arc::default(),
         };
         // gli ultimi valori ricordati, PRIMA della cartella aperta (che vince su quella ricordata)
         if impostazioni_vere() && impostazioni::generale_si_no("ricorda") {
@@ -315,15 +381,49 @@ impl App {
         match Vassoio::nuovo(ctx) {
             Some(v) => {
                 self.vassoio = Some(v);
-                self.nascosta = true;
+                (self.nascosta, self.vista) = (true, false);
                 self.da_nascondere = 5;
             }
             None => self.mostra_finestra(ctx),
         }
     }
 
+    /// La finestra nell'area di notifica la chiede chi usa il PC. Partita da sola all'accensione non
+    /// ha i permessi di amministratore: se li si vuole sempre, e' adesso che si chiedono.
+    fn apri_finestra(&mut self, ctx: &egui::Context, cartella: Option<&Path>) {
+        use organizer_core::admin;
+        if self.scheda_persa {
+            self.cartella_chiesta = cartella.map(Path::to_path_buf).or(self.cartella_chiesta.take());
+            return self.mostra_finestra(ctx);
+        }
+        if !self.vista
+            && impostazioni_vere()
+            && !admin::e_admin()
+            && self.libero()
+            && !self.schede.iter().any(|s| s.si_perde_ripartendo())
+            && std::env::current_exe().is_ok_and(|exe| admin::voluto(&exe))
+            && crate::avvio::da_chiedere()
+            && self.passa_ad_admin(ctx, cartella).is_ok()
+        {
+            return;
+        }
+        if let Some(c) = cartella {
+            self.usa_cartella(c);
+        }
+        self.mostra_finestra(ctx);
+    }
+
     fn mostra_finestra(&mut self, ctx: &egui::Context) {
-        self.nascosta = false;
+        if self.scheda_persa {
+            // questa finestra non si disegna piu': si apre quella della copia nuova. Il conto alla
+            // rovescia non si vede: chi chiama il programma lo annulla
+            self.finestra.in_uscita = None;
+            self.finestra.conferma_chiusura(false);
+            self.ferma_scarico.store(false, std::sync::atomic::Ordering::Relaxed);
+            (self.da_riaprire, self.esci_davvero) = (true, false);
+            return;
+        }
+        (self.nascosta, self.vista) = (false, true);
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
         ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
@@ -365,7 +465,7 @@ impl App {
         let comandi = self.vassoio.as_ref().map(Vassoio::comandi).unwrap_or_default();
         for c in comandi {
             match c {
-                vassoio::Comando::Apri => self.mostra_finestra(ctx),
+                vassoio::Comando::Apri => self.apri_finestra(ctx, None),
                 vassoio::Comando::Esci => {
                     self.esci_davvero = true;
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
@@ -378,7 +478,7 @@ impl App {
         // solo nel passaggio: riaperta dall'icona, per un momento risulta ancora ridotta
         let appena_ridotta = minimizzata && !self.era_ridotta;
         self.era_ridotta = minimizzata;
-        let scelta = if impostazioni_vere() { impostazioni::generale_testo("chiusura") } else { "chiudi".into() };
+        let scelta = scelta_chiusura();
         // vale per questa richiesta soltanto
         let da_sola = chiusura && std::mem::take(&mut self.senza_chiedere);
         // con «chiedi» resta com'era: un'automazione accesa e l'icona voluta non fanno domande
@@ -422,6 +522,214 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
             ctx.request_repaint();
         }
+    }
+
+    // --- la scheda video si interrompe (vedi `ripresa`) ------------------------------------------
+
+    /// Niente in corso che chiudendo si perderebbe: lavori (anche chiesti da un telefono),
+    /// aggiornamento, conto alla rovescia.
+    fn libero(&self) -> bool {
+        !self.finestra.occupato()
+            && self.aggiorna_arriva.is_none()
+            && self.finestra.in_uscita.is_none()
+            && organizer_core::remoto::lavori::vivi() == 0
+    }
+
+    fn stato_da_riprendere(&self) -> crate::ripresa::Stato {
+        crate::ripresa::Stato {
+            sezione: self.scheda_corrente().map(|s| s.sezione().to_string()).unwrap_or_default(),
+            osserva: self.schede.iter().any(|s| s.sezione() == "Osserva" && s.automazione_attiva()),
+            remoto: self.schede.iter().any(|s| s.si_perde_ripartendo()),
+            ..Default::default()
+        }
+    }
+
+    fn osserva(&mut self) -> Option<&mut crate::sezioni::osserva::Osserva> {
+        self.schede.iter_mut().find_map(|s| crate::scheda::come(s.as_mut()))
+    }
+
+    /// Per la copia che prende il posto di questa: anche i messaggi non letti e i file gia' visti da
+    /// «Osserva» (possono essere tanti: non a ogni giro).
+    fn stato_completo(&mut self) -> crate::ripresa::Stato {
+        let gia = self.osserva().map(|o| o.gia_visti());
+        let cartella = self.cartella_chiesta.as_ref().map(|c| c.display().to_string()).unwrap_or_default();
+        crate::ripresa::Stato { gia, cartella, messaggi: self.messaggi_da_leggere(), ..self.stato_da_riprendere() }
+    }
+
+    /// I messaggi che nessuno ha ancora letto (non le domande), senza ripetere quello di [`riprendi`](Self::riprendi).
+    fn messaggi_da_leggere(&self) -> String {
+        let riaperta = testo_riaperta();
+        let da_leggere = self.finestra.dialoghi().filter(|d| matches!(d.tipo, TipoDialogo::Info | TipoDialogo::Avviso | TipoDialogo::Errore));
+        let testi: Vec<String> = da_leggere
+            .map(|d| {
+                let testo = d.testo.strip_prefix(&riaperta).unwrap_or(&d.testo).trim();
+                if testo.is_empty() || d.titolo == "Master Organizer" { testo.to_string() } else { format!("{}: {testo}", d.titolo) }
+            })
+            .filter(|s| !s.is_empty())
+            .collect();
+        testi.join("\n\n").chars().take(MESSAGGI_MASSIMI).collect()
+    }
+
+    /// Da adesso non si disegna piu' niente. Niente in corso: si riparte subito. Altrimenti il
+    /// programma continua nell'area di notifica e lo si dice.
+    pub fn perdi_scheda(&mut self, ctx: &egui::Context) {
+        self.scheda_persa = true;
+        self.lavoro_interrotto = self.finestra.occupato();
+        if self.nascosta {
+            return; // nessuno la guarda: si riparte quando la si chiede
+        }
+        self.da_riaprire = !self.schede.iter().any(|s| s.si_perde_ripartendo());
+        if self.da_riaprire && self.libero() {
+            return;
+        }
+        if self.vassoio.is_none() && !cfg!(test) && vassoio::disponibile() {
+            self.vassoio = Vassoio::nuovo(ctx);
+        }
+        // senza icona non ci sarebbe modo di richiamarla
+        self.da_riaprire |= self.vassoio.is_none();
+        self.nascondi_finestra(ctx);
+        self.avvisa_scheda_persa();
+    }
+
+    /// Ce ne si accorge a fine giro. `lavorava` = c'era un lavoro prima: se e' finito proprio adesso
+    /// l'esito si dice lo stesso. Un «Esci» letto in questo giro, con un lavoro in corso, si richiede
+    /// al passaggio dopo ([`mossa`](Self::mossa)), che sa fermarlo.
+    fn persa_nel_giro(&mut self, ctx: &egui::Context, lavorava: bool) {
+        self.perdi_scheda(ctx);
+        self.lavoro_interrotto |= lavorava;
+        if self.finestra.occupato() {
+            self.esci_davvero = false;
+        }
+    }
+
+    fn avvisa_scheda_persa(&self) {
+        let mut testo = if self.da_riaprire {
+            t("La scheda video si è interrotta: il lavoro continua e la finestra si riapre appena finisce.")
+        } else {
+            t("La scheda video si è interrotta: il programma continua accanto all'orologio. Clic sull'icona per riaprire la finestra.")
+        };
+        if self.schede.iter().any(|s| s.si_perde_ripartendo()) {
+            testo = format!("{testo} {}", t("Riaprendola, il Remoto si spegne."));
+        }
+        avvisa_fuori(&testo);
+    }
+
+    /// Un passaggio a scheda persa, al posto di quello dell'area di notifica: le domande della
+    /// finestra non si vedrebbero.
+    fn giro_scheda_persa(&mut self, ctx: &egui::Context) -> Mossa {
+        let (mut apri, mut esci) = (false, false);
+        for c in self.vassoio.as_ref().map(Vassoio::comandi).unwrap_or_default() {
+            match c {
+                vassoio::Comando::Apri => apri = true,
+                vassoio::Comando::Esci => esci = true,
+            }
+        }
+        if ctx.input(|i| i.viewport().close_requested()) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            esci = true;
+        }
+        self.mossa(ctx, apri, esci)
+    }
+
+    /// Cosa fare; `apri`, `esci` = chiesti adesso (icona, chiusura della finestra).
+    fn mossa(&mut self, ctx: &egui::Context, apri: bool, esci: bool) -> Mossa {
+        if apri {
+            self.mostra_finestra(ctx);
+        }
+        if esci {
+            self.finestra.in_uscita = None;
+        }
+        if esci && !self.esci_davvero {
+            self.esci_davvero = !self.finestra.occupato() || conferma_uscita();
+            if self.esci_davvero {
+                // un lavoro fermato cosi' non ne avvia altri, e lo scarico dell'aggiornamento si ferma
+                self.finestra.conferma_chiusura(true);
+                self.finestra.ferma();
+                self.ferma_scarico.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
+        }
+        match self.finestra.in_uscita {
+            Some((AllaFine::Computer(a), _)) if !self.uscita_detta => {
+                self.uscita_detta = true;
+                let secondi = attesa_uscita(AllaFine::Computer(a)).as_secs();
+                let mut testo = match a {
+                    Azione::Sospendi => tf("Il computer si sospende tra {0} secondi.", &[&secondi]),
+                    Azione::Spegni => tf("Il computer si spegne tra {0} secondi.", &[&secondi]),
+                };
+                if self.vassoio.is_some() {
+                    testo = format!("{testo} {}", t("Clic sull'icona accanto all'orologio per annullare."));
+                }
+                avvisa_fuori(&testo);
+            }
+            Some(_) => {}
+            None => self.uscita_detta = false,
+        }
+        let in_corso = self.finestra.occupato() || self.aggiorna_arriva.is_some();
+        if (self.esci_davvero || self.finestra.chiusura_confermata()) && !in_corso {
+            return Mossa::Esci;
+        }
+        if self.da_riaprire && self.libero() {
+            return Mossa::Riparti;
+        }
+        if apri {
+            self.avvisa_scheda_persa(); // si aspetta ancora: lo si dice
+        }
+        ctx.request_repaint_after(std::time::Duration::from_millis(if self.libero() { 1000 } else { 250 }));
+        Mossa::Aspetta
+    }
+
+    /// Questa copia se ne va, e con `riparti` ne parte una nuova. Non passa dalla chiusura di eframe:
+    /// disfare la grafica di una scheda persa va in panico.
+    fn lascia(&mut self, riparti: bool) -> ! {
+        self.chiudi();
+        self.vassoio = None;
+        self.presente = None;
+        if riparti {
+            let lavoro = if self.lavoro_interrotto { self.finestra.testo_stato().to_string() } else { String::new() };
+            crate::ripresa::riparti_o_avvisa(&crate::ripresa::Stato { lavoro, scheda: true, ..self.stato_completo() });
+        } else {
+            crate::diario::chiudi();
+        }
+        std::process::exit(0)
+    }
+
+    /// Prende il posto di una copia appena uscita: la sua sezione, «Osserva» se era acceso, e se era
+    /// per la scheda video lo si dice.
+    pub fn riprendi(&mut self, prima: &crate::ripresa::Stato) {
+        if let Some(i) = self.indice_di(&prima.sezione) {
+            self.scegli(i);
+        }
+        if prima.osserva {
+            for s in &mut self.schede {
+                s.riaccendi_da_sistema(&mut self.finestra);
+            }
+            if let (Some(gia), Some(o)) = (&prima.gia, self.osserva()) {
+                o.restano_nuovi(gia);
+            }
+        }
+        if !prima.cartella.is_empty() {
+            self.usa_cartella(Path::new(&prima.cartella));
+        }
+        if !prima.scheda {
+            if !prima.messaggi.is_empty() {
+                self.finestra.avviso("Master Organizer", prima.messaggi.clone());
+            }
+            return;
+        }
+        let mut testo = testo_riaperta();
+        if !prima.lavoro.is_empty() {
+            testo.push_str("\n\n");
+            testo.push_str(&tf("Il lavoro in corso è finito prima di riaprire: {0}", &[&prima.lavoro]));
+        }
+        if prima.remoto {
+            testo.push_str("\n\n");
+            testo.push_str(&t("Il Remoto era acceso e adesso è spento: riaccendilo dalla sua sezione."));
+        }
+        if !prima.messaggi.is_empty() {
+            testo.push_str("\n\n");
+            testo.push_str(&prima.messaggi);
+        }
+        self.finestra.avviso("Master Organizer", testo);
     }
 
     /// L'indice della sezione mostrata.
@@ -541,9 +849,28 @@ impl App {
         });
     }
 
-    /// «Avvia come amministratore»: con lavoro in corso aspetta; altrimenti prima parte la copia
-    /// col consenso di Windows (se non e' dato non cambia niente), poi il programma si segna
-    /// «sempre come amministratore» e questa copia si chiude.
+    /// Una copia coi permessi di amministratore prende il posto di questa (Windows chiede la
+    /// conferma). Errore = non dato: questa resta com'era.
+    fn passa_ad_admin(&mut self, ctx: &egui::Context, cartella: Option<&Path>) -> organizer_core::Esito<()> {
+        let exe = std::env::current_exe()?;
+        let mut stato = self.stato_completo();
+        if cartella.is_some() && stato.sezione == "Home" {
+            stato.sezione.clear(); // su una cartella si apre il primo strumento, non la Home
+        }
+        let _ = crate::ripresa::lascia(&stato);
+        self.cedi_il_posto();
+        if let Err(e) = organizer_core::admin::avvia_come_admin(&exe, &crate::avvio::argomenti_admin(cartella)) {
+            crate::ripresa::dimentica();
+            self.riprendi_il_posto();
+            return Err(e);
+        }
+        self.esci_davvero = true; // anche con «Osserva» accesa: niente area di notifica
+        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        Ok(())
+    }
+
+    /// «Avvia come amministratore»: con lavoro in corso aspetta; altrimenti lo si ricorda e parte la
+    /// copia col consenso di Windows. Se non e' dato non cambia niente.
     fn riavvia_admin(&mut self, ctx: &egui::Context) {
         use organizer_core::admin;
         let titolo = t("Avvia come amministratore");
@@ -552,7 +879,7 @@ impl App {
             Err(e) => return self.finestra.errore(&titolo, e.to_string()),
         };
         if admin::e_admin() {
-            match admin::imposta_sempre_admin(&exe) {
+            match admin::ricorda(&exe, true) {
                 Ok(()) => self.finestra.stato(t("Da ora il programma parte sempre come amministratore.")),
                 Err(e) => self.finestra.mostra_errore(&titolo, e),
             }
@@ -561,19 +888,16 @@ impl App {
         if self.finestra.occupato() {
             return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
         }
-        // prima l'impostazione: se non si puo' salvare, non parte niente e non si chiude niente
-        if let Err(e) = admin::imposta_sempre_admin(&exe) {
+        // prima la scelta: se non si puo' salvare, non parte niente e non si chiude niente
+        let prima = admin::voluto(&exe);
+        if let Err(e) = admin::ricorda(&exe, true) {
             return self.finestra.mostra_errore(&titolo, e);
         }
-        self.cedi_il_posto();
-        if let Err(e) = admin::avvia_come_admin(&exe) {
-            // Windows ha negato il permesso o la copia non e' partita: niente avvio sempre come amministratore
-            let _ = admin::togli_sempre_admin(&exe);
-            self.riprendi_il_posto();
-            return self.finestra.mostra_errore(&titolo, e);
+        if let Err(e) = self.passa_ad_admin(ctx, None) {
+            // Windows ha negato il permesso o la copia non e' partita: la scelta torna com'era
+            let _ = admin::ricorda(&exe, prima);
+            self.finestra.mostra_errore(&titolo, e);
         }
-        self.esci_davvero = true; // anche con «Osserva» accesa: niente area di notifica
-        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
     }
 
     /// «Torna senza permessi admin»: toglie la scelta «sempre come amministratore», riparte una copia
@@ -588,11 +912,13 @@ impl App {
         if self.finestra.occupato() {
             return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
         }
-        if let Err(e) = admin::togli_sempre_admin(&exe) {
+        if let Err(e) = admin::ricorda(&exe, false) {
             return self.finestra.mostra_errore(&titolo, e);
         }
+        let _ = crate::ripresa::lascia(&self.stato_completo());
         self.cedi_il_posto();
         if let Err(e) = admin::avvia_senza_admin(&exe) {
+            crate::ripresa::dimentica();
             self.riprendi_il_posto();
             return self.finestra.mostra_errore(&titolo, e);
         }
@@ -624,6 +950,13 @@ impl App {
                 Richiesta::Aspetto(nome) => self.cambia_aspetto(&nome),
                 Richiesta::RiavviaAdmin => self.riavvia_admin(ctx),
                 Richiesta::SenzaAdmin => self.senza_admin(ctx),
+                // a scheda persa la finestra e' nascosta apposta: non si disegna piu'
+                Richiesta::Mostra => {
+                    if !self.scheda_persa {
+                        self.mostra_finestra(ctx);
+                        ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Informational));
+                    }
+                }
                 Richiesta::RileggiAutomatici => {
                     if let Some(s) = self.schede.iter_mut().find_map(|s| crate::scheda::come::<crate::sezioni::aggiornamenti_auto::AggiornamentiAuto>(s.as_mut())) {
                         s.rileggi();
@@ -763,6 +1096,8 @@ impl App {
         let (manda, ricevi) = mpsc::channel();
         let ctx = self.finestra.ctx().clone();
         let occupata = self.occupata.clone();
+        let ferma = self.ferma_scarico.clone();
+        ferma.store(false, std::sync::atomic::Ordering::Relaxed);
         let filo = std::thread::Builder::new().name("organizer: aggiornamento".into()).spawn(move || {
             let mut ultimo = u64::MAX;
             let esito = catch_unwind(AssertUnwindSafe(|| {
@@ -773,14 +1108,19 @@ impl App {
                         let _ = manda.send(Avanzo::Scarico(per_cento));
                         ctx.request_repaint();
                     }
-                    true
+                    !ferma.load(std::sync::atomic::Ordering::Relaxed)
                 })?;
                 // un lavoro partito durante lo scarico: si installa quando ha finito, altrimenti
                 // la chiusura lo lascerebbe a meta' (o il programma vecchio resterebbe aperto)
-                while occupata.load(std::sync::atomic::Ordering::Relaxed) {
+                while occupata.load(std::sync::atomic::Ordering::Relaxed) && !ferma.load(std::sync::atomic::Ordering::Relaxed) {
                     std::thread::sleep(std::time::Duration::from_millis(500));
                     ctx.request_repaint();
                 }
+                if ferma.load(std::sync::atomic::Ordering::Relaxed) {
+                    return Err(Problema::Fermato); // chi esce non si ritrova il programma aggiornato e riaperto
+                }
+                // da qui e' un lavoro da non lasciare a meta', anche a scheda video persa
+                let _conto = crate::ripresa::InCorso::nuovo();
                 let _ = manda.send(Avanzo::Installo);
                 ctx.request_repaint();
                 // i widget girano dallo stesso exe: se restano aperti, il secondo aggiornamento
@@ -904,10 +1244,21 @@ impl App {
         self.giro_widget(ctx);
         self.finestra.leggi_coda(&mut self.schede);
         self.finestra.esegui_pendenti(&mut self.schede);
-        self.tic();
+        // uscendo, o riaprendo la finestra appena si puo', le automazioni non avviano altri lavori
+        if !self.esci_davvero && !(self.scheda_persa && self.da_riaprire) {
+            self.tic();
+        }
+        let occupata = self.finestra.occupato();
+        if occupata && !self.era_occupata {
+            self.chiudi(); // i valori ricordati si salvano adesso: a scheda video persa puo' non esserci modo
+        }
+        self.era_occupata = occupata;
         self.esegui_richieste(ctx);
         self.versione(ctx);
-        self.giro_vassoio(ctx);
+        // a scheda persa decide `giro_scheda_persa`
+        if !self.scheda_persa {
+            self.giro_vassoio(ctx);
+        }
         self.giro_uscita(ctx);
     }
 
@@ -922,22 +1273,34 @@ impl App {
         if self.presente.is_none() {
             return;
         }
-        if crate::widget::impostazioni_chieste()
-            && let Some(i) = self.schede.iter().position(|s| s.sezione() == "Widget")
-        {
-            if self.corrente != i {
-                self.scegli(i);
-            }
-            self.mostra_finestra(ctx);
+        if crate::widget::impostazioni_chieste() {
+            self.apri_impostazioni_widget(ctx);
         }
         // rilanciato mentre e' gia' aperto: si fa avanti questa finestra, non se ne apre un'altra
         if let Some(cartella) = crate::widget::prendi_apri() {
-            if let Some(c) = cartella {
-                self.usa_cartella(&c);
+            self.apri_finestra(ctx, cartella.as_deref());
+            if self.scheda_persa && !self.libero() {
+                self.avvisa_scheda_persa(); // si aspetta ancora: lo si dice
             }
-            self.mostra_finestra(ctx);
         }
         ctx.request_repaint_after(std::time::Duration::from_secs(1));
+    }
+
+    /// La sezione «Widget», chiesta dal tasto destro. A scheda persa la richiesta resta scritta (la
+    /// sezione non si disegna, e la toglie lei): vale una volta sola, o annullerebbe ogni «Esci» dopo.
+    fn apri_impostazioni_widget(&mut self, ctx: &egui::Context) {
+        let Some(i) = self.schede.iter().position(|s| s.sezione() == "Widget") else { return };
+        let cambia = self.corrente != i;
+        if !cambia && self.scheda_persa && self.da_riaprire {
+            return;
+        }
+        if cambia {
+            self.scegli(i);
+        }
+        self.apri_finestra(ctx, None);
+        if self.scheda_persa && !self.libero() {
+            self.avvisa_scheda_persa(); // si aspetta ancora: lo si dice
+        }
     }
 
     /// Prima di far partire la copia che prende il posto di questa: il suo posto e' libero.
@@ -951,6 +1314,7 @@ impl App {
         if impostazioni_vere() {
             self.presente = crate::widget::programma_presente();
         }
+        crate::diario::riprendi();
         crate::widget::riapri();
     }
 
@@ -964,6 +1328,11 @@ impl App {
         self.finestra.in_uscita = None;
         match azione {
             AllaFine::Suona => organizer_core::suono::fine_lavoro(),
+            // la finestra non c'e' piu': si esce, o con un'automazione accesa si resta come icona
+            AllaFine::Chiudi if self.scheda_persa => {
+                let resta = self.vassoio.is_some() && scelta_chiusura() != "chiudi" && self.schede.iter().any(|s| s.automazione_attiva());
+                (self.da_riaprire, self.esci_davvero) = (false, !resta);
+            }
             // come la X: con un'automazione accesa va nell'area di notifica e continua
             AllaFine::Chiudi => {
                 self.senza_chiedere = true;
@@ -972,6 +1341,8 @@ impl App {
             AllaFine::Computer(a) => {
                 if let Err(e) = energia::esegui(a) {
                     self.finestra.stato(tf("Non riesco a spegnere o sospendere il computer: {0}", &[&e]));
+                } else if self.scheda_persa && a == Azione::Spegni {
+                    self.esci_davvero = true; // si spegne: non si riapre niente
                 }
             }
         }
@@ -1550,17 +1921,43 @@ enum Avanzo {
 
 impl eframe::App for App {
     // a finestra ridotta o nascosta eframe chiama solo `logic`, mai `ui`
-    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        let lavorava = self.finestra.occupato();
         self.giro(ctx);
+        // dopo il giro, che puo' aver avviato un lavoro, e prima del disegno
+        if !self.scheda_persa && crate::ripresa::persa(frame) {
+            self.persa_nel_giro(ctx, lavorava);
+        }
+        if !self.scheda_persa {
+            crate::ripresa::ricorda(self.stato_da_riprendere());
+            return;
+        }
+        match self.giro_scheda_persa(ctx) {
+            Mossa::Aspetta => {}
+            Mossa::Riparti => self.lascia(true),
+            Mossa::Esci => self.lascia(false),
+        }
     }
 
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+    // a scheda persa niente disegno: con un elenco vuoto egui-wgpu non manda niente e non va in panico
+    fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
+        if self.scheda_persa {
+            return;
+        }
         self.dipingi(ui);
+        if crate::ripresa::persa(frame) {
+            // persa mentre si disegnava: si butta tutto e si rifa' subito il passaggio, da `logic`
+            ui.ctx().request_discard("graphics device lost");
+        }
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.chiudi();
         crate::diario::chiudi();
+        if self.scheda_persa {
+            // dopo di qui eframe disfa la grafica: a scheda persa e' un panico
+            std::process::exit(0);
+        }
     }
 }
 

@@ -392,8 +392,11 @@ pub fn scollega(id: &str) -> Esito<bool> {
     })?;
     let Some(job) = job else { return Ok(false) };
     chiavi::togli(id)?;
-    if !job.is_empty() {
-        let _ = crate::pianifica::togli(&job);
+    if !job.is_empty()
+        && let Err(e) = crate::pianifica::togli(&job)
+    {
+        // il login e' via lo stesso; la pianificazione rimasta si toglie da «Pianifica»
+        return Err(Errore::esecuzione(format!("{}: {e}", t("Pianifica"))));
     }
     Ok(true)
 }
@@ -405,12 +408,12 @@ pub fn pianifica(id: &str, ora: &str, cadenza: Cadenza) -> Esito<crate::pianific
     let p = a.profilo(id).ok_or_else(|| Errore::valore(t("Nessun profilo Spotify con questo id.")))?;
     let imp = impronta(&p.id);
     let nome = crate::lingua::tf("Spotify: {0}", &[&p.nome]);
-    let vecchio = p.job.clone();
+    let (vecchio, cadenza_di_prima) = (p.job.clone(), p.cadenza);
     let job = crate::pianifica::aggiungi_con(
         &nome,
         ora,
         &crate::pianifica::comando_spotify(&imp),
-        Some(crate::pianifica::Azione::Spotify { id: imp }),
+        Some(crate::pianifica::Azione::Spotify { id: imp.clone() }),
     )?;
     let salvato = modifica(|a| {
         let Some(q) = a.profili.iter_mut().find(|q| q.id == id) else {
@@ -424,22 +427,41 @@ pub fn pianifica(id: &str, ora: &str, cadenza: Cadenza) -> Esito<crate::pianific
         let _ = crate::pianifica::togli(&job.id); // niente pianificazioni orfane
         return Err(e);
     }
-    if !vecchio.is_empty() {
-        let _ = crate::pianifica::togli(&vecchio);
+    // quella di prima, e quelle rimaste da uno «scollega» che il sistema ha rifiutato
+    let sua = |j: &crate::pianifica::Job| matches!(&j.azione, Some(crate::pianifica::Azione::Spotify { id }) if *id == imp);
+    let mut altre: Vec<String> = crate::pianifica::carica().into_iter().filter(|j| j.id != job.id && sua(j)).map(|j| j.id).collect();
+    if !vecchio.is_empty() && !altre.contains(&vecchio) {
+        altre.push(vecchio);
+    }
+    for altra in altre {
+        if let Err(e) = crate::pianifica::togli(&altra) {
+            // gira ancora: resta lei e si torna com'era, mai due copie automatiche dello stesso profilo
+            let _ = crate::pianifica::togli(&job.id);
+            modifica(|a| {
+                if let Some(q) = a.profili.iter_mut().find(|q| q.id == id) {
+                    (q.job, q.cadenza) = (altra.clone(), cadenza_di_prima);
+                }
+                Ok(())
+            })?;
+            return Err(e);
+        }
     }
     Ok(job)
 }
 
 /// Toglie la pianificazione di un profilo (le copie fatte restano).
 pub fn togli_pianificazione(id: &str) -> Esito<bool> {
-    let job = modifica(|a| {
-        let Some(q) = a.profili.iter_mut().find(|q| q.id == id) else { return Ok(String::new()) };
-        Ok(std::mem::take(&mut q.job))
-    })?;
+    let job = carica()?.profilo(id).map(|p| p.job.clone()).unwrap_or_default();
     if job.is_empty() {
         return Ok(false);
     }
-    let _ = crate::pianifica::togli(&job);
+    crate::pianifica::togli(&job)?; // prima il sistema: se rifiuta, la copia automatica c'e' ancora
+    modifica(|a| {
+        if let Some(q) = a.profili.iter_mut().find(|q| q.id == id && q.job == job) {
+            q.job.clear();
+        }
+        Ok(())
+    })?;
     Ok(true)
 }
 

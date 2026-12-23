@@ -7,7 +7,8 @@
 //! Windows c'e' sempre WARP, «Microsoft Basic Render Driver»), poi glow (OpenGL). La variabile
 //! `ORGANIZER_GRAFICA=wgpu|glow` ne forza uno. Se nessuno parte, un messaggio chiaro (finestra
 //! del sistema e stderr), mai un arresto muto. Un errore DOPO che la finestra e' partita non fa
-//! riprovare con l'altra grafica: si dice e basta.
+//! riprovare con l'altra grafica: si dice e basta. La scheda video che si interrompe a finestra
+//! aperta e' un caso a parte: `ripresa`.
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
@@ -23,7 +24,7 @@ use organizer_core::{ambiente, tf};
 
 use crate::app::{self, App};
 use crate::scheda::testo_panico;
-use crate::sezioni;
+use crate::{ripresa, sezioni};
 
 /// Le due grafiche.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -140,18 +141,30 @@ pub fn opzioni(motore: Motore, nascosta: bool) -> eframe::NativeOptions {
 /// Apre la finestra provando le grafiche in ordine; il codice di uscita del programma.
 pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
     crate::diario::avvia();
+    let prima = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |p| {
+        prima(p);
+        ripresa::dal_panico(p);
+    }));
     let forzata = ambiente::variabile_piena("ORGANIZER_GRAFICA");
     let mut problemi: Vec<String> = Vec::new();
-    for motore in ordine(forzata.as_deref()) {
+    let ripreso = ripresa::prendi();
+    let mut motori = ordine(forzata.as_deref());
+    if ripresa::cambia_grafica() {
+        motori.reverse();
+    }
+    for motore in motori {
         let partita = Arc::new(AtomicBool::new(false));
         let segno = Arc::clone(&partita);
         let cartella = cartella.clone();
+        let ripreso = ripreso.clone();
         let esito = catch_unwind(AssertUnwindSafe(|| {
             eframe::run_native(
                 "Master Organizer",
                 opzioni(motore, sistema),
                 Box::new(move |cc| {
                     segno.store(true, Ordering::SeqCst);
+                    ripresa::sorveglia(cc);
                     if cfg!(feature = "diagnostica") {
                         eprintln!("grafica: {}", descrivi(motore, cc));
                     }
@@ -159,19 +172,30 @@ pub fn apri(cartella: Option<PathBuf>, sistema: bool) -> ExitCode {
                     if sistema {
                         app.da_sistema(&cc.egui_ctx);
                     }
+                    if let Some(r) = &ripreso {
+                        app.riprendi(r);
+                    }
                     Ok(Box::new(app))
                 }),
             )
         }));
-        let problema = match esito {
+        let (problema, panico) = match esito {
             Ok(Ok(())) => return ExitCode::SUCCESS,
-            Ok(Err(e)) => e.to_string(),
-            Err(p) => format!("panic: {}", testo_panico(p.as_ref())),
+            Ok(Err(e)) => (e.to_string(), false),
+            Err(p) => (format!("panic: {}", testo_panico(p.as_ref())), true),
         };
         eprintln!("Master Organizer: grafica {} - {problema}", motore.nome());
         if partita.load(Ordering::SeqCst) {
+            if motore == Motore::Glow && !panico {
+                // OpenGL non ha altro modo di dire che la scheda si e' interrotta
+                crate::diario::annota(&format!("graphics: {problema}"));
+                ripresa::finisci_e_riparti();
+                return ExitCode::SUCCESS;
+            }
             // la finestra era aperta: non si riapre con l'altra grafica (si perderebbe il lavoro)
             avvisa(&format!("Master Organizer: {problema}"));
+            // i lavori in corso sono nei loro fili: si lasciano finire
+            ripresa::aspetta_lavori();
             return ExitCode::FAILURE;
         }
         problemi.push(format!("{}: {problema}", motore.nome()));
@@ -230,6 +254,7 @@ pub fn apri_widget(quale: Option<u32>) -> ExitCode {
                 "Master Organizer widget",
                 o,
                 Box::new(move |cc| {
+                    ripresa::sorveglia(cc);
                     let app = match quale {
                         None => crate::widget::Widget::nuovo(&cc.egui_ctx).map(|w| Box::new(w) as Box<dyn eframe::App>),
                         Some(id) => crate::widget::Piccolo::nuovo(&cc.egui_ctx, id).map(|w| Box::new(w) as Box<dyn eframe::App>),
@@ -257,7 +282,7 @@ fn descrivi(motore: Motore, cc: &eframe::CreationContext<'_>) -> String {
 }
 
 /// Un messaggio d'errore fuori dalla finestra: stderr e finestra del sistema.
-fn avvisa(testo: &str) {
+pub(crate) fn avvisa(testo: &str) {
     eprintln!("{testo}");
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)

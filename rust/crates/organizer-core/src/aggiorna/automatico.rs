@@ -21,6 +21,8 @@ use crate::impostazioni;
 const CHIAVE: &str = "aggiornamento_auto";
 const CHIAVE_ULTIMO: &str = "aggiornamento_auto_ultimo";
 const CHIAVE_ESITO: &str = "aggiornamento_auto_esito";
+/// Qualche programma chiedeva i permessi di amministratore e il giro non li aveva.
+const CHIAVE_PERMESSI: &str = "aggiornamento_auto_permessi";
 /// Le due scelte di ritmo: ogni giorno o ogni settimana.
 pub const RITMI: [u32; 2] = [1, 7];
 /// Tetto alla lista: nessuno ne ha tante, e una lista enorme sarebbe un file rovinato.
@@ -112,8 +114,19 @@ pub fn e_ora(i: &Impostazione, ultimo: u64, adesso: u64) -> bool {
     !i.voci.is_empty() && (adesso >= ultimo.saturating_add(u64::from(i.giorni) * 86_400) || adesso < ultimo)
 }
 
+/// Con i permessi di amministratore si rifa' subito, una volta, il giro a cui mancavano (partito col
+/// computer, il programma non li ha).
 pub fn da_fare() -> bool {
-    e_ora(&carica(), ultimo(), adesso())
+    let i = carica();
+    e_ora(&i, ultimo(), adesso()) || da_rifare(&i, crate::admin::e_admin())
+}
+
+fn da_rifare(i: &Impostazione, admin: bool) -> bool {
+    admin && !i.voci.is_empty() && mancavano_permessi()
+}
+
+fn mancavano_permessi() -> bool {
+    impostazioni::leggi().get(CHIAVE_PERMESSI).and_then(Value::as_bool).unwrap_or(false)
 }
 
 /// Com'e' andato un giro.
@@ -217,6 +230,9 @@ pub fn giro(fam: &str, ferma: &Ferma, avanza: &dyn Fn(usize, usize)) -> Esito<Ri
         return Ok(Riepilogo { fermato: true, ..Riepilogo::default() });
     }
     impostazioni::metti(CHIAVE_ULTIMO, json!(adesso()))?;
+    if crate::admin::e_admin() && mancavano_permessi() {
+        impostazioni::metti(CHIAVE_PERMESSI, json!(false))?; // prima del giro: rifatto una volta sola
+    }
     let voci = carica().voci;
     let r = if voci.is_empty() {
         Riepilogo::default()
@@ -225,6 +241,9 @@ pub fn giro(fam: &str, ferma: &Ferma, avanza: &dyn Fn(usize, usize)) -> Esito<Ri
         aggiorna_i_in_lista(fam, &voci, &disponibili, ferma, avanza)
     };
     let _ = impostazioni::metti(CHIAVE_ESITO, json!(r.testo()));
+    if !r.servono_permessi.is_empty() && !crate::admin::e_admin() {
+        let _ = impostazioni::metti(CHIAVE_PERMESSI, json!(true));
+    }
     Ok(r)
 }
 
@@ -302,5 +321,18 @@ mod prove {
     fn il_giro_non_parte_su_un_sistema_che_chiede_la_password() {
         let _p = Prova::nuova();
         assert!(giro("apt", &Ferma::default(), &|_, _| {}).is_err());
+    }
+
+    /// Mancavano i permessi: la prima volta che ci sono il giro si rifa' subito, una volta sola.
+    #[test]
+    fn coi_permessi_si_rifa_quello_che_non_era_riuscito() {
+        let _p = Prova::nuova();
+        impostazioni::metti(CHIAVE_ULTIMO, json!(adesso())).unwrap();
+        assert!(!mancavano_permessi() && !da_rifare(&carica(), true), "niente in lista, niente da rifare");
+        aggiungi(&[voce("Git.Git")]).unwrap();
+        impostazioni::metti(CHIAVE_PERMESSI, json!(true)).unwrap();
+        assert!(da_rifare(&carica(), true) && !da_rifare(&carica(), false));
+        impostazioni::metti(CHIAVE_PERMESSI, json!(false)).unwrap();
+        assert!(!da_rifare(&carica(), true));
     }
 }

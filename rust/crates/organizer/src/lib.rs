@@ -18,6 +18,7 @@ pub mod guide;
 pub mod icone;
 pub mod navigazione;
 pub mod pulsanti;
+pub mod ripresa;
 pub mod scheda;
 pub mod schermata;
 pub mod segnalazione;

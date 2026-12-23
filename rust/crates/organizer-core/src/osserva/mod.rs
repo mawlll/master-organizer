@@ -40,6 +40,9 @@ pub struct Visto {
     pub gia: bool,
 }
 
+/// La firma di un file «già presente» che alla prima lettura non si leggeva.
+const SENZA_FIRMA: (u64, i64) = (u64::MAX, 0);
+
 /// Percorso del file -> quello che se ne ricorda.
 pub type Stato = HashMap<String, Visto>;
 
@@ -68,23 +71,26 @@ fn nascosto(_m: &fs::Metadata) -> bool {
     false
 }
 
-fn candidati<S: AsRef<str>>(cartella: &Path, estensioni: &[S]) -> Vec<PathBuf> {
+/// I file da guardare; `None` = la cartella adesso non si legge, o ha smesso a meta' elenco (disco
+/// staccato, rete caduta).
+fn candidati<S: AsRef<str>>(cartella: &Path, estensioni: &[S]) -> Option<Vec<PathBuf>> {
     let est: HashSet<String> = estensioni
         .iter()
         .map(|e| e.as_ref())
         .filter(|e| !e.is_empty())
         .map(|e| if e.starts_with('.') { e.to_lowercase() } else { format!(".{}", e.to_lowercase()) })
         .collect();
-    let Ok(voci) = fs::read_dir(cartella) else { return Vec::new() };
+    let voci = fs::read_dir(cartella).ok()?;
     let mut out = Vec::new();
-    for v in voci.filter_map(Result::ok) {
+    for v in voci {
+        let v = v.ok()?;
         let p = v.path();
         let Ok(tipo) = v.file_type() else { continue };
         if !tipo.is_file() || collegamento(&p) {
             continue;
         }
-        let Ok(md) = fs::symlink_metadata(&p) else { continue };
-        if nascosto(&md) {
+        // illeggibile adesso: resta in elenco, decide `leggi` (un file sparito esce al giro dopo)
+        if fs::symlink_metadata(&p).is_ok_and(|md| nascosto(&md)) {
             continue;
         }
         let n = nome(&p);
@@ -100,7 +106,7 @@ fn candidati<S: AsRef<str>>(cartella: &Path, estensioni: &[S]) -> Vec<PathBuf> {
         }
         out.push(p);
     }
-    out
+    Some(out)
 }
 
 fn adesso_s() -> f64 {
@@ -118,12 +124,32 @@ pub fn passo<S: AsRef<str>>(
     baseline: bool,
     estensioni: &[S],
 ) -> Vec<PathBuf> {
+    leggi(cartella, stato, adesso, stabile_s, baseline, estensioni).unwrap_or_default()
+}
+
+/// Come [`passo`], ma `None` = la cartella adesso non si legge: quello che si e' visto resta, se no al
+/// ritorno i file di prima sembrerebbero tutti nuovi. Un file solo che non si legge (su Windows uno
+/// chiamato `nul` non si legge mai) non ferma gli altri: con `baseline` e' «già presente» anche lui.
+pub fn leggi<S: AsRef<str>>(
+    cartella: &Path,
+    stato: &mut Stato,
+    adesso: Option<f64>,
+    stabile_s: f64,
+    baseline: bool,
+    estensioni: &[S],
+) -> Option<Vec<PathBuf>> {
     let adesso = adesso.unwrap_or_else(adesso_s);
     let mut pronti = Vec::new();
+    let presenti = candidati(cartella, estensioni)?;
     let mut visti = HashSet::new();
-    for p in candidati(cartella, estensioni) {
+    let mut illeggibili = false;
+    for p in presenti {
         let k = p.display().to_string();
         let Ok(md) = fs::metadata(&p) else {
+            illeggibili = true;
+            if baseline {
+                stato.insert(k.clone(), Visto { firma: SENZA_FIRMA, visto: adesso, gia: true });
+            }
             visti.insert(k);
             continue;
         };
@@ -143,6 +169,9 @@ pub fn passo<S: AsRef<str>>(
             None => {
                 stato.insert(k, Visto { firma, visto: adesso, gia: baseline });
             }
+            Some(v) if v.firma == SENZA_FIRMA => {
+                stato.insert(k, Visto { firma, visto: adesso, gia: true }); // adesso si legge: c'era gia'
+            }
             Some(v) if v.firma != firma => {
                 // cambia ancora: riparte l'attesa
                 stato.insert(k, Visto { firma, visto: adesso, gia: false });
@@ -154,9 +183,13 @@ pub fn passo<S: AsRef<str>>(
             }
         }
     }
+    if baseline && illeggibili && fs::read_dir(cartella).is_err() {
+        stato.clear(); // il disco e' sparito a meta' della prima lettura: si rifa' tutta
+        return None;
+    }
     stato.retain(|k, _| visti.contains(k)); // spostato o cancellato da altri
     pronti.sort_by_key(|p| nome(p).to_lowercase());
-    pronti
+    Some(pronti)
 }
 
 /// (da, a) per i file pronti secondo la regola; i nomi uguali non si sovrascrivono («nome (2)»).

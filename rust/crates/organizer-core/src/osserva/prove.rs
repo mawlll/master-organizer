@@ -27,6 +27,68 @@ fn test_baseline_poi_nuovo_e_stabile() {
     assert_eq!(giro(&p.d, &mut stato, 311.0, 10.0), [nuovo]); // fermo da 11 s
 }
 
+/// Il disco sparisce per un giro e torna: quello che c'era prima non diventa nuovo.
+#[test]
+fn cartella_che_sparisce_e_torna_non_dimentica() {
+    let p = Prova::nuova();
+    let cartella = p.d.join("arrivi");
+    std::fs::create_dir(&cartella).unwrap();
+    std::fs::write(cartella.join("vecchio.pdf"), "x").unwrap();
+    let mut stato = Stato::new();
+    passo(&cartella, &mut stato, Some(0.0), 10.0, true, TUTTE);
+    let via = p.d.join("staccata");
+    std::fs::rename(&cartella, &via).unwrap();
+    assert!(giro(&cartella, &mut stato, 100.0, 10.0).is_empty());
+    std::fs::rename(&via, &cartella).unwrap();
+    assert!(giro(&cartella, &mut stato, 200.0, 10.0).is_empty());
+    assert!(giro(&cartella, &mut stato, 300.0, 10.0).is_empty(), "il vecchio non e' un arrivo");
+    // e lo si puo' sapere: una lettura non riuscita non e' una cartella vuota
+    std::fs::rename(&cartella, &via).unwrap();
+    assert_eq!(leggi(&cartella, &mut stato, Some(400.0), 10.0, false, TUTTE), None);
+    assert_eq!(stato.len(), 1);
+    let mut nuovo = Stato::new();
+    assert_eq!(leggi(&cartella, &mut nuovo, Some(400.0), 10.0, true, TUTTE), None);
+    std::fs::rename(&via, &cartella).unwrap();
+    assert_eq!(leggi(&cartella, &mut nuovo, Some(500.0), 10.0, true, TUTTE), Some(Vec::new()));
+    assert!(nuovo.values().all(|v| v.gia) && nuovo.len() == 1);
+}
+
+/// Un file chiamato `nul` (lo lascia Git Bash con `> nul`): Windows lo mostra ma non lo legge mai.
+#[cfg(windows)]
+fn file_nul(d: &Path) -> PathBuf {
+    let vero = PathBuf::from(format!(r"\\?\{}\nul", d.display()));
+    std::fs::write(&vero, "x").unwrap();
+    assert!(std::fs::metadata(d.join("nul")).is_err(), "qui si legge: la prova non prova niente");
+    vero
+}
+
+#[cfg(windows)]
+#[test]
+fn un_file_che_non_si_legge_non_rende_nuovi_gli_altri() {
+    let p = Prova::nuova();
+    p.file("vecchio.pdf", "x");
+    let nul = file_nul(&p.d);
+    let mut stato = Stato::new();
+    assert_eq!(leggi(&p.d, &mut stato, Some(0.0), 10.0, true, TUTTE), Some(Vec::new()));
+    assert!(stato.len() == 2 && stato.values().all(|v| v.gia));
+    assert!(giro(&p.d, &mut stato, 100.0, 10.0).is_empty());
+    let nuovo = p.file("nuovo.pdf", "x");
+    giro(&p.d, &mut stato, 200.0, 10.0);
+    assert_eq!(giro(&p.d, &mut stato, 300.0, 10.0), [nuovo]);
+    std::fs::remove_file(nul).unwrap();
+}
+
+/// Alla prima lettura non si leggeva, poi si': c'era gia', non e' un arrivo.
+#[test]
+fn chi_c_era_gia_resta_tale_anche_se_si_legge_dopo() {
+    let p = Prova::nuova();
+    let f = p.file("vecchio.pdf", "x");
+    let mut stato = Stato::from([(f.display().to_string(), Visto { firma: SENZA_FIRMA, visto: 0.0, gia: true })]);
+    assert!(giro(&p.d, &mut stato, 100.0, 10.0).is_empty());
+    assert!(giro(&p.d, &mut stato, 200.0, 10.0).is_empty());
+    assert!(stato[&f.display().to_string()].gia);
+}
+
 #[test]
 fn test_file_che_cambia_riparte_l_attesa() {
     let p = Prova::nuova();

@@ -838,3 +838,270 @@ fn la_x_chiede_se_chiudere_o_restare_come_icona() {
     x(&mut h);
     assert_eq!(banco::messaggio(&mut h), None);
 }
+
+/// La scheda video si interrompe (vedi `ripresa`): senza lavori si riparte subito, con un lavoro
+/// quando finisce, e chi ha chiesto di uscire esce.
+#[test]
+fn scheda_video_persa_si_riparte_quando_non_c_e_niente_in_corso() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.perdi_scheda(&ctx);
+    assert!(!app.nascosta, "niente in corso: la finestra non fa in tempo a sparire");
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Riparti);
+
+    // con un lavoro si aspetta, anche se intanto si chiede di uscire
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    {
+        let s = prova_di(h.state_mut().app());
+        s.passi = 100_000;
+        s.pausa = Duration::from_millis(1);
+    }
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| app.finestra.si_puo_fermare());
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.perdi_scheda(&ctx);
+    assert!(app.nascosta && app.lavoro_interrotto);
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Aspetta);
+    app.esci_davvero = true;
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Aspetta, "il lavoro non si interrompe");
+    app.esci_davvero = false;
+    app.finestra.ferma();
+    let inizio = Instant::now();
+    while app.finestra.occupato() {
+        app.giro(&ctx);
+        assert!(inizio.elapsed() < Duration::from_secs(20));
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Riparti);
+    app.esci_davvero = true;
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Esci);
+}
+
+/// Nell'area di notifica nessuno guarda la finestra: si riparte solo quando la si chiede.
+#[test]
+fn scheda_video_persa_nell_area_di_notifica() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.nascosta = true;
+    app.perdi_scheda(&ctx);
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Aspetta);
+    app.mostra_finestra(&ctx);
+    assert!(app.nascosta, "quella vecchia non si mostra piu'");
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Riparti);
+}
+
+/// La copia nuova torna sulla stessa sezione e dice perche' si e' riaperta e com'e' finito il lavoro.
+#[test]
+fn la_copia_nuova_riprende_da_dov_era_l_altra() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let app = h.state_mut().app();
+    app.riprendi(&crate::ripresa::Stato { sezione: "Prova".into(), ..Default::default() });
+    assert_eq!(app.scheda_corrente().map(|s| s.sezione()), Some("Prova"));
+    assert_eq!(app.stato_da_riprendere().sezione, "Prova");
+    assert!(app.finestra.dialogo().is_none(), "per i permessi di amministratore non si dice niente");
+    app.riprendi(&crate::ripresa::Stato { sezione: "Sposta".into(), lavoro: "12 file".into(), scheda: true, ..Default::default() });
+    assert_eq!(app.scheda_corrente().map(|s| s.sezione()), Some("Sposta"));
+    let testo = app.finestra.dialogo().map(|d| d.testo.clone()).unwrap_or_default();
+    assert!(testo.ends_with("Il lavoro in corso è finito prima di riaprire: 12 file"), "{testo}");
+    // una sezione che non c'e' piu' non cambia niente
+    app.riprendi(&crate::ripresa::Stato { sezione: "Tolta".into(), ..Default::default() });
+    assert_eq!(app.scheda_corrente().map(|s| s.sezione()), Some("Sposta"));
+}
+
+/// A scheda persa la finestra non c'e' piu': fermare un lavoro, annullare lo spegnimento e «alla fine»
+/// passano dall'icona.
+#[test]
+fn scheda_video_persa_si_esce_e_si_annulla_dall_icona() {
+    let p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    {
+        let s = prova_di(h.state_mut().app());
+        s.passi = 100_000;
+        s.pausa = Duration::from_millis(1);
+    }
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| app.finestra.si_puo_fermare());
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.perdi_scheda(&ctx);
+    // «Esci», confermato: il lavoro si ferma e si esce appena ha finito
+    assert_eq!(app.mossa(&ctx, false, true), Mossa::Aspetta);
+    assert!(app.ferma_scarico.load(std::sync::atomic::Ordering::Relaxed), "anche lo scarico si ferma");
+    let inizio = Instant::now();
+    while app.finestra.occupato() {
+        app.giro(&ctx);
+        assert!(inizio.elapsed() < Duration::from_secs(20));
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    assert_eq!(app.mossa(&ctx, false, false), Mossa::Esci);
+
+    // il conto alla rovescia trattiene, un clic lo annulla e riapre
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    let spegni = AllaFine::Computer(Azione::Spegni);
+    app.perdi_scheda(&ctx);
+    app.finestra.in_uscita = Some((spegni, Instant::now()));
+    assert_eq!(app.mossa(&ctx, false, false), Mossa::Aspetta);
+    assert!(app.uscita_detta);
+    assert_eq!(app.mossa(&ctx, true, false), Mossa::Riparti);
+    assert!(app.finestra.in_uscita.is_none() && !app.uscita_detta);
+
+    // scaduto: si chiude, o si spegne, e non si riapre niente
+    let Some(passato) = Instant::now().checked_sub(Duration::from_secs(120)) else { return };
+    let finto: organizer_core::processo::EseguiFinto =
+        std::sync::Arc::new(|_, _| Ok(organizer_core::processo::Uscita { codice: Some(0), out: String::new(), err: String::new() }));
+    p.innesta("processo.esegui", finto);
+    for azione in [AllaFine::Chiudi, spegni] {
+        (app.da_riaprire, app.esci_davvero) = (true, false);
+        app.finestra.in_uscita = Some((azione, passato));
+        app.giro_uscita(&ctx);
+        assert_eq!(app.mossa(&ctx, false, false), Mossa::Esci, "{azione:?}");
+    }
+}
+
+/// «Apri» (icona, o il programma rilanciato) a scheda persa vale piu' di un'uscita chiesta prima e del
+/// conto alla rovescia; la cartella di «Apri con Organizer» la apre la copia nuova.
+#[test]
+fn scheda_video_persa_aprire_vale_piu_di_uscire() {
+    let p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.perdi_scheda(&ctx);
+    app.esci_davvero = true;
+    app.finestra.in_uscita = Some((AllaFine::Chiudi, Instant::now()));
+    app.apri_finestra(&ctx, Some(&p.d));
+    assert!(app.da_riaprire && !app.esci_davvero && app.finestra.in_uscita.is_none());
+    // aperta di nuovo senza cartella: quella chiesta resta
+    app.apri_finestra(&ctx, None);
+    let stato = app.stato_completo();
+    assert_eq!(stato.cartella, p.d.display().to_string());
+    assert_eq!(app.giro_scheda_persa(&ctx), Mossa::Riparti);
+
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    let app = h.state_mut().app();
+    app.riprendi(&crate::ripresa::Stato { sezione: "Prova".into(), ..stato });
+    assert_eq!(prova_di(app).cartella, p.d.display().to_string());
+}
+
+/// «Impostazioni» dal tasto destro di un widget resta scritto finche' la sezione non si disegna, e a
+/// scheda persa non si disegna: vale una volta, poi «Esci» non si annulla.
+#[test]
+fn scheda_video_persa_le_impostazioni_del_widget_valgono_una_volta() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.perdi_scheda(&ctx);
+    app.apri_impostazioni_widget(&ctx);
+    assert!(app.da_riaprire);
+    assert_eq!(app.stato_da_riprendere().sezione, "Widget");
+    app.esci_davvero = true;
+    app.apri_impostazioni_widget(&ctx);
+    assert!(app.esci_davvero, "chi esce esce");
+}
+
+/// La scheda si perde nello stesso giro in cui il lavoro finisce, o in cui si e' premuto «Esci».
+#[test]
+fn scheda_video_persa_nel_giro_in_cui_succede_altro() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.persa_nel_giro(&ctx, true);
+    assert!(app.lavoro_interrotto, "finito in questo giro: l'esito si dice lo stesso");
+
+    let mut h = finestra(None);
+    vai_alla_prova(&mut h);
+    {
+        let s = prova_di(h.state_mut().app());
+        s.passi = 100_000;
+        s.pausa = Duration::from_millis(1);
+    }
+    premi(&mut h, "Lavoro");
+    aspetta(&mut h, |app| app.finestra.si_puo_fermare());
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    (app.nascosta, app.esci_davvero) = (true, true); // «Esci» dall'icona, letto nel giro della perdita
+    app.persa_nel_giro(&ctx, true);
+    assert_eq!(app.mossa(&ctx, false, true), Mossa::Aspetta);
+    let inizio = Instant::now();
+    while app.finestra.occupato() {
+        app.giro(&ctx);
+        assert!(inizio.elapsed() < Duration::from_secs(20), "«Esci» deve fermare il lavoro");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    assert_eq!(app.mossa(&ctx, false, false), Mossa::Esci);
+}
+
+/// Una sezione che riporta la finestra davanti (dopo il login nel browser): non e' piu' nascosta, e se
+/// poi la scheda si perde si riapre.
+#[test]
+fn in_primo_piano_la_finestra_non_e_piu_nascosta() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    app.nascondi_finestra(&ctx);
+    app.finestra.in_primo_piano();
+    app.giro(&ctx);
+    assert!(!app.nascosta);
+    app.nascondi_finestra(&ctx);
+    app.perdi_scheda(&ctx);
+    app.finestra.in_primo_piano();
+    app.giro(&ctx);
+    assert!(app.nascosta && !app.da_riaprire, "a scheda persa resta com'e'");
+}
+
+/// Chi ha gia' visto la finestra non si sente chiedere i permessi riaprendola dall'icona.
+#[test]
+fn i_permessi_si_chiedono_solo_alla_prima_apertura() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let ctx = h.ctx.clone();
+    let app = h.state_mut().app();
+    assert!(app.vista);
+    app.nascondi_finestra(&ctx);
+    assert!(app.nascosta && app.vista);
+    app.vista = false; // partita nell'area di notifica
+    app.mostra_finestra(&ctx);
+    assert!(!app.nascosta && app.vista);
+}
+
+/// Un messaggio che nessuno ha letto (il motivo di un errore) passa alla copia nuova; le domande no.
+#[test]
+fn i_messaggi_non_letti_passano_alla_copia_nuova() {
+    let _p = Prova::nuova();
+    let mut h = finestra(None);
+    h.run_ok();
+    let app = h.state_mut().app();
+    app.riprendi(&crate::ripresa::Stato { scheda: true, remoto: true, messaggi: "Sposta: disco pieno".into(), ..Default::default() });
+    let testo = app.finestra.dialogo().map(|d| d.testo.clone()).unwrap_or_default();
+    assert!(testo.contains("Il Remoto era acceso") && testo.ends_with("\n\nSposta: disco pieno"), "{testo}");
+    app.finestra.errore("Converti", "file negato");
+    app.finestra.chiedi_per(0, "Converti", "Continuare?", |_, _| {});
+    // persa di nuovo prima che qualcuno legga: lo stesso avviso non si ripete dentro se stesso
+    let m = app.messaggi_da_leggere();
+    assert!(m.starts_with("Il Remoto era acceso") && m.ends_with("Sposta: disco pieno\n\nConverti: file negato"), "{m}");
+    app.finestra.errore("Converti", "x".repeat(5000));
+    assert_eq!(app.messaggi_da_leggere().chars().count(), MESSAGGI_MASSIMI);
+}

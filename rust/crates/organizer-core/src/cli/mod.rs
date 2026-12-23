@@ -2434,9 +2434,23 @@ fn cmd_osserva(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write
         "Osservo {0} (solo avvisi). Ctrl+C per fermare."
     };
     let _ = writeln!(err, "{}", tf(avviso, &[&cartella.display()]));
+    let mut manca = false;
     loop {
-        let mut pronti = osserva::passo(&cartella, &mut stato, None, stabile, nuovo, &ext);
-        nuovo = false;
+        let Some(mut pronti) = osserva::leggi(&cartella, &mut stato, None, stabile, nuovo, &ext) else {
+            // disco staccato o rete caduta: quello che si sa resta (niente da salvare) e si riprova
+            if !manca {
+                let _ = writeln!(err, "{}", tf("{0} non raggiungibile", &[&cartella.display()]));
+            }
+            manca = true;
+            if una_volta {
+                sbagli += 1;
+            }
+            if una_volta || aspetta(&c.ferma, ogni) {
+                break;
+            }
+            continue;
+        };
+        (nuovo, manca) = (false, false);
         pronti.truncate(massimo);
         let mosse = if pronti.is_empty() {
             Vec::new()
@@ -2711,7 +2725,9 @@ fn cmd_remoto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
 fn pianificazione(u: &mut Uscita, comando: &str, m: &ArgMatches) -> Esito<i32> {
     use crate::pianifica;
     if comando == "giro" {
-        let d = pianifica::giro(testo_di(m, "id"), &pianifica::esegui_cli)?;
+        // e' il comando che lancia il sistema: un'attivita' rimasta li' non fa girare un lavoro spento
+        let accesa = |j: &pianifica::Job| if j.spenta { Err(Errore::valore(t("la pianificazione è spenta"))) } else { Ok(()) };
+        let d = pianifica::giro_se(testo_di(m, "id"), &pianifica::esegui_cli, &accesa)?;
         for k in ["id", "nome", "quando", "codice"] {
             u.metti(k, d.get(k).cloned().unwrap_or(Value::Null));
         }

@@ -247,6 +247,10 @@ impl Scheda for Remoto {
         self.acceso()
     }
 
+    fn si_perde_ripartendo(&self) -> bool {
+        self.acceso()
+    }
+
     fn tic(&mut self, f: &mut Finestra) {
         // spento da solo (tempo scaduto)
         if self.servizio.as_ref().is_some_and(|s| !s.acceso()) {

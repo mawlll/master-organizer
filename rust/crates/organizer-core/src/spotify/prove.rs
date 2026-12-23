@@ -566,6 +566,67 @@ fn ricollegare_con_un_altro_account_si_rifiuta() {
     assert_eq!(carica().unwrap().profili.len(), 1);
 }
 
+/// Il sistema che non toglie l'attivita' vecchia: il profilo tiene quella, mai due copie automatiche
+/// e mai una che gira senza risultare.
+#[test]
+fn pianificazione_che_il_sistema_non_toglie() {
+    let (p, _) = prepara(Finto::default());
+    p.sistema(crate::ambiente::Sistema::Windows);
+    p.innesta("pianifica.avvio", vec!["organizer.exe".to_string()]);
+    let rifiuta = Arc::new(Mutex::new(false));
+    let r = rifiuta.clone();
+    // l'attivita' rifiutata e' solo la prima creata: quella nuova si toglie
+    let prima = Arc::new(Mutex::new(String::new()));
+    let q = prima.clone();
+    p.innesta(
+        "processo.esegui",
+        Arc::new(move |cmd: &[String], _: &crate::processo::Opzioni| {
+            let sua = !q.lock().unwrap().is_empty() && cmd.iter().any(|c| c.contains(q.lock().unwrap().as_str()));
+            let riuscito = match cmd[1].as_str() {
+                "/Delete" => !(sua && *r.lock().unwrap()),
+                "/Query" => sua,
+                _ => true,
+            };
+            Ok(crate::processo::Uscita { codice: Some(i32::from(!riuscito)), out: String::new(), err: "Accesso negato.".into() })
+        }) as crate::processo::EseguiFinto,
+    );
+    let id = profilo().id;
+    let job = pianifica(&id, "03:00", Cadenza::default()).unwrap();
+    *prima.lock().unwrap() = job.id.clone();
+    *rifiuta.lock().unwrap() = true;
+    assert!(togli_pianificazione(&id).is_err());
+    assert_eq!(profilo().job, job.id);
+    assert!(pianifica(&id, "05:00", Cadenza::default()).is_err());
+    assert_eq!(profilo().job, job.id);
+    let elenco: Vec<_> = crate::pianifica::carica().into_iter().map(|j| j.id).collect();
+    assert_eq!(elenco, std::slice::from_ref(&job.id), "quella nuova non resta");
+    *rifiuta.lock().unwrap() = false;
+    assert!(togli_pianificazione(&id).unwrap());
+    assert!(profilo().job.is_empty() && crate::pianifica::carica().is_empty());
+
+    // scollegare col sistema che rifiuta: il login va via, la pianificazione resta e lo si dice; chi
+    // ricollega lo stesso account non se ne ritrova due
+    let job = pianifica(&id, "03:00", Cadenza::default()).unwrap();
+    *prima.lock().unwrap() = job.id.clone();
+    *rifiuta.lock().unwrap() = true;
+    let p1 = profilo();
+    let e = scollega(&id).unwrap_err().to_string();
+    assert!(e.starts_with(&t("Pianifica")), "{e}");
+    assert!(carica().unwrap().profilo(&id).is_none());
+    assert_eq!(crate::pianifica::carica().len(), 1);
+    modifica(|a| {
+        a.profili.push(Profilo { job: String::new(), ..p1 });
+        Ok(())
+    })
+    .unwrap();
+    assert!(pianifica(&id, "20:00", Cadenza::default()).is_err());
+    assert_eq!(profilo().job, job.id, "risulta quella che gira davvero");
+    *rifiuta.lock().unwrap() = false;
+    let nuova = pianifica(&id, "20:00", Cadenza::default()).unwrap();
+    let elenco: Vec<_> = crate::pianifica::carica().into_iter().map(|j| j.id).collect();
+    assert_eq!(elenco, [nuova.id]);
+}
+
 #[test]
 fn impronta_per_la_riga_di_comando() {
     let (_p, _f) = prepara(Finto::default());

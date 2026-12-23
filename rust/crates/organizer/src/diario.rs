@@ -72,9 +72,27 @@ pub fn avvia() {
     }));
 }
 
+/// La copia che doveva prendere il posto di questa non e' partita: si continua lo stesso file.
+pub fn riprendi() {
+    let Ok(lucchetto) = File::options().create(true).truncate(false).write(true).open(file().with_extension("lucchetto")) else { return };
+    let mut d = DIARIO.lock().unwrap_or_else(PoisonError::into_inner);
+    if d.file.is_none()
+        && lucchetto.try_lock().is_ok()
+        && let Ok(f) = File::options().append(true).open(file())
+    {
+        (d.file, d._lucchetto) = (Some(f), Some(lucchetto));
+    }
+}
+
 /// La sessione finisce bene; il file resta libero per la prossima finestra.
 pub fn chiudi() {
     annota(FINE);
+    interrompi();
+}
+
+/// Il file resta libero per la prossima finestra, ma la sessione risulta interrotta: il suo diario si
+/// tiene (la scheda video persa interessa a chi segnala un problema).
+pub fn interrompi() {
     let mut d = DIARIO.lock().unwrap_or_else(PoisonError::into_inner);
     (d.file, d._lucchetto) = (None, None);
 }
@@ -168,6 +186,16 @@ mod prove {
         dimentica_interrotta();
         avvia();
         assert_eq!(interrotta(1000), None, "l'altra era finita bene");
+        chiudi();
+        riprendi();
+        annota("click: Annulla");
+        let scritto = fs::read_to_string(file()).unwrap();
+        assert!(scritto.contains(" end\n") && scritto.ends_with("click: Annulla\n"), "{scritto}");
+        annota("graphics: device lost");
+        interrompi();
+        avvia();
+        assert!(interrotta(1000).unwrap().ends_with("graphics: device lost"));
+        dimentica_interrotta();
         chiudi();
     }
 

@@ -80,3 +80,22 @@ fn test_cartella_dal_menu_di_esplora() {
         assert_eq!(cartella_da_argomenti(&os(&[&format!("{disco}\"")])), Some(PathBuf::from(format!("{disco}\\"))));
     }
 }
+
+/// La copia che prende il posto di un'altra non chiede di nuovo i permessi, e il suo segno non fa
+/// scambiare la finestra per la riga di comando.
+#[test]
+fn la_copia_nuova_non_richiede_i_permessi() {
+    let p = Prova::nuova();
+    let mut a = os(&["analisi", GIA_CHIESTO]);
+    togli_gia_chiesto(&mut a);
+    assert_eq!(a, os(&["analisi", GIA_CHIESTO]), "vale solo davanti");
+    assert!(da_chiedere(), "la prima volta si chiede");
+    assert!(!da_chiedere(), "una volta sola");
+    CHIESTO.store(false, Ordering::SeqCst);
+    for (cartella, aspettato) in [(None, None), (Some(p.d.as_path()), Some(p.d.clone()))] {
+        let mut a: Vec<OsString> = argomenti_admin(cartella).into_iter().map(OsString::from).collect();
+        togli_gia_chiesto(&mut a);
+        assert_eq!(analizza(a, false), Avvio::Finestra { cartella: aspettato });
+        assert!(!da_chiedere());
+    }
+}

@@ -3,6 +3,7 @@
 //! L'avvio (il `if __name__ == "__main__"` di organizer_file.pyw):
 //! - sul Mac il Finder puo' aggiungere `-psn_0_123`: non e' una riga di comando, si scarta;
 //! - `apri <cartella>` (dal menu delle cartelle di Esplora risorse): finestra gia' su quella cartella;
+//! - [`GIA_CHIESTO`] davanti: la copia che prende il posto di un'altra, coi permessi gia' decisi;
 //! - altri argomenti: riga di comando, senza finestra (su Windows agganciata alla console di chi
 //!   l'ha lanciata);
 //! - niente argomenti: la finestra.
@@ -10,10 +11,28 @@
 pub mod grafica;
 
 use std::ffi::{OsStr, OsString};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::atomic::{AtomicBool, Ordering};
 
-use organizer_core::{ambiente, lingua};
+use organizer_core::{admin, ambiente, lingua};
+
+/// Primo argomento della copia fatta partire dal programma stesso: i permessi di amministratore sono
+/// gia' stati chiesti (dati o negati), non si chiedono un'altra volta.
+pub const GIA_CHIESTO: &str = "--gia-chiesto";
+
+/// In questa copia i permessi di amministratore sono gia' stati chiesti.
+static CHIESTO: AtomicBool = AtomicBool::new(false);
+
+/// I permessi di amministratore si possono chiedere? Una volta sola per copia: `true` la prima.
+pub fn da_chiedere() -> bool {
+    !CHIESTO.swap(true, Ordering::SeqCst)
+}
+
+/// In questa copia sono gia' stati chiesti?
+pub fn chiesto() -> bool {
+    CHIESTO.load(Ordering::SeqCst)
+}
 
 /// Cosa fare all'avvio.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -92,11 +111,12 @@ pub fn principale() -> ExitCode {
         eprintln!("Master Organizer: la cartella accanto al programma non si scrive, uso quella dell'utente");
     }
     lingua::imposta(None);
-    let argomenti: Vec<OsString> = std::env::args_os().skip(1).collect();
+    let mut argomenti: Vec<OsString> = std::env::args_os().skip(1).collect();
     if let Some(codice) = passa_volume(&argomenti) {
         // il codice e' un numero intero di Windows: ExitCode ne terrebbe solo un byte
         std::process::exit(codice);
     }
+    togli_gia_chiesto(&mut argomenti);
     match analizza(argomenti, ambiente::mac()) {
         Avvio::RigaDiComando(argomenti) => {
             if ambiente::windows() {
@@ -111,7 +131,11 @@ pub fn principale() -> ExitCode {
             std::thread::spawn(|| {
                 let _ = organizer_core::sposta_programmi::ripara();
             });
+            porta_la_scelta();
             if crate::widget::gia_aperto(cartella.as_deref(), true) {
+                return ExitCode::SUCCESS;
+            }
+            if passa_ad_admin(cartella.as_deref()) {
                 return ExitCode::SUCCESS;
             }
             organizer_core::avvio_sistema::rinfresca();
@@ -119,6 +143,7 @@ pub fn principale() -> ExitCode {
             grafica::apri(cartella, false)
         }
         Avvio::Sistema => {
+            porta_la_scelta();
             if crate::widget::gia_aperto(None, false) {
                 return ExitCode::SUCCESS;
             }
@@ -128,6 +153,51 @@ pub fn principale() -> ExitCode {
         }
         Avvio::Widget(quale) => grafica::apri_widget(quale),
     }
+}
+
+fn togli_gia_chiesto(argomenti: &mut Vec<OsString>) {
+    if argomenti.first().is_some_and(|a| a == OsStr::new(GIA_CHIESTO)) {
+        argomenti.remove(0);
+        CHIESTO.store(true, Ordering::SeqCst);
+    }
+}
+
+/// Gli argomenti per la copia coi permessi di amministratore: la finestra, su quella cartella se c'e'.
+pub fn argomenti_admin(cartella: Option<&Path>) -> Vec<String> {
+    let mut a = vec![GIA_CHIESTO.to_string()];
+    if let Some(c) = cartella.and_then(Path::to_str) {
+        a.extend(["apri".to_string(), c.to_string()]);
+    }
+    a
+}
+
+/// La voce «esegui come amministratore» di una versione di prima ferma i lavori pianificati: si
+/// sistema subito, anche se poi si apre la finestra di una copia gia' accesa.
+fn porta_la_scelta() {
+    // le prove vere (dati da un'altra parte) non toccano il registro
+    if ambiente::windows()
+        && ambiente::variabile_piena("ORGANIZER_DATI").is_none()
+        && let Ok(exe) = std::env::current_exe()
+    {
+        admin::porta_la_scelta(&exe);
+    }
+}
+
+/// «Sempre come amministratore»: la finestra la apre una copia con quei permessi (Windows chiede la
+/// conferma). `true` = questa non serve piu'. Negato il permesso, si apre senza.
+/// Solo aprendo la finestra: lavori pianificati, riga di comando e avvio col computer restano coi
+/// permessi normali.
+fn passa_ad_admin(cartella: Option<&Path>) -> bool {
+    let Ok(exe) = std::env::current_exe() else { return false };
+    if admin::e_admin() || !admin::voluto(&exe) || !da_chiedere() {
+        return false;
+    }
+    crate::widget::lascia_il_posto();
+    if admin::avvia_come_admin(&exe, &argomenti_admin(cartella)).is_ok() {
+        return true;
+    }
+    // il posto torna a questa, a meno che intanto l'abbia preso un'altra copia: allora viene avanti lei
+    crate::widget::gia_aperto(cartella, true)
 }
 
 /// La copia lanciata come amministratore da «Recupera file»: apre un disco in sola lettura, lo passa

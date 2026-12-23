@@ -145,7 +145,7 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
 /// La sezione scritta in Rust con questo nome di salvataggio, se c'e' gia'.
 fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
     Some(match sezione {
-        "Home" => Box::new(home::Home),
+        "Home" => Box::new(home::Home::default()),
         "Analisi" => Box::new(analisi::Analisi::default()),
         "Confronto" => Box::new(confronto::Confronto::default()),
         "Spazio" => Box::new(spazio::Spazio::default()),
