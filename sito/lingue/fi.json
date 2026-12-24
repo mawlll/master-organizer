@@ -96,6 +96,10 @@
     "Sähköpostisi kopioituna kansioihin liitteineen (IMAP, Gmail, Outlook) sekä Spotifyn, YouTuben, Traktin ja muiden palvelujen soittolistat, suosikit ja katsotut tiedostoina, jotka pysyvät sinun."
    ],
    [
+    "Videopelit",
+    "Steamin, Epicin, GOGin ja eräiden muiden kauppojen pelit yhdessä luettelossa, mukana niiden viemä levytila ja huijauksenesto, jos se tunnistetaan. Juuri nyt lunastettavat ilmaiset pelit ja FSR DLSS:n tilalla OptiScalerin avulla. Windowsissa myös suorituskyvyn kannalta tärkeät asetukset ja se, mikä saa pelin nykimään."
+   ],
+   [
     "Tunnisteet",
     "mp3-, m4a-, flac-, ogg- ja opus-tiedostojen tunnisteet ja kansikuvat sekä PDF- ja EPUB-metatiedot joukkona: samat arvot, tiedostonimestä tai numeroinnilla. Kumoa lokista."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
  },
  "novita": {
+  "0.28.0": [
+   "Uusi ryhmä Videopelit. Asennetut pelit: Steamin, Epicin, GOGin, Xboxin, Ubisoft Connectin, Battle.netin, EA:n, Riotin, Rockstarin ja Heroicin pelit yhdessä luettelossa, mukana levytila, viimeisin pelikerta, tunnit ja huijauksenesto. Huijauksenesto tunnistetaan pelin tiedostoista, peliluetteloista ja painikkeen ”Tarkista verkosta” käytön jälkeen siitä, mitä Steam ilmoittaa: vaikka yhtään ei löytyisi, sellainen voi silti olla. Linuxissa luetaan Steam ja Heroic, Macissa myös Epic.",
+   "Asennetut pelit: käynnistys, asennuksen poisto ja Steam-peleissä tiedostojen tarkistus tehdään kaupan kautta. Pelit, joilla ei ole kauppaa, lisäät itse; tunnit, joita kauppa ei kerro, voit kirjoittaa tai antaa ohjelman laskea. ”Tarkista verkosta” kysyy Kyllä-vastauksesi jälkeen Steamilta, mitä pelejä pelataan verkossa ja minkä huijaukseneston ne ilmoittavat. Windowsissa pelin kansion voi pakata.",
+   "Ilmaiset pelit: pelit, jotka voi juuri nyt lunastaa maksutta Epicissä, Steamissa, GOGissa, IndieGalassa, itch.iossa ja muualla, sekä niiden aiempi hinta ja tarjouksen päättymisaika, jos sivusto kertoo ne, ja sivu, jolta saat ne omalla tililläsi. Ohjelma ei lunasta mitään: se avaa sivun.",
+   "Suorituskyky peleissä (Windows): näytön virkistystaajuus 15 sekunnin kokeilulla ja ne asetukset, joilla on merkitystä (pelitila, Game Barin tallennus, virrankäyttösuunnitelma ja Windows 11:ssä ikkunapelit), muutettavissa ja palautettavissa ennalleen. Muisti, näytönohjaimen ajuri ja suojaukset vain luetaan. Linuxissa ja Macissa osio antaa vain muutaman vinkin.",
+   "DLSS ja FSR: näyttää, mitkä pelit osaavat jo käyttää DLSS:ää, FSR:ää tai XeSS:ää, ja asettaa pyynnöstäsi OptiScalerin pelin viereen, jotta peli käyttäisi AMD:n FSR:ää. Se lisää vain uusia vapaan ohjelmiston tiedostoja, ja ”Poista OptiScaler” poistaa ne. Ei koskaan siellä, missä se tunnistaa huijaukseneston. Muissa verkkopeleissä se varoittaa mutta ei kieltäydy: käytä sitä vain yksin pelaamiseen. Windowsissa ja Linuxissa Protonin kanssa, ei Macissa.",
+   "Pelien nykiminen (vain Windows): tallentaa pelatessasi ja kertoo jokaisen nykäyksen todennäköisimmän syyn, esimerkiksi ajurin, levyn, toisen ohjelman tai näytönohjaimen. Se käyttää Stuttometeria, toisen tekijän ilmaista ja avointa ohjelmaa, joka ladataan vain pyynnöstäsi; järjestelmänvalvojan oikeudet tarvitaan.",
+   "Asennetut pelit sekä DLSS ja FSR: huijauksenestot tunnistetaan myös sillä nimellä, joka pelillä on muissa kaupoissa (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 nimeä tarkistettu, osa niistä johdettu pelin otsikosta kaupassa.",
+   "Napsautukset ja makrot: ennen ensimmäistä käynnistystä se pyytää lukemaan, vain kerran, verkkopelejä koskevan varoituksen. Ennen kuin hyväksyt sen, F6 ja F7 eivät käynnistä mitään.",
+   "Korjattu (Tarkkaile): tiedostoa, joka oli kansiossa jo silloin, kun kytkit tarkkailun päälle, ei enää pidetä uutena, jos muutat sitä tai nimeät sen uudelleen. Sama koskee tiedostoa, jonka kumoaminen on palauttanut paikalleen.",
+   "Korjattu (Tarkkaile, Linux ja Mac): jos tarkkaillun kansion levy irtoaa ja palaa sitten takaisin, sen tiedostot eivät enää näytä kaikki uusilta. Jos levy, jolle lajitellaan, on irti, tiedostot odottavat paikallaan eivätkä päädy sen tilalle jääneeseen tyhjään kansioon.",
+   "Rajoitukset, jotka on hyvä tietää: ”DLSS ja FSR” on kokeiltu Windows 11:ssä Radeon RX 6600 -näytönohjaimella ja testiohjelmalla, joka pyytää DLSS:ää samalla tavalla kuin peli (DirectX 12 ja 11), ei kaupallisen pelin sisällä. Pakkaus on kokeiltu oikean pelin kopiolla. Todellisessa tilanteessa on vielä kokeilematta: tallennus Stuttometerilla; näytön virkistystaajuuden vaihto ja osion ”Suorituskyky peleissä” kytkimet (testattu valenäytöllä ja Windowsin valerekisterillä); käynnistys, tarkistus ja asennuksen poisto kaupan kautta; tuntien laskenta; koko ryhmä Linuxissa ja Macissa oikeilla peleillä."
+  ],
   "0.27.1": [
    "Korjattu (Windows): kun ”Käynnistä järjestelmänvalvojana” oli käytössä, ajoitetut tehtävät eivät enää käynnistyneet. Nyt lupaa pyydetään vain, kun avaat ikkunan, ja tehtävät toimivat tavallisilla oikeuksilla. Valintasi säilyy: asia korjautuu itsestään ensimmäisellä avauskerralla.",
    "Korjattu: jos näytönohjain keskeytyy (ajuri päivittyy tai jumiutuu), ohjelma ei enää sulkeudu kesken työn. Se antaa työn valmistua ja avaa ikkunan itse uudelleen.",
@@ -450,8 +467,8 @@
    "Seuranta: useita kansioita kerralla; odottavat tiedostot pysyvät luettelossa myös pysäytyksen ja uudelleenkäynnistyksen jälkeen; tyhjiä tiedostoja (vielä alkamattomia latauksia) ei lasketa.",
    "Uusi osio Tietoja: verkkosivusto, lähdekoodi, kolmansien osapuolten ohjelmien lisenssit ja lahjoitukset.",
    "Laitteistomonitori: Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa.",
-   "Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; <strong>Lisää tämän tietokoneen ohjelmat</strong> lisää tietokoneelle asennetut.",
-   "Tietokoneen vaihto: <strong>Aloita haku</strong> näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.",
+   "Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; ”Lisää tämän tietokoneen ohjelmat” lisää tietokoneelle asennetut.",
+   "Tietokoneen vaihto: ”Aloita haku” näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.",
    "Levyjen kunto: Lämpötila, käyttötunnit ja virheet luetaan myös ilman järjestelmänvalvojan oikeuksia, kun levy antaa ne.",
    "Uusi osio Siirrä ohjelmia (Windows): siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä.",
    "Päivitykset wingetillä ja Homebrew'lla ilman mustaa ikkunaa: palkki joka ohjelmalla ja Pysäytä-painike.",
@@ -633,6 +650,10 @@
       "Verkko-osio, nopeustesti, kun käynnistät sen: vaihtaa testidataa palvelun speed.cloudflare.com (Cloudflare, Inc.) kanssa, joka saa IP-osoitteesi; valinnalla ”Testaa nopeus” tiedot vaihdetaan Ooklan (Ookla, LLC) Speedtest-palvelimien kanssa, ja Ookla saa IP-osoitteesi ja testin tiedot;",
       "Haettavat PDF:t -osio, kun käytät kieltä ensimmäistä kertaa: kielitiedosto ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi. Asiakirjat luetaan tietokoneellasi eikä niitä lähetetä minnekään;",
       "Musiikkikirjasto-osio, jos jätät valinnan ”hae vuosi ja kansikuva verkosta” päälle: artisti ja albumi päätyvät IP-osoitteesi kanssa MusicBrainziin ja Cover Art Archiveen (Internet Archive);",
+      "Ilmaiset pelit -osio, kun painat <strong>Hae ilmaiset pelit</strong>, tai kun avaat osion, jos olet valinnut ruudun <strong>Hae automaattisesti, kun avaan tämän sivun</strong>: ohjelma lukee tarjousluettelon Epic Gamesilta, Steamista (Valve), IndieGalasta ja GamerPowerista. Ne saavat IP-osoitteesi ja ohjelman version; Epic Games ja Steam myös tietokoneeseen asetetun maan, koska tarjoukset vaihtelevat maittain. Tiliä ei tarvita, eikä peleistäsi lähetetä mitään. Pelin lunastussivu avautuu selaimessasi vain, jos pyydät;",
+      "Asennetut pelit -osio, vain kun painat <strong>Tarkista verkosta</strong> ja vastaat ”Kyllä”: ohjelma kysyy Steamilta (Valve), mitä peleistäsi pelataan verkossa ja minkä huijaukseneston ne ilmoittavat, ja lataa GitHubista (GitHub, Inc.) ajantasaisen huijauksenestoluettelon (AreWeAntiCheatYet-projekti). Steam saa IP-osoitteesi, ohjelman version ja Steam-peleistä niiden numeron kaupassa, muista nimen (käsin lisätyistä sellaisena kuin sen kirjoitit), mutta ei tiliäsi; GitHub saa IP-osoitteesi ja ohjelman version. Vastaukset pysyvät tietokoneellasi. Kaikki muu osiossa luetaan tietokoneelta (kauppojen sinne kirjoittamat tiedot, pelien kansiot) ilman verkkopyyntöjä;",
+      "DLSS ja FSR -osio, vain kun painat <strong>Asenna OptiScaler</strong> ja vastaat ”Kyllä”, ja vain ensimmäisellä kerralla, kun niitä tarvitaan: OptiScaler, AMD:n FSR-kirjasto (FidelityFX) ja sitä tarvitsevissa Unity-peleissä UnityUpscalerBridge ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi ja ohjelman version. Jokaisen tiedoston tarkistussumma tarkistetaan, eikä peleistäsi lähetetä mitään. OptiScaler toimii sen jälkeen pelin sisällä: Master Organizer kytkee pois sen uusien versioiden haun, jonka se muuten tekisi itse;",
+      "Pelien nykiminen -osio (vain Windowsissa), vain kun painat <strong>Asenna</strong> ja vastaat ”Kyllä”: Stuttometer ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi ja ohjelman version, ja sen SHA-256-tarkistussumma tarkistetaan. Master Organizer lukee tallenteen tiedostosta, jonka Stuttometer kirjoittaa tietokoneelle, eikä lähetä sitä kenellekään;",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Ikkuna ja työskentelytapa",
     [
-     "Vasemmalla on valikko, joka on jaettu ryhmiin: Yleiskatsaus, Tiedostotyökalut, Tarkistus, Automaattinen, Media ja Järjestelmä. Oikealla on valittu osio otsikkoineen ja ohjerivi. Alhaalla on tilapalkki, jossa näkyvät edistyminen, <strong>Pysäytä</strong>-painike, viestit, <strong>Vaalea teema</strong>- tai <strong>Tumma teema</strong> -painike ja <strong>Tietoja ja lisenssi</strong>.",
+     "Vasemmalla on valikko, joka on jaettu ryhmiin: Yleiskatsaus, Tiedostotyökalut, Tarkistus, Automaattinen, Media, Vienti, Videopelit, Tietokone ja Järjestelmä. Oikealla on valittu osio otsikkoineen ja ohjerivi. Alhaalla on tilapalkki, jossa näkyvät edistyminen, <strong>Pysäytä</strong>-painike, viestit, <strong>Vaalea teema</strong>- tai <strong>Tumma teema</strong> -painike ja <strong>Tietoja ja lisenssi</strong>.",
      "Kun ohjelma avautuu, aloitat <strong>Etusivu</strong>-näkymästä: jokaisella osiolla on oma ruutu ja kaksi riviä siitä, mihin osio on tarkoitettu. Ruudun napsauttaminen avaa osion.",
      "Siirtyäksesi suoraan osioon paina <kbd>Ctrl</kbd>+<kbd>K</kbd> (Macissa <kbd>Cmd</kbd>+<kbd>K</kbd>) ja kirjoita osa sen nimestä tai siitä, mitä haluat tehdä. <kbd>Enter</kbd> avaa ensimmäisen löytyneen osion, <kbd>Esc</kbd> sulkee haun.",
      "Lähes jokainen osio käsittelee kansiota. Voit valita sen kolmella tavalla:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Asennetut pelit",
+    [
+     "Yksi luettelo, jossa ovat Steamin, Epicin, GOGin, Ubisoftin, Battle.netin, EA:n, Riotin, Rockstarin, Xboxin ja Heroicin pelit. Se lukee, mitä kaupat kirjoittavat tietokoneelle: ei verkkoa, ei tiliä, ei muutoksia. Steam ja Heroic myös Macissa ja Linuxissa, Epic myös Macissa, muut vain Windowsissa. <strong>Hae pelit</strong> lukee luettelon uudelleen.",
+     "Pelin, jolla ei ole kauppaa, lisäät painikkeella <strong>Lisää peli...</strong>: valitse ohjelma, joka käynnistää sen, tarkista nimi ja kansio ja vahvista. <strong>Hae kansiosta...</strong> löytää niitä monta ja lisää ne, kun olet vastannut kyllä. <strong>Poista luettelosta</strong> poistaa rivin: tiedostot jäävät.",
+     "Jokaisella rivillä näkyvät kauppa, levytila, viimeisin pelikerta, peliaika, huijauksenesto, verkkopeli, tila ja kansio. Levytila, jota kauppa ei kerro, lasketaan kansiosta. Pelit, joissa on tunnistettu huijauksenesto, näkyvät oranssina.",
+     "Jos kauppa ei kerro tunteja, kirjoitat ne itse painikkeella <strong>Kirjoita tunnit...</strong>. Painikkeella <strong>Laske pelitunnit tästä lähtien</strong> ohjelma laskee ne kysyttyään ensin sinulta, alkaen kirjoittamistasi tunneista: joka minuutti se katsoo, mitkä ohjelmat ovat auki. Se lukee vain, missä peli sijaitsee, eikä mitään lähde tietokoneelta. Se laskee vain, kun Master Organizer on auki, myös kuvakkeena kellon vieressä.",
+     "<strong>Tarkista verkosta</strong> varmistaa ensin sinulta ja kysyy sitten Steamilta, mitä pelejä pelataan verkossa, ketä vastaan ja minkä huijaukseneston niiden kauppasivu ilmoittaa, ja lataa GitHubista päivän huijauksenestoluettelon (AreWeAntiCheatYet). Ne saavat IP-osoitteesi ja nimen ”Organizer” versioineen; Steam myös omien peliensä numerot ja muiden nimet, käsin lisätyt sellaisina kuin ne kirjoitit, ei tiliäsi. Muualta hankitussa pelissä ratkaisee Steamin samanniminen peli: se voi olla eri painos.",
+     "Huijauksenestot tunnistetaan pelikansion tiedostoista, siitä, mitä Steamin kauppasivu ilmoittaa (painikkeen ”Tarkista verkosta” jälkeen), ja peliluetteloista: ohjelman sisäisistä (AreWeAntiCheatYet, GamingOnLinux ja nimet, joita muut kaupat antavat samoille peleille) ja ladatusta. Vaikka se ei löytäisi yhtään, sellainen voi silti olla: sarakkeessa lukee ”ei tunnistettu”, ei koskaan, että pelissä ei ole sellaista.",
+     "<strong>Käynnistä</strong>, <strong>Tarkista tiedostot</strong> ja <strong>Poista asennus kaupasta</strong> toimivat kaupan kautta: ohjelma pyytää kauppaa tekemään työn. Asennuksen poiston vahvistat siellä tai joissakin kaupoissa Windowsin asetuksissa. Tarkistus on vain Steamissa; käynnistys puuttuu Riotilta, EA:lta ja Rockstarilta. GOG-pelissä avautuu pelin sivu Galaxyssa, ja sieltä käynnistät tai poistat pelin; Heroicissa asennuksen poistoa ei ole. Pelitallennukset, jotka eivät ole pilvessä, voivat kadota: kopioi ne ensin.",
+     "Vain Windowsissa: <strong>Pakkaa kansio</strong> käyttää Windowsin pakkausta. Ensin se kertoo, kuinka paljon tilaa suunnilleen vapautuu, ja kysyy. Ohjelmiin, kirjastoihin ja huijaukseneston tiedostoihin ei kosketa. Jokainen tiedosto luetaan uudelleen: jos se ei ole täsmälleen sama kuin ennen, se palautetaan pakkaamattomaksi ja työ pysähtyy; jos toinen ohjelma pitää sitä auki eikä sitä voi lukea uudelleen, siitä ilmoitetaan. Kopioita se ei tee: tiedoston, joka ei palaudu ennalleen, saat takaisin kaupasta tai omasta kopiostasi. Tarvitaan NTFS-levy; DirectStoragea käyttävät pelit hylätään. <strong>Poista pakkaus</strong> palauttaa tiedostot ennalleen. Verkkopeleille sitä ei suositella. Kokeiltu oikean pelin kopiolla: jokainen tiedosto pysyi täsmälleen samana.",
+     "Ylhäällä pysyy verkkopelejä koskeva rivi ja <strong>Lue varoitus</strong>: automaattiset napsautukset, makrot ja korvatut tiedostot voivat johtaa pelistä poistamiseen tai porttikieltoon. Koko tekstin hyväksyt kerran, ennen pakkaamista. Kun valittuna on peli, jossa on huijauksenesto, painikkeiden alla lukee, minkä riskin otat."
+    ]
+   ],
+   [
+    "Ilmaiset pelit",
+    [
+     "Näyttää pelit, jotka voi juuri nyt lunastaa maksutta, kauppa kaupalta, sekä sivun, jolla se tehdään. Ohjelma ei lunasta mitään: se avaa sivun, ja loput teet itse omalla tililläsi.",
+     "Tarjoukset tulevat neljästä julkisesta lähteestä ilman tiliä: Epic Gamesin viikkotarjous, Steamin 100 %:n alennukset, IndieGalan sivu ja GamerPowerin luettelo, joka kattaa myös GOGin, itch.ion, konsolit ja puhelimet. Paina <strong>Hae ilmaiset pelit</strong>. Kun <strong>Hae automaattisesti, kun avaan tämän sivun</strong> on valittuna, haku käynnistyy itsestään sivun avautuessa, jos luetteloa ei vielä ole, jos se on yli tunnin vanha tai jos jokin tarjous on sillä välin alkanut tai päättynyt; ilman valintaa ohjelma käy verkossa vain, kun painat.",
+     "Jokaisella rivillä näkyvät peli, missä se lunastetaan, tyyppi (peli, lisäosa, kokeiluversio, muu), mitä se maksoi, mihin asti tarjous on voimassa ja sivu. Pian päättyvät tarjoukset ovat ensin; lopussa harmaalla ovat ne, jotka eivät ole vielä alkaneet. Päättyneitä ei näytetä, ja kahden lähteen ilmoittama tarjous näkyy kerran. <strong>Näytä</strong> valitsee vaihtoehdoista ”Kokonaiset pelit”, ”Lisäosat peliin”, ”Kokeilu- ja betaversiot” ja ”Kaikki”; <strong>Nimi tai kauppa</strong> suodattaa.",
+     "Painikkeet:",
+     [
+      "<strong>Siirry lunastamaan</strong> avaa valitun tarjouksen sivun selaimessa, jos tarjous on jo alkanut: siellä kirjaudut omalla tililläsi ja lunastat sen;",
+      "<strong>Kopioi osoite</strong> kopioi kyseisen sivun osoitteen;",
+      "<strong>Näin lunastat sen</strong> selittää vaiheet; kun GamerPower antaa ohjeet, se lisää ne mukaan englanniksi;",
+      "<strong>Amazon Primen pelit</strong> avaa Amazonin sivun: ne pelit vaativat tilauksen ja näkyvät vain Amazonin sivustolla."
+     ],
+     "Mitä kukin sivusto saa: IP-osoitteesi ja nimen ”Organizer” sekä ohjelman version. Epic Games ja Steam saavat myös tietokoneeseen asetetun maan, koska tarjoukset vaihtelevat maittain. Kukaan ei saa tiliäsi eikä peliluetteloasi. Kun avaat sivun, sivuston kanssa on yhteydessä selaimesi. Jos tarjouksen ilmoittaa vain GamerPower, sivu on GamerPowerin sivustolla.",
+     "Jos jokin sivusto ei vastaa, rivi kertoo, mikä, ja sen tarjoukset puuttuvat. Jos sivu pyytää korttia, toisen tilin salasanaa tai tuntemattoman ohjelman lataamista, jätä se sikseen."
+    ]
+   ],
+   [
+    "Suorituskyky peleissä",
+    [
+     "Näyttää ne harvat asiat, jotka voivat hidastaa peliä, ja muuttaa niitä, kun se on mahdollista. Kukaan ei voi luvata, paljonko hyödyt. Tietokoneen suojauksia ei kytketä pois eikä pelien tiedostoihin kosketa. <strong>Lue uudelleen</strong> päivittää näkemäsi tiedot.",
+     "Windowsissa näet jokaisesta näytöstä tarkkuuden, virkistystaajuuden (Hz) ja sen, voiko taajuutta nostaa. Valitse valikosta toinen taajuus: se on 15 sekunnin kokeilu. Painikkeella <strong>Säilytä tämä taajuus</strong> se jää voimaan. Painikkeella <strong>Palaa entiseen</strong> näyttö palaa heti entiselleen; jos et vastaa tai jos suljet ohjelman, se palaa itsestään.",
+     "Alla on neljä Windowsin asetusta:",
+     [
+      "<strong>Windowsin pelitila</strong>: Windows antaa pelille etusijan ja lykkää päivityksiä. Kannattaa pitää päällä;",
+      "<strong>Game Barin tallennus</strong>: jos et koskaan tallenna videota Game Barilla, voit kytkeä sen pois. Kun se on pois päältä, sen leikkeet ja kaappaukset eivät enää toimi;",
+      "<strong>Ikkunapelien optimoinnit</strong>: DirectX 10 ja 11 -peleille ikkunassa tai reunattomassa tilassa. Se on vain Windows 11:ssä ja tulee voimaan pelin seuraavasta käynnistyksestä;",
+      "<strong>Virrankäyttösuunnitelma</strong>: kun käytössä on ”Virransäästö”, suoritin toimii hitaasti myös peleissä, ja näkyviin tulee <strong>Ota käyttöön Tasapainotettu</strong>. Vain suunnitelma tarkistetaan: virrankäyttötila ja ”Virransäästö”-kytkin, jotka ovat Windowsin asetuksissa, voivat silti hidastaa."
+     ],
+     "Kolmea ensimmäistä muutetaan painikkeilla <strong>Käynnistä</strong> ja <strong>Sammuta</strong>. Ennen kuin ohjelma muuttaa jotakin näistä neljästä, se merkitsee aiemman arvon tiedostoon <span class=\"file\">giochi_impostazioni.json</span> omiin tietoihinsa. Niin kauan kuin arvo on ohjelman asettama, näkyvissä on <strong>Palauta ennalleen</strong>, joka palauttaa aiemman arvon. Jos olet sillä välin muuttanut sitä Windowsista, ohjelma ei koske siihen.",
+     "Loput vain luetaan, selityksen kera:",
+     [
+      "<strong>Muisti</strong>: millä nopeudella se toimii ja ilmoittavatko moduulit suuremman nopeuden. Sen voi muuttaa vain BIOSista;",
+      "<strong>Näytönohjaimen ajuri</strong>: päivämäärä ja huomautus, jos se on yli yhdeksän kuukautta vanha;",
+      "<strong>Laitteistokiihdytetty GPU-ajoitus</strong>: päällä, pois päältä tai ei käytettävissä;",
+      "<strong>Tietokoneen suojaukset</strong>: Secure Boot, TPM 2.0 ja muistin eheys. Jotkin verkkopelit eivät käynnisty, jos jokin niistä on pois päältä."
+     ],
+     "Mikään tässä osiossa ei pyydä järjestelmänvalvojan oikeuksia. Virkistystaajuuden vaihto ja Windowsin kytkimet on testattu valenäytöllä ja valerekisterillä, ei vielä oikeassa Windowsissa.",
+     "Macissa ja Linuxissa ei ole mitään muutettavaa. Mac näyttää yhden rivin omasta pelitilastaan, joka Applen suorittimilla ja macOS 14:ssä tai uudemmassa kytkeytyy itsestään päälle, kun peli siirtyy koko näytön tilaan. Linux kertoo, onko GameMode asennettu ja miten suorittimen nopeus on säädetty; <strong>Kopioi rivi</strong> kopioi rivin <code>gamemoderun %command%</code>, joka lisätään pelin käynnistysasetuksiin Steamissa. GameMode lataa peliin pienen kirjaston: jos verkkopelissä on huijauksenesto, lue ensin sen säännöt."
+    ]
+   ],
+   [
+    "DLSS ja FSR",
+    [
+     "DLSS, FSR ja XeSS saavat pelin piirtämään pienemmän kuvan ja suurentavat sen: yleensä enemmän kuvia sekunnissa ja hieman epäterävämpi kuva. Oikea DLSS on suljettu ja toimii vain NVIDIA RTX -korteilla: sitä ei voi lisätä täältä. OptiScaler on muiden tekijöiden vapaa ohjelmisto (GPL-3.0): peleissä, joissa on DLSS, FSR 2 tai XeSS, se saa ne käyttämään AMD:n FSR:ää, joka toimii kaikilla korteilla.",
+     "<strong>Hae pelit</strong> käy läpi asennetut pelit. Luettelo kertoo, mitä kukin peli <strong>tukee jo</strong> tiedostojensa perusteella (”ei näy” ei tarkoita, ettei sitä ole), onko <strong>OptiScaler</strong> asennettavissa vai jo asennettu, sekä mikä <strong>huijauksenesto</strong> on tunnistettu.",
+     "<strong>Asenna OptiScaler</strong> pyytää vahvistuksen. Ensimmäisellä kerralla se lataa tiedostot GitHubista, joka saa IP-osoitteesi, ja tarkistaa niiden tarkistussumman: jos se ei täsmää, mitään ei asenneta. OptiScalerin arkistosta se ottaa vain vapaat tiedostot. Pelin ohjelman viereen se lisää vain uusia tiedostoja:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (tämä on OptiScaler) ja <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> ja <span class=\"file\">fakenvapi.ini</span>, jos NVIDIA-ajuri puuttuu;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, AMD:n FSR, jos pelillä ei ole siellä omaansa;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, luettelo siitä, mitä se asensi;",
+      "Unity-peleissä (2019 tai uudempi), joissa ei ole mitään, myös UnityUpscalerBridge kansioon <span class=\"file\">plugins</span>: projekti on nuori, ja monissa peleissä se parantaa kuvaa mutta ei nopeutta."
+     ],
+     "Kytke sitten pelissä DLSS, FSR tai XeSS päälle grafiikka-asetuksista. Insert-näppäin avaa OptiScalerin valikon: jos se ei avaudu, peli ei ole ladannut sitä. Linuxissa tarvitaan lisäksi rivi Steamin käynnistysasetuksiin: <strong>Kopioi rivi Steamia varten</strong> kopioi sen.",
+     "Ohjelma ei asenna sitä, kun:",
+     [
+      "se tunnistaa huijaukseneston: vaarana olisi porttikielto;",
+      "se ei löydä pelin ohjelmaa, tai löydetty ohjelma on <span class=\"file\">Engine</span>-kansion vieressä ja on yleensä pelkkä käynnistin: osoitat oikean itse painikkeella <strong>Valitse ohjelma...</strong>;",
+      "peli ei ole 64-bittinen;",
+      "siellä on jo toisen ohjelman <span class=\"file\">dxgi.dll</span> tai muu tiedosto, jonka nimi on jokin näistä, tai muiden asentama OptiScaler;",
+      "käytät Macia: se toimii vain Windowsissa tai Linuxissa Protonin kanssa."
+     ],
+     "<strong>Poista OptiScaler</strong> poistaa vain Master Organizerin asentamat tiedostot, myös sen valikosta muutetut asetukset. Sulje peli ensin. Muu sillä välin muutettu tiedosto jää paikalleen, ja ohjelma kertoo, mikä.",
+     "Se on tarkoitettu vain yksin pelaamiseen: verkkopeli voi poistaa sinut pelistä tai antaa porttikiellon, vaikka huijauksenestoa ei olisi tunnistettu. Huijauksenestot tunnistetaan pelikansion tiedostoista, peliluetteloista ja osion ”Asennetut pelit” painikkeen ”Tarkista verkosta” käytön jälkeen siitä, mitä Steamin kauppasivu ilmoittaa. Vaikka se ei löytäisi yhtään, sellainen voi silti olla: ohjelma ei koskaan sano, ettei pelissä ole sellaista. Jos sellainen ilmestyy myöhemmin sinne, minne asensit sen, rivin tilaksi tulee ”poistettava”.",
+     "Testattu Windows 11:ssä Radeon RX 6600 -näytönohjaimella ja testiohjelmalla, joka pyytää DLSS:ää samalla tavalla kuin peli, DirectX 12:ssa ja 11:ssä. Ei testattu kaupallisen pelin sisällä. Uusilla AMD-ajureilla DirectX 12:ssa ajuri tarjoaa oman FSR 4:nsä 3.1:n sijasta: se kuuluu ajuriin, ei Master Organizeriin."
+    ]
+   ],
+   [
+    "Pelien nykiminen",
+    [
+     "Kun peli jähmettyy hetkeksi, tämä osio tallentaa pelatessasi ja kertoo sitten todennäköisimmän syyn, kun se löytää sellaisen: ajuri, levy, toinen ohjelma, näytönohjain. Työn tekee Stuttometer, toisen tekijän ilmainen ja avoin ohjelma (GPL-3.0), joka kuuntelee Windowsin tapahtumia koskematta peliin. Se toimii vain 64-bittisessä Windowsissa (Intel/AMD), ei Macissa eikä Linuxissa.",
+     "Stuttometer ei sisälly ohjelmaan. <strong>Asenna</strong> pyytää vahvistuksen, lataa sen GitHubista, joka saa IP-osoitteesi, tarkistaa sen SHA-256-tarkistussumman ja tallentaa sen ohjelman tietoihin, kansioon <span class=\"file\">Stuttometer</span>. Sillä ei ole digitaalista allekirjoitusta: siksi Master Organizer tarkistaa tarkistussumman uudelleen ennen jokaista käynnistystä eikä käynnistä sitä, jos se on muuttunut tai jos sen kansiossa on jotain muuta. Yksi rajoitus jää: siihen kansioon voi kirjoittaa mikä tahansa ohjelmistasi, ja Windows voisi ladata kirjaston, joka on pantu sinne tarkistuksen jälkeen. <strong>Poista</strong> poistaa sen.",
+     "Tallentamiseen tarvitaan järjestelmänvalvojan oikeudet: Windowsin tapahtumia voi lukea vain niin. Jos ne puuttuvat, näkyviin tulee <strong>Käynnistä järjestelmänvalvojana</strong>: ohjelma sulkeutuu ja käynnistyy uudelleen näillä oikeuksilla, ja Windows pyytää vahvistuksen. Siitä lähtien se avautuu aina niin, kunnes painat kohdassa <strong>Etusivu</strong> painiketta <strong>Palaa ilman järjestelmänvalvojan oikeuksia</strong>. Stuttometer toimii järjestelmänvalvojana vain tallennuksen ajan.",
+     "Kirjoita kenttään <strong>Peli</strong> pelin ohjelman nimi tai valitse se luettelosta <strong>Avoimet ohjelmat</strong>. Tyhjä tarkoittaa kaikkia; jos peli ei ole vielä auki, se odottaa sitä. Paina <strong>Tallenna, kun pelaan</strong>, pelaa, palaa sitten ja paina <strong>Pysäytä tallennus</strong>. Jos et ole vielä tehnyt sitä, hyväksyt ensin verkkopelejä koskevan varoituksen. Tallennus jatkuu, vaikka ikkuna olisi piilotettu, ja pysähtyy, kun suljet ohjelman. 2000 nykäyksen jälkeen se pysähtyy itsestään ja ilmoittaa siitä.",
+     "Luettelossa on yksi rivi nykäystä kohti:",
+     [
+      "<strong>aika</strong> ja <strong>peli</strong>;",
+      "<strong>mikä</strong>: jähmettynyt kuva, epätasaiset kuvat, työpöydän viive tai äänen katkos. Latausruudut merkitään erikseen, eikä niitä lasketa nykäyksiksi;",
+      "<strong>kesto</strong>, <strong>todennäköisin syy</strong> ja <strong>varmuus</strong>;",
+      "<strong>aiheuttaja</strong>: asiaan liittyvä ajuri tai ohjelma, kun se on tiedossa."
+     ],
+     "Luettelon yläpuolella ovat kolme yleisintä syytä, niiden esiintymiskerrat ja neuvo. Kun valitset rivin, näet Stuttometerin kirjoittamat tiedot englanniksi. Yksittäinen nykäys kertoo vähän: katso syytä, joka toistuu useimmin. Jos Windows ei anna kaikkia tapahtumia, osio varoittaa, että jotkin syyt eivät tule näkyviin.",
+     "Vain viimeisin tallenne säilytetään: se on tiedostossa <span class=\"file\">scatti.jsonl</span> ohjelman tiedoissa, ja osio lukee sen uudelleen, kun avaat osion.",
+     "Nykäysten mittaaminen ei muuta pelin tiedostoja, mutta kukaan ei voi taata, miten huijauksenesto reagoi: lue verkkopeleissä ensin pelin säännöt. Master Organizerin kehittäjät eivät ole vielä kokeilleet oikeaa tallennusta."
+    ]
+   ],
+   [
     "Ohjelmat",
     [
      "Asentaa käyttämäsi ohjelmat kerralla, esimerkiksi juuri asennettuun tietokoneeseen. Kirjoitat luettelon kerran: <strong>Avaa luettelo</strong> avaa luettelotiedoston (ja luo sen, jos sitä ei ole), <strong>Aloita haku</strong> lukee sen uudelleen. Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; <strong>Lisää tämän tietokoneen ohjelmat</strong> lisää tietokoneelle asennetut.",
@@ -1184,7 +1306,7 @@
     "Napsautukset ja makrot",
     [
      "Automaattisia napsautuksia väliajoin sekä hiiren ja näppäimistön makroja, jotka voi tallentaa ja toistaa. F8 (Mac: Esc) pysäyttää kaiken mistä tahansa ikkunasta.",
-     "F6 käynnistää automaattiset napsautukset ja F7 valitun makron, myös toisesta ikkunasta, kun ohjelma on auki. Makrot voi viedä tiedostoon ja tuoda toiselle tietokoneelle: tuo vain ne, joihin luotat.",
+     "F6 käynnistää automaattiset napsautukset ja F7 valitun makron, myös toisesta ikkunasta, kun ohjelma on auki. Makrot voi viedä tiedostoon ja tuoda toiselle tietokoneelle: tuo vain ne, joihin luotat. Ensimmäisellä kerralla ohjelma pyytää lukemaan ja hyväksymään verkkopelejä koskevan varoituksen: siihen asti F6 ja F7 eivät käynnistä mitään.",
      "Windows ei salli napsauttaa tai kirjoittaa järjestelmänvalvojana avattuihin ikkunoihin, ellei Master Organizer ole sellainen.",
      "Linux: Wayland ei salli tätä ohjelmille: tarvitaan X11-istunto (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (tai XDG_DATA_HOME-muuttujan määräämä kansio)."
      ],
      "Yksityisyys: ei tiliä eikä telemetriaa. Ohjelma muodostaa verkkoyhteyden vain, kun pyydät sitä: winget, apt, dnf, zypper, pacman tai Homebrew asennuksiin, FFmpegin ja ab-av1:n lataukset GitHubista sekä Media-osion palvelut (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), jotka saavat haetun nimikkeen ja IP-osoitteesi. Itsestään, jokaisella käynnistyskerralla, se lukee uusimman versionumeron Master Organizerin sivustolta: sivusto saa IP-osoitteesi ja käyttämäsi version. Tämän voi kytkeä pois asetuksissa.",
-     "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (Ookla, speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi.",
+     "Aina ja vain pyynnöstäsi menevät verkkoon myös nopeustesti (Ookla, speed.cloudflare.com), Haettavat PDF:t -osion kielitiedostot (GitHub) ja Musiikkikirjaston vuoden ja kansikuvan haku (MusicBrainz ja Cover Art Archive): ne saavat IP-osoitteesi. Sama koskee Videopelit-ryhmää: ilmaiset pelit (Epic, Steam, IndieGala, GamerPower), ”Tarkista verkosta” (Steam ja GitHub) sekä OptiScalerin ja Stuttometerin lataukset (GitHub). Täydellinen luettelo, josta näkyy, kuka saa mitä, on Tietosuoja-sivulla.",
      "Kun uusi versio ilmestyy, alapalkkiin tulee painike ”Versio … saatavilla”. Jos tämä asennus osaa päivittää itsensä (Windowsin asennusohjelma tai yksittäinen tiedosto, AppImage, Linuxin yksittäinen tiedosto, paketti .deb, Arch tai .rpm, Mac-sovellus), ohjelma kysyy ”Ladataanko ja asennetaanko se nyt?”: vastauksella ”Kyllä” se lataa tiedoston tältä sivustolta, tarkistaa SHA-256-tarkistussumman ja digitaalisen allekirjoituksen (Ed25519, ohjelmaan kirjoitetulla julkisella avaimella) ja jos jokin ei täsmää, poistaa tiedoston eikä avaa sitä. Sitten se asentaa: Windowsin asennusohjelma sulkeutuu ja avautuu itse uudelleen, yksittäinen tiedosto ja AppImage korvataan, Linux-paketit kysyvät salasanaa järjestelmältä (pkexec), Mac-sovellus korvataan Ohjelmat-kansiossa. Dockerin sisällä päivitystä ei ole: ladataan uusi image. Missä sitä ei ole tarjolla, se näyttää SHA-256-tarkistussumman ja avaa lataussivun.",
      "Master Organizer on vapaa ohjelma (GPL-3.0-or-later), joka tarjotaan sellaisenaan ja ilman takuuta. Pidä tärkeistä tiedostoista varmuuskopio, tarkista esikatselu ja käytä ohjelmaa vain tiedostoihin, joita sinulla on oikeus hallita."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): avaa 7z- ja rar-tiedostot Arkistot-osiossa. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) tai pacman (p7zip);",
       "WinRAR / UnRAR (suljettu ohjelma): avaa rar-tiedostot, kun 7-Zip puuttuu. winget Windowsissa, Homebrew Macissa; ei Linuxissa;",
       "Ghostscript (AGPL-3.0): pakkaa PDF-tiedostoja. winget, Homebrew, apt, dnf, zypper tai pacman;",
+      "OptiScaler (GPL-3.0): DLSS ja FSR -osiossa se saa pelit, joissa on DLSS, FSR 2 tai XeSS, käyttämään AMD:n FSR:ää. <strong>Asenna OptiScaler</strong> lataa sen GitHubista, tarkistaa sen SHA-256-tarkistussumman ja asettaa pelin viereen vain sen vapaat tiedostot, mukaan lukien fakenvapin (MIT) muille kuin NVIDIA-korteille: saman arkiston suljetut kirjastot jätetään pois. <strong>Poista OptiScaler</strong> poistaa sen, mitä se sinne asetti. Windowsissa ja Linuxissa Protonin kanssa, ei Macissa;",
+      "AMD FidelityFX SDK (MIT): OptiScalerin käyttämä FSR 3.1 -kirjasto, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Se ladataan GitHubista, projektista GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, yhdessä OptiScalerin kanssa, ja sen tarkistussumma tarkistetaan. Uusilla AMD-ajureilla DirectX 12 -peleissä ajuri voi itse tarjota oman FSR 4:nsä 3.1:n sijasta: se kuuluu ajuriin, ei Master Organizeriin;",
+      "UnityUpscalerBridge (GPL-3.0): tuo FSR:n Unitylla tehtyihin peleihin (2019 tai uudempi), joissa ei ole DLSS:ää, FSR:ää eikä XeSS:ää. Se ladataan GitHubista SHA-256-tarkistuksella, kun asennat OptiScalerin ensimmäisen kerran johonkin näistä peleistä. Projekti on nuori: monissa peleissä se parantaa kuvaa tekemättä niistä nopeampia;",
+      "Stuttometer (GPL-3.0): tallentaa Pelien nykiminen -osiossa, miksi peli nykii. Vain Windowsissa (64-bittinen Intel/AMD): <strong>Asenna</strong> lataa sen GitHubista, tarkistaa sen SHA-256-tarkistussumman ja tallentaa sen ohjelman tietoihin; tarkistussumma tarkistetaan uudelleen ennen jokaista tallennusta. Sillä ei ole digitaalista allekirjoitusta, ja se toimii järjestelmänvalvojana vain tallennuksen ajan. <strong>Poista</strong> poistaa sen;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): käytetään levyihin ja ääni-CD-levyihin."
      ],
      "Haettavat PDF:t käyttää Tesseractia (Apache 2.0 -lisenssi); Levyjen kunto käyttää Linuxissa ja macOS:ssä smartmontoolsia (GPL). Ne asennetaan omista osioistaan, vain jos pyydät.",

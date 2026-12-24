@@ -159,6 +159,7 @@ pub(super) fn trova(out: &mut Trovati) {
             }
         }
         let online = padrone.and_then(|g| g.online);
+        let driver = padrone.is_some_and(|g| g.driver);
         let stato = match (x.cartella.is_dir(), x.programma.exists()) {
             (false, _) => Stato::Manca,
             (true, false) => Stato::SenzaProgramma,
@@ -178,6 +179,7 @@ pub(super) fn trova(out: &mut Trovati) {
             mista: !x.sua || di_altri,
             programma: Some(x.programma),
             anticheat,
+            driver,
             online,
             ..Default::default()
         });
@@ -227,7 +229,7 @@ fn sottocartelle(cartella: &Path) -> std::io::Result<Vec<PathBuf>> {
     Ok(v)
 }
 
-fn senza_estensione(p: &Path) -> String {
+pub(super) fn senza_estensione(p: &Path) -> String {
     p.file_stem().map(|s| s.to_string_lossy().trim().to_string()).unwrap_or_default()
 }
 
@@ -509,7 +511,7 @@ mod prove {
         let p = Prova::nuova();
         vuoto(&p);
         fs::create_dir_all(ambiente::cartella_dati()).unwrap();
-        fs::write(ambiente::cartella_dati().join("giochi_online.json"), r#"{"per_id":{"9999930":{"gioca":"Contro","vac":true}}}"#).unwrap();
+        fs::write(ambiente::cartella_dati().join("giochi_online.json"), r#"{"per_id":{"9999930":{"gioca":"Contro","vac":true,"nel_sistema":true,"dichiarato":"?"}}}"#).unwrap();
         let exe = programma(&p, "Fuori/mod", 10);
         aggiungi(vec![proposta(&exe)]).unwrap();
         let mut out = Trovati {
@@ -520,7 +522,7 @@ mod prove {
         trova(&mut out);
         let mio = out.giochi.last().unwrap();
         assert_eq!((mio.negozio, &mio.anticheat[..], mio.online), (Negozio::AMano, &["VAC".to_string()][..], out.giochi[0].online));
-        assert!(mio.online.is_some());
+        assert!(mio.online.is_some() && mio.driver);
     }
 
     /// Quello che sta dentro un gioco di un negozio ha il suo anti-cheat, anche se nella cartella non se ne vede.

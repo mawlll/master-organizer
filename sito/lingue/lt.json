@@ -96,6 +96,10 @@
     "Jūsų paštas, nukopijuotas į aplankus kartu su priedais (IMAP, Gmail, Outlook), ir grojaraščiai, mėgstami bei peržiūrėti įrašai iš Spotify, YouTube, Trakt ir kitų paslaugų failuose, kurie lieka jūsų."
    ],
    [
+    "Vaizdo žaidimai",
+    "Žaidimai iš Steam, Epic, GOG ir kai kurių kitų parduotuvių viename sąraše, su užimama vieta ir anti-cheat, jei jis atpažįstamas. Nemokami žaidimai, kuriuos galima atsiimti dabar, ir FSR vietoj DLSS su OptiScaler. Windows sistemoje dar ir našumui svarbūs nustatymai bei tai, dėl ko žaidimas trūkčioja."
+   ],
+   [
     "Žymos",
     "mp3, m4a, flac, ogg ir opus žymos bei viršeliai, PDF ir EPUB metaduomenys, masiškai: tos pačios reikšmės, iš failo pavadinimo arba numeruojant. Atšaukimas iš Istorijos."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
  },
  "novita": {
+  "0.28.0": [
+   "Nauja grupė Vaizdo žaidimai. Įdiegti žaidimai: žaidimai iš Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar ir Heroic viename sąraše, su užimama vieta, paskutinio žaidimo laiku, valandomis ir anti-cheat. Anti-cheat atpažįstamas iš žaidimo failų, iš žaidimų sąrašų ir, po „Patikrinti internete“, iš to, ką nurodo Steam: jei nerandama nė vieno, jis vis tiek gali būti. Linux sistemoje skaitomi Steam ir Heroic, Mac kompiuteryje dar ir Epic.",
+   "Įdiegti žaidimai: paleidimas, šalinimas ir, Steam žaidimams, failų tikrinimas vyksta per parduotuvę. Žaidimus be parduotuvės pridedate patys; valandas, kurių parduotuvė nepateikia, galima įrašyti arba skaičiuoti. „Patikrinti internete“, jums atsakius „Taip“, paklausia Steam, kurie žaidimai žaidžiami internete ir kokį anti-cheat jie nurodo. Windows sistemoje žaidimo aplanką galima suspausti.",
+   "Nemokami žaidimai: žaidimai, kuriuos dabar galima atsiimti nemokant Epic, Steam, GOG, IndieGala, itch.io ir kitur, su ankstesne kaina ir terminu, jei svetainė juos nurodo, bei puslapiu, kuriame juos gaunate su savo paskyra. Programa nieko neatsiima: ji atidaro puslapį.",
+   "Našumas žaidimuose (Windows): ekrano atnaujinimo dažnis, išbandomas 15 sekundžių, ir svarbūs nustatymai (žaidimo režimas, žaidimų juostos įrašymas, maitinimo planas ir, Windows 11 sistemoje, langų žaidimai), kuriuos galima pakeisti ir grąžinti kaip buvo. Atmintis, vaizdo tvarkyklė ir apsaugos tik nuskaitomos. Linux ir Mac sistemose skyrius pateikia tik kelis patarimus.",
+   "DLSS ir FSR: parodo, kurie žaidimai jau gali naudoti DLSS, FSR arba XeSS, ir, jei paprašote, šalia žaidimo padeda OptiScaler, kad jis naudotų AMD FSR. Prideda tik naujus laisvosios programinės įrangos failus, o „Pašalinti OptiScaler“ juos pašalina. Niekada ten, kur atpažįsta anti-cheat. Kitų internetinių žaidimų atveju įspėja, bet neatsisako jo įdiegti: naudokite tik žaisdami vieni. Windows ir Linux su Proton, ne Mac.",
+   "Trūkčiojimai žaidimuose (tik Windows): įrašo, kol žaidžiate, ir pateikia labiausiai tikėtiną kiekvieno trūkčiojimo priežastį, pavyzdžiui, tvarkyklę, diską, kitą programą arba vaizdo plokštę. Naudoja Stuttometer, nemokamą ir atvirą kito autoriaus programą, atsisiunčiamą tik jums paprašius; reikia administratoriaus leidimo.",
+   "Įdiegti žaidimai bei DLSS ir FSR: anti-cheat atpažįstami ir pagal pavadinimą, kurį žaidimas turi kitose parduotuvėse (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): patikrinti 155 pavadinimai, kai kurie paimti iš parduotuvėje nurodyto pavadinimo.",
+   "Spustelėjimai ir makrokomandos: prieš pirmą paleidimą paprašo vieną kartą perskaityti įspėjimą apie internetinius žaidimus. Kol jo nepriimsite, F6 ir F7 nieko nepaleidžia.",
+   "Pataisyta (Stebėti): failas, kuris jau buvo aplanke, kai įjungėte stebėjimą, nebelaikomas nauju, jei jį pakeičiate arba pervadinate. Tas pats galioja failui, kurį atšaukimas grąžino į vietą.",
+   "Pataisyta (Stebėti, Linux ir Mac): jei stebimo aplanko diskas atjungiamas ir vėliau grįžta, jo failai nebeatrodo visi nauji. Jei atjungiamas diskas, į kurį rūšiuojate, failai laukia ten, kur yra, užuot patekę į jo vietoje likusį tuščią aplanką.",
+   "Ribos, kurias reikia žinoti: „DLSS ir FSR“ išbandyta Windows 11 sistemoje su Radeon RX 6600 ir bandomąja programa, kuri prašo DLSS taip, kaip tai daro žaidimas (DirectX 12 ir 11), ne komerciniame žaidime. Suspaudimas išbandytas su tikro žaidimo kopija. Tikru atveju dar neišbandyta: įrašymas su Stuttometer; ekrano atnaujinimo dažnio keitimas ir skyriaus „Našumas žaidimuose“ jungikliai (išbandyti su netikru ekranu ir netikru Windows registru); paleidimas, tikrinimas ir šalinimas per parduotuvę; valandų skaičiavimas; visa grupė Linux ir Mac sistemose su tikrais žaidimais."
+  ],
   "0.27.1": [
    "Pataisyta („Windows“): įjungus „Paleisti kaip administratorių“, suplanuotos užduotys nebepasileisdavo. Dabar leidimo prašoma tik atidarant langą, o užduotys vykdomos įprastomis teisėmis. Jūsų pasirinkimas išlieka: viskas susitvarko savaime pirmą kartą atidarius.",
    "Pataisyta: jei vaizdo plokštės darbas nutrūksta (tvarkyklė atnaujinta arba užstrigo), programa nebeužsidaro darbo viduryje. Ji leidžia darbui pasibaigti ir pati vėl atidaro langą.",
@@ -450,8 +467,8 @@
    "Stebėjimas: keli aplankai vienu metu; laukiantys failai lieka sąraše net sustabdžius ir paleidus iš naujo; tušti failai (dar nepradėti atsisiuntimai) neskaičiuojami.",
    "Naujas skyrius Apie: svetainė, pirminis kodas, trečiųjų šalių programų licencijos ir parama.",
    "Aparatinės įrangos stebėjimas: Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje.",
-   "Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; <strong>Pridėti šio kompiuterio programas</strong> prideda kompiuteryje įdiegtas.",
-   "Kompiuterio perkėlimas: <strong>Pradėti paiešką</strong> parodo šio kompiuterio programas: į failą patenka tik pažymėtos.",
+   "Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; „Pridėti šio kompiuterio programas“ prideda kompiuteryje įdiegtas.",
+   "Kompiuterio perkėlimas: „Pradėti paiešką“ parodo šio kompiuterio programas: į failą patenka tik pažymėtos.",
    "Diskų būklė: Temperatūra, darbo valandos ir klaidos nuskaitomos ir be administratoriaus teisių, kai diskas jas pateikia.",
    "Naujas skyrius Perkelti programas (Windows): perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga.",
    "winget ir Homebrew atnaujinimai be juodo lango: juosta prie kiekvienos programos ir mygtukas Stabdyti.",
@@ -633,6 +650,10 @@
       "skyrius Tinklas, greičio bandymas, kai jį paleidžiate: keičiasi bandymo duomenimis su speed.cloudflare.com (Cloudflare, Inc.), kuris gauna jūsų IP adresą; pasirinkus „Išbandyti greitį“ duomenimis keičiamasi su „Ookla“ (Ookla, LLC) Speedtest serveriais, ir „Ookla“ gauna jūsų IP adresą bei bandymo duomenis;",
       "skyrius Ieškomi PDF, pirmą kartą naudojant kalbą: kalbos failas parsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą. Dokumentai skaitomi jūsų kompiuteryje ir niekur nesiunčiami;",
       "skyrius Muzikos biblioteka, jei paliekate varnelę „ieškoti metų ir viršelio tinkle“: atlikėjas ir albumas kartu su jūsų IP adresu pasiekia MusicBrainz ir Cover Art Archive (Internet Archive);",
+      "skyrius Nemokami žaidimai, kai paspaudžiate <strong>Ieškoti nemokamų žaidimų</strong>, arba kai atidarote skyrių, jei pažymėjote <strong>Ieškoti automatiškai, kai atidarau šį puslapį</strong>: programa perskaito pasiūlymų sąrašą iš Epic Games, Steam (Valve), IndieGala ir GamerPower. Jie gauna jūsų IP adresą ir programos versiją; Epic Games ir Steam dar ir kompiuteryje nustatytą šalį, nes pasiūlymai įvairiose šalyse skiriasi. Paskyros nereikia ir apie jūsų žaidimus nieko nesiunčiama. Žaidimo atsiėmimo puslapis atidaromas jūsų naršyklėje, tik jums paprašius;",
+      "skyrius Įdiegti žaidimai, tik kai paspaudžiate <strong>Patikrinti internete</strong> ir atsakote „Taip“: programa paklausia Steam (Valve), kurie iš jūsų žaidimų žaidžiami internete ir kokį anti-cheat jie nurodo, ir iš GitHub (GitHub, Inc.) atsisiunčia dabartinį anti-cheat sąrašą (projektas AreWeAntiCheatYet). Steam gauna jūsų IP adresą, programos versiją ir, Steam žaidimų atveju, jų numerį parduotuvėje, kitų žaidimų pavadinimą (pridėtų rankomis tokį, kokį įrašėte), bet ne jūsų paskyrą; GitHub gauna jūsų IP adresą ir programos versiją. Atsakymai lieka jūsų kompiuteryje. Visa kita skyriuje nuskaitoma iš kompiuterio (tai, ką jame įrašo parduotuvės, žaidimų aplankai), be tinklo užklausų;",
+      "skyrius DLSS ir FSR, tik kai paspaudžiate <strong>Įdiegti OptiScaler</strong> ir atsakote „Taip“, ir tik pirmą kartą, kai jų prireikia: OptiScaler, AMD FSR biblioteka (FidelityFX) ir, Unity žaidimams, kuriems jo reikia, UnityUpscalerBridge atsisiunčiami iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą ir programos versiją. Kiekvieno failo kontrolinė suma patikrinama, ir apie jūsų žaidimus nieko nesiunčiama. Vėliau OptiScaler veikia žaidimo viduje: Master Organizer išjungia jo naujų versijų paiešką, kurią kitaip jis atliktų pats;",
+      "skyrius Trūkčiojimai žaidimuose (tik Windows), tik kai paspaudžiate <strong>Įdiegti</strong> ir atsakote „Taip“: Stuttometer atsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą ir programos versiją, ir patikrinama jo SHA-256 kontrolinė suma. Master Organizer nuskaito įrašą iš failo, kurį Stuttometer įrašo kompiuteryje, ir niekam jo nesiunčia;",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Langas ir darbo eiga",
     [
-     "Kairėje yra meniu, suskirstytas į grupes: Apžvalga, Failų įrankiai, Patikra, Automatiškai, Medija ir Sistema. Dešinėje – pasirinktas skyrius su pavadinimu ir pagalbos eilute. Apačioje – būsenos juosta su eiga, mygtuku <strong>Stabdyti</strong>, pranešimais, mygtuku <strong>Šviesi tema</strong> arba <strong>Tamsi tema</strong> ir <strong>Informacija ir licencija</strong>.",
+     "Kairėje yra meniu, suskirstytas į grupes: Apžvalga, Failų įrankiai, Tikrinimas, Automatiškai, Medija, Eksportas, Vaizdo žaidimai, Kompiuteris ir Sistema. Dešinėje – pasirinktas skyrius su pavadinimu ir pagalbos eilute. Apačioje – būsenos juosta su eiga, mygtuku <strong>Stabdyti</strong>, pranešimais, mygtuku <strong>Šviesi tema</strong> arba <strong>Tamsi tema</strong> ir <strong>Informacija ir licencija</strong>.",
      "Atidarius programą pradedama nuo <strong>Pradžia</strong>: kiekvienam skyriui po plytelę su dviem eilutėmis, kam jis skirtas. Spustelėjus plytelę atidaromas skyrius.",
      "Norėdami iš karto pereiti į skyrių, paspauskite <kbd>Ctrl</kbd>+<kbd>K</kbd> (Mac kompiuteryje <kbd>Cmd</kbd>+<kbd>K</kbd>) ir įveskite dalį jo pavadinimo arba to, ką norite padaryti. <kbd>Enter</kbd> atidaro pirmą rastą skyrių, <kbd>Esc</kbd> uždaro paiešką.",
      "Beveik kiekvienas skyrius dirba su aplanku. Jį galima pasirinkti trimis būdais:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Įdiegti žaidimai",
+    [
+     "Vienas sąrašas su žaidimais iš Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox ir Heroic. Skaito tai, ką parduotuvės įrašo kompiuteryje: jokio tinklo, jokios paskyros, jokių pakeitimų. Steam ir Heroic taip pat Mac ir Linux, Epic taip pat Mac, kitos tik Windows. <strong>Ieškoti žaidimų</strong> perskaito sąrašą iš naujo.",
+     "Žaidimą be parduotuvės pridedate mygtuku <strong>Pridėti žaidimą...</strong>: pasirinkite programą, kuri jį paleidžia, patikrinkite pavadinimą ir aplanką ir patvirtinkite. <strong>Ieškoti aplanke...</strong> randa daug žaidimų ir prideda juos jums sutikus. <strong>Pašalinti iš sąrašo</strong> pašalina eilutę: failai lieka.",
+     "Kiekvienoje eilutėje rodoma parduotuvė, užimama vieta, kada paskutinį kartą žaista, žaidimo laikas, anti-cheat, žaidimas internete, būsena ir aplankas. Vieta, kurios parduotuvė nepateikia, apskaičiuojama iš aplanko. Žaidimai su atpažintu anti-cheat rodomi oranžine spalva.",
+     "Jei parduotuvė nepateikia valandų, įrašote jas patys mygtuku <strong>Įrašyti valandas...</strong>. Su <strong>Skaičiuoti valandas nuo dabar</strong>, po klausimo, jas skaičiuoja programa, pradėdama nuo jūsų įrašytų: kas minutę ji pažiūri, kurios programos atidarytos. Ji tik nuskaito, kur yra žaidimas, ir niekas nepalieka kompiuterio. Skaičiuoja tik tol, kol Master Organizer atidaryta, net ir kaip piktograma šalia laikrodžio.",
+     "<strong>Patikrinti internete</strong>, po klausimo, paklausia Steam, kurie žaidimai žaidžiami internete, prieš ką ir kokį anti-cheat nurodo jų parduotuvės puslapis, ir iš GitHub atsisiunčia šiandienos anti-cheat sąrašą (AreWeAntiCheatYet). Jie gauna jūsų IP adresą ir pavadinimą „Organizer“ su versija; Steam dar ir savo žaidimų numerius bei kitų žaidimų pavadinimus, pridėtų rankomis tokius, kokius įrašėte, bet ne jūsų paskyrą. Kitur pirktam žaidimui svarbus tuo pačiu pavadinimu Steam esantis žaidimas: tai gali būti kitas leidimas.",
+     "Anti-cheat atpažįstami iš žaidimo aplanke esančių failų, iš to, ką nurodo Steam parduotuvės puslapis (po „Patikrinti internete“), ir iš žaidimų sąrašų: esančių programoje (AreWeAntiCheatYet, GamingOnLinux ir pavadinimai, kuriuos tiems patiems žaidimams suteikia kitos parduotuvės) ir atsisiųstojo. Jei nerandama nė vieno, jis vis tiek gali būti: stulpelyje rašoma „neatpažinta“, ir niekada nerašoma, kad žaidimas jo neturi.",
+     "<strong>Paleisti</strong>, <strong>Patikrinti failus</strong> ir <strong>Pašalinti per parduotuvę</strong> veikia per parduotuvę: programa paprašo jos atlikti darbą. Šalinimą patvirtinate ten arba, kai kurių parduotuvių atveju, Windows nustatymuose. Tikrinimas yra tik Steam; paleidimo nėra Riot, EA ir Rockstar. GOG atveju žaidimo puslapis atidaromas programoje Galaxy, ir iš ten jį paleidžiate arba pašalinate; Heroic atveju šalinimo nėra. Išsaugojimai, kurių nėra debesyje, gali būti prarasti: pirmiausia juos nukopijuokite.",
+     "Tik Windows: <strong>Suspausti aplanką</strong> naudoja Windows suspaudimą. Pirmiausia pasako, maždaug kiek vietos atlaisvins, ir paklausia. Programos, bibliotekos ir anti-cheat failai neliečiami. Kiekvienas failas perskaitomas iš naujo: jei jis nėra tapatus buvusiam, grąžinamas nesuspaustas ir darbas sustoja; jei kita programa laiko jį atidarytą ir jo negalima perskaityti iš naujo, apie tai pranešama. Kopijų nedaro: failą, kuris negrįžta toks, koks buvo, atkuriate iš parduotuvės arba iš savo kopijos. Reikia NTFS disko; žaidimai su DirectStorage atmetami. <strong>Panaikinti suspaudimą</strong> grąžina failus tokius, kokie buvo. Nerekomenduojama internetiniams žaidimams. Išbandyta su tikro žaidimo kopija: kiekvienas failas liko tapatus.",
+     "Viršuje lieka eilutė apie internetinius žaidimus su <strong>Perskaityti įspėjimą</strong>: dėl automatinių spustelėjimų, makrokomandų ir pakeistų failų jus gali išmesti arba užblokuoti. Visą tekstą priimate vieną kartą, prieš suspausdami. Pasirinkus žaidimą, turintį anti-cheat, po mygtukais perskaitysite, kuo rizikuojate."
+    ]
+   ],
+   [
+    "Nemokami žaidimai",
+    [
+     "Rodo žaidimus, kuriuos dabar galima atsiimti nemokant, pagal parduotuves, su puslapiu, kuriame tai padaryti. Programa nieko neatsiima: ji atidaro puslapį, o visa kita padarote patys su savo paskyra.",
+     "Pasiūlymai gaunami iš keturių viešų šaltinių, be paskyros: Epic Games savaitės akcijos, Steam 100% nuolaidų, IndieGala puslapio ir GamerPower sąrašo, kuris apima ir GOG, itch.io, konsoles bei telefonus. Paspauskite <strong>Ieškoti nemokamų žaidimų</strong>. Su <strong>Ieškoti automatiškai, kai atidarau šį puslapį</strong> paieška prasideda pati, kai atidarote puslapį, jei sąrašo dar nėra, jis senesnis nei valanda arba per tą laiką koks nors pasiūlymas prasidėjo ar baigėsi; be varnelės programa jungiasi prie interneto tik jums paspaudus.",
+     "Kiekvienoje eilutėje rodomas žaidimas, kur jis atsiimamas, tipas (žaidimas, papildinys, bandomoji versija, kita), kiek jis kainavo, iki kada ir puslapis. Greitai besibaigiantys pasiūlymai rodomi pirmi; apačioje, pilka spalva, tie, kurie dar neprasidėjo. Pasibaigę nerodomi, o dviejų šaltinių pateiktas pasiūlymas rodomas vieną kartą. <strong>Rodyti</strong> leidžia rinktis „Pilni žaidimai“, „Žaidimo papildiniai“, „Bandomosios ir beta versijos“ arba „Viskas“; <strong>Pavadinimas arba parduotuvė</strong> filtruoja.",
+     "Mygtukai:",
+     [
+      "<strong>Eiti atsiimti</strong> atidaro pasirinkto pasiūlymo puslapį naršyklėje, jei jis jau prasidėjo: ten prisijungiate su savo paskyra ir atsiimate žaidimą;",
+      "<strong>Kopijuoti adresą</strong> nukopijuoja to puslapio adresą;",
+      "<strong>Kaip atsiimti</strong> paaiškina žingsnius; kai GamerPower juos pateikia, prideda jų nurodymus anglų kalba;",
+      "<strong>Amazon Prime žaidimai</strong> atidaro Amazon puslapį: tiems žaidimams reikia prenumeratos ir juos galima pamatyti tik jų svetainėje."
+     ],
+     "Ką gauna kiekviena svetainė: jūsų IP adresą ir pavadinimą „Organizer“ su programos versija. Epic Games ir Steam taip pat gauna kompiuteryje nustatytą šalį, nes akcijos įvairiose šalyse skiriasi. Niekas negauna jūsų paskyros ar jūsų žaidimų sąrašo. Kai atidarote puslapį, su svetaine bendrauja jūsų naršyklė. Pasiūlymo, kurį pateikė tik GamerPower, puslapis yra GamerPower svetainėje.",
+     "Jei svetainė neatsako, eilutė pasako, kuri, ir jos pasiūlymų trūksta. Jei puslapis prašo kortelės, kitos paskyros slaptažodžio arba atsisiųsti nežinomą programą, palikite jį."
+    ]
+   ],
+   [
+    "Našumas žaidimuose",
+    [
+     "Rodo tuos kelis dalykus, kurie gali sulėtinti žaidimą, ir, kur įmanoma, juos pakeičia. Niekas negali pažadėti, kiek laimėsite. Kompiuterio apsaugos neišjungiamos, o žaidimų failai neliečiami. <strong>Perskaityti iš naujo</strong> atnaujina tai, ką matote.",
+     "Windows sistemoje kiekvienam ekranui matote skiriamąją gebą, atnaujinimo dažnį (Hz) ir ar jis gali būti didesnis. Meniu pasirinkite kitą dažnį: tai 15 sekundžių bandymas. Su <strong>Palikti šį dažnį</strong> jis lieka. Su <strong>Grįžti į buvusį</strong> ekranas iškart grįžta į buvusį; jei neatsakote arba uždarote programą, jis grįžta pats.",
+     "Žemiau yra keturi Windows nustatymai:",
+     [
+      "<strong>Windows žaidimo režimas</strong>: Windows teikia pirmenybę žaidimui ir atideda naujinimus. Geriau palikti įjungtą;",
+      "<strong>Žaidimų juostos įrašymas</strong>: jei niekada neįrašote vaizdo su žaidimų juosta, galite jį išjungti. Kai jis išjungtas, jos klipai ir ekrano kopijos nebeveikia;",
+      "<strong>Langų žaidimų optimizavimas</strong>: DirectX 10 ir 11 žaidimams lange arba lange be rėmelių. Yra tik Windows 11 ir įsigalioja nuo kito žaidimo paleidimo;",
+      "<strong>Maitinimo planas</strong>: su „Energijos taupymas“ procesorius lėtai veikia ir žaidimuose, ir atsiranda <strong>Perjungti į «Subalansuotas»</strong>. Tikrinamas tik planas: maitinimo režimas ir jungiklis „Energijos taupymo priemonė“, esantys Windows nustatymuose, vis tiek gali lėtinti."
+     ],
+     "Pirmieji trys keičiami mygtukais <strong>Įjungti</strong> ir <strong>Išjungti</strong>. Prieš keisdama vieną iš keturių, programa užsirašo, koks jis buvo, faile <span class=\"file\">giochi_impostazioni.json</span>, savo duomenyse. Kol reikšmė yra ta, kurią nustatė ji, rodomas <strong>Grąžinti kaip buvo</strong> ir grąžina ją į buvusią. Jei tuo tarpu pakeitėte ją iš Windows, programa jos neliečia.",
+     "Visa kita tik nuskaitoma, su paaiškinimu:",
+     [
+      "<strong>Atmintis</strong>: kokiu greičiu ji veikia ir ar moduliai nurodo didesnį. Pakeisti galima tik iš BIOS;",
+      "<strong>Vaizdo tvarkyklė</strong>: data, su pastaba, jei ji senesnė nei devyni mėnesiai;",
+      "<strong>Aparatūros spartinamas GPU planavimas</strong>: įjungta, išjungta arba nepasiekiama;",
+      "<strong>Kompiuterio apsaugos</strong>: Secure Boot, TPM 2.0 ir atminties vientisumas. Kai kurie internetiniai žaidimai nepasileidžia, jei kuri nors iš jų išjungta."
+     ],
+     "Niekas šiame skyriuje neprašo administratoriaus teisių. Atnaujinimo dažnio keitimas ir Windows jungikliai išbandyti su netikru ekranu ir netikru registru, dar ne tikroje Windows sistemoje.",
+     "Mac ir Linux sistemose nėra ką keisti. Mac rodo vieną eilutę apie savo žaidimo režimą, kuris su Apple procesoriais ir macOS 14 arba naujesne įsijungia pats, kai žaidimas persijungia į visą ekraną. Linux pasako, ar įdiegtas GameMode, su <strong>Kopijuoti eilutę</strong>, kad nukopijuotumėte eilutę <code>gamemoderun %command%</code>, kurią reikia įrašyti į žaidimo paleidimo parinktis Steam, ir kaip nustatytas procesoriaus greitis. GameMode įkelia į žaidimą mažą biblioteką: jei internetinis žaidimas turi anti-cheat, pirmiausia perskaitykite jo taisykles."
+    ]
+   ],
+   [
+    "DLSS ir FSR",
+    [
+     "DLSS, FSR ir XeSS priverčia žaidimą piešti mažesnį vaizdą ir jį padidinti: paprastai daugiau kadrų ir šiek tiek mažiau ryškus vaizdas. Tikrasis DLSS yra uždaras ir veikia tik NVIDIA RTX plokštėse: iš čia jo pridėti negalima. OptiScaler yra kitų autorių laisvoji programinė įranga (GPL-3.0): žaidimuose, turinčiuose DLSS, FSR 2 arba XeSS, ji priverčia juos naudoti AMD FSR, kuris veikia bet kurioje plokštėje.",
+     "<strong>Ieškoti žaidimų</strong> peržiūri įdiegtus žaidimus. Sąrašas pasako, ką kiekvienas <strong>jau palaiko</strong>, kaip matyti iš jo failų („nematyti“ nereiškia, kad to nėra), ar <strong>OptiScaler</strong> galima įdiegti arba jis jau yra, ir atpažintą <strong>anti-cheat</strong>.",
+     "<strong>Įdiegti OptiScaler</strong> paprašo patvirtinimo. Pirmą kartą atsisiunčia failus iš GitHub, kuris gauna jūsų IP adresą, ir patikrina jų kontrolinę sumą: jei ji nesutampa, niekas neįdiegiama. Iš OptiScaler archyvo paima tik laisvus failus. Šalia žaidimo programos prideda tik naujus failus:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (tai OptiScaler) ir <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> ir <span class=\"file\">fakenvapi.ini</span>, jei nėra NVIDIA tvarkyklės;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, AMD FSR, jei žaidimas ten neturi savojo;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, sąrašas to, ką įdiegė;",
+      "Unity žaidimuose (2019 arba naujesnės versijos), kurie nieko neturi, dar ir UnityUpscalerBridge aplanke <span class=\"file\">plugins</span>: tai jaunas projektas, ir daugelyje žaidimų jis pagerina vaizdą, bet ne greitį."
+     ],
+     "Tada žaidimo grafikos nustatymuose įjunkite DLSS, FSR arba XeSS. Klavišas Insert atidaro OptiScaler meniu: jei jis neatsidaro, žaidimas jo neįkėlė. Linux sistemoje dar reikia eilutės Steam paleidimo parinktyse: <strong>Kopijuoti Steam eilutę</strong> ją nukopijuoja.",
+     "Neįdiegia, kai:",
+     [
+      "atpažįsta anti-cheat: rizikuotumėte būti užblokuoti;",
+      "neranda žaidimo programos arba rastoji yra šalia aplanko <span class=\"file\">Engine</span> ir paprastai yra tik paleidyklė: tinkamą nurodote mygtuku <strong>Pasirinkti programą...</strong>;",
+      "žaidimas nėra 64 bitų;",
+      "jau yra <span class=\"file\">dxgi.dll</span> arba kitas failas su vienu iš šių pavadinimų, priklausantis kitai programai, arba kitų įdiegtas OptiScaler;",
+      "naudojate Mac: veikia tik Windows arba Linux su Proton."
+     ],
+     "<strong>Pašalinti OptiScaler</strong> pašalina tik Master Organizer įdiegtus failus, įskaitant jo meniu pakeistus nustatymus. Pirmiausia uždarykite žaidimą. Bet kuris kitas tuo tarpu pakeistas failas lieka, ir programa pasako, kuris.",
+     "Skirta tik žaisti vienam: internetinis žaidimas gali jus išmesti arba užblokuoti, net jei neatpažintas joks anti-cheat. Anti-cheat atpažįstami iš žaidimo aplanke esančių failų, iš žaidimų sąrašų ir, po „Patikrinti internete“ skyriuje „Įdiegti žaidimai“, iš to, ką nurodo Steam parduotuvės puslapis. Jei nerandama nė vieno, jis vis tiek gali būti: programa niekada nesako, kad žaidimas jo neturi. Jei vėliau jis atsiranda ten, kur įdiegėte, eilutė tampa „reikia pašalinti“.",
+     "Išbandyta Windows 11 sistemoje su Radeon RX 6600 ir bandomąja programa, kuri prašo DLSS taip, kaip tai daro žaidimas, DirectX 12 ir 11. Neišbandyta komerciniame žaidime. Su naujomis AMD tvarkyklėmis DirectX 12 režimu savo FSR 4 vietoj 3.1 pateikia tvarkyklė: tai tvarkyklės, o ne Master Organizer dalis."
+    ]
+   ],
+   [
+    "Trūkčiojimai žaidimuose",
+    [
+     "Kai žaidimas akimirkai sustingsta, šis skyrius įrašo, kol žaidžiate, ir tada pateikia labiausiai tikėtiną priežastį, kai ją randa: tvarkyklę, diską, kitą programą, vaizdo plokštę. Darbą atlieka Stuttometer, nemokama, atvira kito autoriaus programa (GPL-3.0), kuri klausosi Windows įvykių neliesdama žaidimo. Veikia tik 64 bitų Windows (Intel/AMD), ne Mac ir ne Linux.",
+     "Stuttometer neįtrauktas. <strong>Įdiegti</strong> paprašo patvirtinimo, atsisiunčia jį iš GitHub, kuris gauna jūsų IP adresą, patikrina jo SHA-256 kontrolinę sumą ir įdeda į programos duomenis, į aplanką <span class=\"file\">Stuttometer</span>. Jis neturi skaitmeninio parašo: todėl Master Organizer dar kartą patikrina kontrolinę sumą prieš kiekvieną paleidimą ir jo nepaleidžia, jei ji pasikeitė arba jei jo aplanke yra dar kas nors. Viena riba lieka: bet kuri jūsų programa gali rašyti į tą aplanką, ir po patikros ten padėtą biblioteką Windows galėtų įkelti. <strong>Pašalinti</strong> jį pašalina.",
+     "Įrašymui reikia administratoriaus teisių: tik taip galima skaityti Windows įvykius. Jei jų nėra, atsiranda <strong>Paleisti kaip administratorių</strong>: programa užsidaro ir paleidžiama iš naujo su teisėmis, o Windows paprašo patvirtinimo. Nuo tada ji visada atsidaro taip, kol paspausite <strong>Grįžti be administratoriaus teisių</strong> skyriuje <strong>Pradžia</strong>. Stuttometer kaip administratorius veikia tik tol, kol įrašinėjate.",
+     "Lauke <strong>Žaidimas</strong> įrašykite žaidimo programos pavadinimą arba pasirinkite ją iš <strong>Atidarytos programos</strong>. Tuščias laukas reiškia visus; jei žaidimas dar neatidarytas, jo palaukiama. Paspauskite <strong>Įrašyti, kol žaidžiu</strong>, žaiskite, tada grįžkite ir paspauskite <strong>Stabdyti įrašymą</strong>. Jei dar to nepadarėte, pirmiausia priimate įspėjimą apie internetinius žaidimus. Įrašymas tęsiasi ir paslėpus langą, o sustoja, kai uždarote programą. Po 2000 trūkčiojimų jis sustoja pats ir apie tai praneša.",
+     "Sąraše kiekvienam trūkčiojimui skirta viena eilutė:",
+     [
+      "<strong>laikas</strong> ir <strong>žaidimas</strong>;",
+      "<strong>kas</strong>: sustingęs vaizdas, netolygūs kadrai, darbalaukio vėlavimas arba garso nutrūkimas. Įkėlimo ekranai pažymimi atskirai ir trūkčiojimais nelaikomi;",
+      "<strong>trukmė</strong>, <strong>labiausiai tikėtina priežastis</strong> ir <strong>tikrumas</strong>;",
+      "<strong>kaltininkas</strong>: susijusi tvarkyklė arba programa, kai ji žinoma."
+     ],
+     "Virš sąrašo rasite tris dažniausias priežastis, su tuo, kiek kartų jos pasitaikė, ir patarimu. Pasirinkus eilutę rodoma Stuttometer parašyta išsami informacija anglų kalba. Vienas trūkčiojimas pasako nedaug: žiūrėkite į priežastį, kuri pasitaiko dažniausiai. Jei Windows nepateikia visų įvykių, skyrius įspėja, kad kai kurios priežastys nebus rodomos.",
+     "Saugomas tik paskutinis įrašas: jis yra faile <span class=\"file\">scatti.jsonl</span>, programos duomenyse, ir skyrius perskaito jį iš naujo, kai jį atidarote.",
+     "Trūkčiojimų matavimas nekeičia žaidimo failų, bet niekas negali garantuoti, kaip reaguos anti-cheat: internetiniuose žaidimuose pirmiausia perskaitykite žaidimo taisykles. Tikro įrašo Master Organizer kūrėjai dar neišbandė."
+    ]
+   ],
+   [
     "Programos",
     [
      "Vienu kartu įdiegia jūsų naudojamas programas, pavyzdžiui, ką tik paruoštame kompiuteryje. Sąrašą parašote vieną kartą: <strong>Atidaryti sąrašą</strong> atidaro sąrašo failą (ir jį sukuria, jei jo nėra), <strong>Pradėti paiešką</strong> perskaito jį iš naujo. Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; <strong>Pridėti šio kompiuterio programas</strong> prideda kompiuteryje įdiegtas.",
@@ -1184,7 +1306,7 @@
     "Spustelėjimai ir makrokomandos",
     [
      "Automatiniai spustelėjimai kas nustatytą laiką ir pelės bei klaviatūros makrokomandos, kurias galima įrašyti ir kartoti. F8 (Mac: Esc) sustabdo viską iš bet kurio lango.",
-     "F6 paleidžia automatinius spustelėjimus, o F7 pasirinktą makrokomandą, ir iš kito lango, kol programa atidaryta. Makrokomandas galima eksportuoti į failą ir importuoti kitame kompiuteryje: importuokite tik tas, kuriomis pasitikite.",
+     "F6 paleidžia automatinius spustelėjimus, o F7 pasirinktą makrokomandą, ir iš kito lango, kol programa atidaryta. Makrokomandas galima eksportuoti į failą ir importuoti kitame kompiuteryje: importuokite tik tas, kuriomis pasitikite. Pirmą kartą paprašo perskaityti įspėjimą apie internetinius žaidimus ir su juo sutikti: iki tol F6 ir F7 nieko nepaleidžia.",
      "Windows neleidžia spustelėti ir rašyti languose, atidarytuose administratoriaus teisėmis, jei Master Organizer jų neturi.",
      "Linux: Wayland to programoms neleidžia: reikia X11 (Xorg) seanso."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (arba XDG_DATA_HOME nustatytas aplankas)."
      ],
      "Privatumas: jokios paskyros ir jokios telemetrijos. Programa jungiasi prie interneto tik tada, kai jūs to paprašote: winget, apt, dnf, zypper, pacman ar Homebrew diegimui, FFmpeg ir ab-av1 atsisiuntimams iš GitHub, ir Medijos paslaugoms (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kurios gauna ieškomą pavadinimą ir jūsų IP adresą. Savaime, kiekvieno paleidimo metu, ji perskaito naujausios versijos numerį iš Master Organizer svetainės: svetainė gauna jūsų IP adresą ir naudojamą versiją. Tai galima išjungti Nustatymuose.",
-     "Visada ir tik jums paprašius internete veikia ir greičio bandymas (Ookla, speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą.",
+     "Visada ir tik jums paprašius internete veikia ir greičio bandymas (Ookla, speed.cloudflare.com), Ieškomų PDF kalbų failai (GitHub) ir metų bei viršelio paieška Muzikos bibliotekoje (MusicBrainz ir Cover Art Archive): jie gauna jūsų IP adresą. Tas pats galioja ir grupei Vaizdo žaidimai: nemokamiems žaidimams (Epic, Steam, IndieGala, GamerPower), mygtukui „Patikrinti internete“ (Steam ir GitHub) bei OptiScaler ir Stuttometer atsisiuntimams (GitHub). Visas sąrašas, kuriame nurodyta, kas ką gauna, yra puslapyje „Privatumas“.",
      "Kai išeina nauja versija, apatinėje juostoje atsiranda mygtukas „Yra versija …“. Jei ši įdiegtis moka atsinaujinti pati („Windows“ diegimo programa arba vienas failas, AppImage, „Linux“ vienas failas, .deb, Arch ar .rpm paketas, „Mac“ programa), programa paklausia „Atsisiųsti ir įdiegti dabar?“: pasirinkus „Taip“, ji atsisiunčia failą iš šios svetainės, patikrina SHA-256 kontrolinę sumą ir skaitmeninį parašą (Ed25519, su programoje įrašytu viešuoju raktu) ir, jei kas nors nesutampa, ištrina failą ir niekada jo neatidaro. Tada įdiegia: „Windows“ diegimo programa pati užsidaro ir vėl atsidaro, vienas failas ir AppImage pakeičiami, „Linux“ paketai paprašo sistemos slaptažodžio (pkexec), „Mac“ programa pakeičiama aplanke Programos. Docker viduje atnaujinimo nėra: atsisiunčiamas naujas vaizdas. Kur tai nenumatyta, parodo SHA-256 kontrolinę sumą ir atidaro atsisiuntimo puslapį.",
      "Master Organizer yra laisva programinė įranga (GPL-3.0-or-later), teikiama tokia, kokia yra, ir be garantijų. Laikykite svarbių failų atsarginę kopiją, tikrinkite peržiūrą ir naudokite ją tik su failais, kuriuos turite teisę tvarkyti."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): atidaro 7z ir rar skyriuje Archyvai. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) arba pacman (p7zip);",
       "WinRAR / UnRAR (nuosavybinė): atidaro rar failus, kai 7-Zip nėra. winget Windows, Homebrew Mac; Linux – ne;",
       "Ghostscript (AGPL-3.0): suspaudžia PDF. winget, Homebrew, apt, dnf, zypper arba pacman;",
+      "OptiScaler (GPL-3.0): skyriuje DLSS ir FSR priverčia žaidimus, turinčius DLSS, FSR 2 arba XeSS, naudoti AMD FSR. <strong>Įdiegti OptiScaler</strong> atsisiunčia jį iš GitHub, patikrina jo SHA-256 kontrolinę sumą ir šalia žaidimo padeda tik laisvus jo failus, įskaitant fakenvapi (MIT) ne NVIDIA plokštėms: uždaros bibliotekos, esančios tame pačiame archyve, paliekamos nuošalyje. <strong>Pašalinti OptiScaler</strong> pašalina tai, ką ten padėjo. Windows ir Linux su Proton, ne Mac;",
+      "AMD FidelityFX SDK (MIT): FSR 3.1 biblioteka, kurią naudoja OptiScaler, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Ji atsisiunčiama iš GitHub, iš projekto GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, kartu su OptiScaler, ir jos kontrolinė suma patikrinama. Su naujomis AMD tvarkyklėmis DirectX 12 žaidimuose pati tvarkyklė gali pateikti savo FSR 4 vietoj 3.1: tai tvarkyklės, o ne Master Organizer dalis;",
+      "UnityUpscalerBridge (GPL-3.0): suteikia FSR žaidimams, sukurtiems su Unity (2019 arba naujesne), kurie neturi nei DLSS, nei FSR, nei XeSS. Atsisiunčiamas iš GitHub su SHA-256 patikra, kai pirmą kartą įdiegiate OptiScaler viename iš tokių žaidimų. Tai jaunas projektas: daugelyje žaidimų jis pagerina vaizdą, bet nepadaro jų greitesnių;",
+      "Stuttometer (GPL-3.0): įrašo, kodėl žaidimas trūkčioja, skyriuje Trūkčiojimai žaidimuose. Tik Windows (64 bitų Intel/AMD): <strong>Įdiegti</strong> atsisiunčia jį iš GitHub, patikrina jo SHA-256 kontrolinę sumą ir įdeda į programos duomenis; kontrolinė suma dar kartą patikrinama prieš kiekvieną įrašymą. Jis neturi skaitmeninio parašo ir kaip administratorius veikia tik tol, kol įrašinėjate. <strong>Pašalinti</strong> jį pašalina;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): naudojamos diskams ir garso CD."
      ],
      "Ieškomi PDF naudoja Tesseract (Apache 2.0 licencija); Diskų būklė Linux ir macOS naudoja smartmontools (GPL). Jie įdiegiami iš savo skyrių, tik jums paprašius.",

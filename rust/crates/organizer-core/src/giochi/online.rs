@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Quello che di un gioco si sa solo dalla rete: se si gioca online e contro chi (le categorie del negozio di
-//! Steam, che valgono anche per lo stesso gioco preso altrove) e l'elenco degli anti-cheat di oggi
-//! ([`anticheat::aggiorna`]). Solo quando lo si chiede: Steam riceve i nomi dei giochi. La risposta resta fra i dati
+//! Steam, che valgono anche per lo stesso gioco preso altrove), l'anti-cheat che la sua scheda su Steam dichiara
+//! e l'elenco degli anti-cheat di oggi ([`anticheat::aggiorna`]). Solo quando lo si chiede: Steam riceve i nomi dei giochi. La risposta resta fra i dati
 //! del programma, e [`super::trova`] la rimette su ogni gioco.
 
 use std::collections::BTreeMap;
@@ -69,11 +69,30 @@ fn gioca(categorie: &[u64]) -> Option<Gioca> {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 struct Scheda {
     gioca: Option<Gioca>,
     /// «Valve Anti-Cheat enabled»
     vac: bool,
+    /// l'anti-cheat che la scheda dichiara, col nome che usiamo qui; «?» = lo dichiara, ma la risposta non dice quale
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    dichiarato: Option<String>,
+    /// ... e che lavora con un driver di sistema («Uses Kernel Level Anti-Cheat»)
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    nel_sistema: bool,
+    /// Steam non ha mandato i dettagli, o le categorie: di quelli vale quello che si sapeva
+    #[serde(skip)]
+    senza_dettagli: bool,
+    #[serde(skip)]
+    senza_categorie: bool,
+}
+
+/// Dalla dichiarazione della scheda («Uses Anti-Cheat Software»): chi vende il gioco la scrive da se', e non tutti
+/// la scrivono. Se c'e' la voce, anche vuota, l'anti-cheat c'e': il nome arriva solo quando e' uno di quelli che
+/// Steam ha in elenco, non quando e' scritto a mano (visto il 24/12/2026 su cinque pagine con la voce vuota).
+fn dichiarato(v: &Value) -> Option<String> {
+    let nome = v.as_object()?.get("name").and_then(Value::as_str).and_then(anticheat::nostro);
+    Some(nome.filter(|n| !n.is_empty()).unwrap_or_else(|| "?".to_string()))
 }
 
 #[derive(Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -107,6 +126,14 @@ pub(super) fn riporta(giochi: &mut [Gioco]) {
         g.online = x.gioca.or(g.online);
         if x.vac && puo_essere_di_steam(g) && !g.anticheat.iter().any(|a| a == anticheat::VAC) {
             g.anticheat.push(anticheat::VAC.to_string());
+        }
+        // quello di Valve c'e' solo nella copia di Steam; uno senza nome non aggiunge niente a chi ne ha gia' uno
+        let suo = x.dichiarato.as_deref().filter(|d| *d != anticheat::VAC || puo_essere_di_steam(g));
+        g.driver |= suo.is_some() && x.nel_sistema;
+        match suo {
+            Some("?") if g.anticheat.is_empty() => g.anticheat.push(t(anticheat::PROPRIO)),
+            Some(d) if d != "?" && !g.anticheat.iter().any(|a| a == d) => g.anticheat.push(d.to_string()),
+            _ => {}
         }
     }
 }
@@ -153,16 +180,27 @@ fn id_dal_nome(nome: &str) -> Esito<Option<u32>> {
 
 fn schede(id: &[u32]) -> Esito<BTreeMap<u32, Scheda>> {
     let voci: Vec<Value> = id.iter().map(|i| serde_json::json!({ "appid": i })).collect();
-    let chiesto = serde_json::json!({ "ids": voci, "context": { "language": "english", "country_code": "US" }, "data_request": {} });
+    // coi dettagli in piu' arriva anche la dichiarazione dell'anti-cheat
+    let cosa = serde_json::json!({ "include_extra_details": true });
+    let chiesto = serde_json::json!({ "ids": voci, "context": { "language": "english", "country_code": "US" }, "data_request": cosa });
     let v = leggi(SCHEDE, &[("input_json", &chiesto.to_string())])?;
     let Some(voci) = v.pointer("/response/store_items").and_then(Value::as_array) else {
         return Err(Errore::valore(t("La risposta del sito non si capisce.")));
     };
     let una = |x: &Value| {
         let id: u32 = x.get("appid")?.as_u64()?.try_into().ok()?;
+        let voce = x.pointer("/extra_details/anticheat");
+        let dichiarato = voce.and_then(dichiarato);
+        let categorie = x.get("categories").and_then(Value::as_object);
+        let senza_categorie = categorie.is_none();
+        if senza_categorie && dichiarato.is_none() {
+            return None; // ritirato, o la risposta non dice niente
+        }
         let categorie: Vec<u64> =
-            x.get("categories")?.as_object()?.values().filter_map(Value::as_array).flatten().filter_map(Value::as_u64).collect();
-        Some((id, Scheda { gioca: gioca(&categorie), vac: categorie.contains(&8) }))
+            categorie.into_iter().flat_map(|c| c.values()).filter_map(Value::as_array).flatten().filter_map(Value::as_u64).collect();
+        let nel_sistema = voce.and_then(|v| v.get("kernel_mode")).and_then(Value::as_bool).unwrap_or(false);
+        let senza_dettagli = x.get("extra_details").is_none();
+        Some((id, Scheda { gioca: gioca(&categorie), vac: categorie.contains(&8), dichiarato, nel_sistema, senza_dettagli, senza_categorie }))
     };
     Ok(voci.iter().filter_map(una).collect())
 }
@@ -243,9 +281,18 @@ fn ricorda(trovati: Vec<(String, u32)>, mut nuove: BTreeMap<u32, Scheda>) -> Esi
     let f = file();
     condiviso::sotto_lucchetto(&f, || {
         let mut s = carica();
+        for (i, x) in &mut nuove {
+            let Some(prima) = s.per_id.get(i) else { continue };
+            if x.senza_dettagli {
+                (x.dichiarato, x.nel_sistema) = (prima.dichiarato.clone(), prima.nel_sistema);
+            }
+            if x.senza_categorie {
+                (x.gioca, x.vac) = (prima.gioca, prima.vac);
+            }
+        }
         for (k, i) in trovati {
             if let Some(x) = nuove.get(&i) {
-                s.per_nome.insert(k, *x);
+                s.per_nome.insert(k, x.clone());
             }
         }
         s.per_id.append(&mut nuove);
@@ -291,9 +338,10 @@ mod prove {
             }
             if r.url.starts_with(SCHEDE) {
                 return Ok(br#"{"response":{"store_items":[
-                    {"appid":9999930,"success":1,"categories":{"supported_player_categoryids":[2,1,49,36],"feature_categoryids":[22,8]}},
-                    {"appid":9999931,"success":1,"categories":{"supported_player_categoryids":[2,1,38]}},
-                    {"appid":9999932,"success":1,"categories":{"supported_player_categoryids":[2]}},
+                    {"appid":9999930,"success":1,"categories":{"supported_player_categoryids":[2,1,49,36],"feature_categoryids":[22,8]},
+                     "extra_details":{"anticheat":{"kernel_mode":true,"uninstall_completely":true,"name":"Easy Anti-Cheat","name_loc":"Store_AntiCheat_Type_easyac"}}},
+                    {"appid":9999931,"success":1,"categories":{"supported_player_categoryids":[2,1,38]},"extra_details":{"anticheat":{"kernel_mode":true}}},
+                    {"appid":9999932,"success":1,"categories":{"supported_player_categoryids":[2]},"extra_details":{"is_free":false}},
                     {"appid":9999933,"success":42}]}}"#.to_vec());
             }
             elenco.lock().unwrap().take().unwrap_or(Err(ErroreRete::Http(404))).map(String::into_bytes)
@@ -344,12 +392,28 @@ mod prove {
         // l'elenco, un nome solo per i due «Drago IV» (e niente per «Ab»), una richiesta per tutte le schede
         let c = chiesti.lock().unwrap().clone();
         assert_eq!(c.len(), 3, "{c:?}");
-        assert!(c[1].to_lowercase().contains("term=drago") && c[2].contains("9999930"));
+        assert!(c[1].to_lowercase().contains("term=drago") && c[2].contains("9999930") && c[2].contains("include_extra_details"));
         riporta(&mut v);
         let di = |i: usize| (v[i].online, v[i].anticheat.clone());
-        assert_eq!(di(0), (Some(Gioca::Contro), vec!["VAC".to_string()]));
-        assert_eq!((di(1).0, di(2).0), (Some(Gioca::Insieme), Some(Gioca::Insieme)));
-        assert_eq!((di(3).0, di(4).0, di(5).0), (Some(Gioca::Soli), None, None));
+        // la categoria di Steam e quello che la scheda dichiara
+        assert_eq!(di(0), (Some(Gioca::Contro), vec!["VAC".to_string(), "Easy Anti-Cheat".to_string()]));
+        // dichiarato senza nome: vale anche per lo stesso gioco preso altrove
+        assert_eq!((di(1), di(2)), ((Some(Gioca::Insieme), vec![t(anticheat::PROPRIO)]), (Some(Gioca::Insieme), vec![t(anticheat::PROPRIO)])));
+        assert_eq!((di(3), di(4).0, di(5).0), ((Some(Gioca::Soli), vec![]), None, None));
+        // a rifarlo non si ripete niente, e chi ha gia' un nome non prende quello senza
+        riporta(&mut v);
+        assert_eq!((v[0].anticheat.len(), v[1].anticheat.len()), (2, 1));
+        let mut gia = vec![Gioco { anticheat: vec!["Warden".into()], ..gioco("Drago IV", Negozio::Battlenet, "x") }];
+        riporta(&mut gia);
+        assert_eq!(gia[0].anticheat, ["Warden"]);
+        // dichiarato nel sistema: lo dice anche a chi legge, col nome o senza
+        assert_eq!(v.iter().map(|g| g.driver).collect::<Vec<_>>(), [true, true, true, false, false, false]);
+        // il nome che si trova dopo, nell'elenco o nella cartella, prende il posto di quello senza nome
+        let mut elenco = Gioco { nome: "Valorant".into(), anticheat: vec![t(anticheat::PROPRIO)], ..v[1].clone() };
+        super::super::riconosci(&mut elenco, &Ferma::nuovo());
+        assert_eq!(elenco.anticheat, ["Vanguard"]);
+        super::super::riconosci(&mut v[1], &Ferma::nuovo());
+        assert_eq!(v[1].anticheat, [t(anticheat::PROPRIO)], "se non se ne trova un altro resta");
         // l'elenco nuovo vale subito, e quello del programma resta
         assert_eq!(anticheat::di("Nuovissimo", Some(9_999_930), None, &|| false), ["RICOCHET"]);
         assert_eq!(anticheat::di("x", Some(730), None, &|| false), ["VAC"]);
@@ -400,11 +464,59 @@ mod prove {
         let fermato = controlla(&v, &ferma, &|n, _| if n == 1 { ferma.ferma() });
         assert!(matches!(fermato, Err(Errore::Annullato)));
         assert!(!chiesti.lock().unwrap().iter().any(|u| u.contains("persona")), "{chiesti:?}");
-        ricorda(vec![("dragoiv".into(), 5)], BTreeMap::from([(5, Scheda { gioca: Some(Gioca::Insieme), vac: true })])).unwrap();
+        let di_valve = Scheda { gioca: Some(Gioca::Insieme), vac: true, dichiarato: Some("VAC".into()), ..Default::default() };
+        ricorda(vec![("dragoiv".into(), 5)], BTreeMap::from([(5, di_valve)])).unwrap();
         riporta(&mut v);
         assert_eq!((v[0].online, v[1].online, v[2].online), (None, None, Some(Gioca::Insieme)));
         assert!(v[2].anticheat.is_empty() && v[3].anticheat == ["VAC"], "quello di Valve c'e' solo nella copia di Steam");
         assert!(quando().is_some());
+    }
+
+    /// Quello che la scheda dichiara, coi nomi che usiamo qui; e un file scritto da una versione di prima si legge.
+    #[test]
+    fn l_anticheat_dichiarato_dalla_scheda() {
+        let di = |x: &str| dichiarato(&serde_json::from_str(x).unwrap());
+        assert_eq!(di(r#"{"kernel_mode":true,"name":"Denuvo","name_loc":"x"}"#).as_deref(), Some("Denuvo Anti-Cheat"));
+        assert_eq!(di(r#"{"name":"VAC (Valve Anti-Cheat)"}"#).as_deref(), Some("VAC"));
+        assert_eq!(di(r#"{"kernel_mode":true,"name":"Anti-Cheat Expert (ACE)"}"#).as_deref(), Some("Anti-Cheat Expert (ACE)"));
+        assert_eq!(di(r#"{"kernel_mode":true,"name":"SARD Anti-Cheat"}"#).as_deref(), Some("SARD"));
+        // la voce c'e', il nome no (o non si legge): dichiarato lo stesso
+        for senza in ["{}", r#"{"kernel_mode":true}"#, r#"{"kernel_mode":false}"#, r#"{"boot_protection":true}"#, r#"{"name":""}"#, r#"{"name":7}"#, r#"{"name":"\u200b"}"#] {
+            assert_eq!(di(senza).as_deref(), Some("?"), "{senza}");
+        }
+        assert_eq!((di("null"), di("[]"), di("true")), (None, None, None));
+        // quello che scrive il sito non e' fidato: niente a capo, niente separatori, non piu' di tanto
+        let sporco = di(r#"{"name":"Uno\tdue|tre\nquattro"}"#).unwrap();
+        assert!(!sporco.contains(['\t', '\n', '|']), "{sporco}");
+        assert!(di(&format!(r#"{{"name":"{}"}}"#, "x".repeat(500))).unwrap().chars().count() <= 60);
+        let vecchio: Saputi = serde_json::from_str(r#"{"per_id":{"5":{"gioca":"Soli","vac":false}}}"#).unwrap();
+        assert_eq!(vecchio.per_id[&5], Scheda { gioca: Some(Gioca::Soli), ..Default::default() });
+        assert_eq!(serde_json::to_string(&vecchio).unwrap(), r#"{"per_id":{"5":{"gioca":"Soli","vac":false}},"per_nome":{}}"#);
+    }
+
+    /// Una risposta senza i dettagli non cancella la dichiarazione che si sapeva; una coi dettagli e senza la voce si'.
+    #[test]
+    fn una_risposta_a_meta_non_cancella_la_dichiarazione() {
+        let p = Prova::nuova();
+        let risponde = |voce: &str| {
+            let testo = format!(r#"{{"response":{{"store_items":[{{"appid":77,"success":1{voce}}}]}}}}"#);
+            let finto: ScaricaFinto = Arc::new(move |r: &Richiesta| if r.url.starts_with(SCHEDE) { Ok(testo.clone().into_bytes()) } else { Err(ErroreRete::Http(404)) });
+            p.innesta("rete.scarica", finto);
+            let mut v = vec![gioco("Settantasette", Negozio::Steam, "77")];
+            let trovati = controlla(&v, &Ferma::nuovo(), &|_, _| {}).unwrap().trovati;
+            riporta(&mut v);
+            (trovati, v[0].anticheat.join("|"), v[0].driver, v[0].online)
+        };
+        let categorie = r#","categories":{"supported_player_categoryids":[2,1,36]}"#;
+        let battleye = r#","extra_details":{"anticheat":{"kernel_mode":true,"name":"BattlEye"}}"#;
+        assert_eq!(risponde(&format!("{categorie}{battleye}")), (1, "BattlEye".into(), true, Some(Gioca::Contro)));
+        assert_eq!(risponde(categorie), (1, "BattlEye".into(), true, Some(Gioca::Contro)));
+        assert_eq!(risponde(&format!(r#"{categorie},"extra_details":{{}}"#)), (1, String::new(), false, Some(Gioca::Contro)));
+        // senza le categorie resta quello che si sapeva, VAC compreso; senza niente la scheda non dice niente
+        assert_eq!(risponde(battleye), (1, "BattlEye".into(), true, Some(Gioca::Contro)));
+        assert_eq!(risponde(&categorie.replace("36", "36,8")).1, "VAC|BattlEye");
+        assert_eq!(risponde(r#","extra_details":{"anticheat":{}}"#), (1, "VAC".into(), false, Some(Gioca::Contro)));
+        assert_eq!(risponde("").0, 0);
     }
 
     /// Coi siti veri.
@@ -414,11 +526,18 @@ mod prove {
         let p = Prova::nuova();
         p.ambiente("ORGANIZER_SENZA_RETE", None);
         let mut v = vec![gioco("Counter-Strike 2", Negozio::Steam, "730"), gioco("Diablo IV", Negozio::Battlenet, "x"), gioco("The Witcher 3", Negozio::Steam, "292030")];
+        v.push(gioco("Delta Force", Negozio::Steam, "2507950"));
+        v.push(gioco("Alien Swarm: Reactive Drop", Negozio::Steam, "563560"));
         let fatto = controlla(&v, &Ferma::nuovo(), &|_, _| {}).unwrap();
-        assert_eq!(fatto, Fatto { trovati: 3, problemi: vec![] });
+        assert_eq!(fatto, Fatto { trovati: 5, problemi: vec![] });
         riporta(&mut v);
         assert!(v[0].online.is_some_and(Gioca::online) && v[0].anticheat == ["VAC"], "{:?}", v[0]);
         assert!(v[1].online.is_some_and(Gioca::online) && v[2].online == Some(Gioca::Soli), "{v:?}");
+        // dichiarato dalla scheda: il 24/12/2026 «Anti-Cheat Expert (ACE)», che lavora nel sistema
+        assert!(v[3].anticheat == ["Anti-Cheat Expert (ACE)"] && v[3].driver, "{:?}", v[3]);
+        // la voce c'e' ed e' vuota: la pagina dice «Uses Anti-Cheat Software», col nome scritto a mano
+        assert!(!v[4].anticheat.is_empty() && !v[4].driver, "{:?}", v[4]);
+        assert!(v[2].anticheat.is_empty());
         assert!(di_oggi_c_e());
     }
 

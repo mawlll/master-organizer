@@ -25,10 +25,19 @@ if (-not $Esecuzione) {
 }
 Write-Host "esecuzione $Esecuzione"
 
+$senzaRete = 0
 for ($giro = 1; ; $giro++) {
     & $gh run watch $Esecuzione -R $repo --exit-status --interval 60 | Out-Null
     if ($LASTEXITCODE -eq 0) { break }
-    $lavori = (& $gh run view $Esecuzione -R $repo --json jobs | ConvertFrom-Json).jobs
+    # la rete e' caduta, non i lavori: l'esecuzione su GitHub va avanti da sola, e si torna a seguirla
+    $stato = & $gh run view $Esecuzione -R $repo --json status,jobs | ConvertFrom-Json
+    if (-not $stato -or $stato.status -ne 'completed') {
+        if (++$senzaRete -gt 60) { throw "non riesco a seguire l'esecuzione $Esecuzione" }
+        Start-Sleep -Seconds 60
+        $giro--
+        continue
+    }
+    $lavori = $stato.jobs
     $caduti = @($lavori | Where-Object { $_.conclusion -ne 'success' })
     if ($caduti.Count -eq 0) { throw "non riesco a seguire l'esecuzione $Esecuzione" }
     # annullata a mano (lavori con passi gia' eseguiti e poi interrotti): mai rilanciarla, si
@@ -55,6 +64,9 @@ New-Item -ItemType Directory -Force $Uscita | Out-Null
 $file = @(Get-ChildItem -LiteralPath $tmp -Recurse -File -Filter '*.dmg*')
 $dmg = @($file | Where-Object { $_.Name -like '*.dmg' })
 if ($dmg.Count -ne 2) { throw "attesi due .dmg, trovati $($dmg.Count)" }
+# la CI compila quello che c'e' su GitHub: senza il push sarebbe la versione di prima, sopra i file gia' pubblicati
+$v = (Select-String -LiteralPath (Join-Path $radice 'rust\Cargo.toml') -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+if ($dmg | Where-Object { $_.Name -notlike "*-$v-macos-*" }) { throw "i .dmg non sono della ${v}: manca il push?" }
 foreach ($f in $file) { Copy-Item -LiteralPath $f.FullName -Destination $Uscita -Force }
 foreach ($d in $dmg) {
     $atteso = ((Get-Content -LiteralPath (Join-Path $Uscita "$($d.Name).sha256") -Raw) -split '\s+')[0]

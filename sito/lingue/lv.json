@@ -96,6 +96,10 @@
     "Jūsu pasts, nokopēts mapēs kopā ar pielikumiem (IMAP, Gmail, Outlook), un atskaņošanas saraksti, izlase un skatītais no Spotify, YouTube, Trakt un citiem pakalpojumiem failos, kas paliek jūsu."
    ],
    [
+    "Videospēles",
+    "Spēles no Steam, Epic, GOG un dažiem citiem veikaliem vienā sarakstā, ar aizņemto vietu un anti-cheat, ja tas ir atpazīts. Bezmaksas spēles, ko var saņemt šobrīd, un FSR DLSS vietā ar OptiScaler. Sistēmā Windows arī veiktspējai svarīgie iestatījumi un tas, kas liek spēlei raustīties."
+   ],
+   [
     "Tagi",
     "mp3, m4a, flac, ogg un opus tagi un vāki, PDF un EPUB metadati masveidā: vienādas vērtības, no faila nosaukuma vai ar numerāciju. Atsaukšana no žurnāla."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
  },
  "novita": {
+  "0.28.0": [
+   "Jauna grupa Videospēles. Instalētās spēles: spēles no Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar un Heroic vienā sarakstā, ar aizņemto vietu, pēdējo spēlēšanas reizi, stundām un anti-cheat. Anti-cheat tiek atpazīts pēc spēles failiem, pēc spēļu sarakstiem un pēc tā, ko norāda Steam (pēc „Pārbaudīt tiešsaistē”): ja neviens nav atrasts, tas tomēr var būt. Sistēmā Linux tiek nolasīti Steam un Heroic, Mac datorā arī Epic.",
+   "Instalētās spēles: palaišana, atinstalēšana un, Steam spēlēm, failu pārbaude notiek caur veikalu. Spēles bez veikala pievienojat paši; stundas, ko veikals nesniedz, var ierakstīt vai skaitīt. „Pārbaudīt tiešsaistē” pēc jūsu atbildes „Jā” pajautā Steam, kuras spēles tiek spēlētas tiešsaistē un kādu anti-cheat tās norāda. Sistēmā Windows spēles mapi var saspiest.",
+   "Bezmaksas spēles: spēles, ko šobrīd var saņemt nemaksājot Epic, Steam, GOG, IndieGala, itch.io un citur, ar to, cik tās maksāja iepriekš un līdz kuram laikam, ja vietne to norāda, un ar lapu, kurā tās iegūstat ar savu kontu. Programma neko nesaņem: tā atver lapu.",
+   "Veiktspēja spēlēs (Windows): ekrāna atsvaidzes frekvence, ko izmēģina 15 sekundes, un svarīgie iestatījumi (spēles režīms, spēļu joslas ierakstīšana, enerģijas plāns un, sistēmā Windows 11, logu spēles), ko var mainīt un atgriezt, kā bija. Atmiņa, video draiveris un aizsardzība tiek tikai nolasīti. Sistēmās Linux un Mac sadaļa sniedz tikai dažus ieteikumus.",
+   "DLSS un FSR: parāda, kuras spēles jau var izmantot DLSS, FSR vai XeSS, un, ja lūdzat, noliek OptiScaler blakus spēlei, lai tā izmantotu AMD FSR. Pievieno tikai jaunus brīvās programmatūras failus, un „Noņemt OptiScaler” tos aizvāc. Nekad tur, kur atpazīst anti-cheat. Citās tiešsaistes spēlēs programma brīdina, bet neatsakās to instalēt: lietojiet to tikai spēlēšanai vienatnē. Sistēmā Windows un sistēmā Linux ar Proton, ne Mac datorā.",
+   "Raustīšanās spēlēs (tikai Windows): ieraksta, kamēr spēlējat, un norāda katra rāviena visticamāko cēloni, piemēram, draiveri, disku, citu programmu vai videokarti. Izmanto Stuttometer, cita autora bezmaksas un atvērtu programmu, kas tiek lejupielādēta tikai tad, ja to lūdzat; vajadzīga administratora atļauja.",
+   "Instalētās spēles, kā arī DLSS un FSR: anti-cheat tiek atpazīti arī pēc nosaukuma, kāds spēlei ir citos veikalos (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): pārbaudīti 155 nosaukumi, daži ņemti no nosaukuma veikalā.",
+   "Klikšķi un makro: pirms pirmās palaišanas lūdz vienu reizi izlasīt brīdinājumu par tiešsaistes spēlēm. Kamēr to neesat pieņēmuši, F6 un F7 neko nepalaiž.",
+   "Izlabots (Vērot): fails, kas jau bija mapē, kad ieslēdzāt vērošanu, vairs netiek uzskatīts par jaunu, ja to maināt vai pārdēvējat. Tas pats attiecas uz failu, ko atsaukšana nolikusi atpakaļ vietā.",
+   "Izlabots (Vērot, Linux un Mac): ja vērotās mapes disks tiek atvienots un pēc tam atgriežas, tā faili vairs neizskatās visi jauni. Ja tiek atvienots disks, uz kuru kārtojat, faili gaida tur, kur tie ir, nevis nonāk tukšajā mapē, kas palikusi tā vietā.",
+   "Ierobežojumi, kas jāzina: „DLSS un FSR” izmēģināts sistēmā Windows 11 ar Radeon RX 6600 un testa programmu, kas pieprasa DLSS tā, kā to dara spēle (DirectX 12 un 11), nevis komerciālā spēlē. Saspiešana izmēģināta ar īstas spēles kopiju. Īstā gadījumā vēl nav izmēģināts: ierakstīšana ar Stuttometer; ekrāna atsvaidzes frekvences maiņa un sadaļas „Veiktspēja spēlēs” slēdži (pārbaudīti ar viltotu ekrānu un viltotu Windows reģistru); palaišana, pārbaude un atinstalēšana caur veikalu; stundu skaitīšana; visa grupa sistēmās Linux un Mac ar īstām spēlēm."
+  ],
   "0.27.1": [
    "Izlabots (Windows): ja bija ieslēgts “Palaist kā administratoru”, ieplānotie uzdevumi vairs nesākās. Tagad atļauja tiek prasīta tikai, atverot logu, un uzdevumi darbojas ar parastām tiesībām. Jūsu izvēle paliek: viss sakārtojas pats pirmajā atvēršanas reizē.",
    "Izlabots: ja videokarte pārtrauc darbību (draiveris atjaunināts vai iestrēdzis), programma vairs neaizveras darba vidū. Tā ļauj darbam pabeigties un pati atkal atver logu.",
@@ -450,8 +467,8 @@
    "Uzraudzība: vairākas mapes vienlaikus; gaidošie faili paliek sarakstā arī pēc apturēšanas un atkārtotas palaišanas; tukši faili (vēl nesāktas lejupielādes) netiek skaitīti.",
    "Jauna sadaļa Par programmu: vietne, pirmkods, trešo pušu programmu licences un ziedojumi.",
    "Aparatūras monitors: Procesors, atmiņa, videokarte, diski un tīkls reāllaikā, arī logrīkā uz darbvirsmas.",
-   "Programmas: Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; <strong>Pievienot šī datora programmas</strong> pievieno datorā instalētās.",
-   "Datora pārcelšana: <strong>Sākt meklēšanu</strong> parāda šī datora programmas: failā nonāk tikai atzīmētās.",
+   "Programmas: Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; „Pievienot šī datora programmas” pievieno datorā instalētās.",
+   "Datora pārcelšana: „Sākt meklēšanu” parāda šī datora programmas: failā nonāk tikai atzīmētās.",
    "Disku stāvoklis: Temperatūru, darba stundas un kļūdas var nolasīt arī bez administratora tiesībām, ja disks tās sniedz.",
    "Jauna sadaļa Pārvietot programmas (Windows): pārvieto programmu uz citu disku bez pārinstalēšanas, tikai ja to var bez riska.",
    "winget un Homebrew atjauninājumi bez melna loga: josla pie katras programmas un poga Apturēt.",
@@ -633,6 +650,10 @@
       "sadaļa Tīkls, ātruma tests, kad to sākat: apmainās ar testa datiem ar speed.cloudflare.com (Cloudflare, Inc.), kas saņem jūsu IP adresi; ar „Pārbaudīt ātrumu” apmaiņa notiek ar Ookla (Ookla, LLC) Speedtest serveriem, un Ookla saņem jūsu IP adresi un testa datus;",
       "sadaļa Meklējami PDF, pirmoreiz lietojot valodu: valodas fails tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi. Dokumenti tiek nolasīti jūsu datorā un nekur netiek sūtīti;",
       "sadaļa Mūzikas bibliotēka, ja atstājat ķeksi «meklēt gadu un vāciņu tīklā»: izpildītājs un albums kopā ar jūsu IP adresi nonāk pie MusicBrainz un Cover Art Archive (Internet Archive);",
+      "sadaļa Bezmaksas spēles, kad nospiežat <strong>Meklēt bezmaksas spēles</strong>, vai kad atverat sadaļu, ja esat atzīmējuši <strong>Meklēt automātiski, kad atveru šo lapu</strong>: programma nolasa piedāvājumu sarakstu no Epic Games, Steam (Valve), IndieGala un GamerPower. Tie saņem jūsu IP adresi un programmas versiju; Epic Games un Steam arī datorā iestatīto valsti, jo piedāvājumi dažādās valstīs atšķiras. Konts nav vajadzīgs, un nekas par jūsu spēlēm netiek sūtīts. Spēles saņemšanas lapa tiek atvērta jūsu pārlūkprogrammā, tikai tad, ja to lūdzat;",
+      "sadaļa Instalētās spēles, tikai tad, kad nospiežat <strong>Pārbaudīt tiešsaistē</strong> un atbildat „Jā”: programma pajautā Steam (Valve), kuras no jūsu spēlēm tiek spēlētas tiešsaistē un kādu anti-cheat tās norāda, un lejupielādē no GitHub (GitHub, Inc.) pašreizējo anti-cheat sarakstu (projekts AreWeAntiCheatYet). Steam saņem jūsu IP adresi, programmas versiju un, Steam spēlēm, to numuru veikalā, pārējām nosaukumu (ar roku pievienotajām tādu, kādu ierakstījāt), bet ne jūsu kontu; GitHub saņem jūsu IP adresi un programmas versiju. Atbildes paliek jūsu datorā. Viss pārējais sadaļā tiek nolasīts no datora (tas, ko tur ieraksta veikali, spēļu mapes), bez tīkla pieprasījumiem;",
+      "sadaļa DLSS un FSR, tikai tad, kad nospiežat <strong>Instalēt OptiScaler</strong> un atbildat „Jā”, un tikai pirmajā reizē, kad tie ir vajadzīgi: OptiScaler, AMD FSR bibliotēka (FidelityFX) un, Unity spēlēm, kurām tas vajadzīgs, UnityUpscalerBridge tiek lejupielādēti no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi un programmas versiju. Katra faila kontrolsumma tiek pārbaudīta, un nekas par jūsu spēlēm netiek sūtīts. Pēc tam OptiScaler darbojas spēles iekšienē: Master Organizer izslēdz tā jaunu versiju meklēšanu, ko tas citādi veiktu pats;",
+      "sadaļa Raustīšanās spēlēs (tikai Windows), tikai tad, kad nospiežat <strong>Instalēt</strong> un atbildat „Jā”: Stuttometer tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi un programmas versiju, un tiek pārbaudīta tā SHA-256 kontrolsumma. Master Organizer nolasa ierakstu no faila, ko Stuttometer ieraksta datorā, un nevienam to nesūta;",
       "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Logs un darba gaita",
     [
-     "Kreisajā pusē ir izvēlne, sadalīta grupās: Pārskats, Failu rīki, Pārbaude, Automātiski, Mediji un Sistēma. Labajā pusē ir izvēlētā sadaļa ar virsrakstu un palīdzības rindu. Apakšā ir statusa josla ar progresu, pogu <strong>Apturēt</strong>, ziņojumiem, pogu <strong>Gaišā tēma</strong> vai <strong>Tumšā tēma</strong> un <strong>Informācija un licence</strong>.",
+     "Kreisajā pusē ir izvēlne, sadalīta grupās: Pārskats, Failu rīki, Pārbaude, Automātiski, Mediji, Eksports, Videospēles, Dators un Sistēma. Labajā pusē ir izvēlētā sadaļa ar virsrakstu un palīdzības rindu. Apakšā ir statusa josla ar progresu, pogu <strong>Apturēt</strong>, ziņojumiem, pogu <strong>Gaišā tēma</strong> vai <strong>Tumšā tēma</strong> un <strong>Informācija un licence</strong>.",
      "Kad programma atveras, jūs sākat no sadaļas <strong>Sākums</strong>: katrai sadaļai ir flīze ar divām rindām, kas paskaidro, kam tā paredzēta. Noklikšķinot uz flīzes, sadaļa atveras.",
      "Lai uzreiz pārietu uz sadaļu, nospiediet <kbd>Ctrl</kbd>+<kbd>K</kbd> (Mac datorā <kbd>Cmd</kbd>+<kbd>K</kbd>) un ierakstiet daļu no tās nosaukuma vai no tā, ko vēlaties izdarīt. <kbd>Enter</kbd> atver pirmo atrasto sadaļu, <kbd>Esc</kbd> aizver meklēšanu.",
      "Gandrīz katra sadaļa strādā ar mapi. To var izvēlēties trīs veidos:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Instalētās spēles",
+    [
+     "Viens saraksts ar spēlēm no Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox un Heroic. Nolasa to, ko veikali ieraksta datorā: bez tīkla, bez konta, bez izmaiņām. Steam un Heroic arī Mac datorā un sistēmā Linux, Epic arī Mac datorā, pārējie tikai sistēmā Windows. <strong>Meklēt spēles</strong> nolasa sarakstu vēlreiz.",
+     "Spēli bez veikala pievienojat ar <strong>Pievienot spēli...</strong>: izvēlieties programmu, kas to palaiž, pārbaudiet nosaukumu un mapi un apstipriniet. <strong>Meklēt mapē...</strong> atrod daudzas un pievieno tās pēc jūsu piekrišanas. <strong>Noņemt no saraksta</strong> noņem rindu: faili paliek.",
+     "Katrā rindā redzams veikals, aizņemtā vieta, pēdējā spēlēšanas reize, spēlēšanas laiks, anti-cheat, tiešsaiste, statuss un mape. Vieta, ko veikals nesniedz, tiek aprēķināta no mapes. Spēles ar atpazītu anti-cheat ir oranžā krāsā.",
+     "Ja veikals nesniedz stundas, ierakstāt tās paši ar <strong>Ierakstīt stundas...</strong>. Ar <strong>Skaitīt stundas no šī brīža</strong>, pēc jautājuma, tās skaita programma, sākot no jūsu ierakstītajām: katru minūti tā paskatās, kuras programmas ir atvērtas. Tā tikai nolasa, kur atrodas spēle, un nekas neatstāj datoru. Skaita tikai tik ilgi, kamēr Master Organizer ir atvērta, arī kā ikona blakus pulkstenim.",
+     "<strong>Pārbaudīt tiešsaistē</strong>, pēc jautājuma, pajautā Steam, kuras spēles tiek spēlētas tiešsaistē, pret ko un kādu anti-cheat norāda to veikala lapa, un lejupielādē no GitHub šodienas anti-cheat sarakstu (AreWeAntiCheatYet). Tie saņem jūsu IP adresi un nosaukumu „Organizer” ar versiju; Steam arī savu spēļu numurus un pārējo spēļu nosaukumus, ar roku pievienotajām tādus, kādus ierakstījāt, bet ne jūsu kontu. Citur pirktai spēlei vērā tiek ņemta spēle ar tādu pašu nosaukumu Steam veikalā: tas var būt cits izdevums.",
+     "Anti-cheat tiek atpazīti pēc failiem spēles mapē, pēc tā, ko norāda Steam veikala lapa (pēc „Pārbaudīt tiešsaistē”), un pēc spēļu sarakstiem: tiem, kas ir programmā (AreWeAntiCheatYet, GamingOnLinux un nosaukumi, ko citi veikali dod tām pašām spēlēm), un lejupielādētā. Ja neviens nav atrasts, tas tomēr var būt: kolonnā rakstīts „nav atpazīts”, un nekad nav rakstīts, ka spēlei tāda nav.",
+     "<strong>Palaist</strong>, <strong>Pārbaudīt failus</strong> un <strong>Atinstalēt no veikala</strong> notiek caur veikalu: programma lūdz tam paveikt darbu. Atinstalēšanu apstiprināt tur vai, dažiem veikaliem, Windows iestatījumos. Pārbaude ir tikai Steam; palaišanas nav Riot, EA un Rockstar. GOG gadījumā spēles lapa tiek atvērta programmā Galaxy, un no turienes to palaižat vai noņemat; Heroic gadījumā atinstalēšanas nav. Saglabājumi, kas nav mākonī, var pazust: vispirms tos nokopējiet.",
+     "Tikai Windows: <strong>Saspiest mapi</strong> izmanto Windows saspiešanu. Vispirms pasaka, aptuveni cik daudz vietas atbrīvos, un pajautā. Programmas, bibliotēkas un anti-cheat faili netiek aiztikti. Katrs fails tiek nolasīts vēlreiz: ja tas nav identisks iepriekšējam, tas tiek atgriezts nesaspiests un darbs apstājas; ja cita programma to tur atvērtu un to nevar nolasīt vēlreiz, par to tiek paziņots. Kopijas netiek veidotas: failu, kas neatgriežas tāds, kāds bija, atgūstat no veikala vai no savas kopijas. Vajadzīgs NTFS disks; spēles ar DirectStorage tiek noraidītas. <strong>Noņemt saspiešanu</strong> atgriež failus, kādi tie bija. Nav ieteicams tiešsaistes spēlēm. Izmēģināts ar īstas spēles kopiju: katrs fails palika identisks.",
+     "Augšā paliek rinda par tiešsaistes spēlēm ar <strong>Izlasīt brīdinājumu</strong>: automātisku klikšķu, makro un aizstātu failu dēļ jūs var izmest vai bloķēt. Pilno tekstu pieņemat vienu reizi, pirms saspiešanas. Ja izvēlēta spēle, kurai ir anti-cheat, zem pogām izlasīsiet, ar ko riskējat."
+    ]
+   ],
+   [
+    "Bezmaksas spēles",
+    [
+     "Parāda spēles, ko šobrīd var saņemt nemaksājot, pa veikaliem, ar lapu, kurā to izdarīt. Programma neko nesaņem: tā atver lapu, un pārējo izdarāt paši ar savu kontu.",
+     "Piedāvājumi nāk no četriem publiskiem avotiem, bez konta: Epic Games iknedēļas akcijas, Steam 100% atlaidēm, IndieGala lapas un GamerPower saraksta, kas aptver arī GOG, itch.io, konsoles un tālruņus. Nospiediet <strong>Meklēt bezmaksas spēles</strong>. Ar <strong>Meklēt automātiski, kad atveru šo lapu</strong> meklēšana sākas pati, kad atverat lapu, ja saraksta vēl nav, tas ir vecāks par stundu vai pa to laiku kāds piedāvājums ir sācies vai beidzies; bez ķekša programma dodas tiešsaistē tikai tad, kad nospiežat.",
+     "Katrā rindā redzama spēle, kur to saņem, veids (spēle, papildinājums, izmēģinājums, cits), cik tā maksāja, līdz kuram laikam un lapa. Piedāvājumi, kas drīz beidzas, ir pirmie; apakšā, pelēkā krāsā, tie, kas vēl nav sākušies. Beigušies netiek rādīti, un piedāvājums, par kuru ziņo divi avoti, parādās vienreiz. <strong>Rādīt</strong> ļauj izvēlēties starp „Pilnas spēles”, „Spēles papildinājumi”, „Izmēģinājumi un beta versijas” un „Viss”; <strong>Nosaukums vai veikals</strong> filtrē.",
+     "Pogas:",
+     [
+      "<strong>Doties saņemt</strong> atver izvēlētā piedāvājuma lapu pārlūkprogrammā, ja tas jau ir sācies: tur piesakāties ar savu kontu un saņemat spēli;",
+      "<strong>Kopēt adresi</strong> nokopē šīs lapas adresi;",
+      "<strong>Kā saņemt</strong> izskaidro soļus; ja GamerPower tos sniedz, pievieno viņu norādījumus angļu valodā;",
+      "<strong>Amazon Prime spēles</strong> atver Amazon lapu: šīm spēlēm vajadzīgs abonements, un tās var redzēt tikai viņu vietnē."
+     ],
+     "Ko saņem katra vietne: jūsu IP adresi un nosaukumu „Organizer” ar programmas versiju. Epic Games un Steam saņem arī datorā iestatīto valsti, jo akcijas dažādās valstīs atšķiras. Neviens nesaņem jūsu kontu vai jūsu spēļu sarakstu. Kad atverat lapu, ar vietni sazinās jūsu pārlūkprogramma. Piedāvājumam, par kuru ziņo tikai GamerPower, lapa ir GamerPower vietnē.",
+     "Ja kāda vietne neatbild, rinda pasaka, kura, un tās piedāvājumu trūkst. Ja lapa prasa karti, cita konta paroli vai lejupielādēt nezināmu programmu, pametiet to."
+    ]
+   ],
+   [
+    "Veiktspēja spēlēs",
+    [
+     "Parāda tās dažas lietas, kas var palēnināt spēli, un, kur iespējams, maina tās. Neviens nevar apsolīt, cik daudz iegūsiet. Datora aizsardzība netiek izslēgta, un spēļu faili netiek aiztikti. <strong>Nolasīt vēlreiz</strong> atsvaidzina redzamo.",
+     "Sistēmā Windows katram ekrānam redzat izšķirtspēju, atsvaidzes frekvenci (Hz) un to, vai tā var būt augstāka. Izvēlnē izvēlieties citu frekvenci: tas ir 15 sekunžu izmēģinājums. Ar <strong>Paturēt šo frekvenci</strong> tā paliek. Ar <strong>Atgriezties pie iepriekšējās</strong> ekrāns uzreiz atgriežas, kā bija; ja neatbildat vai aizverat programmu, tas atgriežas pats.",
+     "Zemāk ir četri Windows iestatījumi:",
+     [
+      "<strong>Windows spēles režīms</strong>: Windows dod priekšroku spēlei un atliek atjauninājumus. Labāk atstāt ieslēgtu;",
+      "<strong>Spēļu joslas ierakstīšana</strong>: ja nekad neierakstāt video ar spēļu joslu, varat to izslēgt. Kad tā ir izslēgta, tās klipi un ekrāna tvērumi vairs nedarbojas;",
+      "<strong>Logu spēļu optimizācija</strong>: DirectX 10 un 11 spēlēm logā vai logā bez apmales. Pastāv tikai sistēmā Windows 11 un stājas spēkā no nākamās spēles palaišanas;",
+      "<strong>Enerģijas plāns</strong>: ar „Enerģijas taupītājs” procesors lēni darbojas arī spēlēs, un parādās <strong>Pārslēgt uz «Līdzsvarots»</strong>. Tiek pārbaudīts tikai plāns: enerģijas režīms un slēdzis „Enerģijas taupīšanas režīms”, kas atrodas Windows iestatījumos, joprojām var palēnināt darbību."
+     ],
+     "Pirmos trīs maina ar <strong>Ieslēgt</strong> un <strong>Izslēgt</strong>. Pirms maina kādu no četriem, programma pieraksta, kāds tas bija, failā <span class=\"file\">giochi_impostazioni.json</span>, savos datos. Kamēr vērtība ir tā, ko iestatīja programma, parādās <strong>Atgriezt, kā bija</strong> un atgriež to iepriekšējā stāvoklī. Ja pa to laiku esat to mainījuši no Windows, programma to neaiztiek.",
+     "Pārējais tiek tikai nolasīts, ar paskaidrojumu:",
+     [
+      "<strong>Atmiņa</strong>: ar kādu ātrumu tā darbojas un vai moduļi norāda lielāku. To var mainīt tikai no BIOS;",
+      "<strong>Video draiveris</strong>: datums, ar piezīmi, ja tas ir vecāks par deviņiem mēnešiem;",
+      "<strong>Aparatūras paātrinātā GPU plānošana</strong>: ieslēgta, izslēgta vai nav pieejama;",
+      "<strong>Datora aizsardzība</strong>: Secure Boot, TPM 2.0 un atmiņas integritāte. Dažas tiešsaistes spēles nesākas, ja kāda no tām ir izslēgta."
+     ],
+     "Nekas šajā sadaļā neprasa administratora tiesības. Atsvaidzes frekvences maiņa un Windows slēdži ir pārbaudīti ar viltotu ekrānu un viltotu reģistru, vēl ne īstā Windows sistēmā.",
+     "Mac datorā un sistēmā Linux nav ko mainīt. Mac rāda vienu rindu par savu spēles režīmu, kas ar Apple procesoriem un macOS 14 vai jaunāku ieslēdzas pats, kad spēle pāriet pilnekrānā. Linux pasaka, vai ir instalēts GameMode, ar <strong>Kopēt rindu</strong>, lai nokopētu <code>gamemoderun %command%</code>, kas jāieliek spēles palaišanas opcijās Steam, un kā iestatīts procesora ātrums. GameMode ielādē spēlē nelielu bibliotēku: ja tiešsaistes spēlei ir anti-cheat, vispirms izlasiet tās noteikumus."
+    ]
+   ],
+   [
+    "DLSS un FSR",
+    [
+     "DLSS, FSR un XeSS liek spēlei zīmēt mazāku attēlu un to palielināt: parasti vairāk kadru un nedaudz mazāk ass attēls. Īstais DLSS ir slēgts un darbojas tikai ar NVIDIA RTX kartēm: no šejienes to pievienot nevar. OptiScaler ir citu autoru brīvā programmatūra (GPL-3.0): spēlēs, kurām ir DLSS, FSR 2 vai XeSS, tā liek tām izmantot AMD FSR, kas darbojas ar jebkuru karti.",
+     "<strong>Meklēt spēles</strong> apskata instalētās spēles. Saraksts pasaka, ko katra <strong>jau atbalsta</strong>, kā redzams pēc tās failiem („nav redzams” nenozīmē, ka tā nav), vai <strong>OptiScaler</strong> var instalēt vai tas jau ir, un atpazīto <strong>anti-cheat</strong>.",
+     "<strong>Instalēt OptiScaler</strong> lūdz apstiprinājumu. Pirmajā reizē lejupielādē failus no GitHub, kas saņem jūsu IP adresi, un pārbauda to kontrolsummu: ja tā nesakrīt, nekas netiek instalēts. No OptiScaler arhīva ņem tikai brīvos failus. Blakus spēles programmai pievieno tikai jaunus failus:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (tas ir OptiScaler) un <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> un <span class=\"file\">fakenvapi.ini</span>, ja nav NVIDIA draivera;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, AMD FSR, ja spēlei tur nav sava;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, saraksts ar to, ko instalēja;",
+      "Unity spēlēs (2019 vai jaunāka), kurām nav nekā, arī UnityUpscalerBridge mapē <span class=\"file\">plugins</span>: tas ir jauns projekts, un daudzās spēlēs tas uzlabo attēlu, bet ne ātrumu."
+     ],
+     "Pēc tam spēles grafikas iestatījumos ieslēdziet DLSS, FSR vai XeSS. Taustiņš Insert atver OptiScaler izvēlni: ja tā neatveras, spēle to nav ielādējusi. Sistēmā Linux vajadzīga arī rinda Steam palaišanas opcijās: <strong>Kopēt Steam rindu</strong> to nokopē.",
+     "Neinstalē, ja:",
+     [
+      "atpazīst anti-cheat: jūs riskētu ar bloķēšanu;",
+      "neatrod spēles programmu vai atrastā ir blakus mapei <span class=\"file\">Engine</span> un parasti ir tikai palaidējs: pareizo norādāt ar <strong>Izvēlēties programmu...</strong>;",
+      "spēle nav 64 bitu;",
+      "jau ir <span class=\"file\">dxgi.dll</span> vai cits fails ar kādu no šiem nosaukumiem, kas pieder citai programmai, vai citu instalēts OptiScaler;",
+      "lietojat Mac: darbojas tikai sistēmā Windows vai sistēmā Linux ar Proton."
+     ],
+     "<strong>Noņemt OptiScaler</strong> noņem tikai Master Organizer instalētos failus, tostarp iestatījumus, kas mainīti no tā izvēlnes. Vispirms aizveriet spēli. Jebkurš cits pa to laiku mainīts fails paliek, un programma pasaka, kurš.",
+     "Paredzēts tikai spēlēšanai vienatnē: tiešsaistes spēle var jūs izmest vai bloķēt, pat ja nav atpazīts neviens anti-cheat. Anti-cheat tiek atpazīti pēc failiem spēles mapē, pēc spēļu sarakstiem un pēc tā, ko norāda Steam veikala lapa (pēc „Pārbaudīt tiešsaistē” sadaļā „Instalētās spēles”). Ja neviens nav atrasts, tas tomēr var būt: programma nekad nesaka, ka spēlei tāda nav. Ja vēlāk tāds parādās tur, kur instalējāt, rinda kļūst „jānoņem”.",
+     "Pārbaudīts sistēmā Windows 11 ar Radeon RX 6600 un testa programmu, kas pieprasa DLSS tā, kā to dara spēle, DirectX 12 un 11 režīmā. Nav pārbaudīts komerciālā spēlē. Ar jaunākiem AMD draiveriem DirectX 12 režīmā savu FSR 4, nevis 3.1, nodrošina draiveris: tā ir draivera, nevis Master Organizer daļa."
+    ]
+   ],
+   [
+    "Raustīšanās spēlēs",
+    [
+     "Kad spēle uz mirkli sastingst, šī sadaļa ieraksta, kamēr spēlējat, un pēc tam norāda visticamāko cēloni, ja to atrod: draiveri, disku, citu programmu, videokarti. Darbu veic Stuttometer, cita autora bezmaksas, atvērta programma (GPL-3.0), kas klausās Windows notikumus, neaiztiekot spēli. Darbojas tikai 64 bitu Windows (Intel/AMD), ne Mac datorā, ne sistēmā Linux.",
+     "Stuttometer nav iekļauts. <strong>Instalēt</strong> lūdz apstiprinājumu, lejupielādē to no GitHub, kas saņem jūsu IP adresi, pārbauda tā SHA-256 kontrolsummu un ievieto programmas datos, mapē <span class=\"file\">Stuttometer</span>. Tam nav digitālā paraksta: tāpēc Master Organizer pārbauda kontrolsummu vēlreiz pirms katras palaišanas un nepalaiž to, ja tā ir mainījusies vai ja tā mapē ir vēl kaut kas. Viens ierobežojums paliek: jebkura jūsu programma var rakstīt šajā mapē, un bibliotēku, kas tur ielikta pēc pārbaudes, Windows varētu ielādēt. <strong>Noņemt</strong> to noņem.",
+     "Ierakstīšanai vajadzīgas administratora tiesības: tikai tā var nolasīt Windows notikumus. Ja to nav, parādās <strong>Palaist kā administratoru</strong>: programma aizveras un tiek palaista no jauna ar tiesībām, un Windows lūdz apstiprinājumu. Kopš tā brīža tā vienmēr atveras šādi, līdz nospiežat <strong>Atgriezties bez administratora tiesībām</strong> sadaļā <strong>Sākums</strong>. Stuttometer kā administrators darbojas tikai tik ilgi, kamēr ierakstāt.",
+     "Laukā <strong>Spēle</strong> ierakstiet spēles programmas nosaukumu vai izvēlieties to no <strong>Atvērtās programmas</strong>. Tukšs lauks nozīmē visas; ja spēle vēl nav atvērta, to gaida. Nospiediet <strong>Ierakstīt, kamēr spēlēju</strong>, spēlējiet, tad atgriezieties un nospiediet <strong>Apturēt ierakstīšanu</strong>. Ja vēl neesat to izdarījuši, vispirms pieņemat brīdinājumu par tiešsaistes spēlēm. Ierakstīšana turpinās arī ar paslēptu logu un apstājas, kad aizverat programmu. Pēc 2000 rāvieniem tā apstājas pati un par to paziņo.",
+     "Sarakstā katram rāvienam ir viena rinda:",
+     [
+      "<strong>laiks</strong> un <strong>spēle</strong>;",
+      "<strong>kas</strong>: sastindzis attēls, nevienmērīgi kadri, darbvirsmas aizkave vai skaņas pārrāvums. Ielādes ekrāni tiek atzīmēti atsevišķi un netiek skaitīti kā rāvieni;",
+      "<strong>ilgums</strong>, <strong>visticamākais cēlonis</strong> un <strong>ticamība</strong>;",
+      "<strong>vaininieks</strong>: iesaistītais draiveris vai programma, ja tas ir zināms."
+     ],
+     "Virs saraksta atrodami trīs biežākie cēloņi, ar to, cik reižu tie gadījušies, un padomu. Izvēloties rindu, tiek parādīta Stuttometer rakstītā detalizētā informācija angļu valodā. Viens rāviens pasaka maz: skatieties uz cēloni, kas atkārtojas visbiežāk. Ja Windows nesniedz visus notikumus, sadaļa brīdina, ka daži cēloņi neparādīsies.",
+     "Tiek saglabāts tikai pēdējais ieraksts: tas ir failā <span class=\"file\">scatti.jsonl</span>, programmas datos, un sadaļa to nolasa vēlreiz, kad to atverat.",
+     "Rāvienu mērīšana nemaina spēles failus, taču neviens nevar garantēt, kā reaģēs anti-cheat: tiešsaistes spēlēs vispirms izlasiet spēles noteikumus. Īstu ierakstu Master Organizer izstrādātāji vēl nav pārbaudījuši."
+    ]
+   ],
+   [
     "Programmas",
     [
      "Instalē jūsu lietotās programmas vienā piegājienā, piemēram, tikko iestatītā datorā. Sarakstu uzrakstāt vienreiz: <strong>Atvērt sarakstu</strong> atver saraksta failu (un izveido to, ja tā nav), <strong>Sākt meklēšanu</strong> to nolasa vēlreiz. Sākumā tajā ir apmēram divdesmit izplatītas programmas, neviena nav atzīmēta; <strong>Pievienot šī datora programmas</strong> pievieno datorā instalētās.",
@@ -1184,7 +1306,7 @@
     "Klikšķi un makro",
     [
      "Automātiski klikšķi ar intervālu un peles un tastatūras makro, ko ierakstīt un atkārtot. F8 (Mac: Esc) aptur visu no jebkura loga.",
-     "F6 palaiž automātiskos klikšķus un F7 izvēlēto makro arī no cita loga, kamēr programma ir atvērta. Makro var eksportēt failā un importēt citā datorā: importējiet tikai tos, kuriem uzticaties.",
+     "F6 palaiž automātiskos klikšķus un F7 izvēlēto makro arī no cita loga, kamēr programma ir atvērta. Makro var eksportēt failā un importēt citā datorā: importējiet tikai tos, kuriem uzticaties. Pirmajā reizē lūdz izlasīt un pieņemt brīdinājumu par tiešsaistes spēlēm: līdz tam F6 un F7 neko nepalaiž.",
      "Windows neļauj klikšķināt un rakstīt logos, kas atvērti kā administratoram, ja Master Organizer tāds nav.",
      "Linux: Wayland to programmām neatļauj: vajadzīga X11 (Xorg) sesija."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (vai mape, ko nosaka XDG_DATA_HOME)."
      ],
      "Privātums: nav konta un nav telemetrijas. Programma izmanto internetu tikai tad, kad jūs to lūdzat: winget, apt, dnf, zypper, pacman vai Homebrew instalēšanai, FFmpeg un ab-av1 lejupielādēm no GitHub un sadaļas Mediji pakalpojumiem (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), kas saņem meklēto nosaukumu un jūsu IP adresi. Pati no sevis, katrā palaišanas reizē, tā nolasa jaunākās versijas numuru no Master Organizer vietnes: vietne saņem jūsu IP adresi un jūsu izmantoto versiju. To var izslēgt sadaļā Iestatījumi.",
-     "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (Ookla, speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi.",
+     "Vienmēr un tikai pēc jūsu pieprasījuma internetā tiek sūtīts arī ātruma tests (Ookla, speed.cloudflare.com), Meklējamo PDF valodu faili (GitHub) un gada un vāciņa meklēšana Mūzikas bibliotēkā (MusicBrainz un Cover Art Archive): tie saņem jūsu IP adresi. Tas pats attiecas arī uz grupu Videospēles: bezmaksas spēlēm (Epic, Steam, IndieGala, GamerPower), pogu „Pārbaudīt tiešsaistē” (Steam un GitHub), kā arī OptiScaler un Stuttometer lejupielādēm (GitHub). Pilns saraksts ar to, kas ko saņem, ir lapā „Privātums”.",
      "Kad iznāk jauna versija, apakšējā joslā parādās poga „Pieejama versija …”. Ja šī instalācija prot atjaunināties pati (Windows instalētājs vai viens fails, AppImage, Linux viens fails, pakotne .deb, Arch vai .rpm, Mac lietotne), programma jautā „Lejupielādēt un instalēt tagad?”: ar „Jā” tā lejupielādē failu no šīs vietnes, pārbauda SHA-256 kontrolsummu un digitālo parakstu (Ed25519, ar programmā ierakstīto publisko atslēgu) un, ja kaut kas nesakrīt, izdzēš failu un nekad to neatver. Pēc tam instalē: Windows instalētājs pats aizveras un atkal atveras, viens fails un AppImage tiek aizstāti, Linux pakotnes prasa sistēmai paroli (pkexec), Mac lietotne tiek aizstāta mapē Applications. Docker iekšienē atjauninājuma nav: tiek lejupielādēts jaunais attēls. Kur tas nav paredzēts, tā parāda SHA-256 kontrolsummu un atver lejupielādes lapu.",
      "Master Organizer ir brīva programmatūra (GPL-3.0-or-later), kas tiek nodrošināta tāda, kāda tā ir, un bez garantijas. Glabājiet svarīgu failu rezerves kopiju, pārbaudiet priekšskatījumu un izmantojiet to tikai ar failiem, kurus jums ir tiesības pārvaldīt."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): atver 7z un rar sadaļā Arhīvi. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) vai pacman (p7zip);",
       "WinRAR / UnRAR (patentēta programmatūra): atver rar failus, ja nav 7-Zip. winget sistēmā Windows, Homebrew Mac datorā; Linux sistēmā nav;",
       "Ghostscript (AGPL-3.0): saspiež PDF failus. winget, Homebrew, apt, dnf, zypper vai pacman;",
+      "OptiScaler (GPL-3.0): sadaļā DLSS un FSR liek spēlēm, kurām ir DLSS, FSR 2 vai XeSS, izmantot AMD FSR. <strong>Instalēt OptiScaler</strong> lejupielādē to no GitHub, pārbauda tā SHA-256 kontrolsummu un noliek blakus spēlei tikai tā brīvos failus, tostarp fakenvapi (MIT) kartēm, kas nav NVIDIA: slēgtās bibliotēkas tajā pašā arhīvā tiek atstātas ārpusē. <strong>Noņemt OptiScaler</strong> aizvāc to, ko tur nolika. Sistēmā Windows un sistēmā Linux ar Proton, ne Mac datorā;",
+      "AMD FidelityFX SDK (MIT): FSR 3.1 bibliotēka, ko izmanto OptiScaler, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Tā tiek lejupielādēta no GitHub, no projekta GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, kopā ar OptiScaler, un tās kontrolsumma tiek pārbaudīta. Ar jaunākiem AMD draiveriem DirectX 12 spēlēs draiveris pats var nodrošināt savu FSR 4, nevis 3.1: tā ir draivera, nevis Master Organizer daļa;",
+      "UnityUpscalerBridge (GPL-3.0): ienes FSR spēlēs, kas veidotas ar Unity (2019 vai jaunāku) un kurām nav ne DLSS, ne FSR, ne XeSS. Tiek lejupielādēts no GitHub ar SHA-256 pārbaudi, kad pirmoreiz instalējat OptiScaler kādā no šīm spēlēm. Tas ir jauns projekts: daudzās spēlēs tas uzlabo attēlu, nepadarot tās ātrākas;",
+      "Stuttometer (GPL-3.0): ieraksta, kāpēc spēle raustās, sadaļā Raustīšanās spēlēs. Tikai Windows (64 bitu Intel/AMD): <strong>Instalēt</strong> lejupielādē to no GitHub, pārbauda tā SHA-256 kontrolsummu un ievieto programmas datos; kontrolsumma tiek pārbaudīta vēlreiz pirms katras ierakstīšanas. Tam nav digitālā paraksta, un kā administrators tas darbojas tikai tik ilgi, kamēr ierakstāt. <strong>Noņemt</strong> to noņem;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): tiek izmantoti diskiem un audio CD."
      ],
      "Meklējami PDF izmanto Tesseract (Apache 2.0 licence); Disku stāvoklis Linux un macOS izmanto smartmontools (GPL). Tos instalē no to sadaļām, tikai ja to lūdzat.",

@@ -96,6 +96,10 @@
     "Tu correo copiado en carpetas, con los adjuntos (IMAP, Gmail, Outlook), y listas, favoritos y vistos de Spotify, YouTube, Trakt y otros servicios, en archivos que siguen siendo tuyos."
    ],
    [
+    "Videojuegos",
+    "Los juegos de Steam, Epic, GOG y otras tiendas en una sola lista, con el espacio que ocupan y el anti-cheat, si se reconoce. Los juegos gratis que puedes conseguir ahora y FSR en lugar de DLSS con OptiScaler. En Windows, también los ajustes que importan para el rendimiento y qué provoca los tirones de un juego."
+   ],
+   [
     "Etiquetas",
     "Etiquetas y carátulas de mp3, m4a, flac, ogg y opus, metadatos de PDF y EPUB, en lote: mismos valores, a partir del nombre del archivo o por numeración. Deshacer desde el Historial."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "La huella SHA-256 del certificado con el que está firmado el APK es <code class=\"impronta\">{c}</code>. Con las herramientas de Android: <code>apksigner verify --print-certs {f}</code>. Las actualizaciones de la aplicación tienen siempre el mismo certificado: Android se niega a instalar encima un APK firmado por otra persona."
  },
  "novita": {
+  "0.28.0": [
+   "Nuevo grupo Videojuegos. Juegos instalados: los juegos de Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar y Heroic en una sola lista, con espacio, última vez, horas y anti-cheat. El anti-cheat se reconoce por los archivos del juego, por listas de juegos y, después de «Comprobar online», por lo que declara Steam: si no encuentra ninguno, puede haber uno igualmente. En Linux se leen Steam y Heroic, en el Mac también Epic.",
+   "Juegos instalados: el inicio, la desinstalación y, para los juegos de Steam, la verificación de los archivos pasan por la tienda. Los juegos sin tienda los añades tú; las horas que la tienda no indica las escribes o haces que se cuenten. «Comprobar online», después de tu Sí, pregunta a Steam cuáles se juegan online y qué anti-cheat declaran. En Windows la carpeta de un juego se puede comprimir.",
+   "Juegos gratis: los juegos que ahora mismo puedes conseguir sin pagar en Epic, Steam, GOG, IndieGala, itch.io y otros, con lo que costaban y hasta cuándo, si el sitio lo indica, y la página donde conseguirlos con tu cuenta. El programa no consigue ningún juego: abre la página.",
+   "Rendimiento en los juegos (Windows): la frecuencia de la pantalla, a prueba durante 15 segundos, y los ajustes que importan (Modo de juego, grabación de la Barra de juego, plan de energía y, en Windows 11, juegos en ventana), para cambiarlos y dejarlos como estaban. La memoria, el controlador gráfico y las protecciones solo se leen. En Linux y Mac la sección da solo algunas indicaciones.",
+   "DLSS y FSR: muestra qué juegos ya saben usar DLSS, FSR o XeSS y, si lo pides, pone OptiScaler junto a un juego para que use el FSR de AMD. Solo añade archivos nuevos de software libre, y «Quitar OptiScaler» los quita. Nunca donde reconoce un anti-cheat. En los demás juegos online avisa, pero no se niega: úsalo solo para jugar en solitario. En Windows y en Linux con Proton, no en el Mac.",
+   "Tirones en los juegos (solo Windows): graba mientras juegas e indica la causa más probable de cada tirón, por ejemplo un controlador, el disco, otro programa o la tarjeta gráfica. Usa Stuttometer, un programa gratuito y abierto de otro autor, que se descarga solo si lo pides; hace falta permiso de administrador.",
+   "Juegos instalados y DLSS y FSR: los anti-cheat se reconocen también por el nombre que el juego tiene en las demás tiendas (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 nombres comprobados, algunos obtenidos del título en la tienda.",
+   "Clics y macros: antes del primer inicio te pide leer, una sola vez, el aviso sobre los juegos online. Hasta que lo aceptes, F6 y F7 no inician nada.",
+   "Corregido (Vigilar): un archivo que ya estaba en la carpeta cuando activaste la vigilancia ya no se toma por nuevo si lo modificas o le cambias el nombre. Lo mismo vale para un archivo devuelto a su sitio al deshacer.",
+   "Corregido (Vigilar, Linux y Mac): si el disco de la carpeta vigilada se desconecta y luego vuelve, sus archivos ya no parecen todos nuevos. Si el que está desconectado es el disco donde se ordena, los archivos esperan donde están en lugar de acabar en la carpeta vacía que queda en su lugar.",
+   "Límites que conviene conocer: «DLSS y FSR» se ha probado en Windows 11 con una Radeon RX 6600 y un programa de prueba que pide DLSS como lo hace un juego (DirectX 12 y 11), no dentro de un juego comercial. La compresión se ha probado en una copia de un juego real. Todavía no se han probado en un caso real: una grabación con Stuttometer; el cambio de frecuencia de la pantalla y los interruptores de «Rendimiento en los juegos» (probados con una pantalla y un registro de Windows falsos); el inicio, la verificación y la desinstalación desde la tienda; el recuento de las horas; todo el grupo en Linux y Mac con juegos reales."
+  ],
   "0.27.1": [
    "Corregido (Windows): con «Ejecutar como administrador» activado, las tareas programadas ya no se iniciaban. Ahora el permiso se pide solo al abrir la ventana y las tareas se ejecutan con permisos normales. Tu elección se mantiene: se arregla sola la primera vez que lo abres.",
    "Corregido: si la tarjeta gráfica se interrumpe (controlador actualizado o bloqueado), el programa ya no se cierra a mitad de un trabajo. Lo deja terminar y vuelve a abrir la ventana solo.",
@@ -450,8 +467,8 @@
    "Vigilar: varias carpetas a la vez; los archivos en espera siguen en la lista aunque se pare y se vuelva a iniciar; los archivos vacíos (descargas sin empezar) no cuentan.",
    "Nueva sección Acerca de: sitio web, código fuente, licencias de programas de terceros y donaciones.",
    "Monitor de hardware: Procesador, memoria, tarjeta gráfica, discos y red en directo, también en un widget en el escritorio.",
-   "Programas: Al principio contiene unos veinte programas comunes, ninguno marcado; <strong>Añadir los de este PC</strong> añade los instalados en el equipo.",
-   "Mudanza del PC: <strong>Iniciar búsqueda</strong> muestra los programas de este equipo: al archivo van solo los que dejes marcados.",
+   "Programas: Al principio contiene unos veinte programas comunes, ninguno marcado; «Añadir los de este PC» añade los instalados en el equipo.",
+   "Mudanza del PC: «Iniciar búsqueda» muestra los programas de este equipo: al archivo van solo los que dejes marcados.",
    "Salud de los discos: La temperatura, las horas y los errores se leen incluso sin permisos de administrador, cuando el disco los facilita.",
    "Nueva sección Mover programas (Windows): lleva un programa a otro disco sin reinstalarlo, solo cuando se puede sin riesgos.",
    "Actualizaciones con winget y Homebrew sin ventana negra: una barra en cada programa y el botón Detener.",
@@ -633,6 +650,10 @@
       "sección Red, prueba de velocidad, cuando la inicias: intercambia datos de prueba con speed.cloudflare.com (Cloudflare, Inc.), que recibe tu dirección IP; con «Probar la velocidad» el intercambio es con los servidores de Speedtest de Ookla (Ookla, LLC), que recibe tu dirección IP y los datos de la prueba;",
       "sección PDF con búsqueda, la primera vez que usas un idioma: el archivo del idioma se descarga de GitHub (GitHub, Inc.), que recibe tu dirección IP. Los documentos se leen en tu ordenador y no se envían a ninguna parte;",
       "sección Biblioteca musical, si dejas la marca «buscar año y portada en la red»: artista y álbum, junto con tu dirección IP, llegan a MusicBrainz y Cover Art Archive (Internet Archive);",
+      "sección Juegos gratis, cuando pulsas <strong>Buscar los juegos gratis</strong>, o cuando abres la sección si has marcado <strong>Buscar automáticamente cuando abro esta página</strong>: el programa lee la lista de ofertas de Epic Games, Steam (Valve), IndieGala y GamerPower. Reciben tu dirección IP y la versión del programa; Epic Games y Steam también el país configurado en el ordenador, porque las ofertas cambian de un país a otro. No hace falta ninguna cuenta y no se envía nada sobre tus juegos. La página para conseguir un juego se abre en tu navegador, solo si lo pides;",
+      "sección Juegos instalados, solo cuando pulsas <strong>Comprobar online</strong> y respondes «Sí»: el programa pregunta a Steam (Valve) cuáles de tus juegos se juegan online y qué anti-cheat declaran, y descarga de GitHub (GitHub, Inc.) la lista actualizada de anti-cheat (proyecto AreWeAntiCheatYet). Steam recibe tu dirección IP, la versión del programa y, para los juegos de Steam, su número en la tienda, para los demás el nombre (los añadidos a mano, tal como los escribiste), pero no tu cuenta; GitHub recibe tu dirección IP y la versión del programa. Las respuestas se quedan en tu ordenador. Todo lo demás de la sección se lee del ordenador (lo que las tiendas escriben en él, las carpetas de los juegos), sin peticiones de red;",
+      "sección DLSS y FSR, solo cuando pulsas <strong>Instalar OptiScaler</strong> y respondes «Sí», y solo la primera vez que hacen falta: OptiScaler, la biblioteca FSR de AMD (FidelityFX) y, para los juegos Unity que lo necesitan, UnityUpscalerBridge se descargan de GitHub (GitHub, Inc.), que recibe tu dirección IP y la versión del programa. Se comprueba la huella de cada archivo, y no se envía nada sobre tus juegos. Después OptiScaler trabaja dentro del juego: Master Organizer le desactiva la búsqueda de versiones nuevas, que de otro modo haría por su cuenta;",
+      "sección Tirones en los juegos (solo en Windows), solo cuando pulsas <strong>Instalar</strong> y respondes «Sí»: Stuttometer se descarga de GitHub (GitHub, Inc.), que recibe tu dirección IP y la versión del programa, y se comprueba su huella SHA-256. Master Organizer lee la grabación del archivo que Stuttometer escribe en el ordenador y no la envía a nadie;",
       "sección Medios, detalles y carátulas, cuando lo pides: el título y el autor buscados, con tu dirección IP, llegan a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, cada uno con su propio aviso de privacidad; algunos están fuera de la Unión Europea."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "La ventana y cómo trabajar",
     [
-     "A la izquierda está el menú, dividido en grupos: Resumen, Herramientas de archivos, Comprobación, Automático, Medios y Sistema. A la derecha está la sección elegida, con su título y una línea de ayuda. Abajo está la barra de estado con el progreso, el botón <strong>Detener</strong>, los mensajes, el botón <strong>Tema claro</strong> o <strong>Tema oscuro</strong> e <strong>Información y licencia</strong>.",
+     "A la izquierda está el menú, dividido en grupos: Resumen, Herramientas de archivos, Comprobación, Automático, Medios, Exportar, Videojuegos, Ordenador y Sistema. A la derecha está la sección elegida, con su título y una línea de ayuda. Abajo está la barra de estado con el progreso, el botón <strong>Detener</strong>, los mensajes, el botón <strong>Tema claro</strong> o <strong>Tema oscuro</strong> e <strong>Información y licencia</strong>.",
      "Al abrir el programa empiezas desde <strong>Inicio</strong>: una ficha por cada sección, con dos líneas que dicen para qué sirve. Al hacer clic en una ficha se abre la sección.",
      "Para ir directamente a una sección pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd> (en el Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) y escribe parte de su nombre o de lo que quieres hacer. <kbd>Enter</kbd> abre la primera sección encontrada, <kbd>Esc</kbd> cierra la búsqueda.",
      "Casi todas las secciones trabajan sobre una carpeta. Puedes elegirla de tres maneras:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Juegos instalados",
+    [
+     "Una sola lista con los juegos de Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox y Heroic. Lee lo que las tiendas escriben en el ordenador: sin red, sin cuenta, sin ningún cambio. Steam y Heroic también en el Mac y en Linux, Epic también en el Mac, los demás solo en Windows. <strong>Buscar los juegos</strong> vuelve a leer la lista.",
+     "Un juego sin tienda lo añades con <strong>Añadir un juego...</strong>: eliges el programa que lo inicia, compruebas nombre y carpeta y confirmas. <strong>Buscar en una carpeta...</strong> encuentra muchos y los añade después de tu sí. <strong>Quitar de la lista</strong> quita la fila: los archivos se quedan.",
+     "Cada fila indica tienda, espacio, última vez, tiempo de juego, anti-cheat, online, estado y carpeta. El espacio que la tienda no indica se calcula a partir de la carpeta. En naranja, los juegos con un anti-cheat reconocido.",
+     "Si la tienda no indica las horas, las escribes tú con <strong>Escribir las horas...</strong>. Con <strong>Contar las horas desde ahora</strong>, después de una pregunta, las cuenta el programa, partiendo de las que escribiste: cada minuto mira qué programas están abiertos. Solo lee dónde se encuentra el juego y nada sale del ordenador. Cuenta solo mientras Master Organizer está abierto, también como icono junto al reloj.",
+     "<strong>Comprobar online</strong>, tras una pregunta, consulta a Steam qué juegos se juegan online, contra quién y qué anti-cheat declara su página de la tienda, y descarga de GitHub la lista de hoy de anti-cheat (AreWeAntiCheatYet). Reciben tu dirección IP y el nombre «Organizer» con la versión; Steam también los números de sus propios juegos y los nombres de los demás, los añadidos a mano tal como los escribiste, no tu cuenta. Para un juego comprado en otro sitio, lo que cuenta es el juego con el mismo nombre en Steam: puede ser otra edición.",
+     "Los anti-cheat se reconocen por los archivos de la carpeta del juego, por lo que declara la página de la tienda de Steam (después de «Comprobar online») y por listas de juegos: las que lleva dentro el programa (AreWeAntiCheatYet, GamingOnLinux y los nombres que las demás tiendas dan a los mismos juegos) y la descargada. Si no encuentra ninguno, puede haber uno igualmente: la columna dice «no reconocido», nunca que un juego no tiene ninguno.",
+     "<strong>Iniciar</strong>, <strong>Verificar los archivos</strong> y <strong>Desinstalar desde la tienda</strong> pasan por la tienda: el programa le pide que lo haga. La desinstalación la confirmas allí o, en algunas tiendas, en la Configuración de Windows. La verificación solo existe para Steam; el inicio falta para Riot, EA y Rockstar. Para GOG se abre la página del juego en Galaxy, y desde allí lo inicias o lo quitas; para Heroic no hay desinstalación. Las partidas guardadas que no están en la nube se pueden perder: cópialas antes.",
+     "Solo en Windows: <strong>Comprimir la carpeta</strong> usa la compresión de Windows. Primero dice aproximadamente cuánto libera y pregunta. Los programas, las bibliotecas y los archivos del anti-cheat no se tocan. Cada archivo se vuelve a leer: si no es idéntico a como era, vuelve a quedar sin comprimir y el trabajo se detiene; si otro programa lo mantiene abierto y no se puede volver a leer, se te indica. No hace copias: un archivo que no vuelve a como estaba lo recuperas desde la tienda o desde una copia tuya. Hace falta un disco NTFS; los juegos con DirectStorage se rechazan. <strong>Quitar la compresión</strong> deja los archivos como estaban. No se recomienda en los juegos online. Probada en una copia de un juego real: todos los archivos quedaron idénticos.",
+     "Arriba queda una línea sobre los juegos online, con <strong>Leer el aviso</strong>: los clics automáticos, las macros y los archivos sustituidos pueden costarte la expulsión o el baneo. El texto completo lo aceptas una vez, antes de comprimir. Con un juego que tiene anti-cheat seleccionado, debajo de los botones lees a qué te arriesgas."
+    ]
+   ],
+   [
+    "Juegos gratis",
+    [
+     "Muestra los juegos que ahora mismo se pueden conseguir sin pagar, tienda por tienda, con la página donde hacerlo. El programa no consigue ningún juego: abre la página, y el resto lo haces tú con tu cuenta.",
+     "Las ofertas vienen de cuatro fuentes públicas, sin cuenta: la promoción semanal de Epic Games, los descuentos del 100 % de Steam, la página de IndieGala y la lista de GamerPower, que cubre también GOG, itch.io, consolas y teléfonos. Pulsa <strong>Buscar los juegos gratis</strong>. Con <strong>Buscar automáticamente cuando abro esta página</strong> la búsqueda empieza sola cuando abres la página, si la lista aún no está, tiene más de una hora o, mientras tanto, una oferta ha empezado o ha caducado; sin la marca, el programa se conecta a la red solo cuando pulsas.",
+     "Cada fila indica el juego, dónde se consigue, el tipo (juego, complemento, prueba, otro), lo que costaba, hasta cuándo y la página. Primero van las ofertas que terminan pronto; al final, en gris, las que aún no han empezado. Las caducadas no se muestran, y una oferta indicada por dos fuentes aparece una sola vez. <strong>Mostrar</strong> elige entre «Juegos completos», «Complementos para un juego», «Pruebas y betas» y «Todo»; <strong>Nombre o tienda</strong> filtra.",
+     "Los botones:",
+     [
+      "<strong>Ir a conseguirlo</strong> abre en el navegador la página de la oferta seleccionada, si ya ha empezado: allí inicias sesión con tu cuenta y la consigues;",
+      "<strong>Copiar la dirección</strong> copia la dirección de esa página;",
+      "<strong>Cómo conseguirlo</strong> explica los pasos; cuando GamerPower las da, añade sus instrucciones, en inglés;",
+      "<strong>Juegos de Amazon Prime</strong> abre la página de Amazon: esos juegos requieren la suscripción y solo se pueden ver en su sitio."
+     ],
+     "Qué recibe cada sitio: tu dirección IP y el nombre «Organizer» con la versión del programa. Epic Games y Steam reciben también el país configurado en el ordenador, porque las promociones cambian de un país a otro. Nadie recibe tu cuenta ni la lista de tus juegos. Cuando abres una página, quien habla con el sitio es tu navegador. Para una oferta indicada solo por GamerPower, la página está en el sitio de GamerPower.",
+     "Si un sitio no responde, una línea dice cuál, y sus ofertas faltan. Si una página pide una tarjeta, la contraseña de otra cuenta o descargar un programa desconocido, déjala."
+    ]
+   ],
+   [
+    "Rendimiento en los juegos",
+    [
+     "Muestra las pocas cosas que pueden frenar un juego y, donde se puede, las cambia. Nadie puede prometer cuánto se gana. Las protecciones del ordenador no se apagan y los archivos de los juegos no se tocan. <strong>Releer</strong> actualiza lo que ves.",
+     "En Windows, para cada pantalla ves la resolución, la frecuencia (Hz) y si puede subir más. Elige otra frecuencia en el menú: es una prueba de 15 segundos. Con <strong>Conservar esta frecuencia</strong> se queda. Con <strong>Volver a como estaba</strong> la pantalla vuelve enseguida a como estaba; si no respondes, o si cierras el programa, vuelve sola.",
+     "Debajo hay cuatro ajustes de Windows:",
+     [
+      "<strong>Modo de juego de Windows</strong>: Windows da prioridad al juego y pospone las actualizaciones. Conviene dejarlo encendido;",
+      "<strong>Grabación de la Barra de juego</strong>: si nunca grabas vídeo con la Barra de juego puedes apagarla. Apagada, sus clips y sus capturas dejan de funcionar;",
+      "<strong>Optimizaciones para juegos en ventana</strong>: para los juegos DirectX 10 y 11 en ventana o sin bordes. Solo existe en Windows 11 y se aplica desde el próximo inicio del juego;",
+      "<strong>Plan de energía</strong>: con «Economizador» el procesador va lento también en los juegos, y aparece <strong>Cambiar a Equilibrado</strong>. Solo se mira el plan: el modo de energía y el interruptor «Ahorro de energía», que están en la Configuración de Windows, pueden frenar igualmente."
+     ],
+     "Los tres primeros se cambian con <strong>Encender</strong> y <strong>Apagar</strong>. Antes de cambiar uno de los cuatro, el programa anota cómo estaba en el archivo <span class=\"file\">giochi_impostazioni.json</span>, entre sus datos. Mientras el valor sea el que puso él, aparece <strong>Dejar como estaba</strong>, que lo devuelve a como estaba antes. Si mientras tanto lo has cambiado tú desde Windows, no lo toca.",
+     "El resto solo se lee, con una explicación:",
+     [
+      "<strong>Memoria</strong>: a qué velocidad va, y si los módulos declaran una más alta. Solo se cambia desde la BIOS;",
+      "<strong>Controlador gráfico</strong>: la fecha, con una nota si tiene más de nueve meses;",
+      "<strong>Programación de GPU acelerada por hardware</strong>: encendida, apagada o no disponible;",
+      "<strong>Protecciones del ordenador</strong>: Secure Boot, TPM 2.0 e integridad de memoria. Algunos juegos online no se inician si una de ellas está apagada."
+     ],
+     "Nada en esta sección pide permisos de administrador. El cambio de frecuencia y los interruptores de Windows están probados con una pantalla y un registro falsos, todavía no en un Windows real.",
+     "En el Mac y en Linux no hay nada que cambiar. El Mac muestra una fila sobre su modo de juego, que con procesadores Apple y macOS 14 o posterior se enciende solo cuando un juego pasa a pantalla completa. Linux dice si GameMode está instalado, con <strong>Copiar la fila</strong> para copiar <code>gamemoderun %command%</code> y ponerlo en las opciones de inicio del juego en Steam, y cómo está regulada la velocidad del procesador. GameMode carga una pequeña biblioteca en el juego: si el juego online tiene un anti-cheat, lee antes sus normas."
+    ]
+   ],
+   [
+    "DLSS y FSR",
+    [
+     "DLSS, FSR y XeSS hacen que el juego dibuje una imagen más pequeña y la amplían: normalmente más fotogramas y una imagen algo menos nítida. El DLSS de verdad es cerrado y solo funciona en las tarjetas NVIDIA RTX: desde aquí no se puede añadir. OptiScaler es software libre (GPL-3.0) de otros autores: en los juegos que tienen DLSS, FSR 2 o XeSS hace que usen el FSR de AMD, que funciona en cualquier tarjeta.",
+     "<strong>Buscar los juegos</strong> mira los juegos instalados. La lista dice qué <strong>ya sabe usar</strong> cada uno, según sus archivos («no se ve» no quiere decir que no esté), si <strong>OptiScaler</strong> se puede instalar o ya está, y el <strong>anti-cheat</strong> reconocido.",
+     "<strong>Instalar OptiScaler</strong> pide confirmación. La primera vez descarga los archivos de GitHub, que recibe tu dirección IP, y comprueba su huella: si no coincide, no instala nada. Del archivo comprimido de OptiScaler toma solo los archivos libres. Junto al programa del juego añade solo archivos nuevos:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (es OptiScaler) y <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> y <span class=\"file\">fakenvapi.ini</span>, si falta el controlador NVIDIA;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, el FSR de AMD, si el juego no tiene allí el suyo;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, la lista de lo que ha instalado;",
+      "en los juegos Unity (2019 o posterior) que no tienen nada, también UnityUpscalerBridge en la carpeta <span class=\"file\">plugins</span>: es un proyecto joven, y en muchos juegos mejora la imagen pero no la velocidad."
+     ],
+     "Después, en el juego, activa DLSS, FSR o XeSS desde los ajustes gráficos. La tecla Insert abre el menú de OptiScaler: si no se abre, el juego no lo ha cargado. En Linux hace falta también una línea en las opciones de inicio de Steam: la copia <strong>Copiar la línea para Steam</strong>.",
+     "No lo instala cuando:",
+     [
+      "reconoce un anti-cheat: te arriesgarías a un baneo;",
+      "no encuentra el programa del juego, o el que encuentra está junto a la carpeta <span class=\"file\">Engine</span> y normalmente es solo un lanzador: el correcto lo indicas tú con <strong>Elegir el programa...</strong>;",
+      "el juego no es de 64 bits;",
+      "ya hay un <span class=\"file\">dxgi.dll</span>, u otro archivo con uno de estos nombres, de otro programa, o un OptiScaler instalado por otros;",
+      "estás en un Mac: solo funciona en Windows, o en Linux con Proton."
+     ],
+     "<strong>Quitar OptiScaler</strong> quita solo los archivos instalados por Master Organizer, incluidos los ajustes cambiados desde su menú. Cierra antes el juego. Cualquier otro archivo cambiado mientras tanto se queda, y dice cuál.",
+     "Es solo para jugar en solitario: un juego online puede expulsarte o banearte, incluso sin ningún anti-cheat reconocido. Los anti-cheat se reconocen por los archivos de la carpeta del juego, por listas de juegos y, después de «Comprobar online» en «Juegos instalados», por lo que declara la página de la tienda de Steam. Si no encuentra ninguno, puede haber uno igualmente: el programa nunca dice que un juego no tiene ninguno. Si más tarde aparece uno donde lo instalaste, la fila pasa a «por quitar».",
+     "Probado en Windows 11 con una Radeon RX 6600 y un programa de prueba que pide DLSS como lo hace un juego, en DirectX 12 y 11. No probado dentro de un juego comercial. Con los controladores AMD recientes, en DirectX 12 es el controlador el que da su propio FSR 4 en lugar del 3.1: forma parte del controlador, no de Master Organizer."
+    ]
+   ],
+   [
+    "Tirones en los juegos",
+    [
+     "Cuando un juego se congela un instante, esta sección graba mientras juegas y después dice la causa más probable, cuando la encuentra: un controlador, el disco, otro programa, la tarjeta gráfica. El trabajo lo hace Stuttometer, un programa gratuito y abierto (GPL-3.0) de otro autor, que escucha los eventos de Windows sin tocar el juego. Solo funciona en Windows de 64 bits (Intel/AMD), no en el Mac ni en Linux.",
+     "Stuttometer no está incluido. <strong>Instalar</strong> pide confirmación, lo descarga de GitHub, que recibe tu dirección IP, comprueba su huella SHA-256 y lo pone entre los datos del programa, en la carpeta <span class=\"file\">Stuttometer</span>. No tiene firma digital: por eso Master Organizer vuelve a comprobar la huella antes de cada inicio, y no lo inicia si ha cambiado o si en su carpeta hay algo más. Queda un límite: en esa carpeta puede escribir cualquiera de tus programas, y Windows podría cargar una biblioteca puesta allí después de la comprobación. <strong>Quitar</strong> lo quita.",
+     "Para grabar hacen falta permisos de administrador: los eventos de Windows solo se pueden leer así. Si faltan, aparece <strong>Ejecutar como administrador</strong>: el programa se cierra y vuelve a iniciarse con los permisos, y Windows pide confirmación. Desde entonces se abre siempre así, hasta que pulses <strong>Volver sin permisos de administrador</strong> en <strong>Inicio</strong>. Stuttometer se ejecuta como administrador solo mientras grabas.",
+     "En <strong>Juego</strong> escribe el nombre del programa del juego, o elígelo en <strong>Programas abiertos</strong>. Vacío significa todos; si el juego aún no está abierto, lo espera. Pulsa <strong>Grabar mientras juego</strong>, juega, luego vuelve y pulsa <strong>Detener la grabación</strong>. Si aún no lo has hecho, antes aceptas el aviso sobre los juegos online. La grabación sigue incluso con la ventana oculta y se detiene cuando cierras el programa. Después de 2000 tirones se detiene sola y lo dice.",
+     "La lista tiene una fila por tirón:",
+     [
+      "<strong>hora</strong> y <strong>juego</strong>;",
+      "<strong>qué</strong>: imagen congelada, fotogramas irregulares, retraso del escritorio o corte del audio. Las pantallas de carga se marcan aparte y no cuentan como tirones;",
+      "<strong>duración</strong>, <strong>causa más probable</strong> y <strong>certeza</strong>;",
+      "<strong>responsable</strong>: el controlador o el programa implicado, cuando se sabe."
+     ],
+     "Encima de la lista encuentras las tres causas más frecuentes, con cuántas veces han ocurrido y un consejo. Al seleccionar una fila lees el detalle escrito por Stuttometer, en inglés. Un solo tirón dice poco: fíjate en la causa que más se repite. Si Windows no proporciona todos los eventos, la sección avisa de que algunas causas no se verán.",
+     "Solo se conserva la última grabación: está en el archivo <span class=\"file\">scatti.jsonl</span>, entre los datos del programa, y la sección la vuelve a leer cuando la abres.",
+     "Medir los tirones no cambia los archivos del juego, pero nadie puede garantizar cómo reacciona un anti-cheat: en los juegos online lee antes las normas del juego. Quienes desarrollan Master Organizer todavía no han probado una grabación real."
+    ]
+   ],
+   [
     "Programas",
     [
      "Instala de una vez los programas que usas, por ejemplo en un ordenador recién preparado. La lista la escribes una sola vez: <strong>Abrir lista</strong> abre el archivo de la lista (y lo crea si falta), <strong>Iniciar búsqueda</strong> lo vuelve a leer. Al principio contiene unos veinte programas comunes, ninguno marcado; <strong>Añadir los de este PC</strong> añade los instalados en el equipo.",
@@ -1184,7 +1306,7 @@
     "Clics y macros",
     [
      "Clics automáticos a intervalos y macros de ratón y teclado para grabar y repetir. F8 (Mac: Esc) lo detiene todo, desde cualquier ventana.",
-     "F6 inicia los clics automáticos y F7 la macro elegida, también desde otra ventana, mientras el programa está abierto. Las macros se exportan a un archivo y se importan en otro ordenador: importa solo aquellas en las que confíes.",
+     "F6 inicia los clics automáticos y F7 la macro elegida, también desde otra ventana, mientras el programa está abierto. Las macros se exportan a un archivo y se importan en otro ordenador: importa solo aquellas en las que confíes. La primera vez te pide que leas y aceptes el aviso sobre los juegos online: hasta entonces, F6 y F7 no inician nada.",
      "Windows no deja hacer clic ni escribir en ventanas abiertas como administrador si Master Organizer no lo es.",
      "Linux: Wayland no lo permite a los programas: hace falta una sesión X11 (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (o la carpeta indicada por XDG_DATA_HOME)."
      ],
      "Privacidad: sin cuenta y sin telemetría. El programa se conecta a internet solo cuando se lo pides: winget, apt, dnf, zypper, pacman o Homebrew para instalar, las descargas de FFmpeg y ab-av1 desde GitHub, y los servicios de Medios (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), que reciben el título buscado y tu dirección IP. Por sí solo, en cada inicio, lee el número de la última versión en el sitio web de Master Organizer: el sitio recibe tu dirección IP y la versión que usas. Esto se puede desactivar en Ajustes.",
-     "Siempre y solo a petición tuya van también a la red la prueba de velocidad (Ookla, speed.cloudflare.com), los archivos de idioma de los PDF con búsqueda (GitHub) y la búsqueda de año y portada de la Biblioteca musical (MusicBrainz y Cover Art Archive): reciben tu dirección IP.",
+     "Siempre y solo a petición tuya van también a la red la prueba de velocidad (Ookla, speed.cloudflare.com), los archivos de idioma de los PDF con búsqueda (GitHub) y la búsqueda de año y portada de la Biblioteca musical (MusicBrainz y Cover Art Archive): reciben tu dirección IP. Lo mismo vale para el grupo Videojuegos: los juegos gratis (Epic, Steam, IndieGala, GamerPower), «Comprobar online» (Steam y GitHub) y las descargas de OptiScaler y Stuttometer (GitHub). La lista completa, que indica quién recibe qué, está en la página Privacidad.",
      "Cuando sale una versión nueva, aparece en la barra de abajo un botón «Versión … disponible». Si esta instalación sabe actualizarse sola (instalador o archivo único de Windows, AppImage, archivo único de Linux, paquete .deb, Arch o .rpm, app de Mac), el programa pregunta «¿Descargarla e instalarla ahora?»: con «Sí» descarga el archivo de este sitio, comprueba la suma de verificación SHA-256 y la firma digital (Ed25519, con la clave pública escrita en el programa) y, si algo no cuadra, lo borra y no lo abre. Después instala: el instalador de Windows se cierra y se vuelve a abrir solo, el archivo único y el AppImage se sustituyen, los paquetes de Linux piden la contraseña al sistema (pkexec), la app de Mac se sustituye en Aplicaciones. Dentro de Docker no hay actualización: se descarga la imagen nueva. Donde no está prevista, muestra la suma de verificación SHA-256 y abre la página de descarga.",
      "Master Organizer es software libre (GPL-3.0-or-later), se ofrece tal cual y sin garantía. Ten una copia de seguridad de los archivos importantes, revisa la vista previa y úsalo solo con archivos que tengas derecho a gestionar."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): abre 7z y rar en Archivos comprimidos. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) o pacman (p7zip);",
       "WinRAR / UnRAR (propietario): abre los rar cuando falta 7-Zip. winget en Windows, Homebrew en el Mac; no en Linux;",
       "Ghostscript (AGPL-3.0): comprime los PDF. winget, Homebrew, apt, dnf, zypper o pacman;",
+      "OptiScaler (GPL-3.0): en DLSS y FSR hace que los juegos que tienen DLSS, FSR 2 o XeSS usen el FSR de AMD. <strong>Instalar OptiScaler</strong> lo descarga de GitHub, comprueba su huella SHA-256 y pone junto al juego solo sus archivos libres, incluido fakenvapi (MIT) para las tarjetas que no son NVIDIA: las bibliotecas cerradas del mismo archivo comprimido se quedan fuera. <strong>Quitar OptiScaler</strong> quita lo que puso. En Windows y en Linux con Proton, no en el Mac;",
+      "FidelityFX SDK de AMD (MIT): la biblioteca FSR 3.1 que usa OptiScaler, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Se descarga de GitHub, del proyecto GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, junto con OptiScaler, y se comprueba su huella. Con los controladores AMD recientes, en los juegos DirectX 12 puede ser el propio controlador el que ofrezca su FSR 4 en lugar del 3.1: forma parte del controlador, no de Master Organizer;",
+      "UnityUpscalerBridge (GPL-3.0): lleva FSR a los juegos hechos con Unity (2019 o posterior) que no tienen ni DLSS, ni FSR, ni XeSS. Se descarga de GitHub con comprobación SHA-256, la primera vez que instalas OptiScaler en uno de estos juegos. Es un proyecto joven: en muchos juegos mejora la imagen sin hacerlos más rápidos;",
+      "Stuttometer (GPL-3.0): graba por qué un juego da tirones, en Tirones en los juegos. Solo en Windows (64 bits Intel/AMD): <strong>Instalar</strong> lo descarga de GitHub, comprueba su huella SHA-256 y lo pone entre los datos del programa; la huella se vuelve a comprobar antes de cada grabación. No tiene firma digital y se ejecuta como administrador solo mientras grabas. <strong>Quitar</strong> lo quita;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): se usan para los discos y los CD de audio."
      ],
      "PDF con búsqueda usa Tesseract (licencia Apache 2.0); Salud de los discos, en Linux y macOS, usa smartmontools (GPL). Se instalan desde sus secciones, solo si lo pides.",

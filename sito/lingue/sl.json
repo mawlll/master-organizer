@@ -96,6 +96,10 @@
     "Vaša pošta, kopirana v mape skupaj s prilogami (IMAP, Gmail, Outlook), ter seznami predvajanja, priljubljeno in ogledano iz storitev Spotify, YouTube, Trakt in drugih, v datotekah, ki ostanejo vaše."
    ],
    [
+    "Videoigre",
+    "Igre iz trgovin Steam, Epic, GOG in še nekaterih drugih na enem seznamu, s prostorom, ki ga zasedajo, in anti-cheatom, če je prepoznan. Brezplačne igre, ki jih je mogoče prevzeti prav zdaj, in FSR namesto DLSS z OptiScalerjem. V sistemu Windows tudi nastavitve, ki štejejo za zmogljivost, in kaj povzroča zatikanje igre."
+   ],
+   [
     "Oznake",
     "Oznake in ovitki za mp3, m4a, flac, ogg in opus, metapodatki PDF in EPUB, množično: enake vrednosti, iz imena datoteke ali z oštevilčenjem. Razveljavitev iz Zgodovine."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
  },
  "novita": {
+  "0.28.0": [
+   "Nova skupina Videoigre. Nameščene igre: igre iz trgovin Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar in Heroic na enem seznamu, s prostorom, zadnjim igranjem, urami in anti-cheatom. Anti-cheat se prepozna po datotekah igre, po seznamih iger in, ko uporabite „Preveri na spletu“, po tem, kar navaja Steam: če ni najden nobeden, ga igra vseeno lahko ima. V Linuxu se bereta Steam in Heroic, na Macu tudi Epic.",
+   "Nameščene igre: zagon, odstranitev in, pri igrah iz Steama, preverjanje datotek potekajo prek trgovine. Igre brez trgovine dodate sami; ure, ki jih trgovina ne sporoči, lahko vpišete ali jih program šteje. „Preveri na spletu“ po vašem Da vpraša Steam, katere igre se igrajo po spletu in kateri anti-cheat navajajo. V sistemu Windows je mogoče mapo igre stisniti.",
+   "Brezplačne igre: igre, ki jih lahko prav zdaj prevzamete brez plačila v trgovinah Epic, Steam, GOG, IndieGala, itch.io in drugih, s tem, koliko so stale prej in do kdaj velja ponudba, če spletno mesto to pove, ter s stranjo, kjer jih dobite s svojim računom. Program ne prevzame ničesar: odpre stran.",
+   "Zmogljivost v igrah (Windows): frekvenca osveževanja zaslona, na preizkus za 15 sekund, in nastavitve, ki štejejo (igralni način, snemanje z igralno vrstico, načrt porabe energije in, v sistemu Windows 11, igre v oknu), ki jih lahko spremenite in povrnete v prejšnje stanje. Pomnilnik, grafični gonilnik in zaščite se samo berejo. V Linuxu in na Macu razdelek ponudi le nekaj napotkov.",
+   "DLSS in FSR: pokaže, katere igre že znajo uporabljati DLSS, FSR ali XeSS, in na vašo zahtevo ob igro doda OptiScaler, da ta uporablja AMD-jev FSR. Doda samo nove datoteke proste programske opreme, „Odstrani OptiScaler“ pa jih odstrani. Nikoli tam, kjer prepozna anti-cheat. Pri drugih spletnih igrah opozori, vendar dodajanja ne zavrne: uporabljajte ga samo za samostojno igranje. V sistemu Windows in v Linuxu s Protonom, ne pa na Macu.",
+   "Zatikanje v igrah (samo Windows): snema med igranjem in za vsako zatikanje poda najverjetnejši vzrok, na primer gonilnik, disk, drug program ali grafično kartico. Uporablja Stuttometer, brezplačen in odprt program drugega avtorja, ki se prenese samo na vašo zahtevo; potrebno je skrbniško dovoljenje.",
+   "Nameščene igre ter DLSS in FSR: anti-cheati se prepoznajo tudi po imenu, ki ga ima igra v drugih trgovinah (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 preverjenih imen, nekatera povzeta po naslovu v trgovini.",
+   "Kliki in makri: pred prvim zagonom vas prosi, da enkrat samkrat preberete opozorilo o spletnih igrah. Dokler ga ne sprejmete, F6 in F7 ne zaženeta ničesar.",
+   "Popravljeno (Opazuj): datoteka, ki je bila v mapi že, ko ste vklopili opazovanje, se ne šteje več za novo, če jo spremenite ali preimenujete. Enako velja za datoteko, ki jo razveljavitev vrne na njeno mesto.",
+   "Popravljeno (Opazuj, Linux in Mac): če se disk opazovane mape odklopi in se nato vrne, njegove datoteke niso več vse videti nove. Če se odklopi disk, na katerega razvrščate, datoteke počakajo, kjer so, namesto da bi končale v prazni mapi, ki ostane na njegovem mestu.",
+   "Omejitve, ki jih je dobro poznati: „DLSS in FSR“ je bil preizkušen v sistemu Windows 11 z Radeon RX 6600 in preizkusnim programom, ki zahteva DLSS tako kot igra (DirectX 12 in 11), ne pa v komercialni igri. Stiskanje je bilo preizkušeno na kopiji prave igre. Na resničnem primeru še ni bilo preizkušeno: snemanje s Stuttometerjem; sprememba frekvence osveževanja zaslona in stikala razdelka „Zmogljivost v igrah“ (preverjeno z lažnim zaslonom in lažnim registrom sistema Windows); zagon, preverjanje in odstranitev prek trgovine; štetje ur; celotna skupina v Linuxu in na Macu s pravimi igrami."
+  ],
   "0.27.1": [
    "Popravljeno (Windows): z vklopljeno možnostjo »Zaženi kot skrbnik« se načrtovana opravila niso več zagnala. Zdaj program za dovoljenje vpraša le, ko odprete okno, opravila pa tečejo z običajnimi dovoljenji. Vaša izbira ostane: ob prvem odprtju se vse uredi samo.",
    "Popravljeno: če se grafična kartica prekine (gonilnik posodobljen ali zamrznjen), se program ne zapre več sredi dela. Pusti, da se delo konča, in sam znova odpre okno.",
@@ -450,8 +467,8 @@
    "Spremljanje: več map hkrati; čakajoče datoteke ostanejo na seznamu tudi po ustavitvi in ponovnem zagonu; prazne datoteke (še nezačeti prenosi) ne štejejo.",
    "Nov razdelek O programu: spletno mesto, izvorna koda, licence programov tretjih oseb in donacije.",
    "Nadzor strojne opreme: Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju.",
-   "Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; <strong>Dodaj tiste s tega računalnika</strong> doda tiste, ki so nameščeni v računalniku.",
-   "Selitev računalnika: <strong>Začni iskanje</strong> pokaže programe v tem računalniku: v datoteko gredo samo označeni.",
+   "Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; „Dodaj tiste s tega računalnika“ doda tiste, ki so nameščeni v računalniku.",
+   "Selitev računalnika: „Začni iskanje“ pokaže programe v tem računalniku: v datoteko gredo samo označeni.",
    "Zdravje diskov: Temperaturo, ure delovanja in napake je mogoče prebrati tudi brez skrbniških pravic, kadar jih disk posreduje.",
    "Nov razdelek Premakni programe (Windows): premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja.",
    "Posodobitve z winget in Homebrew brez črnega okna: vrstica pri vsakem programu in gumb Ustavi.",
@@ -633,6 +650,10 @@
       "razdelek Omrežje, preizkus hitrosti, ko ga zaženeš: izmenjuje preizkusne podatke s speed.cloudflare.com (Cloudflare, Inc.), ki prejme tvoj naslov IP; pri »Preizkusi hitrost« poteka izmenjava s strežniki Speedtest podjetja Ookla (Ookla, LLC), ki prejme tvoj naslov IP in podatke preizkusa;",
       "razdelek Iskalni PDF-ji, ko prvič uporabiš jezik: datoteka jezika se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP. Dokumenti se berejo v tvojem računalniku in se nikamor ne pošiljajo;",
       "razdelek Glasbena knjižnica, če pustiš kljukico pri „poišči leto in naslovnico v omrežju“: izvajalec in album skupaj z tvojim naslovom IP prideta do MusicBrainz in Cover Art Archive (Internet Archive);",
+      "razdelek Brezplačne igre, ko pritisneš <strong>Poišči brezplačne igre</strong> ali ko odpreš razdelek, če je označeno polje <strong>Išči samodejno, ko odprem to stran</strong>: program prebere seznam ponudb od Epic Games, Steama (Valve), IndieGala in GamerPower. Ti prejmejo tvoj naslov IP in različico programa; Epic Games in Steam tudi državo, nastavljeno v računalniku, ker se ponudbe med državami razlikujejo. Račun ni potreben in o tvojih igrah se ne pošlje nič. Stran za prevzem igre se odpre v tvojem brskalniku, samo če to zahtevaš;",
+      "razdelek Nameščene igre, samo ko pritisneš <strong>Preveri na spletu</strong> in odgovoriš „Da“: program vpraša Steam (Valve), katere od tvojih iger se igrajo po spletu in kateri anti-cheat navajajo, ter z GitHuba (GitHub, Inc.) prenese trenutni seznam anti-cheatov (projekt AreWeAntiCheatYet). Steam prejme tvoj naslov IP, različico programa in, za igre iz Steama, njihovo številko v trgovini, za druge pa ime (pri ročno dodanih tako, kot je bilo vpisano), ne pa tvojega računa; GitHub prejme tvoj naslov IP in različico programa. Odgovori ostanejo v tvojem računalniku. Vse drugo v razdelku se prebere iz računalnika (kar tja zapišejo trgovine, mape iger), brez omrežnih zahtev;",
+      "razdelek DLSS in FSR, samo ko pritisneš <strong>Dodaj OptiScaler</strong> in odgovoriš „Da“, in samo prvič, ko so potrebni: OptiScaler, AMD-jeva knjižnica FSR (FidelityFX) in, za igre Unity, ki ga potrebujejo, UnityUpscalerBridge se prenesejo z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP in različico programa. Kontrolna vsota vsake datoteke se preveri in o tvojih igrah se ne pošlje nič. OptiScaler nato deluje znotraj igre: Master Organizer izklopi njegovo iskanje novih različic, ki bi ga sicer opravljal sam;",
+      "razdelek Zatikanje v igrah (samo Windows), samo ko pritisneš <strong>Namesti</strong> in odgovoriš „Da“: Stuttometer se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP in različico programa, in preveri se njegova kontrolna vsota SHA-256. Master Organizer prebere posnetek iz datoteke, ki jo Stuttometer zapiše v računalnik, in ga ne pošlje nikomur;",
       "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Okno in način dela",
     [
-     "Na levi je meni, razdeljen v skupine: Pregled, Orodja za datoteke, Preverjanje, Samodejno, Mediji in Sistem. Na desni je izbrani razdelek z naslovom in vrstico pomoči. Spodaj je vrstica stanja z napredkom, gumbom <strong>Ustavi</strong>, sporočili, gumbom <strong>Svetla tema</strong> ali <strong>Temna tema</strong> in <strong>Podatki in licenca</strong>.",
+     "Na levi je meni, razdeljen v skupine: Pregled, Orodja za datoteke, Preverjanje, Samodejno, Mediji, Izvoz, Videoigre, Računalnik in Sistem. Na desni je izbrani razdelek z naslovom in vrstico pomoči. Spodaj je vrstica stanja z napredkom, gumbom <strong>Ustavi</strong>, sporočili, gumbom <strong>Svetla tema</strong> ali <strong>Temna tema</strong> in <strong>Podatki in licenca</strong>.",
      "Ko se program odpre, začnete na strani <strong>Domov</strong>: ena ploščica za vsak razdelek, z dvema vrsticama o tem, čemu je namenjen. Klik na ploščico odpre razdelek.",
      "Za neposreden skok v razdelek pritisnite <kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>) in vtipkajte del njegovega imena ali tega, kar želite narediti. <kbd>Enter</kbd> odpre prvi najdeni razdelek, <kbd>Esc</kbd> zapre iskanje.",
      "Skoraj vsak razdelek dela na mapi. Izberete jo lahko na tri načine:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Nameščene igre",
+    [
+     "En sam seznam z igrami iz trgovin Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox in Heroic. Bere, kar trgovine zapišejo v računalnik: brez omrežja, brez računa, brez sprememb. Steam in Heroic tudi na Macu in v Linuxu, Epic tudi na Macu, druge samo v sistemu Windows. <strong>Poišči igre</strong> znova prebere seznam.",
+     "Igro brez trgovine dodaš z <strong>Dodaj igro...</strong>: izberi program, ki jo zažene, preveri ime in mapo ter potrdi. <strong>Išči v mapi...</strong> jih najde več in jih doda, ko potrdiš. <strong>Odstrani s seznama</strong> odstrani vrstico: datoteke ostanejo.",
+     "Vsaka vrstica prikazuje trgovino, prostor, zadnje igranje, čas igranja, anti-cheat, spletno igranje, stanje in mapo. Prostor, ki ga trgovina ne sporoči, se izračuna iz mape. Igre s prepoznanim anti-cheatom so oranžne.",
+     "Če trgovina ne sporoči ur, jih vpišeš z <strong>Vpiši ure...</strong>. Z <strong>Štej ure od zdaj</strong> jih po vprašanju šteje program, začenši z vpisanimi: vsako minuto pogleda, kateri programi so odprti. Prebere samo, kje je igra, in nič ne zapusti računalnika. Šteje samo, dokler je Master Organizer odprt, tudi kot ikona ob uri.",
+     "<strong>Preveri na spletu</strong> po vprašanju vpraša Steam, katere igre se igrajo po spletu, proti komu in kateri anti-cheat navaja njihova stran v trgovini, ter z GitHuba prenese današnji seznam anti-cheatov (AreWeAntiCheatYet). Prejmeta tvoj naslov IP in ime „Organizer“ z različico; Steam tudi številke svojih iger in imena drugih, pri ročno dodanih tako, kot so bila vpisana, ne pa tvojega računa. Pri igri, kupljeni drugje, šteje igra z istim imenom v Steamu: lahko gre za drugo izdajo.",
+     "Anti-cheati se prepoznajo po datotekah v mapi igre, po tem, kar navaja stran igre v trgovini Steam (po „Preveri na spletu“), in po seznamih iger: tistih v programu (AreWeAntiCheatYet, GamingOnLinux in imena, ki jih istim igram dajejo druge trgovine) in prenesenem. Če ne najde nobenega, ga igra vseeno lahko ima: stolpec pove „ni prepoznan“, nikoli, da ga igra nima.",
+     "<strong>Zaženi</strong>, <strong>Preveri datoteke</strong> in <strong>Odstrani prek trgovine</strong> potekajo prek trgovine: program jo prosi, naj opravi delo. Odstranitev potrdiš tam ali, pri nekaterih trgovinah, v nastavitvah sistema Windows. Preverjanje je na voljo samo za Steam; zagona ni za Riot, EA in Rockstar. Pri GOG se v programu Galaxy odpre stran igre in od tam igro zaženeš ali odstraniš; za Heroic odstranitve ni. Shranjene igre, ki niso v oblaku, se lahko izgubijo: prej jih kopiraj.",
+     "Samo Windows: <strong>Stisni mapo</strong> uporabi stiskanje sistema Windows. Najprej pove, približno koliko prostora sprosti, in vpraša. Programov, knjižnic in datotek anti-cheata se ne dotika. Vsaka datoteka se znova prebere: če ni enaka kot prej, se vrne v nestisnjeno stanje in delo se ustavi; če jo ima odprto drug program in je ni mogoče znova prebrati, program to pove. Ne dela kopij: datoteko, ki se ne vrne v prejšnje stanje, obnoviš iz trgovine ali iz svoje kopije. Potreben je disk NTFS; igre z DirectStorage so zavrnjene. <strong>Odstrani stiskanje</strong> vrne datoteke v prejšnje stanje. Za spletne igre ni priporočljivo. Preizkušeno na kopiji prave igre: vse datoteke so ostale enake.",
+     "Na vrhu ostane vrstica o spletnih igrah z gumbom <strong>Preberi opozorilo</strong>: samodejni kliki, makri in zamenjane datoteke lahko povzročijo izključitev iz igre ali blokado računa. Celotno besedilo sprejmeš enkrat, pred stiskanjem. Ko je izbrana igra z anti-cheatom, pod gumbi prebereš, kaj tvegaš."
+    ]
+   ],
+   [
+    "Brezplačne igre",
+    [
+     "Pokaže igre, ki jih je prav zdaj mogoče prevzeti brez plačila, po trgovinah, s stranjo, kjer to storiš. Program ne prevzame ničesar: odpre stran, ostalo pa narediš s svojim računom.",
+     "Ponudbe prihajajo iz štirih javnih virov, brez računa: tedenske akcije Epic Games, 100-odstotnih popustov na Steamu, strani IndieGala in seznama GamerPower, ki zajema tudi GOG, itch.io, konzole in telefone. Pritisni <strong>Poišči brezplačne igre</strong>. Z <strong>Išči samodejno, ko odprem to stran</strong> se iskanje začne samodejno, ko odpreš stran, če seznama še ni, če je starejši od ene ure ali če se je medtem kakšna ponudba začela ali iztekla; brez označenega polja gre program na splet samo, ko pritisneš.",
+     "Vsaka vrstica prikazuje igro, kje se prevzame, vrsto (igra, dodatek, preizkusna različica, drugo), koliko je stala, do kdaj in stran. Ponudbe, ki se kmalu iztečejo, so prve; na dnu so v sivi barvi tiste, ki se še niso začele. Pretečene se ne prikažejo, ponudba, ki jo sporočita dva vira, pa se pojavi enkrat. <strong>Pokaži</strong> izbira med „Cele igre“, „Dodatki za igro“, „Preizkusne in beta različice“ in „Vse“; <strong>Ime ali trgovina</strong> filtrira.",
+     "Gumbi:",
+     [
+      "<strong>Vzemi brezplačno</strong> odpre stran izbrane ponudbe v brskalniku, če se je ta že začela: tam se prijaviš s svojim računom in igro prevzameš;",
+      "<strong>Kopiraj naslov</strong> kopira naslov te strani;",
+      "<strong>Kako izkoristiti ponudbo</strong> razloži korake; kadar jih poda GamerPower, doda njihova navodila v angleščini;",
+      "<strong>Igre z Amazon Prime</strong> odpre Amazonovo stran: te igre zahtevajo naročnino in so vidne samo na njihovem spletnem mestu."
+     ],
+     "Kaj prejme posamezno spletno mesto: tvoj naslov IP in ime „Organizer“ z različico programa. Epic Games in Steam prejmeta tudi državo, nastavljeno v računalniku, ker se akcije med državami razlikujejo. Nihče ne prejme tvojega računa ali seznama tvojih iger. Ko odpreš stran, s spletnim mestom komunicira tvoj brskalnik. Pri ponudbi, ki jo sporoči samo GamerPower, je stran na spletnem mestu GamerPower.",
+     "Če se spletno mesto ne odzove, vrstica pove, katero, in njegove ponudbe manjkajo. Če stran zahteva kartico, geslo drugega računa ali prenos neznanega programa, jo pusti pri miru."
+    ]
+   ],
+   [
+    "Zmogljivost v igrah",
+    [
+     "Pokaže tistih nekaj stvari, ki lahko upočasnijo igro, in jih, kjer je mogoče, spremeni. Nihče ne more obljubiti, koliko pridobiš. Zaščite računalnika se ne izklapljajo in datotek iger se ne dotika. <strong>Preberi znova</strong> osveži, kar vidiš.",
+     "V sistemu Windows za vsak zaslon vidiš ločljivost, frekvenco osveževanja (Hz) in ali je lahko višja. V meniju izberi drugo frekvenco: to je 15-sekundni preizkus. Z <strong>Obdrži to frekvenco</strong> ostane. Z <strong>Vrni na prejšnje</strong> se zaslon takoj vrne v prejšnje stanje; če ne odgovoriš ali če zapreš program, se vrne sam.",
+     "Spodaj so štiri nastavitve sistema Windows:",
+     [
+      "<strong>Igralni način sistema Windows</strong>: Windows da prednost igri in odloži posodobitve. Bolje ga je pustiti vklopljenega;",
+      "<strong>Snemanje z igralno vrstico</strong>: če z igralno vrstico nikoli ne snemaš videa, lahko snemanje izklopiš. Ko je izklopljeno, njeni posnetki in zajemi ne delujejo več;",
+      "<strong>Optimizacije za igre v oknu</strong>: za igre DirectX 10 in 11 v oknu ali v oknu brez obrobe. Obstaja samo v sistemu Windows 11 in velja od naslednjega zagona igre;",
+      "<strong>Načrt porabe energije</strong>: z načrtom „Varčevanje z energijo“ procesor tudi v igrah teče počasi in pojavi se <strong>Preklopi na Uravnoteženo</strong>. Preverja se samo načrt: način napajanja in stikalo „Varčevanje z energijo“, ki sta v nastavitvah sistema Windows, lahko še vedno upočasnjujeta."
+     ],
+     "Prve tri se spreminjajo z <strong>Vklopi</strong> in <strong>Izklopi</strong>. Preden spremeni eno od štirih, program zapiše, kakšna je bila, v datoteko <span class=\"file\">giochi_impostazioni.json</span> v svojih podatkih. Dokler je vrednost tista, ki jo je nastavil program, se pojavi <strong>Povrni prejšnje stanje</strong> in jo vrne na prejšnjo. Če je bila medtem spremenjena v sistemu Windows, se je ne dotakne.",
+     "Ostalo se samo bere, z razlago:",
+     [
+      "<strong>Pomnilnik</strong>: s kakšno hitrostjo deluje in ali moduli navajajo višjo. Spremeni se lahko samo v BIOS-u;",
+      "<strong>Grafični gonilnik</strong>: datum, z opombo, če je starejši od devetih mesecev;",
+      "<strong>Strojno pospešeno razporejanje GPU</strong>: vklopljeno, izklopljeno ali ni na voljo;",
+      "<strong>Zaščite računalnika</strong>: Secure Boot, TPM 2.0 in celovitost pomnilnika. Nekatere spletne igre se ne zaženejo, če je katera od njih izklopljena."
+     ],
+     "Nič v tem razdelku ne zahteva skrbniških pravic. Sprememba frekvence osveževanja in stikala sistema Windows so preizkušeni z lažnim zaslonom in lažnim registrom, na pravem sistemu Windows pa še ne.",
+     "Na Macu in v Linuxu ni kaj spreminjati. Mac pokaže eno vrstico o svojem igralnem načinu, ki se s procesorji Apple in macOS 14 ali novejšim vklopi sam, ko igra preide na celozaslonski način. Linux pove, ali je nameščen GameMode, z gumbom <strong>Kopiraj vrstico</strong> za kopiranje <code>gamemoderun %command%</code>, ki ga vneseš v možnosti zagona igre v Steamu, in kako je nastavljena hitrost procesorja. GameMode v igro naloži majhno knjižnico: če ima spletna igra anti-cheat, najprej preberi njena pravila."
+    ]
+   ],
+   [
+    "DLSS in FSR",
+    [
+     "DLSS, FSR in XeSS poskrbijo, da igra izriše manjšo sliko in jo poveča: običajno več sličic in nekoliko manj ostra slika. Pravi DLSS je zaprt in deluje samo na karticah NVIDIA RTX: od tu ga ni mogoče dodati. OptiScaler je prosta programska oprema (GPL-3.0) drugih avtorjev: v igrah, ki imajo DLSS, FSR 2 ali XeSS, poskrbi, da uporabljajo AMD-jev FSR, ki deluje na vsaki kartici.",
+     "<strong>Poišči igre</strong> pregleda nameščene igre. Seznam pove, kaj posamezna igra <strong>že zna uporabljati</strong>, kot je videti iz njenih datotek („se ne vidi“ ne pomeni, da tega ni), ali je <strong>OptiScaler</strong> mogoče dodati oziroma je že tam, in prepoznani <strong>anti-cheat</strong>.",
+     "<strong>Dodaj OptiScaler</strong> zahteva potrditev. Prvič prenese datoteke z GitHuba, ki prejme tvoj naslov IP, in preveri njihovo kontrolno vsoto: če se ne ujema, se ne namesti nič. Iz arhiva OptiScaler vzame samo proste datoteke. Ob program igre doda samo nove datoteke:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (to je OptiScaler) in <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> in <span class=\"file\">fakenvapi.ini</span>, če ni gonilnika NVIDIA;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, AMD-jev FSR, če ga igra tam nima svojega;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, seznam tega, kar je namestil;",
+      "v igrah Unity (2019 ali novejši), ki nimajo ničesar, tudi UnityUpscalerBridge v mapi <span class=\"file\">plugins</span>: projekt je mlad in v številnih igrah izboljša sliko, hitrosti pa ne."
+     ],
+     "Nato v igri v grafičnih nastavitvah vklopi DLSS, FSR ali XeSS. Tipka Insert odpre meni OptiScaler: če se ne odpre, ga igra ni naložila. V Linuxu je potrebna tudi vrstica v možnostih zagona v Steamu: <strong>Kopiraj vrstico za Steam</strong> jo kopira.",
+     "Ne namesti ga, kadar:",
+     [
+      "prepozna anti-cheat: tvegaš blokado računa;",
+      "ne najde programa igre ali pa je najdeni poleg mape <span class=\"file\">Engine</span> in je običajno samo zaganjalnik: pravega mu pokažeš z <strong>Izberi program...</strong>;",
+      "igra ni 64-bitna;",
+      "tam že obstaja <span class=\"file\">dxgi.dll</span> ali druga datoteka z enim od teh imen, ki pripada drugemu programu, ali OptiScaler, ki ga je namestil kdo drug;",
+      "si na Macu: deluje samo v sistemu Windows ali v Linuxu s Protonom."
+     ],
+     "<strong>Odstrani OptiScaler</strong> odstrani samo datoteke, ki jih je namestil Master Organizer, vključno z nastavitvami, spremenjenimi v njegovem meniju. Najprej zapri igro. Vsaka druga datoteka, ki se je medtem spremenila, ostane, in program pove, katera.",
+     "Namenjen je samo samostojnemu igranju: spletna igra te lahko izključi ali ti blokira račun, tudi če ni prepoznan noben anti-cheat. Anti-cheati se prepoznajo po datotekah v mapi igre, po seznamih iger in, ko uporabiš „Preveri na spletu“ v razdelku „Nameščene igre“, po tem, kar navaja stran igre v trgovini Steam. Če ne najde nobenega, ga igra vseeno lahko ima: program nikoli ne trdi, da ga igra nima. Če se pozneje kakšen pojavi tam, kamor si ga dodal, vrstica postane „treba odstraniti“.",
+     "Preizkušeno v sistemu Windows 11 z Radeon RX 6600 in preizkusnim programom, ki zahteva DLSS tako kot igra, v DirectX 12 in 11. V komercialni igri ni bilo preizkušeno. Z novejšimi gonilniki AMD v DirectX 12 gonilnik sam da svoj FSR 4 namesto 3.1: to je del gonilnika, ne programa Master Organizer."
+    ]
+   ],
+   [
+    "Zatikanje v igrah",
+    [
+     "Ko igra za trenutek zamrzne, ta razdelek snema med igranjem in nato poda najverjetnejši vzrok, kadar ga najde: gonilnik, disk, drug program, grafično kartico. Delo opravi Stuttometer, brezplačen in odprt program (GPL-3.0) drugega avtorja, ki posluša dogodke sistema Windows, ne da bi se dotaknil igre. Deluje samo v 64-bitnem sistemu Windows (Intel/AMD), ne pa na Macu ali v Linuxu.",
+     "Stuttometer ni priložen. <strong>Namesti</strong> zahteva potrditev, ga prenese z GitHuba, ki prejme tvoj naslov IP, preveri njegovo kontrolno vsoto SHA-256 in ga shrani v podatke programa, v mapo <span class=\"file\">Stuttometer</span>. Nima digitalnega podpisa: zato Master Organizer pred vsakim zagonom znova preveri kontrolno vsoto in ga ne zažene, če se je spremenila ali če je v njegovi mapi še kaj drugega. Ena omejitev ostaja: v to mapo lahko piše kateri koli tvoj program in knjižnico, ki bi bila tja dodana po preverjanju, bi Windows lahko naložil. <strong>Odstrani</strong> ga odstrani.",
+     "Za snemanje so potrebne skrbniške pravice: dogodke sistema Windows je mogoče brati samo tako. Če jih ni, se pojavi <strong>Zaženi kot skrbnik</strong>: program se zapre in znova zažene s pravicami, Windows pa zahteva potrditev. Odtlej se vedno odpre tako, dokler v razdelku <strong>Domov</strong> ne pritisneš <strong>Vrni se brez skrbniških dovoljenj</strong>. Stuttometer kot skrbnik teče samo med snemanjem.",
+     "V polje <strong>Igra</strong> vpiši ime programa igre ali ga izberi med <strong>Odprti programi</strong>. Prazno pomeni vse; če igra še ni odprta, jo počaka. Pritisni <strong>Snemaj med igranjem</strong>, igraj, nato se vrni in pritisni <strong>Ustavi snemanje</strong>. Če opozorilo o spletnih igrah še ni sprejeto, ga najprej sprejmeš. Snemanje teče tudi, ko je okno skrito, in se ustavi, ko zapreš program. Po 2000 zatikanjih se ustavi samodejno in to pove.",
+     "Seznam ima eno vrstico za vsako zatikanje:",
+     [
+      "<strong>ura</strong> in <strong>igra</strong>;",
+      "<strong>kaj</strong>: zamrznjena slika, neenakomerne sličice, zakasnitev namizja ali izpad zvoka. Nalagalni zasloni so označeni posebej in ne štejejo za zatikanje;",
+      "<strong>trajanje</strong>, <strong>najverjetnejši vzrok</strong> in <strong>zanesljivost</strong>;",
+      "<strong>kdo</strong>: vpleteni gonilnik ali program, kadar je znan."
+     ],
+     "Nad seznamom so trije najpogostejši vzroki, s številom pojavitev in nasvetom. Ko izbereš vrstico, se prikažejo podrobnosti, ki jih je zapisal Stuttometer, v angleščini. Eno samo zatikanje pove malo: glej vzrok, ki se pojavlja najpogosteje. Če Windows ne posreduje vseh dogodkov, razdelek opozori, da nekateri vzroki ne bodo prikazani.",
+     "Hrani se samo zadnji posnetek: je v datoteki <span class=\"file\">scatti.jsonl</span> v podatkih programa in razdelek ga znova prebere, ko ga odpreš.",
+     "Merjenje zatikanja ne spreminja datotek igre, vendar nihče ne more jamčiti, kako se odzove anti-cheat: pri spletnih igrah najprej preberi pravila igre. Pravega snemanja razvijalci programa Master Organizer še niso preizkusili."
+    ]
+   ],
+   [
     "Programi",
     [
      "Namesti programe, ki jih uporabljate, v enem koraku, na primer na pravkar nastavljenem računalniku. Seznam napišete enkrat: <strong>Odpri seznam</strong> odpre datoteko s seznamom (in jo ustvari, če manjka), <strong>Začni iskanje</strong> jo znova prebere. Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; <strong>Dodaj tiste s tega računalnika</strong> doda tiste, ki so nameščeni v računalniku.",
@@ -1184,7 +1306,7 @@
     "Kliki in makri",
     [
      "Samodejni kliki v presledkih ter makri miške in tipkovnice za snemanje in ponavljanje. F8 (Mac: Esc) ustavi vse iz katerega koli okna.",
-     "F6 zažene samodejne klike, F7 pa izbrani makro, tudi iz drugega okna, dokler je program odprt. Makre lahko izvozite v datoteko in uvozite v drug računalnik: uvozite samo tiste, ki jim zaupate.",
+     "F6 zažene samodejne klike, F7 pa izbrani makro, tudi iz drugega okna, dokler je program odprt. Makre lahko izvozite v datoteko in uvozite v drug računalnik: uvozite samo tiste, ki jim zaupate. Prvič vas prosi, da preberete in sprejmete opozorilo o spletnih igrah: do takrat F6 in F7 ne zaženeta ničesar.",
      "Windows ne dovoli klikanja in pisanja v oknih, odprtih kot skrbnik, če Master Organizer ni tak.",
      "Linux: Wayland tega programom ne dovoli: potrebna je seja X11 (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (ali mapa, nastavljena z XDG_DATA_HOME)."
      ],
      "Zasebnost: brez računa in brez telemetrije. Program gre na splet samo, ko ga za to prosite: winget, apt, dnf, zypper, pacman ali Homebrew za nameščanje, prenosi FFmpeg in ab-av1 z GitHuba ter storitve Medijev (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), ki prejmejo iskani naslov in vaš naslov IP. Sam od sebe, ob vsakem zagonu, prebere številko najnovejše različice s spletnega mesta Master Organizer: spletno mesto prejme vaš naslov IP in različico, ki jo uporabljate. To je mogoče izklopiti v Nastavitvah.",
-     "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (Ookla, speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP.",
+     "Vedno in samo na tvojo zahtevo gredo v omrežje tudi preizkus hitrosti (Ookla, speed.cloudflare.com), datoteke jezikov za iskalne PDF-je (GitHub) in iskanje leta in naslovnice v Glasbeni knjižnici (MusicBrainz in Cover Art Archive): prejmejo tvoj naslov IP. Enako velja tudi za skupino Videoigre: brezplačne igre (Epic, Steam, IndieGala, GamerPower), „Preveri na spletu“ (Steam in GitHub) ter prenosi OptiScalerja in Stuttometerja (GitHub). Celoten seznam s podatki o tem, kdo kaj prejme, je na strani o zasebnosti.",
      "Ko izide nova različica, se v spodnji vrstici pojavi gumb „Na voljo je različica …“. Če se ta namestitev zna posodobiti sama (namestitveni program ali enotna datoteka za Windows, AppImage, enotna datoteka za Linux, paket .deb, Arch ali .rpm, aplikacija za Mac), program vpraša „Ali jo prenesem in namestim zdaj?“: z odgovorom „Da“ prenese datoteko s te strani, preveri kontrolno vsoto SHA-256 in digitalni podpis (Ed25519, z javnim ključem, zapisanim v programu) in, če se kaj ne ujema, datoteko izbriše in je ne odpre. Nato namesti: namestitveni program za Windows se zapre in sam ponovno odpre, enotna datoteka in AppImage se zamenjata, paketi za Linux od sistema zahtevajo geslo (pkexec), aplikacija za Mac se zamenja v Applications. V Dockerju posodobitve ni: prenese se nova slika. Kjer ni predvidena, prikaže kontrolno vsoto SHA-256 in odpre stran za prenos.",
      "Master Organizer je prosto programje (GPL-3.0-or-later), na voljo tak, kot je, in brez jamstva. Hranite varnostno kopijo pomembnih datotek, preverite predogled in ga uporabljajte samo na datotekah, s katerimi imate pravico upravljati."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): odpira 7z in rar v Arhivih. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) ali pacman (p7zip);",
       "WinRAR / UnRAR (lastniški): odpira datoteke rar, ko 7-Zip manjka. winget v Windows, Homebrew na Macu; ne v Linuxu;",
       "Ghostscript (AGPL-3.0): stiska PDF-je. winget, Homebrew, apt, dnf, zypper ali pacman;",
+      "OptiScaler (GPL-3.0): v razdelku DLSS in FSR poskrbi, da igre, ki imajo DLSS, FSR 2 ali XeSS, uporabljajo AMD-jev FSR. <strong>Dodaj OptiScaler</strong> ga prenese z GitHuba, preveri njegovo kontrolno vsoto SHA-256 in ob igro doda samo njegove proste datoteke, vključno s fakenvapi (MIT) za kartice, ki niso NVIDIA: zaprte knjižnice iz istega arhiva izpusti. <strong>Odstrani OptiScaler</strong> odstrani, kar je dodal. V sistemu Windows in v Linuxu s Protonom, ne pa na Macu;",
+      "AMD FidelityFX SDK (MIT): knjižnica FSR 3.1, ki jo uporablja OptiScaler, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Prenese se z GitHuba, iz projekta GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, skupaj z OptiScalerjem, in njena kontrolna vsota se preveri. Z novejšimi gonilniki AMD lahko v igrah DirectX 12 gonilnik sam zagotovi svoj FSR 4 namesto 3.1: to je del gonilnika, ne programa Master Organizer;",
+      "UnityUpscalerBridge (GPL-3.0): prinese FSR v igre, narejene z Unity (2019 ali novejši), ki nimajo ne DLSS ne FSR ne XeSS. Prenese se z GitHuba s preverjanjem SHA-256, ko prvič dodaš OptiScaler v eno od teh iger. Projekt je mlad: v številnih igrah izboljša sliko, ne da bi jih pospešil;",
+      "Stuttometer (GPL-3.0): snema, zakaj se igra zatika, v razdelku Zatikanje v igrah. Samo Windows (64-bitni Intel/AMD): <strong>Namesti</strong> ga prenese z GitHuba, preveri njegovo kontrolno vsoto SHA-256 in ga shrani v podatke programa; kontrolna vsota se znova preveri pred vsakim snemanjem. Nima digitalnega podpisa in kot skrbnik teče samo med snemanjem. <strong>Odstrani</strong> ga odstrani;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): uporabljajo se za diske in zvočne CD-je."
      ],
      "Iskalni PDF-ji uporabljajo Tesseract (licenca Apache 2.0); Zdravje diskov v Linuxu in macOS uporablja smartmontools (GPL). Namestijo se iz svojih razdelkov, samo če to zahtevaš.",

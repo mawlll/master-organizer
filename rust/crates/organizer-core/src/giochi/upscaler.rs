@@ -5,6 +5,10 @@
 //! (FidelityFX SDK 1.1.4, MIT); nei giochi Unity che non hanno niente anche UnityUpscalerBridge
 //! (github.com/cdozdil/UnityUpscalerBridge, GPL-3.0).
 //!
+//! Provato con una Radeon RX 6600 e un programma che chiede DLSS come un gioco (non con un gioco): in DirectX 12 e
+//! 11 l'immagine esce giusta, e se nel gioco c'e' `nvngx_dlss.dll` lui crede di avere una scheda NVIDIA. Coi driver
+//! AMD recenti in DirectX 12 e' il driver a dare il suo FSR 4 al posto del 3.1: e' gia' nel computer, non lo si porta.
+//!
 //! Solo software libero: l'archivio di OptiScaler porta anche librerie chiuse di Intel, AMD e Microsoft, e quelle
 //! non si estraggono. Nella cartella del gioco si aggiungono file nuovi e basta: niente di suo si sostituisce, si
 //! scrive prima cosa si mette (fra i dati del programma e li' accanto, cosi' si sa anche se il disco cambia
@@ -20,8 +24,8 @@ use serde::{Deserialize, Serialize};
 use sha1::Sha1;
 use sha2::{Digest, Sha256};
 
-use super::{Gioco, Stato, a_mano, anticheat, chiave};
-use crate::base::{Errore, Esito, Ferma, nome};
+use super::{Gioco, Negozio, Stato, a_mano, anticheat, chiave, tempo};
+use crate::base::{Errore, Esito, Ferma, nome, suffisso_minuscolo};
 use crate::rete::{self, Richiesta};
 use crate::video::strumento::dallo_zip;
 use crate::{ambiente, condiviso, ffmpeg, t, tf};
@@ -133,6 +137,10 @@ pub struct Sa {
     /// il programma vero del gioco: OptiScaler va accanto a lui
     pub programma: Option<PathBuf>,
     pub messo: Messo,
+    /// la cartella del gioco, quando e' tutta sua: l'anti-cheat non si cerca piu' su
+    pub sua: Option<PathBuf>,
+    /// ... ma di un gioco aggiunto a mano l'abbiamo indovinata dal programma: quella vera puo' stare piu' su
+    pub indovinata: bool,
 }
 
 impl Sa {
@@ -202,6 +210,8 @@ pub fn guarda(g: &Gioco, ferma: &Ferma) -> Sa {
     if g.stato == Stato::Manca {
         return sa;
     }
+    sa.sua = (!g.mista).then(|| g.cartella.clone());
+    sa.indovinata = g.negozio == Negozio::AMano;
     let messi = carica().unwrap_or_default();
     let radice = match (&g.programma, g.mista) {
         (Some(p), true) => p.parent().unwrap_or(&g.cartella).to_path_buf(),
@@ -253,15 +263,69 @@ pub fn guarda(g: &Gioco, ferma: &Ferma) -> Sa {
             }
         }
     }
-    let di_windows = |p: &Path| a_64_bit(p).is_some();
-    let cerca = || if g.mista { None } else { a_mano::programma_di(&g.cartella, &di_windows, ferma) };
-    let suo = || g.programma.clone().filter(|p| p.exists());
-    sa.programma = gia_messo.or(spedito).or(riserva.map(|(_, p)| p)).or_else(suo).or_else(cerca);
+    sa.programma = gia_messo.or(spedito).or(riserva.map(|(_, p)| p)).or_else(|| programma_vero(g, ferma));
     if let Some(d) = sa.programma.as_deref().and_then(Path::parent) {
         sa.messo = messo_in(d, &messi);
     }
     sa
 }
+
+/// Il programma del gioco, quando non e' uno di Unreal. Il negozio spesso dice un lanciatore a 32 bit, e il gioco e'
+/// un altro: accanto a lui (Diablo II Resurrected) o piu' sotto, in una cartella per i 64 bit (Final Fantasy IX).
+fn programma_vero(g: &Gioco, ferma: &Ferma) -> Option<PathBuf> {
+    let gioco = anticheat::chiave(&g.nome);
+    // le librerie hanno la stessa intestazione dei programmi
+    let programma = |p: &Path| suffisso_minuscolo(p) == ".exe" && a_64_bit(p).is_some();
+    let di_contorno = |p: &Path| {
+        let n = nome(p).to_lowercase();
+        tempo::accompagna(p, &gioco) || ["browser", "editor", "error", "switcher"].iter().any(|x| n.contains(x) && !gioco.contains(x))
+    };
+    let cerca = |quali: &dyn Fn(&Path) -> bool| if g.mista { None } else { a_mano::programma_di(&g.cartella, quali, ferma) };
+    let del_negozio = g.programma.clone().filter(|p| p.exists());
+    let buono = |p: &Path| programma(p) && !di_contorno(p);
+    let della_cartella = anticheat::chiave(&nome(&g.cartella));
+    let del_gioco = |k: &String| *k == gioco || *k == della_cartella;
+    // «Vela_DX12_x64» e' Vela. Ma «Area64» di «Area 64» resta intero: quel numero e' del nome
+    let senza_code = |p: &Path, versioni: &[&str]| {
+        let mut k = anticheat::chiave(&a_mano::senza_estensione(p));
+        while !del_gioco(&k) {
+            let Some(senza) = QUANTI_BIT.iter().chain(versioni).find_map(|c| k.strip_suffix(*c)).filter(|s| !s.is_empty()) else { break };
+            k = senza.to_string();
+        }
+        k
+    };
+    let nudo = |p: &Path| senza_code(p, &QUALE_VERSIONE);
+    let senza_bit = |p: &Path| senza_code(p, &[]);
+    // «AnticoKit.exe» a 64 bit accanto ad «Antico.exe» a 32: e' uno strumento, e una libreria a 64 bit messa li'
+    // non farebbe piu' partire il gioco
+    let gioco_a_32 = |scelto: &Path| {
+        let accanto = fs::read_dir(scelto.parent()?).ok()?.flatten().map(|v| v.path()).filter(|_| !del_gioco(&nudo(scelto)));
+        accanto.filter(|p| suffisso_minuscolo(p) == ".exe" && del_gioco(&senza_bit(p))).find(|p| a_64_bit(p) == Some(false))
+    };
+    let trovato = || cerca(&buono).map(|p| if a_64_bit(&p) == Some(true) { gioco_a_32(&p).unwrap_or(p) } else { p });
+    let Some(primo) = del_negozio.clone().filter(|p| !di_contorno(p)).or_else(trovato) else {
+        return del_negozio.or_else(|| cerca(&programma));
+    };
+    if a_64_bit(&primo) != Some(false) {
+        return Some(primo);
+    }
+    // a 32 bit: puo' essercene anche uno a 64, che si chiama come lui o come il gioco («Due_x64», «FF9» in `x64`).
+    // Un altro programma a 64 bit no, nemmeno se e' piu' grosso: e' uno strumento, e il gioco resta a 32
+    let suo = nudo(&primo);
+    // «Molo.exe» a 64 bit accanto a «MoloGame.exe» a 32: il gioco e' quello col nome piu' lungo, l'altro lo fa partire
+    let parente = |p: &Path| {
+        let k = nudo(p);
+        let lo_fa_partire = k == suo && senza_bit(p) == k && senza_bit(&primo) != k;
+        !k.is_empty() && !lo_fa_partire && (k == suo || del_gioco(&k))
+    };
+    cerca(&|p: &Path| buono(p) && a_64_bit(p) == Some(true) && parente(p)).or(Some(primo))
+}
+
+/// Come finisce il nome di un programma che esiste in due versioni: «Gioco64», «Gioco_x64», «Gioco32». Le piu'
+/// lunghe prima.
+const QUANTI_BIT: [&str; 10] = ["x8664", "win64", "amd64", "64bit", "win32", "32bit", "x64", "x86", "64", "32"];
+/// ... o in una per ogni libreria grafica («Gioco_DX12»), o accanto a quello che lo fa partire («GiocoGame»).
+const QUALE_VERSIONE: [&str; 8] = ["vulkan", "d3d11", "d3d12", "dx10", "dx11", "dx12", "dx9", "game"];
 
 /// Quello che si e' messo in questa cartella: dal registro, o dal segno lasciato li' accanto quando il percorso non
 /// e' piu' quello (un disco che ha cambiato lettera, una libreria spostata). `None` anche se il registro ce l'ha ma
@@ -306,20 +370,59 @@ fn messo_in(cartella: &Path, messi: &[Registrato]) -> Messo {
 }
 
 /// L'anti-cheat nella cartella del programma o in quelle sopra: Unreal lo tiene in cima, il programma sta in fondo.
-pub fn anticheat_intorno(cartella: &Path) -> Option<String> {
+/// Se la cartella del gioco si sa, piu' su non si sale: li' ci sono gli altri giochi e gli strumenti del negozio (su
+/// Linux Steam tiene «Proton EasyAntiCheat Runtime» accanto ai giochi, e ogni gioco sembrerebbe averne uno). Se
+/// l'abbiamo indovinata si sale anche da lei: il programma puo' stare tanto piu' sotto. Nemmeno dove Steam tiene i
+/// giochi si guarda.
+pub fn anticheat_intorno(sa: &Sa) -> Option<String> {
+    let programma = sa.programma.as_deref()?;
+    let cartella = programma.parent()?;
     let dentro = anticheat::di(&nome(cartella), None, Some(cartella), &|| false).into_iter().next();
-    dentro.or_else(|| {
-        cartella.ancestors().skip(1).take(4).take_while(|d| !a_mano::di_tutto(d)).find_map(|d| {
-            let voci = fs::read_dir(d).into_iter().flatten().flatten();
-            voci.filter_map(|v| anticheat::da_nome(&v.file_name().to_string_lossy(), v.file_type().ok()?.is_dir())).next().map(String::from)
-        })
-    })
+    let chiave_di = |d: &Path| PathBuf::from(chiave(d));
+    let indovinata = sa.sua.as_deref().filter(|_| sa.indovinata);
+    // un programma che sta fuori dalla cartella del gioco: non si sa dov'e' il gioco, si sale come sempre
+    let limite = sa.sua.as_deref().filter(|_| !sa.indovinata).map(chiave_di).filter(|l| chiave_di(cartella).starts_with(l));
+    let di_steam = |d: &Path| nome(d).eq_ignore_ascii_case("common") && d.parent().is_some_and(|s| nome(s).eq_ignore_ascii_case("steamapps"));
+    let si_guarda = |d: &Path| limite.as_ref().is_none_or(|l| chiave_di(d).starts_with(l)) && !crate::spazio::disco::intoccabile(d) && !di_steam(d);
+    let sopra = |da: &Path| {
+        for d in da.ancestors().skip(1).take(4).take_while(|d| si_guarda(d)) {
+            // una cartella dell'utente puo' essere Download o quella del gioco: li' un installatore scaricato non dice
+            // niente, e piu' su non si va
+            let dell_utente = a_mano::di_tutto(d);
+            let una = |v: fs::DirEntry| {
+                let (n, cartella) = (v.file_name().to_string_lossy().to_lowercase(), v.file_type().ok()?.is_dir());
+                let scaricato = dell_utente && !cartella && (n.contains("setup") || n.contains("install"));
+                anticheat::da_nome(&n, cartella).filter(|_| !scaricato)
+            };
+            let trovato = fs::read_dir(d).into_iter().flatten().flatten().find_map(una);
+            if trovato.is_some() || dell_utente {
+                return trovato.map(String::from);
+            }
+        }
+        None
+    };
+    // il nome nell'elenco puo' essere quello di una cartella di dentro («_retail_» di Overwatch), o averlo cambiato
+    // l'utente: valgono anche quello del programma e delle cartelle intorno
+    let dal_nome = || {
+        let sopra = cartella.ancestors().take(5).take_while(|d| si_guarda(d) && !a_mano::di_tutto(d));
+        let nomi = [a_mano::senza_estensione(programma), nome(indovinata?)].into_iter().chain(sopra.map(nome));
+        nomi.into_iter().find_map(|n| anticheat::di(&n, None, None, &|| false).into_iter().next())
+    };
+    dentro.or_else(dal_nome).or_else(|| sopra(cartella)).or_else(|| sopra(indovinata?))
 }
 
 /// Perche' qui OptiScaler non si mette; `None` = si puo'.
 pub fn perche_no(anticheat: &[String], sa: &Sa) -> Option<String> {
     if ambiente::mac() {
         return Some(t("OptiScaler funziona solo con i giochi per Windows, su Windows o su Linux con Proton."));
+    }
+    // prima di tutto il resto: chi legge «non e' a 64 bit» sceglie un altro programma.
+    // L'elenco puo' essere vecchio, e di un gioco aggiunto a mano la cartella non si era guardata
+    if let Some(quale) = anticheat.first().cloned().or_else(|| anticheat_intorno(sa)) {
+        if sa.messo == Messo::DaQui {
+            return Some(tf("Adesso questo gioco ha un anti-cheat ({0}): prima di giocare togli OptiScaler, rischi il ban.", &[&quale]));
+        }
+        return Some(tf("Questo gioco ha un anti-cheat ({0}): qui non lo metto, rischieresti il ban.", &[&quale]));
     }
     let Some(programma) = &sa.programma else {
         return Some(t("Non ho trovato il programma del gioco: sceglilo tu con «Scegli il programma...»."));
@@ -329,13 +432,6 @@ pub fn perche_no(anticheat: &[String], sa: &Sa) -> Option<String> {
         Some(true) => {}
         Some(false) => return Some(t("Il gioco non è a 64 bit: OptiScaler non funziona.")),
         None => return Some(t("Questo file non è un programma per Windows.")),
-    }
-    // l'elenco puo' essere vecchio, e di un gioco aggiunto a mano la cartella non si era guardata
-    if let Some(quale) = anticheat.first().cloned().or_else(|| anticheat_intorno(cartella)) {
-        if sa.messo == Messo::DaQui {
-            return Some(tf("Adesso questo gioco ha un anti-cheat ({0}): prima di giocare togli OptiScaler, rischi il ban.", &[&quale]));
-        }
-        return Some(tf("Questo gioco ha un anti-cheat ({0}): qui non lo metto, rischieresti il ban.", &[&quale]));
     }
     match sa.messo {
         Messo::DaQui => return Some(t("OptiScaler c'è già.")),

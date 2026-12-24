@@ -96,6 +96,10 @@
     "E-mailurile tale copiate în dosare, cu atașamente (IMAP, Gmail, Outlook), și playlisturi, favorite și vizionate din Spotify, YouTube, Trakt și alte servicii, în fișiere care rămân ale tale."
    ],
    [
+    "Jocuri video",
+    "Jocurile din Steam, Epic, GOG și din alte magazine într-o singură listă, cu spațiul pe care îl ocupă și anti-cheatul, dacă este recunoscut. Jocurile gratuite de revendicat acum și FSR în loc de DLSS cu OptiScaler. Pe Windows, și setările care contează pentru performanță și ce face un joc să sacadeze."
+   ],
+   [
     "Etichete",
     "Etichetele și coperțile pentru mp3, m4a, flac, ogg și opus, metadatele PDF și EPUB, în masă: aceleași valori, din numele fișierului sau prin numerotare. Anulare din Jurnal."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
  },
  "novita": {
+  "0.28.0": [
+   "Grup nou, Jocuri video. Jocuri instalate: jocurile din Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar și Heroic într-o singură listă, cu spațiu, ultima dată, ore și anti-cheat. Anti-cheatul este recunoscut după fișierele jocului, după liste de jocuri și, după „Verifică online”, după ceea ce declară Steam: dacă nu găsește niciunul, poate exista totuși unul. Pe Linux se citesc Steam și Heroic, pe Mac și Epic.",
+   "Jocuri instalate: pornirea, dezinstalarea și, pentru jocurile din Steam, verificarea fișierelor trec prin magazin. Jocurile fără magazin le adaugi tu; orele pe care magazinul nu le arată le poți scrie sau pune la numărat. „Verifică online”, după ce răspunzi Da, întreabă Steam care dintre ele se joacă online și ce anti-cheat declară. Pe Windows, dosarul unui joc poate fi comprimat.",
+   "Jocuri gratuite: jocurile pe care le poți revendica acum fără să plătești pe Epic, Steam, GOG, IndieGala, itch.io și altele, cu cât costau și până când, dacă site-ul o spune, și pagina de unde le iei cu contul tău. Programul nu revendică nimic: deschide pagina.",
+   "Performanța în jocuri (Windows): rata de reîmprospătare a ecranului, de probă timp de 15 secunde, și setările care contează (Modul joc, înregistrarea din Game Bar, planul de alimentare și, pe Windows 11, jocurile în ferestre), pe care le poți schimba și pune la loc cum erau. Memoria, driverul video și protecțiile sunt doar citite. Pe Linux și Mac secțiunea dă doar câteva indicații.",
+   "DLSS și FSR: arată ce jocuri suportă deja DLSS, FSR sau XeSS și, dacă ceri, pune OptiScaler lângă un joc ca să îl facă să folosească FSR de la AMD. Adaugă doar fișiere noi de software liber, iar „Scoate OptiScaler” le scoate. Niciodată acolo unde recunoaște un anti-cheat. La celelalte jocuri online avertizează, dar nu refuză: folosește-l doar pentru jocul de unul singur. Pe Windows și pe Linux cu Proton, nu pe Mac.",
+   "Sacadări în jocuri (doar Windows): înregistrează cât joci și arată cauza cea mai probabilă a fiecărei sacadări, de exemplu un driver, discul, un alt program sau placa video. Folosește Stuttometer, un program gratuit și deschis al altui autor, descărcat doar dacă ceri; este nevoie de permisiunea de administrator.",
+   "Jocuri instalate și DLSS și FSR: anti-cheaturile sunt recunoscute și după numele pe care jocul îl are în celelalte magazine (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 de nume verificate, unele luate din titlul din magazin.",
+   "Clicuri și macrocomenzi: înainte de prima pornire îți cere să citești, o singură dată, avertismentul despre jocurile online. Până nu îl accepți, F6 și F7 nu pornesc nimic.",
+   "Corectat (Urmărește): un fișier care era deja în dosar când ai pornit urmărirea nu mai este luat drept nou dacă îl modifici sau îl redenumești. Același lucru este valabil pentru un fișier pus înapoi la locul lui printr-o anulare.",
+   "Corectat (Urmărește, Linux și Mac): dacă discul dosarului urmărit este deconectat și apoi revine, fișierele lui nu mai par toate noi. Dacă este deconectat discul pe care se face sortarea, fișierele așteaptă acolo unde sunt, în loc să ajungă în dosarul gol rămas în locul lui.",
+   "Limite de știut: „DLSS și FSR” a fost încercat pe Windows 11 cu o Radeon RX 6600 și un program de test care cere DLSS așa cum o face un joc (DirectX 12 și 11), nu într-un joc comercial. Comprimarea a fost încercată pe o copie a unui joc real. Încă nu au fost încercate pe un caz real: o înregistrare cu Stuttometer; schimbarea ratei de reîmprospătare a ecranului și comutatoarele din „Performanța în jocuri” (testate cu un ecran și un registru Windows false); pornirea, verificarea și dezinstalarea prin magazin; numărarea orelor; tot grupul pe Linux și Mac cu jocuri reale."
+  ],
   "0.27.1": [
    "Corectat (Windows): cu „Pornește ca administrator” activ, sarcinile programate nu mai porneau. Acum permisiunea se cere doar când deschizi fereastra, iar sarcinile rulează cu permisiuni normale. Alegerea ta rămâne: totul se rezolvă singur la prima deschidere.",
    "Corectat: dacă placa video se întrerupe (driver actualizat sau blocat), programul nu se mai închide la jumătatea unei operații. O lasă să se termine și redeschide singur fereastra.",
@@ -450,8 +467,8 @@
    "Urmărire: mai multe dosare odată; fișierele în așteptare rămân în listă și după oprire și repornire; fișierele goale (descărcări neîncepute) nu contează.",
    "Secțiune nouă Despre: site, cod sursă, licențele programelor terțe și donații.",
    "Monitor hardware: Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop.",
-   "Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; <strong>Adaugă cele de pe acest PC</strong> le adaugă pe cele instalate pe calculator.",
-   "Mutare PC: <strong>Pornește căutarea</strong> arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.",
+   "Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; „Adaugă cele de pe acest PC” le adaugă pe cele instalate pe calculator.",
+   "Mutare PC: „Pornește căutarea” arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.",
    "Starea discurilor: Temperatura, orele și erorile se citesc și fără drepturi de administrator, când discul le oferă.",
    "Secțiune nouă Mută programe (Windows): mută un program pe alt disc fără reinstalare, doar când se poate fără riscuri.",
    "Actualizări cu winget și Homebrew fără fereastra neagră: o bară la fiecare program și butonul Oprește.",
@@ -633,6 +650,10 @@
       "secțiunea Rețea, test de viteză, când îl pornești: schimbă date de test cu speed.cloudflare.com (Cloudflare, Inc.), care primește adresa ta IP; cu „Testează viteza” schimbul se face cu serverele Speedtest de la Ookla (Ookla, LLC), care primește adresa ta IP și datele testului;",
       "secțiunea PDF-uri căutabile, prima dată când folosești o limbă: fișierul limbii se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP. Documentele se citesc pe computerul tău și nu sunt trimise nicăieri;",
       "secțiunea Bibliotecă muzicală, dacă lași bifa «caută anul și coperta în rețea»: artistul și albumul, împreună cu adresa ta IP, ajung la MusicBrainz și Cover Art Archive (Internet Archive);",
+      "secțiunea Jocuri gratuite, când apeși <strong>Caută jocurile gratuite</strong> sau când deschizi secțiunea dacă ai bifat <strong>Caută singur când deschid această pagină</strong>: programul citește lista ofertelor de la Epic Games, Steam (Valve), IndieGala și GamerPower. Acestea primesc adresa ta IP și versiunea programului; Epic Games și Steam și țara setată în computer, pentru că ofertele diferă de la o țară la alta. Nu este nevoie de niciun cont și nu se trimite nimic despre jocurile tale. Pagina pentru revendicarea unui joc se deschide în browserul tău, doar dacă ceri;",
+      "secțiunea Jocuri instalate, doar când apeși <strong>Verifică online</strong> și răspunzi „Da”: programul întreabă Steam (Valve) care dintre jocurile tale se joacă online și ce anti-cheat declară și descarcă de pe GitHub (GitHub, Inc.) lista actualizată a anti-cheaturilor (proiectul AreWeAntiCheatYet). Steam primește adresa ta IP, versiunea programului și, pentru jocurile din Steam, numărul lor din magazin, pentru celelalte numele (cele adăugate de mână așa cum le-ai scris), dar nu și contul tău; GitHub primește adresa ta IP și versiunea programului. Răspunsurile rămân pe computerul tău. Tot restul secțiunii se citește de pe computer (ce scriu magazinele acolo, dosarele jocurilor), fără cereri în rețea;",
+      "secțiunea DLSS și FSR, doar când apeși <strong>Instalează OptiScaler</strong> și răspunzi „Da” și doar prima dată când este nevoie de ele: OptiScaler, biblioteca FSR de la AMD (FidelityFX) și, pentru jocurile Unity care au nevoie de el, UnityUpscalerBridge se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP și versiunea programului. Amprenta fiecărui fișier este verificată și nu se trimite nimic despre jocurile tale. OptiScaler lucrează apoi în interiorul jocului: Master Organizer îi oprește căutarea de versiuni noi, pe care altfel ar face-o singur;",
+      "secțiunea Sacadări în jocuri (doar pe Windows), doar când apeși <strong>Instalează</strong> și răspunzi „Da”: Stuttometer se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP și versiunea programului, iar amprenta lui SHA-256 este verificată. Master Organizer citește înregistrarea din fișierul pe care Stuttometer îl scrie pe computer și nu o trimite nimănui;",
       "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Fereastra și cum se lucrează",
     [
-     "În stânga este meniul, împărțit în grupuri: Prezentare generală, Unelte pentru fișiere, Verificare, Automat, Media și Sistem. În dreapta este secțiunea aleasă, cu titlul ei și un rând de ajutor. Jos este bara de stare cu progresul, butonul <strong>Oprește</strong>, mesajele, butonul <strong>Temă deschisă</strong> sau <strong>Temă închisă</strong> și <strong>Informații și licență</strong>.",
+     "În stânga este meniul, împărțit în grupuri: Prezentare generală, Unelte pentru fișiere, Verificare, Automat, Media, Export, Jocuri video, Computer și Sistem. În dreapta este secțiunea aleasă, cu titlul ei și un rând de ajutor. Jos este bara de stare cu progresul, butonul <strong>Oprește</strong>, mesajele, butonul <strong>Temă deschisă</strong> sau <strong>Temă închisă</strong> și <strong>Informații și licență</strong>.",
      "Când programul se deschide pornești de la <strong>Acasă</strong>: câte o casetă pentru fiecare secțiune, cu două rânduri care spun la ce folosește. Un clic pe casetă deschide secțiunea.",
      "Ca să sari direct la o secțiune apasă <kbd>Ctrl</kbd>+<kbd>K</kbd> (pe Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) și scrie o parte din numele ei sau din ce vrei să faci. <kbd>Enter</kbd> deschide prima secțiune găsită, <kbd>Esc</kbd> închide căutarea.",
      "Aproape fiecare secțiune lucrează pe un dosar. Îl poți alege în trei feluri:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Jocuri instalate",
+    [
+     "O singură listă cu jocurile din Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox și Heroic. Citește ce scriu magazinele pe computer: fără rețea, fără cont, fără nicio modificare. Steam și Heroic și pe Mac și pe Linux, Epic și pe Mac, celelalte doar pe Windows. <strong>Caută jocurile</strong> citește din nou lista.",
+     "Un joc fără magazin îl adaugi cu <strong>Adaugă un joc...</strong>: alegi programul care îl pornește, verifici numele și dosarul și confirmi. <strong>Caută într-un dosar...</strong> găsește multe și le adaugă după ce spui da. <strong>Scoate din listă</strong> scoate rândul: fișierele rămân.",
+     "Fiecare rând arată magazinul, spațiul, ultima dată, timpul de joc, anti-cheatul, online, starea și dosarul. Spațiul pe care magazinul nu îl arată se calculează din dosar. Jocurile cu un anti-cheat recunoscut apar cu portocaliu.",
+     "Dacă magazinul nu arată orele, le scrii tu cu <strong>Scrie orele...</strong>. Cu <strong>Numără orele de acum înainte</strong>, după o întrebare, le numără programul, pornind de la cele scrise de tine: în fiecare minut se uită ce programe sunt deschise. Citește doar unde se află jocul și nimic nu iese din computer. Numără doar cât timp Master Organizer este deschis, chiar și ca pictogramă lângă ceas.",
+     "<strong>Verifică online</strong>, după o întrebare, află de la Steam ce jocuri se joacă online, împotriva cui și ce anti-cheat declară pagina lor din magazin și descarcă de pe GitHub lista de azi a anti-cheaturilor (AreWeAntiCheatYet). Acestea primesc adresa ta IP și numele „Organizer” cu versiunea; Steam și numerele propriilor jocuri și numele celorlalte, cele adăugate de mână așa cum le-ai scris, nu și contul tău. Pentru un joc cumpărat din altă parte contează jocul cu același nume de pe Steam: poate fi o altă ediție.",
+     "Anti-cheaturile sunt recunoscute după fișierele din dosarul jocului, după ce declară pagina din magazinul Steam (după „Verifică online”) și după liste de jocuri: cele din interiorul programului (AreWeAntiCheatYet, GamingOnLinux și numele pe care celelalte magazine le dau acelorași jocuri) și cea descărcată. Dacă nu găsește niciunul, poate exista totuși unul: coloana spune „nerecunoscut”, niciodată că un joc nu are niciunul.",
+     "<strong>Pornește</strong>, <strong>Verifică fișierele</strong> și <strong>Dezinstalează din magazin</strong> trec prin magazin: programul îi cere lui să facă treaba. Dezinstalarea o confirmi acolo sau, pentru unele magazine, în Setările Windows. Verificarea există doar pentru Steam; pornirea lipsește pentru Riot, EA și Rockstar. Pentru GOG se deschide pagina jocului în Galaxy, iar de acolo îl pornești sau îl scoți; pentru Heroic nu există dezinstalare. Salvările care nu sunt în cloud se pot pierde: copiază-le mai întâi.",
+     "Doar pe Windows: <strong>Comprimă dosarul</strong> folosește compresia din Windows. Mai întâi spune cam cât spațiu eliberează și întreabă. Programele, bibliotecile și fișierele anti-cheatului nu sunt atinse. Fiecare fișier este citit din nou: dacă nu este identic cu cel dinainte, revine la starea necomprimată și lucrul se oprește; dacă un alt program îl ține deschis și nu poate fi citit din nou, ți se spune. Nu face copii: un fișier care nu revine cum era îl recuperezi din magazin sau dintr-o copie a ta. Este nevoie de un disc NTFS; jocurile cu DirectStorage sunt refuzate. <strong>Scoate compresia</strong> pune fișierele la loc cum erau. Nu este recomandată pentru jocurile online. Încercată pe o copie a unui joc real: fiecare fișier a rămas identic.",
+     "Sus rămâne un rând despre jocurile online, cu <strong>Citește avertismentul</strong>: clicurile automate, macrocomenzile și fișierele înlocuite te pot costa excluderea sau banarea. Textul întreg îl accepți o singură dată, înainte de comprimare. Când este selectat un joc care are anti-cheat, sub butoane citești ce riști."
+    ]
+   ],
+   [
+    "Jocuri gratuite",
+    [
+     "Arată jocurile care pot fi revendicate acum fără plată, magazin cu magazin, cu pagina unde o poți face. Programul nu revendică nimic: deschide pagina, iar restul îl faci tu cu contul tău.",
+     "Ofertele vin din patru surse publice, fără cont: promoția săptămânală de la Epic Games, reducerile de 100% de pe Steam, pagina IndieGala și lista GamerPower, care acoperă și GOG, itch.io, console și telefoane. Apasă <strong>Caută jocurile gratuite</strong>. Cu <strong>Caută singur când deschid această pagină</strong> căutarea pornește singură când deschizi pagina, dacă lista nu există încă, este mai veche de o oră sau dacă, între timp, o ofertă a început ori a expirat; fără bifă, programul intră în rețea doar când apeși.",
+     "Fiecare rând arată jocul, unde se revendică, tipul (joc, conținut suplimentar, versiune de probă, altceva), cât costa, până când și pagina. Primele sunt ofertele care se termină curând; la final, cu gri, cele care nu au început încă. Cele expirate nu sunt afișate, iar o ofertă semnalată de două surse apare o singură dată. <strong>Arată</strong> alege între „Jocuri complete”, „Conținut suplimentar pentru jocuri”, „Versiuni de probă și beta” și „Tot”; <strong>Nume sau magazin</strong> filtrează.",
+     "Butoanele:",
+     [
+      "<strong>Mergi să-l revendici</strong> deschide în browser pagina ofertei selectate, dacă a început deja: acolo te autentifici cu contul tău și o revendici;",
+      "<strong>Copiază adresa</strong> copiază adresa acelei pagini;",
+      "<strong>Cum îl revendici</strong> explică pașii; când GamerPower le oferă, adaugă instrucțiunile lor, în engleză;",
+      "<strong>Jocuri Amazon Prime</strong> deschide pagina Amazon: acele jocuri cer abonamentul și pot fi văzute doar pe site-ul lor."
+     ],
+     "Ce primește fiecare site: adresa ta IP și numele „Organizer” cu versiunea programului. Epic Games și Steam primesc și țara setată în computer, pentru că promoțiile diferă de la o țară la alta. Nimeni nu primește contul tău și nici lista jocurilor tale. Când deschizi o pagină, browserul tău este cel care vorbește cu site-ul. Pentru o ofertă semnalată doar de GamerPower, pagina se află pe site-ul GamerPower.",
+     "Dacă un site nu răspunde, un rând spune care, iar ofertele lui lipsesc. Dacă o pagină cere un card, parola altui cont sau să descarci un program necunoscut, renunță."
+    ]
+   ],
+   [
+    "Performanța în jocuri",
+    [
+     "Arată cele câteva lucruri care pot încetini un joc și, unde se poate, le schimbă. Nimeni nu poate promite cât câștigi. Protecțiile computerului nu sunt oprite și fișierele jocurilor nu sunt atinse. <strong>Citește din nou</strong> actualizează ce vezi.",
+     "Pe Windows, pentru fiecare ecran vezi rezoluția, rata de reîmprospătare (Hz) și dacă poate urca mai sus. Alege altă rată din meniu: este o probă de 15 secunde. Cu <strong>Păstrează această rată</strong> rămâne. Cu <strong>Revino la cum era</strong> ecranul revine imediat la cum era; dacă nu răspunzi sau dacă închizi programul, revine singur.",
+     "Dedesubt sunt patru setări Windows:",
+     [
+      "<strong>Modul joc din Windows</strong>: Windows dă prioritate jocului și amână actualizările. E mai bine să rămână pornit;",
+      "<strong>Înregistrarea din Game Bar</strong>: dacă nu înregistrezi niciodată video cu Game Bar, o poți opri. Cât este oprită, clipurile și capturile ei nu mai funcționează;",
+      "<strong>Optimizări pentru jocurile în ferestre</strong>: pentru jocurile DirectX 10 și 11 în fereastră sau fără margini. Există doar pe Windows 11 și se aplică de la următoarea pornire a jocului;",
+      "<strong>Plan de alimentare</strong>: cu „Economisire energie” procesorul merge încet și în jocuri și apare <strong>Treci la Echilibrat</strong>. Se verifică doar planul: modul de alimentare și comutatorul „Economisire energie”, care se află în Setările Windows, pot încetini în continuare lucrurile."
+     ],
+     "Primele trei se schimbă cu <strong>Pornește</strong> și <strong>Oprește</strong>. Înainte de a schimba una dintre cele patru, programul notează cum era în fișierul <span class=\"file\">giochi_impostazioni.json</span>, între datele lui. Cât timp valoarea este cea pusă de el, apare <strong>Pune la loc cum era</strong>, care o readuce la cum era înainte. Dacă între timp ai schimbat-o tu din Windows, nu o atinge.",
+     "Restul este doar citit, cu o explicație:",
+     [
+      "<strong>Memorie</strong>: la ce viteză merge și dacă modulele declară una mai mare. Se poate schimba doar din BIOS;",
+      "<strong>Driver video</strong>: data, cu o notă dacă are mai mult de nouă luni;",
+      "<strong>Programare GPU accelerată hardware</strong>: pornită, oprită sau indisponibilă;",
+      "<strong>Protecțiile computerului</strong>: Secure Boot, TPM 2.0 și integritatea memoriei. Unele jocuri online nu pornesc dacă una dintre ele este oprită."
+     ],
+     "Nimic din această secțiune nu cere drepturi de administrator. Schimbarea ratei de reîmprospătare și comutatoarele Windows sunt testate cu un ecran și un registru false, încă nu pe un Windows real.",
+     "Pe Mac și pe Linux nu este nimic de schimbat. Mac-ul arată un rând despre modul său de joc, care, cu procesoare Apple și macOS 14 sau mai nou, pornește singur când un joc trece pe tot ecranul. Linux spune dacă GameMode este instalat, cu <strong>Copiază rândul</strong> pentru a copia <code>gamemoderun %command%</code>, de pus în opțiunile de lansare ale jocului din Steam, și cum este reglată viteza procesorului. GameMode încarcă o mică bibliotecă în joc: dacă jocul online are un anti-cheat, citește mai întâi regulile lui."
+    ]
+   ],
+   [
+    "DLSS și FSR",
+    [
+     "DLSS, FSR și XeSS fac jocul să deseneze o imagine mai mică și o măresc: de obicei mai multe cadre și o imagine puțin mai puțin clară. DLSS-ul adevărat este închis și merge doar pe plăcile NVIDIA RTX: nu poate fi adăugat de aici. OptiScaler este software liber (GPL-3.0) al altor autori: în jocurile care au DLSS, FSR 2 sau XeSS le face să folosească FSR de la AMD, care merge pe orice placă.",
+     "<strong>Caută jocurile</strong> se uită la jocurile instalate. Lista spune ce <strong>suportă deja</strong> fiecare, judecând după fișierele lui („nu se vede” nu înseamnă că nu există), dacă <strong>OptiScaler</strong> poate fi instalat sau este deja acolo și ce <strong>anti-cheat</strong> a fost recunoscut.",
+     "<strong>Instalează OptiScaler</strong> cere confirmarea. Prima dată descarcă fișierele de pe GitHub, care primește adresa ta IP, și le verifică amprenta: dacă nu se potrivește, nu instalează nimic. Din arhiva OptiScaler ia doar fișierele libere. Lângă programul jocului adaugă doar fișiere noi:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (acesta este OptiScaler) și <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> și <span class=\"file\">fakenvapi.ini</span>, dacă lipsește driverul NVIDIA;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, FSR de la AMD, dacă jocul nu îl are acolo pe al său;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, lista cu ce a instalat;",
+      "în jocurile Unity (2019 sau mai nou) care nu au nimic, și UnityUpscalerBridge în dosarul <span class=\"file\">plugins</span>: este un proiect tânăr, iar în multe jocuri îmbunătățește imaginea, dar nu și viteza."
+     ],
+     "Apoi, în joc, pornește DLSS, FSR sau XeSS din setările grafice. Tasta Insert deschide meniul OptiScaler: dacă nu se deschide, jocul nu l-a încărcat. Pe Linux este nevoie și de o linie în opțiunile de lansare din Steam: o copiază <strong>Copiază linia pentru Steam</strong>.",
+     "Nu îl instalează când:",
+     [
+      "recunoaște un anti-cheat: ai risca banarea;",
+      "nu găsește programul jocului, sau cel găsit este lângă dosarul <span class=\"file\">Engine</span> și de obicei este doar un launcher: îl indici tu pe cel corect cu <strong>Alege programul...</strong>;",
+      "jocul nu este pe 64 de biți;",
+      "există deja un <span class=\"file\">dxgi.dll</span> sau un alt fișier cu unul dintre aceste nume, al altui program, sau un OptiScaler instalat de altcineva;",
+      "ești pe un Mac: merge doar pe Windows sau pe Linux cu Proton."
+     ],
+     "<strong>Scoate OptiScaler</strong> scoate doar fișierele instalate de Master Organizer, inclusiv setările schimbate din meniul lui. Închide mai întâi jocul. Orice alt fișier schimbat între timp rămâne, iar programul spune care.",
+     "Este doar pentru jocul de unul singur: un joc online te poate exclude sau bana, chiar și fără niciun anti-cheat recunoscut. Anti-cheaturile sunt recunoscute după fișierele din dosarul jocului, după liste de jocuri și, după „Verifică online” din „Jocuri instalate”, după ceea ce declară pagina din magazinul Steam. Dacă nu găsește niciunul, poate exista totuși unul: programul nu spune niciodată că un joc nu are niciunul. Dacă mai târziu apare unul acolo unde l-ai instalat, rândul devine „de scos”.",
+     "Testat pe Windows 11 cu o Radeon RX 6600 și un program de test care cere DLSS așa cum o face un joc, în DirectX 12 și 11. Netestat într-un joc comercial. Cu driverele AMD recente, în DirectX 12 driverul este cel care oferă propriul FSR 4 în loc de 3.1: acesta face parte din driver, nu din Master Organizer."
+    ]
+   ],
+   [
+    "Sacadări în jocuri",
+    [
+     "Când un joc îngheață pentru o clipă, această secțiune înregistrează cât joci și apoi spune cauza cea mai probabilă, când o găsește: un driver, discul, un alt program, placa video. Treaba o face Stuttometer, un program gratuit și deschis (GPL-3.0) al altui autor, care ascultă evenimentele Windows fără să atingă jocul. Funcționează doar pe Windows pe 64 de biți (Intel/AMD), nu pe Mac și nici pe Linux.",
+     "Stuttometer nu este inclus. <strong>Instalează</strong> cere confirmarea, îl descarcă de pe GitHub, care primește adresa ta IP, îi verifică amprenta SHA-256 și îl pune între datele programului, în dosarul <span class=\"file\">Stuttometer</span>. Nu are semnătură digitală: de aceea Master Organizer verifică din nou amprenta înaintea fiecărei porniri și nu îl pornește dacă s-a schimbat sau dacă în dosarul lui mai este și altceva. O limită rămâne: în acel dosar poate scrie orice program al tău, iar o bibliotecă pusă acolo după verificare ar putea fi încărcată de Windows. <strong>Scoate</strong> îl scoate.",
+     "Pentru înregistrare este nevoie de drepturi de administrator: evenimentele Windows pot fi citite doar așa. Dacă lipsesc, apare <strong>Pornește ca administrator</strong>: programul se închide și repornește cu aceste drepturi, iar Windows cere confirmarea. De atunci se deschide mereu așa, până când apeși <strong>Revino fără permisiuni admin</strong> în <strong>Acasă</strong>. Stuttometer rulează ca administrator doar cât înregistrezi.",
+     "În <strong>Joc</strong> scrie numele programului jocului sau alege-l din <strong>Programe deschise</strong>. Gol înseamnă toate; dacă jocul nu este încă deschis, îl așteaptă. Apasă <strong>Înregistrează cât joc</strong>, joacă, apoi întoarce-te și apasă <strong>Oprește înregistrarea</strong>. Dacă nu ai făcut-o deja, mai întâi accepți avertismentul despre jocurile online. Înregistrarea continuă chiar și cu fereastra ascunsă și se oprește când închizi programul. După 2000 de sacadări se oprește singură și anunță acest lucru.",
+     "Lista are câte un rând pentru fiecare sacadare:",
+     [
+      "<strong>ora</strong> și <strong>joc</strong>;",
+      "<strong>ce</strong>: imagine înghețată, cadre neregulate, întârziere a desktopului sau întrerupere a sunetului. Ecranele de încărcare sunt marcate separat și nu se numără ca sacadări;",
+      "<strong>durată</strong>, <strong>cauza cea mai probabilă</strong> și <strong>certitudine</strong>;",
+      "<strong>cine</strong>: driverul sau programul implicat, atunci când se știe."
+     ],
+     "Deasupra listei găsești cele trei cauze cele mai frecvente, cu numărul de apariții și un sfat. Când selectezi un rând, citești detaliile scrise de Stuttometer, în engleză. O singură sacadare spune puțin: uită-te la cauza care apare cel mai des. Dacă Windows nu furnizează toate evenimentele, secțiunea avertizează că unele cauze nu vor apărea.",
+     "Se păstrează doar ultima înregistrare: se află în fișierul <span class=\"file\">scatti.jsonl</span>, între datele programului, iar secțiunea o citește din nou când o deschizi.",
+     "Măsurarea sacadărilor nu schimbă fișierele jocului, dar nimeni nu poate garanta cum reacționează un anti-cheat: în jocurile online citește mai întâi regulile jocului. O înregistrare reală nu a fost încă încercată de cei care dezvoltă Master Organizer."
+    ]
+   ],
+   [
     "Programe",
     [
      "Instalează dintr-o dată programele pe care le folosești, de exemplu pe un calculator abia pregătit. Scrii lista o singură dată: <strong>Deschide lista</strong> deschide fișierul cu lista (și îl creează dacă lipsește), <strong>Pornește căutarea</strong> îl citește din nou. La început conține vreo douăzeci de programe obișnuite, niciunul bifat; <strong>Adaugă cele de pe acest PC</strong> le adaugă pe cele instalate pe calculator.",
@@ -1184,7 +1306,7 @@
     "Clicuri și macrocomenzi",
     [
      "Clicuri automate la intervale și macrocomenzi de mouse și tastatură de înregistrat și repetat. F8 (Mac: Esc) oprește totul, din orice fereastră.",
-     "F6 pornește clicurile automate, iar F7 macrocomanda aleasă, și din altă fereastră, cât timp programul este deschis. Macrocomenzile se exportă într-un fișier și se importă pe alt computer: importă doar pe cele în care ai încredere.",
+     "F6 pornește clicurile automate, iar F7 macrocomanda aleasă, și din altă fereastră, cât timp programul este deschis. Macrocomenzile se exportă într-un fișier și se importă pe alt computer: importă doar pe cele în care ai încredere. Prima dată îți cere să citești și să accepți avertismentul despre jocurile online: până atunci, F6 și F7 nu pornesc nimic.",
      "Windows nu lasă să se dea clic sau să se scrie în ferestrele deschise ca administrator dacă Master Organizer nu este și el.",
      "Linux: Wayland nu permite acest lucru programelor: este nevoie de o sesiune X11 (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (sau dosarul stabilit de XDG_DATA_HOME)."
      ],
      "Confidențialitate: fără cont și fără telemetrie. Programul iese pe internet doar când îi ceri: winget, apt, dnf, zypper, pacman sau Homebrew pentru instalare, descărcările FFmpeg și ab-av1 de pe GitHub și serviciile din Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), care primesc titlul căutat și adresa ta IP. Singur, la fiecare pornire, citește numărul ultimei versiuni de pe site-ul Master Organizer: site-ul primește adresa ta IP și versiunea pe care o folosești. Acest lucru se poate opri din Setări.",
-     "Mereu și doar la cererea ta merg pe internet și testul de viteză (Ookla, speed.cloudflare.com), fișierele de limbă pentru PDF-uri căutabile (GitHub) și căutarea anului și a coperții din Bibliotecă muzicală (MusicBrainz și Cover Art Archive): primesc adresa ta IP.",
+     "Mereu și doar la cererea ta merg pe internet și testul de viteză (Ookla, speed.cloudflare.com), fișierele de limbă pentru PDF-uri căutabile (GitHub) și căutarea anului și a coperții din Bibliotecă muzicală (MusicBrainz și Cover Art Archive): primesc adresa ta IP. Același lucru este valabil și pentru grupul Jocuri video: jocurile gratuite (Epic, Steam, IndieGala, GamerPower), „Verifică online” (Steam și GitHub) și descărcările OptiScaler și Stuttometer (GitHub). Lista completă, care arată cine ce primește, este pe pagina Confidențialitate.",
      "Când iese o versiune nouă, în bara de jos apare un buton „Versiunea … este disponibilă”. Dacă această instalare se poate actualiza singură (instalator sau fișier unic de Windows, AppImage, fișier unic de Linux, pachet .deb, Arch sau .rpm, aplicația de Mac), programul întreabă „Descarc și instalez acum?”: cu „Da” descarcă fișierul de pe acest site, verifică suma de control SHA-256 și semnătura digitală (Ed25519, cu cheia publică scrisă în program) și, dacă una nu se potrivește, îl șterge și nu îl deschide. Apoi instalează: instalatorul de Windows se închide și se redeschide singur, fișierul unic și AppImage se înlocuiesc, pachetele Linux cer parola sistemului (pkexec), aplicația de Mac se înlocuiește în Applications. În Docker nu există actualizare: se descarcă imaginea nouă. Unde nu este prevăzută, arată suma de control SHA-256 și deschide pagina de descărcare.",
      "Master Organizer este software liber (GPL-3.0-or-later), oferit ca atare și fără garanție. Păstrează o copie de rezervă a fișierelor importante, verifică previzualizarea și folosește-l doar pe fișiere pe care ai dreptul să le gestionezi."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): deschide 7z și rar în Arhive. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) sau pacman (p7zip);",
       "WinRAR / UnRAR (proprietar): deschide fișierele rar când 7-Zip lipsește. winget pe Windows, Homebrew pe Mac; nu pe Linux;",
       "Ghostscript (AGPL-3.0): comprimă PDF-uri. winget, Homebrew, apt, dnf, zypper sau pacman;",
+      "OptiScaler (GPL-3.0): în DLSS și FSR face ca jocurile care au DLSS, FSR 2 sau XeSS să folosească FSR de la AMD. <strong>Instalează OptiScaler</strong> îl descarcă de pe GitHub, îi verifică amprenta SHA-256 și pune lângă joc doar fișierele lui libere, inclusiv fakenvapi (MIT) pentru plăcile care nu sunt NVIDIA: bibliotecile închise din aceeași arhivă rămân pe dinafară. <strong>Scoate OptiScaler</strong> scoate ce a pus acolo. Pe Windows și pe Linux cu Proton, nu pe Mac;",
+      "FidelityFX SDK de la AMD (MIT): biblioteca FSR 3.1 pe care o folosește OptiScaler, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Se descarcă de pe GitHub, din proiectul GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, împreună cu OptiScaler, iar amprenta ei este verificată. Cu driverele AMD recente, în jocurile DirectX 12 se poate ca driverul însuși să ofere propriul FSR 4 în loc de 3.1: acesta face parte din driver, nu din Master Organizer;",
+      "UnityUpscalerBridge (GPL-3.0): aduce FSR în jocurile făcute cu Unity (2019 sau mai nou) care nu au nici DLSS, nici FSR, nici XeSS. Se descarcă de pe GitHub cu verificare SHA-256, prima dată când instalezi OptiScaler într-unul dintre aceste jocuri. Este un proiect tânăr: în multe jocuri îmbunătățește imaginea fără să le facă mai rapide;",
+      "Stuttometer (GPL-3.0): înregistrează de ce sacadează un joc, în Sacadări în jocuri. Doar pe Windows (64 de biți Intel/AMD): <strong>Instalează</strong> îl descarcă de pe GitHub, îi verifică amprenta SHA-256 și îl pune între datele programului; amprenta este verificată din nou înaintea fiecărei înregistrări. Nu are semnătură digitală și rulează ca administrator doar cât înregistrezi. <strong>Scoate</strong> îl scoate;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): folosite pentru discuri și CD-uri audio."
      ],
      "PDF-uri căutabile folosește Tesseract (licență Apache 2.0); Starea discurilor, pe Linux și macOS, folosește smartmontools (GPL). Se instalează din secțiunile lor, doar dacă ceri.",

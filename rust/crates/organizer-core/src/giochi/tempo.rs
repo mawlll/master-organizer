@@ -192,7 +192,7 @@ fn cercati(giochi: &[Gioco]) -> Vec<Cercato> {
 }
 
 /// Lanciatori, aggiornamenti e rapporti d'errore: aperti loro non si sta ancora giocando.
-fn accompagna(programma: &Path, gioco: &str) -> bool {
+pub(super) fn accompagna(programma: &Path, gioco: &str) -> bool {
     let n = nome(programma).to_lowercase();
     a_mano::di_servizio(&n, gioco) || (n.contains("launcher") && !gioco.contains("launcher"))
 }

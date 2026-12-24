@@ -43,8 +43,8 @@ impl Riga {
         };
         let cartella = sa.programma.as_deref().and_then(Path::parent).map(Path::to_path_buf);
         // di un gioco in una cartella con dentro altro i file non si erano guardati
-        if let Some(d) = cartella.as_deref().filter(|_| gioco.anticheat.is_empty()) {
-            gioco.anticheat.extend(ups::anticheat_intorno(d));
+        if gioco.anticheat.is_empty() {
+            gioco.anticheat.extend(ups::anticheat_intorno(&sa));
         }
         let no = if gioco.stato == Stato::Manca { Some(elenco::stato(gioco.stato)) } else { ups::perche_no(&gioco.anticheat, &sa) };
         Riga { gioco, sa, no, cartella }
@@ -376,7 +376,7 @@ fn domanda(g: &Gioco, sa: &Sa, unity: bool) -> String {
     let programma = sa.programma.as_ref().map(|p| p.display().to_string()).unwrap_or_default();
     let mut v = vec![tf("Mettere OptiScaler in «{0}»? Va accanto a questo programma:\n{1}", &[&g.nome, &programma])];
     v.push(if sa.qualcosa() {
-        tf("Il gioco ha già {0}: OptiScaler usa al suo posto l'FSR di AMD, che va su ogni scheda video (il 3.1 nei giochi DirectX 12, il 2.2 negli altri).", &[&sa.elenco().join(", ")])
+        tf("Il gioco ha già {0}: OptiScaler usa al suo posto l'FSR di AMD, che va su ogni scheda video.", &[&sa.elenco().join(", ")])
     } else if unity {
         t("Il gioco non ha né DLSS né FSR, ma è fatto con Unity: metto anche UnityUpscalerBridge, che glieli aggiunge. È giovane, e in molti giochi migliora l'immagine senza renderli più veloci.")
     } else {

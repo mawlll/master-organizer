@@ -120,7 +120,7 @@
 
     var scelti = document.querySelectorAll(
       ".apertura h1, .apertura p, .azioni, .anteprima, section h2, section .sotto, .novita h3, h3.linux, .comandi," +
-      " .scheda, .regole li, .galleria figure, .scarica, .requisiti, .avviso, ol.passi li, .novita ul"
+      " .scheda, .regole li, .galleria figure, .scarica, .requisiti, .avviso, ol.passi li"
     );
     var guarda = new IntersectionObserver(function (voci) {
       voci.forEach(function (v) { v.target.classList.toggle("visibile", v.isIntersecting); });

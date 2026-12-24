@@ -96,6 +96,10 @@
     "Vaše pošta zkopírovaná do složek i s přílohami (IMAP, Gmail, Outlook) a playlisty, oblíbené a zhlédnuté ze Spotify, YouTube, Trakt a dalších služeb, v souborech, které zůstanou vaše."
    ],
    [
+    "Videohry",
+    "Hry z obchodů Steam, Epic, GOG a dalších v jednom seznamu, s místem, které zabírají, a s anti-cheatem, pokud se ho podaří rozpoznat. Hry zdarma, které si lze vyzvednout právě teď, a FSR místo DLSS díky OptiScaleru. Ve Windows také nastavení, na kterých záleží pro výkon, a to, co způsobuje záseky ve hře."
+   ],
+   [
     "Tagy",
     "Tagy a obálky souborů mp3, m4a, flac, ogg a opus, metadata PDF a EPUB, hromadně: stejné hodnoty, z názvu souboru nebo číslováním. Zpět z Protokolu."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
  },
  "novita": {
+  "0.28.0": [
+   "Nová skupina Videohry. Nainstalované hry: hry z obchodů Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar a Heroic v jednom seznamu, s místem, posledním hraním, hodinami a anti-cheatem. Anti-cheat se rozpoznává podle souborů hry, podle seznamů her a po „Zkontrolovat online“ i podle toho, co uvádí Steam: když se žádný nenajde, může tam přesto nějaký být. V Linuxu se čtou Steam a Heroic, na Macu i Epic.",
+   "Nainstalované hry: spuštění, odinstalace a u her ze Steamu ověření souborů jdou přes obchod. Hry bez obchodu přidáte sami; hodiny, které obchod neuvádí, lze zadat nebo nechat počítat. „Zkontrolovat online“ se po vašem Ano zeptá Steamu, které z nich se hrají online a jaký anti-cheat uvádějí. Ve Windows lze složku hry komprimovat.",
+   "Hry zdarma: hry, které si právě teď můžete vyzvednout bez placení na Epic, Steam, GOG, IndieGala, itch.io a dalších, s tím, kolik stály dřív a do kdy nabídka platí, pokud to web uvádí, a se stránkou, kde si je vezmete na svůj účet. Program nic nevyzvedává: otevře stránku.",
+   "Výkon ve hrách (Windows): obnovovací frekvence obrazovky, na zkoušku na 15 sekund, a nastavení, na kterých záleží (Herní režim, nahrávání v Game Bar, plán napájení a ve Windows 11 hry v okně), která lze změnit a vrátit do původního stavu. Paměť, ovladač grafiky a ochrany se jen čtou. V Linuxu a na Macu dává sekce jen několik rad.",
+   "DLSS a FSR: ukáže, které hry už umějí používat DLSS, FSR nebo XeSS, a když o to požádáte, přidá vedle hry OptiScaler, aby používala FSR od AMD. Přidává jen nové soubory svobodného softwaru a „Odebrat OptiScaler“ je zase odebere. Nikdy tam, kde rozpozná anti-cheat. U ostatních online her varuje, ale neodmítne: používejte to jen pro hru jednoho hráče. Ve Windows a v Linuxu přes Proton, ne na Macu.",
+   "Záseky ve hrách (jen Windows): nahrává, když hrajete, a uvede nejpravděpodobnější příčinu každého záseku, například ovladač, disk, jiný program nebo grafickou kartu. Používá Stuttometer, bezplatný a otevřený program jiného autora, který se stáhne, jen když o to požádáte; jsou potřeba oprávnění správce.",
+   "Nainstalované hry a DLSS a FSR: anti-cheaty se rozpoznávají i podle názvu, který hra má v ostatních obchodech (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 ověřených názvů, některé odvozené z názvu uvedeného v obchodě.",
+   "Kliknutí a makra: před prvním spuštěním požádá, abyste si přečetli, jen jednou, upozornění o online hrách. Dokud ho nepřijmete, F6 a F7 nic nespustí.",
+   "Opraveno (Sledovat): soubor, který už byl ve složce, když jste zapnuli sledování, se už nepovažuje za nový, pokud ho změníte nebo přejmenujete. Totéž platí pro soubor, který se na své místo vrátil po vrácení akce zpět.",
+   "Opraveno (Sledovat, Linux a Mac): když se disk se sledovanou složkou odpojí a pak se vrátí, jeho soubory už nevypadají všechny jako nové. Když je odpojený disk, na který se třídí, soubory čekají tam, kde jsou, místo aby skončily v prázdné složce, která zůstala na jeho místě.",
+   "Omezení, o kterých je třeba vědět: „DLSS a FSR“ bylo vyzkoušeno ve Windows 11 s kartou Radeon RX 6600 a se zkušebním programem, který žádá o DLSS tak, jak to dělá hra (DirectX 12 a 11), ne uvnitř komerční hry. Komprese byla vyzkoušena na kopii skutečné hry. Na skutečném případu zatím nebyly vyzkoušeny: nahrávání se Stuttometerem; změna obnovovací frekvence obrazovky a přepínače sekce „Výkon ve hrách“ (otestované s falešnou obrazovkou a falešným registrem Windows); spuštění, ověření a odinstalace přes obchod; počítání hodin; celá skupina v Linuxu a na Macu se skutečnými hrami."
+  ],
   "0.27.1": [
    "Opraveno (Windows): se zapnutou volbou „Spustit jako správce“ se přestaly spouštět naplánované úlohy. O oprávnění se teď žádá jen při otevření okna a úlohy běží s běžnými právy. Vaše volba zůstává: při prvním otevření se vše napraví samo.",
    "Opraveno: když grafická karta přestane reagovat (aktualizovaný nebo zaseknutý ovladač), program se už nezavře uprostřed práce. Nechá ji doběhnout a okno sám znovu otevře.",
@@ -450,8 +467,8 @@
    "Sledování: více složek najednou; čekající soubory zůstávají v seznamu i po zastavení a novém spuštění; prázdné soubory (dosud nezačatá stahování) se nepočítají.",
    "Nová sekce O programu: web, zdrojový kód, licence programů třetích stran a dary.",
    "Monitor hardwaru: Procesor, paměť, grafická karta, disky a síť živě, také ve widgetu na ploše.",
-   "Programy: Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; <strong>Přidat programy z tohoto PC</strong> přidá ty, které jsou v počítači nainstalované.",
-   "Stěhování PC: <strong>Spustit hledání</strong> ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.",
+   "Programy: Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; „Přidat programy z tohoto PC“ přidá ty, které jsou v počítači nainstalované.",
+   "Stěhování PC: „Spustit hledání“ ukáže programy v tomto počítači: do souboru se uloží jen ty zaškrtnuté.",
    "Zdraví disků: Teplotu, hodiny provozu a chyby lze přečíst i bez oprávnění správce, pokud je disk poskytuje.",
    "Nová sekce Přesunout programy (Windows): přesune program na jiný disk bez přeinstalace, jen když to jde bez rizika.",
    "Aktualizace přes winget a Homebrew bez černého okna: ukazatel u každého programu a tlačítko Zastavit.",
@@ -633,6 +650,10 @@
       "sekce Síť, test rychlosti, když ho spustíš: vyměňuje testovací data se speed.cloudflare.com (Cloudflare, Inc.), který dostane tvou IP adresu; při volbě „Otestovat rychlost“ probíhá výměna se servery Speedtest od Ookla (Ookla, LLC), která dostane tvou IP adresu a data testu;",
       "sekce Prohledávatelná PDF, když poprvé použiješ jazyk: soubor jazyka se stáhne z GitHubu (GitHub, Inc.), který dostane tvou IP adresu. Dokumenty se čtou v tvém počítači a nikam se neposílají;",
       "sekce Hudební knihovna, když necháš zaškrtnuto „hledat rok a obal na internetu“: interpret a album spolu s tvou IP adresou se dostanou k MusicBrainz a Cover Art Archive (Internet Archive);",
+      "sekce Hry zdarma, když stisknete <strong>Hledat hry zdarma</strong>, nebo když sekci otevřete, pokud máte zaškrtnuto <strong>Hledat automaticky při otevření této stránky</strong>: program načte seznam nabídek od Epic Games, Steam (Valve), IndieGala a GamerPower. Dostanou vaši IP adresu a verzi programu; Epic Games a Steam také zemi nastavenou v počítači, protože nabídky se v jednotlivých zemích liší. Účet není potřeba a o vašich hrách se nic neodesílá. Stránka pro vyzvednutí hry se otevře ve vašem prohlížeči, jen když o to požádáte;",
+      "sekce Nainstalované hry, jen když stisknete <strong>Zkontrolovat online</strong> a odpovíte „Ano“: program se zeptá služby Steam (Valve), které z vašich her se hrají online a jaký anti-cheat uvádějí, a stáhne z GitHubu (GitHub, Inc.) aktuální seznam anti-cheatů (projekt AreWeAntiCheatYet). Steam dostane vaši IP adresu, verzi programu a u her ze Steamu jejich číslo v obchodě, u ostatních název (u ručně přidaných tak, jak jste ho napsali), ale ne váš účet; GitHub dostane vaši IP adresu a verzi programu. Odpovědi zůstávají ve vašem počítači. Všechno ostatní v sekci se čte z počítače (to, co tam zapisují obchody, složky her), bez síťových požadavků;",
+      "sekce DLSS a FSR, jen když stisknete <strong>Přidat OptiScaler</strong> a odpovíte „Ano“, a jen poprvé, když jsou potřeba: OptiScaler, knihovna FSR od AMD (FidelityFX) a u her v Unity, které ho potřebují, UnityUpscalerBridge se stahují z GitHubu (GitHub, Inc.), který dostane vaši IP adresu a verzi programu. U každého souboru se ověřuje kontrolní součet a o vašich hrách se nic neodesílá. OptiScaler pak pracuje uvnitř hry: Master Organizer mu vypne hledání nových verzí, které by jinak dělal sám;",
+      "sekce Záseky ve hrách (jen ve Windows), jen když stisknete <strong>Nainstalovat</strong> a odpovíte „Ano“: Stuttometer se stáhne z GitHubu (GitHub, Inc.), který dostane vaši IP adresu a verzi programu, a ověří se jeho kontrolní součet SHA-256. Master Organizer čte nahrávku ze souboru, který Stuttometer zapisuje do počítače, a nikomu ji neposílá;",
       "sekce Média, podrobnosti a obálky, když o ně požádáte: hledaný název a autor se spolu s vaší IP adresou dostanou k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) nebo AniList, každý podle vlastních zásad ochrany soukromí; některé sídlí mimo Evropskou unii."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Okno a způsob práce",
     [
-     "Vlevo je nabídka rozdělená do skupin: Přehled, Nástroje pro soubory, Kontrola, Automaticky, Média a Systém. Vpravo je zvolená sekce s názvem a řádkem nápovědy. Dole je stavový řádek s průběhem, tlačítkem <strong>Zastavit</strong>, zprávami, tlačítkem <strong>Světlé téma</strong> nebo <strong>Tmavé téma</strong> a <strong>Informace a licence</strong>.",
+     "Vlevo je nabídka rozdělená do skupin: Přehled, Nástroje pro soubory, Kontrola, Automaticky, Média, Export, Videohry, Počítač a Systém. Vpravo je zvolená sekce s názvem a řádkem nápovědy. Dole je stavový řádek s průběhem, tlačítkem <strong>Zastavit</strong>, zprávami, tlačítkem <strong>Světlé téma</strong> nebo <strong>Tmavé téma</strong> a <strong>Informace a licence</strong>.",
      "Po otevření programu začínáte na stránce <strong>Úvod</strong>: jedna dlaždice pro každou sekci, se dvěma řádky o tom, k čemu slouží. Kliknutím na dlaždici sekci otevřete.",
      "Chcete-li přejít rovnou do sekce, stiskněte <kbd>Ctrl</kbd>+<kbd>K</kbd> (na Macu <kbd>Cmd</kbd>+<kbd>K</kbd>) a napište část jejího názvu nebo toho, co chcete udělat. <kbd>Enter</kbd> otevře první nalezenou sekci, <kbd>Esc</kbd> hledání zavře.",
      "Téměř každá sekce pracuje se složkou. Můžete ji zvolit třemi způsoby:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Nainstalované hry",
+    [
+     "Jediný seznam s hrami z obchodů Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox a Heroic. Čte to, co obchody zapisují do počítače: žádná síť, žádný účet, žádné změny. Steam a Heroic i na Macu a v Linuxu, Epic i na Macu, ostatní jen ve Windows. <strong>Hledat hry</strong> načte seznam znovu.",
+     "Hru bez obchodu přidáte tlačítkem <strong>Přidat hru...</strong>: vyberete program, který ji spouští, zkontrolujete název a složku a potvrdíte. <strong>Hledat ve složce...</strong> jich najde víc najednou a po vašem souhlasu je přidá. <strong>Odebrat ze seznamu</strong> odebere řádek: soubory zůstanou.",
+     "Každý řádek uvádí obchod, místo, naposledy, odehraný čas, anti-cheat, online, stav a složku. Místo, které obchod neuvádí, se spočítá ze složky. Hry s rozpoznaným anti-cheatem jsou oranžové.",
+     "Když obchod hodiny neuvádí, zadáte je sami tlačítkem <strong>Zadat hodiny...</strong>. S <strong>Počítat hodiny od teď</strong> je po jedné otázce počítá program, počínaje těmi zadanými: každou minutu se podívá, které programy jsou otevřené. Čte jen to, kde se hra nachází, a nic neopouští počítač. Počítá jen tehdy, když je Master Organizer otevřený, i jako ikona vedle hodin.",
+     "<strong>Zkontrolovat online</strong> se po jedné otázce zeptá Steamu, které hry se hrají online, proti komu a jaký anti-cheat uvádí jejich stránka v obchodě, a stáhne z GitHubu dnešní seznam anti-cheatů (AreWeAntiCheatYet). Dostanou vaši IP adresu a název „Organizer“ s verzí; Steam také čísla svých her a názvy ostatních, u ručně přidaných tak, jak jste je napsali, ne váš účet. U hry pořízené jinde platí stejnojmenná hra na Steamu: může to být jiná edice.",
+     "Anti-cheaty se rozpoznávají podle souborů ve složce hry, podle toho, co uvádí stránka hry na Steamu (po „Zkontrolovat online“), a podle seznamů her: těch uvnitř programu (AreWeAntiCheatYet, GamingOnLinux a názvy, které stejným hrám dávají ostatní obchody) a toho staženého. Když program žádný nenajde, může tam přesto nějaký být: sloupec říká „nerozpoznán“, nikdy, že hra žádný nemá.",
+     "<strong>Spustit</strong>, <strong>Ověřit soubory</strong> a <strong>Odinstalovat přes obchod</strong> jdou přes obchod: program ho požádá, aby to udělal. Odinstalaci potvrdíte tam, nebo u některých obchodů v Nastavení Windows. Ověření je jen u Steamu; spuštění chybí u Riot, EA a Rockstar. U GOG se otevře stránka hry v Galaxy a hru spustíte nebo odeberete odtud; u Heroic odinstalace není. O uložené pozice, které nejsou v cloudu, můžete přijít: nejdřív si je zkopírujte.",
+     "Jen ve Windows: <strong>Komprimovat složku</strong> používá kompresi systému Windows. Nejdřív řekne, kolik místa přibližně uvolní, a zeptá se. Programů, knihoven a souborů anti-cheatu se nedotýká. Každý soubor se přečte znovu: pokud není stejný jako předtím, vrátí se do nekomprimované podoby a práce se zastaví; pokud ho má otevřený jiný program a nejde ho znovu přečíst, dozvíte se to. Kopie nedělá: soubor, který se nevrátí do původního stavu, obnovíte z obchodu nebo z vlastní kopie. Je potřeba disk NTFS; hry s DirectStorage se odmítají. <strong>Zrušit kompresi</strong> vrátí soubory do původního stavu. U online her se nedoporučuje. Vyzkoušeno na kopii skutečné hry: každý soubor zůstal stejný.",
+     "Nahoře zůstává řádek o online hrách s tlačítkem <strong>Přečíst upozornění</strong>: automatická kliknutí, makra a nahrazené soubory vás mohou stát vyhození ze hry nebo ban. Celý text přijmete jednou, před kompresí. Když vyberete hru s anti-cheatem, pod tlačítky si přečtete, co riskujete."
+    ]
+   ],
+   [
+    "Hry zdarma",
+    [
+     "Ukáže hry, které si právě teď lze vyzvednout bez placení, obchod po obchodu, se stránkou, kde to uděláte. Program nic nevyzvedává: otevře stránku a zbytek uděláte vy se svým účtem.",
+     "Nabídky pocházejí ze čtyř veřejných zdrojů, bez účtu: týdenní akce Epic Games, 100% slevy na Steamu, stránka IndieGala a seznam GamerPower, který zahrnuje i GOG, itch.io, konzole a telefony. Stiskněte <strong>Hledat hry zdarma</strong>. S volbou <strong>Hledat automaticky při otevření této stránky</strong> se hledání spustí samo, když stránku otevřete, pokud seznam ještě není, pokud je starší než hodinu nebo pokud mezitím některá nabídka začala či vypršela; bez zaškrtnutí jde program na internet, jen když stisknete tlačítko.",
+     "Každý řádek uvádí hru, kde se vyzvedává, typ (hra, doplněk, zkušební verze, jiné), kolik stála, do kdy a stránku. Nejdřív jsou nabídky, které brzy končí; dole šedě ty, které ještě nezačaly. Skončené se nezobrazují a nabídka uvedená dvěma zdroji se objeví jednou. <strong>Zobrazit</strong> vybírá mezi „Celé hry“, „Doplňky ke hrám“, „Zkušební verze a bety“ a „Vše“; <strong>Název nebo obchod</strong> filtruje.",
+     "Tlačítka:",
+     [
+      "<strong>Přejít k vyzvednutí</strong> otevře v prohlížeči stránku vybrané nabídky, pokud už začala: tam se přihlásíte svým účtem a vyzvednete si ji;",
+      "<strong>Kopírovat adresu</strong> zkopíruje adresu té stránky;",
+      "<strong>Jak hru získat</strong> vysvětlí postup; když GamerPower uvádí vlastní pokyny, přidá je, v angličtině;",
+      "<strong>Hry Amazon Prime</strong> otevře stránku Amazonu: tyto hry vyžadují předplatné a jsou vidět jen na jeho webu."
+     ],
+     "Co dostane každý web: vaši IP adresu a název „Organizer“ s verzí programu. Epic Games a Steam dostanou také zemi nastavenou v počítači, protože akce se v jednotlivých zemích liší. Nikdo nedostane váš účet ani seznam vašich her. Když otevřete stránku, s webem komunikuje váš prohlížeč. U nabídky, kterou uvádí jen GamerPower, je stránka na webu GamerPower.",
+     "Když některý web neodpovídá, řádek řekne který a jeho nabídky chybí. Pokud stránka chce kartu, heslo k jinému účtu nebo stažení neznámého programu, nechte ji být."
+    ]
+   ],
+   [
+    "Výkon ve hrách",
+    [
+     "Ukáže těch několik věcí, které mohou hru brzdit, a kde to jde, změní je. Nikdo nemůže slíbit, kolik získáte. Ochrany počítače se nevypínají a na soubory her se nesahá. <strong>Načíst znovu</strong> obnoví to, co vidíte.",
+     "Ve Windows vidíte u každé obrazovky rozlišení, obnovovací frekvenci (Hz) a to, zda může být vyšší. Zvolte z nabídky jinou frekvenci: je to zkouška na 15 sekund. S <strong>Ponechat tuto frekvenci</strong> zůstane. S <strong>Vrátit předchozí</strong> se obrazovka hned vrátí do původního stavu; pokud neodpovíte nebo program zavřete, vrátí se sama.",
+     "Níže jsou čtyři nastavení Windows:",
+     [
+      "<strong>Herní režim Windows</strong>: Windows dává hře přednost a odkládá aktualizace. Je lepší nechat ho zapnutý;",
+      "<strong>Nahrávání v Game Bar</strong>: pokud nikdy nenahráváte video pomocí Game Bar, můžete ho vypnout. Když je vypnuté, jeho klipy a záznamy už nefungují;",
+      "<strong>Optimalizace pro hry v okně</strong>: pro hry s DirectX 10 a 11 v okně nebo bez okrajů. Je jen ve Windows 11 a platí od příštího spuštění hry;",
+      "<strong>Plán napájení</strong>: s plánem „Úspora energie“ běží procesor pomalu i ve hrách a objeví se <strong>Přepnout na Vyvážený</strong>. Kontroluje se jen plán: režim napájení a přepínač „Úspora energie“, které jsou v Nastavení Windows, mohou brzdit i tak."
+     ],
+     "První tři se mění tlačítky <strong>Zapnout</strong> a <strong>Vypnout</strong>. Než program některé z těch čtyř změní, zapíše si původní stav do souboru <span class=\"file\">giochi_impostazioni.json</span> mezi svými daty. Dokud je hodnota ta, kterou nastavil on, zobrazuje se <strong>Vrátit do původního stavu</strong> a vrátí ji do stavu před změnou. Pokud jste ji mezitím změnili sami ve Windows, nesahá na ni.",
+     "Zbytek se jen čte, s vysvětlením:",
+     [
+      "<strong>Paměť</strong>: jakou rychlostí běží a zda moduly uvádějí vyšší. Změnit ji lze jen v BIOSu;",
+      "<strong>Ovladač grafiky</strong>: datum, s poznámkou, pokud je starší než devět měsíců;",
+      "<strong>Hardwarově akcelerované plánování GPU</strong>: zapnuto, vypnuto nebo není k dispozici;",
+      "<strong>Ochrany počítače</strong>: Secure Boot, TPM 2.0 a integrita paměti. Některé online hry se nespustí, pokud je některá z nich vypnutá."
+     ],
+     "Nic v této sekci nežádá o oprávnění správce. Změna obnovovací frekvence a přepínače Windows jsou otestované s falešnou obrazovkou a falešným registrem, zatím ne ve skutečném systému Windows.",
+     "Na Macu a v Linuxu není co měnit. Mac ukáže jeden řádek o svém herním režimu, který se s procesory Apple a macOS 14 nebo novějším zapne sám, když hra přejde na celou obrazovku. Linux řekne, zda je nainstalován GameMode, s tlačítkem <strong>Kopírovat řádek</strong> pro zkopírování <code>gamemoderun %command%</code>, které se vloží do možností spuštění hry na Steamu, a jak je nastavená rychlost procesoru. GameMode načte do hry malou knihovnu: pokud má online hra anti-cheat, přečtěte si nejdřív její pravidla."
+    ]
+   ],
+   [
+    "DLSS a FSR",
+    [
+     "DLSS, FSR a XeSS nechají hru vykreslit menší obraz a pak ho zvětší: obvykle víc snímků a o něco méně ostrý obraz. Pravé DLSS je uzavřené a funguje jen na kartách NVIDIA RTX: odsud se přidat nedá. OptiScaler je svobodný software (GPL-3.0) jiných autorů: ve hrách, které mají DLSS, FSR 2 nebo XeSS, zařídí, aby používaly FSR od AMD, které funguje na každé kartě.",
+     "<strong>Hledat hry</strong> projde nainstalované hry. Seznam říká, co každá <strong>už podporuje</strong>, podle jejích souborů („není vidět“ neznamená, že to tam není), zda lze <strong>OptiScaler</strong> přidat nebo už tam je, a rozpoznaný <strong>anti-cheat</strong>.",
+     "<strong>Přidat OptiScaler</strong> požádá o potvrzení. Poprvé stáhne soubory z GitHubu, který dostane vaši IP adresu, a zkontroluje jejich kontrolní součet: pokud nesouhlasí, nic nenainstaluje. Z archivu OptiScaleru bere jen soubory pod svobodnou licencí. Vedle programu hry přidává jen nové soubory:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (to je OptiScaler) a <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> a <span class=\"file\">fakenvapi.ini</span>, pokud chybí ovladač NVIDIA;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, FSR od AMD, pokud ho tam hra nemá vlastní;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, seznam toho, co přidal;",
+      "u her v Unity (2019 nebo novějším), které nemají nic z toho, také UnityUpscalerBridge ve složce <span class=\"file\">plugins</span>: je to mladý projekt a v mnoha hrách zlepší obraz, ale ne rychlost."
+     ],
+     "Potom ve hře zapněte DLSS, FSR nebo XeSS v nastavení grafiky. Klávesa Insert otevře nabídku OptiScaleru: pokud se neotevře, hra ho nenačetla. V Linuxu je potřeba i řádek v možnostech spuštění na Steamu: zkopíruje ho <strong>Kopírovat řádek pro Steam</strong>.",
+     "Nepřidá ho, když:",
+     [
+      "rozpozná anti-cheat: riskovali byste ban;",
+      "nenajde program hry, nebo je ten nalezený vedle složky <span class=\"file\">Engine</span> a obvykle je to jen launcher: ten správný určíte sami tlačítkem <strong>Vybrat program...</strong>;",
+      "hra není 64bitová;",
+      "už tam je <span class=\"file\">dxgi.dll</span> nebo jiný soubor s jedním z těchto názvů, který patří jinému programu, nebo OptiScaler přidaný někým jiným;",
+      "jste na Macu: funguje jen ve Windows nebo v Linuxu přes Proton."
+     ],
+     "<strong>Odebrat OptiScaler</strong> odebere jen soubory přidané Master Organizerem, včetně nastavení změněných v jeho nabídce. Nejdřív zavřete hru. Jiný soubor změněný mezitím zůstane a program řekne který.",
+     "Je jen pro hru jednoho hráče: online hra vás může vyhodit nebo vám dát ban, i když žádný anti-cheat rozpoznán nebyl. Anti-cheaty se rozpoznávají podle souborů ve složce hry, podle seznamů her a po „Zkontrolovat online“ v „Nainstalované hry“ i podle toho, co uvádí stránka hry v obchodě Steam. Když žádný nenajde, může tam přesto nějaký být: program nikdy neříká, že hra žádný nemá. Pokud se tam, kam jste ho přidali, později nějaký objeví, řádek se změní na „k odebrání“.",
+     "Vyzkoušeno ve Windows 11 s kartou Radeon RX 6600 a se zkušebním programem, který žádá o DLSS tak, jak to dělá hra, v DirectX 12 a 11. Nevyzkoušeno uvnitř komerční hry. S novými ovladači AMD dává v DirectX 12 své vlastní FSR 4 místo 3.1 ovladač: je to součást ovladače, ne Master Organizeru."
+    ]
+   ],
+   [
+    "Záseky ve hrách",
+    [
+     "Když se hra na okamžik zasekne, tato sekce nahrává, když hrajete, a pak uvede nejpravděpodobnější příčinu, pokud ji najde: ovladač, disk, jiný program, grafická karta. Práci dělá Stuttometer, bezplatný a otevřený program (GPL-3.0) jiného autora, který naslouchá událostem Windows a na hru nesahá. Funguje jen v 64bitových Windows (Intel/AMD), ne na Macu ani v Linuxu.",
+     "Stuttometer není součástí programu. <strong>Nainstalovat</strong> požádá o potvrzení, stáhne ho z GitHubu, který dostane vaši IP adresu, zkontroluje jeho kontrolní součet SHA-256 a uloží ho do dat programu, do složky <span class=\"file\">Stuttometer</span>. Nemá digitální podpis: proto Master Organizer před každým spuštěním kontrolní součet ověří znovu a nespustí ho, pokud se změnil nebo pokud je v jeho složce něco dalšího. Jedno omezení zůstává: do této složky může zapisovat každý váš program a knihovnu, která se tam dostane po kontrole, by systém Windows mohl načíst. <strong>Odebrat</strong> ho odebere.",
+     "K nahrávání jsou potřeba oprávnění správce: události Windows lze číst jen tak. Pokud chybějí, objeví se <strong>Spustit jako správce</strong>: program se zavře a znovu spustí s oprávněními a Windows požádá o potvrzení. Od té doby se tak otevírá vždy, dokud na stránce <strong>Úvod</strong> nestisknete <strong>Vrátit se bez práv správce</strong>. Stuttometer běží jako správce jen po dobu nahrávání.",
+     "Do pole <strong>Hra</strong> napište název programu hry nebo ho vyberte z <strong>Otevřené programy</strong>. Prázdné znamená všechny; pokud hra ještě není otevřená, počká na ni. Stiskněte <strong>Nahrávat při hraní</strong>, hrajte, pak se vraťte a stiskněte <strong>Zastavit nahrávání</strong>. Pokud jste to ještě neudělali, nejdřív přijmete upozornění o online hrách. Nahrávání pokračuje i se skrytým oknem a zastaví se, když program zavřete. Po 2000 zásecích se zastaví samo a oznámí to.",
+     "Seznam má jeden řádek na každý zásek:",
+     [
+      "<strong>čas</strong> a <strong>hra</strong>;",
+      "<strong>co</strong>: zamrzlý obraz, nepravidelné snímky, zpoždění plochy nebo výpadek zvuku. Načítání se označují zvlášť a mezi záseky se nepočítají;",
+      "<strong>délka</strong>, <strong>nejpravděpodobnější příčina</strong> a <strong>jistota</strong>;",
+      "<strong>viník</strong>: ovladač nebo program, který s tím souvisí, pokud je známý."
+     ],
+     "Nad seznamem najdete tři nejčastější příčiny s počtem výskytů a radou. Když vyberete řádek, přečtete si podrobnosti zapsané Stuttometerem, v angličtině. Jeden zásek toho moc neřekne: podívejte se na příčinu, která se vrací nejčastěji. Pokud Windows nedává všechny události, sekce na to upozorní: některé příčiny nebudou vidět.",
+     "Uchovává se jen poslední nahrávka: je v souboru <span class=\"file\">scatti.jsonl</span> mezi daty programu a sekce ji znovu načte, když ji otevřete.",
+     "Měření záseků nemění soubory hry, ale nikdo nemůže zaručit, jak anti-cheat zareaguje: u online her si nejdřív přečtěte pravidla hry. Skutečné nahrávání zatím nevyzkoušeli ti, kdo Master Organizer vyvíjejí."
+    ]
+   ],
+   [
     "Programy",
     [
      "Nainstaluje programy, které používáte, najednou, například na nově nastaveném počítači. Seznam napíšete jednou: <strong>Otevřít seznam</strong> otevře soubor se seznamem (a vytvoří ho, pokud chybí), <strong>Spustit hledání</strong> ho přečte znovu. Na začátku obsahuje asi dvacet běžných programů, žádný není zaškrtnutý; <strong>Přidat programy z tohoto PC</strong> přidá ty, které jsou v počítači nainstalované.",
@@ -1184,7 +1306,7 @@
     "Kliknutí a makra",
     [
      "Automatická kliknutí v intervalech a makra myši a klávesnice k nahrání a opakování. F8 (Mac: Esc) zastaví vše z kteréhokoli okna.",
-     "F6 spustí automatická kliknutí a F7 vybrané makro, i z jiného okna, dokud je program otevřený. Makra lze exportovat do souboru a importovat na jiném počítači: importujte jen ta, kterým důvěřujete.",
+     "F6 spustí automatická kliknutí a F7 vybrané makro, i z jiného okna, dokud je program otevřený. Makra lze exportovat do souboru a importovat na jiném počítači: importujte jen ta, kterým důvěřujete. Poprvé vás požádá, abyste si přečetli a přijali upozornění o online hrách: do té doby F6 a F7 nic nespustí.",
      "Windows nedovolí klikat ani psát v oknech otevřených jako správce, pokud jím není i Master Organizer.",
      "Linux: Wayland to programům neumožňuje: je potřeba relace X11 (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (nebo složka nastavená v XDG_DATA_HOME)."
      ],
      "Soukromí: žádný účet a žádná telemetrie. Program jde online jen tehdy, když ho o to požádáte: winget, apt, dnf, zypper, pacman nebo Homebrew pro instalaci, stahování FFmpeg a ab-av1 z GitHubu a služby sekce Média (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), které dostanou hledaný název a vaši IP adresu. Sám od sebe, při každém spuštění, načte číslo nejnovější verze z webu Master Organizeru: web dostane vaši IP adresu a verzi, kterou používáte. To lze vypnout v Nastavení.",
-     "Vždy a jen na tvou žádost jdou na internet také test rychlosti (Ookla, speed.cloudflare.com), soubory jazyků pro prohledávatelná PDF (GitHub) a hledání roku a obalu v Hudební knihovně (MusicBrainz a Cover Art Archive): dostanou tvou IP adresu.",
+     "Vždy a jen na tvou žádost jdou na internet také test rychlosti (Ookla, speed.cloudflare.com), soubory jazyků pro prohledávatelná PDF (GitHub) a hledání roku a obalu v Hudební knihovně (MusicBrainz a Cover Art Archive): dostanou tvou IP adresu. Totéž platí pro skupinu Videohry: hry zdarma (Epic, Steam, IndieGala, GamerPower), „Zkontrolovat online“ (Steam a GitHub) a stahování OptiScaleru a Stuttometeru (GitHub). Úplný seznam s tím, kdo co dostane, je na stránce Soukromí.",
      "Když vyjde nová verze, v dolní liště se objeví tlačítko „Dostupná verze …“. Pokud se tato instalace umí aktualizovat sama (instalátor nebo jediný soubor pro Windows, AppImage, jediný soubor pro Linux, balíček .deb, Arch nebo .rpm, aplikace pro Mac), program se zeptá „Stáhnout a nainstalovat ji nyní?“: po odpovědi „Ano“ stáhne soubor z tohoto webu, zkontroluje kontrolní součet SHA-256 a digitální podpis (Ed25519, s veřejným klíčem zapsaným v programu) a pokud něco nesedí, soubor smaže a neotevře. Poté nainstaluje: instalátor pro Windows se zavře a sám znovu otevře, jediný soubor a AppImage se nahradí, balíčky pro Linux si od systému vyžádají heslo (pkexec), aplikace pro Mac se nahradí ve složce Aplikace. Uvnitř Dockeru aktualizace neexistuje: stáhne se nový obraz. Kde to není možné, zobrazí kontrolní součet SHA-256 a otevře stránku ke stažení.",
      "Master Organizer je svobodný software (GPL-3.0-or-later), poskytovaný tak, jak je, a bez záruky. Mějte zálohu důležitých souborů, kontrolujte náhled a používejte ho jen na soubory, se kterými máte právo nakládat."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): otevírá 7z a rar v sekci Archivy. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) nebo pacman (p7zip);",
       "WinRAR / UnRAR (proprietární): otevírá soubory rar, když chybí 7-Zip. winget ve Windows, Homebrew na Macu; v Linuxu ne;",
       "Ghostscript (AGPL-3.0): komprimuje PDF. winget, Homebrew, apt, dnf, zypper nebo pacman;",
+      "OptiScaler (GPL-3.0): v sekci DLSS a FSR zařídí, aby hry, které mají DLSS, FSR 2 nebo XeSS, používaly FSR od AMD. <strong>Přidat OptiScaler</strong> ho stáhne z GitHubu, zkontroluje jeho kontrolní součet SHA-256 a vedle hry uloží jen jeho soubory pod svobodnou licencí, včetně fakenvapi (MIT) pro karty jiné než NVIDIA: uzavřené knihovny ze stejného archivu zůstávají stranou. <strong>Odebrat OptiScaler</strong> odebere, co přidal. Ve Windows a v Linuxu přes Proton, ne na Macu;",
+      "AMD FidelityFX SDK (MIT): knihovna FSR 3.1, kterou OptiScaler používá, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Stahuje se z GitHubu, z projektu GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, spolu s OptiScalerem a ověřuje se její kontrolní součet. S novými ovladači AMD může ve hrách s DirectX 12 poskytnout své vlastní FSR 4 místo 3.1 sám ovladač: je to součást ovladače, ne Master Organizeru;",
+      "UnityUpscalerBridge (GPL-3.0): přináší FSR do her vytvořených v Unity (2019 nebo novějším), které nemají DLSS, FSR ani XeSS. Stahuje se z GitHubu s kontrolou SHA-256, když do některé z těchto her poprvé přidáte OptiScaler. Je to mladý projekt: v mnoha hrách zlepší obraz, aniž by je zrychlil;",
+      "Stuttometer (GPL-3.0): nahrává, proč se hra zasekává, v sekci Záseky ve hrách. Jen ve Windows (64bitové Intel/AMD): <strong>Nainstalovat</strong> ho stáhne z GitHubu, zkontroluje jeho kontrolní součet SHA-256 a uloží ho do dat programu; kontrolní součet se znovu ověřuje před každým nahráváním. Nemá digitální podpis a jako správce běží jen po dobu nahrávání. <strong>Odebrat</strong> ho odebere;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): používají se pro disky a zvuková CD."
      ],
      "Prohledávatelná PDF používají Tesseract (licence Apache 2.0); Zdraví disků v Linuxu a macOS používá smartmontools (GPL). Instalují se ze svých sekcí, jen když o to požádáš.",

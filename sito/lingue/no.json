@@ -96,6 +96,10 @@
     "E-posten din kopiert til mapper, med vedleggene (IMAP, Gmail, Outlook), og spillelister, favoritter og sett fra Spotify, YouTube, Trakt og andre tjenester, i filer som forblir dine."
    ],
    [
+    "Dataspill",
+    "Spillene fra Steam, Epic, GOG og andre butikker i én liste, med plassen de tar og anti-juks, hvis den gjenkjennes. Gratisspillene du kan hente akkurat nå, og FSR i stedet for DLSS med OptiScaler. I Windows også innstillingene som betyr noe for ytelsen, og hva som får et spill til å hakke."
+   ],
+   [
     "Tagger",
     "Tagger og omslag i mp3, m4a, flac, ogg og opus, metadata i PDF og EPUB, i bulk: samme verdier, fra filnavnet eller med nummerering. Angre fra loggen."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "SHA-256-fingeravtrykket til sertifikatet APK-en er signert med, er <code class=\"impronta\">{c}</code>. Med Android-verktøyene: <code>apksigner verify --print-certs {f}</code>. Oppdateringer av appen har alltid samme sertifikat: Android nekter å installere en APK signert av noen andre over den."
  },
  "novita": {
+  "0.28.0": [
+   "Ny gruppe Dataspill. Installerte spill: spillene fra Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar og Heroic i én liste, med plass, sist spilt, timer og anti-juks. Anti-juks gjenkjennes ut fra spillets filer, ut fra lister over spill og, etter «Sjekk på nett», ut fra det Steam oppgir: hvis ingen blir funnet, kan det likevel finnes en. I Linux leses Steam og Heroic, på Mac også Epic.",
+   "Installerte spill: start, avinstallering og, for Steam-spill, verifisering av filene går gjennom butikken. Spill uten butikk legger du til selv; timene butikken ikke oppgir, kan du skrive inn eller la programmet telle. «Sjekk på nett» spør Steam, etter at du har svart Ja, hvilke spill som spilles på nett og hvilken anti-juks de oppgir. I Windows kan mappen til et spill komprimeres.",
+   "Gratisspill: spillene du akkurat nå kan hente uten å betale hos Epic, Steam, GOG, IndieGala, itch.io og andre, med hva de kostet før og hvor lenge tilbudet varer, hvis nettstedet oppgir det, og siden der du henter dem med kontoen din. Programmet henter ingenting: det åpner siden.",
+   "Ytelse i spill (Windows): skjermens oppdateringsfrekvens, på prøve i 15 sekunder, og innstillingene som betyr noe (Spillmodus, opptak med Game Bar, strømstyringsplan og, i Windows 11, spill i vindu), som du kan endre og sette tilbake slik de var. Minne, skjermdriver og beskyttelse blir bare lest. I Linux og på Mac gir delen bare noen få tips.",
+   "DLSS og FSR: viser hvilke spill som allerede kan bruke DLSS, FSR eller XeSS, og legger, hvis du ber om det, OptiScaler ved siden av et spill for å få det til å bruke FSR fra AMD. Det legger bare til nye filer med fri programvare, og «Fjern OptiScaler» tar dem bort. Aldri der det gjenkjenner en anti-juks. For andre nettspill advarer det, men nekter ikke: bruk det bare for å spille alene. I Windows og i Linux med Proton, ikke på Mac.",
+   "Hakking i spill (bare Windows): tar opp mens du spiller og oppgir den mest sannsynlige årsaken til hvert hakk, for eksempel en driver, disken, et annet program eller skjermkortet. Det bruker Stuttometer, et gratis og åpent program fra en annen utvikler, som bare lastes ned hvis du ber om det; administratorrettigheter kreves.",
+   "Installerte spill og DLSS og FSR: anti-juks gjenkjennes også under navnet spillet har i de andre butikkene (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 navn kontrollert, noen av dem hentet fra tittelen i butikken.",
+   "Klikk og makroer: før første start ber det deg lese advarselen om nettspill, bare én gang. Inntil du godtar den, starter F6 og F7 ingenting.",
+   "Rettet (Overvåk): en fil som allerede lå i mappen da du slo på overvåkingen, blir ikke lenger regnet som ny hvis du endrer den eller gir den nytt navn. Det samme gjelder en fil som en angring har lagt tilbake på plass.",
+   "Rettet (Overvåk, Linux og Mac): hvis disken med den overvåkede mappen kobles fra og så kommer tilbake, ser ikke lenger alle filene på den ut som nye. Hvis disken du sorterer til, er koblet fra, venter filene der de er, i stedet for å havne i den tomme mappen som står igjen i dens sted.",
+   "Begrensninger du bør kjenne til: «DLSS og FSR» er prøvd i Windows 11 med et Radeon RX 6600 og et testprogram som ber om DLSS slik et spill gjør (DirectX 12 og 11), ikke i et kommersielt spill. Komprimeringen er prøvd på en kopi av et ekte spill. Ennå ikke prøvd i et virkelig tilfelle: et opptak med Stuttometer; bytte av skjermens oppdateringsfrekvens og bryterne i «Ytelse i spill» (testet med en falsk skjerm og et falskt Windows-register); start, verifisering og avinstallering gjennom butikken; tellingen av timene; hele gruppen i Linux og på Mac med ekte spill."
+  ],
   "0.27.1": [
    "Rettet (Windows): med «Start som administrator» slått på startet ikke planlagte oppgaver lenger. Nå spørres det bare om tillatelse når du åpner vinduet, og oppgavene kjører med vanlige tillatelser. Valget ditt beholdes: det ordner seg selv første gang du åpner programmet.",
    "Rettet: hvis skjermkortet blir avbrutt (driveren oppdateres eller henger), lukkes ikke programmet lenger midt i en jobb. Det lar jobben bli ferdig og åpner vinduet igjen av seg selv.",
@@ -450,8 +467,8 @@
    "Overvåking: flere mapper samtidig; ventende filer blir stående i listen også etter stopp og omstart; tomme filer (nedlastinger som ikke har startet) teller ikke.",
    "Ny del Om programmet: nettsted, kildekode, lisenser for tredjepartsprogrammer og donasjoner.",
    "Maskinvareovervåking: Prosessor, minne, skjermkort, disker og nettverk i sanntid, også i en widget på skrivebordet.",
-   "Programmer: I starten inneholder den rundt tjue vanlige programmer, ingen avkrysset; <strong>Legg til de på denne PC-en</strong> legger til dem som er installert på datamaskinen.",
-   "Flytting av PC: <strong>Start søk</strong> viser programmene på datamaskinen: bare de avkryssede havner i filen.",
+   "Programmer: I starten inneholder den rundt tjue vanlige programmer, ingen avkrysset; «Legg til de på denne PC-en» legger til dem som er installert på datamaskinen.",
+   "Flytting av PC: «Start søk» viser programmene på datamaskinen: bare de avkryssede havner i filen.",
    "Diskenes helse: Temperatur, driftstimer og feil leses også uten administratorrettigheter, når disken oppgir dem.",
    "Ny del Flytt programmer (Windows): flytter et program til en annen disk uten ny installasjon, bare når det kan gjøres uten risiko.",
    "Oppdateringer med winget og Homebrew uten svart vindu: en linje ved hvert program og knappen Stopp.",
@@ -633,6 +650,10 @@
       "delen Nettverk, hastighetstest, når du starter den: utveksler testdata med speed.cloudflare.com (Cloudflare, Inc.), som mottar IP-adressen din; med «Test hastigheten» skjer utvekslingen med serverne til Speedtest fra Ookla (Ookla, LLC), som mottar IP-adressen din og testdataene;",
       "delen Søkbare PDF-er, første gang du bruker et språk: språkfilen lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din. Dokumentene leses på datamaskinen din og sendes ingen steder;",
       "delen Musikkbibliotek, hvis du lar «søk år og omslag på nettet» stå avmerket: artist og album kommer, sammen med IP-adressen din, til MusicBrainz og Cover Art Archive (Internet Archive);",
+      "delen Gratisspill, når du trykker <strong>Søk etter gratisspill</strong>, eller når du åpner delen hvis du har krysset av for <strong>Søk automatisk når jeg åpner denne siden</strong>: programmet leser listen over tilbud fra Epic Games, Steam (Valve), IndieGala og GamerPower. De mottar IP-adressen din og programmets versjon; Epic Games og Steam også landet som er innstilt på datamaskinen, fordi tilbudene varierer fra land til land. Du trenger ingen konto, og ingenting om spillene dine sendes. Siden der du henter et spill, åpnes i nettleseren din, bare hvis du ber om det;",
+      "delen Installerte spill, bare når du trykker <strong>Sjekk på nett</strong> og svarer «Ja»: programmet spør Steam (Valve) hvilke av spillene dine som spilles på nett og hvilken anti-juks de oppgir, og laster ned fra GitHub (GitHub, Inc.) den oppdaterte anti-juks-listen (prosjektet AreWeAntiCheatYet). Steam mottar IP-adressen din, programmets versjon og, for Steam-spill, nummeret deres i butikken, for de andre navnet (de som er lagt til for hånd, slik du skrev dem), men ikke kontoen din; GitHub mottar IP-adressen din og programmets versjon. Svarene blir liggende på datamaskinen din. Alt annet i delen leses fra datamaskinen (det butikkene skriver der, spillmappene), uten nettverksforespørsler;",
+      "delen DLSS og FSR, bare når du trykker <strong>Installer OptiScaler</strong> og svarer «Ja», og bare første gang de trengs: OptiScaler, FSR-biblioteket fra AMD (FidelityFX) og, for Unity-spill som trenger det, UnityUpscalerBridge lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din og programmets versjon. Kontrollsummen til hver fil kontrolleres, og ingenting om spillene dine sendes. OptiScaler arbeider deretter inne i spillet: Master Organizer slår av dets søk etter nye versjoner, som det ellers ville gjort på egen hånd;",
+      "delen Hakking i spill (bare i Windows), bare når du trykker <strong>Installer</strong> og svarer «Ja»: Stuttometer lastes ned fra GitHub (GitHub, Inc.), som mottar IP-adressen din og programmets versjon, og SHA-256-kontrollsummen kontrolleres. Master Organizer leser opptaket fra filen Stuttometer skriver på datamaskinen, og sender det ikke til noen;",
       "delen Medier, opplysninger og omslag, når du ber om det: tittelen og forfatteren du søker etter, sammen med IP-adressen din, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, hver under sin egen personvernerklæring; noen ligger utenfor Den europeiske union."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Vinduet og arbeidsmåten",
     [
-     "Til venstre er menyen, delt inn i grupper: Oversikt, Filverktøy, Kontroll, Automatisk, Medier og System. Til høyre er den valgte seksjonen, med tittel og en hjelpelinje. Nederst er statuslinjen med fremdriften, <strong>Stopp</strong>-knappen, meldingene, knappen <strong>Lyst tema</strong> eller <strong>Mørkt tema</strong> og <strong>Informasjon og lisens</strong>.",
+     "Til venstre er menyen, delt inn i grupper: Oversikt, Filverktøy, Kontroll, Automatisk, Medier, Eksport, Dataspill, Datamaskin og System. Til høyre er den valgte seksjonen, med tittel og en hjelpelinje. Nederst er statuslinjen med fremdriften, <strong>Stopp</strong>-knappen, meldingene, knappen <strong>Lyst tema</strong> eller <strong>Mørkt tema</strong> og <strong>Informasjon og lisens</strong>.",
      "Når programmet åpnes, begynner du på <strong>Start</strong>: én flis for hver seksjon, med to linjer som forteller hva den er til. Et klikk på en flis åpner seksjonen.",
      "For å hoppe rett til en seksjon trykker du <kbd>Ctrl</kbd>+<kbd>K</kbd> (på Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) og skriver en del av navnet eller av det du vil gjøre. <kbd>Enter</kbd> åpner den første seksjonen som blir funnet, <kbd>Esc</kbd> lukker søket.",
      "Nesten alle seksjoner arbeider på en mappe. Du kan velge den på tre måter:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Installerte spill",
+    [
+     "Én liste med spillene fra Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox og Heroic. Den leser det butikkene skriver på datamaskinen: ikke noe nettverk, ingen konto, ingen endringer. Steam og Heroic også på Mac og i Linux, Epic også på Mac, de andre bare i Windows. <strong>Søk etter spill</strong> leser listen på nytt.",
+     "Et spill uten butikk legger du til med <strong>Legg til et spill...</strong>: velg programmet som starter det, kontroller navn og mappe og bekreft. <strong>Søk i en mappe...</strong> finner mange av dem og legger dem til etter at du har sagt ja. <strong>Fjern fra listen</strong> fjerner raden: filene blir liggende.",
+     "Hver rad viser butikk, plass, sist spilt, spilletid, anti-juks, på nett, status og mappe. Plassen butikken ikke oppgir, regnes ut fra mappen. Spill med en gjenkjent anti-juks står i oransje.",
+     "Hvis butikken ikke oppgir timene, skriver du dem inn selv med <strong>Skriv inn spilletid...</strong>. Med <strong>Tell spilletiden fra nå av</strong> teller programmet dem, etter å ha spurt deg, med utgangspunkt i dem du har skrevet inn: hvert minutt ser det hvilke programmer som er åpne. Det leser bare hvor spillet ligger, og ingenting forlater datamaskinen. Det teller bare mens Master Organizer er åpent, også som et ikon ved siden av klokken.",
+     "<strong>Sjekk på nett</strong> spør deg først og ber deretter Steam opplyse hvilke spill som spilles på nett, mot hvem, og hvilken anti-juks butikksiden deres oppgir, og laster ned dagens liste over anti-juks fra GitHub (AreWeAntiCheatYet). De mottar IP-adressen din og navnet «Organizer» med versjonen; Steam også numrene til sine egne spill og navnene på de andre, de som er lagt til for hånd slik du skrev dem, ikke kontoen din. For et spill kjøpt et annet sted er det spillet med samme navn på Steam som gjelder: det kan være en annen utgave.",
+     "Anti-juks gjenkjennes ut fra filene i spillmappen, ut fra det butikksiden på Steam oppgir (etter «Sjekk på nett») og ut fra lister over spill: de som ligger i programmet (AreWeAntiCheatYet, GamingOnLinux og navnene de andre butikkene gir de samme spillene) og den nedlastede. Hvis det ikke finner noen, kan det likevel finnes en: kolonnen sier «ikke gjenkjent», aldri at et spill ikke har noen.",
+     "<strong>Start</strong>, <strong>Verifiser filene</strong> og <strong>Avinstaller fra butikken</strong> går gjennom butikken: programmet ber den gjøre jobben. Avinstalleringen bekrefter du der eller, for noen butikker, i Innstillinger i Windows. Verifisering finnes bare for Steam; start mangler for Riot, EA og Rockstar. For GOG åpnes spillets side i Galaxy, og derfra starter eller fjerner du det; for Heroic finnes det ingen avinstallering. Lagrede spill som ikke ligger i skyen, kan gå tapt: kopier dem først.",
+     "Bare i Windows: <strong>Komprimer mappen</strong> bruker komprimeringen i Windows. Først sier det omtrent hvor mye plass som frigjøres, og spør. Programmer, biblioteker og anti-juks-filer blir ikke rørt. Hver fil leses på nytt: hvis den ikke er identisk med før, blir den ukomprimert igjen, og arbeidet stopper; hvis et annet program holder den åpen og den ikke kan leses på nytt, får du beskjed om det. Det lager ingen kopier: en fil som ikke blir som den var, henter du tilbake fra butikken eller fra en egen kopi. Det kreves en NTFS-disk; spill med DirectStorage blir avvist. <strong>Fjern komprimeringen</strong> setter filene tilbake slik de var. Det frarådes for nettspill. Prøvd på en kopi av et ekte spill: hver fil forble identisk.",
+     "Øverst blir det stående en linje om nettspill, med <strong>Les advarselen</strong>: automatiske klikk, makroer og erstattede filer kan føre til at du blir kastet ut eller utestengt. Hele teksten godtar du én gang, før du komprimerer. Når du har valgt et spill med anti-juks, leser du under knappene hva du risikerer."
+    ]
+   ],
+   [
+    "Gratisspill",
+    [
+     "Viser spillene som akkurat nå kan hentes uten å betale, butikk for butikk, med siden der du gjør det. Programmet henter ingenting: det åpner siden, og resten gjør du selv med kontoen din.",
+     "Tilbudene kommer fra fire offentlige kilder, uten konto: den ukentlige kampanjen til Epic Games, 100 %-rabattene på Steam, siden til IndieGala og listen til GamerPower, som også dekker GOG, itch.io, konsoller og telefoner. Trykk <strong>Søk etter gratisspill</strong>. Med <strong>Søk automatisk når jeg åpner denne siden</strong> starter søket av seg selv når du åpner siden, hvis listen ikke finnes ennå, hvis den er mer enn en time gammel, eller hvis et tilbud har begynt eller utløpt i mellomtiden; uten avkrysningen går programmet på nett bare når du trykker.",
+     "Hver rad viser spillet, hvor det hentes, typen (spill, tillegg, prøveversjon, annet), hva det kostet, hvor lenge tilbudet varer, og siden. Tilbud som snart utløper, kommer først; nederst, i grått, står de som ikke har begynt ennå. Utløpte tilbud vises ikke, og et tilbud som to kilder melder om, vises én gang. <strong>Vis</strong> velger mellom «Hele spill», «Tillegg til et spill», «Prøve- og betaversjoner» og «Alt»; <strong>Navn eller butikk</strong> filtrerer.",
+     "Knappene:",
+     [
+      "<strong>Gå og hent det</strong> åpner siden til det valgte tilbudet i nettleseren, hvis det allerede har begynt: der logger du inn med kontoen din og henter det;",
+      "<strong>Kopier adressen</strong> kopierer adressen til den siden;",
+      "<strong>Slik henter du det</strong> forklarer trinnene; når GamerPower oppgir dem, legger det til instruksjonene deres, på engelsk;",
+      "<strong>Spill fra Amazon Prime</strong> åpner siden til Amazon: de spillene krever abonnement og kan bare ses på nettstedet deres."
+     ],
+     "Hva hvert nettsted mottar: IP-adressen din og navnet «Organizer» med programmets versjon. Epic Games og Steam mottar også landet som er innstilt på datamaskinen, fordi kampanjene varierer fra land til land. Ingen mottar kontoen din eller listen over spillene dine. Når du åpner en side, er det nettleseren din som snakker med nettstedet. For et tilbud som bare GamerPower melder om, ligger siden på nettstedet til GamerPower.",
+     "Hvis et nettsted ikke svarer, sier en linje hvilket, og tilbudene derfra mangler. Hvis en side ber om et kort, passordet til en annen konto eller om å laste ned et ukjent program, la den være."
+    ]
+   ],
+   [
+    "Ytelse i spill",
+    [
+     "Viser de få tingene som kan bremse et spill, og endrer dem der det er mulig. Ingen kan love hvor mye du tjener på det. Datamaskinens beskyttelse slås ikke av, og spillfilene blir ikke rørt. <strong>Les på nytt</strong> oppdaterer det du ser.",
+     "I Windows ser du for hver skjerm oppløsningen, oppdateringsfrekvensen (Hz) og om den kan gå høyere. Velg en annen frekvens fra menyen: det er en prøve på 15 sekunder. Med <strong>Behold denne frekvensen</strong> blir den stående. Med <strong>Gå tilbake</strong> går skjermen straks tilbake til slik den var; hvis du ikke svarer, eller hvis du lukker programmet, går den tilbake av seg selv.",
+     "Under står fire Windows-innstillinger:",
+     [
+      "<strong>Spillmodus i Windows</strong>: Windows prioriterer spillet og utsetter oppdateringer. Bør helst stå på;",
+      "<strong>Opptak med Game Bar</strong>: hvis du aldri tar opp video med Game Bar, kan du slå det av. Når det er av, virker ikke klippene og skjermbildene derfra lenger;",
+      "<strong>Optimaliseringer for vindusbaserte spill</strong>: for DirectX 10- og 11-spill i vindu eller uten kantlinjer. Finnes bare i Windows 11 og gjelder fra neste gang spillet startes;",
+      "<strong>Strømstyringsplan</strong>: med «Strømsparing» går prosessoren sakte også i spill, og <strong>Bytt til Balansert</strong> vises. Bare planen kontrolleres: strømmodusen og bryteren «Strømsparing», som ligger i Innstillinger i Windows, kan likevel bremse."
+     ],
+     "De tre første endres med <strong>Slå på</strong> og <strong>Slå av</strong>. Før programmet endrer en av de fire, noterer det hvordan den var, i filen <span class=\"file\">giochi_impostazioni.json</span>, blant dataene sine. Så lenge verdien er den programmet satte, vises <strong>Sett tilbake</strong>, som setter den tilbake til slik den var før. Hvis du i mellomtiden har endret den fra Windows, rører programmet den ikke.",
+     "Resten blir bare lest, med en forklaring:",
+     [
+      "<strong>Minne</strong>: hvilken hastighet det kjører med, og om modulene oppgir en høyere. Kan bare endres fra BIOS;",
+      "<strong>Skjermdriver</strong>: datoen, med en merknad hvis den er mer enn ni måneder gammel;",
+      "<strong>Maskinvareakselerert GPU-planlegging</strong>: på, av eller ikke tilgjengelig;",
+      "<strong>Datamaskinens beskyttelse</strong>: Sikker oppstart, TPM 2.0 og minneintegritet. Noen nettspill starter ikke hvis en av dem er slått av."
+     ],
+     "Ingenting i denne delen ber om administratorrettigheter. Bytte av oppdateringsfrekvens og Windows-bryterne er testet med en falsk skjerm og et falskt register, ennå ikke i en ekte Windows.",
+     "På Mac og i Linux er det ingenting å endre. Mac viser en rad om sin spillmodus, som med Apple-prosessorer og macOS 14 eller nyere slår seg på av seg selv når et spill går i fullskjerm. Linux sier om GameMode er installert, med <strong>Kopier raden</strong> for å kopiere <code>gamemoderun %command%</code>, som skal inn i spillets oppstartsalternativer i Steam, og hvordan prosessorhastigheten er regulert. GameMode laster et lite bibliotek inn i spillet: hvis nettspillet har en anti-juks, les reglene for spillet først."
+    ]
+   ],
+   [
+    "DLSS og FSR",
+    [
+     "DLSS, FSR og XeSS får spillet til å tegne et mindre bilde og forstørrer det: som regel flere bilder per sekund og et litt mindre skarpt bilde. Ekte DLSS er lukket og virker bare på NVIDIA RTX-kort: det kan ikke legges til herfra. OptiScaler er fri programvare (GPL-3.0) fra andre utviklere: i spill som har DLSS, FSR 2 eller XeSS, får det dem til å bruke FSR fra AMD, som virker på alle kort.",
+     "<strong>Søk etter spill</strong> ser på de installerte spillene. Listen sier hva hvert spill <strong>støtter allerede</strong>, ut fra filene («vises ikke» betyr ikke at det ikke finnes), om <strong>OptiScaler</strong> kan installeres eller allerede er der, og hvilken <strong>anti-juks</strong> som er gjenkjent.",
+     "<strong>Installer OptiScaler</strong> ber om bekreftelse. Første gang laster det ned filene fra GitHub, som mottar IP-adressen din, og kontrollerer kontrollsummen: hvis den ikke stemmer, blir ingenting installert. Fra OptiScaler-arkivet tar det bare de frie filene. Ved siden av spillets program legger det bare til nye filer:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (dette er OptiScaler) og <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> og <span class=\"file\">fakenvapi.ini</span>, hvis NVIDIA-driveren mangler;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, FSR fra AMD, hvis spillet ikke har sin egen der;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, listen over det som ble installert;",
+      "i Unity-spill (2019 eller nyere) som ikke har noe, også UnityUpscalerBridge i mappen <span class=\"file\">plugins</span>: det er et ungt prosjekt, og i mange spill forbedrer det bildet, men ikke hastigheten."
+     ],
+     "Slå deretter på DLSS, FSR eller XeSS i spillets grafikkinnstillinger. Insert-tasten åpner OptiScaler-menyen: hvis den ikke åpnes, har ikke spillet lastet det. I Linux trengs det også en linje i oppstartsalternativene i Steam: <strong>Kopier linjen til Steam</strong> kopierer den.",
+     "Programmet installerer det ikke når:",
+     [
+      "det gjenkjenner en anti-juks: du ville risikert utestengelse;",
+      "det ikke finner spillets program, eller når programmet det finner, ligger ved siden av mappen <span class=\"file\">Engine</span> og som regel bare er en launcher: du peker selv ut det riktige med <strong>Velg program...</strong>;",
+      "spillet ikke er 64-biters;",
+      "det allerede finnes en <span class=\"file\">dxgi.dll</span>, eller en annen fil med et av disse navnene, fra et annet program, eller en OptiScaler installert av andre;",
+      "du er på en Mac: det virker bare i Windows, eller i Linux med Proton."
+     ],
+     "<strong>Fjern OptiScaler</strong> fjerner bare filene som Master Organizer har installert, også innstillingene som er endret fra menyen dets. Lukk spillet først. En annen fil som er endret i mellomtiden, blir liggende, og programmet sier hvilken.",
+     "Det er bare for å spille alene: et nettspill kan kaste deg ut eller utestenge deg, også uten at en anti-juks er gjenkjent. Anti-juks gjenkjennes ut fra filene i spillmappen, ut fra lister over spill og, etter «Sjekk på nett» i «Installerte spill», ut fra det butikksiden på Steam oppgir. Hvis det ikke finner noen, kan det likevel finnes en: programmet sier aldri at et spill ikke har noen. Hvis det senere dukker opp en der du har installert det, blir raden til «må fjernes».",
+     "Testet i Windows 11 med et Radeon RX 6600 og et testprogram som ber om DLSS slik et spill gjør, i DirectX 12 og 11. Ikke testet i et kommersielt spill. Med nyere AMD-drivere er det i DirectX 12 driveren som leverer sin egen FSR 4 i stedet for 3.1: det er en del av driveren, ikke av Master Organizer."
+    ]
+   ],
+   [
+    "Hakking i spill",
+    [
+     "Når et spill fryser et øyeblikk, tar denne delen opp mens du spiller og oppgir etterpå den mest sannsynlige årsaken, når den finner en: en driver, disken, et annet program, skjermkortet. Jobben gjøres av Stuttometer, et gratis og åpent program (GPL-3.0) fra en annen utvikler, som lytter til Windows-hendelser uten å røre spillet. Det virker bare i 64-biters Windows (Intel/AMD), ikke på Mac eller i Linux.",
+     "Stuttometer følger ikke med. <strong>Installer</strong> ber om bekreftelse, laster det ned fra GitHub, som mottar IP-adressen din, kontrollerer SHA-256-kontrollsummen og legger det i programmets data, i mappen <span class=\"file\">Stuttometer</span>. Det har ingen digital signatur: derfor kontrollerer Master Organizer kontrollsummen på nytt før hver start, og starter det ikke hvis det er endret eller hvis det ligger noe annet i mappen. Én begrensning gjenstår: alle programmene dine kan skrive til den mappen, og et bibliotek som legges der etter kontrollen, kan bli lastet av Windows. <strong>Fjern</strong> fjerner det.",
+     "Opptak krever administratorrettigheter: bare slik kan Windows-hendelser leses. Hvis de mangler, vises <strong>Start som administrator</strong>: programmet lukkes og starter på nytt med rettighetene, og Windows ber om bekreftelse. Fra da av åpnes det alltid slik, helt til du trykker <strong>Gå tilbake uten admin-tillatelser</strong> i <strong>Start</strong>. Stuttometer kjører som administrator bare mens du tar opp.",
+     "I <strong>Spill</strong> skriver du navnet på spillets program, eller velger det fra <strong>Åpne programmer</strong>. Tomt betyr alle; hvis spillet ikke er åpnet ennå, venter det på det. Trykk <strong>Ta opp mens jeg spiller</strong>, spill, kom så tilbake og trykk <strong>Stopp opptaket</strong>. Hvis du ikke har gjort det allerede, godtar du først advarselen om nettspill. Opptaket fortsetter selv om vinduet er skjult, og stopper når du lukker programmet. Etter 2000 hakk stopper det av seg selv og sier fra.",
+     "Listen har én rad per hakk:",
+     [
+      "<strong>tid</strong> og <strong>spill</strong>;",
+      "<strong>hva</strong>: frosset bilde, ujevne bilder, forsinkelse på skrivebordet eller lydbrudd. Lasteskjermer merkes for seg og regnes ikke som hakk;",
+      "<strong>varighet</strong>, <strong>mest sannsynlige årsak</strong> og <strong>sannsynlighet</strong>;",
+      "<strong>forårsaket av</strong>: driveren eller programmet som er innblandet, når det er kjent."
+     ],
+     "Over listen finner du de tre hyppigste årsakene, med hvor mange ganger de har forekommet og et råd. Når du velger en rad, ser du detaljene Stuttometer har skrevet, på engelsk. Ett enkelt hakk sier lite: se på årsaken som går igjen oftest. Hvis Windows ikke leverer alle hendelsene, varsler delen om at noen årsaker ikke vil vises.",
+     "Bare det siste opptaket beholdes: det ligger i filen <span class=\"file\">scatti.jsonl</span>, i programmets data, og delen leser det på nytt når du åpner den.",
+     "Å måle hakk endrer ikke spillets filer, men ingen kan garantere hvordan en anti-juks reagerer: i nettspill bør du lese spillets regler først. Et ekte opptak er ennå ikke prøvd av dem som utvikler Master Organizer."
+    ]
+   ],
+   [
     "Programmer",
     [
      "Installerer programmene du bruker, i én omgang, for eksempel på en nyoppsatt datamaskin. Du skriver listen én gang: <strong>Åpne listen</strong> åpner listefilen (og lager den hvis den mangler), <strong>Start søk</strong> leser den på nytt. I starten inneholder den rundt tjue vanlige programmer, ingen avkrysset; <strong>Legg til de på denne PC-en</strong> legger til dem som er installert på datamaskinen.",
@@ -1184,7 +1306,7 @@
     "Klikk og makroer",
     [
      "Automatiske klikk med mellomrom og makroer for mus og tastatur du kan ta opp og gjenta. F8 (Mac: Esc) stopper alt, fra alle vinduer.",
-     "F6 starter de automatiske klikkene og F7 den valgte makroen, også fra et annet vindu, så lenge programmet er åpent. Makroer kan eksporteres til en fil og importeres på en annen datamaskin: importer bare dem du stoler på.",
+     "F6 starter de automatiske klikkene og F7 den valgte makroen, også fra et annet vindu, så lenge programmet er åpent. Makroer kan eksporteres til en fil og importeres på en annen datamaskin: importer bare dem du stoler på. Første gang ber programmet deg lese og godta advarselen om nettspill: inntil da starter F6 og F7 ingenting.",
      "Windows lar ikke programmer klikke eller skrive i vinduer åpnet som administrator hvis Master Organizer ikke er det.",
      "Linux: Wayland lar ikke programmer gjøre dette: det trengs en X11-økt (Xorg)."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (eller mappen som er satt med XDG_DATA_HOME)."
      ],
      "Personvern: ingen konto og ingen telemetri. Programmet går på nettet bare når du ber om det: winget, apt, dnf, zypper, pacman eller Homebrew for å installere, nedlastingene av FFmpeg og ab-av1 fra GitHub, og tjenestene i Medier (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), som mottar tittelen det søkes etter, og IP-adressen din. Av seg selv, ved hver oppstart, leser det det siste versjonsnummeret fra nettstedet til Master Organizer: nettstedet mottar IP-adressen din og versjonen du bruker. Dette kan slås av i Innstillinger.",
-     "Alltid og bare på din forespørsel går også hastighetstesten (Ookla, speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din.",
+     "Alltid og bare på din forespørsel går også hastighetstesten (Ookla, speed.cloudflare.com), språkfilene for Søkbare PDF-er (GitHub) og søket etter år og omslag i Musikkbibliotek (MusicBrainz og Cover Art Archive) ut på nettet: de mottar IP-adressen din. Det samme gjelder gruppen Dataspill: gratisspillene (Epic, Steam, IndieGala, GamerPower), «Sjekk på nett» (Steam og GitHub) og nedlastingene av OptiScaler og Stuttometer (GitHub). Den fullstendige listen, med hvem som mottar hva, står på personvernsiden.",
      "Når en ny versjon kommer, vises en knapp «Versjon … tilgjengelig» i den nederste linjen. Hvis denne installasjonen kan oppdatere seg selv (installasjonsprogram eller enkeltfil for Windows, AppImage, enkeltfil for Linux, pakke .deb, Arch eller .rpm, Mac-app), spør programmet «Laste ned og installere nå?»: med «Ja» laster det ned filen fra dette nettstedet, kontrollerer SHA-256-kontrollsummen og den digitale signaturen (Ed25519, med den offentlige nøkkelen som er skrevet inn i programmet) og, hvis noe av det ikke stemmer, sletter det filen og åpner den aldri. Deretter installerer det: Windows-installasjonsprogrammet lukkes og åpnes på nytt av seg selv, enkeltfilen og AppImage erstattes, Linux-pakker ber systemet om passordet (pkexec), Mac-appen erstattes i Programmer. I Docker finnes det ingen oppdatering: du laster ned det nye imaget. Der det ikke er mulig, viser det SHA-256-kontrollsummen og åpner nedlastingssiden.",
      "Master Organizer er fri programvare (GPL-3.0-or-later), levert som den er og uten garanti. Ha en sikkerhetskopi av viktige filer, kontroller forhåndsvisningen og bruk programmet bare på filer du har rett til å håndtere."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): åpner 7z og rar i Arkiver. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) eller pacman (p7zip);",
       "WinRAR / UnRAR (proprietær): åpner rar-filer når 7-Zip mangler. winget i Windows, Homebrew på Mac; ikke i Linux;",
       "Ghostscript (AGPL-3.0): komprimerer PDF-filer. winget, Homebrew, apt, dnf, zypper eller pacman;",
+      "OptiScaler (GPL-3.0): i DLSS og FSR får det spill som har DLSS, FSR 2 eller XeSS, til å bruke FSR fra AMD. <strong>Installer OptiScaler</strong> laster det ned fra GitHub, kontrollerer SHA-256-kontrollsummen og legger bare de frie filene ved siden av spillet, medregnet fakenvapi (MIT) for kort som ikke er fra NVIDIA: de lukkede bibliotekene i det samme arkivet blir utelatt. <strong>Fjern OptiScaler</strong> tar bort det som ble lagt der. I Windows og i Linux med Proton, ikke på Mac;",
+      "AMD FidelityFX SDK (MIT): FSR 3.1-biblioteket som OptiScaler bruker, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Det lastes ned fra GitHub, fra prosjektet GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, sammen med OptiScaler, og kontrollsummen kontrolleres. Med nyere AMD-drivere kan driveren selv i DirectX 12-spill levere sin egen FSR 4 i stedet for 3.1: det er en del av driveren, ikke av Master Organizer;",
+      "UnityUpscalerBridge (GPL-3.0): gir FSR til spill laget med Unity (2019 eller nyere) som verken har DLSS, FSR eller XeSS. Det lastes ned fra GitHub med SHA-256-kontroll, første gang du installerer OptiScaler i et av disse spillene. Det er et ungt prosjekt: i mange spill forbedrer det bildet uten å gjøre dem raskere;",
+      "Stuttometer (GPL-3.0): registrerer hvorfor et spill hakker, i Hakking i spill. Bare i Windows (64-biters Intel/AMD): <strong>Installer</strong> laster det ned fra GitHub, kontrollerer SHA-256-kontrollsummen og legger det i programmets data; kontrollsummen kontrolleres på nytt før hvert opptak. Det har ingen digital signatur og kjører som administrator bare mens du tar opp. <strong>Fjern</strong> fjerner det;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): brukes for plater og lyd-CD-er."
      ],
      "Søkbare PDF-er bruker Tesseract (Apache 2.0-lisens); Diskenes helse bruker på Linux og macOS smartmontools (GPL). De installeres fra sine deler, bare hvis du ber om det.",

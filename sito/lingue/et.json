@@ -96,6 +96,10 @@
     "Sinu post kaustadesse kopeerituna koos manustega (IMAP, Gmail, Outlook) ning Spotify, YouTube'i, Trakti ja teiste teenuste esitusloendid, lemmikud ja vaadatu failides, mis jäävad sinu omaks."
    ],
    [
+    "Videomängud",
+    "Steami, Epicu, GOG-i ja mõnede teiste poodide mängud ühes loendis koos kettaruumiga, mille need võtavad, ja anti-cheat'iga, kui see tuvastatakse. Tasuta mängud, mida saab praegu lunastada, ning FSR DLSS-i asemel OptiScaleri abil. Windowsis ka jõudluse jaoks olulised seaded ja see, mis paneb mängu hakkima."
+   ],
+   [
     "Sildid",
     "mp3, m4a, flac, ogg ja opus siltide ja kaanepiltide ning PDF-i ja EPUBi metaandmete hulgimuutmine: samad väärtused, faili nimest või nummerdamisega. Tagasivõtmine logist."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
  },
  "novita": {
+  "0.28.0": [
+   "Uus rühm Videomängud. Paigaldatud mängud: Steami, Epicu, GOG-i, Xboxi, Ubisoft Connecti, Battle.neti, EA, Rioti, Rockstari ja Heroicu mängud ühes loendis koos kettaruumi, viimase mängukorra, tundide ja anti-cheat'iga. Anti-cheat tuvastatakse mängu failide järgi, mängude loendite järgi ja pärast nupu „Kontrolli võrgust” kasutamist selle järgi, mida deklareerib Steam: kui ühtegi ei leita, võib mõni siiski olemas olla. Linuxis loetakse Steami ja Heroicut, Macis ka Epicut.",
+   "Paigaldatud mängud: käivitamine, eemaldamine ja Steami mängude puhul failide kontrollimine käivad poe kaudu. Ilma poeta mängud lisad ise; tunnid, mida pood ei ütle, saad kirjutada või lasta programmil arvestada. „Kontrolli võrgust” küsib pärast sinu jah-vastust Steamilt, milliseid mänge mängitakse võrgus ja millise anti-cheat'i nad deklareerivad. Windowsis saab mängu kausta tihendada.",
+   "Tasuta mängud: mängud, mida saab praegu maksmata lunastada Epicus, Steamis, GOG-is, IndieGalas, itch.io-s ja mujal, koos varasema hinna ja lõpptähtajaga, kui sait seda ütleb, ning lehega, kust need oma kontoga saad. Programm ei lunasta midagi: see avab lehe.",
+   "Jõudlus mängudes (Windows): ekraani värskendussagedus, 15 sekundiks proovimiseks, ja olulised seaded (mängurežiim, mänguriba salvestamine, toiteplaan ja Windows 11-s aknas mängud), mida saab muuta ja endiseks tagasi panna. Mälu, videodraiverit ja kaitseid ainult loetakse. Linuxis ja Macis annab jaotis vaid mõne näpunäite.",
+   "DLSS ja FSR: näitab, millised mängud oskavad juba kasutada DLSS-i, FSR-i või XeSS-i, ning paneb sinu soovil mängu kõrvale OptiScaleri, et mäng kasutaks AMD FSR-i. See lisab ainult uusi vaba tarkvara faile ja „Eemalda OptiScaler” võtab need ära. Mitte kunagi seal, kus see tuvastab anti-cheat'i. Teiste võrgumängude puhul see hoiatab, kuid ei keeldu: kasuta seda ainult üksi mängimiseks. Windowsis ja Linuxis Protoniga, mitte Macis.",
+   "Hakkimine mängudes (ainult Windows): salvestab mängimise ajal ja ütleb iga hakkimise kõige tõenäolisema põhjuse, näiteks draiver, ketas, mõni teine programm või videokaart. See kasutab Stuttometerit, teise autori tasuta ja avatud programmi, mis laaditakse alla ainult sinu soovil; vaja on administraatori õigusi.",
+   "Paigaldatud mängud ning DLSS ja FSR: anti-cheat'id tuvastatakse ka selle nime järgi, mis mängul on teistes poodides (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 nime on kontrollitud, osa neist on tuletatud mängu pealkirjast poes.",
+   "Klõpsud ja makrod: enne esimest käivitamist palub see sul ainult ühe korra lugeda hoiatust võrgumängude kohta. Kuni sa pole sellega nõustunud, ei käivita F6 ja F7 midagi.",
+   "Parandatud (Jälgi): faili, mis oli jälgimise sisselülitamise ajal juba kaustas, ei peeta enam uueks, kui seda muudad või ümber nimetad. Sama kehtib faili kohta, mille tagasivõtmine oma kohale tagasi pani.",
+   "Parandatud (Jälgi, Linux ja Mac): kui jälgitava kausta ketas ühendatakse lahti ja tuleb siis tagasi, ei paista kõik selle failid enam uutena. Kui lahti on ühendatud ketas, kuhu faile sorditakse, ootavad failid seal, kus nad on, selle asemel et sattuda ketta asemele jäänud tühja kausta.",
+   "Piirangud, mida tasub teada: „DLSS ja FSR” on proovitud Windows 11-s Radeon RX 6600 ja testprogrammiga, mis küsib DLSS-i nii, nagu mäng seda teeb (DirectX 12 ja 11), mitte kommertsmängu sees. Tihendamist on proovitud päris mängu koopial. Päris olukorras on veel proovimata: salvestamine Stuttometeriga; ekraani värskendussageduse muutmine ja jaotise „Jõudlus mängudes” lülitid (testitud libaekraani ja Windowsi libaregistriga); käivitamine, kontrollimine ja eemaldamine poe kaudu; tundide arvestamine; kogu rühm Linuxis ja Macis päris mängudega."
+  ],
   "0.27.1": [
    "Parandatud (Windows): kui „Käivita administraatorina“ oli sees, ei käivitunud ajastatud ülesanded enam. Nüüd küsitakse luba ainult akna avamisel ja ülesanded töötavad tavaliste õigustega. Sinu valik jääb alles: esimesel avamisel saab kõik ise korda.",
    "Parandatud: kui graafikakaardi töö katkeb (draiverit uuendatakse või see hangub), ei sulgu programm enam poole töö pealt. See laseb tööl lõpuni minna ja avab akna ise uuesti.",
@@ -450,8 +467,8 @@
    "Jälgimine: mitu kausta korraga; ootel failid jäävad loendisse ka pärast peatamist ja uut käivitamist; tühje faile (veel alustamata allalaadimisi) ei arvestata.",
    "Uus jaotis Teave: veebileht, lähtekood, kolmandate osapoolte programmide litsentsid ja annetused.",
    "Riistvara jälgimine: Protsessor, mälu, graafikakaart, kettad ja võrk reaalajas, ka töölaua vidinas.",
-   "Programmid: Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.",
-   "Arvuti kolimine: <strong>Alusta otsingut</strong> näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.",
+   "Programmid: Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; „Lisa selle arvuti programmid” lisab arvutisse paigaldatud.",
+   "Arvuti kolimine: „Alusta otsingut” näitab selle arvuti programme: faili lähevad ainult märgituks jäetud.",
    "Ketaste seisukord: Temperatuuri, töötunde ja vigu loetakse ka ilma administraatoriõigusteta, kui ketas need annab.",
    "Uus jaotis Teisalda programme (Windows): viib programmi teisele kettale ilma uuesti installimata, ainult siis, kui see on riskivaba.",
    "wingeti ja Homebrew uuendused musta aknata: riba iga programmi juures ja nupp Peata.",
@@ -633,6 +650,10 @@
       "jaotis Võrk, kiirustest, kui selle käivitad: vahetab testandmeid aadressiga speed.cloudflare.com (Cloudflare, Inc.), mis saab sinu IP-aadressi; valikuga „Testi kiirust“ toimub vahetus Ookla (Ookla, LLC) Speedtesti serveritega ning Ookla saab sinu IP-aadressi ja testi andmed;",
       "jaotis Otsitavad PDF-id, esimesel korral keelt kasutades: keelefail laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi. Dokumente loetakse sinu arvutis ja neid ei saadeta kuhugi;",
       "jaotis Muusikaraamatukogu, kui jätad linnukese «otsi aastat ja kaanepilti võrgust»: esitaja ja album koos sinu IP-aadressiga jõuavad MusicBrainzi ja Cover Art Archive'i (Internet Archive);",
+      "jaotis Tasuta mängud, kui vajutad <strong>Otsi tasuta mänge</strong> või kui avad jaotise ja oled märkinud ruudu <strong>Otsi ise, kui ma selle lehe avan</strong>: programm loeb pakkumiste loendi Epic Gamesist, Steamist (Valve), IndieGalast ja GamerPowerist. Nad saavad sinu IP-aadressi ja programmi versiooni; Epic Games ja Steam ka arvutis määratud riigi, sest pakkumised on riigiti erinevad. Kontot pole vaja ja sinu mängude kohta ei saadeta midagi. Mängu lunastamise leht avaneb sinu brauseris ainult siis, kui seda palud;",
+      "jaotis Paigaldatud mängud, ainult siis, kui vajutad <strong>Kontrolli võrgust</strong> ja vastad „Jah”: programm küsib Steamilt (Valve), milliseid sinu mänge mängitakse võrgus ja millise anti-cheat'i nad deklareerivad, ning laadib GitHubist (GitHub, Inc.) alla ajakohase anti-cheat'ide loendi (projekt AreWeAntiCheatYet). Steam saab sinu IP-aadressi, programmi versiooni ja Steami mängude puhul nende numbri poes, teiste puhul nime (käsitsi lisatute puhul nii, nagu sa selle kirjutasid), kuid mitte sinu kontot; GitHub saab sinu IP-aadressi ja programmi versiooni. Vastused jäävad sinu arvutisse. Kõik muu selles jaotises loetakse arvutist (see, mida poed sinna kirjutavad, mängude kaustad), ilma võrgupäringuteta;",
+      "jaotis DLSS ja FSR, ainult siis, kui vajutad <strong>Paigalda OptiScaler</strong> ja vastad „Jah”, ning ainult esimesel korral, kui neid vaja läheb: OptiScaler, AMD FSR-i teek (FidelityFX) ja seda vajavate Unity mängude jaoks UnityUpscalerBridge laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi ja programmi versiooni. Iga faili kontrollsummat kontrollitakse ja sinu mängude kohta ei saadeta midagi. Seejärel töötab OptiScaler mängu sees: Master Organizer lülitab välja selle uute versioonide otsingu, mida see muidu ise teeks;",
+      "jaotis Hakkimine mängudes (ainult Windowsis), ainult siis, kui vajutad <strong>Paigalda</strong> ja vastad „Jah”: Stuttometer laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi ja programmi versiooni, ning selle SHA-256 kontrollsummat kontrollitakse. Master Organizer loeb salvestist failist, mille Stuttometer arvutisse kirjutab, ega saada seda kellelegi;",
       "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Aken ja töötamise viis",
     [
-     "Vasakul on menüü, mis on jagatud rühmadesse: Ülevaade, Failitööriistad, Kontroll, Automaatne, Meedia ja Süsteem. Paremal on valitud jaotis koos pealkirja ja abireaga. All on olekuriba edenemise, nupu <strong>Peata</strong>, teadete, nupu <strong>Hele teema</strong> või <strong>Tume teema</strong> ja nupuga <strong>Teave ja litsents</strong>.",
+     "Vasakul on menüü, mis on jagatud rühmadesse: Ülevaade, Failitööriistad, Kontroll, Automaatne, Meedia, Eksport, Videomängud, Arvuti ja Süsteem. Paremal on valitud jaotis koos pealkirja ja abireaga. All on olekuriba edenemise, nupu <strong>Peata</strong>, teadete, nupu <strong>Hele teema</strong> või <strong>Tume teema</strong> ja nupuga <strong>Teave ja litsents</strong>.",
      "Kui programm avaneb, alustad lehelt <strong>Algus</strong>: iga jaotise jaoks on üks paan kahe reaga, mis ütlevad, milleks see on. Paanil klõpsamine avab jaotise.",
      "Otse jaotisse hüppamiseks vajuta <kbd>Ctrl</kbd>+<kbd>K</kbd> (Macis <kbd>Cmd</kbd>+<kbd>K</kbd>) ja kirjuta osa selle nimest või sellest, mida tahad teha. <kbd>Enter</kbd> avab esimese leitud jaotise, <kbd>Esc</kbd> sulgeb otsingu.",
      "Peaaegu iga jaotis töötab kaustaga. Selle saab valida kolmel viisil:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Paigaldatud mängud",
+    [
+     "Üks loend Steami, Epicu, GOG-i, Ubisofti, Battle.neti, EA, Rioti, Rockstari, Xboxi ja Heroicu mängudega. See loeb seda, mida poed arvutisse kirjutavad: ei mingit võrku, kontot ega muudatusi. Steam ja Heroic ka Macis ja Linuxis, Epic ka Macis, ülejäänud ainult Windowsis. <strong>Otsi mänge</strong> loeb loendi uuesti.",
+     "Ilma poeta mängu lisad nupuga <strong>Lisa mäng...</strong>: vali programm, mis selle käivitab, kontrolli nime ja kausta ning kinnita. <strong>Otsi kaustast...</strong> leiab neid palju ja lisab need pärast sinu jah-vastust. <strong>Eemalda loendist</strong> eemaldab rea: failid jäävad alles.",
+     "Igal real on pood, kettaruum, viimane mängukord, mänguaeg, anti-cheat, võrgumäng, olek ja kaust. Kettaruum, mida pood ei ütle, arvutatakse kausta järgi. Tuvastatud anti-cheat'iga mängud on oranžid.",
+     "Kui pood tunde ei ütle, kirjutad need ise nupuga <strong>Kirjuta tunnid...</strong>. Nupuga <strong>Arvesta mängutunde alates nüüdsest</strong> arvestab programm neid pärast küsimist ise, alustades sinu kirjutatud tundidest: iga minut vaatab see, millised programmid on avatud. See loeb ainult seda, kus mäng asub, ja arvutist ei välju midagi. See arvestab ainult siis, kui Master Organizer on avatud, ka ikoonina kella kõrval.",
+     "<strong>Kontrolli võrgust</strong> küsib enne sinult ja pärib seejärel Steamilt, milliseid mänge mängitakse võrgus, kelle vastu ja millise anti-cheat'i nende poeleht deklareerib, ning laadib GitHubist alla tänase anti-cheat'ide loendi (AreWeAntiCheatYet). Nad saavad sinu IP-aadressi ja nime „Organizer” koos versiooniga; Steam ka oma mängude numbrid ja teiste mängude nimed, käsitsi lisatud nii, nagu sa need kirjutasid, mitte sinu kontot. Mujalt hangitud mängu puhul loeb Steamis olev samanimeline mäng: see võib olla teine väljaanne.",
+     "Anti-cheat'id tuvastatakse mängu kausta failide järgi, selle järgi, mida Steami poeleht deklareerib (pärast „Kontrolli võrgust”), ja mängude loendite järgi: programmis sisalduvad (AreWeAntiCheatYet, GamingOnLinux ja nimed, mida teised poed samadele mängudele annavad) ja allalaaditud loend. Kui see ühtegi ei leia, võib mõni siiski olemas olla: veerus on kirjas „tuvastamata”, mitte kunagi see, et mängul seda pole.",
+     "<strong>Käivita</strong>, <strong>Kontrolli faile</strong> ja <strong>Eemalda poe kaudu</strong> käivad poe kaudu: programm palub poel see töö ära teha. Eemaldamise kinnitad seal või mõne poe puhul Windowsi sätetes. Kontrollimine on olemas ainult Steami jaoks; käivitamine puudub Rioti, EA ja Rockstari puhul. GOG-i puhul avaneb mängu leht Galaxys ja sealt käivitad või eemaldad mängu; Heroicu puhul eemaldamist pole. Salvestatud mänguseisud, mis pole pilves, võivad kaduma minna: kopeeri need enne.",
+     "Ainult Windowsis: <strong>Tihenda kaust</strong> kasutab Windowsi tihendust. Kõigepealt ütleb see, kui palju ruumi umbes vabaneb, ja küsib. Programme, teeke ja anti-cheat'i faile ei puudutata. Iga fail loetakse uuesti: kui see pole täpselt sama mis enne, muudetakse see tagasi tihendamata failiks ja töö peatub; kui mõni teine programm hoiab seda lahti ja seda ei saa uuesti lugeda, antakse sellest teada. Koopiaid see ei tee: faili, mis ei taastu endisena, saad tagasi poest või oma koopiast. Vaja on NTFS-ketast; DirectStorage'iga mängudest keeldutakse. <strong>Eemalda tihendus</strong> taastab failid endisel kujul. Võrgumängude puhul pole see soovitatav. Proovitud päris mängu koopial: iga fail jäi täpselt samaks.",
+     "Üleval püsib rida võrgumängude kohta koos nupuga <strong>Loe hoiatust</strong>: automaatsed klõpsud, makrod ja asendatud failid võivad kaasa tuua mängust väljaviskamise või mängukeelu. Kogu tekstiga nõustud ühe korra, enne tihendamist. Kui valitud on anti-cheat'iga mäng, loed nuppude alt, millega riskid."
+    ]
+   ],
+   [
+    "Tasuta mängud",
+    [
+     "Näitab mänge, mida saab praegu maksmata lunastada, poodide kaupa, koos lehega, kus seda teha. Programm ei lunasta midagi: see avab lehe ja ülejäänu teed ise oma kontoga.",
+     "Pakkumised tulevad neljast avalikust allikast, ilma kontota: Epic Gamesi iganädalane kampaania, Steami 100% allahindlused, IndieGala leht ja GamerPoweri loend, mis hõlmab ka GOG-i, itch.io-d, konsoole ja telefone. Vajuta <strong>Otsi tasuta mänge</strong>. Valikuga <strong>Otsi ise, kui ma selle lehe avan</strong> algab otsing lehe avamisel iseenesest, kui loendit veel pole, kui see on üle tunni vana või kui mõni pakkumine on vahepeal alanud või lõppenud; ilma linnukeseta läheb programm võrku ainult siis, kui vajutad.",
+     "Igal real on mäng, kus seda lunastatakse, tüüp (mäng, lisasisu, prooviversioon, muu), kui palju see maksis, mis ajani pakkumine kehtib ja leht. Kõigepealt tulevad varsti lõppevad pakkumised; lõpus on hallina need, mis pole veel alanud. Lõppenud pakkumisi ei näidata ja kahe allika teatatud pakkumine kuvatakse üks kord. <strong>Näita</strong> valib „Täismängud”, „Mängu lisasisu”, „Prooviversioonid ja beetad” ja „Kõik” vahel; <strong>Nimi või pood</strong> filtreerib.",
+     "Nupud:",
+     [
+      "<strong>Mine lunastama</strong> avab valitud pakkumise lehe brauseris, kui pakkumine on juba alanud: seal logid oma kontoga sisse ja lunastad selle;",
+      "<strong>Kopeeri aadress</strong> kopeerib selle lehe aadressi;",
+      "<strong>Kuidas lunastada</strong> selgitab samme; kui GamerPower annab juhised, lisab see need inglise keeles;",
+      "<strong>Amazon Prime'i mängud</strong> avab Amazoni lehe: need mängud nõuavad tellimust ja neid näeb ainult Amazoni saidil."
+     ],
+     "Mida iga sait saab: sinu IP-aadressi ja nime „Organizer” koos programmi versiooniga. Epic Games ja Steam saavad ka arvutis määratud riigi, sest kampaaniad on riigiti erinevad. Keegi ei saa sinu kontot ega sinu mängude loendit. Kui avad lehe, suhtleb saidiga sinu brauser. Pakkumise puhul, millest teatab ainult GamerPower, asub leht GamerPoweri saidil.",
+     "Kui mõni sait ei vasta, ütleb rida, milline, ja selle pakkumised puuduvad. Kui leht küsib kaarti, teise konto parooli või tundmatu programmi allalaadimist, jäta see sinnapaika."
+    ]
+   ],
+   [
+    "Jõudlus mängudes",
+    [
+     "Näitab neid väheseid asju, mis võivad mängu aeglustada, ja võimaluse korral muudab neid. Keegi ei saa lubada, kui palju sa võidad. Arvuti kaitseid välja ei lülitata ja mängude faile ei puudutata. <strong>Loe uuesti</strong> värskendab seda, mida näed.",
+     "Windowsis näed iga ekraani kohta eraldusvõimet, värskendussagedust (Hz) ja seda, kas see saab olla kõrgem. Vali menüüst teine sagedus: see on 15-sekundiline proov. Nupuga <strong>Jäta see sagedus</strong> jääb see kehtima. Nupuga <strong>Tagasi endisele</strong> läheb ekraan kohe tagasi endiseks; kui sa ei vasta või sulged programmi, läheb see tagasi iseenesest.",
+     "Allpool on neli Windowsi seadet:",
+     [
+      "<strong>Windowsi mängurežiim</strong>: Windows eelistab mängu ja lükkab uuendused edasi. Parem jätta sisse;",
+      "<strong>Mänguriba salvestamine</strong>: kui sa ei salvesta mänguribaga kunagi videot, võid selle välja lülitada. Kui see on väljas, ei tööta enam selle klipid ja kuvatõmmised;",
+      "<strong>Akendega mängude optimeerimised</strong>: DirectX 10 ja 11 mängudele aknas või ääristeta režiimis. See on olemas ainult Windows 11-s ja kehtib mängu järgmisest käivitamisest;",
+      "<strong>Toiteplaan</strong>: valikuga „Energiasäästja” töötab protsessor aeglaselt ka mängudes ja ilmub <strong>Vali «Tasakaalustatud»</strong>. Kontrollitakse ainult plaani: toiterežiim ja lüliti „Energiasäästja”, mis asuvad Windowsi sätetes, võivad siiski aeglustada."
+     ],
+     "Esimest kolme muudetakse nuppudega <strong>Lülita sisse</strong> ja <strong>Lülita välja</strong>. Enne kui programm mõnda neist neljast muudab, märgib see oma andmete hulgas olevasse faili <span class=\"file\">giochi_impostazioni.json</span>, milline see oli. Kuni väärtus on programmi määratud, on näha <strong>Taasta endine</strong>, mis viib selle tagasi endiseks. Kui oled seda vahepeal Windowsist muutnud, programm seda ei puuduta.",
+     "Ülejäänut ainult loetakse, koos selgitusega:",
+     [
+      "<strong>Mälu</strong>: mis kiirusel see töötab ja kas moodulid deklareerivad suuremat. Seda saab muuta ainult BIOS-ist;",
+      "<strong>Videodraiver</strong>: kuupäev, koos märkusega, kui see on üle üheksa kuu vana;",
+      "<strong>Riistvaraliselt kiirendatud GPU ajastamine</strong>: sees, väljas või pole saadaval;",
+      "<strong>Arvuti kaitsed</strong>: Secure Boot, TPM 2.0 ja mälu terviklus. Mõni võrgumäng ei käivitu, kui üks neist on välja lülitatud."
+     ],
+     "Miski selles jaotises ei küsi administraatori õigusi. Värskendussageduse muutmist ja Windowsi lüliteid on testitud libaekraani ja libaregistriga, päris Windowsis veel mitte.",
+     "Macis ja Linuxis pole midagi muuta. Mac näitab üht rida oma mängurežiimi kohta, mis Apple'i protsessorite ja macOS 14 või uuemaga lülitub ise sisse, kui mäng läheb täisekraanile. Linux ütleb, kas GameMode on paigaldatud, koos nupuga <strong>Kopeeri rida</strong>, mis kopeerib rea <code>gamemoderun %command%</code> Steamis mängu käivitussuvanditesse panemiseks, ja kuidas on reguleeritud protsessori kiirus. GameMode laadib mängu väikese teegi: kui võrgumängul on anti-cheat, loe enne selle reegleid."
+    ]
+   ],
+   [
+    "DLSS ja FSR",
+    [
+     "DLSS, FSR ja XeSS panevad mängu joonistama väiksemat pilti ja suurendavad seda: tavaliselt rohkem kaadreid ja veidi vähem terav pilt. Päris DLSS on suletud ja töötab ainult NVIDIA RTX kaartidel: siit seda lisada ei saa. OptiScaler on teiste autorite vaba tarkvara (GPL-3.0): mängudes, millel on DLSS, FSR 2 või XeSS, paneb see need kasutama AMD FSR-i, mis töötab igal kaardil.",
+     "<strong>Otsi mänge</strong> vaatab paigaldatud mänge. Loend ütleb, mida iga mäng <strong>toetab juba</strong>, nagu selle failidest näha („pole näha” ei tähenda, et seda pole), kas <strong>OptiScaler</strong> saab paigaldada või on see juba olemas, ja milline <strong>anti-cheat</strong> on tuvastatud.",
+     "<strong>Paigalda OptiScaler</strong> küsib kinnitust. Esimesel korral laadib see failid alla GitHubist, mis saab sinu IP-aadressi, ja kontrollib nende kontrollsummat: kui see ei klapi, ei paigaldata midagi. OptiScaleri arhiivist võtab see ainult vabad failid. Mängu programmi kõrvale lisab see ainult uusi faile:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (see on OptiScaler) ja <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> ja <span class=\"file\">fakenvapi.ini</span>, kui NVIDIA draiver puudub;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, AMD FSR, kui mängul seal oma ei ole;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, loend sellest, mis paigaldati;",
+      "Unity mängudes (2019 või uuem), millel pole midagi, ka UnityUpscalerBridge kausta <span class=\"file\">plugins</span>: see on noor projekt ja paljudes mängudes parandab see pilti, kuid mitte kiirust."
+     ],
+     "Seejärel lülita mängu graafikaseadetest sisse DLSS, FSR või XeSS. Klahv Insert avab OptiScaleri menüü: kui see ei avane, pole mäng seda laadinud. Linuxis on vaja ka rida Steami käivitussuvandites: <strong>Kopeeri rida Steami jaoks</strong> kopeerib selle.",
+     "Programm ei paigalda seda, kui:",
+     [
+      "see tuvastab anti-cheat'i: riskiksid mängukeeluga;",
+      "see ei leia mängu programmi või kui leitud programm asub kausta <span class=\"file\">Engine</span> kõrval ja on tavaliselt ainult käiviti: näitad õige ise nupuga <strong>Vali programm...</strong>;",
+      "mäng ei ole 64-bitine;",
+      "seal on juba mõne teise programmi <span class=\"file\">dxgi.dll</span> või muu fail, mille nimi on üks neist, või kellegi teise paigaldatud OptiScaler;",
+      "kasutad Maci: see töötab ainult Windowsis või Linuxis Protoniga."
+     ],
+     "<strong>Eemalda OptiScaler</strong> eemaldab ainult Master Organizeri paigaldatud failid, ka selle menüüst muudetud seaded. Sulge enne mäng. Muu vahepeal muudetud fail jääb alles ja programm ütleb, milline.",
+     "See on ainult üksi mängimiseks: võrgumäng võib su välja visata või sulle mängukeelu anda ka siis, kui ühtegi anti-cheat'i pole tuvastatud. Anti-cheat'id tuvastatakse mängu kausta failide järgi, mängude loendite järgi ja pärast nupu „Kontrolli võrgust” kasutamist jaotises „Paigaldatud mängud” selle järgi, mida deklareerib Steami poeleht. Kui see ühtegi ei leia, võib mõni siiski olemas olla: programm ei ütle kunagi, et mängul seda pole. Kui mõni ilmub hiljem sinna, kuhu sa selle paigaldasid, muutub rea olekuks „tuleb eemaldada”.",
+     "Testitud Windows 11-s Radeon RX 6600 ja testprogrammiga, mis küsib DLSS-i nii, nagu mäng seda teeb, DirectX 12 ja 11 puhul. Kommertsmängu sees testimata. Uuemate AMD draiveritega annab DirectX 12 puhul draiver ise 3.1 asemel oma FSR 4: see on draiveri, mitte Master Organizeri osa."
+    ]
+   ],
+   [
+    "Hakkimine mängudes",
+    [
+     "Kui mäng hetkeks hangub, salvestab see jaotis mängimise ajal ja ütleb siis kõige tõenäolisema põhjuse, kui selle leiab: draiver, ketas, mõni teine programm, videokaart. Töö teeb ära Stuttometer, teise autori tasuta ja avatud programm (GPL-3.0), mis kuulab Windowsi sündmusi mängu puudutamata. See töötab ainult 64-bitises Windowsis (Intel/AMD), mitte Macis ega Linuxis.",
+     "Stuttometer ei ole kaasas. <strong>Paigalda</strong> küsib kinnitust, laadib selle alla GitHubist, mis saab sinu IP-aadressi, kontrollib selle SHA-256 kontrollsummat ja paneb selle programmi andmetesse, kausta <span class=\"file\">Stuttometer</span>. Sellel pole digiallkirja: seepärast kontrollib Master Organizer kontrollsummat uuesti enne iga käivitamist ega käivita seda, kui see on muutunud või kui selle kaustas on midagi muud. Üks piirang jääb: sellesse kausta saab kirjutada iga sinu programm ja pärast kontrolli sinna pandud teegi võib Windows laadida. <strong>Eemalda</strong> eemaldab selle.",
+     "Salvestamiseks on vaja administraatori õigusi: Windowsi sündmusi saab lugeda ainult nii. Kui need puuduvad, ilmub <strong>Käivita administraatorina</strong>: programm sulgub ja käivitub uuesti nende õigustega ning Windows küsib kinnitust. Sellest alates avaneb see alati nii, kuni vajutad jaotises <strong>Algus</strong> nuppu <strong>Tagasi ilma admini õigusteta</strong>. Stuttometer töötab administraatorina ainult salvestamise ajal.",
+     "Kirjuta väljale <strong>Mäng</strong> mängu programmi nimi või vali see loendist <strong>Avatud programmid</strong>. Tühi tähendab kõiki; kui mäng pole veel avatud, ootab see seda. Vajuta <strong>Salvesta mängimise ajal</strong>, mängi, tule siis tagasi ja vajuta <strong>Peata salvestamine</strong>. Kui sa pole seda veel teinud, nõustud enne hoiatusega võrgumängude kohta. Salvestamine jätkub ka siis, kui aken on peidetud, ja peatub, kui programmi sulged. Pärast 2000 hakkimist peatub see ise ja teatab sellest.",
+     "Loendis on iga hakkimise kohta üks rida:",
+     [
+      "<strong>kellaaeg</strong> ja <strong>mäng</strong>;",
+      "<strong>mis</strong>: seisma jäänud pilt, ebaühtlased kaadrid, töölaua viivitus või heli katkemine. Laadimisekraanid märgitakse eraldi ja neid hakkimiste hulka ei loeta;",
+      "<strong>kestus</strong>, <strong>kõige tõenäolisem põhjus</strong> ja <strong>kindlus</strong>;",
+      "<strong>süüdlane</strong>: asjaga seotud draiver või programm, kui see on teada."
+     ],
+     "Loendi kohal on kolm kõige sagedasemat põhjust koos sellega, mitu korda need esinesid, ja soovitusega. Rea valimisel näed Stuttometeri kirjutatud üksikasju inglise keeles. Üksainus hakkimine ütleb vähe: vaata põhjust, mis kordub kõige sagedamini. Kui Windows ei anna kõiki sündmusi, hoiatab jaotis, et mõnda põhjust ei kuvata.",
+     "Alles hoitakse ainult viimast salvestist: see on failis <span class=\"file\">scatti.jsonl</span> programmi andmete hulgas ja jaotis loeb selle uuesti, kui jaotise avad.",
+     "Hakkimise mõõtmine ei muuda mängu faile, kuid keegi ei saa tagada, kuidas anti-cheat reageerib: võrgumängude puhul loe enne mängu reegleid. Päris salvestamist pole Master Organizeri arendajad veel proovinud."
+    ]
+   ],
+   [
     "Programmid",
     [
      "Paigaldab ühe korraga programmid, mida kasutad, näiteks äsja seadistatud arvutisse. Loendi kirjutad ühe korra: <strong>Ava loend</strong> avab loendifaili (ja loob selle, kui see puudub), <strong>Alusta otsingut</strong> loeb selle uuesti. Alguses on selles paarkümmend levinud programmi, ükski pole märgitud; <strong>Lisa selle arvuti programmid</strong> lisab arvutisse paigaldatud.",
@@ -1184,7 +1306,7 @@
     "Klõpsud ja makrod",
     [
      "Automaatsed klõpsud intervalliga ning hiire ja klaviatuuri makrod, mida salvestada ja korrata. F8 (Mac: Esc) peatab kõik igast aknast.",
-     "F6 käivitab automaatsed klõpsud ja F7 valitud makro, ka teisest aknast, kui programm on avatud. Makrosid saab faili eksportida ja teises arvutis importida: impordi ainult neid, mida usaldad.",
+     "F6 käivitab automaatsed klõpsud ja F7 valitud makro, ka teisest aknast, kui programm on avatud. Makrosid saab faili eksportida ja teises arvutis importida: impordi ainult neid, mida usaldad. Esimesel korral palub programm sul läbi lugeda hoiatuse võrgumängude kohta ja sellega nõustuda: seni ei käivita F6 ja F7 midagi.",
      "Windows ei luba klõpsata ega kirjutada administraatorina avatud akendes, kui Master Organizer seda ise pole.",
      "Linux: Wayland ei luba seda programmidele: vaja on X11 (Xorg) seanssi."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (või XDG_DATA_HOME määratud kaust)."
      ],
      "Privaatsus: kontot ega telemeetriat pole. Programm läheb võrku ainult siis, kui sa seda palud: winget, apt, dnf, zypper, pacman või Homebrew paigaldamiseks, FFmpegi ja ab-av1 allalaadimised GitHubist ning Meedia teenused (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), mis saavad otsitud pealkirja ja sinu IP-aadressi. Iseseisvalt, igal käivitamisel, loeb see Master Organizeri veebisaidilt viimase versiooni numbri: veebisait saab sinu IP-aadressi ja kasutatava versiooni. Selle saab Seadetes välja lülitada.",
-     "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (Ookla, speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi.",
+     "Alati ja ainult sinu soovil liiguvad võrku ka kiirustest (Ookla, speed.cloudflare.com), Otsitavate PDF-ide keelefailid (GitHub) ning Muusikaraamatukogu aasta ja kaanepildi otsing (MusicBrainz ja Cover Art Archive): nad saavad sinu IP-aadressi. Sama kehtib rühma Videomängud kohta: tasuta mängud (Epic, Steam, IndieGala, GamerPower), „Kontrolli võrgust” (Steam ja GitHub) ning OptiScaleri ja Stuttometeri allalaadimised (GitHub). Täielik loend koos sellega, kes mida saab, on privaatsuslehel.",
      "Kui ilmub uus versioon, ilmub alumisele ribale nupp „Versioon … saadaval”. Kui see paigaldus oskab ennast ise uuendada (Windowsi paigaldaja või üksik fail, AppImage, Linuxi üksik fail, pakett .deb, Arch või .rpm, Maci rakendus), küsib programm „Kas laadida see alla ja paigaldada nüüd?”: vastusega „Jah” laadib see faili sellelt saidilt alla, kontrollib SHA-256 kontrollsummat ja digiallkirja (Ed25519, programmi kirjutatud avaliku võtmega) ning kui miski ei klapi, kustutab faili ega ava seda. Seejärel paigaldab: Windowsi paigaldaja sulgub ja avaneb ise uuesti, üksik fail ja AppImage asendatakse, Linuxi paketid küsivad süsteemilt parooli (pkexec), Maci rakendus asendatakse kaustas Applications. Dockeri sees uuendust pole: laaditakse alla uus tõmmis. Kus see pole ette nähtud, näitab see SHA-256 kontrollsummat ja avab allalaadimislehe.",
      "Master Organizer on vaba tarkvara (GPL-3.0-or-later), mida pakutakse sellisena, nagu see on, ja ilma garantiita. Hoia olulistest failidest varukoopiat, kontrolli eelvaadet ja kasuta seda ainult failidel, mida sul on õigus hallata."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): avab jaotises Arhiivid 7z- ja rar-faile. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) või pacman (p7zip);",
       "WinRAR / UnRAR (omanduslik): avab rar-faile, kui 7-Zip puudub. Windowsis winget, Macis Homebrew; Linuxis mitte;",
       "Ghostscript (AGPL-3.0): tihendab PDF-e. winget, Homebrew, apt, dnf, zypper või pacman;",
+      "OptiScaler (GPL-3.0): jaotises DLSS ja FSR paneb see mängud, millel on DLSS, FSR 2 või XeSS, kasutama AMD FSR-i. <strong>Paigalda OptiScaler</strong> laadib selle GitHubist alla, kontrollib selle SHA-256 kontrollsummat ja paneb mängu kõrvale ainult selle vabad failid, sealhulgas fakenvapi (MIT) kaartide jaoks, mis ei ole NVIDIA omad: sama arhiivi suletud teegid jäetakse välja. <strong>Eemalda OptiScaler</strong> võtab ära selle, mis sinna pandi. Windowsis ja Linuxis Protoniga, mitte Macis;",
+      "AMD FidelityFX SDK (MIT): FSR 3.1 teek, mida OptiScaler kasutab, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. See laaditakse alla GitHubist, projektist GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, koos OptiScaleriga, ja selle kontrollsummat kontrollitakse. Uuemate AMD draiveritega võib DirectX 12 mängudes draiver ise anda 3.1 asemel oma FSR 4: see on draiveri, mitte Master Organizeri osa;",
+      "UnityUpscalerBridge (GPL-3.0): toob FSR-i Unityga tehtud mängudesse (2019 või uuem), millel pole ei DLSS-i, FSR-i ega XeSS-i. See laaditakse GitHubist alla SHA-256 kontrolliga esimesel korral, kui paigaldad OptiScaleri mõnda neist mängudest. See on noor projekt: paljudes mängudes parandab see pilti, tegemata neid kiiremaks;",
+      "Stuttometer (GPL-3.0): salvestab jaotises Hakkimine mängudes, miks mäng hakib. Ainult Windowsis (64-bitine Intel/AMD): <strong>Paigalda</strong> laadib selle GitHubist alla, kontrollib selle SHA-256 kontrollsummat ja paneb selle programmi andmetesse; kontrollsummat kontrollitakse uuesti enne iga salvestamist. Sellel pole digiallkirja ja see töötab administraatorina ainult salvestamise ajal. <strong>Eemalda</strong> eemaldab selle;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): kasutatakse ketaste ja audio-CD-de jaoks."
      ],
      "Otsitavad PDF-id kasutab Tesseracti (Apache 2.0 litsents); Ketaste seisukord Linuxis ja macOS-is kasutab smartmontoolsi (GPL). Need paigaldatakse oma jaotistest, ainult kui seda palud.",

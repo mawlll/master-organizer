@@ -109,7 +109,7 @@ fn nota_anticheat(g: &Gioco) -> Option<String> {
     if !g.anticheat.is_empty() {
         let quali = g.anticheat.join(", ");
         let regola = t("Con questo gioco non usare macro, mod o file cambiati: rischi il ban.");
-        return Some(if ambiente::windows() && g.anticheat.iter().any(|a| anticheat::con_driver(a)) {
+        return Some(if ambiente::windows() && (g.driver || g.anticheat.iter().any(|a| anticheat::con_driver(a))) {
             format!("{} {regola}", tf("{0}: controlla i programmi aperti con un driver di sistema, che a volte resta anche dopo aver tolto il gioco.", &[&quali]))
         } else {
             format!("{} {regola}", tf("{0}: controlla se qualcuno bara.", &[&quali]))
@@ -212,7 +212,7 @@ impl Giochi {
     pub fn controlla_online(&mut self, f: &mut Finestra) {
         let Some(letti) = &self.letti else { return };
         let giochi = letti.giochi.clone();
-        let domanda = t("Chiedo a Steam quali dei tuoi giochi si giocano online e contro chi, e prendo da GitHub l'elenco di oggi degli anti-cheat (AreWeAntiCheatYet). Steam e GitHub ricevono il tuo indirizzo IP; Steam anche i nomi dei giochi, quelli aggiunti a mano come li hai scritti, ma non il tuo account. Continuare?");
+        let domanda = t("Chiedo a Steam quali dei tuoi giochi si giocano online, contro chi e quale anti-cheat dichiara la loro scheda, e prendo da GitHub l'elenco di oggi degli anti-cheat (AreWeAntiCheatYet). Steam e GitHub ricevono il tuo indirizzo IP e la versione del programma; Steam anche i numeri dei suoi giochi e i nomi degli altri, quelli aggiunti a mano come li hai scritti, ma non il tuo account. Continuare?");
         f.chiedi::<Giochi>(&t(TITOLO), domanda, move |_, f| {
             f.in_fondo::<Giochi, online::Fatto>(
                 &t("Controlla online"),

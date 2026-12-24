@@ -695,6 +695,46 @@ mod prove {
         assert!(impronta(&grande, &|letti| letti < 20 << 20).unwrap().is_none());
     }
 
+    /// Su una COPIA di un gioco vero (`ORGANIZER_PROVA_GIOCO` = la cartella della copia, mai l'originale): ogni
+    /// file ha la stessa impronta prima, dopo la compressione e dopo averla tolta.
+    #[test]
+    #[ignore = "comprime la cartella detta da ORGANIZER_PROVA_GIOCO"]
+    #[allow(clippy::print_stdout)]
+    fn su_una_copia_vera() {
+        let cartella = PathBuf::from(crate::ambiente::variabile_piena("ORGANIZER_PROVA_GIOCO").unwrap());
+        let impronte = || -> Vec<(PathBuf, Vec<u8>)> {
+            let mut out: Vec<_> = crate::sicuro::cammina(&cartella, false, None)
+                .flat_map(|p| p.file.iter().map(|n| p.cartella.join(n)).collect::<Vec<_>>())
+                .map(|f| (f.clone(), impronta(&f, &|_| true).unwrap().unwrap()))
+                .collect();
+            out.sort();
+            out
+        };
+        let occupa = |file: &[(PathBuf, Vec<u8>)]| file.iter().map(|(f, _)| sistema::su_disco(f).unwrap()).sum::<u64>();
+        let ferma = Ferma::nuovo();
+        let prima = impronte();
+        let peso = occupa(&prima);
+        let e = esamina(&cartella, &ferma).unwrap();
+        println!("file {} | da comprimere {} ({} byte) | risparmio pensato {} | gia' {}", prima.len(), e.file.len(), e.byte, e.risparmio, e.gia);
+        assert_eq!(e.gia, 0, "la copia deve essere com'e' l'originale, senza compressione");
+        let fatto = comprimi(&e, &ferma, &|_, _| {}).unwrap();
+        println!("compressi {} | prima {} dopo {} | non riusciti {} | non visti {}", fatto.file, fatto.prima, fatto.dopo, fatto.non_riusciti.len(), fatto.non_visti.len());
+        let dopo = impronte();
+        assert_eq!(prima, dopo, "compressi: gli stessi file con le stesse impronte");
+        println!("sul disco: prima {peso}, compressi {}", occupa(&dopo));
+        // una seconda volta non c'e' piu' niente da fare
+        // una seconda volta restano solo quelli che compressi non occupano meno: Windows li lascia com'erano
+        let ancora = esamina(&cartella, &ferma).unwrap();
+        println!("seconda volta: da comprimere {} | gia' {} | non vale la pena {}", ancora.file.len(), ancora.gia, !ancora.vale_la_pena());
+        assert_eq!(ancora.gia, fatto.file);
+        assert!(ancora.file.iter().all(|(f, byte)| sistema::su_disco(f).unwrap() >= *byte) && !ancora.vale_la_pena());
+        let tolto = decomprimi(&cartella, &ferma, &|_, _| {}).unwrap();
+        let alla_fine = impronte();
+        assert_eq!(prima, alla_fine, "tolta la compressione: gli stessi file con le stesse impronte");
+        println!("tolta da {} file | sul disco alla fine {}", tolto.file, occupa(&alla_fine));
+        assert_eq!((fatto.file, occupa(&alla_fine)), (tolto.file, peso));
+    }
+
     #[test]
     fn un_file_tenuto_aperto_non_si_tocca() {
         let p = Prova::nuova();

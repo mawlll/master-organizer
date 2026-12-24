@@ -33,6 +33,8 @@ The archive also holds closed libraries (Intel XeSS and XeLL, Microsoft's Direct
 source is not public, and a build of dlssg-to-fsr3 marked “all rights reserved”. “DLSS and FSR” extracts only
 `OptiScaler.dll`, `OptiScaler.ini`, `fakenvapi.dll` and `fakenvapi.ini`; the rest is never written to disk.
 NVIDIA's DLSS is closed too: the program never downloads or copies it.
+With a recent AMD driver, in DirectX 12 games the driver itself may answer with its own FSR 4 instead of FSR 3.1: that
+file is part of the driver already on the computer, not of this program.
 
 ## Data read online: free games
 
@@ -45,11 +47,21 @@ The list used by “Installed games” to recognise an anti-cheat (`organizer-co
 
 - AreWeAntiCheatYet (MIT, Copyright (c) 2021 Starz0r, Curve): https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet
 
-“Check online” downloads today's list from the same project, and asks Steam (store search and store categories) which
-of the installed games are played online. Only when the user asks for it.
+“Check online” downloads today's list from the same project, and asks Steam (store search and store pages) which of
+the installed games are played online and which anti-cheat they declare. Only when the user asks for it.
 - SteamDatabase FileDetectionRuleSets (MIT, Copyright (c) 2021 SteamDB): https://github.com/SteamDatabase/FileDetectionRuleSets
+- GamingOnLinux, “Steam Deck & Linux Anti-Cheat Compatibility Database” (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/): https://www.gamingonlinux.com/anticheat/ — only the games the
+  other lists do not have, in `organizer-core/src/giochi/anticheat_gol.tsv`; the anti-cheat names are written the
+  way the other lists write them. Changes: Steam numbers added, one name corrected and two rows left out after
+  checking them one by one on 24 December 2026.
 
-Both are distributed under the MIT License:
+`organizer-core/src/giochi/anticheat_altri.tsv` (the names other stores give to the same games, and a few missing
+games) was written for Master Organizer from the stores' own pages. Thirty of its Steam numbers come from
+will-it-launch (MIT, Copyright (c) 2026 Will It Launch? contributors): https://github.com/retroul/will-it-launch — each one compared with
+the name on its Steam page.
+
+AreWeAntiCheatYet and SteamDatabase FileDetectionRuleSets are distributed under the MIT License:
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 > documentation files (the "Software"), to deal in the Software without restriction, including without limitation the

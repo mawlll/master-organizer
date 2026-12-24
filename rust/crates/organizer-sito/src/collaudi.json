@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23",
+ "aggiornato": "2026-12-24",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -22,23 +22,8 @@
     "voci": [
      {
       "s": "d",
-      "it": "Recupera file: file vecchi e molto frammentati su un disco a piatti vero",
-      "en": "Recover files: old and heavily fragmented files on a real hard disk"
-     },
-     {
-      "s": "d",
       "it": "Recupero dalla storia del disco (registri di NTFS, copie shadow) e da dischi Linux ext4",
       "en": "Recovery from the disk history (NTFS logs, shadow copies) and from Linux ext4 disks"
-     },
-     {
-      "s": "d",
-      "it": "Driver e controller su Linux: scritto, da provare su un computer vero",
-      "en": "Drivers and controllers on Linux: written, to be tried on a real computer"
-     },
-     {
-      "s": "d",
-      "it": "Recupera file: confronto di velocità e risultati con Recuva su un disco vero",
-      "en": "Recover files: speed and results compared with Recuva on a real disk"
      }
     ]
    }
@@ -53,8 +38,8 @@
    "voci": [
     {
      "s": "f",
-     "it": "Circa 1.200 collaudi automatici, verdi due volte di fila su ogni modifica",
-     "en": "About 1,200 automatic tests, green twice in a row on every change"
+     "it": "Circa 1.600 collaudi automatici, verdi due volte di fila su ogni modifica",
+     "en": "About 1,600 automatic tests, green twice in a row on every change"
     },
     {
      "s": "f",
@@ -484,6 +469,114 @@
      "s": "p",
      "it": "Attività pianificate con «sempre come amministratore» attivo: corretto dopo un guasto visto su un PC vero; installata la 0.27.1 su quel PC, la vecchia scelta è passata alla nuova e la stessa attività, lanciata dal pianificatore di Windows, è finita bene; resta da vederla partire da sola alla sua ora",
      "en": "Scheduled tasks with “always as administrator” turned on: fixed after a failure seen on a real PC; with 0.27.1 installed on that PC the old choice moved to the new one and the same task, started from the Windows scheduler, finished well; it is still to be seen starting by itself at its time"
+    },
+    {
+     "s": "d",
+     "it": "Recupera file: file vecchi e molto frammentati su un disco a piatti vero",
+     "en": "Recover files: old and heavily fragmented files on a real hard disk"
+    },
+    {
+     "s": "d",
+     "it": "Driver e controller su Linux: scritto, da provare su un computer vero",
+     "en": "Drivers and controllers on Linux: written, to be tried on a real computer"
+    },
+    {
+     "s": "d",
+     "it": "Recupera file: confronto di velocità e risultati con Recuva su un disco vero",
+     "en": "Recover files: speed and results compared with Recuva on a real disk"
+    }
+   ]
+  },
+  {
+   "titolo": {
+    "it": "Videogiochi",
+    "en": "Video games"
+   },
+   "voci": [
+    {
+     "s": "f",
+     "it": "Giochi installati: elenco letto su un PC vero con 40 giochi di tre negozi; per ognuno il programma giusto e l'anti-cheat riconosciuto",
+     "en": "Installed games: list read on a real PC with 40 games from three stores; for each one the right program and the anti-cheat recognised"
+    },
+    {
+     "s": "f",
+     "it": "Anti-cheat: 155 nomi di giochi, come li scrivono gli altri negozi (alcuni ricavati dal titolo), controllati sulle pagine dei negozi e di Steam",
+     "en": "Anti-cheat: 155 game names, as the other stores write them (some taken from the title), checked on the store pages and on Steam"
+    },
+    {
+     "s": "f",
+     "it": "Anti-cheat: 30 numeri di Steam presi da un elenco pubblico, confrontati uno per uno col nome nella scheda di Steam",
+     "en": "Anti-cheat: 30 Steam numbers taken from a public list, each compared with the name on its Steam page"
+    },
+    {
+     "s": "f",
+     "it": "Anti-cheat: i 17 giochi presi dalla tabella di GamingOnLinux ricontrollati uno per uno, con la dichiarazione della scheda di Steam o con quello che ne scrivono gli editori",
+     "en": "Anti-cheat: the 17 games taken from the GamingOnLinux table rechecked one by one, with the declaration on the Steam page or with what the publishers write"
+    },
+    {
+     "s": "f",
+     "it": "Controlla online: risposta vera di Steam per cinque giochi, compreso l'anti-cheat che la scheda di un gioco dichiara, col nome o senza",
+     "en": "Check online: real answer from Steam for five games, including the anti-cheat a game's store page declares, with or without its name"
+    },
+    {
+     "s": "f",
+     "it": "Compressione su una copia di un gioco vero (186 file, 731 MB): scende a 644 MB e ogni file resta identico, da compresso e dopo aver tolto la compressione",
+     "en": "Compression on a copy of a real game (186 files, 731 MB): it goes down to 644 MB and every file stays identical, compressed and after the compression is removed"
+    },
+    {
+     "s": "f",
+     "it": "Giochi gratis: elenco vero letto da Epic, Steam, IndieGala e GamerPower",
+     "en": "Free games: real list read from Epic, Steam, IndieGala and GamerPower"
+    },
+    {
+     "s": "f",
+     "it": "Prestazioni nei giochi: lettura vera di memoria, scheda video, schermo e frequenze possibili su un PC Windows",
+     "en": "Game performance: real reading of memory, graphics card, screen and available refresh rates on a Windows PC"
+    },
+    {
+     "s": "f",
+     "it": "DLSS e FSR: file veri scaricati da GitHub, impronte uguali a quelle scritte nel programma; messi e tolti in due cartelle di gioco di prova, che tornano identiche",
+     "en": "DLSS and FSR: real files downloaded from GitHub, fingerprints equal to those written in the program; put into and removed from two test game folders, which come back identical"
+    },
+    {
+     "s": "f",
+     "it": "DLSS e FSR: su una Radeon RX 6600 un programma di prova che chiede DLSS come un gioco riceve l'immagine ingrandita, in DirectX 12 e 11; aggiunta per Unity caricata",
+     "en": "DLSS and FSR: on a Radeon RX 6600 a test program that asks for DLSS like a game gets the upscaled image, in DirectX 12 and 11; Unity add-on loaded"
+    },
+    {
+     "s": "d",
+     "it": "DLSS e FSR dentro un gioco in commercio",
+     "en": "DLSS and FSR inside a commercial game"
+    },
+    {
+     "s": "f",
+     "it": "Scatti nei giochi: impronta del file di Stuttometer su GitHub uguale a quella scritta nel programma",
+     "en": "Stuttering in games: fingerprint of the Stuttometer file on GitHub equal to the one written in the program"
+    },
+    {
+     "s": "d",
+     "it": "Scatti nei giochi: una registrazione vera mentre si gioca",
+     "en": "Stuttering in games: a real recording while playing"
+    },
+    {
+     "s": "d",
+     "it": "Prestazioni nei giochi: il cambio di frequenza dello schermo e gli interruttori di Windows su un PC vero (finora su uno schermo e un registro di prova)",
+     "en": "Game performance: changing the screen refresh rate and the Windows switches on a real PC (so far on a test screen and a test registry)"
+    },
+    {
+     "s": "d",
+     "it": "Giochi installati: avvio, verifica e disinstallazione dal negozio con un gioco vero",
+     "en": "Installed games: launch, verify and uninstall through the store with a real game"
+    },
+    {
+     "s": "d",
+     "it": "Conteggio delle ore con un gioco vero",
+     "en": "Counting of hours played with a real game"
+    },
+    {
+     "s": "d",
+     "it": "Videogiochi su Linux e macOS con giochi veri",
+     "en": "Video games on Linux and macOS with real games"
     }
    ]
   },

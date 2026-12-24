@@ -96,6 +96,10 @@
     "Je e-mail gekopieerd naar mappen, met de bijlagen (IMAP, Gmail, Outlook), en afspeellijsten, favorieten en bekeken titels van Spotify, YouTube, Trakt en andere diensten, in bestanden die van jou blijven."
    ],
    [
+    "Videogames",
+    "De games van Steam, Epic, GOG en andere winkels in één lijst, met de ruimte die ze innemen en de anti-cheat, als die wordt herkend. De gratis games die je nu kunt claimen en FSR in plaats van DLSS met OptiScaler. Op Windows ook de instellingen die ertoe doen voor de prestaties en wat een game laat haperen."
+   ],
+   [
     "Tags",
     "Tags en hoezen van mp3, m4a, flac, ogg en opus, metadata van pdf en EPUB, in bulk: dezelfde waarden, uit de bestandsnaam of met nummering. Ongedaan maken via de Geschiedenis."
    ],
@@ -361,6 +365,19 @@
   "a_avv": "De SHA-256-vingerafdruk van het certificaat waarmee de APK is ondertekend is <code class=\"impronta\">{c}</code>. Met de Android-hulpmiddelen: <code>apksigner verify --print-certs {f}</code>. Updates van de app hebben altijd hetzelfde certificaat: Android weigert er een APK overheen te installeren die door iemand anders is ondertekend."
  },
  "novita": {
+  "0.28.0": [
+   "Nieuwe groep Videogames. Geïnstalleerde games: de games van Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar en Heroic in één lijst, met ruimte, laatst gespeeld, uren en anti-cheat. De anti-cheat wordt herkend aan de bestanden van de game, aan de hand van lijsten met games en, na “Online controleren”, aan wat Steam opgeeft: wordt er geen gevonden, dan kan er toch een zijn. Op Linux worden Steam en Heroic gelezen, op de Mac ook Epic.",
+   "Geïnstalleerde games: starten, de-installeren en, bij Steam-games, het verifiëren van de bestanden lopen via de winkel. Games zonder winkel voeg je zelf toe; de uren die de winkel niet vermeldt, kun je invullen of laten tellen. “Online controleren” vraagt, na jouw Ja, aan Steam welke games online worden gespeeld en welke anti-cheat ze opgeven. Op Windows kan de map van een game worden gecomprimeerd.",
+   "Gratis games: de games die je nu zonder te betalen kunt claimen op Epic, Steam, GOG, IndieGala, itch.io en andere, met wat ze kostten en tot wanneer het kan, als de site dat vermeldt, en de pagina waar je ze met je account ophaalt. Het programma claimt niets: het opent de pagina.",
+   "Prestaties in games (Windows): de vernieuwingsfrequentie van het scherm, 15 seconden op proef, en de instellingen die ertoe doen (Gamemodus, opname van de Game Bar, energiebeheerschema en, op Windows 11, games in vensters), om te wijzigen en terug te zetten zoals ze waren. Geheugen, videostuurprogramma en beveiligingen worden alleen gelezen. Op Linux en Mac geeft de sectie alleen een paar aanwijzingen.",
+   "DLSS en FSR: toont welke games DLSS, FSR of XeSS al kunnen gebruiken en zet, als je erom vraagt, OptiScaler naast een game om die FSR van AMD te laten gebruiken. Er komen alleen nieuwe bestanden van vrije software bij, en “OptiScaler verwijderen” haalt ze weer weg. Nooit waar het programma een anti-cheat herkent. Bij andere online games waarschuwt het, maar weigert het niet: gebruik het alleen om in je eentje te spelen. Op Windows en op Linux met Proton, niet op de Mac.",
+   "Haperingen in games (alleen Windows): neemt op terwijl je speelt en noemt de waarschijnlijkste oorzaak van elke hapering, bijvoorbeeld een stuurprogramma, de schijf, een ander programma of de videokaart. Het gebruikt Stuttometer, een gratis en open programma van een andere maker, dat alleen wordt gedownload als je erom vraagt; er zijn beheerdersrechten nodig.",
+   "Geïnstalleerde games en DLSS en FSR: anti-cheats worden ook herkend onder de naam die de game in de andere winkels heeft (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 namen gecontroleerd, waarvan sommige afgeleid van de titel in de winkel.",
+   "Klikken en macro's: voor de eerste start vraagt het programma je om één keer de waarschuwing over online games te lezen. Zolang je die niet accepteert, starten F6 en F7 niets.",
+   "Opgelost (Observeren): een bestand dat al in de map stond toen je het observeren aanzette, wordt niet meer als nieuw gezien als je het wijzigt of hernoemt. Hetzelfde geldt voor een bestand dat door ongedaan maken op zijn plek is teruggezet.",
+   "Opgelost (Observeren, Linux en Mac): als de schijf van de geobserveerde map wordt losgekoppeld en daarna terugkomt, lijken de bestanden erop niet meer allemaal nieuw. Als de schijf waarnaar wordt gesorteerd is losgekoppeld, wachten de bestanden waar ze staan in plaats van in de lege map te belanden die op zijn plek is achtergebleven.",
+   "Beperkingen om te weten: “DLSS en FSR” is geprobeerd op Windows 11 met een Radeon RX 6600 en een testprogramma dat om DLSS vraagt zoals een game dat doet (DirectX 12 en 11), niet in een commerciële game. De compressie is geprobeerd op een kopie van een echte game. Nog niet geprobeerd in een echte situatie: een opname met Stuttometer; het wijzigen van de vernieuwingsfrequentie van het scherm en de schakelaars van “Prestaties in games” (getest met een nagemaakt scherm en een nagemaakt Windows-register); het starten, verifiëren en de-installeren via de winkel; het tellen van de uren; de hele groep op Linux en Mac met echte games."
+  ],
   "0.27.1": [
    "Opgelost (Windows): met ‘Als administrator starten’ aan startten geplande taken niet meer. De toestemming wordt nu alleen gevraagd als je het venster opent en de taken draaien met normale rechten. Je keuze blijft: bij de eerste keer openen komt alles vanzelf goed.",
    "Opgelost: als de videokaart uitvalt (stuurprogramma bijgewerkt of vastgelopen), sluit het programma niet meer midden in een taak. Het laat de taak afmaken en opent het venster vanzelf weer.",
@@ -450,8 +467,8 @@
    "Bewaken: meerdere mappen tegelijk; wachtende bestanden blijven in de lijst, ook na stoppen en opnieuw starten; lege bestanden (nog niet begonnen downloads) tellen niet.",
    "Nieuw onderdeel Over: website, broncode, licenties van programma's van derden en donaties.",
    "Hardwaremonitor: Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad.",
-   "Programma's: In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; <strong>Die van deze pc toevoegen</strong> voegt de op de computer geïnstalleerde toe.",
-   "Verhuizing pc: <strong>Zoeken starten</strong> toont de programma's van deze computer: alleen de aangevinkte komen in het bestand.",
+   "Programma's: In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; “Die van deze pc toevoegen” voegt de op de computer geïnstalleerde toe.",
+   "Verhuizing pc: “Zoeken starten” toont de programma's van deze computer: alleen de aangevinkte komen in het bestand.",
    "Gezondheid van de schijven: Temperatuur, draaiuren en fouten worden ook zonder beheerdersrechten gelezen, als de schijf ze geeft.",
    "Nieuw onderdeel Programma's verplaatsen (Windows): verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan.",
    "Updates met winget en Homebrew zonder zwart venster: een balk bij elk programma en de knop Stoppen.",
@@ -633,6 +650,10 @@
       "sectie Netwerk, snelheidstest, als je hem start: wisselt testgegevens uit met speed.cloudflare.com (Cloudflare, Inc.), dat je IP-adres ontvangt; met ‘Snelheid testen’ gaat de uitwisseling met de servers van Speedtest van Ookla (Ookla, LLC), dat je IP-adres en de testgegevens ontvangt;",
       "sectie Doorzoekbare PDF's, de eerste keer dat je een taal gebruikt: het taalbestand wordt van GitHub (GitHub, Inc.) gedownload, dat je IP-adres ontvangt. De documenten worden op je computer gelezen en nergens naartoe gestuurd;",
       "sectie Muziekbibliotheek, als je „zoek jaar en cover op internet” aangevinkt laat: artiest en album komen, samen met je IP-adres, bij MusicBrainz en Cover Art Archive (Internet Archive) terecht;",
+      "sectie Gratis games, wanneer je op <strong>Gratis games zoeken</strong> drukt, of wanneer je de sectie opent als je <strong>Automatisch zoeken als ik deze pagina open</strong> hebt aangevinkt: het programma leest de lijst met aanbiedingen van Epic Games, Steam (Valve), IndieGala en GamerPower. Zij ontvangen je IP-adres en de versie van het programma; Epic Games en Steam ook het land dat op de computer is ingesteld, omdat de aanbiedingen per land verschillen. Er is geen account nodig en over je games wordt niets verstuurd. De pagina om een game te claimen wordt in je browser geopend, alleen als je erom vraagt;",
+      "sectie Geïnstalleerde games, alleen wanneer je op <strong>Online controleren</strong> drukt en “Ja” antwoordt: het programma vraagt aan Steam (Valve) welke van je games online worden gespeeld en welke anti-cheat ze opgeven, en downloadt van GitHub (GitHub, Inc.) de actuele anti-cheatlijst (project AreWeAntiCheatYet). Steam ontvangt je IP-adres, de versie van het programma en, bij Steam-games, hun nummer in de winkel, bij de andere de naam (bij handmatig toegevoegde games zoals je die hebt getypt), maar niet je account; GitHub ontvangt je IP-adres en de versie van het programma. De antwoorden blijven op je computer. Al het andere in de sectie wordt van de computer gelezen (wat de winkels daar wegschrijven, de mappen van de games), zonder netwerkverzoeken;",
+      "sectie DLSS en FSR, alleen wanneer je op <strong>OptiScaler installeren</strong> drukt en “Ja” antwoordt, en alleen de eerste keer dat ze nodig zijn: OptiScaler, de FSR-bibliotheek van AMD (FidelityFX) en, voor Unity-games die het nodig hebben, UnityUpscalerBridge worden gedownload van GitHub (GitHub, Inc.), dat je IP-adres en de versie van het programma ontvangt. Van elk bestand wordt de vingerafdruk gecontroleerd, en over je games wordt niets verstuurd. OptiScaler werkt daarna binnen de game: Master Organizer zet het zoeken naar nieuwe versies uit, wat het anders zelf zou doen;",
+      "sectie Haperingen in games (alleen op Windows), alleen wanneer je op <strong>Installeren</strong> drukt en “Ja” antwoordt: Stuttometer wordt gedownload van GitHub (GitHub, Inc.), dat je IP-adres en de versie van het programma ontvangt, en de SHA-256-vingerafdruk ervan wordt gecontroleerd. Master Organizer leest de opname uit het bestand dat Stuttometer op de computer schrijft en stuurt die naar niemand;",
       "onderdeel Media, details en hoesafbeeldingen, wanneer je erom vraagt: de gezochte titel en auteur komen, samen met je IP-adres, terecht bij TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) of AniList, elk onder zijn eigen privacyverklaring; sommige bevinden zich buiten de Europese Unie."
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "Het venster en de manier van werken",
     [
-     "Links staat het menu, verdeeld in groepen: Overzicht, Bestandsgereedschap, Controle, Automatisch, Media en Systeem. Rechts staat de gekozen sectie, met de titel en een regel uitleg. Onderaan staat de statusbalk met de voortgang, de knop <strong>Stoppen</strong>, de berichten, de knop <strong>Licht thema</strong> of <strong>Donker thema</strong> en <strong>Info en licentie</strong>.",
+     "Links staat het menu, verdeeld in groepen: Overzicht, Bestandsgereedschap, Controle, Automatisch, Media, Exporteren, Videogames, Computer en Systeem. Rechts staat de gekozen sectie, met de titel en een regel uitleg. Onderaan staat de statusbalk met de voortgang, de knop <strong>Stoppen</strong>, de berichten, de knop <strong>Licht thema</strong> of <strong>Donker thema</strong> en <strong>Info en licentie</strong>.",
      "Als het programma opent, begin je bij <strong>Start</strong>: één tegel voor elke sectie, met twee regels over waar die voor dient. Een klik op een tegel opent de sectie.",
      "Om direct naar een sectie te gaan druk je op <kbd>Ctrl</kbd>+<kbd>K</kbd> (op de Mac <kbd>Cmd</kbd>+<kbd>K</kbd>) en typ je een deel van de naam of van wat je wilt doen. <kbd>Enter</kbd> opent de eerste gevonden sectie, <kbd>Esc</kbd> sluit het zoeken.",
      "Bijna elke sectie werkt op een map. Die kun je op drie manieren kiezen:",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "Geïnstalleerde games",
+    [
+     "Eén lijst met de games van Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot, Rockstar, Xbox en Heroic. Het programma leest wat de winkels op de computer wegschrijven: geen netwerk, geen account, geen wijzigingen. Steam en Heroic ook op de Mac en op Linux, Epic ook op de Mac, de andere alleen op Windows. <strong>Games zoeken</strong> leest de lijst opnieuw.",
+     "Een game zonder winkel voeg je toe met <strong>Game toevoegen...</strong>: kies het programma waarmee de game start, controleer naam en map en bevestig. <strong>Zoeken in een map...</strong> vindt er veel tegelijk en voegt ze toe na je ja. <strong>Uit de lijst verwijderen</strong> verwijdert de rij: de bestanden blijven staan.",
+     "Elke rij toont winkel, ruimte, laatst gespeeld, speeltijd, anti-cheat, online, status en map. De ruimte die de winkel niet vermeldt, wordt berekend aan de hand van de map. Games met een herkende anti-cheat staan in het oranje.",
+     "Als de winkel de uren niet vermeldt, vul je ze zelf in met <strong>Uren invullen...</strong>. Met <strong>Uren vanaf nu tellen</strong> telt het programma ze, na een vraag, vanaf de uren die je hebt ingevuld: elke minuut kijkt het welke programma's open zijn. Het leest alleen waar de game staat en er verlaat niets de computer. Het telt alleen zolang Master Organizer open is, ook als pictogram naast de klok.",
+     "<strong>Online controleren</strong> vraagt, na een vraag aan jou, aan Steam welke games online worden gespeeld, tegen wie en welke anti-cheat hun winkelpagina opgeeft, en downloadt van GitHub de lijst van vandaag met anti-cheats (AreWeAntiCheatYet). Zij ontvangen je IP-adres en de naam “Organizer” met de versie; Steam ook de nummers van zijn eigen games en de namen van de andere, bij handmatig toegevoegde games zoals je ze hebt geschreven, niet je account. Voor een game die je elders hebt gekocht, telt de game met dezelfde naam op Steam: dat kan een andere editie zijn.",
+     "Anti-cheats worden herkend aan de bestanden in de map van de game, aan wat de winkelpagina op Steam opgeeft (na “Online controleren”) en aan de hand van lijsten met games: de lijsten in het programma (AreWeAntiCheatYet, GamingOnLinux en de namen die de andere winkels aan dezelfde games geven) en de gedownloade lijst. Vindt het programma er geen, dan kan er toch een zijn: de kolom zegt “niet herkend”, nooit dat een game er geen heeft.",
+     "<strong>Starten</strong>, <strong>Bestanden verifiëren</strong> en <strong>De-installeren via de winkel</strong> lopen via de winkel: het programma vraagt de winkel om het te doen. Het de-installeren bevestig je daar of, bij sommige winkels, in de Windows-instellingen. Verifiëren kan alleen bij Steam; starten ontbreekt bij Riot, EA en Rockstar. Bij GOG wordt de pagina van de game in Galaxy geopend, en van daaruit start of verwijder je de game; bij Heroic is er geen de-installatie. Opgeslagen spelstanden die niet in de cloud staan, kun je kwijtraken: kopieer ze eerst.",
+     "Alleen op Windows: <strong>Map comprimeren</strong> gebruikt de compressie van Windows. Eerst zegt het programma ongeveer hoeveel er vrijkomt en vraagt het of het door mag gaan. Programma's, bibliotheken en bestanden van de anti-cheat worden niet aangeraakt. Elk bestand wordt opnieuw gelezen: is het niet identiek aan daarvoor, dan wordt het weer niet-gecomprimeerd en stopt het werk; houdt een ander programma het open en kan het niet opnieuw worden gelezen, dan wordt dat gemeld. Er worden geen kopieën gemaakt: een bestand dat niet terugkomt zoals het was, haal je terug uit de winkel of uit een eigen kopie. Er is een NTFS-schijf nodig; games met DirectStorage worden geweigerd. <strong>Compressie verwijderen</strong> zet de bestanden terug zoals ze waren. Bij online games wordt het afgeraden. Geprobeerd op een kopie van een echte game: elk bestand bleef identiek.",
+     "Bovenaan blijft een regel over online games staan, met <strong>Lees de waarschuwing</strong>: automatische klikken, macro's en vervangen bestanden kunnen je een kick of ban opleveren. De volledige tekst accepteer je één keer, voordat je comprimeert. Heb je een game met een anti-cheat gekozen, dan lees je onder de knoppen wat je riskeert."
+    ]
+   ],
+   [
+    "Gratis games",
+    [
+     "Toont de games die je nu zonder te betalen kunt claimen, per winkel, met de pagina waar dat kan. Het programma claimt niets: het opent de pagina, en de rest doe je zelf met je account.",
+     "De aanbiedingen komen uit vier openbare bronnen, zonder account: de wekelijkse actie van Epic Games, de kortingen van 100% van Steam, de pagina van IndieGala en de lijst van GamerPower, waarin ook GOG, itch.io, consoles en telefoons staan. Druk op <strong>Gratis games zoeken</strong>. Met <strong>Automatisch zoeken als ik deze pagina open</strong> start het zoeken vanzelf wanneer je de pagina opent, als de lijst er nog niet is, ouder is dan een uur of als er intussen een aanbieding is begonnen of verlopen; zonder het vinkje gaat het programma alleen het internet op wanneer je drukt.",
+     "Elke rij toont de game, waar je die claimt, het type (game, uitbreiding, proefversie, overig), wat de game kostte, tot wanneer en de pagina. Eerst komen de aanbiedingen die binnenkort aflopen; onderaan, in het grijs, de aanbiedingen die nog moeten beginnen. Verlopen aanbiedingen worden niet getoond, en een aanbieding die door twee bronnen wordt gemeld, verschijnt één keer. <strong>Toon</strong> kiest tussen “Volledige games”, “Uitbreidingen voor een game”, “Proefversies en bèta's” en “Alles”; <strong>Naam of winkel</strong> filtert.",
+     "De knoppen:",
+     [
+      "<strong>Ga het claimen</strong> opent in de browser de pagina van de gekozen aanbieding, als die al is begonnen: daar log je in met je account en claim je het;",
+      "<strong>Adres kopiëren</strong> kopieert het adres van die pagina;",
+      "<strong>Zo claim je het</strong> legt de stappen uit; als GamerPower instructies geeft, worden die toegevoegd, in het Engels;",
+      "<strong>Games van Amazon Prime</strong> opent de pagina van Amazon: voor die games is het abonnement nodig en ze zijn alleen op hun site te zien."
+     ],
+     "Wat elke site ontvangt: je IP-adres en de naam “Organizer” met de versie van het programma. Epic Games en Steam ontvangen ook het land dat op de computer is ingesteld, omdat de acties per land verschillen. Niemand ontvangt je account of de lijst met je games. Als je een pagina opent, is het je browser die met de site praat. Bij een aanbieding die alleen door GamerPower wordt gemeld, staat de pagina op de site van GamerPower.",
+     "Als een site niet antwoordt, zegt een regel welke, en ontbreken de aanbiedingen van die site. Als een pagina om een kaart vraagt, om het wachtwoord van een ander account of om een onbekend programma te downloaden, laat het dan zitten."
+    ]
+   ],
+   [
+    "Prestaties in games",
+    [
+     "Toont de paar dingen die een game kunnen afremmen en wijzigt ze waar dat kan. Niemand kan beloven hoeveel je wint. De beveiligingen van de computer worden niet uitgezet en de bestanden van de games worden niet aangeraakt. <strong>Opnieuw lezen</strong> ververst wat je ziet.",
+     "Op Windows zie je voor elk scherm de resolutie, de vernieuwingsfrequentie (Hz) en of die hoger kan. Kies een andere vernieuwingsfrequentie in het menu: het is een proef van 15 seconden. Met <strong>Deze vernieuwingsfrequentie behouden</strong> blijft die staan. Met <strong>Terug naar de vorige</strong> wordt het scherm meteen weer zoals het was; als je niet antwoordt, of als je het programma sluit, gaat het vanzelf terug.",
+     "Daaronder staan vier Windows-instellingen:",
+     [
+      "<strong>Gamemodus van Windows</strong>: Windows geeft de game voorrang en stelt updates uit. Kun je het beste aan laten staan;",
+      "<strong>Opname van de Game Bar</strong>: als je nooit video's opneemt met de Game Bar, kun je dit uitzetten. Als het uit staat, werken de clips en opnamen ervan niet meer;",
+      "<strong>Optimalisaties voor games in vensters</strong>: voor DirectX 10- en 11-games in een venster of zonder randen. Bestaat alleen op Windows 11 en geldt vanaf de volgende start van de game;",
+      "<strong>Energiebeheerschema</strong>: met “Energiebesparing” werkt de processor ook in games traag, en verschijnt <strong>Overschakelen naar Gebalanceerd</strong>. Alleen het schema wordt bekeken: de energiemodus en de schakelaar “Energiebesparing”, die in de Windows-instellingen staan, kunnen toch nog afremmen."
+     ],
+     "De eerste drie wijzig je met <strong>Inschakelen</strong> en <strong>Uitschakelen</strong>. Voordat het programma een van de vier wijzigt, noteert het hoe die stond in het bestand <span class=\"file\">giochi_impostazioni.json</span>, bij zijn gegevens. Zolang de waarde nog die is die het programma heeft ingesteld, verschijnt <strong>Terugzetten zoals het was</strong>, waarmee die teruggaat naar hoe het was. Heb je de instelling intussen vanuit Windows gewijzigd, dan raakt het programma die niet aan.",
+     "De rest wordt alleen gelezen, met uitleg:",
+     [
+      "<strong>Geheugen</strong>: op welke snelheid het werkt, en of de modules een hogere opgeven. Dat wijzig je alleen in het BIOS;",
+      "<strong>Videostuurprogramma</strong>: de datum, met een opmerking als het ouder is dan negen maanden;",
+      "<strong>GPU-planning met hardwareversnelling</strong>: aan, uit of niet beschikbaar;",
+      "<strong>Beveiligingen van de computer</strong>: Secure Boot, TPM 2.0 en geheugenintegriteit. Sommige online games starten niet als een van deze uit staat."
+     ],
+     "Niets in deze sectie vraagt om beheerdersrechten. Het wijzigen van de vernieuwingsfrequentie en de schakelaars van Windows zijn getest met een nagemaakt scherm en een nagemaakt register, nog niet op een echte Windows.",
+     "Op de Mac en op Linux valt er niets te wijzigen. De Mac toont één rij over zijn gamemodus, die met Apple-processors en macOS 14 of nieuwer vanzelf aangaat als een game op volledig scherm gaat. Linux zegt of GameMode is geïnstalleerd, met <strong>Regel kopiëren</strong> om <code>gamemoderun %command%</code> te kopiëren voor de opstartopties van de game in Steam, en hoe de processorsnelheid is ingesteld. GameMode laadt een kleine bibliotheek in de game: als de online game een anti-cheat heeft, lees dan eerst de regels ervan."
+    ]
+   ],
+   [
+    "DLSS en FSR",
+    [
+     "DLSS, FSR en XeSS laten de game een kleiner beeld tekenen en vergroten dat: meestal meer frames en een iets minder scherp beeld. De echte DLSS is gesloten en werkt alleen op NVIDIA RTX-kaarten: die kun je hier niet toevoegen. OptiScaler is vrije software (GPL-3.0) van andere makers: in games die DLSS, FSR 2 of XeSS hebben, laat het ze FSR van AMD gebruiken, dat op elke kaart werkt.",
+     "<strong>Games zoeken</strong> bekijkt de geïnstalleerde games. De lijst zegt bij elke game onder <strong>ondersteunt al</strong> wat uit de bestanden blijkt (“niet te zien” betekent niet dat het er niet is), of <strong>OptiScaler</strong> kan worden geïnstalleerd of er al staat, en de herkende <strong>anti-cheat</strong>.",
+     "<strong>OptiScaler installeren</strong> vraagt om bevestiging. De eerste keer downloadt het de bestanden van GitHub, dat je IP-adres ontvangt, en controleert het de vingerafdruk ervan: klopt die niet, dan wordt er niets geïnstalleerd. Uit het archief van OptiScaler neemt het alleen de vrije bestanden. Naast het programma van de game zet het alleen nieuwe bestanden:",
+     [
+      "<span class=\"file\">dxgi.dll</span> (dit is OptiScaler) en <span class=\"file\">OptiScaler.ini</span>;",
+      "<span class=\"file\">fakenvapi.dll</span> en <span class=\"file\">fakenvapi.ini</span>, als het NVIDIA-stuurprogramma ontbreekt;",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>, FSR van AMD, als de game daar geen eigen versie heeft;",
+      "<span class=\"file\">OptiScaler.organizer.json</span>, de lijst van wat het heeft geïnstalleerd;",
+      "in Unity-games (2019 of nieuwer) die niets hebben, ook UnityUpscalerBridge in de map <span class=\"file\">plugins</span>: het is een jong project, en in veel games verbetert het het beeld maar niet de snelheid."
+     ],
+     "Zet daarna in de game DLSS, FSR of XeSS aan in de grafische instellingen. De Insert-toets opent het menu van OptiScaler: gaat het niet open, dan heeft de game het niet geladen. Op Linux is ook een regel in de opstartopties van Steam nodig: <strong>Regel voor Steam kopiëren</strong> kopieert die.",
+     "Het programma installeert het niet wanneer:",
+     [
+      "het een anti-cheat herkent: je zou een ban riskeren;",
+      "het het programma van de game niet vindt, of het gevonden programma naast de map <span class=\"file\">Engine</span> staat en meestal alleen een launcher is: je wijst zelf het juiste aan met <strong>Programma kiezen...</strong>;",
+      "de game niet 64-bits is;",
+      "er van een ander programma al een <span class=\"file\">dxgi.dll</span> of een ander bestand met een van deze namen staat, of een OptiScaler die door anderen is geïnstalleerd;",
+      "je op een Mac werkt: het werkt alleen op Windows, of op Linux met Proton."
+     ],
+     "<strong>OptiScaler verwijderen</strong> verwijdert alleen de bestanden die Master Organizer heeft geïnstalleerd, ook de instellingen die via het menu ervan zijn gewijzigd. Sluit eerst de game. Een ander bestand dat intussen is gewijzigd, blijft staan, en het programma zegt welk.",
+     "Het is alleen bedoeld om in je eentje te spelen: een online game kan je kicken of bannen, ook als er geen anti-cheat is herkend. Anti-cheats worden herkend aan de bestanden in de map van de game, aan de hand van lijsten met games en, na “Online controleren” in “Geïnstalleerde games”, aan wat de winkelpagina op Steam opgeeft. Vindt het programma er geen, dan kan er toch een zijn: het programma zegt nooit dat een game er geen heeft. Verschijnt er later een op de plek waar je het hebt geïnstalleerd, dan wordt de rij “te verwijderen”.",
+     "Getest op Windows 11 met een Radeon RX 6600 en een testprogramma dat om DLSS vraagt zoals een game dat doet, in DirectX 12 en 11. Niet getest in een commerciële game. Met recente AMD-stuurprogramma's is het in DirectX 12 het stuurprogramma dat zijn eigen FSR 4 levert in plaats van 3.1: dat hoort bij het stuurprogramma, niet bij Master Organizer."
+    ]
+   ],
+   [
+    "Haperingen in games",
+    [
+     "Als een game heel even blijft hangen, neemt deze sectie op terwijl je speelt en noemt ze daarna de waarschijnlijkste oorzaak, als ze er een vindt: een stuurprogramma, de schijf, een ander programma, de videokaart. Het werk wordt gedaan door Stuttometer, een gratis, open programma (GPL-3.0) van een andere maker, dat naar de gebeurtenissen van Windows luistert zonder de game aan te raken. Het werkt alleen op 64-bits Windows (Intel/AMD), niet op de Mac en niet op Linux.",
+     "Stuttometer wordt niet meegeleverd. <strong>Installeren</strong> vraagt om bevestiging, downloadt het van GitHub, dat je IP-adres ontvangt, controleert de SHA-256-vingerafdruk en zet het in de gegevens van het programma, in de map <span class=\"file\">Stuttometer</span>. Het heeft geen digitale handtekening: daarom controleert Master Organizer de vingerafdruk opnieuw voor elke start, en wordt het niet gestart als het is gewijzigd of als er nog iets anders in de map staat. Eén beperking blijft: elk van je programma's kan in die map schrijven, en een bibliotheek die daar na de controle wordt neergezet, zou door Windows geladen kunnen worden. <strong>Verwijderen</strong> verwijdert het.",
+     "Om op te nemen zijn beheerdersrechten nodig: alleen zo zijn de gebeurtenissen van Windows te lezen. Ontbreken ze, dan verschijnt <strong>Als administrator starten</strong>: het programma sluit en start opnieuw met de rechten, en Windows vraagt om bevestiging. Vanaf dan opent het altijd zo, totdat je in <strong>Start</strong> op <strong>Terug zonder beheerdersrechten</strong> drukt. Stuttometer draait alleen tijdens het opnemen als administrator.",
+     "Typ in <strong>Game</strong> de naam van het programma van de game, of kies het uit <strong>Geopende programma's</strong>. Leeg betekent alle; is de game nog niet open, dan wacht de opname erop. Druk op <strong>Opnemen terwijl ik speel</strong>, speel, kom daarna terug en druk op <strong>Opname stoppen</strong>. Als je dat nog niet hebt gedaan, accepteer je eerst de waarschuwing over online games. De opname gaat ook door als het venster verborgen is en stopt wanneer je het programma sluit. Na 2000 haperingen stopt de opname vanzelf en wordt dat gemeld.",
+     "De lijst heeft één rij per hapering:",
+     [
+      "<strong>tijd</strong> en <strong>game</strong>;",
+      "<strong>wat</strong>: stilstaand beeld, onregelmatige frames, vertraging van het bureaublad of hapering in het geluid. Laadmomenten worden apart gemarkeerd en tellen niet mee als haperingen;",
+      "<strong>duur</strong>, <strong>waarschijnlijkste oorzaak</strong> en <strong>zekerheid</strong>;",
+      "<strong>veroorzaker</strong>: het stuurprogramma of het programma dat ermee te maken heeft, als dat bekend is."
+     ],
+     "Boven de lijst vind je de drie meest voorkomende oorzaken, met hoe vaak ze zijn voorgekomen en een advies. Als je een rij kiest, lees je de details die Stuttometer heeft geschreven, in het Engels. Eén hapering zegt weinig: kijk naar de oorzaak die het vaakst terugkomt. Als Windows niet alle gebeurtenissen doorgeeft, waarschuwt de sectie dat sommige oorzaken niet te zien zullen zijn.",
+     "Alleen de laatste opname wordt bewaard: die staat in het bestand <span class=\"file\">scatti.jsonl</span>, bij de gegevens van het programma, en wordt opnieuw gelezen wanneer je de sectie opent.",
+     "Het meten van haperingen verandert de bestanden van de game niet, maar niemand kan garanderen hoe een anti-cheat reageert: lees bij online games eerst de regels van de game. Een echte opname is nog niet getest door de ontwikkelaars van Master Organizer."
+    ]
+   ],
+   [
     "Programma's",
     [
      "Installeert de programma's die je gebruikt in één keer, bijvoorbeeld op een pas ingerichte computer. Je schrijft de lijst één keer: <strong>Lijst openen</strong> opent het lijstbestand (en maakt het aan als het ontbreekt), <strong>Zoeken starten</strong> leest het opnieuw. In het begin staan er zo'n twintig veelgebruikte programma's in, geen enkel aangevinkt; <strong>Die van deze pc toevoegen</strong> voegt de op de computer geïnstalleerde toe.",
@@ -1184,7 +1306,7 @@
     "Klikken en macro's",
     [
      "Automatische klikken met tussenpozen, en muis- en toetsenbordmacro's om op te nemen en te herhalen. F8 (Mac: Esc) stopt alles, vanuit elk venster.",
-     "F6 start de automatische klikken en F7 de gekozen macro, ook vanuit een ander venster, zolang het programma open is. Macro's kun je naar een bestand exporteren en op een andere computer importeren: importeer alleen macro's die je vertrouwt.",
+     "F6 start de automatische klikken en F7 de gekozen macro, ook vanuit een ander venster, zolang het programma open is. Macro's kun je naar een bestand exporteren en op een andere computer importeren: importeer alleen macro's die je vertrouwt. De eerste keer vraagt het programma je om de waarschuwing over online games te lezen en te accepteren: tot dan starten F6 en F7 niets.",
      "Windows laat niet klikken of typen in vensters die als administrator zijn geopend, als Master Organizer dat niet is.",
      "Linux: Wayland staat dit programma's niet toe: er is een X11-sessie (Xorg) nodig."
     ]
@@ -1285,7 +1407,7 @@
       "Linux: ~/.local/share/organizer (of de map die XDG_DATA_HOME aangeeft)."
      ],
      "Privacy: geen account en geen telemetrie. Het programma gaat alleen online als jij dat vraagt: winget, apt, dnf, zypper, pacman of Homebrew om te installeren, de downloads van FFmpeg en ab-av1 vanaf GitHub, en de diensten van Media (TMDB, MusicBrainz, Cover Art Archive, Open Library, AniList), die de gezochte titel en je IP-adres krijgen. Uit zichzelf leest het bij elke start het nummer van de nieuwste versie op de website van Master Organizer: de website krijgt je IP-adres en de versie die je gebruikt. Dit kan worden uitgezet in Instellingen.",
-     "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (Ookla, speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres.",
+     "Altijd en alleen op jouw verzoek gaan ook de snelheidstest (Ookla, speed.cloudflare.com), de taalbestanden van Doorzoekbare PDF's (GitHub) en het zoeken naar jaar en cover van Muziekbibliotheek (MusicBrainz en Cover Art Archive) online: ze ontvangen je IP-adres. Dat geldt ook voor de groep Videogames: de gratis games (Epic, Steam, IndieGala, GamerPower), “Online controleren” (Steam en GitHub) en de downloads van OptiScaler en Stuttometer (GitHub). De volledige lijst, met wie wat ontvangt, staat op de pagina Privacy.",
      "Als er een nieuwe versie uitkomt, verschijnt er in de balk onderaan een knop “Versie … beschikbaar”. Als deze installatie zichzelf kan bijwerken (Windows-installatieprogramma of enkel bestand, AppImage, enkel Linux-bestand, .deb-, Arch- of .rpm-pakket, Mac-app), vraagt het programma “Nu downloaden en installeren?”: bij “Ja” downloadt het het bestand van deze site, controleert de SHA-256-vingerafdruk en de digitale handtekening (Ed25519, met de in het programma opgenomen publieke sleutel) en, als een van beide niet klopt, verwijdert het bestand en opent het nooit. Daarna installeert het: het Windows-installatieprogramma sluit en opent zichzelf opnieuw, het enkele bestand en de AppImage worden vervangen, Linux-pakketten vragen het systeem om het wachtwoord (pkexec), de Mac-app wordt vervangen in Programma's. In Docker is er geen update: je haalt de nieuwe image op. Waar het niet voorzien is, toont het de SHA-256-vingerafdruk en opent het de downloadpagina.",
      "Master Organizer is vrije software (GPL-3.0-or-later), geleverd zoals hij is en zonder garantie. Houd een back-up van belangrijke bestanden, controleer de voorvertoning en gebruik hem alleen op bestanden die je mag beheren."
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip (LGPL-2.1 + unRAR): opent 7z en rar in Archieven. winget, Homebrew, apt (p7zip-full), dnf/zypper (7zip) of pacman (p7zip);",
       "WinRAR / UnRAR (propriëtair): opent rar-bestanden als 7-Zip ontbreekt. winget op Windows, Homebrew op de Mac; niet op Linux;",
       "Ghostscript (AGPL-3.0): comprimeert pdf's. winget, Homebrew, apt, dnf, zypper of pacman;",
+      "OptiScaler (GPL-3.0): laat in DLSS en FSR games die DLSS, FSR 2 of XeSS hebben FSR van AMD gebruiken. <strong>OptiScaler installeren</strong> downloadt het vanaf GitHub, controleert de SHA-256-vingerafdruk en zet alleen de vrije bestanden ervan naast de game, inclusief fakenvapi (MIT) voor kaarten die niet van NVIDIA zijn: de gesloten bibliotheken uit hetzelfde archief blijven erbuiten. <strong>OptiScaler verwijderen</strong> haalt weg wat het daar heeft gezet. Op Windows en op Linux met Proton, niet op de Mac;",
+      "FidelityFX SDK van AMD (MIT): de FSR 3.1-bibliotheek die OptiScaler gebruikt, <span class=\"file\">amd_fidelityfx_dx12.dll</span>. Die wordt samen met OptiScaler van GitHub gedownload, uit het project GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, en de vingerafdruk ervan wordt gecontroleerd. Met recente AMD-stuurprogramma's kan in DirectX 12-games het stuurprogramma zelf zijn eigen FSR 4 leveren in plaats van 3.1: dat hoort bij het stuurprogramma, niet bij Master Organizer;",
+      "UnityUpscalerBridge (GPL-3.0): brengt FSR naar games die met Unity (2019 of nieuwer) zijn gemaakt en geen DLSS, geen FSR en geen XeSS hebben. Het wordt vanaf GitHub gedownload met een SHA-256-controle, de eerste keer dat je OptiScaler in een van deze games installeert. Het is een jong project: in veel games verbetert het het beeld zonder ze sneller te maken;",
+      "Stuttometer (GPL-3.0): legt in Haperingen in games vast waarom een game hapert. Alleen op Windows (64-bit Intel/AMD): <strong>Installeren</strong> downloadt het vanaf GitHub, controleert de SHA-256-vingerafdruk en zet het in de gegevens van het programma; de vingerafdruk wordt voor elke opname opnieuw gecontroleerd. Het heeft geen digitale handtekening en draait alleen tijdens het opnemen als administrator. <strong>Verwijderen</strong> verwijdert het;",
       "tsMuxeR (Apache-2.0), cyanrip (LGPL-2.1), FLAC (BSD-3-Clause / GPL-2.0), MediaInfo (BSD-2-Clause): gebruikt voor schijven en audio-cd's."
      ],
      "Doorzoekbare PDF's gebruikt Tesseract (Apache 2.0-licentie); Gezondheid van de schijven gebruikt op Linux en macOS smartmontools (GPL). Ze worden vanuit hun secties geïnstalleerd, alleen als je erom vraagt.",

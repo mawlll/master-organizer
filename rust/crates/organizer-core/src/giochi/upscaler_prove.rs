@@ -79,6 +79,142 @@ fn cosa_sa_fare_un_gioco() {
     assert_eq!(guarda_adesso(&Gioco { stato: Stato::Manca, ..con_dlss(&p) }), Sa::default());
 }
 
+/// Come sono fatte davvero le cartelle: i giochi di Battle.net hanno in cima un lanciatore a 32 bit, Final Fantasy IX
+/// il gioco in due cartelle, quelli Unity vecchi un `UnityPlayer.dll` piu' grosso del programma.
+#[test]
+fn il_lanciatore_non_e_il_gioco() {
+    let p = Prova::nuova();
+    pronto(&p);
+    let grosso = |macchina: u16, volte: usize| finto::programma(macchina, 1).repeat(volte);
+    let (a_32, a_64) = (0x14c, 0x8664);
+    for (dove, macchina, volte) in [
+        ("Diablo II Resurrected/Diablo II Resurrected Launcher.exe", a_32, 2),
+        ("Diablo II Resurrected/BlizzardError.exe", a_64, 9),
+        ("Diablo II Resurrected/BlizzardBrowser.exe", a_64, 9),
+        ("Diablo II Resurrected/D2R.exe", a_64, 3),
+        ("Overwatch/Overwatch Launcher.exe", a_32, 9),
+        ("Overwatch/_retail_/Overwatch.exe", a_64, 5),
+        ("Overwatch/_retail_/BlizzardBrowser/BlizzardBrowser.exe", a_64, 9),
+        ("FINAL FANTASY IX/FF9_Launcher.exe", a_32, 9),
+        ("FINAL FANTASY IX/x64/FF9.exe", a_64, 2),
+        ("FINAL FANTASY IX/x86/FF9.exe", a_32, 3),
+        ("Heroes/Heroes.exe", a_32, 2),
+        ("Heroes/Support64/HeroesSwitcher_x64.exe", a_64, 9),
+        ("Heroes/Versions/Base1/Heroes_x64.exe", a_64, 5),
+        ("For The King/UnityPlayer.dll", a_64, 9),
+        ("For The King/FTK.exe", a_64, 1),
+        ("For The King/FTK Editor.exe", a_64, 9),
+        // solo a 32 bit, con un programma a 64 che non e' il gioco: piccolo o grosso, sotto o accanto
+        ("Castello/castle.exe", a_32, 5),
+        ("Castello/strumenti/invia.exe", a_64, 1),
+        ("Castello/strumenti/modkit.exe", a_64, 9),
+        ("Antico/antico.exe", a_32, 5),
+        ("Antico/modkit.exe", a_64, 6),
+        // quello a 64 bit si chiama come quello a 32, e non e' il primo che si trova
+        ("Eroi/Eroi.exe", a_32, 2),
+        ("Eroi/Support64/EroiCambia_x64.exe", a_64, 1),
+        ("Eroi/Versions/Base1/Eroi_x64.exe", a_64, 5),
+        ("Nove/x86/FF9.exe", a_32, 3),
+        ("Nove/x64/FF9.exe", a_64, 1),
+        ("Nove/aiuto/patch.exe", a_64, 2),
+        ("Due/Due.exe", a_32, 6),
+        ("Due/Due_x64.exe", a_64, 5),
+        ("Elite/EliteDangerous32.exe", a_32, 6),
+        ("Elite/EliteDangerous64.exe", a_64, 5),
+        ("Solo lui/Launcher.exe", a_64, 1),
+        // il gioco col nome del gioco, e quello che lo fa partire con un altro
+        ("Faro/avvia.exe", a_32, 5),
+        ("Faro/bin/Faro.exe", a_64, 1),
+        ("Faro/bin/altro.exe", a_64, 9),
+        ("Cambio/Support64/CambioSwitcher_x64.exe", a_64, 9),
+        ("Cambio/Versions/Base1/Gioco_x64.exe", a_64, 5),
+        // lo strumento a 64 bit ha nel nome quello del gioco, che e' solo a 32
+        ("Antico2/antico2.exe", a_32, 5),
+        ("Antico2/Antico2Kit.exe", a_64, 6),
+        ("Ponte/Launcher.exe", a_64, 1),
+        ("Ponte/bin/Ponte.exe", a_32, 5),
+        ("Ponte/bin/PonteTool64.exe", a_64, 9),
+        // tutti e due a 64 bit: quello col nome del gioco e' un lanciatore, piu' piccolo
+        ("Remo/Remo.exe", a_64, 1),
+        ("Remo/RemoGame.exe", a_64, 9),
+        // il numero in fondo e' del nome
+        ("Area 64/Area64.exe", a_32, 5),
+        ("Area 64/tools/Area.exe", a_64, 6),
+        // chi lo fa partire a 32 bit col nome del gioco, e il gioco accanto a 64
+        ("Timone/Timone.exe", a_32, 1),
+        ("Timone/TimoneGame.exe", a_64, 9),
+        ("Vela/Vela.exe", a_32, 1),
+        ("Vela/Vela_DX12_x64.exe", a_64, 9),
+        // il contrario: il gioco e' a 32 bit, e chi lo fa partire a 64
+        ("Porto vecchio/Molo.exe", a_64, 1),
+        ("Porto vecchio/MoloGame.exe", a_32, 9),
+        ("Baia/Baia.exe", a_64, 1),
+        ("Baia/Baia_DX9.exe", a_32, 9),
+        // due versioni, nessuna fa partire l'altra
+        ("Faglia/Faglia_Vulkan.exe", a_32, 9),
+        ("Faglia/Faglia_DX12_x64.exe", a_64, 1),
+        // un altro programma a 32 bit accanto al gioco, che si chiama quasi come lui
+        ("Golfo/GolfoClient.exe", a_64, 9),
+        ("Golfo/GolfoGame.exe", a_32, 5),
+        ("Scogli/ScogliVia.exe", a_32, 9),
+        ("Scogli/bin/Scogli.exe", a_64, 1),
+    ] {
+        p.file_byte(&format!("Giochi/{dove}"), &grosso(macchina, volte));
+    }
+    for (nome, voluto) in [
+        ("Diablo II Resurrected", "D2R.exe"),
+        ("Overwatch", "_retail_/Overwatch.exe"),
+        ("FINAL FANTASY IX", "x64/FF9.exe"),
+        ("Heroes", "Versions/Base1/Heroes_x64.exe"),
+        ("For The King", "FTK.exe"),
+        ("Castello", "castle.exe"),
+        ("Antico", "antico.exe"),
+        ("Eroi", "Versions/Base1/Eroi_x64.exe"),
+        ("Nove", "x64/FF9.exe"),
+        ("Due", "Due_x64.exe"),
+        ("Elite", "EliteDangerous64.exe"),
+        ("Solo lui", "Launcher.exe"),
+        ("Faro", "bin/Faro.exe"),
+        ("Cambio", "Versions/Base1/Gioco_x64.exe"),
+        ("Antico2", "antico2.exe"),
+        ("Ponte", "bin/Ponte.exe"),
+        ("Remo", "RemoGame.exe"),
+        ("Area 64", "Area64.exe"),
+        ("Timone", "TimoneGame.exe"),
+        ("Vela", "Vela_DX12_x64.exe"),
+        ("Porto vecchio", "MoloGame.exe"),
+        ("Golfo", "GolfoClient.exe"),
+        ("Faglia", "Faglia_DX12_x64.exe"),
+        ("Scogli", "bin/Scogli.exe"),
+    ] {
+        let g = gioco(&p, nome);
+        assert_eq!(guarda_adesso(&g).programma, Some(g.cartella.join(voluto)), "{nome}");
+    }
+    // lo dice il negozio: chi fa partire il gioco e' a 32 bit, il gioco si chiama in un altro modo
+    let faro = Gioco { programma: Some(p.d.join("Giochi/Faro/avvia.exe")), ..gioco(&p, "Faro") };
+    assert_eq!(guarda_adesso(&faro).programma, Some(faro.cartella.join("bin/Faro.exe")));
+    // nel negozio il nome e' piu' lungo: vale quello della cartella, numero compreso
+    let lungo = |g: Gioco| guarda_adesso(&Gioco { nome: format!("{}: Deluxe", g.nome), ..g }).programma;
+    assert_eq!(lungo(faro.clone()), Some(faro.cartella.join("bin/Faro.exe")));
+    let area = gioco(&p, "Area 64");
+    assert_eq!(lungo(area.clone()), Some(area.cartella.join("Area64.exe")));
+    // lo dice il negozio, e a 32 bit c'e' solo chi lo fa partire; o proprio il gioco
+    for (nome, detto, voluto) in [("Vela", "Vela.exe", "Vela_DX12_x64.exe"), ("Baia", "Baia_DX9.exe", "Baia_DX9.exe"), ("Porto vecchio", "MoloGame.exe", "MoloGame.exe")] {
+        let g = gioco(&p, nome);
+        let detto = Gioco { programma: Some(g.cartella.join(detto)), ..g.clone() };
+        assert_eq!(guarda_adesso(&detto).programma, Some(g.cartella.join(voluto)), "{nome}");
+    }
+    // lo dice il negozio: un lanciatore no, il gioco si'
+    let g = gioco(&p, "Diablo II Resurrected");
+    let detto = |n: &str| guarda_adesso(&Gioco { programma: Some(g.cartella.join(n)), ..g.clone() }).programma;
+    assert_eq!(detto("Diablo II Resurrected Launcher.exe"), Some(g.cartella.join("D2R.exe")));
+    assert_eq!(detto("D2R.exe"), Some(g.cartella.join("D2R.exe")));
+    // l'anti-cheat si dice prima di tutto: chi legge altro sceglie un altro programma
+    let ban = tf("Questo gioco ha un anti-cheat ({0}): qui non lo metto, rischieresti il ban.", &[&"Warden"]);
+    assert_eq!(perche_no(&["Warden".into()], &Sa::default()), Some(ban.clone()));
+    assert_eq!(perche_no(&["Warden".into()], &Sa { programma: Some(p.d.join("Giochi/Castello/castle.exe")), ..Default::default() }), Some(ban));
+}
+
 /// In Download ci stanno anche i file degli altri: si guarda solo accanto al programma, e non lo si indovina.
 #[test]
 fn di_una_cartella_con_dentro_altro_si_guarda_solo_il_programma() {
@@ -304,7 +440,125 @@ fn dove_non_si_mette() {
     assert!(perche_no(&[], &sa).is_some());
 }
 
-/// Non si riesce a scrivere tutto: si toglie quello che si era messo. Interrotti a meta': «togli» sa cosa togliere.
+/// Accanto ai giochi il negozio tiene anche i suoi strumenti: su Linux Steam ci mette «Proton EasyAntiCheat Runtime».
+/// Non sono del gioco, e nemmeno la cartella di un altro gioco lo e'.
+#[test]
+fn quello_che_sta_accanto_al_gioco_non_e_suo() {
+    let p = Prova::nuova();
+    pronto(&p);
+    let comune = p.d.join("Giochi/steamapps/common");
+    let in_steam = |nome: &str| Gioco { nome: nome.into(), cartella: comune.join(nome), ..Default::default() };
+    p.file_byte("Giochi/steamapps/common/Drago2/drago.exe", &finto::a_64_bit());
+    fs::create_dir_all(comune.join("Proton EasyAntiCheat Runtime")).unwrap();
+    fs::create_dir_all(comune.join("Proton BattlEye Runtime")).unwrap();
+    let drago = in_steam("Drago2");
+    let sa = guarda_adesso(&drago);
+    assert_eq!((sa.sua.as_deref(), perche_no(&[], &sa)), (Some(drago.cartella.as_path()), None));
+    // anche senza sapere qual e' la cartella del gioco: dove Steam tiene i giochi non si guarda
+    assert_eq!(anticheat_intorno(&Sa { sua: None, ..sa.clone() }), None);
+    assert_eq!(perche_no(&[], &Sa { sua: None, ..sa }), None);
+    // Unreal: in cima alla cartella del gioco si guarda ancora
+    p.file_byte("Giochi/steamapps/common/Nave9/Progetto/Binaries/Win64/Nave9-Win64-Shipping.exe", &finto::a_64_bit());
+    let nave = in_steam("Nave9");
+    assert_eq!(perche_no(&[], &guarda_adesso(&nave)), None);
+    fs::create_dir(nave.cartella.join("EasyAntiCheat")).unwrap();
+    assert!(perche_no(&[], &guarda_adesso(&nave)).unwrap().contains("Easy Anti-Cheat"));
+    // fuori da Steam: la cartella accanto e' di un altro gioco. Senza sapere dove finisce il gioco si guarda anche li'
+    p.file_byte("Giochi/Altri/Zattera9/zattera.exe", &finto::a_64_bit());
+    fs::create_dir_all(p.d.join("Giochi/Altri/EasyAntiCheat")).unwrap();
+    let zattera = Gioco { nome: "Zattera9".into(), cartella: p.d.join("Giochi/Altri/Zattera9"), ..Default::default() };
+    let sa = guarda_adesso(&zattera);
+    assert_eq!(perche_no(&[], &sa), None);
+    assert!(perche_no(&[], &Sa { sua: None, ..sa.clone() }).unwrap().contains("Easy Anti-Cheat"));
+    // un programma scelto fuori dalla cartella del gioco: non si sa dov'e' il gioco, si sale come sempre
+    let fuori = Sa { programma: Some(p.d.join("Giochi/Altri/Zattera9/zattera.exe")), sua: Some(comune.join("Drago2")), ..sa };
+    assert!(perche_no(&[], &fuori).unwrap().contains("Easy Anti-Cheat"));
+}
+
+fn programma_in(cartella: &Path, dove: &str) -> PathBuf {
+    let p = cartella.join(dove);
+    fs::create_dir_all(p.parent().unwrap()).unwrap();
+    fs::write(&p, finto::a_64_bit()).unwrap();
+    p
+}
+
+/// Di un gioco aggiunto a mano la cartella e' indovinata dal programma, e puo' stare sotto quella vera: l'anti-cheat
+/// piu' su si vede lo stesso.
+#[test]
+fn di_uno_aggiunto_a_mano_si_guarda_anche_sopra() {
+    let p = Prova::nuova();
+    pronto(&p);
+    let aggiunto = |x: a_mano::AMano| Gioco { negozio: Negozio::AMano, nome: x.nome, programma: Some(x.programma), cartella: x.cartella, mista: !x.sua, ..Default::default() };
+    let no = |g: &Gioco| {
+        let mut g = g.clone();
+        crate::giochi::riconosci(&mut g, &Ferma::nuovo());
+        perche_no(&g.anticheat, &guarda_adesso(&g))
+    };
+    for (programma, sotto, quale) in [
+        ("Caccia9/bin/win_x64/CacciaGame.exe", "Caccia9/EasyAntiCheat", "Easy Anti-Cheat"),
+        ("Vela9/Progetto/Binaries/Win64/Vela-Win64-Shipping.exe", "Vela9/EasyAntiCheat", "Easy Anti-Cheat"),
+        ("Lago9/Game/lago.exe", "Lago9/BattlEye", "BattlEye"),
+    ] {
+        let g = aggiunto(a_mano::proposta(&p.file_byte(&format!("Giochi/{programma}"), &finto::a_64_bit())));
+        assert_eq!(no(&g), None, "{programma}");
+        fs::create_dir_all(p.d.join("Giochi").join(sotto)).unwrap();
+        assert!(no(&g).is_some_and(|x| x.contains(quale)), "{programma}");
+    }
+    // il programma vero sta tanto piu' sotto di quello scelto: si guarda sopra la cartella, non solo sopra di lui
+    let chi = p.file_byte("Giochi/Nodo9/Parte9/Parte9.exe", &finto::programma(0x14c, 1));
+    let sotto = p.file_byte("Giochi/Nodo9/Parte9/a/b/c/d/Parte9_DX12.exe", &finto::a_64_bit());
+    let g = aggiunto(a_mano::proposta(&chi));
+    assert_eq!((guarda_adesso(&g).programma, no(&g)), (Some(sotto.clone()), None));
+    fs::create_dir_all(p.d.join("Giochi/Nodo9/EasyAntiCheat")).unwrap();
+    assert!(no(&g).is_some_and(|x| x.contains("Easy Anti-Cheat")));
+    // lo stesso col programma scelto dopo, e quando si mette davvero
+    let scelto = guarda_con(&g, &sotto, &Ferma::nuovo());
+    assert!(perche_no(&[], &scelto).is_some_and(|x| x.contains("Easy Anti-Cheat")));
+    assert!(metti(&g, &scelto, false, &Ferma::nuovo(), &|_, _| {}).unwrap_err().to_string().contains("Easy Anti-Cheat"));
+    // proprio nella cartella dell'utente, dove stanno anche Download e Desktop
+    let casa = ambiente::casa();
+    for (programma, cima) in [("Due9/bin/x64/due.exe", "Due9"), ("Tre9/Progetto/Binaries/Win64/Tre-Win64-Shipping.exe", "Tre9")] {
+        let g = aggiunto(a_mano::proposta(&programma_in(&casa, programma)));
+        assert_eq!(no(&g), None, "{programma}");
+        // un installatore no: in Download ci stanno quelli scaricati
+        fs::write(casa.join(cima).join("EasyAntiCheat_Setup.exe"), "").unwrap();
+        assert_eq!(anticheat_intorno(&guarda_adesso(&g)), None, "{programma}");
+        fs::create_dir(casa.join(cima).join("EasyAntiCheat")).unwrap();
+        assert!(no(&g).is_some_and(|x| x.contains("Easy Anti-Cheat")), "{programma}");
+        fs::remove_dir(casa.join(cima).join("EasyAntiCheat")).unwrap();
+        fs::write(casa.join(cima).join("start_protected_game.exe"), "").unwrap();
+        assert!(no(&g).is_some_and(|x| x.contains("Easy Anti-Cheat")), "{programma}");
+    }
+    // il nome l'ha cambiato l'utente: vale anche quello della cartella
+    let chi = p.file_byte("Giochi/Valorant/Valorant Launcher.exe", &finto::a_64_bit());
+    p.file_byte("Giochi/Valorant/live/Valorant.exe", &finto::a_64_bit());
+    let g = Gioco { nome: "Il mio gioco".into(), ..aggiunto(a_mano::proposta(&chi)) };
+    assert_eq!(guarda_adesso(&g).programma, Some(p.d.join("Giochi/Valorant/live/Valorant.exe")));
+    assert!(no(&g).is_some_and(|x| x.contains("Vanguard")));
+    // il nome lo dice solo il programma, o una cartella piu' su
+    for (programma, quale) in [
+        ("Overwatch/_retail_/Overwatch.exe", "Warden"),
+        ("World of Warcraft/_retail_/Wow.exe", "Warden"),
+        ("VALORANT/live/ShooterGame/Binaries/Win64/VALORANT-Win64-Shipping.exe", "Vanguard"),
+    ] {
+        let g = aggiunto(a_mano::proposta(&programma_in(&p.d.join("Giochi/drive_c/Program Files"), programma)));
+        assert!(no(&g).is_some_and(|x| x.contains(quale)), "{programma}: {:?}", no(&g));
+    }
+    // i nomi che hanno tutte le cartelle non sono di nessun gioco
+    for n in ["Giochi", "Games", "My Games", "Steam", "SteamLibrary", "common", "Epic Games", "GOG Games", "Riot Games", "Battle.net", "Program Files", "drive_c", "live", "_retail_", "Game", "bin", "x64", "Win64", "Binaries", "Launcher", "Client"] {
+        assert!(anticheat::di(n, None, None, &|| false).is_empty(), "{n}");
+    }
+    // due giochi nella stessa cartella, trovati cercando li' dentro: l'anti-cheat e' di tutti e due
+    p.file_byte("Raccolta/Doppio9/Campagna/campagna.exe", &finto::a_64_bit());
+    p.file_byte("Raccolta/Doppio9/Rete/rete.exe", &finto::a_64_bit());
+    fs::create_dir_all(p.d.join("Raccolta/Doppio9/EasyAntiCheat")).unwrap();
+    let v = a_mano::cerca_in(&p.d.join("Raccolta"), &[], &Ferma::nuovo()).unwrap();
+    assert!(!v.is_empty());
+    for g in v.into_iter().map(aggiunto) {
+        assert!(no(&g).is_some_and(|x| x.contains("Easy Anti-Cheat")), "{g:?}");
+    }
+}
+
 /// L'elenco della finestra e' di prima: intanto Steam ha detto che il gioco ha il VAC, che nella cartella non si vede.
 #[test]
 fn l_anticheat_saputo_dopo_ferma_tutto() {
@@ -321,6 +575,7 @@ fn l_anticheat_saputo_dopo_ferma_tutto() {
     assert_eq!(foto(&g.cartella), prima);
 }
 
+/// Non si riesce a scrivere tutto: si toglie quello che si era messo. Interrotti a meta': «togli» sa cosa togliere.
 #[test]
 fn a_meta_si_torna_indietro() {
     let p = Prova::nuova();
@@ -445,6 +700,59 @@ fn un_file_con_un_altra_impronta_non_si_mette() {
     ferma.ferma();
     assert!(matches!(metti(&g, &guarda_adesso(&g), false, &ferma, &|_, _| {}), Err(Errore::Annullato)));
     assert_eq!(foto(&g.cartella), prima);
+}
+
+/// Quali giochi di questo computer sanno usare qualcosa, e perche' OptiScaler non si puo' mettere. Legge e basta.
+#[test]
+#[ignore = "legge i giochi veri di questo computer"]
+#[allow(clippy::print_stdout)]
+fn su_questo_computer() {
+    let vero: Arc<dyn crate::giochi::registro::Registro> = Arc::new(crate::giochi::registro::Vero);
+    ambiente::innesti::metti("giochi.registro", vero);
+    for mut g in crate::giochi::trova().giochi {
+        crate::giochi::completa(&mut g, &Ferma::nuovo());
+        let sa = guarda_adesso(&g);
+        let programma = sa.programma.as_deref().map(|p| p.strip_prefix(&g.cartella).unwrap_or(p).display().to_string()).unwrap_or_default();
+        println!("{} | {} | unity {} | {} | {programma} | {}", g.nome, sa.elenco().join(" "), sa.unity, g.anticheat.join("+"), perche_no(&g.anticheat, &sa).unwrap_or_else(|| "si puo' mettere".into()));
+    }
+    ambiente::innesti::togli("giochi.registro");
+}
+
+/// Coi file veri: si scaricano, si mettono accanto a due giochi finti e si tolgono. Non parte niente.
+/// `ORGANIZER_PROVA_DLSS`: una cartella dove lasciare i giochi finti coi file messi, per guardarli.
+#[test]
+#[ignore = "scarica 77 MB da GitHub"]
+#[allow(clippy::print_stdout)]
+fn coi_file_veri() {
+    let copia = ambiente::variabile_piena("ORGANIZER_PROVA_DLSS").map(PathBuf::from);
+    let p = Prova::nuova();
+    pronto(&p);
+    p.ambiente("ORGANIZER_SENZA_RETE", None);
+    assert_eq!(da_scaricare(true), (OPTISCALER.byte + FSR.byte + UNITY.byte) as u64);
+    p.file_byte("Giochi/Uno/Uno.exe", &finto::a_64_bit());
+    p.file_byte("Giochi/Uno/UnityPlayer.dll", &finto::programma(0x8664, 2022));
+    for (g, unity) in [(con_dlss(&p), false), (gioco(&p, "Uno"), true)] {
+        let prima = foto(&g.cartella);
+        let sa = guarda_adesso(&g);
+        let d = sa.programma.as_ref().unwrap().parent().unwrap().to_path_buf();
+        metti_senza_avanzare(&sa, unity).unwrap();
+        assert_eq!(da_scaricare(unity), 0, "la seconda volta non si scarica");
+        let mut messi: Vec<String> = nomi(&g.cartella).into_iter().filter(|n| !prima.iter().any(|(x, _)| x == n)).collect();
+        messi.sort();
+        println!("{messi:#?}");
+        let ini = fs::read_to_string(d.join(INI)).unwrap();
+        assert!(ini.contains("\nDx12Upscaler=fsr31") && ini.contains("\nFsrAgilitySDKUpgrade=false") && ini.contains("\nCheckForUpdate=false"));
+        assert_eq!(ini.contains("\nLoadAsiPlugins=true"), unity);
+        if let Some(dove) = &copia {
+            for (n, dati) in foto(&g.cartella).into_iter().filter(|(n, _)| !n.ends_with('/')) {
+                let q = dove.join(if unity { "unity" } else { "dlss" }).join(n);
+                fs::create_dir_all(q.parent().unwrap()).unwrap();
+                fs::write(q, dati).unwrap();
+            }
+        }
+        assert!(togli(&d).unwrap().is_empty());
+        assert_eq!(foto(&g.cartella), prima);
+    }
 }
 
 #[test]

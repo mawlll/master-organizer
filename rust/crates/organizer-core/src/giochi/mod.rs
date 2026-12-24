@@ -102,6 +102,8 @@ pub struct Gioco {
     /// senza un negozio: il programma da far partire ([`a_mano::avvia`])
     pub programma: Option<PathBuf>,
     pub anticheat: Vec<String>,
+    /// uno di loro lavora con un driver di sistema: lo dichiara la scheda di Steam, anche quando non dice quale
+    pub driver: bool,
     /// con chi si gioca, se lo si e' chiesto a Steam ([`online::controlla`])
     pub online: Option<online::Gioca>,
 }
@@ -193,10 +195,17 @@ pub fn riconosci(g: &mut Gioco, ferma: &Ferma) {
     }
     // di una cartella con dentro altro ne' il peso ne' i file sono quelli del gioco
     let sua = (!g.mista).then_some(g.cartella.as_path());
+    let mut trovati = anticheat::di(&g.nome, id_di_steam(g), sua, &|| ferma.richiesto());
+    // quello di Valve c'e' solo nella copia di Steam
+    trovati.retain(|a| a != anticheat::VAC || puo_essere_di_steam(g));
+    // la scheda di Steam ne dichiarava uno senza dire quale: adesso il nome c'e'
+    let senza_nome = t(anticheat::PROPRIO);
+    if !trovati.is_empty() && !trovati.contains(&senza_nome) {
+        g.anticheat.retain(|a| *a != senza_nome);
+    }
     // quelli che si sanno gia' restano: [`a_mano::trova`] ci mette quelli del gioco che lo contiene
-    for a in anticheat::di(&g.nome, id_di_steam(g), sua, &|| ferma.richiesto()) {
-        // quello di Valve c'e' solo nella copia di Steam
-        if !g.anticheat.contains(&a) && (a != anticheat::VAC || puo_essere_di_steam(g)) {
+    for a in trovati {
+        if !g.anticheat.contains(&a) {
             g.anticheat.push(a);
         }
     }

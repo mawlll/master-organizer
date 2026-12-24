@@ -470,6 +470,8 @@ mod prove {
 
     /// Le risposte come le danno i siti (forma copiata il 23/12/2026); `None` = il sito non risponde.
     fn siti(p: &Prova, risponde: fn(&str) -> bool) -> Arc<Mutex<Vec<String>>> {
+        // su un Mac vero il Paese si chiede al sistema, con un programma
+        p.sistema(crate::ambiente::Sistema::Linux);
         let ora = chrono::Utc::now().timestamp();
         let promo = |da: i64, a: i64, sconto: i64| {
             json!([{ "promotionalOffers": [{ "startDate": data(da), "endDate": data(a), "discountSetting": { "discountType": "PERCENTAGE", "discountPercentage": sconto } }] }])
@@ -537,6 +539,8 @@ mod prove {
     #[test]
     fn le_quattro_fonti_insieme() {
         let p = Prova::nuova();
+        // sul Mac il Paese lo direbbero le impostazioni di chi collauda, non LC_ALL
+        p.sistema(crate::ambiente::Sistema::Linux);
         p.ambiente("LC_ALL", Some("it_IT.UTF-8"));
         let chiesti = siti(&p, |_| true);
         let r = cerca(&Ferma::nuovo()).unwrap();
@@ -627,6 +631,7 @@ mod prove {
     #[test]
     fn risposte_strane() {
         let p = Prova::nuova();
+        p.sistema(crate::ambiente::Sistema::Linux);
         for strana in ["", "[]", "{}", "null", "<html>", r#"{"data":{"Catalog":{"searchStore":{"elements":[1,null,{"title":5,"promotions":[]}]}}},"results_html":"","response":{}}"#] {
             let finto: ScaricaFinto = Arc::new(move |_| Ok(strana.as_bytes().to_vec()));
             p.innesta("rete.scarica", finto);

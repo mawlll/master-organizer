@@ -96,6 +96,10 @@
     "把你的邮件连同附件备份到文件夹（IMAP、Gmail、Outlook），并把 Spotify、YouTube、Trakt 等服务中的播放列表、收藏和已观看的内容保存为始终属于你的文件。"
    ],
    [
+    "电子游戏",
+    "把 Steam、Epic、GOG 和其他一些商店的游戏放在同一个列表中，显示占用的空间和反作弊（如果能识别）。当前可领取的免费游戏，以及通过 OptiScaler 用 FSR 代替 DLSS。在 Windows 上还有影响性能的设置，以及是什么导致游戏卡顿。"
+   ],
+   [
     "标签",
     "批量处理 mp3、m4a、flac、ogg 和 opus 的标签与封面，以及 PDF 和 EPUB 的元数据：统一的值、取自文件名，或按编号。可从日志撤销。"
    ],
@@ -361,6 +365,19 @@
   "a_avv": "APK 签名所用证书的 SHA-256 指纹是 <code class=\"impronta\">{c}</code>。用 Android 工具核对：<code>apksigner verify --print-certs {f}</code>。应用的更新始终使用同一证书：Android 会拒绝在其上安装由他人签名的 APK。"
  },
  "novita": {
+  "0.28.0": [
+   "新增“电子游戏”分组。“已安装的游戏”：把 Steam、Epic、GOG、Xbox、Ubisoft Connect、Battle.net、EA、Riot、Rockstar 和 Heroic 的游戏放在同一个列表中，显示占用空间、上次游玩时间、游戏时长和反作弊。反作弊是根据游戏文件、游戏列表，以及（在“在线检查”之后）Steam 的声明识别的：即使没有发现，也可能仍然存在。在 Linux 上读取 Steam 和 Heroic，在 Mac 上还读取 Epic。",
+   "“已安装的游戏”：启动、卸载以及（对 Steam 游戏）验证文件都通过商店进行。没有商店的游戏由你自己添加；商店未提供的游戏时长可以手动填写或由程序统计。“在线检查”在你回答“是”之后，向 Steam 询问哪些游戏是联网游玩的，以及它们声明了哪种反作弊。在 Windows 上可以压缩游戏的文件夹。",
+   "“免费游戏”：目前可以在 Epic、Steam、GOG、IndieGala、itch.io 等处免费领取的游戏，并显示原价和截止时间（如果网站提供），以及用你的账户领取的页面。程序不会领取任何东西：它会打开页面。",
+   "“游戏性能”（Windows）：屏幕刷新率（先试用 15 秒），以及重要的设置（游戏模式、游戏栏录制、电源计划，以及 Windows 11 上的窗口化游戏），可以更改，也可以恢复原状。内存、显卡驱动程序和保护功能只读取。在 Linux 和 Mac 上，此板块只给出几条提示。",
+   "“DLSS 与 FSR”：显示哪些游戏已经可以使用 DLSS、FSR 或 XeSS，并在你要求时把 OptiScaler 放到游戏旁边，让它使用 AMD 的 FSR。它只添加自由软件的新文件，“移除 OptiScaler”会把它们删掉。在识别出反作弊的地方绝不安装。对于其他网络游戏，它会发出警告，但不会拒绝安装：请只在单人游玩时使用。适用于 Windows 以及使用 Proton 的 Linux，不适用于 Mac。",
+   "“游戏卡顿”（仅限 Windows）：在你玩游戏时记录，并给出每次卡顿最可能的原因，例如驱动程序、磁盘、其他程序或显卡。它使用 Stuttometer，这是另一位作者开发的免费开源程序，只有在你要求时才下载；需要管理员权限。",
+   "“已安装的游戏”和“DLSS 与 FSR”：现在也能按游戏在其他商店（Battle.net、EA app、Epic、Xbox、Ubisoft Connect、Riot）中的名称识别反作弊，已核对 155 个名称，其中一些取自商店中的标题。",
+   "“点击与宏”：首次启动前，会请你阅读关于网络游戏的提醒，只需一次。在你接受之前，F6 和 F7 不会启动任何操作。",
+   "已修复（“监视”）：开启监视时已经在文件夹中的文件，在你修改或重命名后不再被当作新文件。通过撤销放回原处的文件也是如此。",
+   "已修复（“监视”，Linux 和 Mac）：如果被监视文件夹所在的磁盘断开后又重新连接，其中的文件不再全部显示为新文件。如果整理的目标磁盘断开，文件会留在原处等待，而不是落入在其位置留下的空文件夹中。",
+   "需要了解的限制：“DLSS 与 FSR”在 Windows 11 上用 Radeon RX 6600 和一个像游戏那样请求 DLSS 的测试程序（DirectX 12 和 11）试过，没有在商业游戏中试过。压缩在一款真实游戏的副本上试过。尚未在真实情况下试过的有：用 Stuttometer 进行的记录；更改屏幕刷新率和“游戏性能”的开关（用假的屏幕和假的 Windows 注册表测试过）；通过商店启动、验证和卸载；游戏时长的统计；整个分组在 Linux 和 Mac 上配合真实游戏的使用。"
+  ],
   "0.27.1": [
    "已修复（Windows）：开启“以管理员身份运行”后，计划任务不再启动。现在只有在打开窗口时才请求权限，计划任务以普通权限运行。你的选择会保留：首次打开时会自动修正。",
    "已修复：显卡中断时（驱动更新或卡死），程序不再在任务进行到一半时关闭，而是让任务完成，然后自动重新打开窗口。",
@@ -450,8 +467,8 @@
    "监视：可同时监视多个文件夹；停止后重新启动，待处理的文件仍留在列表中；空文件（尚未开始的下载）不计算在内。",
    "新版块“关于”：网站、源代码、第三方程序许可证和捐赠。",
    "硬件监控：实时显示处理器、内存、显卡、磁盘和网络，也可放在桌面小组件中。",
-   "程序：起初列表中有约二十个常用程序，均未勾选；<strong>添加本机的程序</strong>可把本机已安装的程序加进去。",
-   "换新电脑：<strong>开始搜索</strong>显示本机的程序：只有保持勾选的才会写入文件。",
+   "程序：起初列表中有约二十个常用程序，均未勾选；“添加本机的程序”可把本机已安装的程序加进去。",
+   "换新电脑：“开始搜索”显示本机的程序：只有保持勾选的才会写入文件。",
    "磁盘健康：硬盘提供数据时，即使没有管理员权限也能读取温度、通电时间和错误。",
    "新增“移动程序”（Windows）：无需重装即可把程序移到另一块磁盘，仅限无风险的情况。",
    "winget 和 Homebrew 更新不再出现黑色窗口：每个程序都有进度条和“停止”按钮。",
@@ -633,6 +650,10 @@
       "「网络」部分的速度测试，在你启动时：与 speed.cloudflare.com（Cloudflare, Inc.）交换测试数据，对方会收到你的 IP 地址；选择“测试速度”时，数据改为与 Ookla（Ookla, LLC）的 Speedtest 服务器交换，Ookla 会收到你的 IP 地址和测试数据；",
       "「可搜索 PDF」部分，首次使用某种语言时：语言包从 GitHub（GitHub, Inc.）下载，对方会收到你的 IP 地址。文档在你的电脑上读取，不会发送到任何地方；",
       "「音乐库」部分，如果保持勾选「在网上查找年份和封面」：艺术家和专辑连同你的 IP 地址会发送给 MusicBrainz 和 Cover Art Archive（Internet Archive）；",
+      "“免费游戏”板块，在你按下<strong>搜索免费游戏</strong>时，或者在你勾选了<strong>打开此页面时自动搜索</strong>的情况下打开该板块时：程序从 Epic Games、Steam（Valve）、IndieGala 和 GamerPower 读取优惠列表。它们会收到你的 IP 地址和程序的版本号；Epic Games 和 Steam 还会收到电脑上设置的国家/地区，因为各国家/地区的优惠不同。不需要账户，也不会发送任何关于你的游戏的信息。领取游戏的页面在你的浏览器中打开，且只有在你要求时才打开；",
+      "“已安装的游戏”板块，仅在你按下<strong>在线检查</strong>并回答“是”时：程序向 Steam（Valve）询问你的哪些游戏是联网游玩的、它们声明了哪种反作弊，并从 GitHub（GitHub, Inc.）下载最新的反作弊列表（AreWeAntiCheatYet 项目）。Steam 会收到你的 IP 地址、程序的版本号，以及 Steam 游戏在商店中的编号、其他游戏的名称（手动添加的游戏按你输入的名称），但不会收到你的账户；GitHub 会收到你的 IP 地址和程序的版本号。回复保留在你的电脑上。该板块的其余内容都从电脑上读取（商店写入电脑的内容、游戏的文件夹），不发出任何网络请求；",
+      "“DLSS 与 FSR”板块，仅在你按下<strong>安装 OptiScaler</strong>并回答“是”时，且仅在首次需要它们时：从 GitHub（GitHub, Inc.）下载 OptiScaler、AMD 的 FSR 库（FidelityFX），以及（对需要它的 Unity 游戏）UnityUpscalerBridge，对方会收到你的 IP 地址和程序的版本号。每个文件的校验值都会经过验证，不会发送任何关于你的游戏的信息。之后 OptiScaler 在游戏内部运行：Master Organizer 会关闭它检查新版本的功能，否则它会自行检查；",
+      "“游戏卡顿”板块（仅限 Windows），仅在你按下<strong>安装</strong>并回答“是”时：从 GitHub（GitHub, Inc.）下载 Stuttometer，对方会收到你的 IP 地址和程序的版本号，并验证其 SHA-256 校验值。Master Organizer 从 Stuttometer 写在电脑上的文件中读取记录，不会把它发送给任何人；",
       "“媒体”板块的详情和封面，应你的要求：搜索的标题和作者连同你的 IP 地址会发送到 TMDB、MusicBrainz、Cover Art Archive（Internet Archive）、Open Library（Internet Archive）或 AniList，各自适用其隐私声明；其中一些位于欧盟之外。"
      ]
     ]
@@ -714,7 +735,7 @@
    [
     "窗口与操作方式",
     [
-     "左侧是菜单，分为几组：概览、文件工具、检查、自动、媒体和系统。右侧是所选的分区，带有标题和一行帮助。底部是状态栏，显示进度、<strong>停止</strong>按钮、消息、<strong>浅色主题</strong>或<strong>深色主题</strong>按钮以及<strong>信息与许可证</strong>。",
+     "左侧是菜单，分为几组：概览、文件工具、检查、自动、媒体、导出、电子游戏、电脑和系统。右侧是所选的分区，带有标题和一行帮助。底部是状态栏，显示进度、<strong>停止</strong>按钮、消息、<strong>浅色主题</strong>或<strong>深色主题</strong>按钮以及<strong>信息与许可证</strong>。",
      "程序打开后从<strong>主页</strong>开始：每个分区一个图块，用两行文字说明它的用途。点击图块即可打开该分区。",
      "要直接跳到某个分区，请按 <kbd>Ctrl</kbd>+<kbd>K</kbd>（在 Mac 上按 <kbd>Cmd</kbd>+<kbd>K</kbd>），然后输入分区名称或你想做的事情的一部分。<kbd>Enter</kbd> 打开找到的第一个分区，<kbd>Esc</kbd> 关闭搜索。",
      "几乎每个分区都针对一个文件夹工作。你可以用三种方式选择它：",
@@ -1109,6 +1130,107 @@
     ]
    ],
    [
+    "已安装的游戏",
+    [
+     "一个列表，汇集 Steam、Epic、GOG、Ubisoft、Battle.net、EA、Riot、Rockstar、Xbox 和 Heroic 的游戏。它读取各商店写在电脑上的内容：不联网，不需要账户，不做任何更改。Steam 和 Heroic 在 Mac 和 Linux 上也可用，Epic 在 Mac 上也可用，其余仅限 Windows。<strong>搜索游戏</strong>会重新读取列表。",
+     "用<strong>添加游戏...</strong>添加没有商店的游戏：选择启动它的程序，核对名称和文件夹，然后确认。<strong>在文件夹中搜索...</strong>可以找到许多游戏，并在你同意后添加。<strong>从列表中移除</strong>会移除该行：文件会保留。",
+     "每一行显示商店、占用空间、上次游玩时间、游戏时长、反作弊、联网、状态和文件夹。商店未提供的占用空间会根据文件夹计算。识别出反作弊的游戏以橙色显示。",
+     "如果商店不提供游戏时长，你可以用<strong>填写游戏时间...</strong>自己填写。使用<strong>从现在开始统计游戏时间</strong>，在询问你之后，程序会从你填写的时长开始统计：每分钟查看一次有哪些程序处于打开状态。它只读取游戏所在的位置，任何内容都不会离开电脑。只有在 Master Organizer 打开时才统计，即使它只是时钟旁的图标。",
+     "<strong>在线检查</strong>在询问你之后，向 Steam 询问哪些游戏是联网游玩的、与谁对战，以及它们的商店页面声明了哪种反作弊，并从 GitHub 下载当天的反作弊列表（AreWeAntiCheatYet）。它们会收到你的 IP 地址以及带版本号的名称“Organizer”；Steam 还会收到它自己的游戏的编号和其他游戏的名称（手动添加的游戏按你输入的名称），但不会收到你的账户。对于在别处购买的游戏，以 Steam 上同名的游戏为准：它可能是另一个版本。",
+     "反作弊是根据游戏文件夹中的文件、Steam 商店页面的声明（在“在线检查”之后）以及游戏列表识别的：包括程序内置的列表（AreWeAntiCheatYet、GamingOnLinux 以及其他商店给同一批游戏起的名称）和下载的列表。即使没有发现，也可能仍然存在：该列显示“未识别”，绝不会说某个游戏没有反作弊。",
+     "<strong>启动</strong>、<strong>验证文件</strong>和<strong>从商店卸载</strong>都通过商店进行：程序请商店来完成这项工作。卸载需要你在商店中确认，对某些商店则是在 Windows 设置中确认。验证仅适用于 Steam；Riot、EA 和 Rockstar 不支持启动。对于 GOG，会在 Galaxy 中打开游戏的页面，你在那里启动或移除游戏；对于 Heroic，没有卸载功能。未保存到云端的存档可能会丢失：请先复制它们。",
+     "仅限 Windows：<strong>压缩文件夹</strong>使用 Windows 的压缩功能。它会先告诉你大约能释放多少空间，并征求你的同意。程序、库和反作弊文件不会被触及。每个文件都会重新读取：如果与之前不完全相同，就恢复为未压缩状态，并停止工作；如果其他程序一直打开着它，导致无法重新读取，程序会告诉你。它不制作副本：无法恢复原状的文件需要你从商店或自己的副本中找回。需要 NTFS 磁盘；使用 DirectStorage 的游戏会被拒绝。<strong>取消压缩</strong>会把文件恢复原状。不建议用于网络游戏。已在一款真实游戏的副本上试过：每个文件都保持完全相同。",
+     "顶部始终有一行关于网络游戏的说明，带有<strong>阅读提醒</strong>：自动点击、宏和被替换的文件可能导致你被踢出或封禁。在压缩之前，你需要接受一次完整的文本。选中带有反作弊的游戏时，按钮下方会显示你面临的风险。"
+    ]
+   ],
+   [
+    "免费游戏",
+    [
+     "按商店显示目前可以免费领取的游戏，以及领取的页面。程序不会领取任何东西：它打开页面，其余由你用自己的账户完成。",
+     "优惠来自四个公开来源，无需账户：Epic Games 的每周促销、Steam 的 100% 折扣、IndieGala 的页面和 GamerPower 的列表，后者还涵盖 GOG、itch.io、游戏主机和手机。按下<strong>搜索免费游戏</strong>。勾选<strong>打开此页面时自动搜索</strong>后，如果列表尚不存在、已超过一小时，或者在此期间有优惠开始或过期，打开页面时会自动开始搜索；不勾选时，程序只在你按下按钮时才联网。",
+     "每一行显示游戏、领取的地方、类型（游戏、附加内容、试玩、其他）、原价、截止时间和页面。即将结束的优惠排在前面；尚未开始的排在最后，以灰色显示。已过期的不显示，两个来源都报告的优惠只出现一次。<strong>显示</strong>可在“完整游戏”、“游戏附加内容”、“试玩和测试版”和“全部”之间选择；<strong>名称或商店</strong>用于筛选。",
+     "按钮：",
+     [
+      "<strong>去领取</strong>在浏览器中打开所选优惠的页面（如果优惠已经开始）：在那里用你的账户登录并领取；",
+      "<strong>复制地址</strong>复制该页面的地址；",
+      "<strong>如何领取</strong>说明步骤；如果 GamerPower 提供了说明，还会附上其说明（英文）；",
+      "<strong>Amazon Prime 游戏</strong>打开 Amazon 的页面：这些游戏需要订阅，并且只能在其网站上查看。"
+     ],
+     "每个网站收到的内容：你的 IP 地址，以及带程序版本号的名称“Organizer”。Epic Games 和 Steam 还会收到电脑上设置的国家/地区，因为各国家/地区的促销不同。没有任何一方会收到你的账户或你的游戏列表。当你打开页面时，与网站通信的是你的浏览器。对于只有 GamerPower 报告的优惠，页面位于 GamerPower 网站上。",
+     "如果某个网站没有响应，会有一行说明是哪一个，其优惠也会缺失。如果某个页面要求提供银行卡、其他账户的密码或下载不明程序，请离开该页面。"
+    ]
+   ],
+   [
+    "游戏性能",
+    [
+     "显示少数几项可能拖慢游戏的因素，并在可能的情况下更改它们。没有人能保证你能提升多少。不会关闭电脑的保护功能，也不会触及游戏文件。<strong>重新读取</strong>刷新你看到的内容。",
+     "在 Windows 上，每个屏幕都会显示分辨率、刷新率（Hz）以及是否还能更高。从菜单中选择另一个刷新率：这是 15 秒的试用。按<strong>保留此刷新率</strong>则保留。按<strong>还原</strong>，屏幕立即恢复原样；如果你不回应，或者关闭程序，它会自动恢复。",
+     "下面是四项 Windows 设置：",
+     [
+      "<strong>Windows 的游戏模式</strong>：Windows 优先处理游戏并推迟更新。最好保持开启；",
+      "<strong>游戏栏录制</strong>：如果你从不用游戏栏录制视频，可以将其关闭。关闭后，它的剪辑和截图功能将不再可用；",
+      "<strong>窗口化游戏优化</strong>：适用于窗口或无边框模式下的 DirectX 10 和 11 游戏。仅在 Windows 11 上存在，并从下次启动游戏时生效；",
+      "<strong>电源计划</strong>：选择“节能”时，处理器在游戏中也会低速运行，此时会出现<strong>切换到«平衡»</strong>。只检查电源计划：位于 Windows 设置中的电源模式和“节能模式”开关仍可能拖慢速度。"
+     ],
+     "前三项用<strong>开启</strong>和<strong>关闭</strong>更改。在更改四项中的任何一项之前，程序会把原来的状态记在其数据中的 <span class=\"file\">giochi_impostazioni.json</span> 文件里。只要该值仍是程序设置的值，就会出现<strong>恢复原状</strong>，可将其恢复为之前的状态。如果你在此期间从 Windows 更改过它，程序不会动它。",
+     "其余内容只读取，并附有说明：",
+     [
+      "<strong>内存</strong>：以什么速度运行，以及内存条是否标称更高的速度。只能在 BIOS 中更改；",
+      "<strong>显卡驱动程序</strong>：日期，如果已超过九个月会有提示；",
+      "<strong>硬件加速 GPU 计划</strong>：已开启、已关闭或不可用；",
+      "<strong>电脑的保护功能</strong>：Secure Boot、TPM 2.0 和内存完整性。其中任何一项关闭时，有些网络游戏无法启动。"
+     ],
+     "此板块中的任何操作都不需要管理员权限。更改刷新率和 Windows 的开关是用假的屏幕和假的注册表测试的，尚未在真实的 Windows 上测试。",
+     "在 Mac 和 Linux 上没有可更改的内容。Mac 显示一行关于其游戏模式的信息：在 Apple 处理器和 macOS 14 或更高版本上，游戏进入全屏时它会自动开启。Linux 会说明是否安装了 GameMode，并提供<strong>复制此行</strong>来复制 <code>gamemoderun %command%</code>，以便放入 Steam 中游戏的启动选项，还会说明处理器速度是如何设置的。GameMode 会向游戏中加载一个小型库：如果网络游戏带有反作弊，请先阅读其规则。"
+    ]
+   ],
+   [
+    "DLSS 与 FSR",
+    [
+     "DLSS、FSR 和 XeSS 让游戏绘制较小的图像再将其放大：通常帧数更多，图像略微不那么清晰。真正的 DLSS 是闭源的，只能在 NVIDIA RTX 显卡上运行：无法从这里添加。OptiScaler 是其他作者开发的自由软件（GPL-3.0）：在带有 DLSS、FSR 2 或 XeSS 的游戏中，它让游戏使用 AMD 的 FSR，后者可在任何显卡上运行。",
+     "<strong>搜索游戏</strong>查看已安装的游戏。列表会说明每个游戏<strong>已支持</strong>什么（根据其文件判断，“未发现”不代表没有）、<strong>OptiScaler</strong>是否可以安装或已经存在，以及识别出的<strong>反作弊</strong>。",
+     "<strong>安装 OptiScaler</strong>会请你确认。第一次会从 GitHub 下载文件（对方会收到你的 IP 地址），并检查其校验值：如果不相符，就不会安装任何东西。它只从 OptiScaler 压缩包中取出自由文件。在游戏程序旁边，它只添加新文件：",
+     [
+      "<span class=\"file\">dxgi.dll</span>（这就是 OptiScaler）和 <span class=\"file\">OptiScaler.ini</span>；",
+      "<span class=\"file\">fakenvapi.dll</span> 和 <span class=\"file\">fakenvapi.ini</span>，如果缺少 NVIDIA 驱动程序；",
+      "<span class=\"file\">amd_fidelityfx_dx12.dll</span>，即 AMD 的 FSR，如果游戏在那里没有自带；",
+      "<span class=\"file\">OptiScaler.organizer.json</span>，即已安装内容的清单；",
+      "在什么都没有的 Unity 游戏（2019 或更新版本）中，还会在 <span class=\"file\">plugins</span> 文件夹中放入 UnityUpscalerBridge：这是一个年轻的项目，在许多游戏中它能改善图像，但不能提高速度。"
+     ],
+     "然后在游戏的图形设置中开启 DLSS、FSR 或 XeSS。Insert 键可打开 OptiScaler 菜单：如果打不开，说明游戏没有加载它。在 Linux 上，还需要在 Steam 的启动选项中加入一行：<strong>复制 Steam 命令行</strong>会复制它。",
+     "以下情况不会安装：",
+     [
+      "识别出反作弊：你可能会被封禁；",
+      "找不到游戏的程序，或者找到的程序位于 <span class=\"file\">Engine</span> 文件夹旁边，而且通常只是启动器：你可以用<strong>选择程序...</strong>指定正确的程序；",
+      "游戏不是 64 位的；",
+      "已经存在来自其他程序的 <span class=\"file\">dxgi.dll</span> 或其他使用这些名称之一的文件，或由他人安装的 OptiScaler；",
+      "你使用的是 Mac：它只能在 Windows 上或使用 Proton 的 Linux 上运行。"
+     ],
+     "<strong>移除 OptiScaler</strong>只移除由 Master Organizer 安装的文件，包括从其菜单更改的设置。请先关闭游戏。在此期间被更改的其他文件会保留，并会说明是哪一个。",
+     "仅适用于单人游玩：网络游戏可能把你踢出或封禁，即使没有识别出任何反作弊。反作弊是根据游戏文件夹中的文件、游戏列表，以及（在“已安装的游戏”中使用“在线检查”之后）Steam 商店页面的声明识别的。即使没有发现，也可能仍然存在：程序绝不会说某个游戏没有反作弊。如果之后在你已安装的地方出现了反作弊，该行会变为“需移除”。",
+     "已在 Windows 11 上用 Radeon RX 6600 和一个像游戏那样请求 DLSS 的测试程序测试过，使用 DirectX 12 和 11。未在商业游戏中测试。使用较新的 AMD 驱动程序时，在 DirectX 12 中由驱动程序提供自己的 FSR 4 而不是 3.1：这属于驱动程序，不属于 Master Organizer。"
+    ]
+   ],
+   [
+    "游戏卡顿",
+    [
+     "当游戏短暂卡住时，此板块会在你玩游戏时记录，然后在能找到原因时给出最可能的原因：驱动程序、磁盘、其他程序、显卡。这项工作由 Stuttometer 完成，它是另一位作者开发的免费开源程序（GPL-3.0），监听 Windows 事件而不触及游戏。它只能在 64 位 Windows（Intel/AMD）上运行，不能在 Mac 或 Linux 上运行。",
+     "Stuttometer 并未随附。<strong>安装</strong>会请你确认，从 GitHub 下载它（对方会收到你的 IP 地址），检查其 SHA-256 校验值，并放入程序数据中的 <span class=\"file\">Stuttometer</span> 文件夹。它没有数字签名：因此 Master Organizer 每次启动它之前都会再次检查校验值，如果校验值变了，或者其文件夹中有任何其他东西，就不会启动它。仍有一个限制：你的任何程序都可以写入该文件夹，而在检查之后放进去的库可能会被 Windows 加载。<strong>移除</strong>会将其移除。",
+     "记录需要管理员权限：只有这样才能读取 Windows 事件。如果没有权限，会出现<strong>以管理员身份运行</strong>：程序会关闭并以该权限重新启动，Windows 会请你确认。此后它总是以这种方式打开，直到你在<strong>主页</strong>中按下<strong>不使用管理员权限返回</strong>。Stuttometer 只在你记录时以管理员身份运行。",
+     "在<strong>游戏</strong>中输入游戏程序的名称，或从<strong>运行中的程序</strong>中选择。留空表示全部；如果游戏尚未打开，它会等待。按下<strong>玩游戏时记录</strong>，去玩游戏，然后回来按下<strong>停止记录</strong>。如果你还没有接受过，需要先接受关于网络游戏的提醒。即使窗口隐藏，记录也会继续，并在你关闭程序时停止。达到 2000 次卡顿后，它会自动停止并告知你。",
+     "列表中每次卡顿占一行：",
+     [
+      "<strong>时间</strong>和<strong>游戏</strong>；",
+      "<strong>内容</strong>：画面冻结、帧不均匀、桌面延迟或音频中断。加载画面会单独标记，不算作卡顿；",
+      "<strong>时长</strong>、<strong>最可能的原因</strong>和<strong>可信度</strong>；",
+      "<strong>来源</strong>：涉及的驱动程序或程序（在已知的情况下）。"
+     ],
+     "列表上方是最常见的三个原因，以及各自发生的次数和一条建议。选中一行会显示 Stuttometer 写下的详细信息，为英文。单独一次卡顿说明不了多少：请看最常出现的原因。如果 Windows 没有提供全部事件，此板块会提醒有些原因不会显示出来。",
+     "只保留最后一次记录：它位于程序数据中的 <span class=\"file\">scatti.jsonl</span> 文件里，打开此板块时会重新读取。",
+     "测量卡顿不会更改游戏文件，但没有人能保证反作弊会如何反应：对于网络游戏，请先阅读游戏的规则。Master Organizer 的开发者尚未测试过真实的记录。"
+    ]
+   ],
+   [
     "程序",
     [
      "一次安装你使用的程序，例如在刚装好的电脑上。列表只需写一次：<strong>打开列表</strong>打开列表文件（不存在时会创建），<strong>开始搜索</strong>重新读取它。起初列表中有约二十个常用程序，均未勾选；<strong>添加本机的程序</strong>可把本机已安装的程序加进去。",
@@ -1184,7 +1306,7 @@
     "点击与宏",
     [
      "按间隔自动点击，并可录制和重复鼠标与键盘宏。在任何窗口按 F8 (Mac: Esc) 即可全部停止。",
-     "只要程序开着，F6 就会启动自动点击，F7 启动所选的宏，在其他窗口中也可以。宏可以导出为文件，并在另一台电脑上导入：只导入你信任的宏。",
+     "只要程序开着，F6 就会启动自动点击，F7 启动所选的宏，在其他窗口中也可以。宏可以导出为文件，并在另一台电脑上导入：只导入你信任的宏。首次使用时，会请你阅读并接受关于网络游戏的提醒：在那之前，F6 和 F7 不会启动任何操作。",
      "如果 Master Organizer 不是以管理员身份运行，Windows 不允许在以管理员身份打开的窗口中点击或输入。",
      "Linux：Wayland 不允许程序这样做：需要 X11 (Xorg) 会话。"
     ]
@@ -1285,7 +1407,7 @@
       "Linux：~/.local/share/organizer（或 XDG_DATA_HOME 设置的文件夹）。"
      ],
      "隐私：没有账户，没有遥测。程序只在你要求时联网：用 winget、apt、dnf、zypper、pacman 或 Homebrew 安装，从 GitHub 下载 FFmpeg 和 ab-av1，以及“媒体”中的服务（TMDB、MusicBrainz、Cover Art Archive、Open Library、AniList），这些服务会收到所搜索的标题和你的 IP 地址。程序自己每次启动时从 Master Organizer 网站读取最新版本号：网站会收到你的 IP 地址和你使用的版本。可以在“设置”中关闭此功能。",
-     "速度测试（Ookla、speed.cloudflare.com）、「可搜索 PDF」的语言包（GitHub）以及「音乐库」中年份和封面的查找（MusicBrainz 和 Cover Art Archive）也始终只在你要求时才联网：它们会收到你的 IP 地址。",
+     "速度测试（Ookla、speed.cloudflare.com）、「可搜索 PDF」的语言包（GitHub）以及「音乐库」中年份和封面的查找（MusicBrainz 和 Cover Art Archive）也始终只在你要求时才联网：它们会收到你的 IP 地址。“电子游戏”分组也是如此：免费游戏（Epic、Steam、IndieGala、GamerPower）、“在线检查”（Steam 和 GitHub）以及 OptiScaler 和 Stuttometer 的下载（GitHub）。完整列表以及谁会收到什么，见“隐私”页面。",
      "有新版本发布时，底部栏会出现“版本 … 可用”按钮。如果当前安装能够自行更新（Windows 安装程序或单文件、AppImage、Linux 单文件、.deb、Arch 或 .rpm 软件包、Mac 应用），程序会询问“现在下载并安装吗？”：选择“是”后，它会从本站下载文件，检查 SHA-256 校验值和数字签名（Ed25519，使用内置于程序中的公钥），如有任何一项不符，就会删除文件且不会打开。随后进行安装：Windows 安装程序会自行关闭并重新打开，单文件和 AppImage 会被替换，Linux 软件包会向系统请求密码（pkexec），Mac 应用会在“应用程序”中被替换。Docker 内没有更新功能：请拉取新的镜像。在不支持的情况下，它会显示 SHA-256 校验值并打开下载页面。",
      "Master Organizer 是自由软件（GPL-3.0-or-later），按原样提供，不提供任何担保。请备份重要文件，检查预览，并只对你有权管理的文件使用它。"
     ]
@@ -1315,6 +1437,10 @@
       "7-Zip（LGPL-2.1 + unRAR）：在“压缩包”中打开 7z 和 rar。winget、Homebrew、apt（p7zip-full）、dnf/zypper（7zip）或 pacman（p7zip）；",
       "WinRAR / UnRAR（专有软件）：在缺少 7-Zip 时打开 rar 文件。Windows 上用 winget，Mac 上用 Homebrew；Linux 上没有；",
       "Ghostscript（AGPL-3.0）：压缩 PDF。winget、Homebrew、apt、dnf、zypper 或 pacman；",
+      "OptiScaler（GPL-3.0）：在“DLSS 与 FSR”中，让带有 DLSS、FSR 2 或 XeSS 的游戏使用 AMD 的 FSR。<strong>安装 OptiScaler</strong>从 GitHub 下载它，检查其 SHA-256 校验值，并只把其中的自由文件放到游戏旁边，包括供非 NVIDIA 显卡使用的 fakenvapi（MIT）：同一压缩包中的闭源库不会放入。<strong>移除 OptiScaler</strong>会删除它放入的内容。适用于 Windows 以及使用 Proton 的 Linux，不适用于 Mac；",
+      "AMD FidelityFX SDK（MIT）：OptiScaler 使用的 FSR 3.1 库，<span class=\"file\">amd_fidelityfx_dx12.dll</span>。它与 OptiScaler 一起从 GitHub 的 GPUOpen-LibrariesAndSDKs/FidelityFX-SDK 项目下载，并验证其校验值。使用较新的 AMD 驱动程序时，在 DirectX 12 游戏中，驱动程序本身可能提供自己的 FSR 4 而不是 3.1：这属于驱动程序，不属于 Master Organizer；",
+      "UnityUpscalerBridge（GPL-3.0）：为使用 Unity（2019 或更新版本）制作、既没有 DLSS 也没有 FSR 和 XeSS 的游戏带来 FSR。首次在这类游戏中安装 OptiScaler 时，从 GitHub 下载并进行 SHA-256 校验。这是一个年轻的项目：在许多游戏中它能改善画面，但不会让游戏更快；",
+      "Stuttometer（GPL-3.0）：在“游戏卡顿”中记录游戏为什么卡顿。仅限 Windows（64 位 Intel/AMD）：<strong>安装</strong>从 GitHub 下载它，检查其 SHA-256 校验值，并放入程序数据中；每次记录前都会再次检查校验值。它没有数字签名，只在你记录时以管理员身份运行。<strong>移除</strong>会将其移除；",
       "tsMuxeR（Apache-2.0）、cyanrip（LGPL-2.1）、FLAC（BSD-3-Clause / GPL-2.0）、MediaInfo（BSD-2-Clause）：用于光盘和音频 CD。"
      ],
      "「可搜索 PDF」使用 Tesseract（Apache 2.0 许可）；「磁盘健康」在 Linux 和 macOS 上使用 smartmontools（GPL）。它们只在你要求时才会从各自的部分安装。",

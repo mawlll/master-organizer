@@ -1,0 +1,161 @@
+# Nomi e giochi che in anticheat.tsv non ci sono: i nomi che gli altri negozi (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot, i loro launcher) danno allo stesso gioco, e i giochi che mancano. Con loro i numeri di Steam che l'elenco non ha, presi da will-it-launch (https://github.com/retroul/will-it-launch, MIT) e confrontati uno per uno col nome nella scheda di Steam. Scritto per Master Organizer; i nomi sono controllati sulle pagine dei negozi, di Steam («Uses Kernel Level Anti-Cheat») e dei giochi, alcuni ricavati dal titolo nel negozio; le righe di will-it-launch solo nel numero e nel nome. Colonne come anticheat.tsv, piu' una nota; senza nome = vale solo per numero di Steam. Letto il 23/12/2026.
+2288340	ACE COMBAT 8: WINGS OF THEVE	Easy Anti-Cheat
+2887580	Active Matter	BattlEye
+4195600	AFK Journey	NetEase Yidun
+1574480	Agent 64: Spies Never Die	Easy Anti-Cheat
+3393110	AION 2	NCGuard	nome visto nelle guide e nelle discussioni di chi ci gioca, non in una pagina ufficiale
+2783360	Age of Empires Mobile: PC Edition	Anti-Cheat Expert (ACE)
+4126040	Aniimo	NetEase Yidun
+	Apex 英雄	EA AntiCheat|Hyperion
+	Apex 레전드	EA AntiCheat|Hyperion
+5366290	ARES: THE IRON VANGUARD	nProtect GameGuard
+4732690	Arknights: Endfield	Anti-Cheat Expert (ACE)
+	Battlefield™ 1 Revolution	FairFight|EA AntiCheat
+3028330	Battlefield REDSEC	EA AntiCheat
+	Black Desert	XIGNCODE3
+	Blade & Soul UE4	VIOLET|SARD
+1689620	BLEACH Rebirth of Souls	Easy Anti-Cheat
+	Call of Duty	RICOCHET
+3199170	BLOODSTRIKE	NEAC Protect
+3681810	Blue Protocol: Star Resonance	Anti-Cheat Expert (ACE)
+2406770	Bodycam	Easy Anti-Cheat
+1604270	Broken Arrow	Easy Anti-Cheat
+	Burning Crusade Anniversary	Warden
+	Burning Crusade Classic	Warden
+	Call of Duty Black Ops 4	Treyarch Anti-Cheat
+2000950	Call of Duty®: Modern Warfare®	RICOCHET
+4435490	Call of Duty Modern Warfare 4	RICOCHET
+3595230	Call of Duty®: Modern Warfare® II	RICOCHET
+2519060	Call of Duty®: Modern Warfare® III	RICOCHET
+3595270	Call of Duty®: Modern Warfare® III	RICOCHET
+1114150	CarX Street	Easy Anti-Cheat
+	Cataclysm Classic	Warden
+1824220	Chivalry 2	Easy Anti-Cheat
+2719160	Contractors Showdown : ExfilZone	BattlEye
+3315830	Cosmic Royale	Easy Anti-Cheat
+2512880	CrisisX	Anti-Cheat Expert (ACE)
+	CrossfireHD	Anti-Cheat Expert (ACE)
+	CrossFire West	XIGNCODE3
+	Crossout Remastered	Easy Anti-Cheat|BattlEye
+	CRSED	BattlEye
+2507950	Delta Force	Anti-Cheat Expert (ACE)
+2536520	Diablo II: Resurrected – Infernal Edition	Warden
+	Diablo Immortal	?	per prudenza: come Hearthstone
+690790	DiRT Rally 2.0	VAC
+3950020	Duet Night Abyss	Anti-Cheat Expert (ACE)
+4032350	EA SPORTS™ College Football 27	EA AntiCheat
+3405690	EA SPORTS FC™ 26	EA AntiCheat
+4080220	EA SPORTS FC™ 27	EA AntiCheat
+4407750	EA SPORTS FC™ 27 Lite	EA AntiCheat
+3940610	EA SPORTS™ Madden NFL 27	EA AntiCheat
+	EA SPORTS™ WRC	EA AntiCheat
+1665460	eFootball™	Denuvo Anti-Cheat
+4323990	EMPULSE	RedKard
+5019180	Epic Seven	UNCHEATER|XIGNCODE3
+3932890	Escape from Tarkov	BattlEye
+1872800	EVE Vanguard	Easy Anti-Cheat
+4039200	Exterminauts	Anti-Cheat Expert (ACE)
+3059520	F1® 25	EA AntiCheat
+	Fall Guys	Easy Anti-Cheat
+3092530	Fate Trigger	Anti-Cheat Expert (ACE)
+2352620	Fellowship	Easy Anti-Cheat
+	FIFA 23	EA AntiCheat
+380600	Fishing Planet	Denuvo Anti-Cheat
+2593870	Football Heroes League	Easy Anti-Cheat
+1551360	Forza Horizon 5	?
+2483190	Forza Horizon 6	?
+4214820	Game of Thrones: Kingsroad	XIGNCODE3
+3239650	Garfield Kart 2 - All You Can Drift	Easy Anti-Cheat
+3659460	Gear.Club Unlimited 3	Easy Anti-Cheat
+3010850	Gears of War: E-Day	Easy Anti-Cheat
+2523720	Gears of War: Reloaded	Easy Anti-Cheat
+5211690	Ghillie Wars	Easy Anti-Cheat
+1957780	Ghosts of Tabor	BattlEye
+3887700	Girls' Frontline	NetEase Yidun
+	Goddess of Victory: Nikke	Anti-Cheat Expert (ACE)
+3240220	Grand Theft Auto V Enhanced	BattlEye
+	Grand Theft Auto V Legacy	BattlEye
+3219630	Halloween: The Game	Easy Anti-Cheat
+	Hearthstone	?	per prudenza: Blizzard dichiara controlli e sospensioni per i programmi di terzi, ma nessuna fonte dice quale anti-cheat usa
+3079210	Hell Let Loose: Vietnam	Easy Anti-Cheat
+4128260	Highguard	Easy Anti-Cheat
+	Honkai Impact 3	HoYoProtect
+	Honkai Impact 3rd_SEA Server	HoYoProtect
+5155360	Hood Warfare 2	Easy Anti-Cheat
+2821390	HOT WHEELS™ Infinite Rush	Easy Anti-Cheat
+1752080	HUNGER	Easy Anti-Cheat
+3164330	Infinity Nikki	Anti-Cheat Expert (ACE)
+	iRacing.com Race Simulation	Easy Anti-Cheat
+2081880	Kathana	Easy Anti-Cheat
+1430190	Killing Floor 3	VAC
+2399420	Le Mans Ultimate	Easy Anti-Cheat
+3285700	Life is Feudal: Arden	Easy Anti-Cheat
+1501750	Lords of the Fallen	Easy Anti-Cheat
+	Madden NFL 24	EA AntiCheat
+3969080	MapleStory M	Nexon Game Security
+	MapleStorySEA	Nexon Game Security
+1924600	March of Giants	Easy Anti-Cheat
+3787240	MARVEL Tōkon: Fighting Souls	Easy Anti-Cheat
+2926900	MAVRIX by Matt Jones	Easy Anti-Cheat
+3265250	MindsEye	Easy Anti-Cheat
+1623660	MIR4	nProtect GameGuard
+3282300	Mistfall Hunter	Bellring Anti-Cheat
+	Mists of Pandaria Classic	Warden
+3188660	Motocross The Game	Easy Anti-Cheat
+3875050	MotoGP™26	Easy Anti-Cheat
+4510830	Myth of Empires: Throne	nProtect GameGuard
+3472040	NBA 2K26	Easy Anti-Cheat
+4356430	NBA 2K27	Easy Anti-Cheat
+4508340	NTE: Neverness to Everness	Anti-Cheat Expert (ACE)
+680420	Outriders	Easy Anti-Cheat
+	Overwatch	Warden
+2072610	PARAVOX	Denuvo Anti-Cheat
+	Petit Planet	HoYoProtect
+1922560	Plants vs. Zombies™ Garden Warfare 2	EA AntiCheat
+	Plants vs Zombies GW2	EA AntiCheat
+1556200	Predator: Hunting Grounds	Easy Anti-Cheat
+4125930	Punishing: Gray Raven	Anti-Cheat Expert (ACE)
+2138720	REMATCH	Easy Anti-Cheat
+2815070	RIDE 6	Easy Anti-Cheat
+	Roblox Player	Hyperion
+4262460	ROB RUN	Easy Anti-Cheat
+1431300	SAND: Raiders of Sophie	BattlEye
+590830	s&box	VAC
+2379350	Scramble Knights Online	Easy Anti-Cheat
+	Silver Palace	Anti-Cheat Expert (ACE)
+3354750	skate.	EA AntiCheat
+2169200	Sniper Elite: Resistance	Denuvo Anti-Cheat|Easy Anti-Cheat
+	Solo Leveling: Arise	XIGNCODE3|Easy Anti-Cheat
+3767850	SpiritVale	Easy Anti-Cheat
+	SPLITGATE: Arena Reloaded	RedKard
+1818450	STALZONE	Easy Anti-Cheat
+2426960	Summoners War	nProtect GameGuard
+3104410	Terminull Brigade	Anti-Cheat Expert (ACE)
+2829100	The Crew Motorfest - Demo	BattlEye
+3749720	The Division Resurgence	Anti-Cheat Expert (ACE)
+1304930	The Outlast Trials	Easy Anti-Cheat
+623990	Tom Clancy's Rainbow Six Siege - Test Server	BattlEye|FairFight
+	Tom Clancy's Rainbow Six Siege TS	BattlEye|FairFight
+3834150	Tom Clancy's The Division 2 - Demo	Easy Anti-Cheat
+1099490	Trials Rising Demo	Easy Anti-Cheat
+304050	Trove	XIGNCODE3
+2678820	Vector Strike	Easy Anti-Cheat
+3112260	Virtua Fighter 5 R.E.V.O. World Stage	Easy Anti-Cheat
+1867240	WARDOGS	Elytra Anti-Cheat
+2183900	Warhammer 40,000: Space Marine 2	Easy Anti-Cheat
+2239550	Watch Dogs®: Legion	BattlEye
+444200	World of Tanks Blitz	?
+2100280	World of Tanks: HEAT	Easy Anti-Cheat
+	World of Warcraft Classic	Warden
+	World of Warcraft Classic Era	Warden
+	World of Warcraft Forever	Warden
+	World of Warcraft Public Test 2	Warden
+	World of Warcraft Public Test 3	Warden
+552990	World of Warships	?
+	WoW 클래식	Warden
+	Wrath of the Lich King Classic	Warden
+4162040	Zenless Zone Zero	HoYoProtect
+2646460		VAC	Soulmask: solo per numero, VAC c'e' solo nella copia di Steam
+2814990		Easy Anti-Cheat	Screamer (2026): solo per numero, su GOG lo stesso nome e' un gioco del 1995
+	絕區零	HoYoProtect
+	魔獸世界：經典版	Warden
