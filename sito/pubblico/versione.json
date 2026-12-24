@@ -1,38 +1,38 @@
 {
- "versione": "0.27.1",
+ "versione": "0.28.0",
  "sha256": {
-  "windows": "6b1356ec8f3387119004efee6e53a1e91e10eb7eb3542a0ede2721c478fd4eca",
-  "linux": "08aee27fb08ab0600f6b13503c9745334847d3029f7b43463caaa3463d38a7a4",
-  "mac-arm64": "509d21b9542332702c9e9cb46e831c6f10e69962d70a4bb676a95a778ae275a7",
-  "mac-x86_64": "068c1fc456856aa8c4da5bbcdbe5f042f525f427567eafbe333e8ce55f306b21"
+  "windows": "31fc8c2d1fbba201cec3c59d6e52babbdaa0ed9a7069a4b78570c583e418235a",
+  "linux": "fdfea9a0854fdbcb58cdf8b3e33a8f3f7e8e8bfca96adff9bc71a7d8d533d6f0",
+  "mac-arm64": "373b21f33486c32b4bc9e2fe92ab02d9415b4667612166752e6fb30beb1c1383",
+  "mac-x86_64": "bf28050add3c67c681045e9fc05336eda824469f3f64c364e9cda5c03f6e8330"
  },
  "firme": {
-  "windows-setup": "e051a7a8307a62e9b51e8282bdec905db5981e8b80b7209b9f01cb57ea113b3e6b71b2efdf4c62c4ab7a5473cd250fc97ad3b60f29f8aa02245ffd28de70f906",
-  "windows-portatile": "45584cd3bea684e6ebef989db89fed0190dbe8588c50fc06219647ce81360f5992386fda4001f823e8a02dd62efb74dc3c86752682403eb04c75e7db28e4740b",
-  "linux-appimage": "18d05723381aa4a78e3ef5f360f2372be3f7daddabd2014430ab0e64d93304df926018533f0d9d11c081fcc337717d338a95409713eb1996273462dd44b08b07",
-  "linux-binario": "cda4242b94089ae1007b6d5c31af94639c5d28dac6830e2eb44c1eb97cbf8849cacdf2001f65cb3145a969e4f69797ba2023e800dd8111095853616f8746c802",
-  "linux-deb": "6599794853bad8e3819dfea97ed909a0e0e1abe4a6abe466f2b81d103e170cc66d8d656d12f1ff31fc8f7f852997ab03b1d4455ed42ff3ecf0048481dc03e108",
-  "linux-arch": "40098e7a07b0d291e21889225f65350c3c5941b5fbac252cc347355d9724f1de8206ca4a110b319ae408dbe1251159b6ced5a2d2d45f23bb93907b30c4d6c400",
-  "linux-rpm": "6fbb92ca03e3193c4fd8ceb151125e08181c006c9cd45c7c02a92d5daf9855cd4e67f88145c9221e66eb70aa0e09aa144cc27bf2b062cf662aae9f00e162280d",
-  "mac-arm64": "d24a2c44b76198990ea5cece7951a5efad8d47ece27a729028c4b63b99820e30e92feadc2564409f9b325fa191abb6a1aa4b47c6565f892dbd572b8d12ffe705",
-  "mac-x86_64": "c33261ea0efc21461399b2761ef54e2af49e69a1f2d1089737ac9a959b8aa13c1b41d30b65f84285e9bbf69680fbbb813018e288f532633e9c729a65c3484c01"
+  "windows-setup": "69bb76908fa04f5ce488c8050a9bbb108affe606b36a3ad0ab21c6be713a4f6e0d2ffcc55557598288833af5a4c89e1143679361e42cc39cff46ef9b86f3e807",
+  "windows-portatile": "7911063050d5b82e3c497c80e40033859d53f879116011e69ccdcc0eb07db1cf3a654252b46cb0f020fbc1f5d034249244ce4abdceb8bedc88fd7288c5700e04",
+  "linux-appimage": "be18a1dc7b4728164afad48ad98663abc1b26edf2f53e8a2b19d047f80c7414ecbb2aaa1b9f94c363411956d1ce69b80c3be7409edbf0ba44fbd0ef45b01650a",
+  "linux-binario": "4099c9997fe58ee015abded7c2b7df8ab7510842e232ccb0ec0efe8139d686136c6dd2d206fab9bb1163a460731fced846c1932114a49147e7532465b1151603",
+  "linux-deb": "49eff545fb51ca7ce74ae913f8fab969c29443d7324ae0ae2bf9938f09080d998378c5e2b7a1abd8e08b2aeac5d89db8e271880ccbc091a7f30e07e4c80e5602",
+  "linux-arch": "44467d82a7ac0037c956eec566473a901c04cd200b39cf1f735d4bcd381d1b3eac2f92b6f81e326dc92446ec68b95db7564ea0f570b5529bf5d688c81b320600",
+  "linux-rpm": "52d10ab8248fbcbaacfeae9b89d747bc8be474cc30323ae761bd72fc51a03e78987fbc5e1ab36feea8c317287f905f5fb43698fac2035947fd78a7234898be0f",
+  "mac-arm64": "3deef695a7fc1ccd20086eda7883351765807770ebbc6d2ba92d0b3d839f2a13b5df3195421749c5951315e2cd9d4ad268768475a2cdaad9368d7efc2e70bb05",
+  "mac-x86_64": "b4f410637e4a1206363fd324565eb215459451f3925b3c05b93c8ac4e273ee0fcbefa82f113e5f3d948f778bf35606a73555f16f62aaf7bc3ff2f67709245701"
  },
  "novita": {
   "it": {
    "voci": [
-    "Corretto (Windows): con \u00abAvvia come amministratore\u00bb attivo le attivit\u00e0 pianificate non partivano pi\u00f9. Ora il permesso si chiede solo quando apri la finestra e le attivit\u00e0 girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.",
-    "Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude pi\u00f9 a met\u00e0 di un lavoro. Lo lascia finire e riapre la finestra da solo.",
-    "Windows: se non dai il permesso di amministratore, nella pagina iniziale un pulsante permette di non farselo pi\u00f9 chiedere."
+    "Nuovo gruppo Videogiochi. Giochi installati: i giochi di Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar e Heroic in un elenco solo, con spazio, ultima volta, ore e anti-cheat. L'anti-cheat si riconosce dai file del gioco, da elenchi di giochi e, dopo \u00abControlla online\u00bb, da quello che dichiara Steam: se non ne trova nessuno, pu\u00f2 essercene uno lo stesso. Su Linux si leggono Steam e Heroic, sul Mac anche Epic.",
+    "Giochi installati: avvio, disinstallazione e, per i giochi di Steam, verifica dei file passano dal negozio. I giochi senza un negozio li aggiungi tu; le ore che il negozio non dice le scrivi o le fai contare. \u00abControlla online\u00bb, dopo il tuo S\u00ec, chiede a Steam quali si giocano online e quale anti-cheat dichiarano. Su Windows la cartella di un gioco si pu\u00f2 comprimere.",
+    "Giochi gratis: i giochi che adesso si riscattano senza pagare su Epic, Steam, GOG, IndieGala, itch.io e altri, con quanto costavano e fino a quando, se il sito lo dice, e la pagina dove prenderli col tuo account. Il programma non riscatta niente: apre la pagina."
    ],
-   "totale": 5
+   "totale": 11
   },
   "en": {
    "voci": [
-    "Fixed (Windows): with \u201cRun as administrator\u201d turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.",
-    "Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.",
-    "Windows: if you do not give administrator permission, a button on the start page lets you stop being asked."
+    "New Video games group. Installed games: the games from Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar and Heroic in a single list, with space, last time played, hours and anti-cheat. The anti-cheat is recognized from the game's files, from lists of games and, after \u201cCheck online\u201d, from what Steam declares: if none is found, there may still be one. On Linux Steam and Heroic are read, on the Mac Epic too.",
+    "Installed games: launching, uninstalling and, for Steam games, verifying the files go through the store. Games without a store are added by you; the hours the store does not report can be entered or counted. \u201cCheck online\u201d, after your Yes, asks Steam which ones are played online and which anti-cheat they declare. On Windows a game's folder can be compressed.",
+    "Free games: the games you can claim without paying right now on Epic, Steam, GOG, IndieGala, itch.io and others, with how much they cost before and until when, if the site says so, and the page where you get them with your account. The program claims nothing: it opens the page."
    ],
-   "totale": 5
+   "totale": 11
   }
  }
 }

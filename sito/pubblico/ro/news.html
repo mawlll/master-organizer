@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noutăți · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Noutăți</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Grup nou, Jocuri video. Jocuri instalate: jocurile din Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar și Heroic într-o singură listă, cu spațiu, ultima dată, ore și anti-cheat. Anti-cheatul este recunoscut după fișierele jocului, după liste de jocuri și, după „Verifică online”, după ceea ce declară Steam: dacă nu găsește niciunul, poate exista totuși unul. Pe Linux se citesc Steam și Heroic, pe Mac și Epic.</li>
+        <li>Jocuri instalate: pornirea, dezinstalarea și, pentru jocurile din Steam, verificarea fișierelor trec prin magazin. Jocurile fără magazin le adaugi tu; orele pe care magazinul nu le arată le poți scrie sau pune la numărat. „Verifică online”, după ce răspunzi Da, întreabă Steam care dintre ele se joacă online și ce anti-cheat declară. Pe Windows, dosarul unui joc poate fi comprimat.</li>
+        <li>Jocuri gratuite: jocurile pe care le poți revendica acum fără să plătești pe Epic, Steam, GOG, IndieGala, itch.io și altele, cu cât costau și până când, dacă site-ul o spune, și pagina de unde le iei cu contul tău. Programul nu revendică nimic: deschide pagina.</li>
+        <li>Performanța în jocuri (Windows): rata de reîmprospătare a ecranului, de probă timp de 15 secunde, și setările care contează (Modul joc, înregistrarea din Game Bar, planul de alimentare și, pe Windows 11, jocurile în ferestre), pe care le poți schimba și pune la loc cum erau. Memoria, driverul video și protecțiile sunt doar citite. Pe Linux și Mac secțiunea dă doar câteva indicații.</li>
+        <li>DLSS și FSR: arată ce jocuri suportă deja DLSS, FSR sau XeSS și, dacă ceri, pune OptiScaler lângă un joc ca să îl facă să folosească FSR de la AMD. Adaugă doar fișiere noi de software liber, iar „Scoate OptiScaler” le scoate. Niciodată acolo unde recunoaște un anti-cheat. La celelalte jocuri online avertizează, dar nu refuză: folosește-l doar pentru jocul de unul singur. Pe Windows și pe Linux cu Proton, nu pe Mac.</li>
+        <li>Sacadări în jocuri (doar Windows): înregistrează cât joci și arată cauza cea mai probabilă a fiecărei sacadări, de exemplu un driver, discul, un alt program sau placa video. Folosește Stuttometer, un program gratuit și deschis al altui autor, descărcat doar dacă ceri; este nevoie de permisiunea de administrator.</li>
+        <li>Jocuri instalate și DLSS și FSR: anti-cheaturile sunt recunoscute și după numele pe care jocul îl are în celelalte magazine (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 de nume verificate, unele luate din titlul din magazin.</li>
+        <li>Clicuri și macrocomenzi: înainte de prima pornire îți cere să citești, o singură dată, avertismentul despre jocurile online. Până nu îl accepți, F6 și F7 nu pornesc nimic.</li>
+        <li>Corectat (Urmărește): un fișier care era deja în dosar când ai pornit urmărirea nu mai este luat drept nou dacă îl modifici sau îl redenumești. Același lucru este valabil pentru un fișier pus înapoi la locul lui printr-o anulare.</li>
+        <li>Corectat (Urmărește, Linux și Mac): dacă discul dosarului urmărit este deconectat și apoi revine, fișierele lui nu mai par toate noi. Dacă este deconectat discul pe care se face sortarea, fișierele așteaptă acolo unde sunt, în loc să ajungă în dosarul gol rămas în locul lui.</li>
+        <li>Limite de știut: „DLSS și FSR” a fost încercat pe Windows 11 cu o Radeon RX 6600 și un program de test care cere DLSS așa cum o face un joc (DirectX 12 și 11), nu într-un joc comercial. Comprimarea a fost încercată pe o copie a unui joc real. Încă nu au fost încercate pe un caz real: o înregistrare cu Stuttometer; schimbarea ratei de reîmprospătare a ecranului și comutatoarele din „Performanța în jocuri” (testate cu un ecran și un registru Windows false); pornirea, verificarea și dezinstalarea prin magazin; numărarea orelor; tot grupul pe Linux și Mac cu jocuri reale.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Corectat (Windows): cu „Pornește ca administrator” activ, sarcinile programate nu mai porneau. Acum permisiunea se cere doar când deschizi fereastra, iar sarcinile rulează cu permisiuni normale. Alegerea ta rămâne: totul se rezolvă singur la prima deschidere.</li>
         <li>Corectat: dacă placa video se întrerupe (driver actualizat sau blocat), programul nu se mai închide la jumătatea unei operații. O lasă să se termine și redeschide singur fereastra.</li>
@@ -201,8 +215,8 @@
         <li>Urmărire: mai multe dosare odată; fișierele în așteptare rămân în listă și după oprire și repornire; fișierele goale (descărcări neîncepute) nu contează.</li>
         <li>Secțiune nouă Despre: site, cod sursă, licențele programelor terțe și donații.</li>
         <li>Monitor hardware: Procesor, memorie, placă video, discuri și rețea în timp real, și într-un widget pe desktop.</li>
-        <li>Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; &lt;strong&gt;Adaugă cele de pe acest PC&lt;/strong&gt; le adaugă pe cele instalate pe calculator.</li>
-        <li>Mutare PC: &lt;strong&gt;Pornește căutarea&lt;/strong&gt; arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.</li>
+        <li>Programe: La început conține vreo douăzeci de programe obișnuite, niciunul bifat; „Adaugă cele de pe acest PC” le adaugă pe cele instalate pe calculator.</li>
+        <li>Mutare PC: „Pornește căutarea” arată programele de pe acest calculator: în fișier ajung doar cele lăsate bifate.</li>
         <li>Starea discurilor: Temperatura, orele și erorile se citesc și fără drepturi de administrator, când discul le oferă.</li>
         <li>Secțiune nouă Mută programe (Windows): mută un program pe alt disc fără reinstalare, doar când se poate fără riscuri.</li>
         <li>Actualizări cu winget și Homebrew fără fereastra neagră: o bară la fiecare program și butonul Oprește.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

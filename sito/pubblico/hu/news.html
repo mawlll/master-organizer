@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Újdonságok · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Új Videójátékok csoport. Telepített játékok: a Steam, az Epic, a GOG, az Xbox, a Ubisoft Connect, a Battle.net, az EA, a Riot, a Rockstar és a Heroic játékai egyetlen listában, a helyfoglalással, az utolsó játék idejével, az órákkal és az anti-cheattel. Az anti-cheatet a program a játék fájljaiból, játéklistákból és, az „Ellenőrzés online” után, abból ismeri fel, amit a Steam feltüntet: ha nem talál ilyet, attól még lehet. Linuxon a Steamet és a Heroicot olvassa be, Macen az Epicet is.</li>
+        <li>Telepített játékok: az indítás, az eltávolítás és, a Steam játékainál, a fájlok ellenőrzése az áruházon keresztül történik. Az áruház nélküli játékokat te adod hozzá; az órákat, amelyeket az áruház nem közöl, beírhatod vagy számoltathatod. Az „Ellenőrzés online” az Igen válaszod után megkérdezi a Steamtől, mely játékokkal játszanak online, és melyik anti-cheatet tüntetik fel. Windowson a játék mappája tömöríthető.</li>
+        <li>Ingyenes játékok: azok a játékok, amelyeket éppen most fizetés nélkül megszerezhetsz (Epic, Steam, GOG, IndieGala, itch.io és mások), azzal, hogy mennyibe kerültek korábban, és meddig érhetők el, ha az oldal közli, valamint azzal az oldallal, ahol a fiókoddal megszerezheted őket. A program semmit sem szerez meg: megnyitja az oldalt.</li>
+        <li>Teljesítmény a játékokban (Windows): a képernyő frissítési gyakorisága 15 másodperces próbával, és a fontos beállítások (játék mód, a Game Bar felvétele, energiaséma és, Windows 11-en, az ablakos játékok), amelyeket megváltoztathatsz, majd visszaállíthatsz az eredetire. A memóriát, a videókártya illesztőprogramját és a védelmeket csak kiolvassa. Linuxon és Macen a szakasz csak néhány tanácsot ad.</li>
+        <li>DLSS és FSR: megmutatja, mely játékok tudják már használni a DLSS-t, az FSR-t vagy az XeSS-t, és ha kéred, a játék mellé teszi az OptiScalert, hogy az AMD FSR-jét használja. Csak szabad szoftverek új fájljait adja hozzá, az „OptiScaler eltávolítása” pedig elviszi őket. Soha ott, ahol anti-cheatet ismer fel. A többi online játéknál figyelmeztet, de nem tagadja meg a telepítést: csak akkor használd, ha egyedül játszol. Windowson és Linuxon Protonnal, Macen nem.</li>
+        <li>Akadások a játékokban (csak Windows): játék közben rögzít, és megadja minden akadás legvalószínűbb okát, például egy illesztőprogramot, a lemezt, egy másik programot vagy a videókártyát. A Stuttometert használja, egy másik szerző ingyenes és nyílt programját, amelyet csak akkor tölt le, ha kéred; rendszergazdai engedély kell hozzá.</li>
+        <li>Telepített játékok, valamint DLSS és FSR: az anti-cheateket azon a néven is felismeri, amelyet a játék a többi áruházban visel (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 ellenőrzött név, némelyik az áruházban szereplő címből származik.</li>
+        <li>Kattintások és makrók: az első indítás előtt megkér, hogy egyetlen alkalommal olvasd el az online játékokról szóló figyelmeztetést. Amíg el nem fogadod, az F6 és az F7 semmit sem indít el.</li>
+        <li>Javítva (Figyelés): azt a fájlt, amely már a mappában volt, amikor bekapcsoltad a figyelést, a program már nem tekinti újnak, ha módosítod vagy átnevezed. Ugyanez igaz arra a fájlra, amelyet egy visszavonás tett vissza a helyére.</li>
+        <li>Javítva (Figyelés, Linux és Mac): ha a figyelt mappa lemezét leválasztják, majd visszatér, a fájljai már nem látszanak mind újnak. Ha azt a lemezt választják le, ahová rendezel, a fájlok ott várnak, ahol vannak, és nem a lemez helyén maradt üres mappában kötnek ki.</li>
+        <li>Korlátok, amelyekről tudni kell: a „DLSS és FSR” szakaszt Windows 11-en próbáltuk ki egy Radeon RX 6600 kártyával és egy tesztprogrammal, amely úgy kéri a DLSS-t, ahogy egy játék (DirectX 12 és 11), nem kereskedelmi játékban. A tömörítést egy valódi játék másolatán próbáltuk ki. Valós esetben még nem próbáltuk ki: a Stuttometerrel készült rögzítést; a képernyő frissítési gyakoriságának módosítását és a „Teljesítmény a játékokban” kapcsolóit (hamis képernyővel és hamis Windows-beállításjegyzékkel teszteltük); az áruházon keresztüli indítást, ellenőrzést és eltávolítást; az órák számlálását; az egész csoportot Linuxon és Macen, valódi játékokkal.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Javítva (Windows): bekapcsolt „Indítás rendszergazdaként” mellett az ütemezett feladatok már nem indultak el. Az engedélyt most csak az ablak megnyitásakor kéri, a feladatok pedig normál jogosultsággal futnak. A választásod megmarad: az első megnyitáskor minden magától helyreáll.</li>
         <li>Javítva: ha a videokártya működése megszakad (frissült vagy lefagyott illesztőprogram), a program már nem záródik be munka közben. Megvárja, hogy befejeződjön, és magától újra megnyitja az ablakot.</li>
@@ -201,8 +215,8 @@
         <li>Figyelés: egyszerre több mappa; a várakozó fájlok leállítás és újraindítás után is a listában maradnak; az üres fájlok (még el nem indult letöltések) nem számítanak.</li>
         <li>Új szakasz: Névjegy – weboldal, forráskód, külső programok licencei és adományok.</li>
         <li>Hardverfigyelő: Processzor, memória, videokártya, lemezek és hálózat élőben, asztali widgetben is.</li>
-        <li>Programok: Kezdetben mintegy húsz gyakori programot tartalmaz, egyik sincs bejelölve; az &lt;strong&gt;A gép programjainak hozzáadása&lt;/strong&gt; hozzáadja a számítógépre telepítetteket.</li>
-        <li>PC-költöztetés: Az &lt;strong&gt;Keresés indítása&lt;/strong&gt; megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.</li>
+        <li>Programok: Kezdetben mintegy húsz gyakori programot tartalmaz, egyik sincs bejelölve; az „A gép programjainak hozzáadása” hozzáadja a számítógépre telepítetteket.</li>
+        <li>PC-költöztetés: Az „Keresés indítása” megmutatja a számítógép programjait: a fájlba csak a bejelöltek kerülnek.</li>
         <li>Lemezek állapota: A hőmérséklet, az üzemórák és a hibák rendszergazdai jog nélkül is olvashatók, ha a lemez megadja őket.</li>
         <li>Új rész: Programok áthelyezése (Windows). Újratelepítés nélkül másik lemezre visz egy programot, csak ha ez kockázat nélkül megtehető.</li>
         <li>winget- és Homebrew-frissítés fekete ablak nélkül: folyamatjelző minden programnál és Leállítás gomb.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.28.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

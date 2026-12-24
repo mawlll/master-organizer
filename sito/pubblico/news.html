@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novità · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novità</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 23 dicembre 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 24 dicembre 2026</h3></summary>
+      <ul>
+        <li>Nuovo gruppo Videogiochi. Giochi installati: i giochi di Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar e Heroic in un elenco solo, con spazio, ultima volta, ore e anti-cheat. L&#x27;anti-cheat si riconosce dai file del gioco, da elenchi di giochi e, dopo «Controlla online», da quello che dichiara Steam: se non ne trova nessuno, può essercene uno lo stesso. Su Linux si leggono Steam e Heroic, sul Mac anche Epic.</li>
+        <li>Giochi installati: avvio, disinstallazione e, per i giochi di Steam, verifica dei file passano dal negozio. I giochi senza un negozio li aggiungi tu; le ore che il negozio non dice le scrivi o le fai contare. «Controlla online», dopo il tuo Sì, chiede a Steam quali si giocano online e quale anti-cheat dichiarano. Su Windows la cartella di un gioco si può comprimere.</li>
+        <li>Giochi gratis: i giochi che adesso si riscattano senza pagare su Epic, Steam, GOG, IndieGala, itch.io e altri, con quanto costavano e fino a quando, se il sito lo dice, e la pagina dove prenderli col tuo account. Il programma non riscatta niente: apre la pagina.</li>
+        <li>Prestazioni nei giochi (Windows): la frequenza dello schermo, in prova per 15 secondi, e le impostazioni che contano (Modalità gioco, registrazione della Barra giochi, piano energetico e, su Windows 11, giochi in finestra), da cambiare e rimettere com&#x27;erano. Memoria, driver video e protezioni si leggono soltanto. Su Linux e Mac la sezione dà solo qualche indicazione.</li>
+        <li>DLSS e FSR: dice quali giochi sanno già usare DLSS, FSR o XeSS e, se lo chiedi, mette OptiScaler accanto a un gioco per fargli usare l&#x27;FSR di AMD. Aggiunge solo file nuovi di software libero, e «Togli OptiScaler» li leva. Mai dove riconosce un anti-cheat. Sugli altri giochi online avvisa ma non si rifiuta: usalo solo per giocare da soli. Su Windows e su Linux con Proton, non sul Mac.</li>
+        <li>Scatti nei giochi (solo Windows): registra mentre giochi e dice la causa più probabile di ogni scatto, per esempio un driver, il disco, un altro programma o la scheda video. Usa Stuttometer, un programma gratuito e aperto di un altro autore, scaricato solo se lo chiedi; servono i permessi di amministratore.</li>
+        <li>Giochi installati e DLSS e FSR: gli anti-cheat si riconoscono anche col nome che il gioco ha negli altri negozi (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 nomi controllati, alcuni ricavati dal titolo nel negozio.</li>
+        <li>Clic e macro: prima del primo avvio chiede di leggere, una volta sola, l&#x27;avviso sui giochi online. Finché non lo accetti, F6 e F7 non fanno partire niente.</li>
+        <li>Corretto (Osserva): un file che era già nella cartella quando hai acceso l&#x27;osservazione non viene più preso per nuovo se lo modifichi o gli cambi nome. Lo stesso vale per un file rimesso al suo posto da un annullamento.</li>
+        <li>Corretto (Osserva, Linux e Mac): se il disco della cartella osservata si stacca e poi torna, i suoi file non sembrano più tutti nuovi. Se è staccato il disco dove si smista, i file aspettano dove sono invece di finire nella cartella vuota rimasta al suo posto.</li>
+        <li>Limiti da sapere: «DLSS e FSR» è stato provato su Windows 11 con una Radeon RX 6600 e un programma di prova che chiede DLSS come fa un gioco (DirectX 12 e 11), non dentro un gioco in commercio. La compressione è stata provata su una copia di un gioco vero. Non sono ancora stati provati su un caso vero: una registrazione con Stuttometer; il cambio di frequenza dello schermo e gli interruttori di «Prestazioni nei giochi» (collaudati con uno schermo e un registro di Windows finti); avvio, verifica e disinstallazione dal negozio; il conteggio delle ore; tutto il gruppo su Linux e Mac con giochi veri.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 23 dicembre 2026</h3></summary>
       <ul>
         <li>Corretto (Windows): con «Avvia come amministratore» attivo le attività pianificate non partivano più. Ora il permesso si chiede solo quando apri la finestra e le attività girano coi permessi normali. La tua scelta resta: si sistema da sola alla prima apertura.</li>
         <li>Corretto: se la scheda video si interrompe (driver aggiornato o bloccato) il programma non si chiude più a metà di un lavoro. Lo lascia finire e riapre la finestra da solo.</li>
@@ -201,8 +215,8 @@
         <li>Osserva: più cartelle insieme; i file in attesa restano in lista anche fermando e riavviando; i file vuoti (download non ancora partiti) non contano.</li>
         <li>Nuova sezione Informazioni: sito, codice sorgente, licenze dei programmi di terzi e donazioni.</li>
         <li>Monitor hardware: Processore, memoria, scheda video, dischi e rete dal vivo, anche in un widget sul desktop.</li>
-        <li>Programmi: All&#x27;inizio contiene una ventina di programmi comuni, nessuno spuntato; &lt;strong&gt;Aggiungi quelli di questo PC&lt;/strong&gt; ci mette quelli installati sul computer.</li>
-        <li>Trasloco PC: &lt;strong&gt;Avvia ricerca&lt;/strong&gt; mostra i programmi di questo computer: nel file vanno solo quelli che lasci spuntati.</li>
+        <li>Programmi: All&#x27;inizio contiene una ventina di programmi comuni, nessuno spuntato; «Aggiungi quelli di questo PC» ci mette quelli installati sul computer.</li>
+        <li>Trasloco PC: «Avvia ricerca» mostra i programmi di questo computer: nel file vanno solo quelli che lasci spuntati.</li>
         <li>Salute dei dischi: Temperatura, ore ed errori si leggono anche senza permessi di amministratore, quando il disco li fornisce.</li>
         <li>Nuova sezione Sposta programmi (Windows): porta un programma su un altro disco senza reinstallarlo, solo quando si può fare senza rischi.</li>
         <li>Aggiornamenti con winget e Homebrew senza finestra nera: una barra su ogni programma e il pulsante Ferma.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · fatto con Claude, di Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · fatto con Claude, di Anthropic
     <p>Software gratuito fornito «così com'è», senza garanzie. Non affiliato a Microsoft, alle distribuzioni Linux né alle fonti di dati citate; i marchi sono dei rispettivi titolari.</p>
     <p><a href="/docs.html">Documentazione</a> · <a href="/privacy.html">Privacy e cookie</a> · <a href="/note-legali.html">Note legali</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

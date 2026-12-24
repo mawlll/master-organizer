@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novinky · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novinky</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nová skupina Videohry. Nainštalované hry: hry z obchodov Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar a Heroic v jednom zozname, s miestom, posledným hraním, hodinami a anti-cheatom. Anti-cheat sa rozpoznáva podľa súborov hry, podľa zoznamov hier a po „Skontrolovať online“ aj podľa toho, čo uvádza Steam: ak sa žiadny nenájde, môže tam aj tak nejaký byť. V Linuxe sa čítajú Steam a Heroic, na Macu aj Epic.</li>
+        <li>Nainštalované hry: spustenie, odinštalovanie a pri hrách zo Steamu overenie súborov idú cez obchod. Hry bez obchodu pridáte sami; hodiny, ktoré obchod neuvádza, možno zadať alebo nechať počítať. „Skontrolovať online“ sa po vašom Áno opýta Steamu, ktoré z nich sa hrajú online a aký anti-cheat uvádzajú. Vo Windows možno priečinok hry skomprimovať.</li>
+        <li>Hry zadarmo: hry, ktoré môžete práve teraz získať bez platenia na Epic, Steam, GOG, IndieGala, itch.io a ďalších, s tým, koľko stáli predtým a dokedy ponuka platí, ak to web uvádza, a so stránkou, kde si ich vezmete na svoj účet. Program nič nezískava: otvorí stránku.</li>
+        <li>Výkon v hrách (Windows): obnovovacia frekvencia obrazovky, na skúšku na 15 sekúnd, a nastavenia, na ktorých záleží (Herný režim, nahrávanie v Game Bar, plán napájania a vo Windows 11 hry v okne), ktoré sa dajú zmeniť a vrátiť do pôvodného stavu. Pamäť, ovládač grafiky a ochrany sa len čítajú. V Linuxe a na Macu dáva sekcia len niekoľko rád.</li>
+        <li>DLSS a FSR: ukáže, ktoré hry už vedia používať DLSS, FSR alebo XeSS, a ak o to požiadate, pridá vedľa hry OptiScaler, aby používala FSR od AMD. Pridáva len nové súbory slobodného softvéru a „Odstrániť OptiScaler“ ich zase odstráni. Nikdy tam, kde rozpozná anti-cheat. Pri ostatných online hrách varuje, ale neodmietne: používajte to len na hru jedného hráča. Vo Windows a v Linuxe cez Proton, nie na Macu.</li>
+        <li>Záseky v hrách (len Windows): nahráva, keď hráte, a uvedie najpravdepodobnejšiu príčinu každého záseku, napríklad ovládač, disk, iný program alebo grafickú kartu. Používa Stuttometer, bezplatný a otvorený program iného autora, ktorý sa stiahne, len ak o to požiadate; potrebné sú oprávnenia správcu.</li>
+        <li>Nainštalované hry a DLSS a FSR: anti-cheaty sa rozpoznávajú aj podľa názvu, ktorý má hra v ostatných obchodoch (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 overených názvov, niektoré odvodené z názvu uvedeného v obchode.</li>
+        <li>Kliknutia a makrá: pred prvým spustením požiada, aby ste si prečítali, len raz, upozornenie o online hrách. Kým ho neprijmete, F6 a F7 nič nespustia.</li>
+        <li>Opravené (Sledovať): súbor, ktorý už bol v priečinku, keď ste zapli sledovanie, sa už nepovažuje za nový, ak ho zmeníte alebo premenujete. To isté platí pre súbor, ktorý sa na svoje miesto vrátil po vrátení akcie späť.</li>
+        <li>Opravené (Sledovať, Linux a Mac): ak sa disk so sledovaným priečinkom odpojí a potom sa vráti, jeho súbory už nevyzerajú všetky ako nové. Ak je odpojený disk, na ktorý sa triedi, súbory čakajú tam, kde sú, namiesto toho, aby skončili v prázdnom priečinku, ktorý zostal na jeho mieste.</li>
+        <li>Obmedzenia, o ktorých treba vedieť: „DLSS a FSR“ bolo vyskúšané vo Windows 11 s kartou Radeon RX 6600 a so skúšobným programom, ktorý žiada o DLSS tak, ako to robí hra (DirectX 12 a 11), nie vnútri komerčnej hry. Kompresia bola vyskúšaná na kópii skutočnej hry. Na skutočnom prípade zatiaľ neboli vyskúšané: nahrávanie so Stuttometerom; zmena obnovovacej frekvencie obrazovky a prepínače sekcie „Výkon v hrách“ (otestované s falošnou obrazovkou a falošným registrom Windows); spustenie, overenie a odinštalovanie cez obchod; počítanie hodín; celá skupina v Linuxe a na Macu so skutočnými hrami.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Opravené (Windows): so zapnutou voľbou „Spustiť ako správca“ sa prestali spúšťať naplánované úlohy. O oprávnenie sa teraz žiada len pri otvorení okna a úlohy bežia s bežnými právami. Vaša voľba zostáva: pri prvom otvorení sa všetko napraví samo.</li>
         <li>Opravené: keď grafická karta prestane reagovať (aktualizovaný alebo zaseknutý ovládač), program sa už nezavrie uprostred práce. Nechá ju dobehnúť a okno sám znova otvorí.</li>
@@ -201,8 +215,8 @@
         <li>Sledovanie: viac priečinkov naraz; čakajúce súbory zostávajú v zozname aj po zastavení a novom spustení; prázdne súbory (ešte nezačaté sťahovania) sa nepočítajú.</li>
         <li>Nová sekcia O programe: web, zdrojový kód, licencie programov tretích strán a dary.</li>
         <li>Monitor hardvéru: Procesor, pamäť, grafická karta, disky a sieť naživo, aj vo widgete na ploche.</li>
-        <li>Programy: Na začiatku obsahuje asi dvadsať bežných programov, žiadny nie je zaškrtnutý; &lt;strong&gt;Pridať programy z tohto PC&lt;/strong&gt; pridá tie, ktoré sú v počítači nainštalované.</li>
-        <li>Sťahovanie PC: &lt;strong&gt;Spustiť hľadanie&lt;/strong&gt; ukáže programy v tomto počítači: do súboru sa uložia len zaškrtnuté.</li>
+        <li>Programy: Na začiatku obsahuje asi dvadsať bežných programov, žiadny nie je zaškrtnutý; „Pridať programy z tohto PC“ pridá tie, ktoré sú v počítači nainštalované.</li>
+        <li>Sťahovanie PC: „Spustiť hľadanie“ ukáže programy v tomto počítači: do súboru sa uložia len zaškrtnuté.</li>
         <li>Zdravie diskov: Teplotu, hodiny prevádzky a chyby možno prečítať aj bez oprávnení správcu, ak ich disk poskytuje.</li>
         <li>Nová sekcia Presunúť programy (Windows): presunie program na iný disk bez preinštalovania, len keď sa to dá bez rizika.</li>
         <li>Aktualizácie cez winget a Homebrew bez čierneho okna: ukazovateľ pri každom programe a tlačidlo Zastaviť.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
     <p>Slobodný softvér poskytovaný „tak, ako je“, bez záruky. Nemá žiadnu súvislosť so spoločnosťou Microsoft, distribúciami Linuxu ani uvedenými zdrojmi dát; ochranné známky patria ich majiteľom.</p>
     <p><a href="/sk/docs.html">Dokumentácia</a> · <a href="/sk/privacy.html">Súkromie a cookies</a> · <a href="/sk/legal.html">Právne upozornenie</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

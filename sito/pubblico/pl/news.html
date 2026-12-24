@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Co nowego · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Co nowego</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nowa grupa Gry wideo. Zainstalowane gry: gry ze Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar i Heroic na jednej liście, z miejscem, datą ostatniej gry, godzinami i anti-cheatem. Anti-cheat jest rozpoznawany po plikach gry, na podstawie list gier oraz, po „Sprawdź online”, na podstawie tego, co deklaruje Steam: jeśli żaden nie zostanie znaleziony, i tak może tam jakiś być. W Linuksie odczytywane są Steam i Heroic, na Macu także Epic.</li>
+        <li>Zainstalowane gry: uruchamianie, odinstalowywanie oraz, w przypadku gier ze Steam, sprawdzanie plików odbywają się przez sklep. Gry bez sklepu dodajesz sam; godziny, których sklep nie podaje, można wpisać albo włączyć ich liczenie. „Sprawdź online”, po Twoim Tak, pyta Steam, w które z nich gra się online i jaki anti-cheat deklarują. W systemie Windows folder gry można skompresować.</li>
+        <li>Darmowe gry: gry, które można teraz odebrać bez płacenia w Epic, Steam, GOG, IndieGala, itch.io i innych, z informacją, ile kosztowały wcześniej i do kiedy trwa oferta, jeśli serwis to podaje, oraz ze stroną, na której odbierzesz je na swoje konto. Program niczego nie odbiera: otwiera stronę.</li>
+        <li>Wydajność w grach (Windows): częstotliwość odświeżania ekranu, na próbę przez 15 sekund, oraz ustawienia, które mają znaczenie (Tryb gry, nagrywanie w Game Bar, plan zasilania i, w Windows 11, gry w oknie), które można zmienić i przywrócić do poprzedniego stanu. Pamięć, sterownik karty graficznej i zabezpieczenia są tylko odczytywane. W Linuksie i na Macu sekcja podaje tylko kilka wskazówek.</li>
+        <li>DLSS i FSR: pokazuje, które gry już umieją korzystać z DLSS, FSR lub XeSS, i, jeśli o to poprosisz, dodaje OptiScaler obok gry, aby używała FSR od AMD. Dodaje tylko nowe pliki wolnego oprogramowania, a „Usuń OptiScaler” je usuwa. Nigdy tam, gdzie rozpozna anti-cheat. W pozostałych grach online ostrzega, ale nie odmawia: używaj tego tylko do gry w pojedynkę. W Windows i w Linuksie przez Proton, nie na Macu.</li>
+        <li>Przycięcia w grach (tylko Windows): nagrywa, gdy grasz, i podaje najbardziej prawdopodobną przyczynę każdego przycięcia, na przykład sterownik, dysk, inny program lub kartę graficzną. Używa Stuttometera, darmowego i otwartego programu innego autora, pobieranego tylko na Twoją prośbę; potrzebne są uprawnienia administratora.</li>
+        <li>Zainstalowane gry oraz DLSS i FSR: anti-cheaty są rozpoznawane także po nazwie, jaką gra ma w innych sklepach (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 sprawdzonych nazw, niektóre ustalone na podstawie tytułu w sklepie.</li>
+        <li>Kliknięcia i makra: przed pierwszym uruchomieniem prosi o przeczytanie, tylko raz, ostrzeżenia o grach online. Dopóki go nie zaakceptujesz, F6 i F7 niczego nie uruchamiają.</li>
+        <li>Naprawiono (Obserwuj): plik, który był już w folderze w chwili włączenia obserwowania, nie jest już uznawany za nowy, jeśli go zmienisz lub zmienisz mu nazwę. To samo dotyczy pliku przywróconego na swoje miejsce przez cofnięcie operacji.</li>
+        <li>Naprawiono (Obserwuj, Linux i Mac): jeśli dysk z obserwowanym folderem zostanie odłączony, a potem wróci, jego pliki nie wyglądają już wszystkie na nowe. Jeśli odłączony jest dysk, na który pliki są sortowane, czekają one tam, gdzie są, zamiast trafić do pustego folderu, który został w jego miejscu.</li>
+        <li>Ograniczenia, o których trzeba wiedzieć: „DLSS i FSR” wypróbowano w Windows 11 z kartą Radeon RX 6600 i programem testowym, który prosi o DLSS tak, jak robi to gra (DirectX 12 i 11), nie w grze dostępnej w sprzedaży. Kompresję wypróbowano na kopii prawdziwej gry. Nie wypróbowano jeszcze w prawdziwych warunkach: nagrywania ze Stuttometerem; zmiany częstotliwości odświeżania ekranu i przełączników sekcji „Wydajność w grach” (przetestowanych z fałszywym ekranem i fałszywym rejestrem Windows); uruchamiania, sprawdzania i odinstalowywania przez sklep; liczenia godzin; całej grupy w Linuksie i na Macu z prawdziwymi grami.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Naprawiono (Windows): przy włączonym „Uruchom jako administrator” zaplanowane zadania przestawały się uruchamiać. Teraz zgoda jest potrzebna tylko przy otwieraniu okna, a zadania działają ze zwykłymi uprawnieniami. Twój wybór zostaje: przy pierwszym otwarciu wszystko naprawia się samo.</li>
         <li>Naprawiono: jeśli karta graficzna przestanie działać (sterownik zaktualizowany lub zawieszony), program nie zamyka się już w połowie pracy. Pozwala jej się zakończyć i sam ponownie otwiera okno.</li>
@@ -201,8 +215,8 @@
         <li>Obserwowanie: kilka folderów naraz; oczekujące pliki zostają na liście także po zatrzymaniu i ponownym uruchomieniu; puste pliki (jeszcze nierozpoczęte pobrania) nie są liczone.</li>
         <li>Nowa sekcja O programie: strona, kod źródłowy, licencje programów innych firm i darowizny.</li>
         <li>Monitor sprzętu: Procesor, pamięć, karta graficzna, dyski i sieć na żywo, także w widżecie na pulpicie.</li>
-        <li>Programy: Na początku zawiera około dwudziestu popularnych programów, żaden nie jest zaznaczony; &lt;strong&gt;Dodaj te z tego komputera&lt;/strong&gt; dodaje te zainstalowane na komputerze.</li>
-        <li>Przeprowadzka PC: &lt;strong&gt;Rozpocznij wyszukiwanie&lt;/strong&gt; pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.</li>
+        <li>Programy: Na początku zawiera około dwudziestu popularnych programów, żaden nie jest zaznaczony; „Dodaj te z tego komputera” dodaje te zainstalowane na komputerze.</li>
+        <li>Przeprowadzka PC: „Rozpocznij wyszukiwanie” pokazuje programy z tego komputera: do pliku trafiają tylko zaznaczone.</li>
         <li>Stan dysków: Temperaturę, godziny pracy i błędy można odczytać także bez uprawnień administratora, jeśli dysk je podaje.</li>
         <li>Nowa sekcja Przenieś programy (Windows): przenosi program na inny dysk bez ponownej instalacji, tylko gdy da się to zrobić bez ryzyka.</li>
         <li>Aktualizacje przez winget i Homebrew bez czarnego okna: pasek przy każdym programie i przycisk Stop.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.28.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nouveautés · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nouveautés</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nouveau groupe Jeux vidéo. Jeux installés : les jeux de Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar et Heroic dans une seule liste, avec l&#x27;espace occupé, la dernière partie, les heures et l&#x27;anti-triche. L&#x27;anti-triche est reconnu à partir des fichiers du jeu, de listes de jeux et, après « Vérifier en ligne », de ce que déclare Steam : si aucun n&#x27;est trouvé, il peut tout de même y en avoir un. Sous Linux, Steam et Heroic sont lus ; sur Mac, Epic aussi.</li>
+        <li>Jeux installés : le lancement, la désinstallation et, pour les jeux Steam, la vérification des fichiers passent par la boutique. Les jeux sans boutique, c&#x27;est vous qui les ajoutez ; les heures que la boutique n&#x27;indique pas peuvent être écrites ou comptées. « Vérifier en ligne », après votre Oui, demande à Steam lesquels se jouent en ligne et quel anti-triche ils déclarent. Sous Windows, le dossier d&#x27;un jeu peut être compressé.</li>
+        <li>Jeux gratuits : les jeux que vous pouvez récupérer sans payer en ce moment sur Epic, Steam, GOG, IndieGala, itch.io et d&#x27;autres, avec leur ancien prix et la date limite, si le site les indique, et la page où les obtenir avec votre compte. Le programme ne récupère rien : il ouvre la page.</li>
+        <li>Performances dans les jeux (Windows) : la fréquence de l&#x27;écran, à l&#x27;essai pendant 15 secondes, et les réglages qui comptent (Mode Jeu, enregistrement de la Game Bar, plan d&#x27;alimentation et, sous Windows 11, jeux en mode fenêtré), à modifier et à remettre comme avant. La mémoire, le pilote graphique et les protections sont seulement lus. Sous Linux et sur Mac, la section ne donne que quelques indications.</li>
+        <li>DLSS et FSR : indique quels jeux savent déjà utiliser DLSS, FSR ou XeSS et, si vous le demandez, place OptiScaler à côté d&#x27;un jeu pour lui faire utiliser le FSR d&#x27;AMD. Il n&#x27;ajoute que des fichiers nouveaux de logiciel libre, et « Retirer OptiScaler » les enlève. Jamais là où il reconnaît un anti-triche. Dans les autres jeux en ligne, il avertit mais ne refuse pas : utilisez-le uniquement pour jouer seul. Sous Windows et sous Linux avec Proton, pas sur Mac.</li>
+        <li>Saccades dans les jeux (Windows uniquement) : enregistre pendant que vous jouez et indique la cause la plus probable de chaque saccade, par exemple un pilote, le disque, un autre programme ou la carte graphique. Il utilise Stuttometer, un programme gratuit et ouvert d&#x27;un autre auteur, téléchargé seulement si vous le demandez ; les droits d&#x27;administrateur sont nécessaires.</li>
+        <li>Jeux installés et DLSS et FSR : les anti-triches sont aussi reconnus sous le nom que le jeu porte dans les autres boutiques (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot) : 155 noms vérifiés, certains tirés du titre dans la boutique.</li>
+        <li>Clics et macros : avant le premier démarrage, il demande de lire, une seule fois, l&#x27;avertissement sur les jeux en ligne. Tant que vous ne l&#x27;acceptez pas, F6 et F7 ne lancent rien.</li>
+        <li>Corrigé (Surveiller) : un fichier qui se trouvait déjà dans le dossier quand vous avez activé la surveillance n&#x27;est plus pris pour un nouveau fichier si vous le modifiez ou le renommez. Il en va de même pour un fichier remis à sa place par une annulation.</li>
+        <li>Corrigé (Surveiller, Linux et Mac) : si le disque du dossier surveillé est débranché puis revient, ses fichiers ne paraissent plus tous nouveaux. Si c&#x27;est le disque de destination du tri qui est débranché, les fichiers attendent là où ils sont au lieu de finir dans le dossier vide resté à sa place.</li>
+        <li>Limites à connaître : « DLSS et FSR » a été essayé sous Windows 11 avec une Radeon RX 6600 et un programme de test qui demande DLSS comme le fait un jeu (DirectX 12 et 11), pas dans un jeu du commerce. La compression a été essayée sur une copie d&#x27;un vrai jeu. Pas encore essayés sur un cas réel : un enregistrement avec Stuttometer ; le changement de fréquence de l&#x27;écran et les interrupteurs de « Performances dans les jeux » (testés avec un faux écran et un faux registre Windows) ; le lancement, la vérification et la désinstallation en passant par la boutique ; le comptage des heures ; tout le groupe sous Linux et sur Mac avec de vrais jeux.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Corrigé (Windows) : avec « Lancer en tant qu&#x27;administrateur » activé, les tâches planifiées ne démarraient plus. L&#x27;autorisation n&#x27;est désormais demandée qu&#x27;à l&#x27;ouverture de la fenêtre et les tâches s&#x27;exécutent avec les droits normaux. Votre choix est conservé : tout se règle tout seul à la première ouverture.</li>
         <li>Corrigé : si la carte graphique s&#x27;interrompt (pilote mis à jour ou bloqué), le programme ne se ferme plus au milieu d&#x27;un travail. Il le laisse se terminer et rouvre la fenêtre tout seul.</li>
@@ -201,8 +215,8 @@
         <li>Surveiller : plusieurs dossiers à la fois ; les fichiers en attente restent dans la liste même après un arrêt et une relance ; les fichiers vides (téléchargements pas encore commencés) sont ignorés.</li>
         <li>Nouvelle section À propos : site, code source, licences des programmes tiers et dons.</li>
         <li>Moniteur matériel: Processeur, mémoire, carte graphique, disques et réseau en direct, aussi dans un widget sur le bureau.</li>
-        <li>Programmes: Au départ elle contient une vingtaine de programmes courants, aucun coché ; &lt;strong&gt;Ajouter ceux de ce PC&lt;/strong&gt; y ajoute ceux installés sur l&#x27;ordinateur.</li>
-        <li>Déménagement du PC: &lt;strong&gt;Lancer la recherche&lt;/strong&gt; affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.</li>
+        <li>Programmes: Au départ elle contient une vingtaine de programmes courants, aucun coché ; «Ajouter ceux de ce PC» y ajoute ceux installés sur l&#x27;ordinateur.</li>
+        <li>Déménagement du PC: «Lancer la recherche» affiche les programmes de cet ordinateur : seuls ceux laissés cochés vont dans le fichier.</li>
         <li>Santé des disques: La température, les heures et les erreurs se lisent même sans droits d&#x27;administrateur, quand le disque les fournit.</li>
         <li>Nouvelle section Déplacer des programmes (Windows) : déplace un programme vers un autre disque sans le réinstaller, seulement quand c&#x27;est sans risque.</li>
         <li>Mises à jour avec winget et Homebrew sans fenêtre noire : une barre sur chaque programme et le bouton Arrêter.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
     <p>Logiciel libre fourni « en l'état », sans garantie. Sans lien avec Microsoft, les distributions Linux ou les sources de données citées ; les marques appartiennent à leurs propriétaires.</p>
     <p><a href="/fr/docs.html">Documentation</a> · <a href="/fr/privacy.html">Confidentialité et cookies</a> · <a href="/fr/legal.html">Mentions légales</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

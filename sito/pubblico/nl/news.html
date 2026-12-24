@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nieuw · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nieuw</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nieuwe groep Videogames. Geïnstalleerde games: de games van Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar en Heroic in één lijst, met ruimte, laatst gespeeld, uren en anti-cheat. De anti-cheat wordt herkend aan de bestanden van de game, aan de hand van lijsten met games en, na “Online controleren”, aan wat Steam opgeeft: wordt er geen gevonden, dan kan er toch een zijn. Op Linux worden Steam en Heroic gelezen, op de Mac ook Epic.</li>
+        <li>Geïnstalleerde games: starten, de-installeren en, bij Steam-games, het verifiëren van de bestanden lopen via de winkel. Games zonder winkel voeg je zelf toe; de uren die de winkel niet vermeldt, kun je invullen of laten tellen. “Online controleren” vraagt, na jouw Ja, aan Steam welke games online worden gespeeld en welke anti-cheat ze opgeven. Op Windows kan de map van een game worden gecomprimeerd.</li>
+        <li>Gratis games: de games die je nu zonder te betalen kunt claimen op Epic, Steam, GOG, IndieGala, itch.io en andere, met wat ze kostten en tot wanneer het kan, als de site dat vermeldt, en de pagina waar je ze met je account ophaalt. Het programma claimt niets: het opent de pagina.</li>
+        <li>Prestaties in games (Windows): de vernieuwingsfrequentie van het scherm, 15 seconden op proef, en de instellingen die ertoe doen (Gamemodus, opname van de Game Bar, energiebeheerschema en, op Windows 11, games in vensters), om te wijzigen en terug te zetten zoals ze waren. Geheugen, videostuurprogramma en beveiligingen worden alleen gelezen. Op Linux en Mac geeft de sectie alleen een paar aanwijzingen.</li>
+        <li>DLSS en FSR: toont welke games DLSS, FSR of XeSS al kunnen gebruiken en zet, als je erom vraagt, OptiScaler naast een game om die FSR van AMD te laten gebruiken. Er komen alleen nieuwe bestanden van vrije software bij, en “OptiScaler verwijderen” haalt ze weer weg. Nooit waar het programma een anti-cheat herkent. Bij andere online games waarschuwt het, maar weigert het niet: gebruik het alleen om in je eentje te spelen. Op Windows en op Linux met Proton, niet op de Mac.</li>
+        <li>Haperingen in games (alleen Windows): neemt op terwijl je speelt en noemt de waarschijnlijkste oorzaak van elke hapering, bijvoorbeeld een stuurprogramma, de schijf, een ander programma of de videokaart. Het gebruikt Stuttometer, een gratis en open programma van een andere maker, dat alleen wordt gedownload als je erom vraagt; er zijn beheerdersrechten nodig.</li>
+        <li>Geïnstalleerde games en DLSS en FSR: anti-cheats worden ook herkend onder de naam die de game in de andere winkels heeft (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 namen gecontroleerd, waarvan sommige afgeleid van de titel in de winkel.</li>
+        <li>Klikken en macro&#x27;s: voor de eerste start vraagt het programma je om één keer de waarschuwing over online games te lezen. Zolang je die niet accepteert, starten F6 en F7 niets.</li>
+        <li>Opgelost (Observeren): een bestand dat al in de map stond toen je het observeren aanzette, wordt niet meer als nieuw gezien als je het wijzigt of hernoemt. Hetzelfde geldt voor een bestand dat door ongedaan maken op zijn plek is teruggezet.</li>
+        <li>Opgelost (Observeren, Linux en Mac): als de schijf van de geobserveerde map wordt losgekoppeld en daarna terugkomt, lijken de bestanden erop niet meer allemaal nieuw. Als de schijf waarnaar wordt gesorteerd is losgekoppeld, wachten de bestanden waar ze staan in plaats van in de lege map te belanden die op zijn plek is achtergebleven.</li>
+        <li>Beperkingen om te weten: “DLSS en FSR” is geprobeerd op Windows 11 met een Radeon RX 6600 en een testprogramma dat om DLSS vraagt zoals een game dat doet (DirectX 12 en 11), niet in een commerciële game. De compressie is geprobeerd op een kopie van een echte game. Nog niet geprobeerd in een echte situatie: een opname met Stuttometer; het wijzigen van de vernieuwingsfrequentie van het scherm en de schakelaars van “Prestaties in games” (getest met een nagemaakt scherm en een nagemaakt Windows-register); het starten, verifiëren en de-installeren via de winkel; het tellen van de uren; de hele groep op Linux en Mac met echte games.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Opgelost (Windows): met ‘Als administrator starten’ aan startten geplande taken niet meer. De toestemming wordt nu alleen gevraagd als je het venster opent en de taken draaien met normale rechten. Je keuze blijft: bij de eerste keer openen komt alles vanzelf goed.</li>
         <li>Opgelost: als de videokaart uitvalt (stuurprogramma bijgewerkt of vastgelopen), sluit het programma niet meer midden in een taak. Het laat de taak afmaken en opent het venster vanzelf weer.</li>
@@ -201,8 +215,8 @@
         <li>Bewaken: meerdere mappen tegelijk; wachtende bestanden blijven in de lijst, ook na stoppen en opnieuw starten; lege bestanden (nog niet begonnen downloads) tellen niet.</li>
         <li>Nieuw onderdeel Over: website, broncode, licenties van programma&#x27;s van derden en donaties.</li>
         <li>Hardwaremonitor: Processor, geheugen, videokaart, schijven en netwerk live, ook in een widget op het bureaublad.</li>
-        <li>Programma&#x27;s: In het begin staan er zo&#x27;n twintig veelgebruikte programma&#x27;s in, geen enkel aangevinkt; &lt;strong&gt;Die van deze pc toevoegen&lt;/strong&gt; voegt de op de computer geïnstalleerde toe.</li>
-        <li>Verhuizing pc: &lt;strong&gt;Zoeken starten&lt;/strong&gt; toont de programma&#x27;s van deze computer: alleen de aangevinkte komen in het bestand.</li>
+        <li>Programma&#x27;s: In het begin staan er zo&#x27;n twintig veelgebruikte programma&#x27;s in, geen enkel aangevinkt; “Die van deze pc toevoegen” voegt de op de computer geïnstalleerde toe.</li>
+        <li>Verhuizing pc: “Zoeken starten” toont de programma&#x27;s van deze computer: alleen de aangevinkte komen in het bestand.</li>
         <li>Gezondheid van de schijven: Temperatuur, draaiuren en fouten worden ook zonder beheerdersrechten gelezen, als de schijf ze geeft.</li>
         <li>Nieuw onderdeel Programma&#x27;s verplaatsen (Windows): verplaatst een programma naar een andere schijf zonder herinstallatie, alleen als dat zonder risico kan.</li>
         <li>Updates met winget en Homebrew zonder zwart venster: een balk bij elk programma en de knop Stoppen.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
     <p>Vrije software, geleverd “zoals het is”, zonder garantie. Niet gelieerd aan Microsoft, Linux-distributies of de genoemde gegevensbronnen; merken zijn eigendom van hun eigenaren.</p>
     <p><a href="/nl/docs.html">Documentatie</a> · <a href="/nl/privacy.html">Privacy en cookies</a> · <a href="/nl/legal.html">Juridische kennisgeving</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

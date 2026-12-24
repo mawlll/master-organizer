@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaj je novega · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Kaj je novega</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nova skupina Videoigre. Nameščene igre: igre iz trgovin Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar in Heroic na enem seznamu, s prostorom, zadnjim igranjem, urami in anti-cheatom. Anti-cheat se prepozna po datotekah igre, po seznamih iger in, ko uporabite „Preveri na spletu“, po tem, kar navaja Steam: če ni najden nobeden, ga igra vseeno lahko ima. V Linuxu se bereta Steam in Heroic, na Macu tudi Epic.</li>
+        <li>Nameščene igre: zagon, odstranitev in, pri igrah iz Steama, preverjanje datotek potekajo prek trgovine. Igre brez trgovine dodate sami; ure, ki jih trgovina ne sporoči, lahko vpišete ali jih program šteje. „Preveri na spletu“ po vašem Da vpraša Steam, katere igre se igrajo po spletu in kateri anti-cheat navajajo. V sistemu Windows je mogoče mapo igre stisniti.</li>
+        <li>Brezplačne igre: igre, ki jih lahko prav zdaj prevzamete brez plačila v trgovinah Epic, Steam, GOG, IndieGala, itch.io in drugih, s tem, koliko so stale prej in do kdaj velja ponudba, če spletno mesto to pove, ter s stranjo, kjer jih dobite s svojim računom. Program ne prevzame ničesar: odpre stran.</li>
+        <li>Zmogljivost v igrah (Windows): frekvenca osveževanja zaslona, na preizkus za 15 sekund, in nastavitve, ki štejejo (igralni način, snemanje z igralno vrstico, načrt porabe energije in, v sistemu Windows 11, igre v oknu), ki jih lahko spremenite in povrnete v prejšnje stanje. Pomnilnik, grafični gonilnik in zaščite se samo berejo. V Linuxu in na Macu razdelek ponudi le nekaj napotkov.</li>
+        <li>DLSS in FSR: pokaže, katere igre že znajo uporabljati DLSS, FSR ali XeSS, in na vašo zahtevo ob igro doda OptiScaler, da ta uporablja AMD-jev FSR. Doda samo nove datoteke proste programske opreme, „Odstrani OptiScaler“ pa jih odstrani. Nikoli tam, kjer prepozna anti-cheat. Pri drugih spletnih igrah opozori, vendar dodajanja ne zavrne: uporabljajte ga samo za samostojno igranje. V sistemu Windows in v Linuxu s Protonom, ne pa na Macu.</li>
+        <li>Zatikanje v igrah (samo Windows): snema med igranjem in za vsako zatikanje poda najverjetnejši vzrok, na primer gonilnik, disk, drug program ali grafično kartico. Uporablja Stuttometer, brezplačen in odprt program drugega avtorja, ki se prenese samo na vašo zahtevo; potrebno je skrbniško dovoljenje.</li>
+        <li>Nameščene igre ter DLSS in FSR: anti-cheati se prepoznajo tudi po imenu, ki ga ima igra v drugih trgovinah (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 preverjenih imen, nekatera povzeta po naslovu v trgovini.</li>
+        <li>Kliki in makri: pred prvim zagonom vas prosi, da enkrat samkrat preberete opozorilo o spletnih igrah. Dokler ga ne sprejmete, F6 in F7 ne zaženeta ničesar.</li>
+        <li>Popravljeno (Opazuj): datoteka, ki je bila v mapi že, ko ste vklopili opazovanje, se ne šteje več za novo, če jo spremenite ali preimenujete. Enako velja za datoteko, ki jo razveljavitev vrne na njeno mesto.</li>
+        <li>Popravljeno (Opazuj, Linux in Mac): če se disk opazovane mape odklopi in se nato vrne, njegove datoteke niso več vse videti nove. Če se odklopi disk, na katerega razvrščate, datoteke počakajo, kjer so, namesto da bi končale v prazni mapi, ki ostane na njegovem mestu.</li>
+        <li>Omejitve, ki jih je dobro poznati: „DLSS in FSR“ je bil preizkušen v sistemu Windows 11 z Radeon RX 6600 in preizkusnim programom, ki zahteva DLSS tako kot igra (DirectX 12 in 11), ne pa v komercialni igri. Stiskanje je bilo preizkušeno na kopiji prave igre. Na resničnem primeru še ni bilo preizkušeno: snemanje s Stuttometerjem; sprememba frekvence osveževanja zaslona in stikala razdelka „Zmogljivost v igrah“ (preverjeno z lažnim zaslonom in lažnim registrom sistema Windows); zagon, preverjanje in odstranitev prek trgovine; štetje ur; celotna skupina v Linuxu in na Macu s pravimi igrami.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Popravljeno (Windows): z vklopljeno možnostjo »Zaženi kot skrbnik« se načrtovana opravila niso več zagnala. Zdaj program za dovoljenje vpraša le, ko odprete okno, opravila pa tečejo z običajnimi dovoljenji. Vaša izbira ostane: ob prvem odprtju se vse uredi samo.</li>
         <li>Popravljeno: če se grafična kartica prekine (gonilnik posodobljen ali zamrznjen), se program ne zapre več sredi dela. Pusti, da se delo konča, in sam znova odpre okno.</li>
@@ -201,8 +215,8 @@
         <li>Spremljanje: več map hkrati; čakajoče datoteke ostanejo na seznamu tudi po ustavitvi in ponovnem zagonu; prazne datoteke (še nezačeti prenosi) ne štejejo.</li>
         <li>Nov razdelek O programu: spletno mesto, izvorna koda, licence programov tretjih oseb in donacije.</li>
         <li>Nadzor strojne opreme: Procesor, pomnilnik, grafična kartica, diski in omrežje v živo, tudi v gradniku na namizju.</li>
-        <li>Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; &lt;strong&gt;Dodaj tiste s tega računalnika&lt;/strong&gt; doda tiste, ki so nameščeni v računalniku.</li>
-        <li>Selitev računalnika: &lt;strong&gt;Začni iskanje&lt;/strong&gt; pokaže programe v tem računalniku: v datoteko gredo samo označeni.</li>
+        <li>Programi: Na začetku vsebuje okoli dvajset pogostih programov, nobeden ni označen; „Dodaj tiste s tega računalnika“ doda tiste, ki so nameščeni v računalniku.</li>
+        <li>Selitev računalnika: „Začni iskanje“ pokaže programe v tem računalniku: v datoteko gredo samo označeni.</li>
         <li>Zdravje diskov: Temperaturo, ure delovanja in napake je mogoče prebrati tudi brez skrbniških pravic, kadar jih disk posreduje.</li>
         <li>Nov razdelek Premakni programe (Windows): premakne program na drug disk brez ponovne namestitve, le kadar je to mogoče brez tveganja.</li>
         <li>Posodobitve z winget in Homebrew brez črnega okna: vrstica pri vsakem programu in gumb Ustavi.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
+  <div class="giro">Master Organizer 0.28.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
     <p>Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.</p>
     <p><a href="/sl/docs.html">Dokumentacija</a> · <a href="/sl/privacy.html">Zasebnost in piškotki</a> · <a href="/sl/legal.html">Pravno obvestilo</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

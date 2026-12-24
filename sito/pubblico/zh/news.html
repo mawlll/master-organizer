@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新功能 · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>新增“电子游戏”分组。“已安装的游戏”：把 Steam、Epic、GOG、Xbox、Ubisoft Connect、Battle.net、EA、Riot、Rockstar 和 Heroic 的游戏放在同一个列表中，显示占用空间、上次游玩时间、游戏时长和反作弊。反作弊是根据游戏文件、游戏列表，以及（在“在线检查”之后）Steam 的声明识别的：即使没有发现，也可能仍然存在。在 Linux 上读取 Steam 和 Heroic，在 Mac 上还读取 Epic。</li>
+        <li>“已安装的游戏”：启动、卸载以及（对 Steam 游戏）验证文件都通过商店进行。没有商店的游戏由你自己添加；商店未提供的游戏时长可以手动填写或由程序统计。“在线检查”在你回答“是”之后，向 Steam 询问哪些游戏是联网游玩的，以及它们声明了哪种反作弊。在 Windows 上可以压缩游戏的文件夹。</li>
+        <li>“免费游戏”：目前可以在 Epic、Steam、GOG、IndieGala、itch.io 等处免费领取的游戏，并显示原价和截止时间（如果网站提供），以及用你的账户领取的页面。程序不会领取任何东西：它会打开页面。</li>
+        <li>“游戏性能”（Windows）：屏幕刷新率（先试用 15 秒），以及重要的设置（游戏模式、游戏栏录制、电源计划，以及 Windows 11 上的窗口化游戏），可以更改，也可以恢复原状。内存、显卡驱动程序和保护功能只读取。在 Linux 和 Mac 上，此板块只给出几条提示。</li>
+        <li>“DLSS 与 FSR”：显示哪些游戏已经可以使用 DLSS、FSR 或 XeSS，并在你要求时把 OptiScaler 放到游戏旁边，让它使用 AMD 的 FSR。它只添加自由软件的新文件，“移除 OptiScaler”会把它们删掉。在识别出反作弊的地方绝不安装。对于其他网络游戏，它会发出警告，但不会拒绝安装：请只在单人游玩时使用。适用于 Windows 以及使用 Proton 的 Linux，不适用于 Mac。</li>
+        <li>“游戏卡顿”（仅限 Windows）：在你玩游戏时记录，并给出每次卡顿最可能的原因，例如驱动程序、磁盘、其他程序或显卡。它使用 Stuttometer，这是另一位作者开发的免费开源程序，只有在你要求时才下载；需要管理员权限。</li>
+        <li>“已安装的游戏”和“DLSS 与 FSR”：现在也能按游戏在其他商店（Battle.net、EA app、Epic、Xbox、Ubisoft Connect、Riot）中的名称识别反作弊，已核对 155 个名称，其中一些取自商店中的标题。</li>
+        <li>“点击与宏”：首次启动前，会请你阅读关于网络游戏的提醒，只需一次。在你接受之前，F6 和 F7 不会启动任何操作。</li>
+        <li>已修复（“监视”）：开启监视时已经在文件夹中的文件，在你修改或重命名后不再被当作新文件。通过撤销放回原处的文件也是如此。</li>
+        <li>已修复（“监视”，Linux 和 Mac）：如果被监视文件夹所在的磁盘断开后又重新连接，其中的文件不再全部显示为新文件。如果整理的目标磁盘断开，文件会留在原处等待，而不是落入在其位置留下的空文件夹中。</li>
+        <li>需要了解的限制：“DLSS 与 FSR”在 Windows 11 上用 Radeon RX 6600 和一个像游戏那样请求 DLSS 的测试程序（DirectX 12 和 11）试过，没有在商业游戏中试过。压缩在一款真实游戏的副本上试过。尚未在真实情况下试过的有：用 Stuttometer 进行的记录；更改屏幕刷新率和“游戏性能”的开关（用假的屏幕和假的 Windows 注册表测试过）；通过商店启动、验证和卸载；游戏时长的统计；整个分组在 Linux 和 Mac 上配合真实游戏的使用。</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>已修复（Windows）：开启“以管理员身份运行”后，计划任务不再启动。现在只有在打开窗口时才请求权限，计划任务以普通权限运行。你的选择会保留：首次打开时会自动修正。</li>
         <li>已修复：显卡中断时（驱动更新或卡死），程序不再在任务进行到一半时关闭，而是让任务完成，然后自动重新打开窗口。</li>
@@ -201,8 +215,8 @@
         <li>监视：可同时监视多个文件夹；停止后重新启动，待处理的文件仍留在列表中；空文件（尚未开始的下载）不计算在内。</li>
         <li>新版块“关于”：网站、源代码、第三方程序许可证和捐赠。</li>
         <li>硬件监控：实时显示处理器、内存、显卡、磁盘和网络，也可放在桌面小组件中。</li>
-        <li>程序：起初列表中有约二十个常用程序，均未勾选；&lt;strong&gt;添加本机的程序&lt;/strong&gt;可把本机已安装的程序加进去。</li>
-        <li>换新电脑：&lt;strong&gt;开始搜索&lt;/strong&gt;显示本机的程序：只有保持勾选的才会写入文件。</li>
+        <li>程序：起初列表中有约二十个常用程序，均未勾选；“添加本机的程序”可把本机已安装的程序加进去。</li>
+        <li>换新电脑：“开始搜索”显示本机的程序：只有保持勾选的才会写入文件。</li>
         <li>磁盘健康：硬盘提供数据时，即使没有管理员权限也能读取温度、通电时间和错误。</li>
         <li>新增“移动程序”（Windows）：无需重装即可把程序移到另一块磁盘，仅限无风险的情况。</li>
         <li>winget 和 Homebrew 更新不再出现黑色窗口：每个程序都有进度条和“停止”按钮。</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.28.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

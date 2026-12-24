@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuigkeiten · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Neuigkeiten</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Neue Gruppe Videospiele. Installierte Spiele: die Spiele von Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar und Heroic in einer einzigen Liste, mit Speicherplatz, zuletzt gespielt, Stunden und Anti-Cheat. Das Anti-Cheat wird anhand der Dateien des Spiels, anhand von Spielelisten und, nach „Online prüfen“, anhand der Angaben von Steam erkannt: Wird keines gefunden, kann es trotzdem eines geben. Unter Linux werden Steam und Heroic gelesen, auf dem Mac auch Epic.</li>
+        <li>Installierte Spiele: Starten, Deinstallieren und, bei Steam-Spielen, das Überprüfen der Dateien laufen über den Store. Spiele ohne Store fügst du selbst hinzu; die Stunden, die der Store nicht angibt, kannst du eintragen oder zählen lassen. „Online prüfen“ fragt nach deinem Ja bei Steam nach, welche online gespielt werden und welches Anti-Cheat sie angeben. Unter Windows lässt sich der Ordner eines Spiels komprimieren.</li>
+        <li>Kostenlose Spiele: die Spiele, die du dir gerade ohne Bezahlung bei Epic, Steam, GOG, IndieGala, itch.io und anderen holen kannst, mit dem früheren Preis und bis wann, wenn die Website es angibt, und der Seite, auf der du sie dir mit deinem Konto holst. Das Programm holt nichts ab: Es öffnet die Seite.</li>
+        <li>Leistung in Spielen (Windows): die Aktualisierungsrate des Bildschirms, 15 Sekunden auf Probe, und die Einstellungen, auf die es ankommt (Spielmodus, Aufzeichnung der Game Bar, Energiesparplan und, unter Windows 11, Fensterspiele), zum Ändern und Wiederherstellen. Speicher, Grafiktreiber und Schutzfunktionen werden nur gelesen. Unter Linux und auf dem Mac gibt der Bereich nur ein paar Hinweise.</li>
+        <li>DLSS und FSR: zeigt, welche Spiele DLSS, FSR oder XeSS schon nutzen können, und legt, wenn du es verlangst, OptiScaler neben ein Spiel, damit es das FSR von AMD nutzt. Es kommen nur neue Dateien freier Software hinzu, und „OptiScaler entfernen“ nimmt sie wieder weg. Nie dort, wo das Programm ein Anti-Cheat erkennt. Bei anderen Online-Spielen warnt es, weigert sich aber nicht: Nutze es nur zum Alleinspielen. Unter Windows und unter Linux mit Proton, nicht auf dem Mac.</li>
+        <li>Ruckler in Spielen (nur Windows): zeichnet auf, während du spielst, und nennt die wahrscheinlichste Ursache jedes Rucklers, zum Beispiel einen Treiber, den Datenträger, ein anderes Programm oder die Grafikkarte. Dafür nutzt es Stuttometer, ein kostenloses, quelloffenes Programm eines anderen Autors, das nur heruntergeladen wird, wenn du es verlangst; nötig sind Administratorrechte.</li>
+        <li>Installierte Spiele und DLSS und FSR: Anti-Cheats werden auch unter dem Namen erkannt, den das Spiel in den anderen Stores hat (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 Namen geprüft, einige aus dem Titel im Store abgeleitet.</li>
+        <li>Klicks und Makros: Vor dem ersten Start bittet das Programm dich, ein einziges Mal den Hinweis zu Online-Spielen zu lesen. Solange du ihn nicht akzeptierst, starten F6 und F7 nichts.</li>
+        <li>Behoben (Beobachten): Eine Datei, die beim Einschalten des Beobachtens schon im Ordner lag, gilt nicht mehr als neu, wenn du sie änderst oder umbenennst. Dasselbe gilt für eine Datei, die durch ein Rückgängigmachen an ihren Platz zurückgelegt wurde.</li>
+        <li>Behoben (Beobachten, Linux und Mac): Wenn der Datenträger des beobachteten Ordners getrennt wird und dann zurückkommt, erscheinen seine Dateien nicht mehr alle als neu. Ist der Datenträger getrennt, in den einsortiert wird, warten die Dateien, wo sie sind, statt in dem leeren Ordner zu landen, der an seiner Stelle zurückgeblieben ist.</li>
+        <li>Grenzen, die du kennen solltest: „DLSS und FSR“ wurde unter Windows 11 mit einer Radeon RX 6600 und einem Testprogramm ausprobiert, das DLSS so anfordert wie ein Spiel (DirectX 12 und 11), nicht in einem kommerziellen Spiel. Die Komprimierung wurde an der Kopie eines echten Spiels ausprobiert. Noch nicht an einem echten Fall ausprobiert: eine Aufzeichnung mit Stuttometer; das Ändern der Aktualisierungsrate des Bildschirms und die Schalter von „Leistung in Spielen“ (mit einem nachgebildeten Bildschirm und einer nachgebildeten Windows-Registrierung getestet); das Starten, Überprüfen und Deinstallieren über den Store; das Zählen der Stunden; die ganze Gruppe unter Linux und auf dem Mac mit echten Spielen.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Behoben (Windows): Mit aktiviertem „Als Administrator starten“ liefen geplante Aufgaben nicht mehr an. Die Berechtigung wird jetzt nur noch beim Öffnen des Fensters abgefragt, und die Aufgaben laufen mit normalen Rechten. Deine Wahl bleibt erhalten: Beim ersten Öffnen wird alles von selbst richtiggestellt.</li>
         <li>Behoben: Wenn die Grafikkarte ausfällt (Treiber aktualisiert oder hängengeblieben), schließt sich das Programm nicht mehr mitten in einer Arbeit. Es lässt sie fertig werden und öffnet das Fenster von selbst wieder.</li>
@@ -201,8 +215,8 @@
         <li>Überwachen: mehrere Ordner gleichzeitig; wartende Dateien bleiben auch nach Stoppen und Neustart in der Liste; leere Dateien (noch nicht begonnene Downloads) zählen nicht.</li>
         <li>Neuer Bereich Info: Website, Quellcode, Lizenzen fremder Programme und Spenden.</li>
         <li>Hardwaremonitor: Prozessor, Speicher, Grafikkarte, Laufwerke und Netzwerk live, auch als Widget auf dem Desktop.</li>
-        <li>Programme: Anfangs enthält sie etwa zwanzig gängige Programme, keines angehakt; &lt;strong&gt;Programme dieses PCs hinzufügen&lt;/strong&gt; nimmt die auf dem Computer installierten hinzu.</li>
-        <li>Umzug auf neuen PC: &lt;strong&gt;Suche starten&lt;/strong&gt; zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.</li>
+        <li>Programme: Anfangs enthält sie etwa zwanzig gängige Programme, keines angehakt; „Programme dieses PCs hinzufügen“ nimmt die auf dem Computer installierten hinzu.</li>
+        <li>Umzug auf neuen PC: „Suche starten“ zeigt die Programme dieses Computers: In die Datei kommen nur die, die angehakt bleiben.</li>
         <li>Datenträgerzustand: Temperatur, Betriebsstunden und Fehler werden auch ohne Administratorrechte gelesen, wenn das Laufwerk sie liefert.</li>
         <li>Neuer Bereich Programme verschieben (Windows): verschiebt ein Programm ohne Neuinstallation auf ein anderes Laufwerk, nur wenn das gefahrlos geht.</li>
         <li>Updates mit winget und Homebrew ohne schwarzes Fenster: ein Balken je Programm und die Schaltfläche Anhalten.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · Open Source (GPL-3.0) · mit Claude von Anthropic entwickelt
+  <div class="giro">Master Organizer 0.28.0 · Open Source (GPL-3.0) · mit Claude von Anthropic entwickelt
     <p>Freie Software, bereitgestellt „wie besehen“, ohne Gewähr. Keine Verbindung zu Microsoft, Linux-Distributionen oder den genannten Datenquellen; Marken gehören ihren Inhabern.</p>
     <p><a href="/de/docs.html">Dokumentation</a> · <a href="/de/privacy.html">Datenschutz und Cookies</a> · <a href="/de/legal.html">Impressum</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

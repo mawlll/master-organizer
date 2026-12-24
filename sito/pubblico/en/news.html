@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What&#x27;s new · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 23 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 24 December 2026</h3></summary>
+      <ul>
+        <li>New Video games group. Installed games: the games from Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar and Heroic in a single list, with space, last time played, hours and anti-cheat. The anti-cheat is recognized from the game&#x27;s files, from lists of games and, after “Check online”, from what Steam declares: if none is found, there may still be one. On Linux Steam and Heroic are read, on the Mac Epic too.</li>
+        <li>Installed games: launching, uninstalling and, for Steam games, verifying the files go through the store. Games without a store are added by you; the hours the store does not report can be entered or counted. “Check online”, after your Yes, asks Steam which ones are played online and which anti-cheat they declare. On Windows a game&#x27;s folder can be compressed.</li>
+        <li>Free games: the games you can claim without paying right now on Epic, Steam, GOG, IndieGala, itch.io and others, with how much they cost before and until when, if the site says so, and the page where you get them with your account. The program claims nothing: it opens the page.</li>
+        <li>Game performance (Windows): the screen refresh rate, on trial for 15 seconds, and the settings that matter (Game Mode, Game Bar recording, power plan and, on Windows 11, windowed games), to change and put back as they were. Memory, graphics driver and protections are only read. On Linux and Mac the section gives just a few pointers.</li>
+        <li>DLSS and FSR: shows which games can already use DLSS, FSR or XeSS and, if you ask, puts OptiScaler next to a game to make it use AMD&#x27;s FSR. It only adds new files of free software, and “Remove OptiScaler” takes them away. Never where it recognizes an anti-cheat. On other online games it warns but does not refuse: use it only for playing alone. On Windows and on Linux with Proton, not on the Mac.</li>
+        <li>Stuttering in games (Windows only): records while you play and gives the most likely cause of each stutter, for example a driver, the disk, another program or the graphics card. It uses Stuttometer, a free and open program by another author, downloaded only if you ask; administrator permission is needed.</li>
+        <li>Installed games and DLSS and FSR: anti-cheats are also recognized under the name the game has in the other stores (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 names checked, some taken from the store title.</li>
+        <li>Clicks and macros: before the first start it asks you to read, just once, the notice about online games. Until you accept it, F6 and F7 start nothing.</li>
+        <li>Fixed (Watch): a file that was already in the folder when you turned watching on is no longer taken as new if you change it or rename it. The same goes for a file put back in its place by an undo.</li>
+        <li>Fixed (Watch, Linux and Mac): if the disk of the watched folder is disconnected and then comes back, its files no longer all look new. If the disk you sort into is disconnected, the files wait where they are instead of ending up in the empty folder left in its place.</li>
+        <li>Limits to know: “DLSS and FSR” was tried on Windows 11 with a Radeon RX 6600 and a test program that asks for DLSS the way a game does (DirectX 12 and 11), not inside a commercial game. Compression was tried on a copy of a real game. Not yet tried on a real case: a recording with Stuttometer; changing the screen refresh rate and the switches of “Game performance” (tested with a fake screen and a fake Windows registry); launching, verifying and uninstalling through the store; the counting of hours; the whole group on Linux and Mac with real games.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 23 December 2026</h3></summary>
       <ul>
         <li>Fixed (Windows): with “Run as administrator” turned on, scheduled tasks no longer started. Permission is now asked only when you open the window, and the tasks run with normal rights. Your choice stays: it is put right by itself the first time you open the program.</li>
         <li>Fixed: if the graphics card stops responding (driver updated or frozen), the program no longer closes halfway through a job. It lets the job finish and reopens the window by itself.</li>
@@ -201,8 +215,8 @@
         <li>Watch: several folders at once; pending files stay listed even after stopping and starting again; empty files (downloads not started yet) are ignored.</li>
         <li>New section About: website, source code, licences of third-party programs and donations.</li>
         <li>Hardware monitor: Processor, memory, graphics card, disks and network live, also in a desktop widget.</li>
-        <li>Programs: At first it holds about twenty common programs, none ticked; &lt;strong&gt;Add the ones on this PC&lt;/strong&gt; adds the ones installed on the computer.</li>
-        <li>Move to a new PC: &lt;strong&gt;Start search&lt;/strong&gt; shows the programs on this computer: only the ones you leave ticked go into the file.</li>
+        <li>Programs: At first it holds about twenty common programs, none ticked; “Add the ones on this PC” adds the ones installed on the computer.</li>
+        <li>Move to a new PC: “Start search” shows the programs on this computer: only the ones you leave ticked go into the file.</li>
         <li>Disk health: Temperature, hours and errors are read even without administrator rights, when the drive provides them.</li>
         <li>New section Move programs (Windows): moves a program to another drive without reinstalling it, only when it can be done without risk.</li>
         <li>Updates with winget and Homebrew without the black window: a bar on every program and the Stop button.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

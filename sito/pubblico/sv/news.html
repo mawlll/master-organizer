@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyheter · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Ny grupp Datorspel. Installerade spel: spelen från Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar och Heroic i en enda lista, med utrymme, senast spelat, timmar och anti-cheat. Anti-cheat känns igen på spelets filer, utifrån listor över spel och, efter ”Kontrollera online”, på det som Steam uppger: om inget hittas kan det ändå finnas ett. På Linux läses Steam och Heroic, på Mac även Epic.</li>
+        <li>Installerade spel: start, avinstallation och, för Steam-spel, verifiering av filerna går via butiken. Spel utan butik lägger du till själv; timmarna som butiken inte anger kan du skriva in eller låta programmet räkna. ”Kontrollera online” frågar, efter ditt Ja, Steam vilka som spelas online och vilket anti-cheat de uppger. På Windows kan ett spels mapp komprimeras.</li>
+        <li>Gratisspel: spelen som du just nu kan hämta utan att betala på Epic, Steam, GOG, IndieGala, itch.io och andra, med vad de kostade tidigare och till när, om webbplatsen anger det, och sidan där du hämtar dem med ditt konto. Programmet hämtar ingenting: det öppnar sidan.</li>
+        <li>Prestanda i spel (Windows): skärmens uppdateringsfrekvens, på prov i 15 sekunder, och inställningarna som spelar roll (Spelläge, inspelning med Game Bar, energischema och, på Windows 11, fönsterspel), som du kan ändra och återställa. Minne, grafikdrivrutin och skydd läses bara av. På Linux och Mac ger sektionen bara några få tips.</li>
+        <li>DLSS och FSR: visar vilka spel som redan kan använda DLSS, FSR eller XeSS och lägger, om du ber om det, OptiScaler bredvid ett spel så att det använder AMD:s FSR. Det lägger bara till nya filer med fri programvara, och ”Ta bort OptiScaler” tar bort dem. Aldrig där det känner igen ett anti-cheat. För andra onlinespel varnar det men vägrar inte: använd det bara för att spela ensam. På Windows och på Linux med Proton, inte på Mac.</li>
+        <li>Ryck i spel (endast Windows): spelar in medan du spelar och anger den troligaste orsaken till varje ryck, till exempel en drivrutin, disken, ett annat program eller grafikkortet. Det använder Stuttometer, ett gratis och öppet program av en annan upphovsman, som bara laddas ner om du ber om det; administratörsbehörighet krävs.</li>
+        <li>Installerade spel och DLSS och FSR: anti-cheat känns även igen under det namn spelet har i de andra butikerna (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 namn kontrollerade, några hämtade från titeln i butiken.</li>
+        <li>Klick och makron: före första starten ber programmet dig att läsa varningen om onlinespel, en enda gång. Tills du godkänner den startar F6 och F7 ingenting.</li>
+        <li>Rättat (Bevaka): en fil som redan låg i mappen när du slog på bevakningen tas inte längre för ny om du ändrar den eller byter namn på den. Detsamma gäller en fil som lagts tillbaka på sin plats genom en ångring.</li>
+        <li>Rättat (Bevaka, Linux och Mac): om disken med den bevakade mappen kopplas från och sedan kommer tillbaka ser inte längre alla dess filer ut som nya. Om disken du sorterar till är frånkopplad väntar filerna där de är i stället för att hamna i den tomma mapp som blivit kvar i dess ställe.</li>
+        <li>Begränsningar att känna till: ”DLSS och FSR” har provats på Windows 11 med ett Radeon RX 6600 och ett testprogram som begär DLSS på samma sätt som ett spel (DirectX 12 och 11), inte i ett kommersiellt spel. Komprimeringen har provats på en kopia av ett riktigt spel. Ännu inte provat i ett verkligt fall: en inspelning med Stuttometer; bytet av skärmens uppdateringsfrekvens och reglagen i ”Prestanda i spel” (testade med en simulerad skärm och ett simulerat Windows-register); start, verifiering och avinstallation via butiken; räkningen av timmar; hela gruppen på Linux och Mac med riktiga spel.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Åtgärdat (Windows): med ”Starta som administratör” påslaget startade schemalagda aktiviteter inte längre. Nu efterfrågas behörighet bara när du öppnar fönstret, och aktiviteterna körs med normal behörighet. Ditt val finns kvar: det rättas till av sig självt första gången du öppnar programmet.</li>
         <li>Åtgärdat: om grafikkortet avbryts (drivrutinen uppdateras eller hänger sig) stängs programmet inte längre mitt i ett jobb. Det låter jobbet bli klart och öppnar fönstret igen av sig självt.</li>
@@ -201,8 +215,8 @@
         <li>Bevakning: flera mappar samtidigt; väntande filer ligger kvar i listan även efter stopp och omstart; tomma filer (nedladdningar som inte börjat) räknas inte.</li>
         <li>Nytt avsnitt Om programmet: webbplats, källkod, licenser för tredjepartsprogram och donationer.</li>
         <li>Hårdvaruövervakning: Processor, minne, grafikkort, diskar och nätverk i realtid, även i en widget på skrivbordet.</li>
-        <li>Program: Från början finns ett tjugotal vanliga program i den, inget förkryssat; &lt;strong&gt;Lägg till datorns program&lt;/strong&gt; lägger till de som är installerade på datorn.</li>
-        <li>Flytt av dator: &lt;strong&gt;Starta sökning&lt;/strong&gt; visar datorns program: bara de förkryssade hamnar i filen.</li>
+        <li>Program: Från början finns ett tjugotal vanliga program i den, inget förkryssat; ”Lägg till datorns program” lägger till de som är installerade på datorn.</li>
+        <li>Flytt av dator: ”Starta sökning” visar datorns program: bara de förkryssade hamnar i filen.</li>
         <li>Diskarnas hälsa: Temperatur, drifttimmar och fel läses även utan administratörsrättigheter, när disken lämnar dem.</li>
         <li>Ny del Flytta program (Windows): flyttar ett program till en annan disk utan ominstallation, bara när det kan göras utan risk.</li>
         <li>Uppdateringar med winget och Homebrew utan svart fönster: en indikator på varje program och knappen Stoppa.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.28.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

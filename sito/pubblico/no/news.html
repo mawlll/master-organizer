@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nytt · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nytt</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Ny gruppe Dataspill. Installerte spill: spillene fra Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar og Heroic i én liste, med plass, sist spilt, timer og anti-juks. Anti-juks gjenkjennes ut fra spillets filer, ut fra lister over spill og, etter «Sjekk på nett», ut fra det Steam oppgir: hvis ingen blir funnet, kan det likevel finnes en. I Linux leses Steam og Heroic, på Mac også Epic.</li>
+        <li>Installerte spill: start, avinstallering og, for Steam-spill, verifisering av filene går gjennom butikken. Spill uten butikk legger du til selv; timene butikken ikke oppgir, kan du skrive inn eller la programmet telle. «Sjekk på nett» spør Steam, etter at du har svart Ja, hvilke spill som spilles på nett og hvilken anti-juks de oppgir. I Windows kan mappen til et spill komprimeres.</li>
+        <li>Gratisspill: spillene du akkurat nå kan hente uten å betale hos Epic, Steam, GOG, IndieGala, itch.io og andre, med hva de kostet før og hvor lenge tilbudet varer, hvis nettstedet oppgir det, og siden der du henter dem med kontoen din. Programmet henter ingenting: det åpner siden.</li>
+        <li>Ytelse i spill (Windows): skjermens oppdateringsfrekvens, på prøve i 15 sekunder, og innstillingene som betyr noe (Spillmodus, opptak med Game Bar, strømstyringsplan og, i Windows 11, spill i vindu), som du kan endre og sette tilbake slik de var. Minne, skjermdriver og beskyttelse blir bare lest. I Linux og på Mac gir delen bare noen få tips.</li>
+        <li>DLSS og FSR: viser hvilke spill som allerede kan bruke DLSS, FSR eller XeSS, og legger, hvis du ber om det, OptiScaler ved siden av et spill for å få det til å bruke FSR fra AMD. Det legger bare til nye filer med fri programvare, og «Fjern OptiScaler» tar dem bort. Aldri der det gjenkjenner en anti-juks. For andre nettspill advarer det, men nekter ikke: bruk det bare for å spille alene. I Windows og i Linux med Proton, ikke på Mac.</li>
+        <li>Hakking i spill (bare Windows): tar opp mens du spiller og oppgir den mest sannsynlige årsaken til hvert hakk, for eksempel en driver, disken, et annet program eller skjermkortet. Det bruker Stuttometer, et gratis og åpent program fra en annen utvikler, som bare lastes ned hvis du ber om det; administratorrettigheter kreves.</li>
+        <li>Installerte spill og DLSS og FSR: anti-juks gjenkjennes også under navnet spillet har i de andre butikkene (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 navn kontrollert, noen av dem hentet fra tittelen i butikken.</li>
+        <li>Klikk og makroer: før første start ber det deg lese advarselen om nettspill, bare én gang. Inntil du godtar den, starter F6 og F7 ingenting.</li>
+        <li>Rettet (Overvåk): en fil som allerede lå i mappen da du slo på overvåkingen, blir ikke lenger regnet som ny hvis du endrer den eller gir den nytt navn. Det samme gjelder en fil som en angring har lagt tilbake på plass.</li>
+        <li>Rettet (Overvåk, Linux og Mac): hvis disken med den overvåkede mappen kobles fra og så kommer tilbake, ser ikke lenger alle filene på den ut som nye. Hvis disken du sorterer til, er koblet fra, venter filene der de er, i stedet for å havne i den tomme mappen som står igjen i dens sted.</li>
+        <li>Begrensninger du bør kjenne til: «DLSS og FSR» er prøvd i Windows 11 med et Radeon RX 6600 og et testprogram som ber om DLSS slik et spill gjør (DirectX 12 og 11), ikke i et kommersielt spill. Komprimeringen er prøvd på en kopi av et ekte spill. Ennå ikke prøvd i et virkelig tilfelle: et opptak med Stuttometer; bytte av skjermens oppdateringsfrekvens og bryterne i «Ytelse i spill» (testet med en falsk skjerm og et falskt Windows-register); start, verifisering og avinstallering gjennom butikken; tellingen av timene; hele gruppen i Linux og på Mac med ekte spill.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Rettet (Windows): med «Start som administrator» slått på startet ikke planlagte oppgaver lenger. Nå spørres det bare om tillatelse når du åpner vinduet, og oppgavene kjører med vanlige tillatelser. Valget ditt beholdes: det ordner seg selv første gang du åpner programmet.</li>
         <li>Rettet: hvis skjermkortet blir avbrutt (driveren oppdateres eller henger), lukkes ikke programmet lenger midt i en jobb. Det lar jobben bli ferdig og åpner vinduet igjen av seg selv.</li>
@@ -201,8 +215,8 @@
         <li>Overvåking: flere mapper samtidig; ventende filer blir stående i listen også etter stopp og omstart; tomme filer (nedlastinger som ikke har startet) teller ikke.</li>
         <li>Ny del Om programmet: nettsted, kildekode, lisenser for tredjepartsprogrammer og donasjoner.</li>
         <li>Maskinvareovervåking: Prosessor, minne, skjermkort, disker og nettverk i sanntid, også i en widget på skrivebordet.</li>
-        <li>Programmer: I starten inneholder den rundt tjue vanlige programmer, ingen avkrysset; &lt;strong&gt;Legg til de på denne PC-en&lt;/strong&gt; legger til dem som er installert på datamaskinen.</li>
-        <li>Flytting av PC: &lt;strong&gt;Start søk&lt;/strong&gt; viser programmene på datamaskinen: bare de avkryssede havner i filen.</li>
+        <li>Programmer: I starten inneholder den rundt tjue vanlige programmer, ingen avkrysset; «Legg til de på denne PC-en» legger til dem som er installert på datamaskinen.</li>
+        <li>Flytting av PC: «Start søk» viser programmene på datamaskinen: bare de avkryssede havner i filen.</li>
         <li>Diskenes helse: Temperatur, driftstimer og feil leses også uten administratorrettigheter, når disken oppgir dem.</li>
         <li>Ny del Flytt programmer (Windows): flytter et program til en annen disk uten ny installasjon, bare når det kan gjøres uten risiko.</li>
         <li>Oppdateringer med winget og Homebrew uten svart vindu: en linje ved hvert program og knappen Stopp.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.28.0 · åpen kildekode (GPL-3.0) · laget med Claude fra Anthropic
     <p>Fri programvare levert «som den er», uten garanti. Ingen tilknytning til Microsoft, Linux-distribusjoner eller de nevnte datakildene; varemerker tilhører sine eiere.</p>
     <p><a href="/no/docs.html">Dokumentasjon</a> · <a href="/no/privacy.html">Personvern og informasjonskapsler</a> · <a href="/no/legal.html">Juridisk informasjon</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

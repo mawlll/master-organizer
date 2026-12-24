@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uutta · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Uutta</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Uusi ryhmä Videopelit. Asennetut pelit: Steamin, Epicin, GOGin, Xboxin, Ubisoft Connectin, Battle.netin, EA:n, Riotin, Rockstarin ja Heroicin pelit yhdessä luettelossa, mukana levytila, viimeisin pelikerta, tunnit ja huijauksenesto. Huijauksenesto tunnistetaan pelin tiedostoista, peliluetteloista ja painikkeen ”Tarkista verkosta” käytön jälkeen siitä, mitä Steam ilmoittaa: vaikka yhtään ei löytyisi, sellainen voi silti olla. Linuxissa luetaan Steam ja Heroic, Macissa myös Epic.</li>
+        <li>Asennetut pelit: käynnistys, asennuksen poisto ja Steam-peleissä tiedostojen tarkistus tehdään kaupan kautta. Pelit, joilla ei ole kauppaa, lisäät itse; tunnit, joita kauppa ei kerro, voit kirjoittaa tai antaa ohjelman laskea. ”Tarkista verkosta” kysyy Kyllä-vastauksesi jälkeen Steamilta, mitä pelejä pelataan verkossa ja minkä huijaukseneston ne ilmoittavat. Windowsissa pelin kansion voi pakata.</li>
+        <li>Ilmaiset pelit: pelit, jotka voi juuri nyt lunastaa maksutta Epicissä, Steamissa, GOGissa, IndieGalassa, itch.iossa ja muualla, sekä niiden aiempi hinta ja tarjouksen päättymisaika, jos sivusto kertoo ne, ja sivu, jolta saat ne omalla tililläsi. Ohjelma ei lunasta mitään: se avaa sivun.</li>
+        <li>Suorituskyky peleissä (Windows): näytön virkistystaajuus 15 sekunnin kokeilulla ja ne asetukset, joilla on merkitystä (pelitila, Game Barin tallennus, virrankäyttösuunnitelma ja Windows 11:ssä ikkunapelit), muutettavissa ja palautettavissa ennalleen. Muisti, näytönohjaimen ajuri ja suojaukset vain luetaan. Linuxissa ja Macissa osio antaa vain muutaman vinkin.</li>
+        <li>DLSS ja FSR: näyttää, mitkä pelit osaavat jo käyttää DLSS:ää, FSR:ää tai XeSS:ää, ja asettaa pyynnöstäsi OptiScalerin pelin viereen, jotta peli käyttäisi AMD:n FSR:ää. Se lisää vain uusia vapaan ohjelmiston tiedostoja, ja ”Poista OptiScaler” poistaa ne. Ei koskaan siellä, missä se tunnistaa huijaukseneston. Muissa verkkopeleissä se varoittaa mutta ei kieltäydy: käytä sitä vain yksin pelaamiseen. Windowsissa ja Linuxissa Protonin kanssa, ei Macissa.</li>
+        <li>Pelien nykiminen (vain Windows): tallentaa pelatessasi ja kertoo jokaisen nykäyksen todennäköisimmän syyn, esimerkiksi ajurin, levyn, toisen ohjelman tai näytönohjaimen. Se käyttää Stuttometeria, toisen tekijän ilmaista ja avointa ohjelmaa, joka ladataan vain pyynnöstäsi; järjestelmänvalvojan oikeudet tarvitaan.</li>
+        <li>Asennetut pelit sekä DLSS ja FSR: huijauksenestot tunnistetaan myös sillä nimellä, joka pelillä on muissa kaupoissa (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): 155 nimeä tarkistettu, osa niistä johdettu pelin otsikosta kaupassa.</li>
+        <li>Napsautukset ja makrot: ennen ensimmäistä käynnistystä se pyytää lukemaan, vain kerran, verkkopelejä koskevan varoituksen. Ennen kuin hyväksyt sen, F6 ja F7 eivät käynnistä mitään.</li>
+        <li>Korjattu (Tarkkaile): tiedostoa, joka oli kansiossa jo silloin, kun kytkit tarkkailun päälle, ei enää pidetä uutena, jos muutat sitä tai nimeät sen uudelleen. Sama koskee tiedostoa, jonka kumoaminen on palauttanut paikalleen.</li>
+        <li>Korjattu (Tarkkaile, Linux ja Mac): jos tarkkaillun kansion levy irtoaa ja palaa sitten takaisin, sen tiedostot eivät enää näytä kaikki uusilta. Jos levy, jolle lajitellaan, on irti, tiedostot odottavat paikallaan eivätkä päädy sen tilalle jääneeseen tyhjään kansioon.</li>
+        <li>Rajoitukset, jotka on hyvä tietää: ”DLSS ja FSR” on kokeiltu Windows 11:ssä Radeon RX 6600 -näytönohjaimella ja testiohjelmalla, joka pyytää DLSS:ää samalla tavalla kuin peli (DirectX 12 ja 11), ei kaupallisen pelin sisällä. Pakkaus on kokeiltu oikean pelin kopiolla. Todellisessa tilanteessa on vielä kokeilematta: tallennus Stuttometerilla; näytön virkistystaajuuden vaihto ja osion ”Suorituskyky peleissä” kytkimet (testattu valenäytöllä ja Windowsin valerekisterillä); käynnistys, tarkistus ja asennuksen poisto kaupan kautta; tuntien laskenta; koko ryhmä Linuxissa ja Macissa oikeilla peleillä.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Korjattu (Windows): kun ”Käynnistä järjestelmänvalvojana” oli käytössä, ajoitetut tehtävät eivät enää käynnistyneet. Nyt lupaa pyydetään vain, kun avaat ikkunan, ja tehtävät toimivat tavallisilla oikeuksilla. Valintasi säilyy: asia korjautuu itsestään ensimmäisellä avauskerralla.</li>
         <li>Korjattu: jos näytönohjain keskeytyy (ajuri päivittyy tai jumiutuu), ohjelma ei enää sulkeudu kesken työn. Se antaa työn valmistua ja avaa ikkunan itse uudelleen.</li>
@@ -201,8 +215,8 @@
         <li>Seuranta: useita kansioita kerralla; odottavat tiedostot pysyvät luettelossa myös pysäytyksen ja uudelleenkäynnistyksen jälkeen; tyhjiä tiedostoja (vielä alkamattomia latauksia) ei lasketa.</li>
         <li>Uusi osio Tietoja: verkkosivusto, lähdekoodi, kolmansien osapuolten ohjelmien lisenssit ja lahjoitukset.</li>
         <li>Laitteistomonitori: Suoritin, muisti, näytönohjain, levyt ja verkko reaaliajassa, myös työpöydän pienoisohjelmassa.</li>
-        <li>Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; &lt;strong&gt;Lisää tämän tietokoneen ohjelmat&lt;/strong&gt; lisää tietokoneelle asennetut.</li>
-        <li>Tietokoneen vaihto: &lt;strong&gt;Aloita haku&lt;/strong&gt; näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.</li>
+        <li>Ohjelmat: Aluksi siinä on parikymmentä yleistä ohjelmaa, yhtään ei ole valittu; ”Lisää tämän tietokoneen ohjelmat” lisää tietokoneelle asennetut.</li>
+        <li>Tietokoneen vaihto: ”Aloita haku” näyttää tämän tietokoneen ohjelmat: tiedostoon menevät vain valituiksi jätetyt.</li>
         <li>Levyjen kunto: Lämpötila, käyttötunnit ja virheet luetaan myös ilman järjestelmänvalvojan oikeuksia, kun levy antaa ne.</li>
         <li>Uusi osio Siirrä ohjelmia (Windows): siirtää ohjelman toiselle levylle ilman uudelleenasennusta, vain kun se onnistuu riskittä.</li>
         <li>Päivitykset wingetillä ja Homebrew&#x27;lla ilman mustaa ikkunaa: palkki joka ohjelmalla ja Pysäytä-painike.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
+  <div class="giro">Master Organizer 0.28.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
     <p>Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.</p>
     <p><a href="/fi/docs.html">Ohjeet</a> · <a href="/fi/privacy.html">Tietosuoja ja evästeet</a> · <a href="/fi/legal.html">Oikeudellinen huomautus</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

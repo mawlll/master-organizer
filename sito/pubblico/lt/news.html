@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kas naujo · Master Organizer</title>
-<link rel="stylesheet" href="/stile.css?v=32601">
-<script src="/anima.js?v=32601"></script>
+<link rel="stylesheet" href="/stile.css?v=32589">
+<script src="/anima.js?v=32589"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" hreflang="en" href="https://master-organizer.multiutility.space/en/news.html">
 <link rel="alternate" hreflang="it" href="https://master-organizer.multiutility.space/news.html">
@@ -99,7 +99,21 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Kas naujo</h2>
-      <details class="ver" open><summary><h3>0.27.1 · 2026-12-23</h3></summary>
+      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <ul>
+        <li>Nauja grupė Vaizdo žaidimai. Įdiegti žaidimai: žaidimai iš Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar ir Heroic viename sąraše, su užimama vieta, paskutinio žaidimo laiku, valandomis ir anti-cheat. Anti-cheat atpažįstamas iš žaidimo failų, iš žaidimų sąrašų ir, po „Patikrinti internete“, iš to, ką nurodo Steam: jei nerandama nė vieno, jis vis tiek gali būti. Linux sistemoje skaitomi Steam ir Heroic, Mac kompiuteryje dar ir Epic.</li>
+        <li>Įdiegti žaidimai: paleidimas, šalinimas ir, Steam žaidimams, failų tikrinimas vyksta per parduotuvę. Žaidimus be parduotuvės pridedate patys; valandas, kurių parduotuvė nepateikia, galima įrašyti arba skaičiuoti. „Patikrinti internete“, jums atsakius „Taip“, paklausia Steam, kurie žaidimai žaidžiami internete ir kokį anti-cheat jie nurodo. Windows sistemoje žaidimo aplanką galima suspausti.</li>
+        <li>Nemokami žaidimai: žaidimai, kuriuos dabar galima atsiimti nemokant Epic, Steam, GOG, IndieGala, itch.io ir kitur, su ankstesne kaina ir terminu, jei svetainė juos nurodo, bei puslapiu, kuriame juos gaunate su savo paskyra. Programa nieko neatsiima: ji atidaro puslapį.</li>
+        <li>Našumas žaidimuose (Windows): ekrano atnaujinimo dažnis, išbandomas 15 sekundžių, ir svarbūs nustatymai (žaidimo režimas, žaidimų juostos įrašymas, maitinimo planas ir, Windows 11 sistemoje, langų žaidimai), kuriuos galima pakeisti ir grąžinti kaip buvo. Atmintis, vaizdo tvarkyklė ir apsaugos tik nuskaitomos. Linux ir Mac sistemose skyrius pateikia tik kelis patarimus.</li>
+        <li>DLSS ir FSR: parodo, kurie žaidimai jau gali naudoti DLSS, FSR arba XeSS, ir, jei paprašote, šalia žaidimo padeda OptiScaler, kad jis naudotų AMD FSR. Prideda tik naujus laisvosios programinės įrangos failus, o „Pašalinti OptiScaler“ juos pašalina. Niekada ten, kur atpažįsta anti-cheat. Kitų internetinių žaidimų atveju įspėja, bet neatsisako jo įdiegti: naudokite tik žaisdami vieni. Windows ir Linux su Proton, ne Mac.</li>
+        <li>Trūkčiojimai žaidimuose (tik Windows): įrašo, kol žaidžiate, ir pateikia labiausiai tikėtiną kiekvieno trūkčiojimo priežastį, pavyzdžiui, tvarkyklę, diską, kitą programą arba vaizdo plokštę. Naudoja Stuttometer, nemokamą ir atvirą kito autoriaus programą, atsisiunčiamą tik jums paprašius; reikia administratoriaus leidimo.</li>
+        <li>Įdiegti žaidimai bei DLSS ir FSR: anti-cheat atpažįstami ir pagal pavadinimą, kurį žaidimas turi kitose parduotuvėse (Battle.net, EA app, Epic, Xbox, Ubisoft Connect, Riot): patikrinti 155 pavadinimai, kai kurie paimti iš parduotuvėje nurodyto pavadinimo.</li>
+        <li>Spustelėjimai ir makrokomandos: prieš pirmą paleidimą paprašo vieną kartą perskaityti įspėjimą apie internetinius žaidimus. Kol jo nepriimsite, F6 ir F7 nieko nepaleidžia.</li>
+        <li>Pataisyta (Stebėti): failas, kuris jau buvo aplanke, kai įjungėte stebėjimą, nebelaikomas nauju, jei jį pakeičiate arba pervadinate. Tas pats galioja failui, kurį atšaukimas grąžino į vietą.</li>
+        <li>Pataisyta (Stebėti, Linux ir Mac): jei stebimo aplanko diskas atjungiamas ir vėliau grįžta, jo failai nebeatrodo visi nauji. Jei atjungiamas diskas, į kurį rūšiuojate, failai laukia ten, kur yra, užuot patekę į jo vietoje likusį tuščią aplanką.</li>
+        <li>Ribos, kurias reikia žinoti: „DLSS ir FSR“ išbandyta Windows 11 sistemoje su Radeon RX 6600 ir bandomąja programa, kuri prašo DLSS taip, kaip tai daro žaidimas (DirectX 12 ir 11), ne komerciniame žaidime. Suspaudimas išbandytas su tikro žaidimo kopija. Tikru atveju dar neišbandyta: įrašymas su Stuttometer; ekrano atnaujinimo dažnio keitimas ir skyriaus „Našumas žaidimuose“ jungikliai (išbandyti su netikru ekranu ir netikru Windows registru); paleidimas, tikrinimas ir šalinimas per parduotuvę; valandų skaičiavimas; visa grupė Linux ir Mac sistemose su tikrais žaidimais.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.27.1 · 2026-12-23</h3></summary>
       <ul>
         <li>Pataisyta („Windows“): įjungus „Paleisti kaip administratorių“, suplanuotos užduotys nebepasileisdavo. Dabar leidimo prašoma tik atidarant langą, o užduotys vykdomos įprastomis teisėmis. Jūsų pasirinkimas išlieka: viskas susitvarko savaime pirmą kartą atidarius.</li>
         <li>Pataisyta: jei vaizdo plokštės darbas nutrūksta (tvarkyklė atnaujinta arba užstrigo), programa nebeužsidaro darbo viduryje. Ji leidžia darbui pasibaigti ir pati vėl atidaro langą.</li>
@@ -201,8 +215,8 @@
         <li>Stebėjimas: keli aplankai vienu metu; laukiantys failai lieka sąraše net sustabdžius ir paleidus iš naujo; tušti failai (dar nepradėti atsisiuntimai) neskaičiuojami.</li>
         <li>Naujas skyrius Apie: svetainė, pirminis kodas, trečiųjų šalių programų licencijos ir parama.</li>
         <li>Aparatinės įrangos stebėjimas: Procesorius, atmintis, vaizdo plokštė, diskai ir tinklas tiesiogiai, taip pat darbalaukio valdiklyje.</li>
-        <li>Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; &lt;strong&gt;Pridėti šio kompiuterio programas&lt;/strong&gt; prideda kompiuteryje įdiegtas.</li>
-        <li>Kompiuterio perkėlimas: &lt;strong&gt;Pradėti paiešką&lt;/strong&gt; parodo šio kompiuterio programas: į failą patenka tik pažymėtos.</li>
+        <li>Programos: Iš pradžių jame yra apie dvidešimt įprastų programų, nė viena nepažymėta; „Pridėti šio kompiuterio programas“ prideda kompiuteryje įdiegtas.</li>
+        <li>Kompiuterio perkėlimas: „Pradėti paiešką“ parodo šio kompiuterio programas: į failą patenka tik pažymėtos.</li>
         <li>Diskų būklė: Temperatūra, darbo valandos ir klaidos nuskaitomos ir be administratoriaus teisių, kai diskas jas pateikia.</li>
         <li>Naujas skyrius Perkelti programas (Windows): perkelia programą į kitą diską jos neperdiegiant, tik kai tai nerizikinga.</li>
         <li>winget ir Homebrew atnaujinimai be juodo lango: juosta prie kiekvienos programos ir mygtukas Stabdyti.</li>
@@ -353,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.27.1 · atviras kodas (GPL-3.0) · sukurta su Anthropic Claude
+  <div class="giro">Master Organizer 0.28.0 · atviras kodas (GPL-3.0) · sukurta su Anthropic Claude
     <p>Laisvoji programinė įranga, teikiama „tokia, kokia yra“, be garantijos. Nesusijusi su Microsoft, Linux distribucijomis ar paminėtais duomenų šaltiniais; prekių ženklai priklauso jų savininkams.</p>
     <p><a href="/lt/docs.html">Dokumentacija</a> · <a href="/lt/privacy.html">Privatumas ir slapukai</a> · <a href="/lt/legal.html">Teisinė informacija</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
