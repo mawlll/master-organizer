@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Installerade spel: ”Starta” och ”Avinstallera från butiken” fungerar nu även när butikens program är stängt: först öppnas det, sedan börjar åtgärden. För Battle.net startar själva spelet, inte bara dess sida. Nytt: start för EA, Riot och Rockstar och, för GOG, riktig start och avinstallation.</li>
+        <li>Installerade spel (Windows): ”Analysera komprimering” anger för varje spel om det är värt att komprimera och hur mycket utrymme det tar efteråt. Två nya vyer, ”Redan komprimerade” och ”Värda att komprimera”, och komprimerade spel i grönt. Med ”Komprimera själv efter uppdateringar”, spel för spel, komprimeras ett uppdaterat spel igen av sig självt när inget spel är öppet.</li>
+        <li>Installerade spel: timmarna för spel vars butik inte anger dem räknas av sig själva, utan att du behöver slå på det. Bara vilka program som är öppna läses av, och ingenting lämnar datorn; för att stänga av det avmarkerar du ”Räkna speltiden från och med nu”. Om du i 0.28.0 hade skrivit in timmar för hand eller stängt av räkningen förblir den avstängd: markera rutan själv.</li>
+        <li>Gratisspel: ”Hämta” öppnar spelets sida i Steams eller Epics program, om det är installerat (Windows), annars i webbläsaren. ”Mina konton” tar dig till butikernas inloggning, ”Jag har hämtat det” markerar de spel som redan är hämtade, och ”Meddela mig om nya spel” kontrollerar var 6:e timme. Det sista klicket gör du själv, och lösenorden går inte via programmet.</li>
+        <li>Android-appen 0.2.11: sidan ”Games” visar spelen som är installerade på datorn och kan från telefonen analysera dem, komprimera dem, ta bort komprimeringen eller starta avinstallationen. Den kräver 0.29.0 på datorn.</li>
+        <li>DLSS och FSR: spel där OptiScaler inte kan hjälpa (DirectX 9 eller äldre, OpenGL, Java-spel, Unity från före 2019) känns igen, och orsaken anges. Där det redan finns råder programmet dig att ta bort det.</li>
+        <li>Rättat: ett meddelande som lämnats öppet stoppade de automatiska jobben (uppdateringar, utgångsdatum) tills du stängde det. Nu är det bara svaret på en fråga som inväntas.</li>
+        <li>Rättat: i ”Installerade program” täckte den gröna bocken för automatiska uppdateringar programmets namn. Nu står de sida vid sida.</li>
+        <li>Begränsningar att känna till: på Windows har Steam, Epic och Battle.net provats med riktiga spel. Start och avinstallation för GOG, EA, Riot och Rockstar är bara testade med simulerade program. Appens sida ”Games” har ännu inte provats på en riktig telefon. Den automatiska omkomprimeringen har provats efter en riktig uppdatering, men genom att startas för hand. ”DLSS och FSR” har ännu inte provats i ett kompatibelt kommersiellt spel.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Ny grupp Datorspel. Installerade spel: spelen från Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar och Heroic i en enda lista, med utrymme, senast spelat, timmar och anti-cheat. Anti-cheat känns igen på spelets filer, utifrån listor över spel och, efter ”Kontrollera online”, på det som Steam uppger: om inget hittas kan det ändå finnas ett. På Linux läses Steam och Heroic, på Mac även Epic.</li>
         <li>Installerade spel: start, avinstallation och, för Steam-spel, verifiering av filerna går via butiken. Spel utan butik lägger du till själv; timmarna som butiken inte anger kan du skriva in eller låta programmet räkna. ”Kontrollera online” frågar, efter ditt Ja, Steam vilka som spelas online och vilket anti-cheat de uppger. På Windows kan ett spels mapp komprimeras.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.29.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

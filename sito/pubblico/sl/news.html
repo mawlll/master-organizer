@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Kaj je novega</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Nameščene igre: „Zaženi“ in „Odstrani prek trgovine“ zdaj delujeta tudi, ko je program trgovine zaprt: najprej se odpre ta, nato se začne dejanje. Pri Battle.net se zažene igra, ne le njena stran. Novo: zagon za EA, Riot in Rockstar ter, za GOG, pravi zagon in prava odstranitev.</li>
+        <li>Nameščene igre (Windows): „Analiziraj stiskanje“ za vsako igro pove, ali se jo splača stisniti in koliko prostora zasede potem. Dva nova pogleda, „Že stisnjene“ in „Splača se stisniti“, stisnjene igre pa so zelene. Z „Po posodobitvah stisni samodejno“, ki se vklopi za vsako igro posebej, se posodobljena igra samodejno znova stisne, ko ni odprta nobena igra.</li>
+        <li>Nameščene igre: ure iger, za katere jih trgovina ne sporoči, se štejejo same, ne da bi bilo treba štetje vklopiti. Prebere se samo, kateri programi so odprti, in nič ne zapusti računalnika; za izklop odstranite kljukico pri „Štej ure od zdaj“. Če ste v različici 0.28.0 ure vpisali ročno ali štetje izklopili, ostane izklopljeno: kljukico dodajte sami.</li>
+        <li>Brezplačne igre: „Prevzemi“ odpre stran igre v programu Steam ali Epic, če je nameščen (Windows), sicer v brskalniku. „Moji računi“ vas pripelje do prijave v trgovine, „Prevzel sem jo“ označi že prevzete igre, „Obveščaj me o novih igrah“ pa preverja vsakih 6 ur. Zadnji klik ostane vaš in gesla ne gredo skozi program.</li>
+        <li>Aplikacija za Android 0.2.11: stran „Games“ pokaže igre, nameščene na računalniku, ter igre s telefona analizira, stisne, jim odstrani stiskanje ali zažene njihovo odstranitev. Na računalniku je potrebna različica 0.29.0.</li>
+        <li>DLSS in FSR: igre, pri katerih OptiScaler ne more pomagati (DirectX 9 ali starejši, OpenGL, igre v Javi, Unity izpred leta 2019), so prepoznane in naveden je razlog. Kjer je že dodan, program svetuje, da ga odstranite.</li>
+        <li>Popravljeno: obvestilo, ki je ostalo odprto, je ustavilo samodejna opravila (posodobitve, zapadlost), dokler ga niste zaprli. Zdaj se čaka samo na odgovor na vprašanje.</li>
+        <li>Popravljeno: v razdelku „Nameščeni programi“ je zelena kljukica samodejnih posodobitev prekrivala ime programa. Zdaj sta drug ob drugem.</li>
+        <li>Omejitve, ki jih je dobro poznati: v sistemu Windows so bili s pravimi igrami preizkušeni Steam, Epic in Battle.net. Zagon in odstranitev za GOG, EA, Riot in Rockstar sta preizkušena samo z lažnimi programi. Stran „Games“ v aplikaciji še ni bila preizkušena na pravem telefonu. Samodejno ponovno stiskanje je bilo preizkušeno po pravi posodobitvi, vendar z ročnim zagonom. „DLSS in FSR“ še ni bil preizkušen v združljivi komercialni igri.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Nova skupina Videoigre. Nameščene igre: igre iz trgovin Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar in Heroic na enem seznamu, s prostorom, zadnjim igranjem, urami in anti-cheatom. Anti-cheat se prepozna po datotekah igre, po seznamih iger in, ko uporabite „Preveri na spletu“, po tem, kar navaja Steam: če ni najden nobeden, ga igra vseeno lahko ima. V Linuxu se bereta Steam in Heroic, na Macu tudi Epic.</li>
         <li>Nameščene igre: zagon, odstranitev in, pri igrah iz Steama, preverjanje datotek potekajo prek trgovine. Igre brez trgovine dodate sami; ure, ki jih trgovina ne sporoči, lahko vpišete ali jih program šteje. „Preveri na spletu“ po vašem Da vpraša Steam, katere igre se igrajo po spletu in kateri anti-cheat navajajo. V sistemu Windows je mogoče mapo igre stisniti.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
+  <div class="giro">Master Organizer 0.29.0 · odprta koda (GPL-3.0) · narejen s Claudom podjetja Anthropic
     <p>Prosta programska oprema, ponujena „takšna, kot je“, brez jamstva. Ni povezana z Microsoftom, distribucijami Linuxa ali omenjenimi viri podatkov; blagovne znamke pripadajo njihovim lastnikom.</p>
     <p><a href="/sl/docs.html">Dokumentacija</a> · <a href="/sl/privacy.html">Zasebnost in piškotki</a> · <a href="/sl/legal.html">Pravno obvestilo</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

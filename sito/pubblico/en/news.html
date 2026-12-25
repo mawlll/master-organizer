@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 24 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 25 December 2026</h3></summary>
+      <ul>
+        <li>Installed games: “Launch” and “Uninstall from the store” now work even with the store&#x27;s program closed: it opens first, then the action starts. For Battle.net the game itself starts, not just its page. New: launching for EA, Riot and Rockstar and, for GOG, real launching and uninstalling.</li>
+        <li>Installed games (Windows): “Analyse compression” tells for each game whether compressing it is worth it and how much space it takes afterwards. Two new views, “Already compressed” and “Worth compressing”, and compressed games in green. With “Compress by itself after updates”, game by game, an updated game is compressed again by itself when no game is open.</li>
+        <li>Installed games: the hours of games whose store does not report them are counted by themselves, with no need to turn it on. Only which programs are open is read, and nothing leaves the computer; to turn it off, untick “Count the hours from now on”. If in 0.28.0 you had entered hours by hand or turned the counting off, it stays off: tick the box yourself.</li>
+        <li>Free games: “Claim” opens the game&#x27;s page in the Steam or Epic program, if it is installed (Windows), otherwise in the browser. “My accounts” takes you to the stores&#x27; sign-in, “I claimed it” marks the games already claimed, and “Notify me about new games” checks every 6 hours. The last click stays yours, and passwords do not go through the program.</li>
+        <li>Android app 0.2.11: the “Games” page shows the games installed on the PC and, from the phone, analyses them, compresses them, removes the compression or starts their uninstallation. It needs 0.29.0 on the PC.</li>
+        <li>DLSS and FSR: games where OptiScaler cannot help (DirectX 9 or older, OpenGL, Java games, Unity from before 2019) are recognized, and the reason is given. Where it is already there, it advises removing it.</li>
+        <li>Fixed: a notice left open stopped the automatic jobs (updates, expiry rules) until you closed it. Now only the answer to a question is waited for.</li>
+        <li>Fixed: in “Installed programs” the green tick of automatic updates covered the program&#x27;s name. Now they are side by side.</li>
+        <li>Limits to know: on Windows, Steam, Epic and Battle.net were tried with real games. Launching and uninstalling for GOG, EA, Riot and Rockstar are tested only with fake programs. The app&#x27;s “Games” page has not yet been tried on a real phone. Recompression by itself was tried after a real update, but by starting it by hand. “DLSS and FSR” has not yet been tried in a compatible commercial game.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 24 December 2026</h3></summary>
       <ul>
         <li>New Video games group. Installed games: the games from Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar and Heroic in a single list, with space, last time played, hours and anti-cheat. The anti-cheat is recognized from the game&#x27;s files, from lists of games and, after “Check online”, from what Steam declares: if none is found, there may still be one. On Linux Steam and Heroic are read, on the Mac Epic too.</li>
         <li>Installed games: launching, uninstalling and, for Steam games, verifying the files go through the store. Games without a store are added by you; the hours the store does not report can be entered or counted. “Check online”, after your Yes, asks Steam which ones are played online and which anti-cheat they declare. On Windows a game&#x27;s folder can be compressed.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

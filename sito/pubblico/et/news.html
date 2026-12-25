@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Mis on uut</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Paigaldatud mängud: „Käivita” ja „Eemalda poe kaudu” töötavad nüüd ka siis, kui poe programm on suletud: kõigepealt avaneb see, seejärel algab toiming. Battle.neti puhul käivitub mäng ise, mitte ainult selle leht. Uus: käivitamine EA, Rioti ja Rockstari jaoks ning GOG-i puhul päris käivitamine ja eemaldamine.</li>
+        <li>Paigaldatud mängud (Windows): „Analüüsi tihendust” ütleb iga mängu kohta, kas seda tasub tihendada ja kui palju ruumi see pärast tihendamist võtab. Kaks uut vaadet, „Juba tihendatud” ja „Tasub tihendada”, ning tihendatud mängud on rohelised. Kui „Tihenda pärast uuendusi ise” on mängu kaupa sisse lülitatud, tihendatakse uuendatud mäng iseenesest uuesti siis, kui ükski mäng pole avatud.</li>
+        <li>Paigaldatud mängud: nende mängude tunnid, mille kohta pood neid ei ütle, arvestatakse iseenesest, ilma et peaksid seda sisse lülitama. Loetakse ainult seda, millised programmid on avatud, ja arvutist ei välju midagi; väljalülitamiseks eemalda märge ruudust „Arvesta mängutunde alates nüüdsest”. Kui olid versioonis 0.28.0 tunde käsitsi kirjutanud või arvestuse välja lülitanud, jääb arvestus väljalülitatuks: märgi ruut ise.</li>
+        <li>Tasuta mängud: „Lunasta” avab mängu lehe Steami või Epicu programmis, kui see on paigaldatud (Windows), muidu brauseris. „Minu kontod” viib poodide sisselogimise juurde, „Lunastasin” märgib juba lunastatud mängud ja „Teata mulle uutest mängudest” kontrollib pakkumisi iga 6 tunni järel. Viimane klõps jääb sinu teha ja paroolid ei käi programmi kaudu.</li>
+        <li>Androidi rakendus 0.2.11: leht „Games” näitab arvutisse paigaldatud mänge ning telefonist saad neid analüüsida, tihendada, tihenduse eemaldada või käivitada nende eemaldamise. Arvutis on vaja versiooni 0.29.0.</li>
+        <li>DLSS ja FSR: mängud, mille puhul OptiScaler aidata ei saa (DirectX 9 või vanem, OpenGL, Java mängud, 2019. aastast varasem Unity), tuntakse ära ja põhjus öeldakse. Kus see on juba olemas, soovitatakse see eemaldada.</li>
+        <li>Parandatud: lahti jäetud teade peatas automaatsed tööd (uuendused, tähtajad), kuni selle sulgesid. Nüüd oodatakse ainult vastust küsimusele.</li>
+        <li>Parandatud: jaotises „Paigaldatud programmid” kattis automaatsete uuenduste roheline linnuke programmi nime. Nüüd on need kõrvuti.</li>
+        <li>Piirangud, mida tasub teada: Windowsis on Steami, Epicut ja Battle.neti proovitud päris mängudega. Käivitamist ja eemaldamist GOG-i, EA, Rioti ja Rockstari puhul on testitud ainult libaprogrammidega. Rakenduse lehte „Games” pole veel päris telefonis proovitud. Automaatset uuesti tihendamist on proovitud pärast päris uuendust, kuid käsitsi käivitades. Jaotist „DLSS ja FSR” pole veel ühilduvas kommertsmängus proovitud.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Uus rühm Videomängud. Paigaldatud mängud: Steami, Epicu, GOG-i, Xboxi, Ubisoft Connecti, Battle.neti, EA, Rioti, Rockstari ja Heroicu mängud ühes loendis koos kettaruumi, viimase mängukorra, tundide ja anti-cheat&#x27;iga. Anti-cheat tuvastatakse mängu failide järgi, mängude loendite järgi ja pärast nupu „Kontrolli võrgust” kasutamist selle järgi, mida deklareerib Steam: kui ühtegi ei leita, võib mõni siiski olemas olla. Linuxis loetakse Steami ja Heroicut, Macis ka Epicut.</li>
         <li>Paigaldatud mängud: käivitamine, eemaldamine ja Steami mängude puhul failide kontrollimine käivad poe kaudu. Ilma poeta mängud lisad ise; tunnid, mida pood ei ütle, saad kirjutada või lasta programmil arvestada. „Kontrolli võrgust” küsib pärast sinu jah-vastust Steamilt, milliseid mänge mängitakse võrgus ja millise anti-cheat&#x27;i nad deklareerivad. Windowsis saab mängu kausta tihendada.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
+  <div class="giro">Master Organizer 0.29.0 · avatud lähtekood (GPL-3.0) · tehtud Claude'iga, Anthropicu mudeliga
     <p>Vaba tarkvara, mida pakutakse „sellisena, nagu see on”, ilma garantiita. Pole seotud Microsofti, Linuxi distributsioonide ega nimetatud andmeallikatega; kaubamärgid kuuluvad nende omanikele.</p>
     <p><a href="/et/docs.html">Dokumentatsioon</a> · <a href="/et/privacy.html">Privaatsus ja küpsised</a> · <a href="/et/legal.html">Õiguslik teave</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

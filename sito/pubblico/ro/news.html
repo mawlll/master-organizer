@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Noutăți</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Jocuri instalate: „Pornește” și „Dezinstalează din magazin” funcționează acum și când programul magazinului este închis: mai întâi se deschide el, apoi începe acțiunea. Pentru Battle.net pornește chiar jocul, nu doar pagina lui. Noutăți: pornirea pentru EA, Riot și Rockstar și, pentru GOG, pornirea și dezinstalarea propriu-zise.</li>
+        <li>Jocuri instalate (Windows): „Analizează comprimarea” spune pentru fiecare joc dacă merită comprimat și cât spațiu ocupă după aceea. Două vizualizări noi, „Deja comprimate” și „Merită comprimate”, iar jocurile comprimate apar cu verde. Cu „Comprimă singur după actualizări”, joc cu joc, un joc actualizat este comprimat din nou automat când niciun joc nu este deschis.</li>
+        <li>Jocuri instalate: orele jocurilor pentru care magazinul nu le arată se numără singure, fără să fie nevoie să activezi ceva. Se citește doar ce programe sunt deschise și nimic nu iese din computer; ca să oprești numărarea, debifează „Numără orele de acum înainte”. Dacă în 0.28.0 introduseseși manual ore sau opriseși numărarea, aceasta rămâne oprită: bifează tu caseta.</li>
+        <li>Jocuri gratuite: „Revendică” deschide pagina jocului în programul Steam sau Epic, dacă este instalat (Windows), altfel în browser. „Conturile mele” te duce la autentificarea magazinelor, „L-am revendicat” marchează jocurile deja revendicate, iar „Anunță-mă când apar jocuri noi” verifică la fiecare 6 ore. Ultimul clic rămâne al tău, iar parolele nu trec prin program.</li>
+        <li>Aplicația Android 0.2.11: pagina „Games” arată jocurile instalate pe PC și, de pe telefon, le analizează, le comprimă, scoate compresia sau le pornește dezinstalarea. Este nevoie de 0.29.0 pe PC.</li>
+        <li>DLSS și FSR: jocurile la care OptiScaler nu poate fi de folos (DirectX 9 sau mai vechi, OpenGL, jocuri Java, Unity dinainte de 2019) sunt recunoscute și ți se spune motivul. Acolo unde există deja, te sfătuiește să îl scoți.</li>
+        <li>Corectat: un mesaj lăsat deschis oprea lucrările automate (actualizări, expirări) până când îl închideai. Acum se așteaptă doar răspunsul la o întrebare.</li>
+        <li>Corectat: în „Programe instalate”, bifa verde a actualizărilor automate acoperea numele programului. Acum stau alături.</li>
+        <li>Limite de știut: pe Windows, Steam, Epic și Battle.net au fost încercate cu jocuri reale. Pornirea și dezinstalarea pentru GOG, EA, Riot și Rockstar sunt testate doar cu programe false. Pagina „Games” din aplicație nu a fost încă încercată pe un telefon real. Recomprimarea automată a fost încercată după o actualizare reală, dar pornind-o manual. „DLSS și FSR” nu a fost încă încercat într-un joc comercial compatibil.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Grup nou, Jocuri video. Jocuri instalate: jocurile din Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar și Heroic într-o singură listă, cu spațiu, ultima dată, ore și anti-cheat. Anti-cheatul este recunoscut după fișierele jocului, după liste de jocuri și, după „Verifică online”, după ceea ce declară Steam: dacă nu găsește niciunul, poate exista totuși unul. Pe Linux se citesc Steam și Heroic, pe Mac și Epic.</li>
         <li>Jocuri instalate: pornirea, dezinstalarea și, pentru jocurile din Steam, verificarea fișierelor trec prin magazin. Jocurile fără magazin le adaugi tu; orele pe care magazinul nu le arată le poți scrie sau pune la numărat. „Verifică online”, după ce răspunzi Da, întreabă Steam care dintre ele se joacă online și ce anti-cheat declară. Pe Windows, dosarul unui joc poate fi comprimat.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

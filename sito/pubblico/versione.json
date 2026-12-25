@@ -1,38 +1,38 @@
 {
- "versione": "0.28.0",
+ "versione": "0.29.0",
  "sha256": {
-  "windows": "31fc8c2d1fbba201cec3c59d6e52babbdaa0ed9a7069a4b78570c583e418235a",
-  "linux": "fdfea9a0854fdbcb58cdf8b3e33a8f3f7e8e8bfca96adff9bc71a7d8d533d6f0",
-  "mac-arm64": "373b21f33486c32b4bc9e2fe92ab02d9415b4667612166752e6fb30beb1c1383",
-  "mac-x86_64": "bf28050add3c67c681045e9fc05336eda824469f3f64c364e9cda5c03f6e8330"
+  "windows": "d5e21de11e094717c89c9d5536fedb35410c102a43d0837c75117cd38ed0dbae",
+  "linux": "f47558c43cad4cc6928bb0b832852f6ad0f65b08888b8db2303a258840bfdb86",
+  "mac-arm64": "a3b0206704a5fcae602892421b3b02d9749f16666def902dbbfc2573ad9042c8",
+  "mac-x86_64": "5b15b8d0b853c556a416fda205f391e7420ad7fb4cee661fcbab2f54d1310f93"
  },
  "firme": {
-  "windows-setup": "69bb76908fa04f5ce488c8050a9bbb108affe606b36a3ad0ab21c6be713a4f6e0d2ffcc55557598288833af5a4c89e1143679361e42cc39cff46ef9b86f3e807",
-  "windows-portatile": "7911063050d5b82e3c497c80e40033859d53f879116011e69ccdcc0eb07db1cf3a654252b46cb0f020fbc1f5d034249244ce4abdceb8bedc88fd7288c5700e04",
-  "linux-appimage": "be18a1dc7b4728164afad48ad98663abc1b26edf2f53e8a2b19d047f80c7414ecbb2aaa1b9f94c363411956d1ce69b80c3be7409edbf0ba44fbd0ef45b01650a",
-  "linux-binario": "4099c9997fe58ee015abded7c2b7df8ab7510842e232ccb0ec0efe8139d686136c6dd2d206fab9bb1163a460731fced846c1932114a49147e7532465b1151603",
-  "linux-deb": "49eff545fb51ca7ce74ae913f8fab969c29443d7324ae0ae2bf9938f09080d998378c5e2b7a1abd8e08b2aeac5d89db8e271880ccbc091a7f30e07e4c80e5602",
-  "linux-arch": "44467d82a7ac0037c956eec566473a901c04cd200b39cf1f735d4bcd381d1b3eac2f92b6f81e326dc92446ec68b95db7564ea0f570b5529bf5d688c81b320600",
-  "linux-rpm": "52d10ab8248fbcbaacfeae9b89d747bc8be474cc30323ae761bd72fc51a03e78987fbc5e1ab36feea8c317287f905f5fb43698fac2035947fd78a7234898be0f",
-  "mac-arm64": "3deef695a7fc1ccd20086eda7883351765807770ebbc6d2ba92d0b3d839f2a13b5df3195421749c5951315e2cd9d4ad268768475a2cdaad9368d7efc2e70bb05",
-  "mac-x86_64": "b4f410637e4a1206363fd324565eb215459451f3925b3c05b93c8ac4e273ee0fcbefa82f113e5f3d948f778bf35606a73555f16f62aaf7bc3ff2f67709245701"
+  "windows-setup": "b8000f53c0d5ed387fb2021250d0d80b2edbb5ddab06eb6f5db946fdb6f2d4b9a7ac63fa31ca41722efa65032eb5de45ef8582b8b2565a50b82b31dd61cb4a0b",
+  "windows-portatile": "a641d6b52928abd70431d6c3979419a23a666849c13b683ff92f1cae445d58c6f808870e4b6c54f7cc891f0153b850691886a13cc22ca06456abc32d8f77e405",
+  "linux-appimage": "697e971d615c936ff2cb690801051e54276558309a73e296d17a4a48613687f87a301676be93aeca63a8a87ee429d8e3befcfb1b368ce8c56d0a95b93061db0f",
+  "linux-binario": "c2fab95e43e1fc07b1a5cd60b3da9a4188c6e29dab6f6cdca765dd5fdf7686e158d456135a01b28b5f6a18289d983bc9c9273a1c0da3c8c3bb7df08c5fb3f105",
+  "linux-deb": "7eb12f216de48c78ca79123bc5865f0b05803f6f700677fae345996b09a26afe28582334928c59abe68b26ec8d20d4cef97764c9455794c3ef1e0b9933cafc09",
+  "linux-arch": "c24fcb37b9f284042ac4fe1fdd110d74f0fd6b48d13d0dcce30f33cf109c6ae7eb7346c9a1225c0107252607ace8eca6bee1a81f27bb4b03a959b64f4571c707",
+  "linux-rpm": "b0889136273cde9ffd1f5c737b73ab66d2d473068ea51604e53adff0a4ce78af29442a694ebaf4d380542fb99db7f7bb98bbac41016dbe9945532f7d767ca00c",
+  "mac-arm64": "576e4b43bec8f95bfb77cf22e898d4a9606726efc5a21afb92e586d7e959fd22bbc72ad99037b95b611c7797b849b0f6604237fbad6adaea0186f47c7ee98604",
+  "mac-x86_64": "0e3502776f3cc78e2b388463845c8dc4168fee63926a06512fd72e8b4de2023247d7995ec96a3c24ca8231daa13e20c5aa9708dcaa58ea6657cc793eddc1f505"
  },
  "novita": {
   "it": {
    "voci": [
-    "Nuovo gruppo Videogiochi. Giochi installati: i giochi di Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar e Heroic in un elenco solo, con spazio, ultima volta, ore e anti-cheat. L'anti-cheat si riconosce dai file del gioco, da elenchi di giochi e, dopo \u00abControlla online\u00bb, da quello che dichiara Steam: se non ne trova nessuno, pu\u00f2 essercene uno lo stesso. Su Linux si leggono Steam e Heroic, sul Mac anche Epic.",
-    "Giochi installati: avvio, disinstallazione e, per i giochi di Steam, verifica dei file passano dal negozio. I giochi senza un negozio li aggiungi tu; le ore che il negozio non dice le scrivi o le fai contare. \u00abControlla online\u00bb, dopo il tuo S\u00ec, chiede a Steam quali si giocano online e quale anti-cheat dichiarano. Su Windows la cartella di un gioco si pu\u00f2 comprimere.",
-    "Giochi gratis: i giochi che adesso si riscattano senza pagare su Epic, Steam, GOG, IndieGala, itch.io e altri, con quanto costavano e fino a quando, se il sito lo dice, e la pagina dove prenderli col tuo account. Il programma non riscatta niente: apre la pagina."
+    "Giochi installati: \u00abAvvia\u00bb e \u00abDisinstalla dal negozio\u00bb ora funzionano anche con il programma del negozio chiuso: prima si apre lui, poi parte l'azione. Per Battle.net parte il gioco, non solo la sua pagina. Nuovi l'avvio per EA, Riot e Rockstar e, per GOG, l'avvio e la disinstallazione veri.",
+    "Giochi installati (Windows): \u00abAnalizza la compressione\u00bb dice per ogni gioco se conviene comprimerlo e quanto spazio occupa dopo. Due viste nuove, \u00abGi\u00e0 compressi\u00bb e \u00abConviene comprimerli\u00bb, e i giochi compressi in verde. Con \u00abComprimi da solo dopo gli aggiornamenti\u00bb, gioco per gioco, un gioco aggiornato torna compresso da solo quando nessun gioco \u00e8 aperto.",
+    "Giochi installati: le ore dei giochi di cui il negozio non le dice si contano da sole, senza doverlo accendere. Si legge solo quali programmi sono aperti, e niente esce dal computer; per spegnerlo togli la spunta \u00abConta le ore da adesso\u00bb. Se nella 0.28.0 avevi scritto delle ore a mano o spento il conto, resta spento: metti tu la spunta."
    ],
-   "totale": 11
+   "totale": 9
   },
   "en": {
    "voci": [
-    "New Video games group. Installed games: the games from Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar and Heroic in a single list, with space, last time played, hours and anti-cheat. The anti-cheat is recognized from the game's files, from lists of games and, after \u201cCheck online\u201d, from what Steam declares: if none is found, there may still be one. On Linux Steam and Heroic are read, on the Mac Epic too.",
-    "Installed games: launching, uninstalling and, for Steam games, verifying the files go through the store. Games without a store are added by you; the hours the store does not report can be entered or counted. \u201cCheck online\u201d, after your Yes, asks Steam which ones are played online and which anti-cheat they declare. On Windows a game's folder can be compressed.",
-    "Free games: the games you can claim without paying right now on Epic, Steam, GOG, IndieGala, itch.io and others, with how much they cost before and until when, if the site says so, and the page where you get them with your account. The program claims nothing: it opens the page."
+    "Installed games: \u201cLaunch\u201d and \u201cUninstall from the store\u201d now work even with the store's program closed: it opens first, then the action starts. For Battle.net the game itself starts, not just its page. New: launching for EA, Riot and Rockstar and, for GOG, real launching and uninstalling.",
+    "Installed games (Windows): \u201cAnalyse compression\u201d tells for each game whether compressing it is worth it and how much space it takes afterwards. Two new views, \u201cAlready compressed\u201d and \u201cWorth compressing\u201d, and compressed games in green. With \u201cCompress by itself after updates\u201d, game by game, an updated game is compressed again by itself when no game is open.",
+    "Installed games: the hours of games whose store does not report them are counted by themselves, with no need to turn it on. Only which programs are open is read, and nothing leaves the computer; to turn it off, untick \u201cCount the hours from now on\u201d. If in 0.28.0 you had entered hours by hand or turned the counting off, it stays off: tick the box yourself."
    ],
-   "totale": 11
+   "totale": 9
   }
  }
 }

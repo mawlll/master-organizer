@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novidades</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Jogos instalados: «Iniciar» e «Desinstalar pela loja» funcionam agora também com o programa da loja fechado: primeiro abre-se esse programa, depois começa a ação. Na Battle.net arranca o próprio jogo, não apenas a sua página. Novidades: o arranque para EA, Riot e Rockstar e, para GOG, o arranque e a desinstalação propriamente ditos.</li>
+        <li>Jogos instalados (Windows): «Analisar a compressão» diz, para cada jogo, se vale a pena comprimi-lo e quanto espaço ocupa depois. Duas vistas novas, «Já comprimidos» e «Vale a pena comprimir», e os jogos comprimidos a verde. Com «Comprimir sozinho depois das atualizações», jogo a jogo, um jogo atualizado volta a ser comprimido sozinho quando não há nenhum jogo aberto.</li>
+        <li>Jogos instalados: as horas dos jogos cuja loja não as indica contam-se sozinhas, sem ser preciso ativar nada. Lê-se apenas que programas estão abertos, e nada sai do computador; para desativar a contagem, desassinale «Contar as horas a partir de agora». Se na 0.28.0 tinha escrito horas à mão ou desativado a contagem, esta continua desativada: assinale você mesmo a caixa.</li>
+        <li>Jogos grátis: «Obter» abre a página do jogo no programa do Steam ou da Epic, se estiver instalado (Windows); caso contrário, no navegador. «As minhas contas» leva ao início de sessão das lojas, «Já o obtive» marca os jogos já resgatados e «Avisar-me dos jogos novos» verifica a cada 6 horas. O último clique continua a ser seu, e as palavras-passe não passam pelo programa.</li>
+        <li>App Android 0.2.11: a página «Games» mostra os jogos instalados no PC e, a partir do telemóvel, analisa-os, comprime-os, retira a compressão ou inicia a sua desinstalação. É necessária a 0.29.0 no PC.</li>
+        <li>DLSS e FSR: os jogos em que o OptiScaler não pode servir (DirectX 9 ou mais antigo, OpenGL, jogos Java, Unity anterior a 2019) são reconhecidos, e é indicado o motivo. Onde já estiver colocado, aconselha a retirá-lo.</li>
+        <li>Corrigido: um aviso deixado aberto parava as tarefas automáticas (atualizações, prazos) até o fechar. Agora só se espera pela resposta a uma pergunta.</li>
+        <li>Corrigido: em «Programas instalados», o visto verde das atualizações automáticas tapava o nome do programa. Agora ficam lado a lado.</li>
+        <li>Limites a conhecer: no Windows, Steam, Epic e Battle.net foram experimentados com jogos verdadeiros. O arranque e a desinstalação para GOG, EA, Riot e Rockstar estão testados apenas com programas simulados. A página «Games» da app ainda não foi experimentada num telemóvel verdadeiro. A recompressão automática foi experimentada depois de uma atualização verdadeira, mas iniciando-a à mão. «DLSS e FSR» ainda não foi experimentado num jogo comercial compatível.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Novo grupo Videojogos. Jogos instalados: os jogos do Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar e Heroic numa só lista, com espaço, última vez, horas e anti-cheat. O anti-cheat é reconhecido pelos ficheiros do jogo, por listas de jogos e, depois de «Verificar online», pelo que o Steam declara: se não encontrar nenhum, pode haver um mesmo assim. No Linux leem-se o Steam e o Heroic, no Mac também a Epic.</li>
         <li>Jogos instalados: o arranque, a desinstalação e, nos jogos do Steam, a verificação dos ficheiros passam pela loja. Os jogos sem loja são adicionados por si; as horas que a loja não indica podem ser escritas ou contadas. «Verificar online», depois do seu Sim, pergunta ao Steam quais se jogam online e que anti-cheat declaram. No Windows, a pasta de um jogo pode ser comprimida.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.29.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

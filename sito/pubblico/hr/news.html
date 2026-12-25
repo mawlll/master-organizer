@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Što je novo</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Instalirane igre: „Pokreni” i „Deinstaliraj iz trgovine” sada rade i kad je program trgovine zatvoren: najprije se otvori on, a zatim kreće radnja. Za Battle.net pokreće se sama igra, a ne samo njezina stranica. Novo: pokretanje za EA, Riot i Rockstar te, za GOG, pravo pokretanje i prava deinstalacija.</li>
+        <li>Instalirane igre (Windows): „Analiziraj kompresiju” za svaku igru kaže isplati li se njezino komprimiranje i koliko prostora zauzima nakon toga. Dva nova prikaza, „Već komprimirane” i „Isplati se komprimirati”, a komprimirane igre su zelene. Uz „Komprimiraj sam nakon ažuriranja”, za svaku igru zasebno, ažurirana igra ponovno se sama komprimira kad nijedna igra nije otvorena.</li>
+        <li>Instalirane igre: sati igara za koje ih trgovina ne javlja broje se sami, bez potrebe da to uključiš. Čita se samo koji su programi otvoreni i ništa ne napušta računalo; za isključivanje makni kvačicu s „Broji sate od sada”. Ako si u verziji 0.28.0 sate upisao ručno ili isključio brojanje, ono ostaje isključeno: sam stavi kvačicu.</li>
+        <li>Besplatne igre: „Uzmi igru” otvara stranicu igre u programu Steam ili Epic, ako je instaliran (Windows), a inače u pregledniku. „Moji računi” vodi te na prijavu u trgovine, „Uzeo sam je” označava već uzete igre, a „Javi mi za nove igre” provjerava svakih 6 sati. Zadnji klik ostaje tvoj, a lozinke ne prolaze kroz program.</li>
+        <li>Aplikacija za Android 0.2.11: stranica „Games” prikazuje igre instalirane na računalu te ih s telefona analizira, komprimira, uklanja im kompresiju ili pokreće njihovu deinstalaciju. Na računalu je potrebna verzija 0.29.0.</li>
+        <li>DLSS i FSR: igre u kojima OptiScaler ne može pomoći (DirectX 9 ili stariji, OpenGL, igre u Javi, Unity stariji od 2019. godine) prepoznaju se i navodi se razlog. Ondje gdje je već dodan, program savjetuje da ga ukloniš.</li>
+        <li>Ispravljeno: obavijest ostavljena otvorenom zaustavljala je automatske poslove (ažuriranja, istek) dok je ne zatvoriš. Sada se čeka samo odgovor na pitanje.</li>
+        <li>Ispravljeno: u odjeljku „Instalirani programi” zelena kvačica automatskih ažuriranja prekrivala je naziv programa. Sada stoje jedno pokraj drugoga.</li>
+        <li>Ograničenja koja treba znati: na Windowsu su sa stvarnim igrama isprobani Steam, Epic i Battle.net. Pokretanje i deinstalacija za GOG, EA, Riot i Rockstar testirani su samo s lažnim programima. Stranica „Games” u aplikaciji još nije isprobana na stvarnom telefonu. Automatska ponovna kompresija isprobana je nakon stvarnog ažuriranja, ali ručnim pokretanjem. „DLSS i FSR” još nije isproban u kompatibilnoj komercijalnoj igri.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Nova grupa Videoigre. Instalirane igre: igre iz trgovina Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar i Heroic na jednom popisu, s prostorom, zadnjim igranjem, satima i anti-cheatom. Anti-cheat se prepoznaje po datotekama igre, po popisima igara i, nakon „Provjeri online”, po onome što navodi Steam: ako nijedan nije pronađen, igra ga svejedno može imati. Na Linuxu se čitaju Steam i Heroic, na Macu i Epic.</li>
         <li>Instalirane igre: pokretanje, deinstalacija i, za igre sa Steama, provjera datoteka idu preko trgovine. Igre bez trgovine dodaješ ti; sate koje trgovina ne javlja možeš upisati ili ih program može brojiti. „Provjeri online”, nakon tvog Da, pita Steam koje se igre igraju online i koji anti-cheat navode. Na Windowsu se mapa igre može komprimirati.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
+  <div class="giro">Master Organizer 0.29.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
     <p>Slobodan softver koji se pruža „kakav jest”, bez jamstva. Nema povezanosti s Microsoftom, distribucijama Linuxa ni spomenutim izvorima podataka; žigovi pripadaju njihovim vlasnicima.</p>
     <p><a href="/hr/docs.html">Dokumentacija</a> · <a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

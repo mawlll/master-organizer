@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nouveautés</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Jeux installés : « Lancer » et « Désinstaller via la boutique » fonctionnent maintenant même quand le programme de la boutique est fermé : il s&#x27;ouvre d&#x27;abord, puis l&#x27;action démarre. Pour Battle.net, c&#x27;est le jeu qui se lance, et pas seulement sa page. Nouveau : le lancement pour EA, Riot et Rockstar et, pour GOG, un vrai lancement et une vraie désinstallation.</li>
+        <li>Jeux installés (Windows) : « Analyser la compression » indique pour chaque jeu s&#x27;il vaut la peine de le compresser et combien d&#x27;espace il occupe ensuite. Deux nouvelles vues, « Déjà compressés » et « À compresser, ça vaut la peine », et les jeux compressés en vert. Avec « Compresser tout seul après les mises à jour », jeu par jeu, un jeu mis à jour est de nouveau compressé tout seul quand aucun jeu n&#x27;est ouvert.</li>
+        <li>Jeux installés : les heures des jeux dont la boutique ne les indique pas se comptent toutes seules, sans rien avoir à activer. Le programme lit seulement quels programmes sont ouverts, et rien ne sort de l&#x27;ordinateur ; pour désactiver ce comptage, décochez « Compter les heures à partir de maintenant ». Si, dans la 0.28.0, vous aviez saisi des heures à la main ou désactivé le comptage, il reste désactivé : cochez vous-même la case.</li>
+        <li>Jeux gratuits : « Récupérer » ouvre la page du jeu dans le programme de Steam ou d&#x27;Epic, s&#x27;il est installé (Windows), sinon dans le navigateur. « Mes comptes » mène à la connexion des boutiques, « Je l&#x27;ai récupéré » marque les jeux déjà récupérés, et « Me prévenir des nouveaux jeux » vérifie toutes les 6 heures. Le dernier clic reste le vôtre, et les mots de passe ne passent pas par le programme.</li>
+        <li>Appli Android 0.2.11 : la page « Games » affiche les jeux installés sur le PC et, depuis le téléphone, les analyse, les compresse, retire la compression ou lance leur désinstallation. Il faut la 0.29.0 sur le PC.</li>
+        <li>DLSS et FSR : les jeux où OptiScaler ne peut pas être utile (DirectX 9 ou plus ancien, OpenGL, jeux Java, Unity d&#x27;avant 2019) sont reconnus, et la raison est indiquée. Là où il est déjà présent, il est conseillé de le retirer.</li>
+        <li>Corrigé : un avis laissé ouvert arrêtait les tâches automatiques (mises à jour, échéances) tant que vous ne le fermiez pas. Maintenant, seule la réponse à une question est attendue.</li>
+        <li>Corrigé : dans « Programmes installés », la coche verte des mises à jour automatiques recouvrait le nom du programme. Maintenant, ils sont côte à côte.</li>
+        <li>Limites à connaître : sous Windows, Steam, Epic et Battle.net ont été essayés avec de vrais jeux. Le lancement et la désinstallation pour GOG, EA, Riot et Rockstar ne sont testés qu&#x27;avec des programmes factices. La page « Games » de l&#x27;appli n&#x27;a pas encore été essayée sur un vrai téléphone. La recompression automatique a été essayée après une vraie mise à jour, mais en la lançant à la main. « DLSS et FSR » n&#x27;a pas encore été essayé dans un jeu du commerce compatible.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Nouveau groupe Jeux vidéo. Jeux installés : les jeux de Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar et Heroic dans une seule liste, avec l&#x27;espace occupé, la dernière partie, les heures et l&#x27;anti-triche. L&#x27;anti-triche est reconnu à partir des fichiers du jeu, de listes de jeux et, après « Vérifier en ligne », de ce que déclare Steam : si aucun n&#x27;est trouvé, il peut tout de même y en avoir un. Sous Linux, Steam et Heroic sont lus ; sur Mac, Epic aussi.</li>
         <li>Jeux installés : le lancement, la désinstallation et, pour les jeux Steam, la vérification des fichiers passent par la boutique. Les jeux sans boutique, c&#x27;est vous qui les ajoutez ; les heures que la boutique n&#x27;indique pas peuvent être écrites ou comptées. « Vérifier en ligne », après votre Oui, demande à Steam lesquels se jouent en ligne et quel anti-triche ils déclarent. Sous Windows, le dossier d&#x27;un jeu peut être compressé.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
+  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · réalisé avec Claude d'Anthropic
     <p>Logiciel libre fourni « en l'état », sans garantie. Sans lien avec Microsoft, les distributions Linux ou les sources de données citées ; les marques appartiennent à leurs propriétaires.</p>
     <p><a href="/fr/docs.html">Documentation</a> · <a href="/fr/privacy.html">Confidentialité et cookies</a> · <a href="/fr/legal.html">Mentions légales</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

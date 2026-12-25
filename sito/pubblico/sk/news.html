@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novinky</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Nainštalované hry: „Spustiť“ a „Odinštalovať cez obchod“ teraz fungujú aj so zatvoreným programom obchodu: najprv sa otvorí ten, potom sa akcia spustí. Pri Battle.net sa spustí priamo hra, nie len jej stránka. Nové je spustenie pri EA, Riot a Rockstar a pri GOG skutočné spustenie a odinštalovanie.</li>
+        <li>Nainštalované hry (Windows): „Analyzovať kompresiu“ pri každej hre povie, či sa ju oplatí komprimovať a koľko miesta potom zaberie. Dve nové zobrazenia, „Už komprimované“ a „Oplatí sa komprimovať“, a komprimované hry zelenou. S voľbou „Po aktualizáciách komprimovať automaticky“, ktorú zapínate pri jednotlivých hrách, sa aktualizovaná hra sama znova skomprimuje, keď nie je otvorená žiadna hra.</li>
+        <li>Nainštalované hry: hodiny pri hrách, pri ktorých ich obchod neuvádza, sa počítajú samy, bez toho, aby ste to museli zapínať. Číta sa len to, ktoré programy sú otvorené, a nič neopúšťa počítač; ak to chcete vypnúť, zrušte začiarknutie „Počítať hodiny odteraz“. Ak ste vo verzii 0.28.0 zadali hodiny ručne alebo počítanie vypli, zostane vypnuté: políčko začiarknite sami.</li>
+        <li>Hry zadarmo: „Získať“ otvorí stránku hry v programe Steam alebo Epic, ak je nainštalovaný (Windows), inak v prehliadači. „Moje účty“ vás privedie k prihláseniu do obchodov, „Mám ju“ označí už získané hry a „Upozorňovať na nové hry“ kontroluje každých 6 hodín. Posledné kliknutie zostáva na vás a heslá cez program neprechádzajú.</li>
+        <li>Aplikácia pre Android 0.2.11: stránka „Games“ ukazuje hry nainštalované v PC a z telefónu ich analyzuje, komprimuje, ruší kompresiu alebo spúšťa ich odinštalovanie. V PC je potrebná verzia 0.29.0.</li>
+        <li>DLSS a FSR: hry, v ktorých OptiScaler nemôže pomôcť (DirectX 9 alebo starší, OpenGL, hry v Jave, Unity spred roka 2019), sa rozpoznajú a uvedie sa dôvod. Tam, kde už je, program odporučí odstrániť ho.</li>
+        <li>Opravené: upozornenie ponechané otvorené zastavovalo automatické úlohy (aktualizácie, expirácia), kým ste ho nezatvorili. Teraz sa čaká len na odpoveď na otázku.</li>
+        <li>Opravené: v sekcii „Nainštalované programy“ zelená značka automatických aktualizácií zakrývala názov programu. Teraz sú vedľa seba.</li>
+        <li>Obmedzenia, o ktorých treba vedieť: vo Windows boli so skutočnými hrami vyskúšané Steam, Epic a Battle.net. Spustenie a odinštalovanie pri GOG, EA, Riot a Rockstar sú otestované len s atrapami programov. Stránka „Games“ v aplikácii zatiaľ nebola vyskúšaná na skutočnom telefóne. Automatická opätovná kompresia bola vyskúšaná po skutočnej aktualizácii, ale spustená ručne. „DLSS a FSR“ zatiaľ nebolo vyskúšané v kompatibilnej komerčnej hre.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Nová skupina Videohry. Nainštalované hry: hry z obchodov Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar a Heroic v jednom zozname, s miestom, posledným hraním, hodinami a anti-cheatom. Anti-cheat sa rozpoznáva podľa súborov hry, podľa zoznamov hier a po „Skontrolovať online“ aj podľa toho, čo uvádza Steam: ak sa žiadny nenájde, môže tam aj tak nejaký byť. V Linuxe sa čítajú Steam a Heroic, na Macu aj Epic.</li>
         <li>Nainštalované hry: spustenie, odinštalovanie a pri hrách zo Steamu overenie súborov idú cez obchod. Hry bez obchodu pridáte sami; hodiny, ktoré obchod neuvádza, možno zadať alebo nechať počítať. „Skontrolovať online“ sa po vašom Áno opýta Steamu, ktoré z nich sa hrajú online a aký anti-cheat uvádzajú. Vo Windows možno priečinok hry skomprimovať.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
+  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
     <p>Slobodný softvér poskytovaný „tak, ako je“, bez záruky. Nemá žiadnu súvislosť so spoločnosťou Microsoft, distribúciami Linuxu ani uvedenými zdrojmi dát; ochranné známky patria ich majiteľom.</p>
     <p><a href="/sk/docs.html">Dokumentácia</a> · <a href="/sk/privacy.html">Súkromie a cookies</a> · <a href="/sk/legal.html">Právne upozornenie</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

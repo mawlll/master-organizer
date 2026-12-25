@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novinky</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Nainstalované hry: „Spustit“ a „Odinstalovat přes obchod“ teď fungují i se zavřeným programem obchodu: nejdřív se otevře ten, pak se akce spustí. U Battle.net se spustí přímo hra, ne jen její stránka. Nově spuštění u EA, Riot a Rockstar a u GOG skutečné spuštění a odinstalace.</li>
+        <li>Nainstalované hry (Windows): „Analyzovat kompresi“ u každé hry řekne, jestli se vyplatí ji komprimovat a kolik místa pak zabere. Dvě nová zobrazení, „Už komprimované“ a „Vyplatí se komprimovat“, a komprimované hry zeleně. S volbou „Po aktualizacích komprimovat automaticky“, kterou zapínáte u jednotlivých her, se aktualizovaná hra sama znovu zkomprimuje, když není otevřená žádná hra.</li>
+        <li>Nainstalované hry: hodiny u her, u kterých je obchod neuvádí, se počítají samy, aniž byste to museli zapínat. Čte se jen to, které programy jsou otevřené, a nic neopouští počítač; pokud to chcete vypnout, zrušte zaškrtnutí „Počítat hodiny od teď“. Pokud jste ve verzi 0.28.0 zadali hodiny ručně nebo počítání vypnuli, zůstane vypnuté: políčko zaškrtněte sami.</li>
+        <li>Hry zdarma: „Získat“ otevře stránku hry v programu Steam nebo Epic, pokud je nainstalovaný (Windows), jinak v prohlížeči. „Moje účty“ vás přivede k přihlášení do obchodů, „Mám ji“ označí už získané hry a „Upozorňovat na nové hry“ kontroluje každých 6 hodin. Poslední kliknutí zůstává na vás a hesla přes program neprocházejí.</li>
+        <li>Aplikace pro Android 0.2.11: stránka „Games“ ukazuje hry nainstalované v PC a z telefonu je analyzuje, komprimuje, ruší kompresi nebo spouští jejich odinstalaci. V PC je potřeba verze 0.29.0.</li>
+        <li>DLSS a FSR: hry, ve kterých OptiScaler nemůže pomoct (DirectX 9 nebo starší, OpenGL, hry v Javě, Unity z doby před rokem 2019), se rozpoznají a uvede se důvod. Tam, kde už je, program doporučí ho odebrat.</li>
+        <li>Opraveno: upozornění ponechané otevřené zastavovalo automatické úlohy (aktualizace, expirace), dokud jste ho nezavřeli. Teď se čeká jen na odpověď na otázku.</li>
+        <li>Opraveno: v sekci „Nainstalované programy“ zelená značka automatických aktualizací zakrývala název programu. Teď jsou vedle sebe.</li>
+        <li>Omezení, o kterých je třeba vědět: ve Windows byly se skutečnými hrami vyzkoušeny Steam, Epic a Battle.net. Spuštění a odinstalace u GOG, EA, Riot a Rockstar jsou otestované jen s atrapami programů. Stránka „Games“ v aplikaci zatím nebyla vyzkoušena na skutečném telefonu. Automatická opětovná komprese byla vyzkoušena po skutečné aktualizaci, ale spuštěná ručně. „DLSS a FSR“ zatím nebylo vyzkoušeno v kompatibilní komerční hře.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Nová skupina Videohry. Nainstalované hry: hry z obchodů Steam, Epic, GOG, Xbox, Ubisoft Connect, Battle.net, EA, Riot, Rockstar a Heroic v jednom seznamu, s místem, posledním hraním, hodinami a anti-cheatem. Anti-cheat se rozpoznává podle souborů hry, podle seznamů her a po „Zkontrolovat online“ i podle toho, co uvádí Steam: když se žádný nenajde, může tam přesto nějaký být. V Linuxu se čtou Steam a Heroic, na Macu i Epic.</li>
         <li>Nainstalované hry: spuštění, odinstalace a u her ze Steamu ověření souborů jdou přes obchod. Hry bez obchodu přidáte sami; hodiny, které obchod neuvádí, lze zadat nebo nechat počítat. „Zkontrolovat online“ se po vašem Ano zeptá Steamu, které z nich se hrají online a jaký anti-cheat uvádějí. Ve Windows lze složku hry komprimovat.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
+  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · vytvořeno s Claude od Anthropic
     <p>Svobodný software poskytovaný „tak, jak je“, bez záruky. Nemá žádnou souvislost se společností Microsoft, distribucemi Linuxu ani uvedenými zdroji dat; ochranné známky patří jejich majitelům.</p>
     <p><a href="/cs/docs.html">Dokumentace</a> · <a href="/cs/privacy.html">Soukromí a cookies</a> · <a href="/cs/legal.html">Právní upozornění</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

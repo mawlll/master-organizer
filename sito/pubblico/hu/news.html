@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Telepített játékok: az „Indítás” és az „Eltávolítás az áruházból” mostantól akkor is működik, ha az áruház programja be van zárva: előbb az nyílik meg, aztán indul a művelet. A Battle.net esetében maga a játék indul el, nem csak az oldala nyílik meg. Új: indítás az EA, a Riot és a Rockstar játékainál, a GOG esetében pedig valódi indítás és eltávolítás.</li>
+        <li>Telepített játékok (Windows): a „Tömörítés elemzése” minden játéknál megmondja, érdemes-e tömöríteni, és mennyi helyet foglal utána. Két új nézet: „Már tömörítve” és „Érdemes tömöríteni”, a tömörített játékok pedig zöldek. A játékonként bekapcsolható „Tömörítés magától a frissítések után” hatására a frissített játékot a program magától újra tömöríti, amikor egyetlen játék sincs nyitva.</li>
+        <li>Telepített játékok: azoknál a játékoknál, amelyek óráit az áruház nem közli, a program magától számolja az órákat, nem kell bekapcsolnod. Csak azt olvassa ki, mely programok vannak nyitva, és semmi sem hagyja el a számítógépet; a kikapcsoláshoz töröld az „Órák számolása mostantól” négyzet jelölését. Ha a 0.28.0-s verzióban kézzel írtál be órákat, vagy kikapcsoltad a számolást, az kikapcsolva marad: jelöld be te magad a négyzetet.</li>
+        <li>Ingyenes játékok: a „Megszerzés” a Steam vagy az Epic programjában nyitja meg a játék oldalát, ha az telepítve van (Windows), egyébként a böngészőben. Az „A fiókjaim” az áruházak bejelentkezéséhez visz, a „Megszereztem” megjelöli a már megszerzett játékokat, az „Értesíts az új játékokról” pedig 6 óránként ellenőriz. Az utolsó kattintás a tiéd marad, és a jelszavak nem mennek át a programon.</li>
+        <li>Android-alkalmazás 0.2.11: a „Games” oldal megmutatja a számítógépre telepített játékokat, és a telefonról elemzi vagy tömöríti őket, megszünteti a tömörítést, vagy elindítja az eltávolításukat. A számítógépen a 0.29.0 kell hozzá.</li>
+        <li>DLSS és FSR: a program felismeri azokat a játékokat, amelyeknél az OptiScaler nem segíthet (DirectX 9 vagy régebbi, OpenGL, Java-játékok, 2019 előtti Unity), és megmondja az okát. Ahol már ott van, azt tanácsolja, hogy távolítsd el.</li>
+        <li>Javítva: egy nyitva hagyott üzenet leállította az automatikus feladatokat (frissítések, határidők), amíg be nem zártad. Most a program csak a kérdésekre adott válaszra vár.</li>
+        <li>Javítva: a „Telepített programok” szakaszban az automatikus frissítések zöld pipája eltakarta a program nevét. Most egymás mellett vannak.</li>
+        <li>Korlátok, amelyekről tudni kell: Windowson a Steamet, az Epicet és a Battle.netet valódi játékokkal próbáltuk ki. A GOG, az EA, a Riot és a Rockstar esetében az indítást és az eltávolítást csak hamis programokkal teszteltük. Az alkalmazás „Games” oldalát még nem próbáltuk ki valódi telefonon. Az automatikus újratömörítést valódi frissítés után próbáltuk ki, de kézzel indítva. A „DLSS és FSR” szakaszt még nem próbáltuk ki kompatibilis kereskedelmi játékban.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Új Videójátékok csoport. Telepített játékok: a Steam, az Epic, a GOG, az Xbox, a Ubisoft Connect, a Battle.net, az EA, a Riot, a Rockstar és a Heroic játékai egyetlen listában, a helyfoglalással, az utolsó játék idejével, az órákkal és az anti-cheattel. Az anti-cheatet a program a játék fájljaiból, játéklistákból és, az „Ellenőrzés online” után, abból ismeri fel, amit a Steam feltüntet: ha nem talál ilyet, attól még lehet. Linuxon a Steamet és a Heroicot olvassa be, Macen az Epicet is.</li>
         <li>Telepített játékok: az indítás, az eltávolítás és, a Steam játékainál, a fájlok ellenőrzése az áruházon keresztül történik. Az áruház nélküli játékokat te adod hozzá; az órákat, amelyeket az áruház nem közöl, beírhatod vagy számoltathatod. Az „Ellenőrzés online” az Igen válaszod után megkérdezi a Steamtől, mely játékokkal játszanak online, és melyik anti-cheatet tüntetik fel. Windowson a játék mappája tömöríthető.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.29.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

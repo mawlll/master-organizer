@@ -99,7 +99,19 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Uutta</h2>
-      <details class="ver" open><summary><h3>0.28.0 · 2026-12-24</h3></summary>
+      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <ul>
+        <li>Asennetut pelit: ”Käynnistä” ja ”Poista asennus kaupasta” toimivat nyt myös, kun kaupan ohjelma on suljettu: ensin avautuu se, sitten toiminto alkaa. Battle.netissä käynnistyy itse peli, ei vain sen sivu. Uutta: käynnistys EA:n, Riotin ja Rockstarin peleille sekä GOG-peleille todellinen käynnistys ja asennuksen poisto.</li>
+        <li>Asennetut pelit (Windows): ”Analysoi pakkaus” kertoo jokaisesta pelistä, kannattaako se pakata ja paljonko tilaa se vie sen jälkeen. Kaksi uutta näkymää, ”Jo pakatut” ja ”Kannattaa pakata”, ja pakatut pelit vihreinä. Pelikohtaisella valinnalla ”Pakkaa itse päivitysten jälkeen” päivitetty peli pakataan itsestään uudelleen, kun mikään peli ei ole auki.</li>
+        <li>Asennetut pelit: niiden pelien tunnit, joista kauppa ei niitä kerro, lasketaan itsestään ilman, että laskentaa tarvitsee kytkeä päälle. Vain se luetaan, mitkä ohjelmat ovat auki, eikä mitään lähde tietokoneelta; laskennan saat pois päältä poistamalla valinnan ruudusta ”Laske pelitunnit tästä lähtien”. Jos olet versiossa 0.28.0 kirjoittanut tunteja käsin tai kytkenyt laskennan pois päältä, laskenta pysyy poissa päältä: valitse ruutu itse.</li>
+        <li>Ilmaiset pelit: ”Lunasta” avaa pelin sivun Steamin tai Epicin ohjelmassa, jos se on asennettu (Windows), muuten selaimessa. ”Omat tilit” vie kauppojen kirjautumiseen, ”Lunastin sen” merkitsee jo lunastetut pelit, ja ”Ilmoita uusista peleistä” tarkistaa tarjoukset 6 tunnin välein. Viimeinen napsautus jää sinulle, eivätkä salasanat kulje ohjelman kautta.</li>
+        <li>Android-sovellus 0.2.11: sivu ”Games” näyttää tietokoneelle asennetut pelit, ja puhelimesta voit analysoida ne, pakata ne, poistaa pakkauksen tai käynnistää niiden asennuksen poiston. Tietokoneella tarvitaan 0.29.0.</li>
+        <li>DLSS ja FSR: pelit, joissa OptiScaler ei voi auttaa (DirectX 9 tai vanhempi, OpenGL, Java-pelit, vuotta 2019 vanhempi Unity), tunnistetaan, ja syy kerrotaan. Jos se on jo pelissä, sen poistamista suositellaan.</li>
+        <li>Korjattu: auki jätetty ilmoitus piti automaattiset työt (päivitykset, määräajat) pysähdyksissä, kunnes suljit sen. Nyt odotetaan vain vastausta kysymykseen.</li>
+        <li>Korjattu: osiossa ”Asennetut ohjelmat” automaattisten päivitysten vihreä valintamerkki peitti ohjelman nimen. Nyt ne ovat vierekkäin.</li>
+        <li>Rajoitukset, jotka on hyvä tietää: Windowsissa Steam, Epic ja Battle.net on kokeiltu oikeilla peleillä. Käynnistys ja asennuksen poisto GOGin, EA:n, Riotin ja Rockstarin peleille on testattu vain valeohjelmilla. Sovelluksen sivua ”Games” ei ole vielä kokeiltu oikealla puhelimella. Itsestään tapahtuva uudelleenpakkaus on kokeiltu oikean päivityksen jälkeen, mutta käsin käynnistettynä. Osiota ”DLSS ja FSR” ei ole vielä kokeiltu yhteensopivassa kaupallisessa pelissä.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.28.0 · 2026-12-24</h3></summary>
       <ul>
         <li>Uusi ryhmä Videopelit. Asennetut pelit: Steamin, Epicin, GOGin, Xboxin, Ubisoft Connectin, Battle.netin, EA:n, Riotin, Rockstarin ja Heroicin pelit yhdessä luettelossa, mukana levytila, viimeisin pelikerta, tunnit ja huijauksenesto. Huijauksenesto tunnistetaan pelin tiedostoista, peliluetteloista ja painikkeen ”Tarkista verkosta” käytön jälkeen siitä, mitä Steam ilmoittaa: vaikka yhtään ei löytyisi, sellainen voi silti olla. Linuxissa luetaan Steam ja Heroic, Macissa myös Epic.</li>
         <li>Asennetut pelit: käynnistys, asennuksen poisto ja Steam-peleissä tiedostojen tarkistus tehdään kaupan kautta. Pelit, joilla ei ole kauppaa, lisäät itse; tunnit, joita kauppa ei kerro, voit kirjoittaa tai antaa ohjelman laskea. ”Tarkista verkosta” kysyy Kyllä-vastauksesi jälkeen Steamilta, mitä pelejä pelataan verkossa ja minkä huijaukseneston ne ilmoittavat. Windowsissa pelin kansion voi pakata.</li>
@@ -367,7 +379,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.28.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
+  <div class="giro">Master Organizer 0.29.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
     <p>Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.</p>
     <p><a href="/fi/docs.html">Ohjeet</a> · <a href="/fi/privacy.html">Tietosuoja ja evästeet</a> · <a href="/fi/legal.html">Oikeudellinen huomautus</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
