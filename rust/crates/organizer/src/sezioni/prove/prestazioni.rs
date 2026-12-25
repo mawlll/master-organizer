@@ -160,15 +160,15 @@ fn la_prova_e_un_lavoro_e_la_finestra_non_aspetta() {
         std::thread::sleep(Duration::from_millis(20));
     }
     assert_eq!(hz(&finti), 60);
-    // scade, e lo schermo ci mette mezzo secondo
+    // scade, e lo schermo ci mette quattro secondi: tempi larghi, una macchina carica si ferma anche per mezzo secondo
     usa::<Prestazioni, _>(&mut h, |s, _| {
         s.in_prova = Some(InProva::avvia(Cambio::prova(&s.schermi[0], 144).unwrap(), Duration::from_millis(50), || {}));
-        finti.lento.store(500, Ordering::SeqCst);
-        std::thread::sleep(Duration::from_millis(150));
+        finti.lento.store(4000, Ordering::SeqCst);
+        std::thread::sleep(Duration::from_millis(1000));
         let da = std::time::Instant::now();
         let prova = s.in_prova.as_ref().unwrap();
         assert!(prova.finita().is_none() && prova.risposta().is_none());
-        assert!(da.elapsed() < Duration::from_millis(200), "la finestra aspetta lo schermo");
+        assert!(da.elapsed() < Duration::from_millis(1500), "la finestra aspetta lo schermo");
     });
     fino_a(&mut h, "la scadenza", |s| s.in_prova.is_none());
     assert_eq!(hz(&finti), 60);
