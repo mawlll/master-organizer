@@ -34,8 +34,10 @@
         android:supportsRtl="true"
         android:theme="@style/Tema"
         android:usesCleartextTraffic="false">
+        <!-- Compose si ridisegna da solo: senza configChanges ogni rotazione ricrea la pagina e riporta alla Home. -->
         <activity
             android:name=".Principale"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|fontScale|locale|layoutDirection|keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

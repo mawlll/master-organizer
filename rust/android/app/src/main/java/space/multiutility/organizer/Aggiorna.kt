@@ -16,8 +16,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,10 +29,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -37,7 +43,12 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -97,11 +108,12 @@ object Aggiorna {
         return firme.map { f -> MessageDigest.getInstance("SHA-256").digest(f.toByteArray()).joinToString("") { "%02x".format(it) } }.toSet()
     }
 
-    /** Scarica nella cache dell'app e controlla tutto. Ritorna il file, o `Fallita`. */
-    fun scarica(ctx: Context, n: Nuova, avanzo: (Int) -> Unit): File {
+    /** Scarica nella cache dell'app e controlla tutto. Ritorna il file, o `Fallita`; se `attivo` dice di no si ferma e cancella. */
+    fun scarica(ctx: Context, n: Nuova, attivo: () -> Boolean, avanzo: (Int) -> Unit): File {
         val cartella = File(ctx.cacheDir, "aggiornamenti").apply { mkdirs() }
         cartella.listFiles()?.forEach { it.delete() }
-        val file = File(cartella, n.file)
+        // un nome per ogni tentativo: chi e' stato annullato e finisce in ritardo cancella il suo, non quello del tentativo dopo
+        val file = File(cartella, "${System.nanoTime()}-${n.file}")
         val sha = MessageDigest.getInstance("SHA-256")
         try {
             val c = aperta("$SITO/download/${n.file}")
@@ -114,6 +126,7 @@ object Aggiorna {
                     file.outputStream().use { fuori ->
                         val b = ByteArray(64 * 1024)
                         while (true) {
+                            if (!attivo()) throw CancellationException()
                             val k = dentro.read(b)
                             if (k < 0) break
                             letti += k
@@ -129,6 +142,9 @@ object Aggiorna {
                 c.disconnect()
             }
         } catch (e: Fallita) {
+            file.delete()
+            throw e
+        } catch (e: CancellationException) {
             file.delete()
             throw e
         } catch (_: Exception) {
@@ -151,6 +167,10 @@ object Aggiorna {
         ) {
             file.delete()
             throw Fallita(ctx.getString(R.string.agg_firma))
+        }
+        if (!attivo()) {
+            file.delete()
+            throw CancellationException()
         }
         return file
     }
@@ -192,14 +212,65 @@ class EsitoInstalla : BroadcastReceiver() {
     }
 }
 
+/**
+ * Lo scaricamento in corso. Sta fuori dalla pagina: cambiando schermata prosegue, e tornando si ritrova la barra.
+ * Tutto quello che si legge da qui cambia sul filo dell'interfaccia, tranne `percento`.
+ */
+object Scaricamento {
+    class Lavoro {
+        var percento by mutableIntStateOf(0)
+
+        /** Consegnato all'installatore: da qui non si torna indietro. */
+        var consegnato by mutableStateOf(false)
+        internal var job: Job? = null
+    }
+
+    var lavoro by mutableStateOf<Lavoro?>(null)
+        private set
+    var errore by mutableStateOf<String?>(null)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    fun avvia(ctx: Context, n: Aggiorna.Nuova) {
+        if (lavoro != null) return
+        val app = ctx.applicationContext
+        val io = Lavoro()
+        lavoro = io
+        errore = null
+        io.job = scope.launch {
+            var male: String? = null
+            try {
+                val f = withContext(Dispatchers.IO) { Aggiorna.scarica(app, n, { isActive }) { io.percento = it } }
+                io.consegnato = true
+                withContext(Dispatchers.IO) { Aggiorna.installa(app, f) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Aggiorna.Fallita) {
+                male = e.message
+            } catch (_: Exception) {
+                male = app.getString(R.string.agg_installa)
+            }
+            if (lavoro === io) {
+                errore = male
+                lavoro = null
+            }
+        }
+    }
+
+    fun annulla() {
+        val io = lavoro ?: return
+        if (io.consegnato) return
+        lavoro = null
+        io.job?.cancel()
+    }
+}
+
 /** La scheda in cima alla Casa: la versione installata, «Controlla versione», e se il sito ne ha una piu' nuova il bottone per installarla. */
 @Composable
 fun Aggiornamento() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var nuova by remember { mutableStateOf<Aggiorna.Nuova?>(null) }
-    var percento by remember { mutableStateOf<Int?>(null) }
-    var stato by remember { mutableStateOf<String?>(null) }
+    val lavoro = Scaricamento.lavoro
     var controllo by remember { mutableStateOf(false) }
     var esito by remember { mutableStateOf<String?>(null) }
     val mia = remember { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "" }
@@ -224,34 +295,21 @@ fun Aggiornamento() {
                 Text(stringResource(R.string.agg_testo), style = MaterialTheme.typography.bodySmall)
             }
             esito?.let { Text(it, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall) }
-            percento?.let { LinearProgressIndicator(progress = { it / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) }
-            stato?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
+            if (lavoro != null) Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                LinearProgressIndicator(progress = { lavoro.percento / 100f }, modifier = Modifier.weight(1f))
+                IconButton(enabled = !lavoro.consegnato, onClick = { Scaricamento.annulla() }) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.annulla))
+                }
+            }
+            Scaricamento.errore?.let { Text(it, Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.error) }
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(enabled = !controllo && percento == null, onClick = { controlla(true) }) {
+                OutlinedButton(enabled = !controllo && lavoro == null, onClick = { controlla(true) }) {
                     Text(stringResource(if (controllo) R.string.agg_controllo else R.string.agg_controlla))
                 }
                 if (n != null) Button(
-                    enabled = percento == null,
+                    enabled = lavoro == null,
                     onClick = {
-                        stato = null
-                        if (!Aggiorna.permesso(ctx)) {
-                            stato = ctx.getString(R.string.agg_permesso)
-                            return@Button
-                        }
-                        percento = 0
-                        scope.launch {
-                            try {
-                                withContext(Dispatchers.IO) {
-                                    val f = Aggiorna.scarica(ctx, n) { percento = it }
-                                    Aggiorna.installa(ctx, f)
-                                }
-                            } catch (e: Aggiorna.Fallita) {
-                                stato = e.message
-                            } catch (_: Exception) {
-                                stato = ctx.getString(R.string.agg_installa)
-                            }
-                            percento = null
-                        }
+                        if (Aggiorna.permesso(ctx)) Scaricamento.avvia(ctx, n) else Scaricamento.errore = ctx.getString(R.string.agg_permesso)
                     },
                 ) { Text(stringResource(R.string.agg_bottone)) }
             }
