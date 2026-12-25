@@ -821,9 +821,24 @@
      "en": "Pairing by scanning the QR code with the camera on a real phone (tried with the pasted text)"
     },
     {
-     "s": "d",
-     "it": "Pagina «Giochi» dell'app: elenco, compressione e disinstallazione su un telefono vero",
-     "en": "The app's “Games” page: list, compression and uninstall on a real phone"
+     "s": "f",
+     "it": "Pagina «Giochi» dell'app su un telefono vero: elenco, ricerca, filtro, analisi, compressione e ritorno a prima con i file identici, «Tieni compresso», «Ferma»",
+     "en": "The app's “Games” page on a real phone: list, search, filter, analysis, compression and back with identical files, “Keep compressed”, “Stop”"
+    },
+    {
+     "s": "p",
+     "it": "Disinstallazione di un gioco dal telefono: provata fino alla domanda di conferma, non oltre",
+     "en": "Uninstalling a game from the phone: tried up to the confirmation question, not beyond"
+    },
+    {
+     "s": "f",
+     "it": "Aggiornamento dall'app su un telefono vero: scaricamento annullato con la «✕», rifatto cambiando pagina durante la barra, fino alla richiesta di installazione di Android",
+     "en": "Update from within the app on a real phone: download cancelled with the “✕”, done again while changing page during the progress bar, up to Android's install prompt"
+    },
+    {
+     "s": "f",
+     "it": "Telefono girato durante un lavoro sul PC e con una finestra aperta: la pagina resta dov'era (corretto nell'app 0.2.12)",
+     "en": "Phone rotated while the PC was working and with a dialog open: the page stays where it was (fixed in app 0.2.12)"
     }
    ]
   }
