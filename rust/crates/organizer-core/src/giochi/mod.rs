@@ -8,12 +8,16 @@
 
 pub mod a_mano;
 pub mod anticheat;
+mod battlenet;
+mod client;
+pub mod compressi;
 pub mod comprimi;
 pub mod gratis;
 mod negozi;
 pub mod online;
 pub mod prestazioni;
 pub mod registro;
+pub mod riscatto;
 pub mod schermi;
 pub mod stato_pc;
 mod steam;
@@ -86,6 +90,8 @@ pub struct Gioco {
     pub cartella: PathBuf,
     /// `None` = il negozio non lo dice: si conta dalla cartella ([`completa`])
     pub byte: Option<u64>,
+    /// quanto occupa in meno perche' e' compresso ([`comprimi`]); `None` = non guardato
+    pub liberati: Option<u64>,
     /// secondi Unix
     pub ultima: Option<i64>,
     /// quanto si e' giocato, se lo dice il negozio
@@ -99,6 +105,10 @@ pub struct Gioco {
     pub avvia: Option<String>,
     pub verifica: Option<String>,
     pub togli: Option<String>,
+    /// il comando che lo fa partire, se il negozio non ha un indirizzo: vale piu' di `avvia` ([`lancia`])
+    pub lancio: Option<Comando>,
+    /// il suo disinstallatore, se il negozio non ha un indirizzo: vale piu' di `togli` ([`disinstalla`])
+    pub disinstallatore: Option<Comando>,
     /// senza un negozio: il programma da far partire ([`a_mano::avvia`])
     pub programma: Option<PathBuf>,
     pub anticheat: Vec<String>,
@@ -121,6 +131,8 @@ pub struct Trovati {
 
 /// La pagina delle app installate di Windows: per chi non ha un indirizzo suo per disinstallare.
 pub const PROGRAMMI_DI_WINDOWS: &str = "ms-settings:appsfeatures";
+/// La pagina di una sola app, col nome del suo pacchetto in fondo.
+pub const PROGRAMMA_DI_WINDOWS: &str = "ms-settings:appsfeatures-app?";
 
 /// Un percorso come lo scrive il sistema: su Windows Steam e Ubisoft usano la barra dritta.
 fn pulito(p: &Path) -> PathBuf {
@@ -186,6 +198,9 @@ pub fn completa(g: &mut Gioco, ferma: &Ferma) {
         // fermato a meta': un numero sbagliato e' peggio di nessuno
         g.byte = (!ferma.richiesto()).then_some(byte);
     }
+    if ambiente::windows() && g.stato != Stato::Manca && !g.mista {
+        g.liberati = comprimi::liberati(&g.cartella, ferma);
+    }
 }
 
 /// Solo l'anti-cheat.
@@ -235,8 +250,10 @@ fn peso(cartella: &Path, ferma: &Ferma) -> u64 {
 
 /// Gli indirizzi che si possono aprire: quelli dei negozi e basta, coi soli caratteri che usano.
 fn indirizzo_ok(uri: &str) -> bool {
-    const SCHEMI: [&str; 8] =
-        ["steam://", "com.epicgames.launcher://", "goggalaxy://", "uplay://", "battlenet://", "link2ea://", "heroic://", "shell:AppsFolder\\"];
+    const SCHEMI: [&str; 10] = [
+        "steam://", "com.epicgames.launcher://", "goggalaxy://", "uplay://", "battlenet://", "link2ea://", "origin2://", "heroic://",
+        "shell:AppsFolder\\", PROGRAMMA_DI_WINDOWS,
+    ];
     let schema_ok = uri == PROGRAMMI_DI_WINDOWS || SCHEMI.iter().any(|s| uri.len() > s.len() && uri.starts_with(s));
     schema_ok && uri.len() < 600 && !uri.contains("..") && uri.bytes().all(|b| b.is_ascii_alphanumeric() || b":/?&=%._-!\\".contains(&b))
 }
@@ -252,16 +269,84 @@ pub fn si_apre(uri: &str) -> bool {
     if !ambiente::windows() || matches!(schema, "shell" | "ms-settings") {
         return true;
     }
-    registro::registro().leggi(Ramo::Classi, schema, "URL Protocol").is_ok_and(|v| v.is_some())
+    let reg = registro::registro();
+    if !reg.leggi(Ramo::Classi, schema, "URL Protocol").is_ok_and(|v| v.is_some()) {
+        return false;
+    }
+    // un negozio tolto puo' lasciare qui l'indirizzo senza il programma, o col programma che non c'e' piu'
+    match reg.leggi(Ramo::Classi, &format!(r"{schema}\shell\open\command"), "") {
+        Ok(Some(registro::Dato::Testo(c))) => match c.trim().strip_prefix('"').and_then(|c| c.split('"').next()) {
+            Some(exe) => Path::new(exe).is_file(),
+            None => !c.trim().is_empty(),
+        },
+        _ => true,
+    }
+}
+
+/// Un programma di un negozio coi suoi argomenti: per far partire un gioco, o per toglierlo.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Comando {
+    pub programma: PathBuf,
+    argomenti: String,
+    /// da dove parte, se non e' la cartella del programma
+    cartella: Option<PathBuf>,
+}
+
+impl Comando {
+    /// Un comando di disinstallazione scritto nel registro di Windows: solo quelli dei negozi conosciuti ([`negozi`]),
+    /// col percorso intero fra virgolette.
+    fn da(comando: &str) -> Option<Self> {
+        const NOTI: [&str; 5] = ["blizzard uninstaller.exe", "cleanup.exe", "launcher.exe", "uninstall.exe", "riotclientservices.exe"];
+        let (programma, argomenti) = comando.trim().strip_prefix('"')?.split_once('"')?;
+        let noto = NOTI.contains(&crate::base::nome(Path::new(programma)).to_lowercase().as_str());
+        if noto && !argomenti.trim().is_empty() { Self::nuovo(Path::new(programma), argomenti) } else { None }
+    }
+
+    /// Solo se il programma c'e'.
+    fn nuovo(programma: &Path, argomenti: &str) -> Option<Self> {
+        (programma.is_absolute() && programma.is_file() && !argomenti.contains(char::is_control))
+            .then(|| Comando { programma: programma.into(), argomenti: argomenti.trim().into(), cartella: None })
+    }
+
+    fn parti(&self) -> std::io::Result<()> {
+        processo::apri_negozio(&self.programma, &self.argomenti, self.cartella.as_deref())
+    }
+}
+
+/// Fa partire il gioco col suo comando ([`Gioco::lancio`]).
+pub fn lancia(c: &Comando) -> Esito<()> {
+    if !c.programma.is_file() {
+        return Err(Errore::valore(t("Il programma di questo negozio non risulta installato.")));
+    }
+    Ok(c.parti()?)
+}
+
+/// Fa partire il disinstallatore del gioco. Chi chiama ha gia' chiesto all'utente.
+/// Puo' aspettare che si apra il programma del negozio: non va chiamata dalla finestra, come [`apri`].
+pub fn disinstalla(d: &Comando, ferma: &Ferma) -> Esito<()> {
+    if crate::base::nome(&d.programma).to_lowercase().starts_with("blizzard") && d.programma.is_file() {
+        return battlenet::disinstalla(d, ferma);
+    }
+    lancia(d)
 }
 
 /// Apre l'indirizzo di un negozio ([`Gioco::avvia`] e gli altri).
-pub fn apri(uri: &str) -> Esito<()> {
+pub fn apri(uri: &str, ferma: &Ferma) -> Esito<()> {
     if !indirizzo_ok(uri) {
         return Err(Errore::valore(t("Questo indirizzo non si apre da qui.")));
     }
     if !si_apre(uri) {
         return Err(Errore::valore(t("Il programma di questo negozio non risulta installato.")));
+    }
+    if let Some(codice) = uri.strip_prefix(battlenet::LANCIA) {
+        return battlenet::lancia(codice, ferma);
+    }
+    // aperto da un indirizzo, il programma di Epic puo' perdere il gioco da far partire
+    if uri.starts_with("com.epicgames.launcher://apps/")
+        && let Some(exe) = client::programma("com.epicgames.launcher", "EpicGamesLauncher.exe").filter(|_| ambiente::windows())
+    {
+        let epic = client::Client { exe, argomenti: "-silent", pezzo: "EpicWebHelper.exe", quanti: 1, poi: 4 };
+        return client::con(&epic, ferma, || processo::apri_schema(uri));
     }
     Ok(processo::apri_schema(uri)?)
 }

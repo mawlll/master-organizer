@@ -28,7 +28,7 @@ use crate::lingua::{t, tf};
 
 pub use crate::ambiente::cartella_dati;
 pub(crate) use cestino::peso;
-#[cfg(windows)]
+#[cfg(all(windows, feature = "giochi"))]
 pub(crate) use sistema::largo;
 #[cfg(target_os = "android")]
 pub(crate) use cestino::cestino_android;

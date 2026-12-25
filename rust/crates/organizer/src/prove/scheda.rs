@@ -203,6 +203,35 @@ fn mostra_errore_come_python() {
 }
 
 #[test]
+fn un_avviso_non_e_una_domanda_e_non_si_ripete() {
+    let _p = Prova::nuova();
+    let mut f = finestra();
+    f.avviso("Titolo", "uguale");
+    f.attenzione("Titolo", "uguale");
+    f.avviso("Titolo", "uguale");
+    assert_eq!(f.dialoghi().count(), 2, "lo stesso avviso una volta sola");
+    assert!(!f.domanda_aperta());
+    // la domanda conta anche dietro a un avviso
+    f.chiedi::<Finta>("Titolo", "uguale", |_, _| {});
+    f.chiedi::<Finta>("Titolo", "uguale", |_, _| {});
+    assert!(f.domanda_aperta() && f.dialoghi().count() == 4, "le domande restano tutte");
+}
+
+/// Un lavoro automatico annullerebbe lo spegnimento chiesto alla fine di quello di prima.
+#[test]
+fn durante_il_conto_alla_rovescia_niente_parte_da_solo() {
+    let _p = Prova::nuova();
+    let mut f = finestra();
+    f.avviso("Titolo", "finito");
+    assert!(f.libera_da_sola());
+    f.in_uscita = Some((AllaFine::Chiudi, std::time::Instant::now()));
+    assert!(!f.libera_da_sola());
+    f.in_uscita = None;
+    f.chiedi::<Finta>("Titolo", "allora?", |_, _| {});
+    assert!(!f.libera_da_sola());
+}
+
+#[test]
 fn domande_si_e_no() {
     let _p = Prova::nuova();
     let mut f = finestra();

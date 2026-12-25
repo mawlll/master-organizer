@@ -40,6 +40,9 @@ pub enum Genere {
     Rimozione,
     Browser,
     PuliziaBrowser,
+    Giochi,
+    Compressione,
+    RimozioneGioco,
     Confronto,
     Sincronizzazione,
     Backup,
@@ -85,6 +88,8 @@ pub enum Risultato {
     /// i profili dei browser, gia' nella forma che va al telefono (senza percorsi)
     #[cfg(feature = "browser")]
     Browser(Arc<Vec<super::protocollo::ProfiloBrowser>>),
+    #[cfg(feature = "giochi")]
+    Giochi(Arc<Vec<super::giochi::Voce>>),
     /// il piano intero resta sul PC: al telefono vanno solo i numeri
     #[cfg(feature = "sincronizza")]
     Confronto(Arc<crate::sincronizza::Piano>),
@@ -92,7 +97,7 @@ pub enum Risultato {
     Testo(String),
 }
 
-struct Lavoro {
+pub(super) struct Lavoro {
     info: Info,
     ferma: Ferma,
     risultato: Risultato,
@@ -101,8 +106,8 @@ struct Lavoro {
     totale: Arc<AtomicU64>,
     /// tolto dal telefono mentre girava: non si vede piu' e sparisce a fine filo
     via: bool,
-    /// i lavori con la stessa chiave non girano insieme (la coppia di una sincronizzazione)
-    #[cfg_attr(not(feature = "sincronizza"), allow(dead_code))]
+    /// i lavori con la stessa chiave non girano insieme (la coppia di una sincronizzazione, un gioco)
+    #[cfg_attr(not(any(feature = "sincronizza", feature = "giochi")), allow(dead_code))]
     chiave: String,
     /// un confronto gia' applicato: non si applica una seconda volta
     #[cfg_attr(not(feature = "sincronizza"), allow(dead_code))]
@@ -206,6 +211,11 @@ pub fn browser(id: u32) -> Option<Arc<Vec<super::protocollo::ProfiloBrowser>>> {
     risultato(id, |r| if let Risultato::Browser(d) = r { Some(Arc::clone(d)) } else { None })
 }
 
+#[cfg(feature = "giochi")]
+pub fn giochi(id: u32) -> Option<Arc<Vec<super::giochi::Voce>>> {
+    risultato(id, |r| if let Risultato::Giochi(d) = r { Some(Arc::clone(d)) } else { None })
+}
+
 /// Il piano di un lavoro Confronto finito bene (uno fermato a meta' non si applica).
 #[cfg(feature = "sincronizza")]
 pub fn confronto(id: u32) -> Option<Arc<crate::sincronizza::Piano>> {
@@ -215,6 +225,18 @@ pub fn confronto(id: u32) -> Option<Arc<crate::sincronizza::Piano>> {
             _ => None,
         })
     })
+}
+
+/// Nessun altro lavoro con questa chiave sta girando, nemmeno tolto dall'elenco.
+#[cfg(feature = "giochi")]
+pub(super) fn chiave_libera(v: &[Lavoro], chiave: &str) -> bool {
+    !v.iter().any(|l| l.chiave == chiave && l.info.fase == Fase::InCorso)
+}
+
+/// Ferma i lavori del telefono sulle cartelle dei giochi.
+#[cfg(feature = "giochi")]
+pub fn ferma_giochi() {
+    con_lavori(|v| v.iter().filter(|l| matches!(l.info.genere, Genere::Compressione | Genere::RimozioneGioco)).for_each(|l| l.ferma.ferma()));
 }
 
 /// L'ultimo pezzo di un percorso (il nome della cartella): quello che il telefono puo' vedere.
@@ -259,21 +281,21 @@ pub fn per_il_telefono(testo: &str, altri: &[PathBuf]) -> String {
 
 /// Quello che serve a un lavoro oltre al corpo.
 #[derive(Default)]
-struct Extra {
+pub(super) struct Extra {
     /// vedi [`Lavoro::chiave`]
-    chiave: String,
+    pub(super) chiave: String,
     /// i percorsi da togliere dai testi per il telefono
-    nascondi: Vec<PathBuf>,
+    pub(super) nascondi: Vec<PathBuf>,
 }
 
 /// Mette un lavoro nel registro e fa partire il filo. `corpo` riceve il fermo e i due contatori.
-fn avvia(genere: Genere, cartella: PathBuf, corpo: impl FnOnce(&Ferma, &AtomicU64, &AtomicU64) -> Esito<Risultato> + Send + 'static) -> Esito<u32> {
+pub(super) fn avvia(genere: Genere, cartella: PathBuf, corpo: impl FnOnce(&Ferma, &AtomicU64, &AtomicU64) -> Esito<Risultato> + Send + 'static) -> Esito<u32> {
     avvia_con(genere, cartella, Extra::default(), |_| Ok(()), corpo)
 }
 
 /// Come [`avvia`]; `prima` guarda (e puo' segnare) l'elenco sotto lo stesso blocco che registra il
 /// lavoro: un suo errore e il lavoro non parte.
-fn avvia_con(
+pub(super) fn avvia_con(
     genere: Genere,
     cartella: PathBuf,
     extra: Extra,
@@ -331,7 +353,7 @@ fn avvia_con(
         // i testi per il telefono si puliscono fuori dal blocco (leggere le radici tocca il disco)
         let messaggio = match &esito {
             Ok(Risultato::Testo(testo)) => Some(per_il_telefono(testo, &nascondi)),
-            Ok(_) => None,
+            Ok(_) | Err(Errore::Annullato) => None,
             Err(e) => Some(per_il_telefono(&e.to_string(), &nascondi)),
         };
         con_lavori(|v| {
@@ -351,6 +373,7 @@ fn avvia_con(
                     l.info.fase = if ferma.richiesto() { Fase::Fermato } else { Fase::Finito };
                     l.risultato = r;
                 }
+                Err(Errore::Annullato) => l.info.fase = Fase::Fermato,
                 Err(_) => l.info.fase = Fase::Fallito,
             }
         });

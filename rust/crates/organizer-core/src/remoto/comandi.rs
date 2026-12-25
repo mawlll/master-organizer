@@ -426,6 +426,64 @@ impl Gestore for GestoreBase {
                     rispondi(f, &non_disponibile())
                 }
             }
+            Richiesta::AvviaGiochi { analizza } => {
+                #[cfg(feature = "giochi")]
+                return avviato(f, super::giochi::avvia(analizza));
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = analizza;
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::Giochi { id, da } => {
+                #[cfg(feature = "giochi")]
+                return match lavori::giochi(id) {
+                    Some(v) => rispondi(f, &pagina_giochi(&v, da)),
+                    None => rispondi(f, &non_trovato()),
+                };
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (id, da);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::ComprimiGioco { id, gioco, togli } => {
+                #[cfg(feature = "giochi")]
+                return match super::giochi::scelto(id, &gioco) {
+                    Some(g) => avviato(f, super::giochi::comprimi(g, togli)),
+                    None => rispondi(f, &fuori_elenco()),
+                };
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (id, gioco, togli);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::TieniGioco { id, gioco, tieni } => {
+                #[cfg(feature = "giochi")]
+                return match super::giochi::scelto(id, &gioco).map(|g| super::giochi::tieni(&g, tieni)) {
+                    Some(Ok(())) => rispondi(f, &Risposta::Fatto),
+                    Some(Err(testo)) => rispondi(f, &Risposta::errore("non_fatto", &testo)),
+                    None => rispondi(f, &fuori_elenco()),
+                };
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (id, gioco, tieni);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::DisinstallaGioco { id, gioco } => {
+                #[cfg(feature = "giochi")]
+                return match super::giochi::scelto(id, &gioco) {
+                    Some(g) => avviato(f, super::giochi::disinstalla(g)),
+                    None => rispondi(f, &fuori_elenco()),
+                };
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (id, gioco);
+                    rispondi(f, &non_disponibile())
+                }
+            }
             Richiesta::Sincronizzazioni => {
                 #[cfg(feature = "sincronizza")]
                 return rispondi(f, &coppie());
@@ -654,6 +712,15 @@ fn pagina_installati(fam: &str, v: &[crate::aggiorna::installati::Installato], d
     let base = peso(&Risposta::Installati { totale, da, voci: Vec::new() });
     voci.truncate(quante(base, &voci));
     Risposta::Installati { totale, da, voci }
+}
+
+#[cfg(feature = "giochi")]
+fn pagina_giochi(v: &[super::giochi::Voce], da: u32) -> Risposta {
+    let totale = u32::try_from(v.len()).unwrap_or(u32::MAX);
+    let mut voci = super::giochi::per_il_telefono(v.iter().skip(da as usize).take(PAGINA as usize));
+    let base = peso(&Risposta::Giochi { totale, da, voci: Vec::new() });
+    voci.truncate(quante(base, &voci));
+    Risposta::Giochi { totale, da, voci }
 }
 
 fn pagina_trovati(v: &[Trovato], da: u32) -> Risposta {

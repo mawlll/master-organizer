@@ -91,6 +91,16 @@ pub enum Richiesta {
     Browser { id: u32 },
     /// Svuota la sola cache dei profili scelti (solo quelli dell'elenco del lavoro `id`): un lavoro.
     PulisciCacheBrowser { id: u32, profili: Vec<String> },
+    /// Legge i giochi installati; con `analizza` stima anche quanto si libererebbe comprimendoli: un lavoro.
+    AvviaGiochi { analizza: bool },
+    /// Una pagina dei giochi trovati da un lavoro Giochi.
+    Giochi { id: u32, da: u32 },
+    /// Comprime un gioco del lavoro `id`, o con `togli` lo riporta com'era: un lavoro.
+    ComprimiGioco { id: u32, gioco: String, togli: bool },
+    /// Tiene compresso un gioco del lavoro `id` anche dopo gli aggiornamenti, o smette.
+    TieniGioco { id: u32, gioco: String, tieni: bool },
+    /// Fa partire sul PC la disinstallazione di un gioco del lavoro `id`, col programma del suo negozio: un lavoro.
+    DisinstallaGioco { id: u32, gioco: String },
     /// Le coppie di cartelle da sincronizzare salvate sul PC.
     Sincronizzazioni,
     /// Confronta le due cartelle di una coppia salvata: un lavoro.
@@ -160,6 +170,7 @@ pub enum Risposta {
     Automazioni { voci: Vec<Automazione> },
     Installati { totale: u32, da: u32, voci: Vec<ProgrammaInstallato> },
     Browser { profili: Vec<ProfiloBrowser> },
+    Giochi { totale: u32, da: u32, voci: Vec<VoceGioco> },
     Sincronizzazioni { coppie: Vec<CoppiaSincronizza> },
     Confronto(RiassuntoConfronto),
     Backup { processi: Vec<ProcessoBackup> },
@@ -376,6 +387,36 @@ pub struct Automazione {
     pub ultimo: String,
     /// si puo' lanciare dal telefono (non quelle che eliminano per sempre)
     pub eseguibile: bool,
+}
+
+/// Un gioco installato sul PC: niente percorsi, ne' l'account del negozio.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct VoceGioco {
+    /// da rimandare nei comandi sui giochi
+    pub id: String,
+    pub nome: String,
+    pub negozio: String,
+    pub byte: Option<u64>,
+    /// quanto occupa in meno perche' e' compresso
+    pub liberati: Option<u64>,
+    /// quanto si libererebbe ancora; `None` = non analizzato
+    pub risparmio: Option<u64>,
+    /// comprimerlo vale il lavoro (solo se analizzato)
+    pub conviene: bool,
+    /// perche' non si puo' comprimere, se si sa
+    pub no: Option<String>,
+    pub comprimibile: bool,
+    /// si ricomprime da solo dopo gli aggiornamenti
+    pub tenuto: bool,
+    pub disinstallabile: bool,
+    /// il suo disinstallatore puo' cancellare subito, senza chiedere altro sul PC
+    pub subito: bool,
+    /// si toglie dalle Impostazioni di Windows, non dal programma del negozio
+    #[serde(default)]
+    pub da_windows: bool,
+    /// il negozio non dice se lo sta scaricando
+    pub non_si_sa: bool,
+    pub anticheat: Vec<String>,
 }
 
 /// Un profilo di un browser: niente percorsi, niente di cookie, password o cronologia.

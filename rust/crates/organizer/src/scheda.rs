@@ -187,6 +187,11 @@ type RichiamoTesto = Box<dyn FnOnce(&mut dyn Scheda, String, &mut Finestra)>;
 type RichiamoScelta = Box<dyn FnOnce(&mut dyn Scheda, usize, &mut Finestra)>;
 type Fine = Box<dyn FnOnce(&mut dyn Scheda, Box<dyn Any + Send>, &mut Finestra)>;
 
+/// Si puo' solo chiudere: non chiede niente.
+fn solo_avviso(tipo: TipoDialogo) -> bool {
+    matches!(tipo, TipoDialogo::Info | TipoDialogo::Avviso | TipoDialogo::Errore)
+}
+
 /// Un messaggio che aspetta una risposta. Le finestre sono una alla volta, in ordine.
 pub struct Dialogo {
     pub tipo: TipoDialogo,
@@ -429,6 +434,7 @@ impl Finestra {
         self.chiedi_per(scheda, "Master Organizer", testo, |_, f| {
             f.conferma_chiusura(true);
             f.ferma();
+            organizer_core::remoto::lavori::ferma_giochi();
         });
     }
 
@@ -687,6 +693,10 @@ impl Finestra {
 
     fn metti_per(&mut self, scheda: usize, tipo: TipoDialogo, titolo: &str, testo: String, si: Option<Richiamo>) {
         annota(&format!("dialog {}: {titolo}: {testo}", nome_dialogo(tipo)));
+        // lo stesso avviso di un lavoro automatico, mentre nessuno guarda, si legge una volta sola
+        if solo_avviso(tipo) && self.dialoghi.iter().any(|d| d.tipo == tipo && d.titolo == titolo && d.testo == testo) {
+            return;
+        }
         self.dialoghi.push_back(Dialogo {
             tipo,
             titolo: titolo.to_string(),
@@ -844,6 +854,18 @@ impl Finestra {
         self.dialoghi.front()
     }
 
+    /// C'e' una domanda che aspetta. Un avviso no: puo' essere comparso da solo, e i lavori automatici non devono
+    /// fermarsi finche' qualcuno non lo chiude.
+    pub fn domanda_aperta(&self) -> bool {
+        self.dialoghi.iter().any(|d| !solo_avviso(d.tipo))
+    }
+
+    /// Un lavoro automatico puo' partire. Non durante il conto alla rovescia di «alla fine spegni il computer»: un
+    /// lavoro nuovo lo annullerebbe, e chi l'ha chiesto non c'e' piu' per accorgersene.
+    pub fn libera_da_sola(&self) -> bool {
+        !self.occupato() && !self.domanda_aperta() && self.in_uscita.is_none()
+    }
+
     /// Tutti i messaggi che aspettano, in ordine.
     pub fn dialoghi(&self) -> impl Iterator<Item = &Dialogo> {
         self.dialoghi.iter()
@@ -883,7 +905,7 @@ impl Finestra {
     pub fn mostra_errore(&mut self, titolo: &str, problema: impl Into<Problema>) {
         match problema.into() {
             Problema::Errore(Errore::Annullato) => self.avviso(titolo, t("Fermato.")),
-            Problema::Errore(Errore::Valore(m)) => self.attenzione(titolo, m),
+            Problema::Errore(Errore::Valore(m) | Errore::PerOra(m)) => self.attenzione(titolo, m),
             Problema::Errore(Errore::Io(e)) => match e.kind() {
                 std::io::ErrorKind::NotFound => self.attenzione(titolo, tf("Non trovato: {0}", &[&e])),
                 std::io::ErrorKind::PermissionDenied => self.attenzione(

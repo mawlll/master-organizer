@@ -172,7 +172,17 @@ fn e_un_manifesto(p: &Path) -> bool {
 
 pub(super) fn trova(reg: &dyn Registro, out: &mut Trovati) {
     let mut viste: Vec<PathBuf> = Vec::new();
-    for radice in radici(reg) {
+    let radici = radici(reg);
+    // Steam sta su un disco che adesso non c'e': non si sa nemmeno quali librerie aveva
+    if radici.is_empty()
+        && ambiente::sistema() == Sistema::Windows
+        && let Some(r) = testo(reg, Ramo::Utente, r"Software\Valve\Steam", "SteamPath").map(|r| super::pulito(Path::new(&r)))
+        && r.is_absolute()
+        && !r.ancestors().last().is_some_and(Path::is_dir)
+    {
+        out.scollegate.push(r);
+    }
+    for radice in radici {
         let tempi = giocati(&radice);
         for libreria in librerie(&radice, &mut out.non_letti) {
             let app = libreria.join("steamapps");

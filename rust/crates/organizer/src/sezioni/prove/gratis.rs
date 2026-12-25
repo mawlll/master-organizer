@@ -61,7 +61,7 @@ fn si_cerca_solo_quando_lo_si_chiede_e_si_apre_la_pagina() {
     assert_eq!(banco::sezione::<Gratis>(&mut h).letti.as_ref().unwrap().mute, ["Epic Games", "Steam"]);
     assert!(messaggio(&mut h).is_none(), "due siti muti si dicono nella pagina, non con un messaggio");
     usa::<Gratis, _>(&mut h, |s, _| s.tab.seleziona(0));
-    premi(&mut h, &t("Vai a riscattarlo"));
+    premi(&mut h, &t("Apri nel browser"));
     assert_eq!(aperte.lock().unwrap().as_slice(), [PathBuf::from(PAGINA)]);
     premi(&mut h, &t("Come si riscatta"));
     assert!(messaggio(&mut h).unwrap().contains("1. Press it."));
@@ -71,6 +71,62 @@ fn si_cerca_solo_quando_lo_si_chiede_e_si_apre_la_pagina() {
         s.elenca(f);
     });
     assert_eq!(righe(&mut h)[0][0], "Cappello");
+}
+
+#[test]
+fn si_riscatta_nel_programma_del_negozio_e_si_segna_preso() {
+    let p = Prova::nuova();
+    let (_, aperte) = siti(&p);
+    let mut h = banco::apri("Gratis");
+    premi(&mut h, &t("Cerca i giochi gratis"));
+    banco::aspetta(&mut h);
+    usa::<Gratis, _>(&mut h, |s, _| s.tab.seleziona(0));
+    premi(&mut h, &t("Riscatta"));
+    banco::aspetta(&mut h);
+    assert_eq!(aperte.lock().unwrap().as_slice(), [PathBuf::from(PAGINA)], "IndieGala non ha un programma");
+    premi(&mut h, &t("L'ho preso"));
+    assert!(righe(&mut h).is_empty());
+    usa::<Gratis, _>(&mut h, |s, f| {
+        s.campi.metti_indice("vista", PRESI);
+        s.elenca(f);
+        assert!(s.scelta().is_none());
+        s.tab.seleziona(0);
+    });
+    assert_eq!(righe(&mut h)[0][0], "Botte");
+    premi(&mut h, &t("Non l'ho preso"));
+    assert!(righe(&mut h).is_empty());
+    usa::<Gratis, _>(&mut h, |s, f| {
+        s.campi.metti_indice("vista", 0);
+        s.elenca(f);
+    });
+    assert_eq!(righe(&mut h).len(), 1);
+    premi(&mut h, &t("I miei account"));
+    premi(&mut h, &tf("Entra in {0}", &[&"itch.io"]));
+    assert_eq!(aperte.lock().unwrap().last().unwrap(), &PathBuf::from("https://itch.io/login"));
+}
+
+#[test]
+fn gli_avvisi_si_accendono_e_tengono_vivo_il_programma() {
+    let p = Prova::nuova();
+    let (quante, _) = siti(&p);
+    let mut h = banco::apri("Gratis");
+    assert!(!banco::sezione::<Gratis>(&mut h).automazione_attiva());
+    usa::<Gratis, _>(&mut h, |s, f| s.metti_avvisa(true, f));
+    banco::aspetta(&mut h);
+    let s = banco::sezione::<Gratis>(&mut h);
+    assert!(s.automazione_attiva() && s.detto.is_none(), "il primo giro impara e basta");
+    let fatte = quante.load(Ordering::SeqCst);
+    assert!(fatte > 0 && !righe(&mut h).is_empty());
+    // manca ancora: non si torna in rete
+    usa::<Gratis, _>(&mut h, |s, _| s.prossimo = Some(Instant::now()));
+    banco::aspetta(&mut h);
+    assert_eq!(quante.load(Ordering::SeqCst), fatte);
+    // senza rete non compare un errore, e si riprova
+    let finto: ScaricaFinto = Arc::new(|_: &Richiesta| Err(ErroreRete::NonRaggiungibile));
+    p.innesta("rete.scarica", finto);
+    usa::<Gratis, _>(&mut h, |s, f| s.giro(f));
+    banco::aspetta(&mut h);
+    assert!(messaggio(&mut h).is_none() && !righe(&mut h).is_empty());
 }
 
 #[test]

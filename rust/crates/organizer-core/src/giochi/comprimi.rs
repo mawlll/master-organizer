@@ -12,6 +12,7 @@
 use std::fs::{self, File};
 use std::io::{self, Read};
 use std::path::{Component, Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use super::anticheat;
 use crate::base::{Errore, Esito, Ferma};
@@ -19,6 +20,8 @@ use crate::{ambiente, sposta_programmi, t, tf};
 
 /// Sotto un cluster non si guadagna niente.
 const MINIMO: u64 = 4096;
+/// Un file di un gioco da guardare per primo ([`liberati`]).
+const GRANDE: u64 = 1 << 20;
 /// I pezzi in cui comprime Windows con XPRESS8K.
 const PEZZO: usize = 8192;
 /// Quanti pezzi si provano per stimare il risparmio.
@@ -41,13 +44,18 @@ pub struct Esame {
     pub byte: u64,
     /// quanto si pensa di risparmiare, da qualche pezzo preso qua e la'
     pub risparmio: u64,
-    /// file gia' compressi cosi'
+    /// file gia' compressi cosi', anche da un altro programma
     pub gia: usize,
+    /// quanto occupano in meno quelli gia' compressi, cosi' o col vecchio metodo di NTFS
+    pub liberati: u64,
+    /// quanto pesano tutti i file della cartella
+    pub peso: u64,
 }
 
 impl Esame {
     pub fn vale_la_pena(&self) -> bool {
-        self.risparmio as f64 > self.byte as f64 * POCO
+        // di un gioco gia' compresso resta qualche file: rende tanto, ma e' niente rispetto al tutto
+        self.risparmio as f64 > self.byte as f64 * POCO && self.risparmio > self.peso / 100
     }
 }
 
@@ -108,10 +116,10 @@ fn cartella_adatta(cartella: &Path) -> Esito<PathBuf> {
         return Err(Errore::valore(t("Serve un disco di questo computer in formato NTFS.")));
     }
     if !c.is_dir() {
-        return Err(Errore::valore(t("La cartella del gioco non c'è.")));
+        return Err(Errore::PerOra(t("La cartella del gioco non c'è.")));
     }
     if sposta_programmi::in_uso(&c) {
-        return Err(Errore::valore(t("Il gioco è aperto: chiudilo e riprova.")));
+        return Err(Errore::PerOra(t("Il gioco è aperto: chiudilo e riprova.")));
     }
     Ok(c)
 }
@@ -120,9 +128,58 @@ fn spazio_per(cartella: &Path, serve: u64) -> Esito<()> {
     let libero = crate::archivi::spazio_libero(cartella)?;
     if libero < serve {
         let misura = |b: u64| crate::analisi::misura(b as f64);
-        return Err(Errore::valore(tf("Servono {0} liberi sul disco e ce ne sono {1}.", &[&misura(serve), &misura(libero)])));
+        return Err(Errore::PerOra(tf("Servono {0} liberi sul disco e ce ne sono {1}.", &[&misura(serve), &misura(libero)])));
     }
     Ok(())
+}
+
+/// Il negozio puo' aver cominciato un aggiornamento dopo l'elenco, o mentre la domanda era aperta: si guarda
+/// com'e' adesso. Nella stessa cartella possono stare piu' giochi: devono andare bene tutti. Quelli aggiunti a mano
+/// dentro la cartella di un altro, o senza piu' il programma, non hanno un negozio che ci scrive.
+pub fn si_puo_comprimere(cartella: &Path) -> Esito<()> {
+    let suoi = |g: &super::Gioco| g.cartella == cartella && !g.mista && g.stato != super::Stato::SenzaProgramma;
+    let qui: Vec<super::Stato> = super::trova().giochi.into_iter().filter(suoi).map(|g| g.stato).collect();
+    if qui.is_empty() || qui.iter().any(|s| !matches!(s, super::Stato::Pronto | super::Stato::NonSiSa)) {
+        return Err(Errore::PerOra(t("Il gioco non è pronto: lascia che il negozio finisca di scaricarlo o aggiornarlo, poi riprova.")));
+    }
+    Ok(())
+}
+
+/// La compressione si toglie anche a un gioco da aggiornare o che il negozio non elenca piu', ma non mentre lo scarica.
+pub fn si_puo_decomprimere(cartella: &Path) -> Esito<()> {
+    if super::trova().giochi.iter().any(|g| g.cartella == cartella && g.stato == super::Stato::InScarico) {
+        return Err(Errore::PerOra(t("Il negozio sta scaricando o aggiornando questo gioco: lascialo finire, poi riprova.")));
+    }
+    Ok(())
+}
+
+/// Chi ce l'ha e' l'unico che tocca le cartelle dei giochi ([`uno_alla_volta`]).
+pub(crate) struct Solo {
+    _file: fs::File,
+}
+
+static IN_CORSO: AtomicBool = AtomicBool::new(false);
+
+impl Drop for Solo {
+    fn drop(&mut self) {
+        IN_CORSO.store(false, Ordering::SeqCst);
+    }
+}
+
+/// Questo programma sta comprimendo, dalla finestra o dal telefono.
+pub fn in_corso() -> bool {
+    IN_CORSO.load(Ordering::SeqCst)
+}
+
+/// Un lavoro alla volta, anche fra la finestra, il telefono e un altro Organizer: due insieme si darebbero fastidio.
+pub(crate) fn uno_alla_volta() -> Esito<Solo> {
+    let occupato = || Errore::PerOra(t("Sto già comprimendo un gioco, o togliendo la compressione: riprova quando ha finito."));
+    let file = fs::File::options().create(true).truncate(false).write(true).open(ambiente::cartella_dati().join("giochi_compressi.lavoro"))?;
+    // su un disco che non sa bloccare i file (certi dischi di rete) basta non farlo due volte da qui
+    if matches!(file.try_lock(), Err(fs::TryLockError::WouldBlock)) || IN_CORSO.swap(true, Ordering::SeqCst) {
+        return Err(occupato());
+    }
+    Ok(Solo { _file: file })
 }
 
 /// Le cartelle del gioco da guardare: quelle degli anti-cheat no.
@@ -137,6 +194,11 @@ fn e_un_programma(f: &Path) -> std::io::Result<bool> {
     let mut b = [0u8; 2];
     let mut f = File::open(f)?;
     Ok(f.read_exact(&mut b).is_ok() && &b == b"MZ")
+}
+
+/// Programmi, e file gia' compressi per conto loro.
+fn si_salta(estensione: &str) -> bool {
+    matches!(estensione, "exe" | "dll" | "sys" | "ocx" | "scr" | "com") || COMPRESSI.contains(&estensione)
 }
 
 /// Guarda cosa si puo' comprimere e quanto si risparmierebbe. Non cambia niente.
@@ -154,13 +216,20 @@ pub fn esamina(cartella: &Path, ferma: &Ferma) -> Esito<Esame> {
             }
             let f = passo.cartella.join(nome);
             let estensione = testo.rsplit_once('.').map_or("", |(_, x)| x);
-            let programma = matches!(estensione, "exe" | "dll" | "sys" | "ocx" | "scr" | "com") || anticheat::da_nome(&testo, false).is_some();
+            let programma = anticheat::da_nome(&testo, false).is_some();
             let Ok(m) = fs::symlink_metadata(&f) else { continue };
-            if programma || COMPRESSI.contains(&estensione) || m.len() <= MINIMO || !sistema::normale(&m) {
+            e.peso += m.len();
+            if m.len() <= MINIMO {
                 continue;
             }
-            if sistema::compresso(&f) {
-                e.gia += 1;
+            // un altro programma puo' aver compresso anche quelli che qui non si toccano
+            let gia = sistema::compresso(&f);
+            if gia || sistema::di_ntfs(&m) {
+                e.gia += usize::from(gia);
+                e.liberati += m.len() - sistema::su_disco(&f).unwrap_or(m.len()).min(m.len());
+                continue;
+            }
+            if programma || si_salta(estensione) || !sistema::normale(&m) {
                 continue;
             }
             // un errore qui e' un file che non si apre: non si comprimerebbe comunque
@@ -174,6 +243,73 @@ pub fn esamina(cartella: &Path, ferma: &Ferma) -> Esito<Esame> {
     e.risparmio = stima(&e, ferma);
     // fermata a meta' la stima non vuol dire niente
     if ferma.richiesto() { Err(Errore::Annullato) } else { Ok(e) }
+}
+
+/// Com'e' messo un gioco: quanto si e' gia' guadagnato e quanto si potrebbe.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Analisi {
+    pub liberati: u64,
+    pub risparmio: u64,
+    pub peso: u64,
+    /// il risparmio che resta vale il lavoro
+    pub conviene: bool,
+    /// perche' non si puo' comprimere
+    pub no: Option<String>,
+}
+
+impl From<&Esame> for Analisi {
+    fn from(e: &Esame) -> Self {
+        Analisi { liberati: e.liberati, risparmio: e.risparmio, peso: e.peso, conviene: e.vale_la_pena(), no: None }
+    }
+}
+
+/// Guarda tutte queste cartelle, una volta ciascuna, senza cambiare niente. Fermata, torna quelle gia' guardate.
+pub fn analizza(cartelle: &[PathBuf], ferma: &Ferma, avanza: &dyn Fn(usize, usize)) -> Vec<(PathBuf, Analisi)> {
+    let mut out: Vec<(PathBuf, Analisi)> = Vec::new();
+    for (n, c) in cartelle.iter().enumerate() {
+        avanza(n, cartelle.len());
+        if out.iter().any(|(x, _)| x == c) {
+            continue;
+        }
+        match esamina(c, ferma) {
+            Ok(e) => out.push((c.clone(), Analisi::from(&e))),
+            Err(Errore::Annullato) => break,
+            Err(e) => out.push((c.clone(), Analisi { no: Some(e.to_string()), ..Analisi::default() })),
+        }
+    }
+    out
+}
+
+/// Quanto occupano in meno i file gia' compressi di una cartella; `None` se fermata a meta'. Solo lettura.
+pub(super) fn liberati(cartella: &Path, ferma: &Ferma) -> Option<u64> {
+    // chiedere di ogni file costa: prima quelli grandi e qualcuno dei piccoli, e se nessuno e' compresso basta cosi'
+    if liberati_da(cartella, false, ferma)? == 0 { Some(0) } else { liberati_da(cartella, true, ferma) }
+}
+
+/// Lo stesso, da tutti i file o solo da quelli grandi e dai due piu' lunghi fra i piccoli di ogni cartella: prima quelli
+/// che si comprimono.
+pub(super) fn liberati_da(cartella: &Path, tutti: bool, ferma: &Ferma) -> Option<u64> {
+    let mut tot = 0u64;
+    for passo in crate::sicuro::cammina(cartella, false, None) {
+        if ferma.richiesto() {
+            return None;
+        }
+        // su Windows la lunghezza la da' gia' l'elenco della cartella, senza aprire i file
+        let voci = fs::read_dir(&passo.cartella).into_iter().flatten().flatten();
+        let voci = voci.filter_map(|x| Some((x.path(), x.metadata().ok()?))).filter(|(_, m)| m.is_file() && m.len() > MINIMO);
+        let (mut quali, mut piccoli): (Vec<_>, Vec<_>) = voci.partition(|(_, m)| tutti || m.len() > GRANDE || sistema::di_ntfs(m));
+        let saltato = |f: &Path| si_salta(&f.extension().unwrap_or_default().to_string_lossy().to_lowercase());
+        piccoli.sort_by_key(|(f, m)| (saltato(f), std::cmp::Reverse(m.len())));
+        quali.extend(piccoli.into_iter().take(2));
+        for (f, m) in quali {
+            let occupa = sistema::su_disco(&f).unwrap_or(m.len());
+            // un file con dei buchi occupa meno anche senza essere compresso
+            if occupa < m.len() && (sistema::di_ntfs(&m) || sistema::compresso(&f)) {
+                tot += m.len() - occupa;
+            }
+        }
+    }
+    Some(tot)
 }
 
 /// Prova a comprimere qualche pezzo preso a distanze uguali, con lo stesso metodo di Windows.
@@ -282,18 +418,23 @@ fn non_torna(f: &Path, prima: &[u8], era: Option<(u64, std::time::SystemTime)>, 
 }
 
 pub fn comprimi(e: &Esame, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto> {
+    comprimi_da(&uno_alla_volta()?, e, ferma, avanza)
+}
+
+/// Come [`comprimi`], per chi e' gia' l'unico.
+pub(crate) fn comprimi_da(_: &Solo, e: &Esame, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto> {
     let cartella = cartella_adatta(&e.cartella)?;
     let grande = e.file.iter().map(|f| f.1).max().unwrap_or(0);
     spazio_per(&cartella, grande.saturating_mul(2))?;
     let mut out = Fatto::default();
     let mut visti = 0u64;
     for (f, byte) in &e.file {
+        let da = visti;
+        avanza(da, e.byte);
         if ferma.richiesto() {
             out.fermato = true;
             break;
         }
-        let da = visti;
-        avanza(da, e.byte);
         visti += byte;
         // cambiato dopo l'esame (il negozio sta aggiornando): non e' piu' quello guardato
         let era = segno(f);
@@ -353,12 +494,19 @@ pub fn comprimi(e: &Esame, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto> {
 
 /// Toglie la compressione da tutti i file della cartella che ce l'hanno.
 pub fn decomprimi(cartella: &Path, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto> {
+    decomprimi_da(&uno_alla_volta()?, cartella, ferma, avanza)
+}
+
+/// Come [`decomprimi`], per chi e' gia' l'unico.
+pub(crate) fn decomprimi_da(_: &Solo, cartella: &Path, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto> {
     let cartella = cartella_adatta(cartella)?;
     let mut file: Vec<(PathBuf, u64, u64)> = Vec::new();
     // qui anche le cartelle degli anti-cheat: puo' averle compresse un altro programma
     for passo in crate::sicuro::cammina(&cartella, false, None) {
+        // prima si avvisa: chi sorveglia ferma da li'
+        avanza(0, 0);
         if ferma.richiesto() {
-            return Err(Errore::Annullato);
+            return Ok(Fatto { fermato: true, ..Fatto::default() });
         }
         for f in passo.file.iter().map(|n| passo.cartella.join(n)) {
             if let Ok(m) = fs::symlink_metadata(&f)
@@ -376,11 +524,11 @@ pub fn decomprimi(cartella: &Path, ferma: &Ferma, avanza: Avanza) -> Esito<Fatto
     let mut out = Fatto::default();
     let mut visti = 0u64;
     for (f, byte, occupa) in file {
+        avanza(visti, totale);
         if ferma.richiesto() {
             out.fermato = true;
             break;
         }
-        avanza(visti, totale);
         visti += byte;
         if let Err(x) = sistema::decomprimi(&f) {
             if out.manca(&f, &x) {
@@ -432,6 +580,11 @@ mod sistema {
             | FILE_ATTRIBUTE_REPARSE_POINT
             | FILE_ATTRIBUTE_SPARSE_FILE;
         m.is_file() && m.file_attributes() & STRANI == 0
+    }
+
+    /// Compresso col vecchio metodo di NTFS («Comprimi contenuto» nelle proprieta').
+    pub fn di_ntfs(m: &Metadata) -> bool {
+        m.is_file() && m.file_attributes() & FILE_ATTRIBUTE_COMPRESSED != 0
     }
 
     pub fn compresso(f: &Path) -> bool {
@@ -510,6 +663,10 @@ mod sistema {
     }
 
     pub fn normale(_m: &Metadata) -> bool {
+        false
+    }
+
+    pub fn di_ntfs(_m: &Metadata) -> bool {
         false
     }
 
@@ -612,6 +769,58 @@ mod prove {
         assert!(!sistema::compresso(&g.join("dati.pak")));
         uguali();
         assert_eq!(decomprimi(&g, &ferma, &|_, _| {}).unwrap(), Fatto::default());
+    }
+
+    #[test]
+    fn l_analisi_di_tutti_i_giochi() {
+        let p = Prova::nuova();
+        let ferma = Ferma::nuovo();
+        p.file_byte("Rende/dati.pak", &righe(20_000));
+        p.file_byte("Fatto/dati.pak", &righe(20_000));
+        let dll = p.file_byte("Fatto/motore.dll", &righe(20_000));
+        p.file_byte("Caso/dati.bin", &a_caso(300_000));
+        p.file("Diretto/dstorage.dll", "x");
+        let c = |n: &str| p.d.join(n);
+        comprimi(&esamina(&c("Fatto"), &ferma).unwrap(), &ferma, &|_, _| {}).unwrap();
+        assert!(sistema::comprimi(&dll).unwrap(), "come fanno altri programmi");
+        // uno grande che non si comprime, e accanto i piccoli compressi
+        p.file_byte("Misto/grande.bin", &a_caso(1_200_000));
+        p.file_byte("Misto/testi/a.txt", &righe(5000));
+        comprimi(&Esame { file: vec![(c("Misto").join("testi/a.txt"), righe(5000).len() as u64)], cartella: c("Misto"), ..Esame::default() }, &ferma, &|_, _| {}).unwrap();
+        // e due che non si comprimono mai, piu' lunghi di quello compresso
+        p.file_byte("Misto/testi/a.dll", &a_caso(300_000));
+        p.file_byte("Misto/testi/b.ogg", &a_caso(300_000));
+        assert!(liberati(&c("Misto"), &ferma).unwrap() > 100_000);
+        let visti = Cell::new(0);
+        let v = analizza(&[c("Rende"), c("Fatto"), c("Rende"), c("Caso"), c("Diretto"), c("manca")], &ferma, &|n, _| visti.set(n));
+        assert_eq!((v.len(), visti.get()), (5, 5), "la stessa cartella una volta sola");
+        assert_eq!((liberati(&c("Fatto"), &ferma), liberati(&c("Rende"), &ferma)), (Some(v[1].1.liberati), Some(0)));
+        let di = |n: &str| v.iter().find(|x| x.0 == c(n)).unwrap().1.clone();
+        let (rende, fatto, caso) = (di("Rende"), di("Fatto"), di("Caso"));
+        assert!(rende.conviene && rende.liberati == 0 && rende.risparmio > rende.peso / 3, "{rende:?}");
+        assert!(!fatto.conviene && fatto.risparmio == 0 && fatto.liberati > fatto.peso / 3, "anche la libreria compressa da un altro: {fatto:?}");
+        assert!(!caso.conviene && caso.liberati == 0 && caso.no.is_none(), "{caso:?}");
+        assert!(di("Diretto").no.unwrap().contains("DirectStorage") && di("manca").no.is_some());
+        ferma.ferma();
+        assert!(analizza(&[c("Rende")], &ferma, &|_, _| {}).is_empty());
+    }
+
+    /// Sul computer vero, sola lettura e solo a mano: quanto rende ogni gioco. I nomi restano sullo schermo di chi prova.
+    #[test]
+    #[ignore = "legge i giochi veri di questo computer"]
+    #[allow(clippy::print_stdout)]
+    fn i_giochi_di_questo_computer() {
+        let vero: std::sync::Arc<dyn crate::giochi::registro::Registro> = std::sync::Arc::new(crate::giochi::registro::Vero);
+        ambiente::innesti::metti("giochi.registro", vero);
+        let giochi = crate::giochi::trova().giochi;
+        let gb = |b: u64| b as f64 / 1e9;
+        for g in giochi.iter().filter(|g| !g.mista && g.cartella.is_dir()) {
+            let inizio = std::time::Instant::now();
+            for (_, a) in analizza(std::slice::from_ref(&g.cartella), &Ferma::nuovo(), &|_, _| {}) {
+                println!("{}|{:.1}|{:.2}|{:.2}|{}|{}|{:.1}s", g.nome, gb(a.peso), gb(a.liberati), gb(a.risparmio), a.conviene, a.no.unwrap_or_default(), inizio.elapsed().as_secs_f64());
+            }
+        }
+        ambiente::innesti::togli("giochi.registro");
     }
 
     #[test]

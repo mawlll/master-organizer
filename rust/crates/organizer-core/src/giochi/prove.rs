@@ -198,12 +198,13 @@ fn negozi_del_registro_e_xbox() {
         p.file(&format!("g/{c}/a.exe"), "12");
     }
     let base = r"SOFTWARE\WOW6432Node\GOG.com\Games";
-    reg.testi(Ramo::Macchina, &format!(r"{base}\100"), &[("gameName", "Di GOG"), ("path", &dove("g/GOG"))]);
+    reg.testi(Ramo::Macchina, &format!(r"{base}\100"), &[("gameName", "Di GOG"), ("path", &dove("g/GOG")), ("exe", &dove("g/GOG/a.exe")), ("launchParam", "-x")]);
     reg.testi(Ramo::Macchina, &format!(r"{base}\101"), &[("gameName", "Aggiunta"), ("path", &dove("g/GOG")), ("dependsOn", "100")]);
     let dis = r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall";
     reg.testi(Ramo::Macchina, r"SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\55", &[("InstallDir", &dove("g/Ubi").replace('\\', "/"))]);
     reg.testi(Ramo::Macchina, &format!(r"{dis}\Uplay Install 55"), &[("DisplayName", "Di Ubisoft")]);
-    let battle = "\"C:\\ProgramData\\Battle.net\\Agent\\Blizzard Uninstaller.exe\" --uid=s1 --x";
+    let toglie = p.file("pd/Battle.net/Agent/Blizzard Uninstaller.exe", "MZ");
+    let battle = &*format!("\"{}\" --uid=s1 --x", toglie.display());
     reg.testi(Ramo::Macchina, &format!(r"{dis}\StarCraft"), &[("DisplayName", "StarCraft"), ("InstallLocation", &dove("g/SC")), ("UninstallString", battle)]);
     reg.testi(Ramo::Macchina, &format!(r"{dis}\Resto"), &[("DisplayName", "Resto"), ("InstallLocation", &dove("g/non c'e'")), ("UninstallString", battle)]);
     reg.testi(Ramo::Macchina, &format!(r"{dis}\BN"), &[("DisplayName", "Battle.net"), ("InstallLocation", &dove("g/SC")), ("UninstallString", battle)]);
@@ -213,6 +214,17 @@ fn negozi_del_registro_e_xbox() {
         &[("DisplayName", "Di EA"), ("InstallLocation", &dove("g/EA")), ("UninstallString", "\"C:\\X\\EAInstaller\\Y\\Cleanup.exe\" uninstall_game")],
     );
     reg.testi(Ramo::Utente, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\7zip", &[("DisplayName", "7-Zip"), ("InstallLocation", &dove("g/EA")), ("UninstallString", "x")]);
+    let rockstar = pulito(&p.file("Rockstar Games/Launcher/Launcher.exe", "MZ"));
+    let via = pulito(&p.file("Rockstar Games/Launcher/uninstall.exe", "MZ"));
+    let comando = format!("\"{}\" -enableFullMode -uninstall=gta5", via.display());
+    reg.testi(Ramo::Macchina, &format!(r"{dis}\GTA"), &[("DisplayName", "GTA"), ("InstallLocation", &dove("g/GTA")), ("UninstallString", &comando)]);
+    p.file("g/EA/__Installer/installerdata.xml", "<DiPManifest><contentIDs>\n<contentID> 71067 </contentID><contentID>2</contentID></contentIDs></DiPManifest>");
+    let riot = pulito(&p.file("Riot Client/RiotClientServices.exe", "MZ"));
+    reg.testi(
+        Ramo::Utente,
+        r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Riot Game league_of_legends.live",
+        &[("UninstallString", &format!("\"{}\" --uninstall-product=league_of_legends --uninstall-patchline=live", riot.display()))],
+    );
     p.file(
         "pd/Battle.net/Agent/aggregate.json",
         "{\"installed\":[{\"product_id\":\"s1\",\"name\":\"StarCraft\",\"launch_uri\":\"battlenet://S1\",\"last_played_timestamp\":1700000000123}]}",
@@ -248,13 +260,50 @@ fn negozi_del_registro_e_xbox() {
     );
     p.file("appdata/heroic/store/timestamp.json", "{\"m1\":{\"lastPlayed\":\"2026-12-01T10:00:00.000Z\",\"totalPlayed\":61.5}}");
     let v = trova();
-    assert_eq!(nomi(&v), ["Di EA", "Di GOG", "Di Ubisoft", "Forza", "Halo", "League of Legends", "StarCraft"]);
+    assert_eq!(nomi(&v), ["Di EA", "Di GOG", "Di Ubisoft", "Forza", "GTA", "Halo", "League of Legends", "StarCraft"]);
     assert_eq!(v.non_letti, [p.d.join("disco/.GamingRoot").components().collect::<std::path::PathBuf>()], "una cartella che porta fuori si dice");
     assert!(v.giochi.iter().all(|g| g.stato == Stato::NonSiSa), "questi negozi non dicono se stanno scaricando");
     let gog = di(&v, "Di GOG");
     assert_eq!((gog.negozio, gog.mista, gog.minuti, gog.ultima), (Negozio::Gog, false, Some(61), Some(1_796_119_200)));
+    // senza Galaxy parte da solo; con Galaxy lo fa partire lui
+    let visti = aperti(&p);
+    let ultimo = || visti.lock().unwrap().pop().unwrap().display().to_string();
+    lancia(gog.lancio.as_ref().unwrap()).unwrap();
+    assert_eq!(ultimo(), format!("{} -x", p.d.join("g").join("GOG").join("a.exe").display()));
+    assert!(gog.disinstallatore.is_none());
+    p.file("g/GOG/unins000.exe", "MZ");
+    let galaxy = pulito(&p.file("Galaxy/GalaxyClient.exe", "MZ"));
+    reg.testi(Ramo::Macchina, r"SOFTWARE\WOW6432Node\GOG.com\GalaxyClient\paths", &[("client", &dove("Galaxy"))]);
+    let dopo = trova();
+    let gog = di(&dopo, "Di GOG");
+    lancia(gog.lancio.as_ref().unwrap()).unwrap();
+    let cartella = p.d.join("g").join("GOG");
+    assert_eq!(ultimo(), format!("{} /launchViaAutostart /gameId=100 /command=runGame /path=\"{}\"", galaxy.display(), cartella.display()));
+    disinstalla(gog.disinstallatore.as_ref().unwrap(), &Ferma::nuovo()).unwrap();
+    assert_eq!(ultimo(), cartella.join("unins000.exe").display().to_string());
+    // Rockstar, EA, Riot
+    let gta = di(&v, "GTA");
+    lancia(gta.lancio.as_ref().unwrap()).unwrap();
+    assert_eq!(ultimo(), format!("{} -launchTitleInFolder \"{}\"", rockstar.display(), p.d.join("g").join("GTA").display()));
+    disinstalla(gta.disinstallatore.as_ref().unwrap(), &Ferma::nuovo()).unwrap();
+    assert_eq!(ultimo(), format!("{} -enableFullMode -uninstall=gta5", via.display()));
+    assert_eq!(di(&v, "Di EA").avvia.as_deref(), Some("origin2://game/launch?offerIds=71067"));
+    let lol = di(&v, "League of Legends");
+    lancia(lol.lancio.as_ref().unwrap()).unwrap();
+    assert_eq!(ultimo(), format!("{} --launch-product=league_of_legends --launch-patchline=live", riot.display()));
+    disinstalla(lol.disinstallatore.as_ref().unwrap(), &Ferma::nuovo()).unwrap();
+    assert_eq!(ultimo(), format!("{} --uninstall-product=league_of_legends --uninstall-patchline=live", riot.display()));
+    assert_eq!(di(&v, "Forza").togli.as_deref(), Some("ms-settings:appsfeatures-app?Studio.Forza_8abc"));
+    assert_eq!(di(&v, "Halo").togli.as_deref(), Some(PROGRAMMI_DI_WINDOWS));
+    assert!(v.giochi.iter().filter_map(|g| g.togli.as_ref()).filter(|u| u.starts_with("ms-settings")).all(|u| si_apre(u)));
     let sc = di(&v, "StarCraft");
-    assert_eq!((sc.avvia.as_deref(), sc.ultima), (Some("battlenet://S1"), Some(1_700_000_000)));
+    assert_eq!((sc.avvia.as_deref(), sc.ultima), (Some("battlenet://lancia/S1"), Some(1_700_000_000)));
+    disinstalla(sc.disinstallatore.as_ref().unwrap(), &Ferma::nuovo()).unwrap();
+    assert_eq!(*visti.lock().unwrap(), [std::path::PathBuf::from(format!("{} --uid=s1 --x", toglie.display()))]);
+    assert!(di(&v, "Di EA").disinstallatore.is_none(), "il file non c'e': resta l'elenco di Windows");
+    for altro in ["C:\\x\\Launcher.exe -uninstall=a".into(), format!("\"{}\"", toglie.display()), format!("\"{}\" /x", p.file("pd/altro.exe", "MZ").display())] {
+        assert!(Comando::da(&altro).is_none(), "{altro}");
+    }
     assert_eq!(di(&v, "Di Ubisoft").avvia.as_deref(), Some("uplay://launch/55/0"));
     assert_eq!(di(&v, "Forza").avvia.as_deref(), Some(r"shell:AppsFolder\Studio.Forza_8abc!Forza"));
     let mut lol = di(&v, "League of Legends").clone();
@@ -303,18 +352,53 @@ fn si_aprono_solo_gli_indirizzi_dei_negozi() {
         "http://x.it", "file:///C:/x.exe", "C:\\x.exe", "steam://", "steam://run/1\" & calc", "ms-settings:altro", "javascript:1", "shell:startup", "",
         "steam://a/../b", "STEAM://rungameid/1", "steam://run/1\n", "ms-settings:appsfeatures&x",
     ] {
-        assert!(apri(brutto).is_err() && !si_apre(brutto), "{brutto}");
+        assert!(apri(brutto, &Ferma::nuovo()).is_err() && !si_apre(brutto), "{brutto}");
     }
     // Steam non registrato: si dice, non si apre una finestra di Windows
-    assert!(apri("steam://rungameid/1").unwrap_err().to_string().contains("non risulta installato"));
+    assert!(apri("steam://rungameid/1", &Ferma::nuovo()).unwrap_err().to_string().contains("non risulta installato"));
     assert!(visti.lock().unwrap().is_empty());
     reg.metti(Ramo::Classi, "steam", "URL Protocol", Dato::Testo(String::new()));
-    apri("steam://rungameid/1").unwrap();
-    apri(PROGRAMMI_DI_WINDOWS).unwrap();
-    apri(r"shell:AppsFolder\A.B_c!Game").unwrap();
+    // tolto male: l'indirizzo e' rimasto senza il programma
+    let comando = r"steam\shell\open\command";
+    for morto in [String::new(), format!("\"{}\" \"%1\"", p.d.join("via.exe").display())] {
+        reg.testi(Ramo::Classi, comando, &[("", &morto)]);
+        assert!(!si_apre("steam://rungameid/1"), "{morto}");
+    }
+    reg.testi(Ramo::Classi, comando, &[("", &format!("\"{}\" \"%1\"", p.file("steam.exe", "MZ").display()))]);
+    apri("steam://rungameid/1", &Ferma::nuovo()).unwrap();
+    apri(PROGRAMMI_DI_WINDOWS, &Ferma::nuovo()).unwrap();
+    apri(r"shell:AppsFolder\A.B_c!Game", &Ferma::nuovo()).unwrap();
     assert_eq!(visti.lock().unwrap().len(), 3);
     p.sistema(Sistema::Linux);
-    apri("heroic://launch?appName=a&runner=gog").unwrap();
+    apri("heroic://launch?appName=a&runner=gog", &Ferma::nuovo()).unwrap();
+}
+
+/// Col programma di Epic chiuso l'indirizzo si perde: prima si apre lui.
+#[test]
+fn epic_chiuso_prima_si_apre_lui() {
+    let p = Prova::nuova();
+    let reg = windows(&p);
+    let exe = p.file("Epic/EpicGamesLauncher.exe", "MZ");
+    reg.testi(Ramo::Classi, "com.epicgames.launcher", &[("URL Protocol", "")]);
+    reg.testi(Ramo::Classi, r"com.epicgames.launcher\shell\open\command", &[("", &format!("\"{}\" %1", exe.display()))]);
+    p.innesta("giochi.client", std::time::Duration::from_millis(2));
+    let (visti, programmi) = (Arc::new(Mutex::new(Vec::new())), Arc::new(Mutex::new(Vec::new())));
+    let (v, l, suoi) = (visti.clone(), programmi.clone(), vec![exe.clone(), p.d.join("Epic").join("EpicWebHelper.exe")]);
+    let finto: processo::ApriFinto = Arc::new(move |x: &Path| {
+        v.lock().unwrap().push(x.to_path_buf());
+        *l.lock().unwrap() = suoi.clone();
+        Ok(())
+    });
+    p.innesta("processo.apri", finto);
+    let finti: tempo::ApertiFinti = Arc::new(move || programmi.lock().unwrap().clone());
+    p.innesta("giochi.aperti", finti);
+    let gioco = "com.epicgames.launcher://apps/Fox?action=launch&silent=true";
+    apri(gioco, &Ferma::nuovo()).unwrap();
+    assert_eq!(*visti.lock().unwrap(), [PathBuf::from(format!("{} -silent", exe.display())), PathBuf::from(gioco)]);
+    // aperto: subito
+    visti.lock().unwrap().clear();
+    apri(gioco, &Ferma::nuovo()).unwrap();
+    assert_eq!(*visti.lock().unwrap(), [PathBuf::from(gioco)]);
 }
 
 #[test]
@@ -343,6 +427,9 @@ fn su_questo_computer() {
         completa(g, &Ferma::nuovo());
     }
     println!("completa: {:?}", inizio.elapsed());
+    let solo = std::time::Instant::now();
+    let gia = v.giochi.iter().filter(|g| !g.mista && comprimi::liberati(&g.cartella, &Ferma::nuovo()).is_some_and(|b| b > 0)).count();
+    println!("di cui i file compressi: {:?}, giochi compressi {gia}", solo.elapsed());
     let mut per_negozio = std::collections::BTreeMap::new();
     for g in &v.giochi {
         let c: &mut (usize, usize, usize, usize, usize) = per_negozio.entry(g.negozio).or_default();

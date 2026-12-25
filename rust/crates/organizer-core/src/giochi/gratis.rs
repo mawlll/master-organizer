@@ -107,13 +107,13 @@ fn da_html(s: &str) -> String {
 }
 
 /// L'indirizzo, se comincia davvero col sito `base` e ha solo i caratteri di un indirizzo.
-fn del_sito(url: &str, base: &str) -> Option<String> {
+pub(super) fn del_sito(url: &str, base: &str) -> Option<String> {
     let ok = url.len() < 400 && url.starts_with(base) && url.bytes().all(|b| b.is_ascii_alphanumeric() || b"-._~:/?=&%+".contains(&b)) && !url.contains("..");
     ok.then(|| url.to_string())
 }
 
 /// Un nome fatto per stare in fondo a un indirizzo («fortune-seller-218103»).
-fn nome_da_indirizzo(s: &str) -> Option<&str> {
+pub(super) fn nome_da_indirizzo(s: &str) -> Option<&str> {
     let s = s.strip_suffix("/home").unwrap_or(s);
     (!s.is_empty() && s.len() < 200 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')).then_some(s)
 }
@@ -349,7 +349,7 @@ fn gamerpower() -> Esito<Vec<Offerta>> {
 }
 
 /// Lo stesso nome scritto da due fonti: solo lettere e cifre, tutto minuscolo.
-fn chiave(nome: &str) -> String {
+pub(super) fn chiave(nome: &str) -> String {
     nome.to_lowercase().chars().filter(|c| c.is_alphanumeric()).collect()
 }
 
@@ -368,7 +368,8 @@ fn insieme(fonti: Vec<Vec<Offerta>>, adesso: i64) -> Vec<Offerta> {
             let dal = o.comincia(adesso);
             let uguali = posti.entry((chiave(&o.nome), o.tipo)).or_default();
             let dove = o.dove.to_lowercase();
-            let stessa = |p: &Offerta| dove.contains(&p.dove.to_lowercase()) && (p.dal.is_none() || dal.is_some());
+            // «PC»: chi la dice non sa di che negozio e'
+            let stessa = |p: &Offerta| (dove == "pc" || dove.contains(&p.dove.to_lowercase())) && (p.dal.is_none() || dal.is_some());
             let trovata = uguali.iter().copied().find(|i| out.get(*i).is_some_and(stessa));
             let Some(prima) = trovata.and_then(|i| out.get_mut(i)) else {
                 uguali.push(out.len());
@@ -391,7 +392,7 @@ fn insieme(fonti: Vec<Vec<Offerta>>, adesso: i64) -> Vec<Offerta> {
 }
 
 /// In quest'ordine: di un'offerta detta da due resta la prima.
-const FONTI: [&str; 4] = ["Epic Games", "Steam", "IndieGala", "GamerPower"];
+pub(super) const FONTI: [&str; 4] = ["Epic Games", "Steam", "IndieGala", "GamerPower"];
 
 /// Chiede alle quattro fonti insieme. E' un errore solo se non risponde nessuna.
 pub fn cerca(ferma: &Ferma) -> Esito<Raccolta> {
@@ -512,6 +513,7 @@ mod prove {
             voce("Tom & Botte (IndieGala) Giveaway", "Game", "PC, DRM-Free", &giorno(ora + 80_000), buono),
             voce("Giveaway Alerts Chrome Extension", "Other", "PC", "N/A", buono),
             voce("GamerPower Mobile App", "Early Access", "Android", "N/A", buono),
+            voce("Tom & Botte (PC) Giveaway", "Game", "PC, DRM-Free", "N/A", buono),
             voce("Trappola Giveaway", "Game", "PC, Steam", "N/A", "https://www.gamerpower.com.example/open/x"),
             voce("Altra trappola Giveaway", "Game", "PC, Steam", "N/A", "javascript:alert(1)"),
         ]);

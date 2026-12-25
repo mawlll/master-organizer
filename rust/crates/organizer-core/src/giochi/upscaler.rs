@@ -141,6 +141,87 @@ pub struct Sa {
     pub sua: Option<PathBuf>,
     /// ... ma di un gioco aggiunto a mano l'abbiamo indovinata dal programma: quella vera puo' stare piu' su
     pub indovinata: bool,
+    /// disegna in un modo che OptiScaler non conosce
+    pub vecchio: Option<Vecchio>,
+}
+
+/// OptiScaler lavora solo con DirectX 11, DirectX 12 e Vulkan, e la sua aggiunta per Unity solo dal 2019 in poi.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Vecchio {
+    /// quale grafica usa, l'unica scritta nel programma
+    Grafica(&'static str),
+    Unity,
+}
+
+impl Vecchio {
+    fn perche(self) -> String {
+        match self {
+            Vecchio::Grafica(quale) => tf("Il gioco usa {0}: OptiScaler funziona solo con DirectX 11, DirectX 12 e Vulkan.", &[&quale]),
+            Vecchio::Unity => t("Il gioco è fatto con un Unity più vecchio del 2019: OptiScaler non può fare niente."),
+        }
+    }
+}
+
+const NUOVE: [&str; 4] = ["d3d11", "d3d12", "dxgi", "vulkan-1"];
+const VECCHIE: [(&str, &str); 4] = [("d3d9.dll", "DirectX 9"), ("d3d8.dll", "DirectX 8"), ("ddraw.dll", "DirectDraw"), ("opengl32.dll", "OpenGL")];
+/// Librerie che nominano ogni grafica senza dire quale usa il gioco.
+const DI_TUTTE: [&str; 8] = ["sdl", "libcef", "d3dcompiler", "dxcompiler", "libegl", "libgles", "steam_api", "openvr"];
+
+/// Quali di `cerca` sono nominati in un programma, scritti in un carattere o in due byte; `None` = troppo grande (i
+/// giochi vecchi non lo sono) o non si legge.
+fn nominati<'a>(p: &Path, cerca: &[&'a str]) -> Option<Vec<&'a str>> {
+    if fs::metadata(p).ok()?.len() > 64 << 20 {
+        return None;
+    }
+    let mut dati = fs::read(p).ok()?;
+    dati.retain(|b| *b != 0);
+    dati.make_ascii_lowercase();
+    let mut out: Vec<&str> = Vec::new();
+    for i in 0..dati.len() {
+        for c in cerca {
+            if dati[i] == c.as_bytes()[0] && dati[i..].starts_with(c.as_bytes()) && !out.contains(c) {
+                out.push(c);
+            }
+        }
+    }
+    Some(out)
+}
+
+/// Il gioco usa una grafica troppo vecchia? Solo se si vede bene: nel dubbio `None`.
+fn vecchio(programma: &Path, ferma: &Ferma) -> Option<Vecchio> {
+    let cartella = programma.parent()?;
+    if ferma.richiesto() || a_64_bit(programma) != Some(true) {
+        return None;
+    }
+    let di_unity = cartella.join(format!("{}_Data", a_mano::senza_estensione(programma)));
+    if ["globalgamemanagers", "mainData", "data.unity3d"].iter().any(|f| di_unity.join(f).is_file()) {
+        // la libreria a parte c'e' dal 2017
+        let motore = cartella.join("UnityPlayer.dll");
+        let nuovo = motore.exists() && versione(&motore).is_none_or(|v| v >= 2019);
+        return (!nuovo).then_some(Vecchio::Unity);
+    }
+    let tutte: Vec<&str> = VECCHIE.iter().map(|(f, _)| *f).chain(NUOVE).chain(["jvm.dll"]).collect();
+    let sue = nominati(programma, &tutte)?;
+    // quelli in Java (Project Zomboid) disegnano con LWJGL, cioe' OpenGL: il programma fa solo partire l'archivio
+    if sue == ["jvm.dll"] && fs::read_dir(cartella).ok()?.flatten().any(|v| suffisso_minuscolo(&v.path()) == ".jar") {
+        return Some(Vecchio::Grafica("OpenGL"));
+    }
+    let (_, quale) = VECCHIE.iter().find(|(f, _)| sue.contains(f))?;
+    if sue.iter().any(|x| NUOVE.contains(x)) {
+        return None;
+    }
+    // il motore puo' stare in una libreria accanto. Quelle messe da OptiScaler non dicono niente del gioco
+    let nostre = |n: &str| LIBERI.iter().chain(&[ENTRATA, FSR_DLL]).any(|x| x.eq_ignore_ascii_case(n));
+    for v in fs::read_dir(cartella).ok()?.flatten() {
+        let n = v.file_name().to_string_lossy().to_lowercase();
+        if !n.ends_with(".dll") || nostre(&n) || DI_TUTTE.iter().any(|x| n.starts_with(x)) {
+            continue;
+        }
+        if ferma.richiesto() || nominati(&v.path(), &NUOVE).is_none_or(|x| !x.is_empty()) {
+            return None;
+        }
+    }
+    Some(Vecchio::Grafica(quale))
 }
 
 impl Sa {
@@ -199,6 +280,7 @@ pub fn guarda_con(g: &Gioco, programma: &Path, ferma: &Ferma) -> Sa {
     if let Some(d) = programma.parent() {
         sa.messo = messo_in(d, &carica().unwrap_or_default());
     }
+    sa.vecchio = if sa.qualcosa() { None } else { vecchio(&programma, ferma) };
     sa.programma = Some(programma);
     sa
 }
@@ -266,6 +348,9 @@ pub fn guarda(g: &Gioco, ferma: &Ferma) -> Sa {
     sa.programma = gia_messo.or(spedito).or(riserva.map(|(_, p)| p)).or_else(|| programma_vero(g, ferma));
     if let Some(d) = sa.programma.as_deref().and_then(Path::parent) {
         sa.messo = messo_in(d, &messi);
+    }
+    if !sa.qualcosa() {
+        sa.vecchio = sa.programma.as_deref().and_then(|p| vecchio(p, ferma));
     }
     sa
 }
@@ -432,6 +517,10 @@ pub fn perche_no(anticheat: &[String], sa: &Sa) -> Option<String> {
         Some(true) => {}
         Some(false) => return Some(t("Il gioco non è a 64 bit: OptiScaler non funziona.")),
         None => return Some(t("Questo file non è un programma per Windows.")),
+    }
+    if let Some(v) = sa.vecchio {
+        let perche = v.perche();
+        return Some(if sa.messo == Messo::DaQui { format!("{perche} {}", t("Qui non serve: toglilo.")) } else { perche });
     }
     match sa.messo {
         Messo::DaQui => return Some(t("OptiScaler c'è già.")),

@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
+//! I giochi del PC dal telefono: l'elenco, la compressione e la disinstallazione. Il telefono nomina solo giochi che
+//! l'elenco letto dal PC ha gia'; i percorsi non escono, e prima di ogni lavoro si guarda com'e' il gioco adesso.
+
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard};
+use std::time::{Duration, Instant};
+
+use sha2::{Digest, Sha256};
+
+use super::lavori::{self, Extra, Genere, Risultato};
+use super::protocollo::VoceGioco;
+use crate::ambiente;
+use crate::base::{Errore, Esito, Ferma};
+use crate::giochi::comprimi::{self as compressione, Analisi, Fatto};
+use crate::giochi::{self, Gioco, Stato, compressi};
+use crate::lingua::{t, tf};
+
+/// Un gioco dell'elenco.
+pub struct Voce {
+    id: String,
+    gioco: Gioco,
+    analisi: Option<Analisi>,
+}
+
+/// Le analisi fatte dal telefono, col peso che aveva il gioco: durano minuti, e rileggere l'elenco non le butta.
+static ANALISI: Mutex<BTreeMap<String, (Option<u64>, Analisi)>> = Mutex::new(BTreeMap::new());
+/// I giochi di cui e' appena partita la disinstallazione, per non farla partire due volte.
+static VIA: Mutex<Vec<(String, Instant)>> = Mutex::new(Vec::new());
+const APPENA: Duration = Duration::from_secs(120);
+
+fn prendi<T>(m: &'static Mutex<T>) -> MutexGuard<'static, T> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// L'analisi di prima, se il gioco e' ancora come allora.
+fn di_prima(id: &str, g: &Gioco) -> Option<Analisi> {
+    let compresso = g.liberati.is_some_and(|b| b > 0);
+    prendi(&ANALISI).get(id).filter(|(byte, a)| *byte == g.byte && (a.liberati > 0) == compresso).map(|(_, a)| a.clone())
+}
+
+/// Come lo nomina il telefono: sempre uguale finche' il gioco sta li', e non dice dov'e'.
+fn id_di(g: &Gioco) -> String {
+    let tutto = format!("{}|{}|{}|{}", g.negozio.nome(), g.id, g.nome, compressi::di(g));
+    Sha256::digest(tutto.as_bytes()).iter().take(12).map(|b| format!("{b:02x}")).collect()
+}
+
+fn misura(byte: u64) -> String {
+    crate::analisi::misura(byte as f64)
+}
+
+/// Solo su Windows, e se nella sua cartella c'e' solo lui.
+fn comprimibile(g: &Gioco) -> bool {
+    ambiente::windows() && !g.mista && g.stato != Stato::Manca
+}
+
+/// Legge i giochi, con lo spazio e l'anti-cheat; con `analizza` anche quanto renderebbe comprimerli.
+pub fn avvia(analizza: bool) -> Esito<u32> {
+    lavori::avvia(Genere::Giochi, PathBuf::new(), move |ferma, fatti, totale| {
+        let trovati = giochi::trova().giochi;
+        totale.store(trovati.len() as u64, Ordering::Relaxed);
+        let mut voci = Vec::with_capacity(trovati.len());
+        for mut g in trovati {
+            if ferma.richiesto() {
+                return Err(Errore::Annullato);
+            }
+            giochi::completa(&mut g, ferma);
+            let id = id_di(&g);
+            let mut analisi = None;
+            if !analizza {
+                analisi = di_prima(&id, &g);
+            } else if comprimibile(&g) {
+                analisi = compressione::analizza(std::slice::from_ref(&g.cartella), ferma, &|_, _| {}).pop().map(|(_, a)| a);
+                // un no puo' passare (il gioco era aperto): non si ricorda
+                match analisi.as_ref().filter(|a| a.no.is_none()) {
+                    Some(a) => _ = prendi(&ANALISI).insert(id.clone(), (g.byte, a.clone())),
+                    None => _ = prendi(&ANALISI).remove(&id),
+                }
+            }
+            if let Some(a) = analisi.as_ref().filter(|a| analizza && a.no.is_none()) {
+                g.liberati = Some(a.liberati);
+            }
+            voci.push(Voce { id, gioco: g, analisi });
+            fatti.fetch_add(1, Ordering::Relaxed);
+        }
+        Ok(Risultato::Giochi(Arc::new(voci)))
+    })
+}
+
+/// Le voci come le vede il telefono.
+pub fn per_il_telefono<'a>(voci: impl Iterator<Item = &'a Voce>) -> Vec<VoceGioco> {
+    let tenuti = compressi::tenuti().unwrap_or_default();
+    let corto = |x: &str, quanto: usize| x.chars().take(quanto).collect::<String>();
+    voci.map(|v| {
+        let (g, a) = (&v.gioco, v.analisi.as_ref());
+        VoceGioco {
+            id: v.id.clone(),
+            nome: corto(&g.nome, 200),
+            negozio: g.negozio.nome(),
+            byte: g.byte.or_else(|| a.map(|a| a.peso).filter(|b| *b > 0)),
+            liberati: g.liberati,
+            risparmio: a.filter(|a| a.no.is_none()).map(|a| a.risparmio),
+            conviene: a.is_some_and(|a| a.conviene),
+            no: a.and_then(|a| a.no.as_ref()).map(|x| corto(&lavori::per_il_telefono(x, std::slice::from_ref(&g.cartella)), 300)),
+            comprimibile: comprimibile(g),
+            tenuto: compressi::e_fra(&tenuti, g),
+            disinstallabile: g.disinstallatore.is_some() || g.togli.is_some(),
+            subito: g.disinstallatore.is_some(),
+            da_windows: g.disinstallatore.is_none() && dalle_impostazioni(g),
+            non_si_sa: g.stato == Stato::NonSiSa,
+            anticheat: g.anticheat.iter().take(8).map(|x| corto(x, 60)).collect(),
+        }
+    })
+    .collect()
+}
+
+fn dalle_impostazioni(g: &Gioco) -> bool {
+    g.togli.as_ref().is_some_and(|x| x.starts_with(giochi::PROGRAMMI_DI_WINDOWS))
+}
+
+/// Il gioco che il telefono ha nominato, se e' nell'elenco del lavoro `da`.
+pub fn scelto(da: u32, id: &str) -> Option<Gioco> {
+    lavori::giochi(da)?.iter().find(|v| v.id == id).map(|v| v.gioco.clone())
+}
+
+/// Lo stesso gioco com'e' adesso: dall'elenco puo' essere passata un'ora.
+fn adesso(g: &Gioco) -> Esito<Gioco> {
+    let id = id_di(g);
+    giochi::trova().giochi.into_iter().find(|x| id_di(x) == id).ok_or_else(|| Errore::valore(t("Questo gioco non c'è più: rileggi l'elenco.")))
+}
+
+/// Il gioco e i file di Organizer: il loro percorso ha il nome dell'utente.
+fn nascondi(g: &Gioco) -> Vec<PathBuf> {
+    vec![g.cartella.clone(), ambiente::cartella_dati()]
+}
+
+/// Un lavoro alla volta sullo stesso gioco, e niente su uno che si sta disinstallando.
+fn su_un_gioco(
+    genere: Genere,
+    g: &Gioco,
+    corpo: impl FnOnce(&Ferma, &AtomicU64, &AtomicU64) -> Esito<Risultato> + Send + 'static,
+) -> Esito<u32> {
+    let chiave = format!("gioco:{}", compressi::di(g));
+    let (sua, id) = (chiave.clone(), id_di(g));
+    let prima = move |v: &mut Vec<lavori::Lavoro>| {
+        if !lavori::chiave_libera(v, &sua) {
+            return Err(Errore::PerOra(t("C'è già un lavoro su questo gioco: aspetta che finisca, o fermalo.")));
+        }
+        let mut via = prendi(&VIA);
+        via.retain(|(_, quando)| quando.elapsed() < APPENA);
+        if via.iter().any(|(x, _)| *x == id) {
+            return Err(Errore::PerOra(t("La disinstallazione di questo gioco è già partita: guarda sul PC.")));
+        }
+        Ok(())
+    };
+    lavori::avvia_con(genere, PathBuf::from(&g.nome), Extra { chiave, nascondi: nascondi(g) }, prima, corpo)
+}
+
+/// Comprime il gioco, o lo riporta com'era. Chi toglie la compressione non la rivuole al prossimo aggiornamento.
+pub fn comprimi(g: Gioco, togli: bool) -> Esito<u32> {
+    if !comprimibile(&g) {
+        return Err(Errore::valore(t("Questa cartella non si comprime da qui.")));
+    }
+    su_un_gioco(Genere::Compressione, &g.clone(), move |ferma, fatti, totale| {
+        let solo = compressione::uno_alla_volta()?;
+        let di_ntfs = g.liberati.is_some_and(|b| b > 0);
+        let g = adesso(&g)?;
+        let va = || compressi::si_continua(&g, togli);
+        let avanza = |f: u64, tot: u64| {
+            fatti.store(f, Ordering::Relaxed);
+            totale.store(tot, Ordering::Relaxed);
+        };
+        if crate::sposta_programmi::in_uso(&g.cartella) {
+            return Err(Errore::PerOra(t("Il gioco è aperto: chiudilo e riprova.")));
+        }
+        if togli {
+            compressione::si_puo_decomprimere(&g.cartella)?;
+            compressi::tieni(&g, false)?;
+            prendi(&ANALISI).remove(&id_di(&g));
+            let x = compressi::sorvegliato(ferma, &avanza, &va, |basta, guarda| compressione::decomprimi_da(&solo, &g.cartella, basta, guarda))?;
+            let testo = if x == Fatto::default() && di_ntfs {
+                t("Questa cartella è compressa col metodo di Windows «Comprimi contenuto per risparmiare spazio su disco»: si toglie dalle proprietà della cartella.")
+            } else if x == Fatto::default() {
+                t("In questa cartella non c'è niente di compresso.")
+            } else {
+                tf("Compressione tolta da {0} file: ora occupano {1}.", &[&x.file, &misura(x.dopo)])
+            };
+            return Ok(Risultato::Testo(finito(testo, &x, ferma)));
+        }
+        compressione::si_puo_comprimere(&g.cartella)?;
+        let e = compressione::esamina(&g.cartella, ferma)?;
+        if !e.vale_la_pena() {
+            return Ok(Risultato::Testo(if e.gia > 0 {
+                tf("«{0}» è già compresso: non c'è altro da guadagnare.", &[&g.nome])
+            } else {
+                tf(
+                    "Comprimere «{0}» non conviene: i suoi file sono già compressi per conto loro, e si libererebbero solo {1} circa su {2}.",
+                    &[&g.nome, &misura(e.risparmio), &misura(e.peso)],
+                )
+            }));
+        }
+        // l'esame dura minuti: il negozio puo' aver cominciato un aggiornamento
+        compressione::si_puo_comprimere(&g.cartella)?;
+        prendi(&ANALISI).remove(&id_di(&g));
+        let x = compressi::sorvegliato(ferma, &avanza, &va, |basta, guarda| compressione::comprimi_da(&solo, &e, basta, guarda))?;
+        let testo = tf(
+            "{0} file compressi: da {1} a {2}. Avvia il gioco una volta per prova: se non parte, premi «Togli la compressione».",
+            &[&x.file, &misura(x.prima), &misura(x.dopo)],
+        );
+        Ok(Risultato::Testo(finito(testo, &x, ferma)))
+    })
+}
+
+/// Il resoconto, senza i nomi dei file: quelli si guardano sul PC.
+fn finito(mut testo: String, x: &Fatto, ferma: &Ferma) -> String {
+    let mut anche = |riga: String| {
+        testo.push_str("\n\n");
+        testo.push_str(&riga);
+    };
+    if x.fermato && !ferma.richiesto() {
+        anche(t("Il gioco è stato aperto, o il negozio ha cominciato ad aggiornarlo, quindi mi sono fermato: i file già fatti vanno bene così."));
+    } else if x.fermato {
+        anche(t("Fermato prima della fine: i file già fatti vanno bene così, puoi riprendere quando vuoi."));
+    }
+    if x.pieno {
+        anche(t("Il disco è pieno, quindi mi sono fermato: i file già fatti vanno bene così. Libera un po' di spazio e riprendi."));
+    }
+    let rimasti = x.non_riusciti.len() + x.non_visti.len();
+    if rimasti > 0 {
+        anche(tf("{0} file non si sono potuti fare o ricontrollare: guarda dalla sezione «Giochi installati» del PC.", &[&rimasti]));
+    }
+    testo
+}
+
+/// `Err` = il perche', gia' da mandare al telefono.
+pub fn tieni(g: &Gioco, si: bool) -> Result<(), String> {
+    let fallo = || {
+        if si && !comprimibile(g) {
+            return Err(Errore::valore(t("Questa cartella non si comprime da qui.")));
+        }
+        compressi::tieni(&if si { adesso(g)? } else { g.clone() }, si)
+    };
+    fallo().map_err(|e| lavori::per_il_telefono(&e.to_string(), &nascondi(g)))
+}
+
+/// Fa partire sul PC il disinstallatore, o la pagina del negozio dove si conferma.
+pub fn disinstalla(g: Gioco) -> Esito<u32> {
+    su_un_gioco(Genere::RimozioneGioco, &g.clone(), move |ferma: &Ferma, _: &AtomicU64, _: &AtomicU64| {
+        // chi comprime tiene i file occupati: il disinstallatore li lascerebbe li'
+        let _solo = compressione::uno_alla_volta()?;
+        let g = adesso(&g)?;
+        if crate::sposta_programmi::in_uso(&g.cartella) {
+            return Err(Errore::PerOra(t("Il gioco è aperto: chiudilo e riprova.")));
+        }
+        let testo = match (&g.disinstallatore, &g.togli) {
+            (Some(d), _) => {
+                giochi::disinstalla(d, ferma)?;
+                t("Sul PC è partita la disinstallazione: se il programma del negozio chiede conferma, si dà lì.")
+            }
+            (None, Some(uri)) => {
+                giochi::apri(uri, ferma)?;
+                if dalle_impostazioni(&g) {
+                    t("Sul PC si sono aperte le Impostazioni di Windows: il gioco si toglie da lì.")
+                } else {
+                    t("Sul PC si è aperto il programma del negozio: la disinstallazione si fa o si conferma lì.")
+                }
+            }
+            (None, None) => return Err(Errore::valore(t("Questo gioco non si disinstalla da qui."))),
+        };
+        prendi(&VIA).push((id_di(&g), Instant::now()));
+        Ok(Risultato::Testo(testo))
+    })
+}

@@ -1034,6 +1034,7 @@ fn su_cgnat_si_ascolta_solo_se_e_la_scheda_di_tailscale() {
     assert_eq!(v, ["192.168.1.5", "100.100.1.1"]);
 }
 
+#[cfg(feature = "sensori")]
 #[test]
 fn il_monitor_del_pc_risponde() {
     let p = Prova::nuova();
@@ -1062,12 +1063,11 @@ fn file_rovinati_e_cartelle_vuote_solo_nelle_radici() {
     for richiesta in [Richiesta::AvviaIntegrita { cartella: fuori.clone() }, Richiesta::AvviaVuote { cartella: fuori.clone() }] {
         assert!(matches!(chiedi(&mut c, &richiesta), Risposta::Errore { codice, .. } if codice == "fuori_dalle_radici"));
     }
-    assert!(matches!(
-        chiedi(&mut c, &Richiesta::AvviaBloccati { percorso: fuori }),
-        Risposta::Errore { codice, .. } if codice == "fuori_dalle_radici"
-    ));
+    let atteso = if cfg!(feature = "bloccati") { "fuori_dalle_radici" } else { "non_disponibile" };
+    assert_eq!(codice(&chiedi(&mut c, &Richiesta::AvviaBloccati { percorso: fuori })), atteso);
 }
 
+#[cfg(feature = "bloccati")]
 #[test]
 fn si_chiude_solo_un_programma_trovato_dal_lavoro() {
     let p = Prova::nuova();
@@ -1676,7 +1676,7 @@ fn gli_errori_dei_lavori_perdono_i_percorsi_delle_radici_e_del_lavoro() {
     assert!(s.contains("condivisa") && s.contains("x.txt") && s.contains("Altrove"), "{s}");
 }
 
-#[cfg(not(all(feature = "browser", feature = "sincronizza", feature = "backup", feature = "spotify")))]
+#[cfg(not(all(feature = "browser", feature = "sincronizza", feature = "backup", feature = "spotify", feature = "giochi")))]
 #[test]
 fn senza_le_sezioni_il_pc_dice_non_disponibile() {
     let p = Prova::nuova();
@@ -1695,6 +1695,11 @@ fn senza_le_sezioni_il_pc_dice_non_disponibile() {
         (Richiesta::AvviaSpotify { profilo: "x".into() }, cfg!(feature = "spotify")),
         (Richiesta::Servizi, cfg!(feature = "servizi")),
         (Richiesta::AvviaServizio { account: "x".into() }, cfg!(feature = "servizi")),
+        (Richiesta::AvviaGiochi { analizza: false }, cfg!(feature = "giochi")),
+        (Richiesta::Giochi { id: 1, da: 0 }, cfg!(feature = "giochi")),
+        (Richiesta::ComprimiGioco { id: 1, gioco: "x".into(), togli: false }, cfg!(feature = "giochi")),
+        (Richiesta::TieniGioco { id: 1, gioco: "x".into(), tieni: true }, cfg!(feature = "giochi")),
+        (Richiesta::DisinstallaGioco { id: 1, gioco: "x".into() }, cfg!(feature = "giochi")),
     ] {
         if !accesa {
             assert_eq!(codice(&chiedi(&mut c, &r)), "non_disponibile", "{r:?}");
@@ -1993,4 +1998,151 @@ fn i_dischi_interi_si_tranne_quello_di_windows() {
     for x in ["N:\\", "\\\\?\\N:\\"] {
         assert!(comandi::controlla(Path::new(x)).is_ok(), "{x}");
     }
+}
+
+/// Dal telefono: elenco senza percorsi, solo i giochi dell'elenco, compressione vera su un gioco finto, e la
+/// disinstallazione che apre il negozio.
+#[cfg(all(feature = "giochi", windows))]
+#[test]
+fn i_giochi_si_elencano_si_comprimono_e_si_disinstallano_solo_se_nell_elenco() {
+    use crate::giochi::compressi;
+    use crate::giochi::registro::{Finto, Ramo, Registro};
+    use crate::giochi::tempo::ApertiFinti;
+    use std::path::{Path, PathBuf};
+    use std::sync::Mutex;
+    let p = Prova::nuova();
+    p.sistema(crate::ambiente::Sistema::Windows);
+    p.casa(&p.d.join("casa"));
+    for v in ["ProgramData", "ProgramFiles(x86)", "APPDATA"] {
+        p.ambiente(v, Some(&p.d.join("vuota").display().to_string()));
+    }
+    p.innesta("spazio.unita", Vec::<crate::spazio::disco::Unita>::new());
+    let reg = Arc::new(Finto::default());
+    reg.testi(Ramo::Utente, r"Software\Valve\Steam", &[("SteamPath", &p.d.join("Steam").display().to_string())]);
+    reg.testi(Ramo::Classi, "steam", &[("URL Protocol", "")]);
+    let come: Arc<dyn Registro> = reg;
+    p.innesta("giochi.registro", come);
+    let stato = |bit: u32| {
+        p.file(
+            "Steam/steamapps/appmanifest_9999940.acf",
+            &format!("\"AppState\"\n{{\n\"appid\" \"9999940\"\n\"name\" \"Alfa\"\n\"StateFlags\" \"{bit}\"\n\"installdir\" \"Alfa\"\n}}\n"),
+        );
+    };
+    stato(4);
+    let righe: Vec<u8> = (0..20_000).flat_map(|i| format!("riga numero {i} di un file di gioco\r\n").into_bytes()).collect();
+    let dati = p.file_byte("Steam/steamapps/common/Alfa/dati.pak", &righe);
+    p.file("Steam/steamapps/common/Alfa/alfa.exe", "MZ");
+    let aperti: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    let a = aperti.clone();
+    p.innesta("giochi.aperti", Arc::new(move || a.lock().unwrap().clone()) as ApertiFinti);
+    p.innesta("giochi.client", Duration::from_millis(2));
+    let visti: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    let v = visti.clone();
+    p.innesta("processo.apri", Arc::new(move |x: &Path| {
+        v.lock().unwrap().push(x.to_path_buf());
+        Ok(())
+    }) as crate::processo::ApriFinto);
+
+    let (_s, mut c, _) = con_telefono(&p);
+    let elenco = |c: &mut Canale<TcpStream>, analizza: bool| {
+        let Risposta::Avviato { id } = chiedi(c, &Richiesta::AvviaGiochi { analizza }) else { panic!() };
+        let info = aspetta(c, id);
+        assert_eq!(info.fase, Fase::Finito, "{info:?}");
+        let r = chiedi(c, &Richiesta::Giochi { id, da: 0 });
+        senza_percorso(&r, &p.d);
+        let Risposta::Giochi { totale, mut voci, .. } = r else { panic!("{r:?}") };
+        assert_eq!((totale, voci.len()), (1, 1));
+        (id, voci.remove(0))
+    };
+    let (_, g) = elenco(&mut c, false);
+    assert!(g.nome == "Alfa" && g.byte.is_some() && g.risparmio.is_none() && !g.conviene && g.liberati.unwrap_or(0) == 0, "{g:?}");
+    assert!(g.comprimibile && g.disinstallabile && !g.subito && !g.tenuto && !g.non_si_sa, "{g:?}");
+    let (_, g2) = elenco(&mut c, true);
+    assert!(g2.id == g.id && g2.conviene && g2.risparmio.is_some_and(|x| x > 0), "{g2:?}");
+    // rileggere l'elenco non butta l'analisi
+    let (id, g3) = elenco(&mut c, false);
+    assert!(id > 0 && g3.conviene && g3.risparmio == g2.risparmio, "{g3:?}");
+    let gioco = g.id;
+    let comprimi = |id: u32, gioco: &str, togli: bool| Richiesta::ComprimiGioco { id, gioco: gioco.into(), togli };
+
+    // un gioco, o un elenco, che il PC non ha letto: niente
+    for r in [
+        comprimi(id, "altro", false),
+        comprimi(9999, &gioco, false),
+        Richiesta::TieniGioco { id, gioco: "altro".into(), tieni: true },
+        Richiesta::DisinstallaGioco { id, gioco: "altro".into() },
+        Richiesta::DisinstallaGioco { id: 9999, gioco: gioco.clone() },
+    ] {
+        assert!(matches!(chiedi(&mut c, &r), Risposta::Errore { .. }), "{r:?}");
+    }
+    assert!(visti.lock().unwrap().is_empty() && compressi::tenuti().unwrap().is_empty());
+
+    let lavoro = |c: &mut Canale<TcpStream>, r: Richiesta| {
+        let Risposta::Avviato { id } = chiedi(c, &r) else { panic!("{r:?}") };
+        let info = aspetta(c, id);
+        senza_percorso(&info, &p.d);
+        info
+    };
+    // qualcun altro ci sta lavorando: ne' comprimere ne' disinstallare
+    let solo = crate::giochi::comprimi::uno_alla_volta().unwrap();
+    for r in [comprimi(id, &gioco, false), Richiesta::DisinstallaGioco { id, gioco: gioco.clone() }] {
+        let info = lavoro(&mut c, r);
+        assert!(info.fase == Fase::Fallito && info.messaggio.contains("Sto già comprimendo"), "{info:?}");
+    }
+    drop(solo);
+    assert!(visti.lock().unwrap().is_empty() && !crate::giochi::comprimi::in_corso());
+    // l'elenco delle scelte rovinato: il percorso, col nome dell'utente, non esce
+    let scelte = crate::ambiente::cartella_dati().join("giochi_compressi.json");
+    std::fs::write(&scelte, "{ rotto").unwrap();
+    let r = chiedi(&mut c, &Richiesta::TieniGioco { id, gioco: gioco.clone(), tieni: true });
+    assert!(matches!(r, Risposta::Errore { .. }));
+    senza_percorso(&r, &crate::ambiente::cartella_dati());
+    let info = lavoro(&mut c, comprimi(id, &gioco, true));
+    senza_percorso(&info, &crate::ambiente::cartella_dati());
+    assert_eq!(info.fase, Fase::Fallito);
+    std::fs::remove_file(&scelte).unwrap();
+    // aperto a meta' lavoro: ci si ferma, e si dice perche'
+    p.innesta("giochi.via_libera", Duration::ZERO);
+    let secondo = p.file_byte("Steam/steamapps/common/Alfa/piccolo.pak", &righe[..200_000]);
+    aperti.lock().unwrap().push(["Steam", "steamapps", "common", "Alfa", "alfa.exe"].iter().fold(p.d.clone(), |d, x| d.join(x)));
+    let info = lavoro(&mut c, comprimi(id, &gioco, false));
+    assert!(info.messaggio.contains("Il gioco è stato aperto"), "{info:?}");
+    aperti.lock().unwrap().clear();
+    // come prima di cominciare
+    std::fs::remove_file(secondo).unwrap();
+    std::fs::remove_file(&dati).unwrap();
+    std::fs::write(&dati, &righe).unwrap();
+    p.togli_innesto("giochi.via_libera");
+    // il negozio ha cominciato ad aggiornarlo dopo l'elenco
+    stato(1026);
+    assert_eq!(lavoro(&mut c, comprimi(id, &gioco, false)).fase, Fase::Fallito);
+    stato(4);
+    let info = lavoro(&mut c, comprimi(id, &gioco, false));
+    assert!(info.fase == Fase::Finito && info.messaggio.contains("1 file compressi"), "{info:?}");
+    assert_eq!(std::fs::read(&dati).unwrap(), righe);
+    let (id, g) = elenco(&mut c, false);
+    assert!(g.id == gioco && g.liberati.is_some_and(|x| x > 0), "{g:?}");
+    let info = lavoro(&mut c, comprimi(id, &gioco, false));
+    assert!(info.fase == Fase::Finito && info.messaggio.contains("già compresso"), "{info:?}");
+
+    // tenuto, poi tolta la compressione: non e' piu' fra i tenuti
+    assert!(!matches!(chiedi(&mut c, &Richiesta::TieniGioco { id, gioco: gioco.clone(), tieni: true }), Risposta::Errore { .. }));
+    assert_eq!(compressi::tenuti().unwrap().len(), 1);
+    let (id, g) = elenco(&mut c, false);
+    assert!(g.tenuto);
+    let info = lavoro(&mut c, comprimi(id, &gioco, true));
+    assert!(info.fase == Fase::Finito && info.messaggio.contains("Compressione tolta da 1 file"), "{info:?}");
+    assert!(compressi::tenuti().unwrap().is_empty() && std::fs::read(&dati).unwrap() == righe);
+
+    // disinstallare: si apre la pagina di Steam, i file restano finche' non si conferma li'
+    let info = lavoro(&mut c, Richiesta::DisinstallaGioco { id, gioco: gioco.clone() });
+    assert!(info.fase == Fase::Finito && info.messaggio.contains("programma del negozio"), "{info:?}");
+    assert!(visti.lock().unwrap().iter().any(|x| x == Path::new("steam://uninstall/9999940")), "{visti:?}");
+    assert!(dati.exists());
+    // ripetuta (la risposta persa per strada): non riparte, e intanto non si comprime
+    let quanti = visti.lock().unwrap().len();
+    for r in [Richiesta::DisinstallaGioco { id, gioco: gioco.clone() }, comprimi(id, &gioco, false)] {
+        assert!(matches!(chiedi(&mut c, &r), Risposta::Errore { .. }), "{r:?}");
+    }
+    assert_eq!(visti.lock().unwrap().len(), quanti);
 }

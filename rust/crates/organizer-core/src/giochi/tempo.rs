@@ -38,9 +38,13 @@ struct Voce {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 struct Tempi {
-    /// l'utente ha chiesto di contare
-    #[serde(default)]
-    conta: bool,
+    /// la scelta dell'utente; `None` = non ha detto niente, e si conta. Il «no» scritto dalla 0.28.0 puo' essere di chi
+    /// non ha mai toccato la spunta: non si distingue da chi l'ha tolta, e un no si rispetta
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    conta: Option<bool>,
+    /// si e' visto almeno un gioco di cui il negozio non dice le ore
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    da_contare: bool,
     /// col negozio e il numero del gioco ([`di`])
     #[serde(default)]
     giochi: BTreeMap<String, Voce>,
@@ -134,13 +138,19 @@ pub fn scrivi(g: &Gioco, minuti: u64) -> Esito<()> {
     })
 }
 
-/// L'utente ha chiesto di contare. Un file che non si legge non vuol dire di no.
-pub fn si_conta() -> Esito<bool> {
+/// La scelta dell'utente; `None` = non ha detto niente, e si conta. Un file che non si legge non vuol dire di no.
+pub fn scelta() -> Esito<Option<bool>> {
     Ok(carica()?.conta)
 }
 
 pub fn conta(si: bool) -> Esito<()> {
-    modifica(|t| t.conta = si)
+    modifica(|t| t.conta = Some(si))
+}
+
+/// Per contare conviene restare accanto all'orologio: lo ha chiesto l'utente, o c'e' almeno un gioco da contare. A
+/// chi non ha giochi la finestra si chiude e basta.
+fn conviene_restare() -> bool {
+    carica().is_ok_and(|t| t.conta.unwrap_or(t.da_contare))
 }
 
 /// Un gioco da riconoscere fra i programmi aperti. I percorsi sono quelli di [`chiave`].
@@ -216,11 +226,23 @@ fn aperti(cercati: &[Cercato], programmi: &BTreeSet<PathBuf>) -> BTreeSet<String
     out
 }
 
+/// Su Steam ci sono anche programmi che restano aperti tutto il giorno: sfondi animati, suoni, finestre senza bordo.
+const SOTTOFONDO: [&str; 3] = ["431960", "629520", "388080"];
+
+/// Il gioco aperto, uno qualunque.
+pub(super) fn si_gioca(giochi: &[Gioco]) -> Option<String> {
+    let veri: Vec<Gioco> = giochi.iter().filter(|g| g.negozio != Negozio::Steam || !SOTTOFONDO.contains(&g.id.as_str())).cloned().collect();
+    let mut tutti = cercati(&veri);
+    tutti.iter_mut().for_each(|c| c.conta = true);
+    let quale = aperti(&tutti, &programmi()).into_iter().next()?;
+    Some(veri.iter().find(|g| di(g) == quale).map(|g| g.nome.clone()).unwrap_or(quale))
+}
+
 /// Aggiunge il tempo passato. Mai piu' di quello che c'e' dall'ultima volta: con due copie del programma
 /// aperte lo stesso minuto si conta una volta sola.
 fn segna(quali: &BTreeMap<String, u64>, ora: i64) -> Esito<()> {
     modifica(|t| {
-        for (k, secondi) in quali.iter().filter(|_| t.conta) {
+        for (k, secondi) in quali.iter().filter(|_| t.conta != Some(false)) {
             let v = t.giochi.entry(k.clone()).or_default();
             let dall_ultima = v.ultima.and_then(|u| u64::try_from(ora - u).ok());
             v.secondi = v.secondi.saturating_add(dall_ultima.map_or(*secondi, |d| d.min(*secondi)));
@@ -232,11 +254,13 @@ fn segna(quali: &BTreeMap<String, u64>, ora: i64) -> Esito<()> {
 /// I programmi aperti (finti nei collaudi).
 pub type ApertiFinti = Arc<dyn Fn() -> Vec<PathBuf> + Send + Sync>;
 
+/// Uno per ogni programma aperto: lo stesso percorso puo' esserci piu' volte.
+pub(super) fn percorsi_aperti() -> Vec<PathBuf> {
+    crate::innesto!("giochi.aperti", ApertiFinti).map_or_else(processo::aperti, |finti| finti())
+}
+
 fn programmi() -> BTreeSet<PathBuf> {
-    let tutti: BTreeSet<PathBuf> = match crate::innesto!("giochi.aperti", ApertiFinti) {
-        Some(finti) => finti().into_iter().collect(),
-        None => processo::aperti().into_iter().collect(),
-    };
+    let tutti: BTreeSet<PathBuf> = percorsi_aperti().into_iter().collect();
     tutti.iter().map(|p| chiave(p).into()).collect()
 }
 
@@ -246,6 +270,8 @@ struct Notizie {
     scritture: AtomicU64,
     /// i giochi sono cambiati: si rilegge l'elenco al prossimo giro
     rileggi: AtomicBool,
+    /// [`conviene_restare`]
+    resta: AtomicBool,
     /// perche' adesso non riesce a contare
     problema: Mutex<Option<String>>,
 }
@@ -262,6 +288,7 @@ impl Contatore {
         let ogni = crate::innesto!("giochi.ogni", Duration).unwrap_or(OGNI);
         let (basta, ascolta) = channel();
         let notizie = Arc::<Notizie>::default();
+        notizie.resta.store(conviene_restare(), Ordering::SeqCst);
         let n = notizie.clone();
         let filo = std::thread::Builder::new().name("ore di gioco".into()).spawn(move || gira(&ascolta, ogni, &n))?;
         Ok(Contatore { basta: Some(basta), filo: Some(filo), notizie })
@@ -275,6 +302,11 @@ impl Contatore {
     /// Un gioco aggiunto, tolto o installato adesso si conta subito.
     pub fn rileggi(&self) {
         self.notizie.rileggi.store(true, Ordering::SeqCst);
+    }
+
+    /// Chiusa la finestra, il programma resta aperto per contare.
+    pub fn resta(&self) -> bool {
+        self.notizie.resta.load(Ordering::SeqCst)
     }
 
     pub fn problema(&self) -> Option<String> {
@@ -297,7 +329,8 @@ impl Drop for Contatore {
 /// La ricerca dei giochi, in un filo suo: un disco di rete che non risponde non deve fermare il conto.
 struct Ricerca {
     da: Instant,
-    arriva: Receiver<Vec<Cercato>>,
+    /// i giochi, e se i negozi si sono letti tutti
+    arriva: Receiver<(Vec<Cercato>, bool)>,
     filo: std::thread::JoinHandle<()>,
 }
 
@@ -305,7 +338,9 @@ impl Ricerca {
     fn parti() -> Option<Self> {
         let (manda, arriva) = channel();
         let cerca = move || {
-            let _ = manda.send(cercati(&super::trova().giochi)); // nessuno ascolta piu': il conto e' finito
+            let v = super::trova();
+            let interi = v.scollegate.is_empty() && v.non_letti.is_empty() && !v.giochi.iter().any(|g| g.stato == Stato::Manca);
+            let _ = manda.send((cercati(&v.giochi), interi)); // nessuno ascolta piu': il conto e' finito
         };
         let filo = std::thread::Builder::new().name("ore di gioco: ricerca".into()).spawn(cerca).ok()?;
         Some(Ricerca { da: Instant::now(), arriva, filo })
@@ -326,7 +361,14 @@ fn gira(basta: &Receiver<()>, ogni: Duration, notizie: &Notizie) {
         let secondi = if passato > ogni * 2 { ogni } else { passato }.as_secs();
         if let Some(r) = ricerca.take() {
             match r.arriva.try_recv() {
-                Ok(nuovo) => (elenco, letto) = (nuovo, Instant::now()),
+                Ok((nuovo, interi)) => {
+                    (elenco, letto) = (nuovo, Instant::now());
+                    // si scrive: all'accensione del computer si decide prima di aver cercato i giochi
+                    let ci_sono = elenco.iter().any(|c| c.conta);
+                    if (ci_sono || interi) && modifica(|t| t.da_contare = ci_sono).is_ok() {
+                        notizie.resta.store(conviene_restare(), Ordering::SeqCst);
+                    }
+                }
                 Err(TryRecvError::Empty) => ricerca = Some(r),
                 Err(TryRecvError::Disconnected) => letto = Instant::now(),
             }
@@ -384,11 +426,15 @@ mod prove {
         riporta(&mut g).unwrap();
         assert_eq!((g[0].giocati(), g[0].tempo_mio(), g[1].giocati(), g[1].tempo_mio()), (Some(600), true, Some(30), false));
         let quali = BTreeMap::from([(di(&g[0]), 60)]);
+        segna(&quali, 100).unwrap();
+        riporta(&mut g).unwrap();
+        assert_eq!((g[0].giocati(), scelta().unwrap()), (Some(601), None), "si conta anche senza averlo chiesto");
+        scrivi(&g[0], 600).unwrap();
+        conta(false).unwrap();
         segna(&quali, 1_000).unwrap();
         riporta(&mut g).unwrap();
-        assert_eq!(g[0].giocati(), Some(600), "nessuno ha chiesto di contare");
+        assert_eq!(g[0].giocati(), Some(600), "chi lo ha spento non e' contato");
         conta(true).unwrap();
-        assert!(si_conta().unwrap());
         segna(&quali, 1_000).unwrap();
         // un'altra copia del programma, dieci secondi dopo; poi l'orologio torna indietro
         segna(&quali, 1_010).unwrap();
@@ -403,7 +449,7 @@ mod prove {
         scrivi(&g[0], 0).unwrap();
         riporta(&mut g).unwrap();
         assert_eq!((g[0].giocati(), g[0].ultima), (None, Some(500)), "l'ultima volta resta");
-        assert!(si_conta().unwrap(), "togliere le ore di un gioco non spegne il conto");
+        assert_eq!(scelta().unwrap(), Some(true), "togliere le ore di un gioco non spegne il conto");
     }
 
     #[test]
@@ -461,7 +507,7 @@ mod prove {
         std::fs::create_dir_all(ambiente::cartella_dati()).unwrap();
         std::fs::write(file(), "{ rotto").unwrap();
         let g = gioco(&p, "A", Negozio::Epic, None);
-        assert!(scrivi(&g, 5).is_err() && conta(true).is_err() && si_conta().is_err());
+        assert!(scrivi(&g, 5).is_err() && conta(true).is_err() && scelta().is_err() && !conviene_restare());
         assert_eq!(std::fs::read_to_string(file()).unwrap(), "{ rotto");
         let mut out = Trovati { giochi: vec![g], ..Default::default() };
         trova(&mut out);

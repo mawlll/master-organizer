@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.runtime.DisposableEffect
 import com.journeyapps.barcodescanner.ScanContract
@@ -134,6 +135,10 @@ private sealed interface Schermo {
         var rileggi = false
     }
     data class Browser(val pc: SuPc, val id: Int) : Schermo
+    data class Giochi(val pc: SuPc, val id: Int) : Schermo {
+        /** qualcosa e' cambiato da qui: tornando, l'elenco si rilegge */
+        var rileggi = false
+    }
     data class Sincronizza(val pc: SuPc) : Schermo
     data class Confronto(val pc: SuPc, val id: Int) : Schermo
     data class Backup(val pc: SuPc) : Schermo
@@ -150,9 +155,9 @@ private sealed interface Schermo {
 /** Dove si va quando un lavoro finisce. */
 private enum class Dopo {
     Disco, Doppi, Salute, Rovinati, Vuote, Temporanei, Bloccati, Programmi, Messaggio,
-    Browser, Confronto,
+    Browser, Confronto, Giochi,
     /** lavori che finiscono con una riga sola: restano sulla pagina d'attesa col loro titolo */
-    PuliziaBrowser, Sincronizzazione, Backup, Spotify, Servizio,
+    PuliziaBrowser, Sincronizzazione, Backup, Spotify, Servizio, Gioco,
 }
 
 private sealed interface Scopo {
@@ -222,6 +227,7 @@ private fun App() {
         is Schermo.Automazioni -> Automazioni(pila, s.pc)
         is Schermo.Programmi -> Programmi(pila, s)
         is Schermo.Browser -> Browser(pila, s)
+        is Schermo.Giochi -> Giochi(pila, s)
         is Schermo.Sincronizza -> Sincronizza(pila, s.pc)
         is Schermo.Confronto -> Confronto(pila, s)
         is Schermo.Backup -> Backup(pila, s.pc)
@@ -273,7 +279,8 @@ private fun Conferma(testo: String, si: String, fatto: (Boolean) -> Unit) {
         onDismissRequest = { fatto(false) },
         confirmButton = { TextButton(onClick = { fatto(true) }) { Text(si) } },
         dismissButton = { TextButton(onClick = { fatto(false) }) { Text(stringResource(R.string.annulla)) } },
-        text = { Text(testo) },
+        // gli avvisi lunghi scorrono: tagliati, l'ultima riga (l'anti-cheat) non si leggerebbe
+        text = { Text(testo, Modifier.verticalScroll(rememberScrollState())) },
     )
 }
 
@@ -617,8 +624,9 @@ private fun Attesa(pila: Pila, s: Schermo.Attesa) {
                         Dopo.Bloccati -> pc?.let { Schermo.Bloccati(it, s.id) }
                         Dopo.Programmi -> pc?.let { Schermo.Programmi(it, s.id) }
                         Dopo.Browser -> pc?.let { Schermo.Browser(it, s.id) }
+                        Dopo.Giochi -> pc?.let { Schermo.Giochi(it, s.id) }
                         Dopo.Confronto -> pc?.let { Schermo.Confronto(it, s.id) }
-                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup, Dopo.Spotify, Dopo.Servizio -> null
+                        Dopo.Messaggio, Dopo.PuliziaBrowser, Dopo.Sincronizzazione, Dopo.Backup, Dopo.Spotify, Dopo.Servizio, Dopo.Gioco -> null
                     }
                     if (dopo != null) pila.sostituisci(dopo)
                     return@LaunchedEffect
@@ -949,6 +957,7 @@ private fun titoloDi(d: Dopo): Int = when (d) {
     Dopo.Programmi -> R.string.programmi
     Dopo.Messaggio -> R.string.automazioni
     Dopo.Browser, Dopo.PuliziaBrowser -> R.string.browser
+    Dopo.Giochi, Dopo.Gioco -> R.string.giochi
     Dopo.Confronto -> R.string.confronto
     Dopo.Sincronizzazione -> R.string.sincronizza
     Dopo.Backup -> R.string.backup
@@ -973,6 +982,7 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
     Pagina(pc.titolo, pila) { p ->
         LazyColumn(contentPadding = p) {
             item {
+                LavoroSuiGiochi(pila, pc)
                 Riga(stringResource(R.string.cartelle_file), stringResource(R.string.cartelle_file_sotto), { pila.vai(Schermo.Cartelle(pc)) })
                 HorizontalDivider()
                 Riga(stringResource(R.string.salute), stringResource(R.string.salute_sotto), {
@@ -985,6 +995,12 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
                 HorizontalDivider()
                 Riga(stringResource(R.string.programmi), stringResource(R.string.programmi_sotto), {
                     scope.lavoro(pila, pc, Dopo.Programmi, { errore = it }) { pc.cmd("avvia_installati") }
+                })
+                HorizontalDivider()
+                Riga(stringResource(R.string.giochi), stringResource(R.string.giochi_sotto), {
+                    FiltroGiochi.cerca = ""
+                    FiltroGiochi.soloCompressi = false
+                    scope.lavoro(pila, pc, Dopo.Giochi, { errore = it }) { pc.cmd("avvia_giochi", "analizza" to false) }
                 })
                 HorizontalDivider()
                 Riga(stringResource(R.string.automazioni), stringResource(R.string.automazioni_sotto), { pila.vai(Schermo.Automazioni(pc)) })
@@ -1929,6 +1945,224 @@ private fun Browser(pila: Pila, s: Schermo.Browser) {
                     val id = s.pc.cmd("pulisci_cache_browser", "id" to s.id, "profili" to ids).getInt("id")
                     scope.launch { pila.sostituisci(Schermo.Attesa(s.pc, id, Dopo.PuliziaBrowser)) }
                 }
+            }
+        }
+    }
+    Messaggio(errore) { errore = null }
+}
+
+// --- giochi del PC -------------------------------------------------------------------------------
+
+/** Ricerca e filtro dei giochi: restano rileggendo l'elenco. */
+private object FiltroGiochi {
+    var cerca by mutableStateOf("")
+    var soloCompressi by mutableStateOf(false)
+}
+
+/** Una compressione partita dal telefono dura decine di minuti: da qui si torna a guardarla e a fermarla. */
+@Composable
+private fun LavoroSuiGiochi(pila: Pila, pc: SuPc, apri: () -> Unit = {}) {
+    var lavoro by remember { mutableStateOf<JSONObject?>(null) }
+    val vita = LocalLifecycleOwner.current
+    LaunchedEffect(pc.id, vita) {
+        // solo con l'app davanti, e sempre piu' di rado se il PC non risponde
+        vita.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var pausa = 5000L
+            while (isActive) {
+                val r = withContext(Dispatchers.IO) { runCatching { pc.cmd("lavori").getJSONArray("lavori").oggetti() } }
+                r.onSuccess { v -> lavoro = v.firstOrNull { it.optString("genere") == "compressione" && it.optString("fase") == "in_corso" } }
+                pausa = if (r.isSuccess) 5000L else minOf(pausa * 2, 60_000L)
+                delay(pausa)
+            }
+        }
+    }
+    lavoro?.let { v ->
+        Riga(stringResource(R.string.gioco_in_corso), v.optString("cartella"), {
+            apri()
+            pila.vai(Schermo.Attesa(pc, v.getInt("id"), Dopo.Gioco))
+        })
+        HorizontalDivider()
+    }
+}
+
+/** Cosa si sta per chiedere al PC di un gioco. */
+private enum class SulGioco { Comprimi, Togli, Tieni, Disinstalla }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Giochi(pila: Pila, s: Schermo.Giochi) {
+    val scope = rememberCoroutineScope()
+    var errore by remember { mutableStateOf<String?>(null) }
+    val voci = remember { mutableStateListOf<JSONObject>() }
+    var totale by remember { mutableIntStateOf(-1) }
+    /** l'elenco non e' arrivato (tutto): non si dice che di giochi non ce ne sono */
+    var fallito by remember { mutableStateOf(false) }
+    var chiedi by remember { mutableStateOf<Pair<JSONObject, SulGioco>?>(null) }
+    val tenuti = remember { mutableStateListOf<String>() }
+    /** quelli per cui il PC non ha ancora risposto */
+    val inAttesa = remember { mutableStateListOf<String>() }
+    fun leggi(analizza: Boolean, sostituisci: Boolean) {
+        scope.nucleo({ errore = it; if (totale < 0) fallito = true }) {
+            val id = s.pc.cmd("avvia_giochi", "analizza" to analizza).getInt("id")
+            scope.launch {
+                val attesa = Schermo.Attesa(s.pc, id, Dopo.Giochi)
+                if (sostituisci) pila.sostituisci(attesa) else pila.vai(attesa)
+            }
+        }
+    }
+    LaunchedEffect(s.id) {
+        if (s.rileggi) {
+            s.rileggi = false
+            leggi(analizza = false, sostituisci = true)
+            return@LaunchedEffect
+        }
+        scope.nucleo({ errore = it; fallito = true }) {
+            var da = 0
+            while (true) {
+                val r = s.pc.cmd("giochi", "id" to s.id, "da" to da)
+                val nuove = r.getJSONArray("voci").oggetti()
+                val tot = r.getInt("totale")
+                scope.launch {
+                    voci.addAll(nuove)
+                    tenuti.addAll(nuove.filter { it.optBoolean("tenuto") }.map { it.getString("id") })
+                    totale = tot
+                }
+                da += nuove.size
+                if (nuove.isEmpty() || da >= tot) break
+            }
+        }
+    }
+    fun lavoro(azione: String, vararg campi: Pair<String, Any>) {
+        scope.nucleo({ errore = it }) {
+            val id = s.pc.cmd(azione, "id" to s.id, *campi).getInt("id")
+            scope.launch {
+                s.rileggi = true
+                pila.vai(Schermo.Attesa(s.pc, id, Dopo.Gioco))
+            }
+        }
+    }
+    fun tieni(gioco: String, si: Boolean) {
+        inAttesa.add(gioco)
+        scope.nucleo({ errore = it; inAttesa.remove(gioco) }) {
+            s.pc.cmd("tieni_gioco", "id" to s.id, "gioco" to gioco, "tieni" to si)
+            scope.launch {
+                inAttesa.remove(gioco)
+                tenuti.removeAll { it == gioco }
+                if (si) tenuti.add(gioco)
+            }
+        }
+    }
+    val cerca = FiltroGiochi.cerca
+    val mostrati = voci
+        .filter { !FiltroGiochi.soloCompressi || it.optLong("liberati") > 0 }
+        .filter { cerca.isBlank() || it.optString("nome").contains(cerca, ignoreCase = true) || it.optString("negozio").contains(cerca, ignoreCase = true) }
+    Pagina(stringResource(R.string.giochi), pila, azioni = {
+        TextButton(onClick = { leggi(analizza = false, sostituisci = true) }) { Text(stringResource(R.string.rileggi)) }
+    }) { p ->
+        LazyColumn(contentPadding = p) {
+            item { LavoroSuiGiochi(pila, s.pc) { s.rileggi = true } }
+            item {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = cerca,
+                        onValueChange = { FiltroGiochi.cerca = it },
+                        label = { Text(stringResource(R.string.cerca)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (voci.any { it.optBoolean("comprimibile") }) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Switch(checked = FiltroGiochi.soloCompressi, onCheckedChange = { FiltroGiochi.soloCompressi = it })
+                            Text(stringResource(R.string.solo_compressi), Modifier.padding(start = 8.dp))
+                        }
+                        Button(onClick = { leggi(analizza = true, sostituisci = true) }) { Text(stringResource(R.string.analizza_compressione)) }
+                    }
+                    if (fallito) {
+                        Text(stringResource(R.string.giochi_non_letti))
+                        Button(onClick = { leggi(analizza = false, sostituisci = true) }) { Text(stringResource(R.string.rileggi)) }
+                    } else if (totale >= 0) {
+                        Text(
+                            stringResource(R.string.giochi_conto, totale, peso(voci.sumOf { it.optLong("liberati") })),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            if (totale < 0 && !fallito) item { BarraNeon(null, Modifier.fillMaxWidth().padding(16.dp)) }
+            if (totale >= 0 && !fallito && mostrati.isEmpty()) item { Text(stringResource(R.string.nessun_gioco), Modifier.padding(16.dp)) }
+            items(mostrati) { v ->
+                val id = v.getString("id")
+                val liberati = v.optLong("liberati")
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        v.optString("nome"),
+                        fontWeight = FontWeight.Medium,
+                        color = if (liberati > 0) Verde else Color.Unspecified,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val byte = v.optLong("byte")
+                        val quanto = if (byte > 0) " · " + peso(byte) else ""
+                        Text(v.optString("negozio") + quanto, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (liberati > 0) Pastiglia(stringResource(R.string.compresso_a, peso(maxOf(0L, byte - liberati))), Verde)
+                        if (v.optBoolean("conviene")) Pastiglia(stringResource(R.string.si_libera, peso(v.optLong("risparmio"))), Arancio)
+                        else if (liberati <= 0 && !v.isNull("risparmio")) Pastiglia(stringResource(R.string.non_conviene), Color(0xFF8A9199))
+                    }
+                    if (!v.isNull("no")) Text(v.optString("no"), style = MaterialTheme.typography.bodySmall)
+                    if (v.optBoolean("comprimibile")) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            // se si sa che non si puo' comprimere si puo' solo smettere
+                            val attivo = id !in inAttesa && (id in tenuti || v.isNull("no"))
+                            Switch(checked = id in tenuti, enabled = attivo, onCheckedChange = { if (it) chiedi = v to SulGioco.Tieni else tieni(id, false) })
+                            Text(stringResource(R.string.tieni_compresso), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    FlowRow {
+                        if (v.optBoolean("comprimibile")) {
+                            // anche col motivo del no: puo' essere passato (il gioco era aperto), e se no il PC lo ridice
+                            TextButton(onClick = { chiedi = v to SulGioco.Comprimi }) { Text(stringResource(R.string.comprimi)) }
+                            if (liberati > 0) TextButton(onClick = { chiedi = v to SulGioco.Togli }) { Text(stringResource(R.string.togli_compressione)) }
+                        }
+                        if (v.optBoolean("disinstallabile")) {
+                            TextButton(onClick = { chiedi = v to SulGioco.Disinstalla }) { Text(stringResource(R.string.disinstalla), color = Rosso) }
+                        }
+                    }
+                }
+                HorizontalDivider()
+            }
+        }
+    }
+    chiedi?.let { (v, cosa) ->
+        val nome = v.optString("nome")
+        val id = v.getString("id")
+        val cheat = (0 until (v.optJSONArray("anticheat")?.length() ?: 0)).joinToString(", ") { v.getJSONArray("anticheat").getString(it) }
+        val avvisi = buildList {
+            if (v.optBoolean("non_si_sa")) add(stringResource(R.string.gioco_non_si_sa, v.optString("negozio")))
+            add(if (cheat.isEmpty()) stringResource(R.string.gioco_forse_anticheat) else stringResource(R.string.gioco_anticheat, cheat))
+        }.joinToString("\n\n")
+        val (testo, si) = when (cosa) {
+            SulGioco.Comprimi -> stringResource(R.string.comprimi_domanda, nome) + "\n\n" + avvisi to stringResource(R.string.comprimi)
+            SulGioco.Tieni -> stringResource(R.string.tieni_domanda, nome) + "\n\n" + avvisi to stringResource(R.string.tieni_si)
+            SulGioco.Togli -> stringResource(R.string.togli_compressione_domanda, nome) to stringResource(R.string.togli_compressione)
+            SulGioco.Disinstalla ->
+                stringResource(
+                    when {
+                        v.optBoolean("subito") -> R.string.gioco_via_subito
+                        v.optBoolean("da_windows") -> R.string.gioco_via_windows
+                        else -> R.string.gioco_via
+                    },
+                    nome,
+                ) to stringResource(R.string.disinstalla)
+        }
+        Conferma(testo, si) { fallo ->
+            chiedi = null
+            if (fallo) when (cosa) {
+                SulGioco.Comprimi -> lavoro("comprimi_gioco", "gioco" to id, "togli" to false)
+                SulGioco.Togli -> lavoro("comprimi_gioco", "gioco" to id, "togli" to true)
+                SulGioco.Tieni -> tieni(id, true)
+                SulGioco.Disinstalla -> lavoro("disinstalla_gioco", "gioco" to id)
             }
         }
     }

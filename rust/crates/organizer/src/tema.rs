@@ -212,6 +212,16 @@ impl Palette {
         }
     }
 
+    /// Verde in tutti i temi: `ok` in qualcuno e' blu, arancione o viola.
+    pub fn verde(&self) -> Color32 {
+        let f = self.fondo;
+        if u16::from(f.r()) + u16::from(f.g()) + u16::from(f.b()) < 384 {
+            Color32::from_rgb(0x5a, 0xe0, 0x7a)
+        } else {
+            Color32::from_rgb(0x0b, 0x6e, 0x2d)
+        }
+    }
+
     /// I colori per nome, nell'ordine di tema.py (collaudi e sezioni che li scelgono per nome).
     pub fn voci(&self) -> [(&'static str, Color32); 20] {
         [

@@ -703,6 +703,54 @@ fn un_file_con_un_altra_impronta_non_si_mette() {
 }
 
 /// Quali giochi di questo computer sanno usare qualcosa, e perche' OptiScaler non si puo' mettere. Legge e basta.
+/// DirectX vecchie, OpenGL e Unity di prima del 2019: OptiScaler non ci puo' fare niente.
+#[test]
+fn dove_la_grafica_e_troppo_vecchia_non_si_mette() {
+    let p = Prova::nuova();
+    pronto(&p);
+    let con = |scritto: &[u8]| [finto::a_64_bit(), scritto.to_vec()].concat();
+    let largo = |x: &str| x.encode_utf16().flat_map(u16::to_le_bytes).collect::<Vec<u8>>();
+    let mai = |g: &str| {
+        let sa = guarda_adesso(&gioco(&p, g));
+        (sa.vecchio, perche_no(&[], &sa).is_some())
+    };
+    for (nome, scritto, atteso) in [
+        ("Nove", b"\0D3D9.dll\0".to_vec(), Some("DirectX 9")),
+        ("Aperto", largo("opengl32.dll"), Some("OpenGL")),
+        ("Due", b"\0d3d9.dll\0d3d11.dll\0".to_vec(), None),
+        ("Vulcano", [b"\0opengl32.dll\0".to_vec(), largo("vulkan-1.dll")].concat(), None),
+        ("Muto", b"niente".to_vec(), None),
+    ] {
+        p.file_byte(&format!("Giochi/{nome}/{nome}.exe"), &con(&scritto));
+        assert_eq!(mai(nome), (atteso.map(Vecchio::Grafica), atteso.is_some()), "{nome}");
+    }
+    p.file_byte("Giochi/Tazza/Tazza.exe", &con(b"bin/jvm.dll"));
+    assert_eq!(mai("Tazza"), (None, false));
+    p.file("Giochi/Tazza/tazza.jar", "x");
+    assert_eq!(mai("Tazza"), (Some(Vecchio::Grafica("OpenGL")), true));
+    // una libreria che le nomina tutte non conta, il motore del gioco si'
+    p.file_byte("Giochi/Nove/SDL2.dll", &con(b"d3d11.dll"));
+    assert!(mai("Nove").1);
+    p.file_byte("Giochi/Nove/motore.dll", &con(b"d3d11.dll"));
+    assert_eq!(mai("Nove"), (None, false));
+    // con DLSS accanto non e' vecchio
+    p.file("Giochi/Aperto/nvngx_dlss.dll", "di NVIDIA");
+    assert_eq!(mai("Aperto"), (None, false));
+    // Unity: senza la libreria a parte e' di prima del 2017
+    for (nome, anno) in [("Cinque", None), ("Diciotto", Some(2018)), ("Ventuno", Some(2021))] {
+        p.file_byte(&format!("Giochi/{nome}/{nome}.exe"), &con(b"d3d9.dll d3d11.dll"));
+        p.file(&format!("Giochi/{nome}/{nome}_Data/globalgamemanagers"), "x");
+        if let Some(anno) = anno {
+            p.file_byte(&format!("Giochi/{nome}/UnityPlayer.dll"), &finto::programma(0x8664, anno));
+        }
+        let vecchio = anno != Some(2021);
+        assert_eq!(mai(nome), (vecchio.then_some(Vecchio::Unity), vecchio), "{nome}");
+    }
+    // gia' messo da qui: si dice di toglierlo
+    let sa = Sa { messo: Messo::DaQui, ..guarda_adesso(&gioco(&p, "Cinque")) };
+    assert!(perche_no(&[], &sa).unwrap().ends_with(&t("Qui non serve: toglilo.")));
+}
+
 #[test]
 #[ignore = "legge i giochi veri di questo computer"]
 #[allow(clippy::print_stdout)]

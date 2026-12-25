@@ -129,7 +129,7 @@ pub fn apri_schema(uri: &str) -> io::Result<()> {
             std::thread::spawn(move || figlio.wait());
             return Ok(());
         }
-        esplora(Path::new(uri), None)
+        esplora(Path::new(uri), "", None)
     }
     #[cfg(not(windows))]
     apri(Path::new(uri))
@@ -137,25 +137,53 @@ pub fn apri_schema(uri: &str) -> io::Result<()> {
 
 /// Quello che fa Esplora risorse con un doppio clic.
 #[cfg(windows)]
-fn esplora(cosa: &Path, cartella: Option<&Path>) -> io::Result<()> {
+fn esplora(cosa: &Path, argomenti: &str, cartella: Option<&Path>) -> io::Result<()> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::UI::Shell::ShellExecuteW;
     use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
     let largo = |s: &std::ffi::OsStr| -> Vec<u16> { s.encode_wide().chain(std::iter::once(0)).collect() };
     let (verbo, dove, cartella) = (largo("open".as_ref()), largo(cosa.as_os_str()), cartella.map(|c| largo(c.as_os_str())));
-    let niente = std::ptr::null();
+    let argomenti = (!argomenti.is_empty()).then(|| largo(argomenti.as_ref()));
+    let o_niente = |x: &Option<Vec<u16>>| x.as_ref().map_or(std::ptr::null(), |x| x.as_ptr());
     // SAFETY: testi chiusi da zero che vivono fino alla fine; il resto e' facoltativo
     let esito = unsafe {
-        ShellExecuteW(std::ptr::null_mut(), verbo.as_ptr(), dove.as_ptr(), niente, cartella.as_ref().map_or(niente, |c| c.as_ptr()), SW_SHOWNORMAL)
+        ShellExecuteW(std::ptr::null_mut(), verbo.as_ptr(), dove.as_ptr(), o_niente(&argomenti), o_niente(&cartella), SW_SHOWNORMAL)
     };
     if esito as isize > 32 { Ok(()) } else { Err(io::Error::last_os_error()) }
 }
 
-/// Chiede al desktop, che gira coi permessi normali, di aprire `PROGRAMMA` in `CARTELLA`.
+/// Chiede al desktop, che gira coi permessi normali, di aprire `PROGRAMMA` in `CARTELLA` con `ARGOMENTI`.
 #[cfg(windows)]
 const DAL_DESKTOP: &str = "$ErrorActionPreference='Stop';$h=0;\
 $w=(New-Object -ComObject Shell.Application).Windows().FindWindowSW(0,0,8,[ref]$h,1);\
-$w.Document.Application.ShellExecute($env:PROGRAMMA,'',$env:CARTELLA,'open',1)";
+$w.Document.Application.ShellExecute($env:PROGRAMMA,[string]$env:ARGOMENTI,$env:CARTELLA,'open',1)";
+
+#[cfg(windows)]
+fn coi_permessi_normali(programma: &Path, argomenti: &str, cartella: &Path) -> io::Result<()> {
+    if !crate::admin::e_admin() {
+        return esplora(programma, argomenti, Some(cartella));
+    }
+    let comando = [&*powershell().to_string_lossy(), "-NoProfile", "-NonInteractive", "-Command", DAL_DESKTOP].map(String::from);
+    let di = |nome: &str, p: &Path| (nome.to_string(), Some(p.to_string_lossy().into_owned()));
+    let ambiente = vec![di("PROGRAMMA", programma), di("CARTELLA", cartella), di("ARGOMENTI", Path::new(argomenti))];
+    let esito = esegui_con(&comando, &Opzioni { attesa: Some(Duration::from_secs(20)), ambiente, ..Default::default() })?;
+    if esito.riuscito() { Ok(()) } else { Err(io::Error::other(esito.err.trim().to_string())) }
+}
+
+/// Fa partire il programma di un negozio con `argomenti`, gia' scritti come li vuole la riga di comando: quali sono
+/// ammessi lo decide chi chiama. `cartella`: quella da cui parte, se non e' la sua. Solo Windows.
+#[cfg(feature = "giochi")]
+pub(crate) fn apri_negozio(programma: &Path, argomenti: &str, cartella: Option<&Path>) -> io::Result<()> {
+    if let Some(finto) = crate::innesto!("processo.apri", ApriFinto) {
+        return finto(Path::new(format!("{} {argomenti}", programma.display()).trim_end()));
+    }
+    #[cfg(windows)]
+    return coi_permessi_normali(programma, argomenti, cartella.or(programma.parent()).unwrap_or(Path::new(".")));
+    #[cfg(not(windows))]
+    let _ = cartella;
+    #[cfg(not(windows))]
+    Err(io::ErrorKind::Unsupported.into())
+}
 
 /// Fa partire un programma scelto dall'utente, dalla sua cartella: tanti giochi cercano i loro file li'. Non
 /// aspetta. Su Windows parte coi permessi normali anche quando qui ci sono quelli di amministratore.
@@ -166,14 +194,7 @@ pub fn apri_programma(programma: &Path) -> io::Result<()> {
     let cartella = programma.parent().unwrap_or(Path::new("."));
     #[cfg(windows)]
     {
-        if !crate::admin::e_admin() {
-            return esplora(programma, Some(cartella));
-        }
-        let comando = [&*powershell().to_string_lossy(), "-NoProfile", "-NonInteractive", "-Command", DAL_DESKTOP].map(String::from);
-        let di = |nome: &str, p: &Path| (nome.to_string(), Some(p.to_string_lossy().into_owned()));
-        let ambiente = vec![di("PROGRAMMA", programma), di("CARTELLA", cartella)];
-        let esito = esegui_con(&comando, &Opzioni { attesa: Some(Duration::from_secs(20)), ambiente, ..Default::default() })?;
-        if esito.riuscito() { Ok(()) } else { Err(io::Error::other(esito.err.trim().to_string())) }
+        coi_permessi_normali(programma, "", cartella)
     }
     #[cfg(not(windows))]
     {

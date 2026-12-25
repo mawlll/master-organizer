@@ -100,8 +100,10 @@ pub struct Riga<T> {
     pub urgenza: Option<Urgenza>,
     /// l'aggiornamento di questa riga, al posto del testo della colonna [`Tabella::colonna_passo`]
     pub passo: Option<Passo>,
-    /// spunta verde davanti al nome: il programma si aggiorna da solo
+    /// spunta verde accanto al nome: il programma si aggiorna da solo
     pub verde: bool,
+    /// il nome scritto in verde, e cosa vuol dire
+    pub nome_verde: Option<&'static str>,
 }
 
 /// Le opzioni di una riga nuova (gli argomenti con nome di `aggiungi` in Python).
@@ -189,6 +191,13 @@ impl<T> Tabella<T> {
         }
     }
 
+    /// Il nome in verde sulle righe per cui `di` dice cosa vuol dire (una chiave del catalogo).
+    pub fn nomi_verdi(&mut self, di: impl Fn(&T) -> Option<&'static str>) {
+        for r in &mut self.righe {
+            r.nome_verde = di(&r.ogg);
+        }
+    }
+
     /// Cambia le colonne (sezioni con piu' modi, come Media).
     pub fn colonne(&mut self, colonne: &[&'static str], larghezze: &[f32]) {
         self.colonne = colonne.to_vec();
@@ -250,6 +259,7 @@ impl<T> Tabella<T> {
             urgenza: None,
             passo: None,
             verde: false,
+            nome_verde: None,
         });
         self.righe.len() - 1
     }
@@ -397,15 +407,27 @@ impl<T> Tabella<T> {
                                 return;
                             }
                             let testo = RichText::new(v).color(colore);
-                            if r.verde && k == 0 {
-                                spunta_verde(ui, p);
-                            }
-                            if let Some(u) = r.urgenza.filter(|_| k == 0) {
-                                let (tinta, perche) = match u {
-                                    Urgenza::Importante => (p.errore, ROSSO),
-                                    Urgenza::Vecchio => (p.avviso(), ARANCIONE),
+                            let nome = |ui: &mut Ui, testo: RichText| {
+                                let (tinta, perche) = match (r.urgenza, r.nome_verde) {
+                                    (Some(Urgenza::Importante), _) => (p.errore, ROSSO),
+                                    (Some(Urgenza::Vecchio), _) => (p.avviso(), ARANCIONE),
+                                    (None, Some(perche)) => (p.verde(), perche),
+                                    (None, None) => return ui.add(egui::Label::new(testo).truncate()),
                                 };
-                                ui.add(egui::Label::new(testo.color(tinta).strong()).truncate()).on_hover_text(t(perche));
+                                ui.add(egui::Label::new(testo.color(tinta).strong()).truncate()).on_hover_text(t(perche))
+                            };
+                            if k == 0 && r.verde {
+                                // il nome si taglia prima: la spunta gli resta a fianco, sulla stessa riga
+                                ui.horizontal(|ui| {
+                                    let posto = ui.available_width() - 14.0 - ui.spacing().item_spacing.x;
+                                    ui.scope(|ui| {
+                                        ui.set_max_width(posto.max(0.0));
+                                        nome(ui, testo);
+                                    });
+                                    spunta_verde(ui, p);
+                                });
+                            } else if k == 0 && (r.urgenza.is_some() || !NUMERICHE.contains(c)) {
+                                nome(ui, testo);
                             } else if NUMERICHE.contains(c) {
                                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                                     ui.add(egui::Label::new(testo).truncate());

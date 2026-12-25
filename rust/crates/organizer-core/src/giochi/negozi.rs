@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 
 use super::registro::{Ramo, Registro, testo};
-use super::{Gioco, Negozio, Stato, Trovati, pulito, steam::nome_solo};
+use super::{Comando, Gioco, Negozio, Stato, Trovati, pulito, steam::nome_solo};
 use crate::ambiente::{self, Sistema};
 
 /// Piu' grande di cosi' non e' uno di questi file.
@@ -81,7 +81,7 @@ pub(super) fn trova(reg: &dyn Registro, out: &mut Trovati) {
     if ambiente::windows() {
         gog(reg, out);
         ubisoft(reg, out);
-        riot(out);
+        riot(reg, out);
         xbox(reg, out);
         installati(reg, out);
     }
@@ -220,15 +220,26 @@ fn gog(reg: &dyn Registro, out: &mut Trovati) {
             continue;
         }
         let cartella = pulito(Path::new(&dove));
-        let pagina = codice(&id).map(|id| format!("goggalaxy://openGameView/{id}"));
+        // l'indirizzo di Galaxy apre solo la pagina del gioco: a farlo partire e' il suo comando, e senza Galaxy il gioco da solo
+        let galaxy = testo(reg, Ramo::Macchina, r"SOFTWARE\WOW6432Node\GOG.com\GalaxyClient\paths", "client").and_then(|g| {
+            let argomenti = format!("/launchViaAutostart /gameId={} /command=runGame /path=\"{}\"", codice(&id)?, cartella.display());
+            Comando::nuovo(&Path::new(&g).join("GalaxyClient.exe"), &argomenti)
+        });
+        let da_solo = || {
+            let programma = pulito(Path::new(&di("launchCommand").or_else(|| di("exe"))?));
+            let c = Comando::nuovo(&programma, &di("launchParam").unwrap_or_default()).filter(|_| super::dentro(&programma, &cartella))?;
+            Some(Comando { cartella: di("workingDir").map(PathBuf::from).filter(|d| d.is_dir()), ..c })
+        };
         out.giochi.push(Gioco {
             nome,
             negozio: Negozio::Gog,
-            id,
+            id: id.clone(),
             stato: stato(&cartella, Stato::NonSiSa),
+            avvia: codice(&id).map(|id| format!("goggalaxy://openGameView/{id}")),
+            lancio: galaxy.or_else(da_solo),
+            disinstallatore: Comando::nuovo(&cartella.join("unins000.exe"), ""),
             cartella,
-            avvia: pagina.clone(),
-            togli: pagina,
+            togli: Some(super::PROGRAMMI_DI_WINDOWS.into()),
             ..Gioco::default()
         });
     }
@@ -266,7 +277,7 @@ fn yaml<'a>(testo: &'a str, chiave: &str) -> &'a str {
         .map_or("", |v| v.trim().trim_matches(['"', '\'']))
 }
 
-fn riot(out: &mut Trovati) {
+fn riot(reg: &dyn Registro, out: &mut Trovati) {
     let Some(dati) = dati_comuni().map(|d| d.join("Riot Games").join("Metadata")) else { return };
     for p in dentro(&dati) {
         let id = nome_cartella(&p);
@@ -284,12 +295,20 @@ fn riot(out: &mut Trovati) {
                 continue;
             }
             let cartella = pulito(Path::new(dove));
+            let toglie = DISINSTALLA.iter().find_map(|(r, b)| testo(reg, *r, &format!(r"{b}\Riot Game {id}"), "UninstallString"));
+            let toglie = toglie.and_then(|c| Comando::da(&c)).filter(|c| crate::base::nome(&c.programma).eq_ignore_ascii_case("RiotClientServices.exe"));
+            // il programma che toglie e' lo stesso che fa partire
+            let lancio = toglie.as_ref().zip(id.rsplit_once('.')).and_then(|(c, (gioco, ramo))| {
+                Comando::nuovo(&c.programma, &format!("--launch-product={} --launch-patchline={}", codice(gioco)?, codice(ramo)?))
+            });
             out.giochi.push(Gioco {
                 nome: primo(&[yaml(&t, "shortcut_name").trim_end_matches(".lnk").trim(), id.split('.').next().unwrap_or("")]).to_string(),
                 negozio: Negozio::Riot,
                 id: id.clone(),
                 stato: stato(&cartella, Stato::NonSiSa),
                 cartella,
+                lancio,
+                disinstallatore: toglie,
                 togli: Some(super::PROGRAMMI_DI_WINDOWS.into()),
                 ..Gioco::default()
             });
@@ -353,10 +372,9 @@ fn xbox(reg: &dyn Registro, out: &mut Trovati) {
             let suo = registrati.iter().filter_map(|n| n.split_once('_')).find(|(n, _)| n.eq_ignore_ascii_case(&pacchetto));
             let editore = suo.and_then(|(_, r)| r.rsplit_once("__")).map(|(_, e)| e);
             let programma = attributo(&xml, "Executable", "Id").unwrap_or_else(|| "Game".into());
-            let avvia = match (codice(&pacchetto), editore.and_then(codice), codice(&programma)) {
-                (Some(p), Some(e), Some(a)) => Some(format!(r"shell:AppsFolder\{p}_{e}!{a}")),
-                _ => None,
-            };
+            let famiglia = codice(&pacchetto).zip(editore.and_then(codice)).map(|(p, e)| format!("{p}_{e}"));
+            let avvia = famiglia.as_ref().zip(codice(&programma)).map(|(f, a)| format!(r"shell:AppsFolder\{f}!{a}"));
+            let togli = famiglia.map_or_else(|| super::PROGRAMMI_DI_WINDOWS.into(), |f| format!("{}{f}", super::PROGRAMMA_DI_WINDOWS));
             out.giochi.push(Gioco {
                 nome: nome.unwrap_or_else(|| nome_cartella(&cartella)),
                 negozio: Negozio::Xbox,
@@ -364,7 +382,7 @@ fn xbox(reg: &dyn Registro, out: &mut Trovati) {
                 stato: stato(&cartella, Stato::NonSiSa),
                 cartella,
                 avvia,
-                togli: Some(super::PROGRAMMI_DI_WINDOWS.into()),
+                togli: Some(togli),
                 ..Gioco::default()
             });
         }
@@ -397,10 +415,22 @@ fn di_chi(comando: &str) -> Option<(Negozio, String)> {
     if c.contains("eainstaller") && c.contains("cleanup.exe") {
         return Some((Negozio::Ea, String::new()));
     }
-    if c.contains("rockstar games") && c.contains("launcher") {
+    if c.contains("rockstar games") {
         return dopo(comando, "-uninstall=").map(|u| (Negozio::Rockstar, u.to_string()));
     }
     None
+}
+
+/// L'indirizzo che fa partire un gioco di EA: il primo codice scritto accanto al suo disinstallatore.
+fn avvia_ea(cartella: &Path) -> Option<String> {
+    let xml = leggi(&cartella.join("__Installer").join("installerdata.xml"))?;
+    let (_, dopo) = xml.split_once("<contentID>")?;
+    codice(dopo.split('<').next()?.trim()).map(|id| format!("origin2://game/launch?offerIds={id}"))
+}
+
+/// Il programma di Rockstar sta accanto a quello che toglie i giochi, o e' lui.
+fn lancio_rockstar(toglie: &Comando, cartella: &Path) -> Option<Comando> {
+    Comando::nuovo(&toglie.programma.with_file_name("Launcher.exe"), &format!("-launchTitleInFolder \"{}\"", cartella.display()))
 }
 
 fn installati(reg: &dyn Registro, out: &mut Trovati) {
@@ -409,7 +439,8 @@ fn installati(reg: &dyn Registro, out: &mut Trovati) {
     for (ramo, base) in DISINSTALLA {
         for voce in reg.sotto(ramo, base) {
             let k = format!(r"{base}\{voce}");
-            let Some((negozio, id)) = testo(reg, ramo, &k, "UninstallString").and_then(|c| di_chi(&c)) else { continue };
+            let Some(comando) = testo(reg, ramo, &k, "UninstallString") else { continue };
+            let Some((negozio, id)) = di_chi(&comando) else { continue };
             let (Some(nome), Some(dove)) = (testo(reg, ramo, &k, "DisplayName"), testo(reg, ramo, &k, "InstallLocation")) else { continue };
             let cartella = pulito(Path::new(&dove));
             // una voce rimasta nel registro senza la cartella non e' un gioco; il programma del negozio nemmeno
@@ -417,6 +448,18 @@ fn installati(reg: &dyn Registro, out: &mut Trovati) {
                 continue;
             }
             let noto = elenco(&noti, "installed").find(|n| negozio == Negozio::Battlenet && di(n, "name").eq_ignore_ascii_case(&nome));
+            let pagina = noto.map(|n| di(n, "launch_uri")).filter(|u| super::indirizzo_ok(u)).map(String::from);
+            // il suo elenco si legge e questo gioco non c'e', ne' per nome ne' per cartella
+            let altrove = |n: &Value| !super::dentro(Path::new(di(n, "icon_path")), &cartella);
+            let perso = negozio == Negozio::Battlenet && noto.is_none() && elenco(&noti, "installed").next().is_some() && elenco(&noti, "installed").all(altrove);
+            let parte = match negozio {
+                Negozio::Battlenet if perso => super::battlenet::avvia_perso(&id),
+                Negozio::Battlenet => super::battlenet::avvia(&id),
+                Negozio::Ea => avvia_ea(&cartella),
+                _ => None,
+            };
+            let toglie = Comando::da(&comando);
+            let lancio = toglie.as_ref().filter(|_| negozio == Negozio::Rockstar).and_then(|c| lancio_rockstar(c, &cartella));
             out.giochi.push(Gioco {
                 nome,
                 negozio,
@@ -424,7 +467,9 @@ fn installati(reg: &dyn Registro, out: &mut Trovati) {
                 stato: Stato::NonSiSa,
                 cartella,
                 ultima: noto.and_then(|n| n.get("last_played_timestamp")).and_then(Value::as_i64).filter(|t| *t > 0).map(|t| t / 1000),
-                avvia: noto.map(|n| di(n, "launch_uri")).filter(|u| super::indirizzo_ok(u)).map(String::from),
+                avvia: parte.or(pagina),
+                lancio,
+                disinstallatore: toglie,
                 togli: Some(super::PROGRAMMI_DI_WINDOWS.into()),
                 ..Gioco::default()
             });
@@ -464,6 +509,8 @@ mod prove {
         assert_eq!(di_chi("\"C:\\Program Files\\Common Files\\EAInstaller\\X\\Cleanup.exe\" uninstall_game"), Some((Negozio::Ea, String::new())));
         let r = "\"C:\\Program Files\\Rockstar Games\\Launcher\\Launcher.exe\" -enableFullMode -uninstall=gta5";
         assert_eq!(di_chi(r), Some((Negozio::Rockstar, "gta5".into())));
+        let u = "\"C:\\Program Files\\Rockstar Games\\Launcher\\uninstall.exe\" -enableFullMode -uninstall=rdr2";
+        assert_eq!(di_chi(u), Some((Negozio::Rockstar, "rdr2".into())));
         assert_eq!(di_chi("MsiExec.exe /X{1}"), None);
         assert_eq!(di_chi("\"C:\\Program Files (x86)\\Battle.net\\Battle.net.exe\""), None, "senza codice non e' un gioco");
     }

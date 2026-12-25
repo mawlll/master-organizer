@@ -17,6 +17,9 @@ pub enum Errore {
     Valore(String),
     #[error("{0}")]
     Esecuzione(String),
+    /// Adesso no, piu' tardi forse si': chi lavora da solo riprova.
+    #[error("{0}")]
+    PerOra(String),
     /// Lavoro fermato da chi usa il programma.
     #[error("annullato")]
     Annullato,

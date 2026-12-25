@@ -10,6 +10,7 @@
 //! - [`chiavi`]: la chiave del PC e quella del telefono.
 //! - [`condivisione`]: file fra telefono e PC (elenco, scarica, carica, con ripresa).
 //! - [`dispositivi`]: i telefoni abilitati (si possono revocare uno per uno).
+//! - `giochi`: i giochi del PC, da comprimere o disinstallare.
 //! - [`invito`]: il codice monouso del QR.
 //! - [`canale`]: il canale cifrato sopra un flusso qualunque.
 //! - [`cliente`]: il lato del telefono (trovare il PC per una strada e stringere la mano).
@@ -33,6 +34,8 @@ pub mod comandi;
 pub mod condivisione;
 #[cfg(feature = "remoto")]
 pub mod dispositivi;
+#[cfg(all(feature = "remoto", feature = "giochi"))]
+pub mod giochi;
 #[cfg(feature = "remoto")]
 pub mod invito;
 #[cfg(feature = "remoto")]

@@ -251,8 +251,8 @@ impl Scheda for Scadenze {
             f.ctx().request_repaint_after(quando - ora);
             return;
         }
-        // occupata o con una domanda aperta: si riprova fra poco
-        let libera = !f.occupato() && f.dialogo().is_none();
+        // occupata, con una domanda aperta o in chiusura: si riprova fra poco
+        let libera = f.libera_da_sola();
         self.prossimo = Some(ora + if libera { OGNI } else { Duration::from_secs(60) });
         f.ctx().request_repaint_after(Duration::from_secs(60));
         if libera && scadenze::da_fare() {

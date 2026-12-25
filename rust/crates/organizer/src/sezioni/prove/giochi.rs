@@ -75,9 +75,9 @@ fn l_elenco_si_legge_da_solo_e_si_filtra() {
     banco::aspetta(&mut h);
     assert_eq!(nomi(&mut h), ["Online", "Sparito", "Vecchio"]);
     let righe = &banco::sezione::<Giochi>(&mut h).tab.righe;
-    assert!(righe[0].valori[5].contains("Easy"), "{:?}", righe[0].valori);
-    assert_eq!((righe[1].tag, &righe[1].valori[7]), (Tag::Problema, &t("la cartella non c'è")));
-    assert_eq!(righe[2].valori[5], t("non riconosciuto"));
+    assert!(righe[0].valori[5 + COLONNA].contains("Easy"), "{:?}", righe[0].valori);
+    assert_eq!((righe[1].tag, &righe[1].valori[7 + COLONNA]), (Tag::Problema, &t("la cartella non c'è")));
+    assert_eq!(righe[2].valori[5 + COLONNA], t("non riconosciuto"));
     assert_eq!(mostra(&mut h, 1), ["Online"]);
     assert_eq!(mostra(&mut h, 2), ["Vecchio"]);
     assert_eq!(mostra(&mut h, 3), ["Sparito"]);
@@ -129,9 +129,34 @@ fn si_comprime_solo_dopo_i_due_si() {
     banco::aspetta(&mut h);
     assert_eq!(messaggio(&mut h).unwrap(), tf("«{0}» è già compresso: non c'è altro da guadagnare.", &[&"Vecchio"]));
     banco::ok(&mut h);
+    // la colonna: prima, vero dopo la compressione, stimato dopo averla tolta
+    let colonne = |h: &mut banco::Finestra, nome: &str| {
+        let r = banco::sezione::<Giochi>(h).tab.righe.iter().find(|r| r.valori[0] == nome).unwrap().valori.clone();
+        (r[2].clone(), r[COMPRESSO].clone())
+    };
+    let (spazio, compresso) = colonne(&mut h, "Vecchio");
+    assert!(!compresso.is_empty() && compresso != spazio && !compresso.starts_with("circa"), "{spazio} {compresso}");
+    premi(&mut h, &t("Analizza la compressione"));
+    banco::aspetta(&mut h);
+    assert_eq!(colonne(&mut h, "Vecchio"), (spazio.clone(), compresso.clone()), "la stessa cosa, contata o guardata");
+    assert_eq!((colonne(&mut h, "Online").1, colonne(&mut h, "Sparito").1), (t("non conviene"), String::new()));
+    let verdi = |h: &mut banco::Finestra| banco::sezione::<Giochi>(h).tab.righe.iter().filter(|r| r.nome_verde.is_some()).map(|r| r.valori[0].clone()).collect::<Vec<_>>();
+    assert_eq!(verdi(&mut h), ["Vecchio"]);
+    assert_eq!((mostra(&mut h, 5), mostra(&mut h, 6).len()), (vec!["Vecchio".to_string()], 0));
+    mostra(&mut h, 0);
+    usa::<Giochi, _>(&mut h, Giochi::leggi);
+    banco::aspetta(&mut h);
+    assert_eq!(colonne(&mut h, "Vecchio"), (spazio.clone(), compresso), "riletto l'elenco si vede ancora");
+    scegli(&mut h, "Vecchio");
     premi(&mut h, &t("Togli la compressione"));
     banco::aspetta(&mut h);
     banco::ok(&mut h);
+    let (prima_, circa) = colonne(&mut h, "Vecchio");
+    assert!(verdi(&mut h).is_empty(), "tolta la compressione torna del colore di prima");
+    assert!(prima_ == spazio && circa.starts_with("circa"), "{circa}");
+    assert_eq!(mostra(&mut h, 6), ["Vecchio"]);
+    mostra(&mut h, 0);
+    scegli(&mut h, "Vecchio");
     premi(&mut h, &t("Togli la compressione"));
     banco::aspetta(&mut h);
     assert_eq!(messaggio(&mut h).unwrap(), t("In questa cartella non c'è niente di compresso."));
@@ -228,11 +253,11 @@ fn un_gioco_senza_negozio_si_aggiunge_parte_e_si_toglie() {
     assert_eq!(nomi(&mut h), ["Online", "Perla nera", "Sparito", "Vecchio"]);
     scegli(&mut h, "Perla nera");
     let riga = |h: &mut banco::Finestra| banco::sezione::<Giochi>(h).tab.righe[1].valori.clone();
-    assert_eq!((riga(&mut h)[1].clone(), riga(&mut h)[3].clone()), (t("aggiunto a mano"), String::new()));
+    assert_eq!((riga(&mut h)[1].clone(), riga(&mut h)[ULTIMA].clone()), (t("aggiunto a mano"), String::new()));
     premi(&mut h, &t("Avvia"));
     banco::aspetta(&mut h);
     assert_eq!(*aperti.lock().unwrap(), [exe.components().collect::<PathBuf>()]);
-    assert_eq!(riga(&mut h)[3], giorno(Some(chrono::Utc::now().timestamp())));
+    assert_eq!(riga(&mut h)[ULTIMA], giorno(Some(chrono::Utc::now().timestamp())));
     // lo stesso programma due volte
     p.innesta("finestra.apri_file", Some(exe.components().collect::<PathBuf>()));
     premi(&mut h, &t("Aggiungi un gioco..."));
@@ -272,7 +297,7 @@ fn quali_si_giocano_online() {
     let mut h = banco::apri("Giochi");
     banco::aspetta(&mut h);
     let righe = |h: &mut banco::Finestra| -> Vec<(String, String, Tag)> {
-        banco::sezione::<Giochi>(h).tab.righe.iter().map(|r| (r.valori[0].clone(), r.valori[6].clone(), r.tag)).collect()
+        banco::sezione::<Giochi>(h).tab.righe.iter().map(|r| (r.valori[0].clone(), r.valori[6 + COLONNA].clone(), r.tag)).collect()
     };
     let non_si_sa = t("non si sa");
     assert!(righe(&mut h).iter().all(|r| r.1 == non_si_sa));
@@ -322,10 +347,10 @@ fn una_mod_tolta_non_blocca_il_gioco() {
     std::fs::remove_file(&exe).unwrap();
     let v = giochi::trova().giochi;
     let del_negozio = v.iter().find(|g| g.nome == "Vecchio" && g.negozio == Negozio::Steam).unwrap();
-    assert!(si_puo_comprimere(&del_negozio.cartella).is_ok());
+    assert!(organizer_core::giochi::comprimi::si_puo_comprimere(&del_negozio.cartella).is_ok());
     let mut h = banco::apri("Giochi");
     banco::aspetta(&mut h);
-    let stati: Vec<String> = banco::sezione::<Giochi>(&mut h).tab.righe.iter().filter(|r| r.valori[0] == "Vecchio").map(|r| r.valori[7].clone()).collect();
+    let stati: Vec<String> = banco::sezione::<Giochi>(&mut h).tab.righe.iter().filter(|r| r.valori[0] == "Vecchio").map(|r| r.valori[7 + COLONNA].clone()).collect();
     assert!(stati.contains(&t("il programma non c'è più")) && !stati.contains(&t("la cartella non c'è")), "{stati:?}");
 }
 
@@ -367,7 +392,7 @@ fn le_ore_si_scrivono_a_mano_e_poi_si_contano() {
     let mut h = banco::apri("Giochi");
     banco::aspetta(&mut h);
     let riga = |h: &mut banco::Finestra| banco::sezione::<Giochi>(h).tab.righe.iter().find(|r| r.valori[0] == "Vecchio").unwrap().valori.clone();
-    assert_eq!(riga(&mut h)[4], "");
+    assert_eq!(riga(&mut h)[TEMPO], "");
     // i minuti oltre 59 non passano; le ore vuote valgono zero
     scegli(&mut h, "Vecchio");
     premi(&mut h, &t("Scrivi le ore..."));
@@ -383,21 +408,21 @@ fn le_ore_si_scrivono_a_mano_e_poi_si_contano() {
     banco::ok(&mut h);
     scrivi(&mut h, "12", "30");
     assert!(messaggio(&mut h).is_none() && banco::sezione::<Giochi>(&mut h).ore.is_none());
-    assert_eq!(riga(&mut h)[4], tf("{0} h {1} min", &[&12, &30]));
+    assert_eq!(riga(&mut h)[TEMPO], tf("{0} h {1} min", &[&12, &30]));
     // si conta solo dopo il si'
     usa::<Giochi, _>(&mut h, |s, f| s.conta_ore(true, f));
     premi(&mut h, &t("No"));
-    assert!(!tempo::si_conta().unwrap() && !banco::sezione::<Giochi>(&mut h).automazione_attiva());
+    assert!(tempo::scelta().unwrap().is_none() && !banco::sezione::<Giochi>(&mut h).automazione_attiva());
     usa::<Giochi, _>(&mut h, |s, f| s.conta_ore(true, f));
     si(&mut h);
-    assert!(tempo::si_conta().unwrap() && banco::sezione::<Giochi>(&mut h).automazione_attiva());
+    assert!(tempo::scelta().unwrap() == Some(true) && banco::sezione::<Giochi>(&mut h).automazione_attiva());
     let oggi = giorno(Some(chrono::Utc::now().timestamp()));
     let limite = std::time::Instant::now() + std::time::Duration::from_secs(30);
-    while riga(&mut h)[3] != oggi && std::time::Instant::now() < limite {
+    while riga(&mut h)[ULTIMA] != oggi && std::time::Instant::now() < limite {
         std::thread::sleep(std::time::Duration::from_millis(100));
         h.run_ok();
     }
-    assert_eq!(riga(&mut h)[3], oggi, "la tabella si aggiorna da sola");
+    assert_eq!(riga(&mut h)[ULTIMA], oggi, "la tabella si aggiorna da sola");
     usa::<Giochi, _>(&mut h, |s, f| s.conta_ore(false, f));
     assert!(!banco::sezione::<Giochi>(&mut h).automazione_attiva());
     // una finestra nuova riprende la scelta scritta
@@ -405,6 +430,81 @@ fn le_ore_si_scrivono_a_mano_e_poi_si_contano() {
     drop(h);
     let mut h = banco::apri("Giochi");
     assert!(banco::sezione::<Giochi>(&mut h).automazione_attiva());
+}
+
+/// Chi non ha scelto niente viene contato, e con un gioco da contare la finestra chiusa resta accanto all'orologio.
+#[test]
+fn le_ore_si_contano_da_sole() {
+    let p = Prova::nuova();
+    p.innesta("giochi.ogni", std::time::Duration::from_millis(200));
+    steam(&p);
+    let (qui, via) = (p.d.join("Steam/steamapps"), p.d.join("Steam/via"));
+    std::fs::rename(&qui, &via).unwrap();
+    let aspetta = |h: &mut banco::Finestra| {
+        let limite = std::time::Instant::now() + std::time::Duration::from_secs(4);
+        while !banco::sezione::<Giochi>(h).automazione_attiva() && std::time::Instant::now() < limite {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            h.run_ok();
+        }
+        banco::sezione::<Giochi>(h).automazione_attiva()
+    };
+    let da_sola = |h: &mut banco::Finestra| {
+        usa::<Giochi, _>(h, |s, _| {
+            (s.di_base, s.conta, s.contatore) = (true, None, None);
+            s.segui_ore();
+        });
+    };
+    let mut h = banco::apri("Giochi");
+    banco::aspetta(&mut h);
+    da_sola(&mut h);
+    assert!(!aspetta(&mut h), "senza giochi non resta aperto");
+    assert!(banco::sezione::<Giochi>(&mut h).contatore.is_some());
+    std::fs::rename(&via, &qui).unwrap();
+    da_sola(&mut h);
+    assert!(aspetta(&mut h));
+    // all'accensione del computer si sa gia', prima di aver cercato
+    da_sola(&mut h);
+    assert!(banco::sezione::<Giochi>(&mut h).automazione_attiva() && tempo::scelta().unwrap().is_none());
+    usa::<Giochi, _>(&mut h, |s, f| s.conta_ore(false, f));
+    da_sola(&mut h);
+    let s = banco::sezione::<Giochi>(&mut h);
+    assert!(!s.automazione_attiva() && s.contatore.is_none(), "spento dall'utente resta spento");
+}
+
+/// La spunta: si chiede, si ricorda, e chi toglie la compressione non la ritrova al prossimo aggiornamento.
+#[cfg(windows)]
+#[test]
+fn la_spunta_per_tenerlo_compresso() {
+    let p = Prova::nuova();
+    steam(&p);
+    p.innesta("giochi.aperti", Arc::new(Vec::new) as tempo::ApertiFinti);
+    let mut h = banco::apri("Giochi");
+    banco::aspetta(&mut h);
+    scegli(&mut h, "Vecchio");
+    let quanti = || compressi::tenuti().unwrap().len();
+    usa::<Giochi, _>(&mut h, |s, f| s.tieni_compresso(true, f));
+    si(&mut h); // l'avviso sui giochi online
+    premi(&mut h, &t("No"));
+    assert_eq!(quanti(), 0);
+    usa::<Giochi, _>(&mut h, |s, f| {
+        s.tieni_compresso(true, f);
+        // un avviso rimasto aperto (la scheda video persa) non ferma il lavoro
+        f.avviso("Avviso", "nessuno lo chiude");
+    });
+    si(&mut h);
+    assert!(quanti() == 1 && banco::sezione::<Giochi>(&mut h).automazione_attiva(), "chiusa la finestra si resta aperti");
+    let pak = p.d.join("Steam/steamapps/common/Vecchio");
+    let limite = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    while comprimi::esamina(&pak, &organizer_core::base::Ferma::nuovo()).unwrap().gia == 0 && std::time::Instant::now() < limite {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        h.run_ok();
+    }
+    banco::aspetta(&mut h);
+    assert_eq!(comprimi::esamina(&pak, &organizer_core::base::Ferma::nuovo()).unwrap().gia, 1, "si comprime da solo");
+    usa::<Giochi, _>(&mut h, |_, f| f.rispondi(true));
+    usa::<Giochi, _>(&mut h, Giochi::decomprimi);
+    banco::aspetta(&mut h);
+    assert!(quanti() == 0 && !banco::sezione::<Giochi>(&mut h).automazione_attiva());
 }
 
 /// Il file con le ore rovinato: non si tocca, e all'accensione del computer si dice invece di chiudersi zitti.

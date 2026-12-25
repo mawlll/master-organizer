@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-24",
+ "aggiornato": "2026-12-25",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -525,8 +525,23 @@
     },
     {
      "s": "f",
+     "it": "Compressione di giochi veri: i giochi compressi partono; tolta la compressione, i file di un gioco sono identici a prima e il gioco riparte",
+     "en": "Compression of real games: the compressed games start; after the compression is removed, one game's files are identical to before and the game starts again"
+    },
+    {
+     "s": "p",
+     "it": "Ricompressione dopo un aggiornamento vero: 549 file, 207 MB liberati, facendola partire a mano; il giro automatico intero è provato solo con giochi finti",
+     "en": "Recompression after a real update: 549 files, 207 MB freed, started by hand; the whole automatic round is tried only with fake games"
+    },
+    {
+     "s": "f",
      "it": "Giochi gratis: elenco vero letto da Epic, Steam, IndieGala e GamerPower",
      "en": "Free games: real list read from Epic, Steam, IndieGala and GamerPower"
+    },
+    {
+     "s": "p",
+     "it": "Giochi gratis: «Riscatta» apre la pagina giusta nel programma di Epic, anche da chiuso; i giochi presi e quelli nuovi si riconoscono. Da provare: il programma di Steam e la notifica di Windows",
+     "en": "Free games: “Claim” opens the right page in the Epic program, even when it is closed; claimed and new games are told apart. Still to try: the Steam program and the Windows notification"
     },
     {
      "s": "f",
@@ -542,6 +557,11 @@
      "s": "f",
      "it": "DLSS e FSR: su una Radeon RX 6600 un programma di prova che chiede DLSS come un gioco riceve l'immagine ingrandita, in DirectX 12 e 11; aggiunta per Unity caricata",
      "en": "DLSS and FSR: on a Radeon RX 6600 a test program that asks for DLSS like a game gets the upscaled image, in DirectX 12 and 11; Unity add-on loaded"
+    },
+    {
+     "s": "f",
+     "it": "DLSS e FSR: motivo giusto su cinque giochi veri in cui OptiScaler non può servire; tolto da due giochi veri senza lasciare file",
+     "en": "DLSS and FSR: right reason on five real games where OptiScaler cannot help; removed from two real games without leaving files"
     },
     {
      "s": "d",
@@ -564,14 +584,14 @@
      "en": "Game performance: changing the screen refresh rate and the Windows switches on a real PC (so far on a test screen and a test registry)"
     },
     {
-     "s": "d",
-     "it": "Giochi installati: avvio, verifica e disinstallazione dal negozio con un gioco vero",
-     "en": "Installed games: launch, verify and uninstall through the store with a real game"
+     "s": "p",
+     "it": "Giochi installati: avvio provato con giochi veri di Steam, Epic e Battle.net, disinstallazione con giochi veri di Epic e Battle.net (Steam fino alla sua domanda di conferma); da provare la verifica dei file e i giochi di GOG, EA, Riot e Rockstar",
+     "en": "Installed games: launch tried with real games from Steam, Epic and Battle.net, uninstall with real games from Epic and Battle.net (Steam up to its own confirmation); still to try: verifying the files, and games from GOG, EA, Riot and Rockstar"
     },
     {
-     "s": "d",
-     "it": "Conteggio delle ore con un gioco vero",
-     "en": "Counting of hours played with a real game"
+     "s": "f",
+     "it": "Conteggio delle ore con giochi veri di Epic e Battle.net",
+     "en": "Counting of hours played with real games from Epic and Battle.net"
     },
     {
      "s": "d",
@@ -799,6 +819,11 @@
      "s": "d",
      "it": "Abbinamento inquadrando il QR con la fotocamera su un telefono vero (provato con il testo incollato)",
      "en": "Pairing by scanning the QR code with the camera on a real phone (tried with the pasted text)"
+    },
+    {
+     "s": "d",
+     "it": "Pagina «Giochi» dell'app: elenco, compressione e disinstallazione su un telefono vero",
+     "en": "The app's “Games” page: list, compression and uninstall on a real phone"
     }
    ]
   }

@@ -363,6 +363,22 @@ fn i_programmi_in_automatico_hanno_la_spunta_verde() {
     h.step();
     let s = crate::banco::sezione::<Installati>(&mut h);
     assert_eq!(s.tab.righe.iter().map(|r| r.verde).collect::<Vec<_>>(), [true, false]);
+    // il nome e la spunta: tutti e due, uno a fianco all'altra sulla stessa riga, anche col nome troppo lungo
+    use egui_kittest::kittest::Queryable as _;
+    let detta = t(crate::tabella::AUTOMATICO);
+    for nome in ["Git", "Un programma col nome cosi' lungo che nella sua colonna non ci sta per intero in nessun modo"] {
+        let s = crate::banco::sezione::<Installati>(&mut h);
+        s.tab.righe[0].valori[0] = nome.to_string();
+        h.run_ok();
+        // una sta nella legenda sopra la tabella
+        let spunte = h.get_all_by_role_and_label(egui::Role::Image, &detta).map(|n| n.rect());
+        let spunta = spunte.max_by(|a, b| a.top().total_cmp(&b.top())).unwrap();
+        let scritta = h.get_by_role_and_label(egui::Role::Label, nome).rect();
+        let sotto = h.get_by_role_and_label(egui::Role::Label, "7-Zip").rect();
+        assert!(scritta.width() > 10.0 && scritta.right() <= spunta.left(), "{scritta:?} {spunta:?}");
+        assert!((scritta.center().y - spunta.center().y).abs() < 4.0 && spunta.bottom() <= sotto.top() + 2.0, "{scritta:?} {spunta:?} {sotto:?}");
+        assert!((scritta.left() - sotto.left()).abs() < 1.0, "allineato agli altri nomi");
+    }
 }
 
 /// winget propone la versione nuova ma risponde «nessun aggiornamento adatto» (WinRAR): non e'

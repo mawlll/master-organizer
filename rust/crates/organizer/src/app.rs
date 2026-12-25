@@ -120,7 +120,7 @@ pub const INFORMAZIONI: &str = concat!(
 pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova della velocità (sezione Rete) parla con Speedtest di Ookla o, se scegli quella, con speed.cloudflare.com, che riceve il tuo indirizzo IP. Le lingue per i PDF ricercabili si scaricano da GitHub. Tutte e due solo dopo il tuo Sì.");
 
 /// Da dove viene l'elenco dei giochi gratis (a parte: i testi sopra sono gia' tradotti).
-pub const INFORMAZIONI_GRATIS: &str = organizer_core::lingua::segna("L'elenco della sezione «Giochi gratis» viene da Epic Games, Steam, IndieGala e GamerPower: ricevono il tuo indirizzo IP, e i primi due anche il tuo Paese. Solo quando lo chiedi.");
+pub const INFORMAZIONI_GRATIS: &str = organizer_core::lingua::segna("L'elenco della sezione «Giochi gratis» viene da Epic Games, Steam, IndieGala e GamerPower: ricevono il tuo indirizzo IP, e i primi due anche il tuo Paese. Solo quando lo chiedi, o ogni 6 ore se hai acceso gli avvisi dei giochi nuovi. «Riscatta» può chiedere a GamerPower la pagina del negozio.");
 
 /// Quello che le sezioni dei videogiochi scaricano, e cosa chiedono dei giochi installati.
 pub const INFORMAZIONI_GIOCHI: &str = organizer_core::lingua::segna("Stuttometer, OptiScaler e i file che gli servono si scaricano da GitHub, che riceve il tuo indirizzo IP. In «Giochi installati» il pulsante «Controlla online» chiede a Steam quali si giocano online: riceve il tuo indirizzo IP e i nomi dei giochi, non il tuo account. L'elenco degli anti-cheat arriva da GitHub. Solo dopo il tuo Sì.");
@@ -390,6 +390,11 @@ impl App {
         match Vassoio::nuovo(ctx) {
             Some(v) => {
                 self.vassoio = Some(v);
+                // un avviso che nessuno vede terrebbe ferme tutte le automazioni
+                if self.finestra.dialoghi().next().is_some() {
+                    self.mostra_finestra(ctx);
+                    return;
+                }
                 (self.nascosta, self.vista) = (true, false);
                 self.da_nascondere = 5;
             }
@@ -438,6 +443,11 @@ impl App {
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
     }
 
+    /// Uscire adesso lascerebbe qualcosa a meta': un lavoro della finestra, o un gioco che si comprime dal telefono.
+    fn scrive(&self) -> bool {
+        self.finestra.occupato() || organizer_core::giochi::comprimi::in_corso()
+    }
+
     fn nascondi_finestra(&mut self, ctx: &egui::Context) {
         self.nascosta = true;
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
@@ -447,7 +457,7 @@ impl App {
     /// la chiusura che si trattiene finche' c'e' un'automazione accesa.
     fn giro_vassoio(&mut self, ctx: &egui::Context) {
         // «chiudi lo stesso»: si esce appena il lavoro fermato ha finito di scrivere
-        if self.finestra.chiusura_confermata() && !self.finestra.occupato() {
+        if self.finestra.chiusura_confermata() && !self.scrive() {
             self.esci_davvero = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
@@ -502,7 +512,7 @@ impl App {
             // la finestra si chiude ma il programma continua: va nell'area di notifica
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.nascondi_finestra(ctx);
-        } else if chiusura && !self.finestra.chiusura_confermata() && self.finestra.occupato() {
+        } else if chiusura && !self.finestra.chiusura_confermata() && self.scrive() {
             // chiudere adesso lascerebbe il lavoro a meta' (file spostati senza registro)
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.esci_davvero = false;
@@ -651,11 +661,12 @@ impl App {
             self.finestra.in_uscita = None;
         }
         if esci && !self.esci_davvero {
-            self.esci_davvero = !self.finestra.occupato() || conferma_uscita();
+            self.esci_davvero = !self.scrive() || conferma_uscita();
             if self.esci_davvero {
                 // un lavoro fermato cosi' non ne avvia altri, e lo scarico dell'aggiornamento si ferma
                 self.finestra.conferma_chiusura(true);
                 self.finestra.ferma();
+                organizer_core::remoto::lavori::ferma_giochi();
                 self.ferma_scarico.store(true, std::sync::atomic::Ordering::Relaxed);
             }
         }
@@ -675,7 +686,7 @@ impl App {
             Some(_) => {}
             None => self.uscita_detta = false,
         }
-        let in_corso = self.finestra.occupato() || self.aggiorna_arriva.is_some();
+        let in_corso = self.scrive() || self.aggiorna_arriva.is_some();
         if (self.esci_davvero || self.finestra.chiusura_confermata()) && !in_corso {
             return Mossa::Esci;
         }
@@ -901,7 +912,7 @@ impl App {
             }
             return;
         }
-        if self.finestra.occupato() {
+        if self.scrive() {
             return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
         }
         // prima la scelta: se non si puo' salvare, non parte niente e non si chiude niente
@@ -925,7 +936,7 @@ impl App {
             Ok(e) => e,
             Err(e) => return self.finestra.errore(&titolo, e.to_string()),
         };
-        if self.finestra.occupato() {
+        if self.scrive() {
             return self.finestra.avviso(&titolo, t("C'è un lavoro in corso: aspetta che finisca e riprova."));
         }
         if let Err(e) = admin::ricorda(&exe, false) {
@@ -1168,7 +1179,7 @@ impl App {
     /// Segue l'aggiornamento: percentuale nella barra di stato; a fine lavoro chiude il programma
     /// (quello nuovo e' gia' partito, o parte l'installatore) oppure dice cosa non e' andato.
     fn aggiornamento(&mut self, ctx: &egui::Context) {
-        self.occupata.store(self.finestra.occupato(), std::sync::atomic::Ordering::Relaxed);
+        self.occupata.store(self.scrive(), std::sync::atomic::Ordering::Relaxed);
         let Some(ricevi) = &self.aggiorna_arriva else { return };
         let mut fine = None;
         while let Ok(a) = ricevi.try_recv() {
@@ -1347,6 +1358,11 @@ impl App {
     fn giro_uscita(&mut self, ctx: &egui::Context) {
         let Some((azione, da)) = self.finestra.in_uscita else { return };
         if da.elapsed() < attesa_uscita(azione) {
+            ctx.request_repaint_after(std::time::Duration::from_secs(1));
+            return;
+        }
+        // il telefono sta comprimendo un gioco: il file a meta' non sarebbe ricontrollato
+        if matches!(azione, AllaFine::Computer(_)) && self.scrive() {
             ctx.request_repaint_after(std::time::Duration::from_secs(1));
             return;
         }
