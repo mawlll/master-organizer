@@ -110,6 +110,9 @@ pub struct Scelte {
     /// dopo quanti minuti il servizio si spegne da solo (0 = resta acceso finche' lo spegni)
     #[serde(default = "minuti_predefiniti")]
     pub minuti: u32,
+    /// i telefoni aspettano che parta un gioco: il Remoto non si spegne da solo e si riaccende col programma
+    #[serde(default)]
+    pub sempre: bool,
 }
 
 fn porta_predefinita() -> u16 {
@@ -122,7 +125,7 @@ fn minuti_predefiniti() -> u32 {
 
 impl Default for Scelte {
     fn default() -> Self {
-        Scelte { livello: Livello::Automatico, relay: String::new(), porta: PORTA, minuti: 60 }
+        Scelte { livello: Livello::Automatico, relay: String::new(), porta: PORTA, minuti: 60, sempre: false }
     }
 }
 
@@ -158,7 +161,8 @@ impl Scelte {
         let ascolto = if self.livello == Livello::Relay { Vec::new() } else { indirizzi(self.livello, self.porta) };
         let relay = Some(self.relay.trim().to_string())
             .filter(|r| !r.is_empty() && matches!(self.livello, Livello::Automatico | Livello::Relay));
-        let scade = (self.minuti > 0).then(|| std::time::Duration::from_secs(u64::from(self.minuti) * 60));
-        super::server::Opzioni { ascolto, relay, scade }
+        let scade = (self.minuti > 0 && !self.sempre).then(|| std::time::Duration::from_secs(u64::from(self.minuti) * 60));
+        let segui = (self.livello != Livello::Relay).then_some((self.livello, self.porta));
+        super::server::Opzioni { ascolto, relay, scade, segui, sempre: self.sempre, partite: true }
     }
 }

@@ -336,7 +336,10 @@ fn parser() -> Command {
         .subcommand_required(true)
         .subcommand(
             con_aiuto(comando("avvia"), "accende il Remoto finché non lo fermi o scade")
-                .arg(scelta("livello", &["automatico", "casa", "tailscale", "relay"], "automatico"))
+                .arg(
+                    // senza dirla vale quella salvata dalla finestra: un valore di base qui la scavalcherebbe
+                    Arg::new("livello").long("livello").value_parser(["automatico", "casa", "tailscale", "relay"]),
+                )
                 .arg(Arg::new("relay").long("relay").value_name("HOST:PORTA").help(t("il relay che ospiti tu")))
                 .arg(Arg::new("porta").long("porta").value_name("N").value_parser(clap::value_parser!(u16)))
                 .arg(Arg::new("minuti").long("minuti").value_name("N").value_parser(clap::value_parser!(u32)).help(t("si spegne da solo dopo questi minuti (0 = mai)")))
@@ -2659,7 +2662,7 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
 
 #[cfg(feature = "remoto")]
 fn cmd_remoto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
-    use crate::remoto::{chiavi::Chiavi, comandi, dispositivi, invito, server::Servizio, strade};
+    use crate::remoto::{chiavi::Chiavi, comandi, dispositivi, invito, relay, server::Servizio, strade};
     let Some((modo, s)) = m.subcommand() else { return Ok(USO) };
     match modo {
         "dispositivi" => {
@@ -2715,23 +2718,39 @@ fn cmd_remoto(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
             }
             if let Some(n) = s.get_one::<u32>("minuti") {
                 scelte.minuti = *n;
+                // chi dice quanto lo vuole acceso vale piu' della spunta della finestra
+                scelte.sempre = false;
             }
             scelte.controlla()?;
             let chiavi = Chiavi::del_servizio()?;
-            let servizio = Servizio::avvia_con(&scelte.opzioni(), chiavi.clone(), std::sync::Arc::new(comandi::GestoreBase))?;
+            let opzioni = scelte.opzioni();
+            let servizio = Servizio::avvia_con(&opzioni, chiavi.clone(), std::sync::Arc::new(comandi::GestoreBase))?;
+            // quello che il servizio usa davvero: con una strada diversa quello salvato non conta
+            let relay = opzioni.relay;
             let indirizzi: Vec<String> = servizio.indirizzi().iter().map(ToString::to_string).collect();
-            u.riga(&tf("Remoto acceso su: {0}", &[&indirizzi.join(", ")]));
-            if !scelte.relay.trim().is_empty() {
-                u.riga(&tf("Relay: {0}", &[&scelte.relay.trim()]));
+            if !indirizzi.is_empty() {
+                u.riga(&tf("Remoto acceso su: {0}", &[&indirizzi.join(", ")]));
+            } else if let Some(e) = servizio.guasto() {
+                u.riga(&e);
+            } else if scelte.livello != strade::Livello::Relay {
+                u.riga(&t("Acceso, aspetto la rete"));
+            }
+            if let Some(r) = &relay {
+                u.riga(&tf("Relay: {0}", &[r]));
+                u.riga(&tf("Numero di questo PC per il relay: {0}", &[&relay::numero(&chiavi.pubblica)]));
             }
             u.metti("indirizzi", json!(indirizzi));
             if s.get_flag("invito") {
+                // acceso ad aspettare la rete: un invito che non dice dove andare non porta da nessuna parte
+                if indirizzi.is_empty() && relay.is_none() {
+                    return Err(Errore::valore(t("Nessuna rete su cui ascoltare: collega il PC alla rete di casa o a Tailscale, oppure indica un relay.")));
+                }
                 let codice = invito::crea()?;
                 let q = invito::Collegamento {
                     chiave: chiavi.pubblica.clone(),
                     codice,
                     indirizzi: indirizzi.clone(),
-                    relay: Some(scelte.relay.trim().to_string()).filter(|r| !r.is_empty()),
+                    relay,
                 };
                 let testo_qr = q.testo();
                 u.riga(&t("Inquadra questo QR con Organizer sul telefono (vale 5 minuti, una volta sola):"));

@@ -3,10 +3,12 @@
 //! I giochi installati, dai programmi dei negozi (Steam, Epic, GOG, Ubisoft, Battle.net, EA, Riot,
 //! Rockstar, Xbox, Heroic). Si legge quello che i negozi scrivono sul computer: niente rete, niente
 //! account, nessuna modifica. Avviare, verificare e disinstallare lo fa sempre il negozio, aperto col suo
-//! indirizzo. Quelli senza un negozio li aggiunge l'utente ([`a_mano`]). L'unica cosa che finisce nella cartella
-//! di un gioco e' OptiScaler, se lo si chiede ([`upscaler`]).
+//! indirizzo. Quelli senza un negozio li aggiunge l'utente ([`a_mano`]). Nella cartella di un gioco finiscono solo
+//! OptiScaler ([`upscaler`]) e il file che gli fa mandare i dati della partita (`partita`), se li si chiede.
 
 pub mod a_mano;
+pub mod adesso;
+pub mod analizzati;
 pub mod anticheat;
 mod battlenet;
 mod client;
@@ -15,6 +17,8 @@ pub mod comprimi;
 pub mod gratis;
 mod negozi;
 pub mod online;
+#[cfg(feature = "remoto")]
+pub mod partita;
 pub mod prestazioni;
 pub mod registro;
 pub mod riscatto;
@@ -30,6 +34,9 @@ use std::path::{Path, PathBuf};
 
 use crate::base::{Errore, Esito, Ferma};
 use crate::{ambiente, processo, t};
+
+/// Il file di [`partita`] nella cartella di un gioco.
+const FILE_DELLA_PARTITA: &str = "gamestate_integration_organizer.cfg";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Hash, PartialOrd, Ord)]
 pub enum Negozio {
@@ -193,6 +200,11 @@ pub fn trova() -> Trovati {
 /// Quello che costa: lo spazio, se il negozio non lo dice, e l'anti-cheat (dai file della cartella).
 pub fn completa(g: &mut Gioco, ferma: &Ferma) {
     riconosci(g, ferma);
+    conta_spazio(g, ferma);
+}
+
+/// Quanto e' grande, se il negozio non lo dice, e quanto occupa in meno perche' e' compresso.
+fn conta_spazio(g: &mut Gioco, ferma: &Ferma) {
     if g.stato != Stato::Manca && g.byte.is_none() && !g.mista {
         let byte = peso(&g.cartella, ferma);
         // fermato a meta': un numero sbagliato e' peggio di nessuno

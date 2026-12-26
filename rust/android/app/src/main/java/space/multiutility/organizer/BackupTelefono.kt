@@ -40,6 +40,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -61,6 +62,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.io.File
+import java.io.IOException
 import java.util.TimeZone
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -109,7 +111,8 @@ object BackupTelefono {
     var fermato = false
     /** Quando un giro verso un PC e' fallito: l'ordine non si ritenta subito. */
     val fallito = java.util.concurrent.ConcurrentHashMap<String, Long>()
-    private var saltate = 0
+    /** Le categorie scelte che questo giro non ha potuto leggere: senza permesso, o lettura fallita. */
+    private val assenti = linkedSetOf<String>()
 
     fun ferma() {
         fermato = true
@@ -134,7 +137,7 @@ object BackupTelefono {
         }
         esito = null
         errore = null
-        saltate = 0
+        assenti.clear()
         fermato = false
         fallito.remove(pc.id)
         try {
@@ -142,8 +145,7 @@ object BackupTelefono {
             val p = piano(pc)
             if (!p.optBoolean("pronto")) return
             val origini = prepara(ctx, p.getJSONArray("categorie").testi().toSet())
-            val r = Nucleo.op("backup", "pc" to pc.id, "origini" to origini)
-            if (saltate > 0) r.put("errori", r.optInt("errori") + saltate)
+            val r = Nucleo.op("backup", "pc" to pc.id, "origini" to origini, "assenti" to JSONArray(assenti))
             esito = r
             if (!r.optBoolean("fermato")) preferenze(ctx).edit().putLong("ultimo_${pc.id}", System.currentTimeMillis()).apply()
         } catch (e: Exception) {
@@ -179,7 +181,11 @@ object BackupTelefono {
 
         val dati = File(ctx.filesDir, "backup_dati").apply { mkdirs() }
         fun salva(voce: String, nome: String, testo: () -> String) {
-            if (voce !in voci || !concesso(ctx, voce)) return
+            if (voce !in voci) return
+            if (!concesso(ctx, voce)) {
+                assenti += voce
+                return
+            }
             val f = File(dati, nome)
             // una voce che il telefono non lascia leggere non ferma le foto e il resto
             runCatching {
@@ -187,7 +193,7 @@ object BackupTelefono {
                 // uguale a prima: non si riscrive, cosi' la data resta e il PC lo riconosce
                 if (!f.isFile || !f.readBytes().contentEquals(nuovo)) f.writeBytes(nuovo)
                 aggiungi(f, "Dati del telefono/$nome")
-            }.onFailure { saltate++ }
+            }.onFailure { assenti += voce }
         }
         salva("contatti", "contatti.vcf") { contatti(ctx) }
         salva("agenda", "agenda.ics") { agenda(ctx) }
@@ -201,6 +207,7 @@ object BackupTelefono {
             val tutto = JSONObject()
             for ((nome, uri) in listOf("system" to Settings.System.CONTENT_URI, "secure" to Settings.Secure.CONTENT_URI, "global" to Settings.Global.CONTENT_URI)) {
                 runCatching { tutto.put(nome, JSONArray(tabella(ctx, uri, listOf("name", "value"), "name"))) }
+                    .onFailure { assenti += "impostazioni" }
             }
             tutto.toString(1)
         }
@@ -219,13 +226,13 @@ object BackupTelefono {
                 }
             }
             salva("app", "app.json") { elenco.toString(1) }
-        }.onFailure { saltate++ }
+        }.onFailure { assenti += "app" }
         return origini
     }
 
     private fun tabella(ctx: Context, uri: Uri, colonne: List<String>, ordine: String): String {
         val righe = JSONArray()
-        ctx.contentResolver.query(uri, colonne.toTypedArray(), null, null, ordine)?.use { c ->
+        (ctx.contentResolver.query(uri, colonne.toTypedArray(), null, null, ordine) ?: throw IOException("$uri")).use { c ->
             while (c.moveToNext()) {
                 val r = JSONObject()
                 colonne.forEachIndexed { i, nome -> r.put(nome, c.getString(i)) }
@@ -237,16 +244,23 @@ object BackupTelefono {
 
     private fun contatti(ctx: Context): String {
         val tutto = StringBuilder()
-        ctx.contentResolver.query(
+        val elenco = ctx.contentResolver.query(
             ContactsContract.Contacts.CONTENT_URI, arrayOf(ContactsContract.Contacts.LOOKUP_KEY), null, null,
             ContactsContract.Contacts.SORT_KEY_PRIMARY,
-        )?.use { c ->
+        ) ?: throw IOException("contatti")
+        var letti = 0
+        elenco.use { c ->
             while (c.moveToNext()) {
                 val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, c.getString(0))
                 runCatching {
-                    ctx.contentResolver.openInputStream(uri)?.use { tutto.append(it.readBytes().decodeToString()) }
+                    ctx.contentResolver.openInputStream(uri)?.use {
+                        tutto.append(it.readBytes().decodeToString())
+                        letti++
+                    }
                 }
             }
+            // qualche contatto illeggibile: si salva il resto, ma si dice
+            if (letti < c.count) assenti += "contatti"
         }
         return tutto.toString()
     }
@@ -258,7 +272,7 @@ object BackupTelefono {
         val v = StringBuilder("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Organizer//backup//IT\r\n")
         val e = CalendarContract.Events.CONTENT_URI
         val colonne = arrayOf("_id", "title", "dtstart", "dtend", "duration", "rrule", "eventLocation", "description", "allDay")
-        ctx.contentResolver.query(e, colonne, "deleted=0", null, "dtstart, _id")?.use { c ->
+        (ctx.contentResolver.query(e, colonne, "deleted=0", null, "dtstart, _id") ?: throw IOException("agenda")).use { c ->
             while (c.moveToNext()) {
                 val giorno = c.getInt(8) == 1
                 fun data(nome: String, ms: Long) = if (giorno) "$nome;VALUE=DATE:${ora(ms).take(8)}" else "$nome:${ora(ms)}"
@@ -408,6 +422,11 @@ fun PaginaBackupTelefono(pc: SuPc, indietro: () -> Unit) {
             }
             BackupTelefono.esito?.let {
                 Text(stringResource(R.string.copia_esito, it.optInt("fatti"), peso(it.optLong("byte")), it.optInt("errori")))
+                val mancano = it.optJSONArray("assenti")?.testi().orEmpty()
+                if (mancano.isNotEmpty()) {
+                    val quali = mancano.map { c -> stringResource(nomeVoce(c)) }.joinToString(", ")
+                    Text(stringResource(R.string.copia_assenti, quali), color = MaterialTheme.colorScheme.error)
+                }
                 if (it.optBoolean("fermato")) Text(stringResource(R.string.copia_fermato))
             }
             (BackupTelefono.errore ?: errorePc ?: errore)?.let { Text(it) }
@@ -455,13 +474,7 @@ class BackupAutomatico : JobService() {
         BackupTelefono.fermato = false
         disparte.launch {
             runCatching {
-                Nucleo.op(
-                    "avvia",
-                    "dati" to File(ctx.filesDir, "organizer").path,
-                    "casa" to Environment.getExternalStorageDirectory().path,
-                    "modello" to modelloTelefono(),
-                    "lingua" to java.util.Locale.getDefault().language,
-                )
+                Nucleo.avvia(ctx)
                 if (Environment.isExternalStorageManager()) {
                     for (x in Nucleo.op("pc").getJSONArray("pc").oggetti()) {
                         if (BackupTelefono.fermato) break

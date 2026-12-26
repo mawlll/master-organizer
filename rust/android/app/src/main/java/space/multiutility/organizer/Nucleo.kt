@@ -2,8 +2,12 @@
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 package space.multiutility.organizer
 
+import android.content.Context
+import android.os.Environment
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import kotlin.concurrent.thread
 
 /** Il nucleo in Rust (liborganizer_android.so): una funzione sola, JSON dentro e JSON fuori. */
 object Nucleo {
@@ -19,15 +23,28 @@ object Nucleo {
         val j = JSONObject().put("op", nome)
         for ((k, v) in campi) j.put(k, v ?: JSONObject.NULL)
         val r = JSONObject(chiama(j.toString()))
-        if (!r.optBoolean("ok")) throw Problema(r.optString("errore", "errore"))
+        if (!r.optBoolean("ok")) throw Problema(r.optString("errore", "errore"), r.optString("codice"))
         return r
+    }
+
+    /** Da chiamare prima di tutto, in ogni processo: la pagina, il backup e l'ascolto possono partire ognuno da solo. */
+    @Synchronized
+    fun avvia(ctx: Context) {
+        op(
+            "avvia",
+            "dati" to File(ctx.filesDir, "organizer").path,
+            "casa" to Environment.getExternalStorageDirectory().path,
+            "modello" to modelloTelefono(),
+            "lingua" to java.util.Locale.getDefault().language,
+        )
     }
 }
 
 /** Un percorso di Windows come lo si scrive: senza il prefisso `\\?\` che gli mette il sistema. */
 fun leggibile(testo: String) = testo.replace("\\\\?\\UNC\\", "\\\\").replace("\\\\?\\", "")
 
-class Problema(messaggio: String) : Exception(messaggio)
+/** `codice` c'e' solo per gli errori che l'app distingue: «non_risponde», «comando_sconosciuto»... */
+class Problema(messaggio: String, val codice: String = "") : Exception(messaggio)
 
 /** Marca e nome commerciale del telefono, con la sigla: «Marca Modello 5 (ABC1234)». */
 fun modelloTelefono(): String {
@@ -51,16 +68,27 @@ sealed interface Dove {
     /** Un comando del protocollo; la risposta, o [Problema] se e' un errore. */
     fun comando(r: JSONObject): JSONObject
 
-    fun cmd(nome: String, vararg campi: Pair<String, Any?>): JSONObject {
-        val r = JSONObject().put("cmd", nome)
-        for ((k, v) in campi) r.put(k, v ?: JSONObject.NULL)
-        return comando(r)
-    }
+    fun cmd(nome: String, vararg campi: Pair<String, Any?>): JSONObject = comando(richiesta(nome, campi))
+}
+
+private fun richiesta(nome: String, campi: Array<out Pair<String, Any?>>): JSONObject {
+    val r = JSONObject().put("cmd", nome)
+    for ((k, v) in campi) r.put(k, v ?: JSONObject.NULL)
+    return r
 }
 
 data class SuPc(val id: String, override val titolo: String) : Dove {
     override fun comando(r: JSONObject): JSONObject =
         controlla(Nucleo.op("comando", "pc" to id, "richiesta" to r).getJSONObject("risposta"))
+
+    /** Come [cmd], sul canale che resta aperto fra una lettura e l'altra: per le pagine che leggono di continuo. */
+    fun pannello(nome: String, vararg campi: Pair<String, Any?>): JSONObject =
+        controlla(Nucleo.op("pannello", "pc" to id, "richiesta" to richiesta(nome, campi)).getJSONObject("risposta"))
+
+    /** Uscendo da una pagina che usa [pannello]; fuori dal filo dello schermo. */
+    fun chiudiPannello() {
+        thread { runCatching { Nucleo.op("chiudi_pannello", "pc" to id) } }
+    }
 }
 
 data class SulTelefono(override val titolo: String) : Dove {
@@ -69,7 +97,7 @@ data class SulTelefono(override val titolo: String) : Dove {
 }
 
 private fun controlla(r: JSONObject): JSONObject {
-    if (r.optString("esito") == "errore") throw Problema(r.optString("messaggio", "errore"))
+    if (r.optString("esito") == "errore") throw Problema(r.optString("messaggio", "errore"), r.optString("codice"))
     return r
 }
 

@@ -98,7 +98,7 @@ rapporto = ["spazio", "temporanei"]
 sensori = ["rete_pc", "smart", "dep:sysinfo", "sysinfo/disk"]
 # --- 0.22.0: il telefono controlla il PC (Remoto) e si scambiano file ---
 remoto = ["relay", "sicuro", "spazio", "duplicati", "impostazioni", "archivi", "aggiorna", "x_hash", "dep:snow", "dep:ring", "dep:qrcode", "rete_pc"]
-relay = ["dep:sha2"]                      # solo il relay (il programma organizer-relay): leggero
+relay = ["dep:sha2", "dep:snow"]          # solo il relay (il programma organizer-relay): leggero
 # --- browser: profili, pulizia della sola cache, segnalibri, estensioni ---
 browser = ["sicuro", "spazio", "dep:sysinfo", "dep:argon2", "dep:chacha20poly1305", "dep:getrandom", "dep:zeroize"]
 # --- sincronizza: una cartella tenuta uguale in un'altra (una via, Cestino per cio' che esce) ---

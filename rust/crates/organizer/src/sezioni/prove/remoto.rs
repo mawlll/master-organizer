@@ -39,6 +39,17 @@ fn solo_relay_si_accende_e_si_spegne_e_apre_il_qr() {
     premi(&mut h, &t("Abbina un telefono"));
     assert!(banco::sezione::<Remoto>(&mut h).qr.is_some());
     assert!(invito::aperto());
+    // il codice copiato e' quello del QR, e il telefono lo legge
+    let codice = banco::sezione::<Remoto>(&mut h).qr.as_ref().unwrap().testo.clone();
+    let letto = Collegamento::analizza(&codice).unwrap();
+    assert_eq!(letto.relay.as_deref(), Some("127.0.0.1:9"));
+    h.get_by_label(&t("Copia il codice")).scroll_to_me();
+    h.run_ok();
+    h.get_by_label(&t("Copia il codice")).click();
+    h.step();
+    let copiati: Vec<_> = h.output().platform_output.commands.iter().filter_map(|c| if let egui::OutputCommand::CopyText(x) = c { Some(x.clone()) } else { None }).collect();
+    assert_eq!(copiati, [codice]);
+    assert!(invito::aperto(), "copiare non chiude");
     premi(&mut h, &t("Chiudi il QR"));
     assert!(!invito::aperto());
     premi(&mut h, &t("Spegni"));
@@ -92,9 +103,13 @@ fn il_backup_del_telefono_si_imposta_e_si_avvia() {
     assert!(telefono::piano(&chiave).cartella.is_none());
     premi(&mut h, &t("Scegli la cartella"));
     assert_eq!(telefono::piano(&chiave).cartella, Some(dove));
+    h.get_by_label(&t("SMS")).scroll_to_me();
+    h.run_ok();
     h.get_by_label(&t("SMS")).click();
     h.run_ok();
     assert!(telefono::piano(&chiave).categorie.iter().any(|c| c == "sms"));
+    h.get_by_label(&t("Ogni giorno")).scroll_to_me();
+    h.run_ok();
     h.get_by_label(&t("Ogni giorno")).click();
     h.run_ok();
     assert_eq!(telefono::piano(&chiave).cadenza, "giorno");
@@ -108,4 +123,107 @@ fn il_backup_del_telefono_si_imposta_e_si_avvia() {
     premi(&mut h, &t("Ferma il backup"));
     assert_eq!(telefono::piano(&chiave).richiesta, 0);
     premi(&mut h, &t("Spegni"));
+}
+
+#[test]
+fn il_backup_del_telefono_dice_cosa_manca() {
+    use organizer_core::remoto::telefono::{self, Giro};
+    let _p = Prova::nuova();
+    let chiave = dispositivi::aggiungi("Telefono di prova", &[7; 32]).unwrap().chiave;
+    telefono::avanzamento(&chiave, Giro { finito: true, assenti: vec!["sms".into(), "contatti".into()], ..Default::default() }).unwrap();
+    let mut h = banco::apri("Remoto");
+    let quali = format!("{}, {}", t("Contatti"), t("SMS"));
+    let testo = tf("Non salvati: {0}. Sul telefono manca il permesso, o la lettura non è riuscita.", &[&quali]);
+    assert!(h.query_by_label(&testo).is_some());
+    telefono::avanzamento(&chiave, Giro { finito: true, ..Default::default() }).unwrap();
+    let mut h = banco::apri("Remoto");
+    assert!(h.query_by_label(&testo).is_none());
+}
+
+/// Con un campo sbagliato la spunta non si ricorda: altrimenti il Remoto si accenderebbe da solo con le scelte di prima.
+#[test]
+fn la_spunta_degli_avvisi_con_un_campo_sbagliato_non_accende() {
+    let _p = Prova::nuova();
+    let mut h = banco::apri("Remoto");
+    banco::sezione::<Remoto>(&mut h).campi.metti_testo("relay", "senza-porta");
+    h.get_by_label(&t("Avvisa i telefoni quando parte un gioco")).click();
+    h.run_ok();
+    assert!(banco::messaggio(&mut h).is_some());
+    banco::ok(&mut h);
+    let s = banco::sezione::<Remoto>(&mut h);
+    assert!(!s.acceso() && !s.sempre && !Scelte::leggi().sempre);
+}
+
+/// Acceso ma senza ancora una rete ne' un relay: niente QR che non porta da nessuna parte.
+#[test]
+fn senza_un_indirizzo_il_qr_non_si_apre() {
+    let p = Prova::nuova();
+    p.innesta("remoto.indirizzi", Arc::new(Vec::new) as organizer_core::remoto::server::IndirizziFinti);
+    let mut h = banco::apri("Remoto");
+    let o = organizer_core::remoto::server::Opzioni { segui: Some((Livello::Casa, 1)), sempre: true, ..Default::default() };
+    banco::sezione::<Remoto>(&mut h).servizio = Some(Servizio::avvia_con(&o, Chiavi::nuove().unwrap(), Arc::new(GestoreBase)).unwrap());
+    invito::annulla();
+    h.run_ok();
+    premi(&mut h, &t("Abbina un telefono"));
+    assert!(banco::messaggio(&mut h).is_some() && !invito::aperto());
+    banco::ok(&mut h);
+    let s = banco::sezione::<Remoto>(&mut h);
+    assert!(s.qr.is_none());
+    s.ferma();
+}
+
+/// La spunta scrive il file nel gioco, e toglierla lo cancella.
+#[test]
+fn i_dati_della_partita_si_accendono_e_si_spengono() {
+    let p = Prova::nuova();
+    p.sistema(ambiente::Sistema::Linux);
+    p.casa(&p.d);
+    let steam = ".local/share/Steam/steamapps";
+    p.file(&format!("{steam}/appmanifest_570.acf"), "\"AppState\"\n{\n\"appid\" \"570\"\n\"name\" \"Dota 2\"\n\"StateFlags\" \"4\"\n\"installdir\" \"dota\"\n}\n");
+    let sua = p.file(&format!("{steam}/common/dota/game/dota/cfg/config.cfg"), "suo");
+    let mio = sua.with_file_name("gamestate_integration").join("gamestate_integration_organizer.cfg");
+    let mut h = banco::apri("Remoto");
+    let spunta = t("Manda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)");
+    for acceso in [true, false] {
+        h.get_by_label(&spunta).scroll_to_me();
+        h.run_ok();
+        h.get_by_label(&spunta).click();
+        h.run_ok();
+        banco::aspetta(&mut h);
+        assert_eq!((mio.is_file(), partita::accesa(), banco::sezione::<Remoto>(&mut h).partita), (acceso, acceso, acceso));
+        assert!(banco::messaggio(&mut h).is_none(), "{:?}", banco::messaggio(&mut h));
+    }
+    assert!(sua.is_file());
+}
+
+/// Con la spunta il Remoto non scade, si riaccende da solo al prossimo avvio, e «Spegni» lo spegne davvero.
+#[test]
+fn avvisare_i_telefoni_lo_tiene_acceso_finche_non_si_spegne() {
+    let _p = Prova::nuova();
+    let mut h = banco::apri("Remoto");
+    let s = banco::sezione::<Remoto>(&mut h);
+    s.campi.metti_indice("livello", 3);
+    s.campi.metti_testo("relay", "127.0.0.1:9");
+    s.campi.metti_testo("minuti", "5");
+    premi(&mut h, &t("Accendi"));
+    assert!(banco::sezione::<Remoto>(&mut h).si_perde_ripartendo());
+    h.get_by_label(&t("Avvisa i telefoni quando parte un gioco")).click();
+    h.run_ok();
+    let s = banco::sezione::<Remoto>(&mut h);
+    assert!(s.acceso() && s.sempre && s.minuti == 0 && !s.si_perde_ripartendo());
+    assert!(Scelte::leggi().sempre && Scelte::leggi().minuti == 5, "i minuti di prima restano per dopo");
+    // il programma si chiude: la scelta resta scritta
+    s.alla_chiusura();
+    drop(h);
+    assert!(Scelte::leggi().sempre);
+
+    let mut h = banco::apri("Remoto");
+    h.run_ok();
+    assert!(banco::sezione::<Remoto>(&mut h).acceso(), "riacceso da solo");
+    premi(&mut h, &t("Spegni"));
+    let s = banco::sezione::<Remoto>(&mut h);
+    assert!(!s.acceso() && !s.sempre && !Scelte::leggi().sempre);
+    s.riprova = None;
+    h.run_ok();
+    assert!(!banco::sezione::<Remoto>(&mut h).acceso(), "chi lo spegne lo vuole spento");
 }

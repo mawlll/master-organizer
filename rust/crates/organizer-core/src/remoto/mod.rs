@@ -54,6 +54,8 @@ pub mod telefono_invio;
 
 #[cfg(all(test, feature = "remoto"))]
 mod prove;
+#[cfg(all(test, feature = "remoto"))]
+mod prove_attesa;
 
 #[cfg(feature = "remoto")]
 use std::fs;
@@ -105,7 +107,6 @@ pub fn in_esadecimale(byte: &[u8]) -> String {
     })
 }
 
-#[cfg(feature = "remoto")]
 /// Dall'esadecimale; `None` se non e' esadecimale o ha lunghezza dispari.
 pub fn da_esadecimale(s: &str) -> Option<Vec<u8>> {
     if !s.len().is_multiple_of(2) || !s.is_ascii() {

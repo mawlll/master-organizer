@@ -200,10 +200,11 @@ fn riconnetti<K>(connetti: &mut impl FnMut() -> Result<K, String>, ferma: &dyn F
 }
 
 /// Il giro intero. `connetti` apre un canale nuovo col PC (anche dopo una caduta); `avanza` si chiama
-/// a ogni file.
+/// a ogni file. `assenti`: le categorie che il telefono non ha potuto leggere, da dire al PC.
 pub fn copia<K: Flusso>(
     mut connetti: impl FnMut() -> Result<K, String>,
     origini: &[Origine],
+    assenti: &[String],
     ferma: &dyn Fn() -> bool,
     avanza: &dyn Fn(&Esito),
 ) -> Result<Esito, String> {
@@ -238,7 +239,14 @@ pub fn copia<K: Flusso>(
     }
     let mut e = Esito { totali: mancanti.len() as u64, ..Default::default() };
     // quanti sono si dice subito: il primo puo' essere un video da giga
-    let stato = |e: &Esito, finito| Richiesta::TelStato { fatti: e.fatti, totali: e.totali, byte: e.byte, errori: e.errori, finito };
+    let stato = |e: &Esito, finito| Richiesta::TelStato {
+        fatti: e.fatti,
+        totali: e.totali,
+        byte: e.byte,
+        errori: e.errori,
+        finito,
+        assenti: assenti.to_vec(),
+    };
     avanza(&e);
     let mut ultimo: Option<Instant> = None;
     let mut cadute = 0;

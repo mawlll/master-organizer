@@ -147,6 +147,16 @@ fn si_comprime_solo_dopo_i_due_si() {
     usa::<Giochi, _>(&mut h, Giochi::leggi);
     banco::aspetta(&mut h);
     assert_eq!(colonne(&mut h, "Vecchio"), (spazio.clone(), compresso), "riletto l'elenco si vede ancora");
+    assert_eq!(colonne(&mut h, "Online").1, t("non conviene"));
+    // chiuso e riaperto si sa ancora, e chiedere di comprimerlo risponde senza rileggerlo
+    drop(h);
+    let mut h = banco::apri("Giochi");
+    banco::aspetta(&mut h);
+    assert_eq!(colonne(&mut h, "Online").1, t("non conviene"));
+    premi(&mut h, &t("Analizza la compressione"));
+    banco::aspetta(&mut h);
+    let detto = h.state_mut().app().finestra.testo_stato().to_string();
+    assert!(detto.ends_with(&analizzati::non_riguardati(2).unwrap()), "{detto}");
     scegli(&mut h, "Vecchio");
     premi(&mut h, &t("Togli la compressione"));
     banco::aspetta(&mut h);

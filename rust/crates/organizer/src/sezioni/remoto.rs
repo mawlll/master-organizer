@@ -3,7 +3,7 @@
 //! Remoto: il telefono usa Organizer su questo PC (Disco, Duplicati, Cestino, file fra telefono e PC).
 //!
 //! Spento finche' non lo si accende, e si spegne da solo dopo i minuti scelti. Il telefono vede solo
-//! le cartelle condivise qui. Un telefono nuovo entra solo inquadrando il QR (vale 5 minuti, una
+//! le cartelle condivise qui. Un telefono nuovo entra solo col QR, o col suo testo copiato (vale 5 minuti, una
 //! volta sola); ogni telefono si puo' revocare. Il canale e' cifrato da capo a capo.
 
 use std::path::Path;
@@ -11,6 +11,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use egui::{Color32, RichText, Sense, Ui, vec2};
+use organizer_core::giochi::partita;
 use organizer_core::remoto::chiavi::Chiavi;
 use organizer_core::remoto::comandi::{self, GestoreBase};
 use organizer_core::remoto::dispositivi::{self, Dispositivo};
@@ -45,9 +46,10 @@ fn indice_di(l: Livello) -> usize {
     }
 }
 
-/// Il QR aperto: la matrice da disegnare e quando smette di valere.
+/// Il QR aperto: la matrice da disegnare, il testo che c'e' dentro e quando smette di valere.
 struct QrAperto {
     moduli: Vec<Vec<bool>>,
+    testo: String,
     scade: Instant,
 }
 
@@ -56,6 +58,14 @@ pub struct Remoto {
     servizio: Option<Servizio>,
     acceso_da: Option<Instant>,
     minuti: u32,
+    /// i telefoni aspettano che parta un gioco: il Remoto resta acceso, e si riaccende da solo
+    pub sempre: bool,
+    /// i giochi che lo sanno fare mandano anche i dati della partita
+    pub partita: bool,
+    /// quando riprovare a riaccenderlo (`None` = adesso)
+    riprova: Option<Instant>,
+    /// perche' non si e' riacceso da solo
+    guasto: Option<String>,
     qr: Option<QrAperto>,
     pub radici: Vec<std::path::PathBuf>,
     pub dispositivi: Vec<Dispositivo>,
@@ -87,6 +97,10 @@ impl Default for Remoto {
             servizio: None,
             acceso_da: None,
             minuti: s.minuti,
+            sempre: s.sempre,
+            partita: vero() && partita::accesa(),
+            riprova: None,
+            guasto: None,
             qr: None,
             radici: if vero() { comandi::radici() } else { Vec::new() },
             dispositivi: if vero() { dispositivi::elenco() } else { Vec::new() },
@@ -107,7 +121,8 @@ impl Remoto {
     fn scelte(&self) -> Result<Scelte, String> {
         let porta = self.campi.testo("porta").trim().parse::<u16>().map_err(|_| t("Porta: un numero fra 1024 e 65535."))?;
         let minuti = self.campi.testo("minuti").trim().parse::<u32>().map_err(|_| t("Minuti: un numero (0 = resta acceso finché lo spegni)."))?;
-        let s = Scelte { livello: livello_di(self.campi.indice("livello")), relay: self.campi.testo("relay").trim().to_string(), porta, minuti };
+        let relay = self.campi.testo("relay").trim().to_string();
+        let s = Scelte { livello: livello_di(self.campi.indice("livello")), relay, porta, minuti, sempre: self.sempre };
         s.controlla().map_err(|e| e.to_string())?;
         Ok(s)
     }
@@ -127,27 +142,96 @@ impl Remoto {
             f.mostra_errore(&t(TITOLO), e);
             return;
         }
-        let avvio = Chiavi::del_servizio().and_then(|c| Servizio::avvia_con(&s.opzioni(), c, Arc::new(GestoreBase)));
-        match avvio {
-            Ok(serv) => {
-                let dove: Vec<String> = serv.indirizzi().iter().map(ToString::to_string).collect();
-                f.stato(tf("Remoto acceso su: {0}", &[&dove.join(", ")]));
-                self.servizio = Some(serv);
-                self.acceso_da = Some(Instant::now());
-                self.minuti = s.minuti;
-            }
+        match self.avvia(&s) {
+            Ok(()) => f.stato(tf("Remoto acceso su: {0}", &[&self.dove()])),
             Err(e) => f.mostra_errore(&t(TITOLO), e),
         }
     }
 
+    fn avvia(&mut self, s: &Scelte) -> organizer_core::Esito<()> {
+        self.servizio = Some(Chiavi::del_servizio().and_then(|c| Servizio::avvia_con(&s.opzioni(), c, Arc::new(GestoreBase)))?);
+        self.acceso_da = Some(Instant::now());
+        self.guasto = None;
+        self.minuti = if s.sempre { 0 } else { s.minuti };
+        Ok(())
+    }
+
+    fn dove(&self) -> String {
+        let v = self.servizio.as_ref().map(Servizio::indirizzi).unwrap_or_default();
+        v.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ")
+    }
+
     pub fn spegni(&mut self, f: &mut Finestra) {
+        // chi lo spegne lo vuole spento: non si riaccende da solo un attimo dopo
+        if self.sempre {
+            self.ricorda_sempre(false, f);
+        }
+        self.ferma();
+        f.stato(t("Remoto spento."));
+    }
+
+    fn ferma(&mut self) {
         invito::annulla();
         self.qr = None;
         if let Some(s) = self.servizio.take() {
             s.ferma();
-            f.stato(t("Remoto spento."));
         }
         self.acceso_da = None;
+    }
+
+    fn ricorda_sempre(&mut self, si: bool, f: &mut Finestra) -> bool {
+        let mut s = Scelte::leggi();
+        s.sempre = si;
+        match s.salva() {
+            Ok(()) => self.sempre = si,
+            Err(e) => f.mostra_errore(&t(TITOLO), e),
+        }
+        self.sempre == si
+    }
+
+    /// La spunta: i telefoni sanno subito che e' partito un gioco solo se il Remoto resta acceso.
+    pub fn avvisa_i_telefoni(&mut self, si: bool, f: &mut Finestra) {
+        // un campo sbagliato si dice prima di ricordare la spunta: dopo, si riaccenderebbe da solo con le scelte di prima
+        if si && let Err(e) = self.scelte() {
+            f.attenzione(&t(TITOLO), e);
+            return;
+        }
+        if !self.ricorda_sempre(si, f) {
+            return;
+        }
+        // acceso com'era prima avrebbe la scadenza di prima
+        self.ferma();
+        self.accendi(f);
+    }
+
+    /// La seconda spunta: scrive o toglie il file nelle cartelle dei giochi.
+    pub fn dati_della_partita(&mut self, si: bool, f: &mut Finestra) {
+        self.partita = si;
+        f.in_fondo::<Remoto, _>(
+            &t("Dati della partita"),
+            false,
+            move |_, _| Ok(if si { partita::accendi() } else { partita::spegni().map(|()| Vec::new()) }),
+            move |s, esito, f| {
+                s.partita = partita::accesa();
+                match esito {
+                    Ok(pronti) if si && pronti.is_empty() => {
+                        f.stato(t("Dati della partita accesi. Dota 2 e Counter-Strike 2 non sono pronti su questo PC: quando lo saranno, col Remoto acceso il file si scrive da solo."));
+                    }
+                    Ok(pronti) if si => f.stato(tf("Dati della partita accesi: {0}. Se il gioco è aperto, riavvialo.", &[&pronti.join(", ")])),
+                    Ok(_) => f.stato(t("Dati della partita spenti.")),
+                    Err(e) => f.mostra_errore(&t(TITOLO), e),
+                }
+            },
+        );
+    }
+
+    /// Riaccende il Remoto che deve restare acceso, senza finestre: se non riesce riprova da solo.
+    fn riaccendi(&mut self) {
+        if !self.sempre || self.acceso() || !vero() || self.riprova.is_some_and(|x| Instant::now() < x) {
+            return;
+        }
+        self.riprova = Some(Instant::now() + Duration::from_secs(30));
+        self.guasto = self.avvia(&Scelte::leggi()).err().map(|e| e.to_string());
     }
 
     /// Apre il QR per un telefono nuovo (serve il Remoto acceso).
@@ -156,19 +240,22 @@ impl Remoto {
             f.avviso(&t(TITOLO), t("Prima accendi il Remoto."));
             return;
         };
+        let s = Scelte::leggi();
+        let relay = Some(s.relay.trim().to_string()).filter(|r| !r.is_empty() && matches!(s.livello, Livello::Automatico | Livello::Relay));
+        let indirizzi: Vec<String> = serv.indirizzi().iter().map(ToString::to_string).collect();
+        // un invito che non dice dove andare non porta da nessuna parte
+        if indirizzi.is_empty() && relay.is_none() {
+            let perche = serv.guasto();
+            f.avviso(&t(TITOLO), perche.unwrap_or_else(|| t("Nessuna rete su cui ascoltare: collega il PC alla rete di casa o a Tailscale, oppure indica un relay.")));
+            return;
+        }
         let esito = Chiavi::del_servizio().and_then(|c| {
             let codice = invito::crea()?;
-            let s = Scelte::leggi();
-            Ok(Collegamento {
-                chiave: c.pubblica,
-                codice,
-                indirizzi: serv.indirizzi().iter().map(ToString::to_string).collect(),
-                relay: Some(s.relay.trim().to_string()).filter(|r| !r.is_empty() && matches!(s.livello, Livello::Automatico | Livello::Relay)),
-            })
+            Ok(Collegamento { chiave: c.pubblica, codice, indirizzi, relay })
         });
-        match esito.map(|q| invito::qr(&q.testo())) {
-            Ok(Some(moduli)) => self.qr = Some(QrAperto { moduli, scade: Instant::now() + invito::DURATA }),
-            Ok(None) => f.attenzione(&t(TITOLO), t("Troppi indirizzi per un QR: scegli una sola strada.")),
+        match esito.map(|q| (invito::qr(&q.testo()), q.testo())) {
+            Ok((Some(moduli), testo)) => self.qr = Some(QrAperto { moduli, testo, scade: Instant::now() + invito::DURATA }),
+            Ok((None, _)) => f.attenzione(&t(TITOLO), t("Troppi indirizzi per un QR: scegli una sola strada.")),
             Err(e) => f.mostra_errore(&t(TITOLO), e),
         }
     }
@@ -226,64 +313,8 @@ impl Remoto {
             }
         }
     }
-}
 
-impl Scheda for Remoto {
-    fn titolo(&self) -> &'static str {
-        TITOLO
-    }
-
-    fn sezione(&self) -> &'static str {
-        "Remoto"
-    }
-
-    fn apri_cartella(&mut self, cartella: &Path) {
-        self.campi.metti_testo("cartella", &cartella.display().to_string());
-    }
-
-    crate::usa_campi!();
-
-    fn automazione_attiva(&self) -> bool {
-        self.acceso()
-    }
-
-    fn si_perde_ripartendo(&self) -> bool {
-        self.acceso()
-    }
-
-    fn tic(&mut self, f: &mut Finestra) {
-        // spento da solo (tempo scaduto)
-        if self.servizio.as_ref().is_some_and(|s| !s.acceso()) {
-            self.servizio = None;
-            self.acceso_da = None;
-            self.qr = None;
-            invito::annulla();
-            f.stato(t("Remoto spento: tempo scaduto."));
-        }
-        // il QR usato o scaduto si chiude; un telefono nuovo compare nell'elenco
-        if let Some(q) = &self.qr
-            && (Instant::now() >= q.scade || !invito::aperto())
-        {
-            self.qr = None;
-            self.dispositivi = dispositivi::elenco();
-        }
-        if self.servizio.is_some() {
-            // l'avanzamento e l'ultimo giro del backup arrivano dal telefono
-            self.leggi_piani();
-            f.ctx().request_repaint_after(Duration::from_secs(1));
-        }
-    }
-
-    fn mostrata(&mut self, _f: &mut Finestra) {
-        if vero() {
-            self.dispositivi = dispositivi::elenco();
-            self.radici = comandi::radici();
-        }
-        self.leggi_piani();
-        self.vedi_condivisi();
-    }
-
-    fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
+    fn contenuto(&mut self, ui: &mut Ui, f: &mut Finestra) {
         let p = f.palette();
         ui.label(
             RichText::new(t("Il telefono usa Organizer su questo PC: Disco, Duplicati, Cestino e file fra telefono e PC. Vede solo le cartelle condivise qui sotto. Il collegamento è cifrato da capo a capo."))
@@ -308,8 +339,15 @@ impl Scheda for Remoto {
                     self.abbina(f);
                 }
                 if let Some(serv) = &self.servizio {
-                    let dove: Vec<String> = serv.indirizzi().iter().map(ToString::to_string).collect();
-                    let mut riga = if dove.is_empty() { t("Acceso (solo relay)") } else { tf("Acceso su {0}", &[&dove.join(", ")]) };
+                    let dove = self.dove();
+                    let solo_relay = self.campi.indice("livello") == indice_di(Livello::Relay);
+                    let mut riga = if !dove.is_empty() {
+                        tf("Acceso su {0}", &[&dove])
+                    } else if solo_relay {
+                        t("Acceso (solo relay)")
+                    } else {
+                        serv.guasto().unwrap_or_else(|| t("Acceso, aspetto la rete"))
+                    };
                     if let Some(da) = self.acceso_da
                         && self.minuti > 0
                     {
@@ -318,20 +356,48 @@ impl Scheda for Remoto {
                     }
                     ui.label(RichText::new(riga).color(p.testo));
                 }
-            } else if ui.add(Pulsante::new(t("Accendi"), p)).clicked() {
-                self.accendi(f);
+            } else {
+                if ui.add(Pulsante::new(t("Accendi"), p)).clicked() {
+                    self.accendi(f);
+                }
+                // doveva riaccendersi da solo, e non riesce
+                if let Some(e) = self.guasto.as_ref().filter(|_| self.sempre) {
+                    ui.label(RichText::new(e).color(p.testo));
+                }
             }
         });
+        let mut si = self.sempre;
+        if ui.checkbox(&mut si, t("Avvisa i telefoni quando parte un gioco")).changed() {
+            self.avvisa_i_telefoni(si, f);
+        }
+        ui.label(RichText::new(t("Il Remoto resta acceso e si riaccende insieme a Master Organizer. Sul telefono accendi l'avviso nella pagina di questo PC: quando parte un gioco arriva una notifica, e da lì si apre il pannello con lo stato del computer.")).color(p.muto));
+        let mut si = self.partita;
+        if ui.add_enabled(!f.occupato(), egui::Checkbox::new(&mut si, t("Manda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)"))).changed() {
+            self.dati_della_partita(si, f);
+        }
+        ui.label(RichText::new(t("Eroe, vita, oro, uccisioni e ricariche accanto ai numeri del computer. Usa la «Game State Integration» di Valve: Master Organizer scrive un suo file nella cartella del gioco e il gioco gli manda i dati, solo su questo PC; il gioco aperto non viene toccato. Serve il Remoto acceso e vale dal prossimo avvio del gioco. Togliendo la spunta il file si cancella. Secondo Valve in Dota 2 può costare qualche fotogramma.")).color(p.muto));
+        if self.partita && self.acceso() && partita::porta_occupata() {
+            ui.label(RichText::new(tf("La porta {0} è usata da un altro programma: i dati della partita non arrivano.", &[&partita::PORTA])).color(p.testo));
+        }
         if let Some(q) = &self.qr {
             ui.add_space(6.0);
             let resta = q.scade.saturating_duration_since(Instant::now()).as_secs();
             ui.label(RichText::new(tf("Inquadra il QR con Organizer sul telefono. Vale ancora {0} secondi, per un solo telefono.", &[&resta])).color(p.testo));
             let moduli = q.moduli.clone();
             Self::disegna_qr(ui, &moduli);
-            if ui.add(Pulsante::new(t("Chiudi il QR"), p)).clicked() {
-                invito::annulla();
-                self.qr = None;
-            }
+            ui.horizontal_wrapped(|ui| {
+                if ui.add(Pulsante::new(t("Copia il codice"), p)).clicked()
+                    && let Some(q) = &self.qr
+                {
+                    ui.ctx().copy_text(q.testo.clone());
+                    f.stato(t("Codice copiato: sul telefono premi «Incolla il codice»."));
+                }
+                if ui.add(Pulsante::new(t("Chiudi il QR"), p)).clicked() {
+                    invito::annulla();
+                    self.qr = None;
+                }
+            });
+            ui.label(RichText::new(t("Senza fotocamera, copia il codice e mandalo al telefono: vale come il QR, una volta sola e finché resta aperto. Chi lo riceve può abbinare il suo telefono a questo PC.")).color(p.muto));
         }
         ui.add_space(10.0);
         ui.label(RichText::new(t("Cartelle condivise con il telefono")).strong().color(p.testo));
@@ -376,6 +442,76 @@ impl Scheda for Remoto {
             self.revoca(i, f);
         }
         self.disegna_backup(ui, f);
+    }
+}
+
+impl Scheda for Remoto {
+    fn titolo(&self) -> &'static str {
+        TITOLO
+    }
+
+    fn sezione(&self) -> &'static str {
+        "Remoto"
+    }
+
+    fn apri_cartella(&mut self, cartella: &Path) {
+        self.campi.metti_testo("cartella", &cartella.display().to_string());
+    }
+
+    crate::usa_campi!();
+
+    fn automazione_attiva(&self) -> bool {
+        self.acceso() || self.sempre
+    }
+
+    fn riaccendi_da_sistema(&mut self, _f: &mut Finestra) {
+        self.riaccendi();
+    }
+
+    fn si_perde_ripartendo(&self) -> bool {
+        self.acceso() && !self.sempre
+    }
+
+    fn alla_chiusura(&mut self) {
+        self.sempre = false; // solo qui: la scelta scritta resta
+    }
+
+    fn tic(&mut self, f: &mut Finestra) {
+        self.riaccendi();
+        // spento da solo (tempo scaduto)
+        if self.servizio.as_ref().is_some_and(|s| !s.acceso()) {
+            self.servizio = None;
+            self.acceso_da = None;
+            self.qr = None;
+            invito::annulla();
+            f.stato(t("Remoto spento: tempo scaduto."));
+        }
+        // il QR usato o scaduto si chiude; un telefono nuovo compare nell'elenco
+        if let Some(q) = &self.qr
+            && (Instant::now() >= q.scade || !invito::aperto())
+        {
+            self.qr = None;
+            self.dispositivi = dispositivi::elenco();
+        }
+        if self.servizio.is_some() {
+            // l'avanzamento e l'ultimo giro del backup arrivano dal telefono
+            self.leggi_piani();
+            f.ctx().request_repaint_after(Duration::from_secs(1));
+        }
+    }
+
+    fn mostrata(&mut self, _f: &mut Finestra) {
+        if vero() {
+            self.dispositivi = dispositivi::elenco();
+            self.radici = comandi::radici();
+        }
+        self.leggi_piani();
+        self.vedi_condivisi();
+    }
+
+    fn disegna(&mut self, ui: &mut Ui, f: &mut Finestra) {
+        // in una finestra bassa il riquadro del backup resterebbe sotto il bordo
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contenuto(ui, f));
     }
 }
 

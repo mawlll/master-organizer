@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -245,6 +245,187 @@ pub fn scarica(f: &mut dyn Flusso, percorso: &str, da_byte: u64, ancora: &dyn Fn
     rispondi(f, &Risposta::FineInvio { sha256: in_esadecimale(&h.finalize()) })
 }
 
+/// Un file del backup del telefono: la sua cartella sul PC e la data da dargli.
+pub(super) struct Copia<'a> {
+    pub base: &'a Path,
+    pub modificato: u64,
+}
+
+/// Sotto questo peso rimandare un file costa meno che cercarne uno uguale altrove.
+const GEMELLO_MINIMO: u64 = 64 * 1024;
+/// Quanto si puo' leggere sul PC in cerca di un gemello: oltre, il file si fa mandare.
+const GEMELLO_TEMPO: Duration = Duration::from_secs(100);
+/// Ogni quanto si richiede se il telefono e' ancora abilitato (sono due file da rileggere).
+const GEMELLO_CONTROLLO: Duration = Duration::from_millis(500);
+/// Ogni quanto si rilegge l'elenco dei file gia' salvati (quelli che arrivano si aggiungono da soli).
+const INDICE_DURA: Duration = Duration::from_secs(3600);
+
+/// I file gia' salvati di un telefono, per peso. Serve solo a trovare i candidati: decide l'impronta.
+struct Indice {
+    letto: Instant,
+    per_peso: BTreeMap<u64, Vec<PathBuf>>,
+}
+
+type IndiceDi = Arc<Mutex<Option<Indice>>>;
+
+/// Uno per telefono (la chiave e' la sua cartella): due telefoni insieme non si aspettano.
+fn indice_di(base: &Path) -> IndiceDi {
+    static INDICI: Mutex<BTreeMap<PathBuf, IndiceDi>> = Mutex::new(BTreeMap::new());
+    INDICI.lock().unwrap_or_else(|e| e.into_inner()).entry(base.to_path_buf()).or_default().clone()
+}
+
+/// Le impronte gia' cercate senza trovarle. Il telefono aspetta la risposta pochi secondi e riprova una
+/// volta sola: se si rileggesse tutto anche allora, un file grande non arriverebbe mai.
+static SENZA_GEMELLO: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+
+fn gemelli(base: &Path, byte: u64, intanto: &mut dyn FnMut() -> io::Result<()>) -> Vec<PathBuf> {
+    fn giu(
+        c: &Path,
+        profondita: usize,
+        per_peso: &mut BTreeMap<u64, Vec<PathBuf>>,
+        intanto: &mut dyn FnMut() -> io::Result<()>,
+    ) -> io::Result<()> {
+        let Ok(it) = fs::read_dir(c) else { return Ok(()) };
+        for v in it.flatten() {
+            intanto()?;
+            // senza seguire i collegamenti
+            let Ok(m) = v.metadata() else { continue };
+            if m.is_dir() && profondita < 40 {
+                giu(&v.path(), profondita + 1, per_peso, intanto)?;
+            } else if m.is_file() && m.len() >= GEMELLO_MINIMO && !v.file_name().to_string_lossy().ends_with(PARZIALE) {
+                per_peso.entry(m.len()).or_default().push(v.path());
+            }
+        }
+        Ok(())
+    }
+    let indice = indice_di(base);
+    let mut i = indice.lock().unwrap_or_else(|e| e.into_inner());
+    if i.as_ref().is_none_or(|x| x.letto.elapsed() > INDICE_DURA) {
+        let mut per_peso = BTreeMap::new();
+        match giu(base, 0, &mut per_peso, intanto) {
+            // un disco troppo lento: ci si accontenta di quello che si e' visto
+            Err(e) if e.kind() != io::ErrorKind::TimedOut => return Vec::new(),
+            _ => *i = Some(Indice { letto: Instant::now(), per_peso }),
+        }
+    }
+    i.as_ref().and_then(|x| x.per_peso.get(&byte)).cloned().unwrap_or_default()
+}
+
+/// Un file appena salvato entra nell'elenco: il suo doppione, piu' avanti nello stesso giro, non si manda.
+fn annota(base: &Path, byte: u64, p: &Path) {
+    let indice = indice_di(base);
+    let mut i = indice.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(x) = i.as_mut().filter(|_| byte >= GEMELLO_MINIMO) {
+        x.per_peso.entry(byte).or_default().push(p.to_path_buf());
+    }
+}
+
+/// Copia `da` in `a` e restituisce l'impronta di quello che ha scritto davvero.
+fn copia_con_impronta(da: &Path, a: &Path, intanto: &mut dyn FnMut() -> io::Result<()>) -> io::Result<String> {
+    let mut file = File::open(da)?;
+    let mut out = OpenOptions::new().create_new(true).write(true).open(a)?;
+    let mut h = Sha256::new();
+    let mut buf = vec![0u8; 1 << 20];
+    loop {
+        let n = file.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        let pezzo = buf.get(..n).unwrap_or_default();
+        h.update(pezzo);
+        out.write_all(pezzo)?;
+        intanto()?;
+    }
+    out.sync_all()?;
+    Ok(in_esadecimale(&h.finalize()))
+}
+
+fn metti_data(p: &Path, secondi: u64) {
+    if let Some(data) = UNIX_EPOCH.checked_add(Duration::from_secs(secondi)) {
+        // se non riesce il file resta buono, al giro dopo si riconosce di meno
+        let _ = OpenOptions::new().write(true).open(p).and_then(|x| x.set_modified(data));
+    }
+}
+
+/// Il file intero nel parziale prende il suo nome, mai sopra un altro.
+fn concludi(parziale: &Path, c: &Path, nome: &str, copia: Option<&Copia>) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let dest = nome_libero(&c.join(nome), None);
+    crate::sicuro::rinomina_esclusiva(parziale, &dest)?;
+    crate::sicuro::segna_da_fuori(&dest);
+    // dopo la marca di Windows, che scrivendo aggiorna la data del file
+    if let Some(x) = copia {
+        metti_data(&dest, x.modificato);
+        if let Ok(m) = fs::metadata(&dest) {
+            annota(x.base, m.len(), &dest);
+        }
+    }
+    Ok(dest)
+}
+
+/// Lo stesso contenuto e' gia' sul PC? Con lo stesso nome si aggiorna solo la data; altrove (file
+/// spostato o rinominato sul telefono) si copia sul PC, senza farlo rimandare.
+fn da_gemello(c: &Path, nome: &str, byte: u64, sha256: &str, copia: &Copia, ancora: &dyn Fn() -> bool) -> Option<PathBuf> {
+    if SENZA_GEMELLO.lock().unwrap_or_else(|e| e.into_inner()).contains(&sha256.to_ascii_lowercase()) {
+        return None;
+    }
+    let trovato = cerca_gemello(c, nome, byte, sha256, copia, ancora);
+    if trovato.is_none() && ancora() {
+        SENZA_GEMELLO.lock().unwrap_or_else(|e| e.into_inner()).insert(sha256.to_ascii_lowercase());
+    }
+    trovato
+}
+
+fn cerca_gemello(c: &Path, nome: &str, byte: u64, sha256: &str, copia: &Copia, ancora: &dyn Fn() -> bool) -> Option<PathBuf> {
+    let tempo = crate::innesto!("gemello.tempo", Duration).unwrap_or(GEMELLO_TEMPO);
+    let inizio = Instant::now();
+    let mut controllato = inizio;
+    let mut intanto = || {
+        if inizio.elapsed() >= tempo {
+            return Err(io::ErrorKind::TimedOut.into());
+        }
+        if controllato.elapsed() >= GEMELLO_CONTROLLO {
+            controllato = Instant::now();
+            if !ancora() {
+                return Err(io::ErrorKind::Interrupted.into());
+            }
+        }
+        Ok(())
+    };
+    let mut scartati = Vec::new();
+    for (p, _) in super::telefono::con_questo_nome(c, nome).filter(|(_, m)| m.len() == byte) {
+        if impronta_con(&p, &mut intanto).is_ok_and(|i| i.eq_ignore_ascii_case(sha256)) {
+            metti_data(&p, copia.modificato);
+            return Some(p);
+        }
+        scartati.push(p);
+    }
+    // un invio a meta' si riprende
+    if byte < GEMELLO_MINIMO || parziale_di(c, nome).exists() {
+        return None;
+    }
+    // un altro nome: se il programma si chiude a meta' non si scambia per un invio da riprendere. Col
+    // punto davanti non puo' essere quello di un altro file: `ripulisci` non ne lascia
+    let parziale = parziale_di(c, &format!(".{nome}"));
+    let _ = fs::remove_file(&parziale);
+    let gia = PRENOTATI.fetch_add(byte, Ordering::SeqCst);
+    let _prenotazione = Prenotazione(byte);
+    if crate::archivi::spazio_libero(c).ok()? < byte.saturating_add(MARGINE).saturating_add(gia) {
+        return None;
+    }
+    for p in gemelli(copia.base, byte, &mut intanto).into_iter().filter(|p| !scartati.contains(p)) {
+        if copia_con_impronta(&p, &parziale, &mut intanto).is_ok_and(|i| i.eq_ignore_ascii_case(sha256))
+            && let Ok(dest) = concludi(&parziale, c, nome, Some(copia))
+        {
+            return Some(dest);
+        }
+        let _ = fs::remove_file(&parziale);
+        if inizio.elapsed() >= tempo {
+            break;
+        }
+    }
+    None
+}
+
 fn parziale_di(cartella: &Path, nome: &str) -> PathBuf {
     cartella.join(format!("{nome}{PARZIALE}"))
 }
@@ -259,22 +440,22 @@ pub fn carica(f: &mut dyn Flusso, cartella: &str, nome: &str, byte: u64, sha256:
     ricevi_in(f, &c, &nome, byte, sha256, None, ancora)
 }
 
-/// La ricezione vera, in una cartella e con un nome gia' controllati. `modificato`: la data da dare
-/// al file (il backup del telefono la usa per riconoscere quello che ha gia').
+/// La ricezione vera, in una cartella e con un nome gia' controllati. `copia`: e' il backup del
+/// telefono, che dalla data riconosce quello che ha gia'.
 pub(super) fn ricevi_in(
     f: &mut dyn Flusso,
     c: &Path,
     nome: &str,
     byte: u64,
     sha256: &str,
-    modificato: Option<u64>,
+    copia: Option<&Copia>,
     ancora: &dyn Fn() -> bool,
 ) -> io::Result<()> {
     if let Some(no) = annuncio_sbagliato(byte, sha256) {
         return rispondi(f, &no);
     }
     // nel backup del telefono i parziali si riprendono, e rileggere la cartella a ogni foto costa
-    if modificato.is_none() {
+    if copia.is_none() {
         togli_parziali_vecchi(c);
     }
     let parziale = parziale_di(c, nome);
@@ -282,10 +463,13 @@ pub(super) fn ricevi_in(
         return rispondi(f, &Risposta::errore("occupato", "questo file sta già arrivando"));
     };
     // arrivato tutto, ma il canale e' caduto prima della risposta: rimandarlo ne farebbe un doppione
-    if let Some(m) = modificato
-        && super::telefono::presente(c, &[nome.to_string()], byte, m)
-    {
-        return rispondi(f, &Risposta::Ricevuto { percorso: c.join(nome).to_string_lossy().into_owned() });
+    if let Some(x) = copia {
+        if super::telefono::presente(c, &[nome.to_string()], byte, x.modificato) {
+            return rispondi(f, &Risposta::Ricevuto { percorso: c.join(nome).to_string_lossy().into_owned() });
+        }
+        if let Some(p) = da_gemello(c, nome, byte, sha256, x, ancora) {
+            return rispondi(f, &Risposta::Ricevuto { percorso: p.to_string_lossy().into_owned() });
+        }
     }
     // un parziale vecchio piu' lungo del file annunciato non e' di questo file: si riparte
     let gia = fs::metadata(&parziale).map(|m| m.len()).unwrap_or(0);
@@ -341,19 +525,14 @@ pub(super) fn ricevi_in(
         let _ = fs::remove_file(&parziale);
         return rispondi(f, &Risposta::errore("impronta_diversa", "il file arrivato non corrisponde: riprova"));
     }
-    let dest = nome_libero(&c.join(nome), None);
-    if let Err(e) = crate::sicuro::rinomina_esclusiva(&parziale, &dest) {
-        return rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string()));
+    match concludi(&parziale, c, nome, copia) {
+        Ok(dest) => {
+            // adesso c'e': se cambia nome o data si deve ritrovare
+            SENZA_GEMELLO.lock().unwrap_or_else(|e| e.into_inner()).remove(&sha256.to_ascii_lowercase());
+            rispondi(f, &Risposta::Ricevuto { percorso: dest.to_string_lossy().into_owned() })
+        }
+        Err(e) => rispondi(f, &Risposta::errore("non_scrivibile", &e.to_string())),
     }
-    crate::sicuro::segna_da_fuori(&dest);
-    // dopo la marca di Windows, che scrivendo aggiorna la data del file
-    if let Some(s) = modificato
-        && let Some(data) = UNIX_EPOCH.checked_add(Duration::from_secs(s))
-    {
-        // se non riesce il file resta buono, al giro dopo si riconosce di meno
-        let _ = OpenOptions::new().write(true).open(&dest).and_then(|x| x.set_modified(data));
-    }
-    rispondi(f, &Risposta::Ricevuto { percorso: dest.to_string_lossy().into_owned() })
 }
 
 /// L'impronta SHA-256 di un file, in esadecimale.

@@ -2,7 +2,7 @@
 # Binario statico (musl) in un'immagine vuota: niente shell, niente pacchetti, utente senza privilegi.
 #   docker build -t organizer-relay -f relay/Dockerfile .        (dalla cartella rust)
 #   docker run -d --name organizer-relay --restart unless-stopped -p 47475:47475 \
-#       --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 128m organizer-relay
+#       --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 1024 --ulimit nofile=8192 --memory 128m organizer-relay
 FROM rust:1.100.1-alpine AS costruzione
 RUN apk add --no-cache musl-dev
 WORKDIR /src

@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Le operazioni che l'app chiede al nucleo. Ognuna riceve un JSON e restituisce un JSON:
-//! `{"ok": true, ...}` oppure `{"ok": false, "errore": "testo"}`.
+//! `{"ok": true, ...}` oppure `{"ok": false, "errore": "testo"}`, con un `codice` quando l'app deve distinguerlo:
+//! `non_risponde`, `pc_non_trovato`, `fermata`, `comando_sconosciuto`.
 //!
 //! - `avvia` {dati, casa, lingua}: la cartella dei dati dell'app e la memoria del telefono.
 //! - `pc`: i PC abbinati. `abbina` {testo, nome}: il testo del QR mostrato dal PC.
 //!   `togli_pc` {id}, `rinomina_pc` {id, nome}, `livello_pc` {id, livello}.
 //! - `comando` {pc, richiesta}: un comando del protocollo con una risposta sola.
+//! - `pannello` {pc, richiesta}: come `comando`, col canale tenuto aperto fra una lettura e l'altra.
+//!   `chiudi_pannello` {pc}.
+//! - `attendi_gioco` {pc, noto, secondi}: il gioco aperto sul PC; torna quando non e' piu' quello di `noto`, o alla
+//!   fine dei secondi. Il canale resta aperto per la domanda dopo. `ferma_attesa` {pc}: la interrompe.
 //! - `locale` {richiesta}: lo stesso comando eseguito sul telefono (Disco, Duplicati, Cestino...),
 //!   solo nelle cartelle scelte con `condividi_locale` {cartella} (`togli_locale` {cartella}).
 //! - `scarica` {pc, percorso, cartella}: un file del PC nella cartella del telefono.
@@ -16,12 +21,14 @@
 //! - `avanzamento`: byte fatti e totali del trasferimento in corso. `ferma`: lo interrompe (il
 //!   parziale resta: la volta dopo si riprende da li').
 
+use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Seek, SeekFrom, Write};
-use std::net::TcpStream;
+use std::net::{Shutdown, SocketAddr, TcpStream};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -34,8 +41,8 @@ use organizer_core::remoto::condivisione::{impronta_file, nome_accettabile};
 use organizer_core::remoto::dispositivi::Dispositivo;
 use organizer_core::remoto::invito::Collegamento;
 use organizer_core::remoto::protocollo::{Richiesta, Risposta};
-use organizer_core::remoto::server::Gestore;
-use organizer_core::remoto::strade::Livello;
+use organizer_core::remoto::server::{Contesto, Gestore};
+use organizer_core::remoto::strade::{Livello, Strada, strada};
 use organizer_core::remoto::telefono_invio::{Origine, copia};
 use organizer_core::remoto::{cliente, da_esadecimale, in_esadecimale};
 
@@ -51,7 +58,26 @@ static TRASFERIMENTO: Mutex<()> = Mutex::new(());
 /// Il file dei PC si legge e si scrive uno alla volta.
 static ELENCO: Mutex<()> = Mutex::new(());
 
-type Esito = Result<Value, String>;
+type Esito = Result<Value, Guasto>;
+
+/// Un errore per chi legge, col codice per l'app quando serve.
+#[derive(Debug, Default)]
+pub struct Guasto {
+    testo: String,
+    codice: &'static str,
+}
+
+impl<T: Into<String>> From<T> for Guasto {
+    fn from(testo: T) -> Self {
+        Guasto { testo: testo.into(), codice: "" }
+    }
+}
+
+impl Guasto {
+    fn con(codice: &'static str, testo: &str) -> Self {
+        Guasto { testo: testo.into(), codice }
+    }
+}
 
 /// Un PC abbinato.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -70,14 +96,15 @@ pub struct Pc {
 
 /// Esegue un'operazione. Non va mai in errore: un problema diventa `{"ok": false, "errore": ...}`.
 pub fn chiama(richiesta: &str) -> String {
-    let esito = serde_json::from_str::<Value>(richiesta).map_err(|_| "richiesta non valida".to_string()).and_then(|v| esegui(&v));
+    let esito = serde_json::from_str::<Value>(richiesta).map_err(|_| "richiesta non valida".into()).and_then(|v| esegui(&v));
     let risposta = match esito {
         Ok(Value::Object(mut m)) => {
             m.insert("ok".into(), Value::Bool(true));
             Value::Object(m)
         }
         Ok(altro) => json!({"ok": true, "valore": altro}),
-        Err(e) => json!({"ok": false, "errore": e}),
+        Err(e) if e.codice.is_empty() => json!({"ok": false, "errore": e.testo}),
+        Err(e) => json!({"ok": false, "errore": e.testo, "codice": e.codice}),
     };
     risposta.to_string()
 }
@@ -112,7 +139,20 @@ fn esegui(v: &Value) -> Esito {
                 Some(p)
             })
         }
-        "comando" => comando(testo(v, "pc")?, richiesta(v)?),
+        "comando" => comando(testo(v, "pc")?, &richiesta(v)?),
+        "pannello" => pannello(testo(v, "pc")?, &richiesta(v)?),
+        "chiudi_pannello" => {
+            linea(Uso::Pannello, testo(v, "pc")?).chiudi();
+            Ok(json!({}))
+        }
+        "attendi_gioco" => {
+            let secondi = v.get("secondi").and_then(Value::as_u64).unwrap_or(0).min(300);
+            attendi_gioco(testo(v, "pc")?, testo(v, "noto")?, secondi as u32)
+        }
+        "ferma_attesa" => {
+            linea(Uso::Attesa, testo(v, "pc")?).ferma();
+            Ok(json!({}))
+        }
         "locale" => locale(richiesta(v)?),
         "condividi_locale" => {
             comandi::aggiungi_radice(Path::new(testo(v, "cartella")?)).map_err(err)?;
@@ -124,7 +164,7 @@ fn esegui(v: &Value) -> Esito {
         }
         "scarica" => scarica(testo(v, "pc")?, testo(v, "percorso")?, Path::new(testo(v, "cartella")?)),
         "carica" => carica(testo(v, "pc")?, Path::new(testo(v, "file")?), testo(v, "cartella")?),
-        "backup" => backup(testo(v, "pc")?, v.get("origini").and_then(Value::as_array).ok_or("manca origini")?),
+        "backup" => backup(testo(v, "pc")?, v.get("origini").and_then(Value::as_array).ok_or("manca origini")?, v.get("assenti")),
         "avanzamento" => Ok(json!({"fatti": FATTI.load(Ordering::SeqCst), "totale": TOTALE.load(Ordering::SeqCst)})),
         // il giro di backup azzera «ferma» all'inizio, non dopo aver preparato i dati
         "backup_inizio" => {
@@ -135,7 +175,7 @@ fn esegui(v: &Value) -> Esito {
             FERMA.store(true, Ordering::SeqCst);
             Ok(json!({}))
         }
-        altro => Err(format!("operazione sconosciuta: {altro}")),
+        altro => Err(format!("operazione sconosciuta: {altro}").into()),
     }
 }
 
@@ -180,8 +220,8 @@ fn salva_pc(v: &[Pc]) -> Result<(), String> {
     fs::rename(&tmp, &f).map_err(err)
 }
 
-fn trova_pc(id: &str) -> Result<Pc, String> {
-    elenco_pc().into_iter().find(|p| p.id == id).ok_or_else(|| "PC non trovato".to_string())
+fn trova_pc(id: &str) -> Result<Pc, Guasto> {
+    elenco_pc().into_iter().find(|p| p.id == id).ok_or_else(|| Guasto::con("pc_non_trovato", "PC non trovato"))
 }
 
 /// Cambia (o toglie, se `f` da' None) un PC.
@@ -201,14 +241,14 @@ fn chiavi() -> Result<Chiavi, String> {
     Chiavi::del_servizio().map_err(err)
 }
 
-fn apri(pc: &Pc) -> Result<Canale<TcpStream>, String> {
+fn apri(pc: &Pc) -> Result<Canale<TcpStream>, Guasto> {
     let c = Collegamento {
         chiave: da_esadecimale(&pc.chiave).ok_or("chiave del PC rovinata")?,
         codice: Vec::new(),
         indirizzi: pc.indirizzi.clone(),
         relay: pc.relay.clone(),
     };
-    cliente::collega(&c, pc.livello, &chiavi()?, "", "").map_err(|_| "il PC non risponde: è acceso, con il Remoto attivo e sulla stessa rete?".to_string())
+    cliente::collega(&c, pc.livello, &chiavi()?, "", "").map_err(|_| Guasto::con("non_risponde", "il PC non risponde: è acceso, con il Remoto attivo e sulla stessa rete?"))
 }
 
 fn abbina(qr: &str, nome: &str) -> Esito {
@@ -247,14 +287,174 @@ fn trasferimento(r: &Richiesta) -> bool {
     matches!(r, Richiesta::Scarica { .. } | Richiesta::Carica { .. })
 }
 
-fn comando(id: &str, r: Richiesta) -> Esito {
-    if trasferimento(&r) {
+fn comando(id: &str, r: &Richiesta) -> Esito {
+    if trasferimento(r) {
         return Err("per i file: scarica o carica".into());
     }
     let mut k = apri(&trova_pc(id)?)?;
-    k.invia_json(&r).map_err(err)?;
+    k.invia_json(r).map_err(err)?;
     let risposta: Value = k.ricevi_json().map_err(err)?;
     Ok(json!({"risposta": risposta}))
+}
+
+// --- canali che restano aperti ---------------------------------------------------------------------
+
+/// A cosa serve un canale tenuto aperto: l'attesa e il pannello non si aspettano a vicenda.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Uso {
+    Attesa,
+    Pannello,
+}
+
+/// Un canale verso un PC che resta aperto fra una domanda e l'altra: aprirne uno ogni secondo costa a tutti e due.
+#[derive(Default)]
+struct Linea {
+    canale: Mutex<Option<Canale<TcpStream>>>,
+    /// lo stesso collegamento, per chiuderlo da un altro filo mentre si aspetta
+    presa: Mutex<Option<TcpStream>>,
+    fermata: AtomicBool,
+}
+
+static LINEE: Mutex<BTreeMap<(Uso, String), Arc<Linea>>> = Mutex::new(BTreeMap::new());
+
+fn linea(uso: Uso, id: &str) -> Arc<Linea> {
+    let mut l = LINEE.lock().unwrap_or_else(|e| e.into_inner());
+    // un PC che non c'e' piu' non lascia niente qui
+    if l.len() > 2 * MASSIMO_PC {
+        l.retain(|_, x| Arc::strong_count(x) > 1);
+    }
+    Arc::clone(l.entry((uso, id.to_string())).or_default())
+}
+
+impl Linea {
+    /// Una domanda e la sua risposta. Un canale di prima puo' essere caduto senza che si sappia: se non va se ne apre
+    /// uno nuovo, una volta sola.
+    fn chiedi(&self, id: &str, r: &Richiesta, tempo: Duration) -> Result<Value, Guasto> {
+        let mut c = self.canale.lock().unwrap_or_else(|e| e.into_inner());
+        loop {
+            if self.fermata.load(Ordering::SeqCst) {
+                *c = None;
+                return Err(Guasto::con("fermata", "fermata"));
+            }
+            let nuovo = c.is_none();
+            if nuovo {
+                let k = apri(&trova_pc(id)?)?;
+                *self.presa.lock().unwrap_or_else(|e| e.into_inner()) = k.flusso().try_clone().ok();
+                *c = Some(k);
+                // fermata mentre si apriva: chi l'ha chiesto non aveva ancora niente da chiudere
+                if self.fermata.load(Ordering::SeqCst) {
+                    continue;
+                }
+            }
+            let Some(k) = c.as_mut() else { continue };
+            let esito = k.invia_json(r).and_then(|()| self.arriva(k, tempo)).and_then(|()| k.ricevi_json::<Value>());
+            match esito {
+                Ok(v) => return Ok(v),
+                Err(_) => {
+                    *c = None;
+                    if nuovo && !self.fermata.load(Ordering::SeqCst) {
+                        return Err(Guasto::con("non_risponde", "il PC non risponde: è acceso, con il Remoto attivo e sulla stessa rete?"));
+                    }
+                }
+            }
+        }
+    }
+
+    /// Aspetta che la risposta cominci ad arrivare. Sul telefono in un colpo solo: chiudere il collegamento sveglia chi
+    /// legge, e un'attesa a pezzetti sveglierebbe il processore per niente. Windows (i collaudi) non si sveglia.
+    fn arriva(&self, k: &mut Canale<TcpStream>, tempo: Duration) -> io::Result<()> {
+        let fine = Instant::now() + tempo;
+        let passo = if cfg!(windows) { Duration::from_millis(100) } else { tempo };
+        k.attesa(passo.min(tempo))?;
+        loop {
+            match k.flusso().peek(&mut [0]) {
+                Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()),
+                Ok(_) => return k.attesa(Duration::from_secs(10)),
+                Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+                Err(e) if !matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => return Err(e),
+                Err(_) if Instant::now() < fine && !self.fermata.load(Ordering::SeqCst) => {}
+                Err(e) => return Err(e),
+            }
+        }
+    }
+
+    fn ferma(&self) {
+        self.fermata.store(true, Ordering::SeqCst);
+        self.stacca();
+    }
+
+    /// Chi sta aspettando si accorge subito che il collegamento non c'e' piu'.
+    fn stacca(&self) {
+        if let Some(s) = self.presa.lock().unwrap_or_else(|e| e.into_inner()).take() {
+            let _ = s.shutdown(Shutdown::Both);
+        }
+    }
+
+    fn chiudi(&self) {
+        self.stacca();
+        // una lettura in corso lo toglie da sola quando si accorge
+        if let Ok(mut c) = self.canale.try_lock() {
+            *c = None;
+        }
+    }
+}
+
+fn pannello(id: &str, r: &Richiesta) -> Esito {
+    if trasferimento(r) || r.lunga() {
+        return Err("non dal pannello".into());
+    }
+    Ok(json!({"risposta": linea(Uso::Pannello, id).chiedi(id, r, Duration::from_secs(10))?}))
+}
+
+fn attendi_gioco(id: &str, noto: &str, secondi: u32) -> Esito {
+    let l = linea(Uso::Attesa, id);
+    l.fermata.store(false, Ordering::SeqCst);
+    let r = Richiesta::GiocoAperto { noto: noto.into(), attendi: secondi };
+    let v = l.chiedi(id, &r, Duration::from_secs(u64::from(secondi) + 15))?;
+    match serde_json::from_value::<Risposta>(v) {
+        Ok(Risposta::GiocoAperto(g)) => {
+            tieni_indirizzi(id, &g.indirizzi);
+            Ok(json!({"segno": g.segno, "gioco": g.gioco, "sempre": g.sempre}))
+        }
+        // un Organizer di prima, o senza i giochi
+        Ok(Risposta::Errore { codice, messaggio }) if codice == "comando_sconosciuto" || codice == "non_disponibile" => {
+            Err(Guasto { testo: messaggio, codice: "comando_sconosciuto" })
+        }
+        Ok(altro) => Err(errore_remoto(altro)),
+        Err(_) => Err("risposta inattesa dal PC".into()),
+    }
+}
+
+/// Il PC dice dove ascolta adesso: se si aggiunge una strada (Tailscale) o ne cambia una mentre l'altra regge, il
+/// telefono la impara senza rifare il QR. Solo indirizzi di casa o di Tailscale, come nel QR. Di una strada che adesso
+/// manca (Tailscale che parte dopo il Remoto) si tengono quelli di prima: fuori casa puo' essere l'unica.
+fn tieni_indirizzi(id: &str, detti: &[String]) {
+    let Ok(prima) = trova_pc(id).map(|p| p.indirizzi) else { return };
+    let buoni = uniti(detti, &prima);
+    if buoni == prima {
+        return;
+    }
+    let _ = cambia_pc(id, |mut p| {
+        p.indirizzi = buoni;
+        Some(p)
+    });
+}
+
+pub(crate) fn uniti(detti: &[String], prima: &[String]) -> Vec<String> {
+    let con_strada = |v: &[String]| -> Vec<(Strada, String)> {
+        v.iter().filter_map(|a| a.parse::<SocketAddr>().ok()).filter_map(|a| Some((strada(&a.ip())?, a.to_string()))).collect()
+    };
+    let nuovi = con_strada(detti);
+    if nuovi.is_empty() {
+        return prima.to_vec();
+    }
+    let vecchi = con_strada(prima).into_iter().filter(|(s, _)| !nuovi.iter().any(|(n, _)| n == s));
+    let mut tutti: Vec<(Strada, String)> = nuovi.iter().cloned().chain(vecchi).collect();
+    // otto al massimo, e se sono troppi (le reti di Docker) si tagliano quelli di casa; poi casa davanti
+    tutti.sort_by_key(|(s, _)| *s == Strada::Casa);
+    tutti.truncate(8);
+    tutti.sort_by_key(|(s, _)| *s == Strada::Tailscale);
+    tutti.into_iter().map(|(_, a)| a).collect()
 }
 
 /// Il flusso del telefono con se stesso: le risposte restano in memoria.
@@ -282,7 +482,8 @@ fn locale(r: Richiesta) -> Esito {
     }
     let d = Dispositivo { nome: "Questo telefono".into(), chiave: String::new(), aggiunto: 0, ultimo: 0, revocato: false, modello: String::new() };
     let mut m = Memoria::default();
-    GestoreBase.gestisci(&d, r, &mut m).map_err(err)?;
+    let c = Contesto { basta: &|_| false, indirizzi: &Vec::new, sempre: false };
+    GestoreBase.gestisci(&d, r, &mut m, &c).map_err(err)?;
     let risposta = m.uscita.into_iter().next().ok_or("nessuna risposta")?;
     Ok(json!({"risposta": risposta}))
 }
@@ -294,10 +495,10 @@ fn nome_in_fondo(percorso: &str) -> &str {
     percorso.rsplit(['\\', '/']).next().unwrap_or(percorso)
 }
 
-fn errore_remoto(r: Risposta) -> String {
+fn errore_remoto(r: Risposta) -> Guasto {
     match r {
-        Risposta::Errore { messaggio, .. } => messaggio,
-        altro => format!("risposta inattesa: {altro:?}"),
+        Risposta::Errore { messaggio, .. } => messaggio.into(),
+        altro => format!("risposta inattesa: {altro:?}").into(),
     }
 }
 
@@ -374,25 +575,28 @@ fn scarica(id: &str, percorso: &str, cartella: &Path) -> Esito {
     Ok(json!({"file": dest.to_string_lossy()}))
 }
 
-fn backup(id: &str, origini: &[Value]) -> Esito {
+fn backup(id: &str, origini: &[Value], assenti: Option<&Value>) -> Esito {
     let _uno = TRASFERIMENTO.try_lock().map_err(|_| "c'è già un trasferimento in corso")?;
     let origini = origini
         .iter()
         .map(|o| Ok(Origine { percorso: testo(o, "percorso")?.into(), nome: testo(o, "nome")?.to_string() }))
         .collect::<Result<Vec<_>, String>>()?;
+    let assenti: Vec<String> =
+        assenti.and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect();
     let pc = trova_pc(id)?;
     TOTALE.store(0, Ordering::SeqCst);
     FATTI.store(0, Ordering::SeqCst);
     let e = copia(
-        || apri(&pc),
+        || apri(&pc).map_err(|e| e.testo),
         &origini,
+        &assenti,
         &|| FERMA.load(Ordering::SeqCst),
         &|e| {
             TOTALE.store(e.totali, Ordering::SeqCst);
             FATTI.store(e.fatti, Ordering::SeqCst);
         },
     )?;
-    Ok(json!({"fatti": e.fatti, "totali": e.totali, "byte": e.byte, "errori": e.errori, "fermato": e.fermato}))
+    Ok(json!({"fatti": e.fatti, "totali": e.totali, "byte": e.byte, "errori": e.errori, "fermato": e.fermato, "assenti": assenti}))
 }
 
 fn carica(id: &str, file: &Path, cartella: &str) -> Esito {

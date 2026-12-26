@@ -81,7 +81,7 @@ fn modifica(cambia: impl FnOnce(&mut Tempi)) -> Esito<()> {
 
 /// Il gioco nel file: i nomi dei negozi qui non cambiano con la lingua. Quelli aggiunti a mano col loro nome: il
 /// programma aggiornato puo' chiamarsi in un altro modo, e il disco cambiare lettera.
-fn di(g: &Gioco) -> String {
+pub(super) fn di(g: &Gioco) -> String {
     let nome = anticheat::chiave(&g.nome);
     match g.negozio {
         Negozio::AMano if !nome.is_empty() => format!("AMano|{nome}"),
@@ -154,8 +154,8 @@ fn conviene_restare() -> bool {
 }
 
 /// Un gioco da riconoscere fra i programmi aperti. I percorsi sono quelli di [`chiave`].
-struct Cercato {
-    di: String,
+pub(super) struct Cercato {
+    pub(super) di: String,
     /// il nome, come lo scrive [`anticheat::chiave`]
     nome: String,
     /// solo se dentro c'e' lui e basta
@@ -176,7 +176,7 @@ fn posti(p: &Path) -> Vec<PathBuf> {
     v
 }
 
-fn cercati(giochi: &[Gioco]) -> Vec<Cercato> {
+pub(super) fn cercati(giochi: &[Gioco]) -> Vec<Cercato> {
     let cercato = |g: &Gioco| {
         let nome = anticheat::chiave(&g.nome);
         // se il programma scelto e' un lanciatore e il gioco vero sta nella sua cartella, vale quello
@@ -204,30 +204,29 @@ fn cercati(giochi: &[Gioco]) -> Vec<Cercato> {
 /// Lanciatori, aggiornamenti e rapporti d'errore: aperti loro non si sta ancora giocando.
 pub(super) fn accompagna(programma: &Path, gioco: &str) -> bool {
     let n = nome(programma).to_lowercase();
-    a_mano::di_servizio(&n, gioco) || (n.contains("launcher") && !gioco.contains("launcher"))
+    // il programma di League of Legends sta nella cartella del gioco e resta aperto fra una partita e l'altra
+    a_mano::di_servizio(&n, gioco) || (n.contains("launcher") && !gioco.contains("launcher")) || n.starts_with("leagueclient")
+}
+
+/// Di quale gioco e' questo programma aperto.
+pub(super) fn di_chi<'a>(cercati: &'a [Cercato], p: &Path) -> Option<&'a Cercato> {
+    cercati.iter().find(|c| c.programma.iter().any(|x| x == p)).or_else(|| {
+        let profonda = |c: &Cercato| c.cartella.iter().find(|d| p.starts_with(d)).map(|d| d.components().count());
+        let massima = cercati.iter().filter_map(profonda).max()?;
+        let mut suoi = cercati.iter().filter(|c| profonda(c) == Some(massima));
+        // due giochi nella stessa cartella: non si sa quale dei due
+        let uno = suoi.next().filter(|_| suoi.next().is_none())?;
+        (!accompagna(p, &uno.nome)).then_some(uno)
+    })
 }
 
 /// Di quali giochi c'e' un programma aperto.
 fn aperti(cercati: &[Cercato], programmi: &BTreeSet<PathBuf>) -> BTreeSet<String> {
-    let mut out = BTreeSet::new();
-    for p in programmi {
-        let suo = cercati.iter().find(|c| c.programma.contains(p)).or_else(|| {
-            let profonda = |c: &Cercato| c.cartella.iter().find(|d| p.starts_with(d)).map(|d| d.components().count());
-            let massima = cercati.iter().filter_map(profonda).max()?;
-            let mut suoi = cercati.iter().filter(|c| profonda(c) == Some(massima));
-            // due giochi nella stessa cartella: non si sa quale dei due
-            let uno = suoi.next().filter(|_| suoi.next().is_none())?;
-            (!accompagna(p, &uno.nome)).then_some(uno)
-        });
-        if let Some(c) = suo.filter(|c| c.conta) {
-            out.insert(c.di.clone());
-        }
-    }
-    out
+    programmi.iter().filter_map(|p| di_chi(cercati, p)).filter(|c| c.conta).map(|c| c.di.clone()).collect()
 }
 
 /// Su Steam ci sono anche programmi che restano aperti tutto il giorno: sfondi animati, suoni, finestre senza bordo.
-const SOTTOFONDO: [&str; 3] = ["431960", "629520", "388080"];
+pub(super) const SOTTOFONDO: [&str; 3] = ["431960", "629520", "388080"];
 
 /// Il gioco aperto, uno qualunque.
 pub(super) fn si_gioca(giochi: &[Gioco]) -> Option<String> {

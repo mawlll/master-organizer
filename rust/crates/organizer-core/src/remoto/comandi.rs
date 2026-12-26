@@ -24,7 +24,7 @@ use super::protocollo::{
     CESTINA_MASSIMO, DiscoStato, FileDoppio, GruppoDoppi, PAGINA, PaginaDisco, PaginaDuplicati, Richiesta, Risposta, StatoPc,
     ProgrammaInstallato, TipoVoce, Trovato, VoceDisco, VoceTelefono,
 };
-use super::server::Gestore;
+use super::server::{Contesto, Gestore};
 use super::{cartella, scrivi_intero};
 
 /// Quanti gruppi di doppioni in una risposta.
@@ -192,7 +192,7 @@ pub(super) fn quante<T: Serialize>(base: usize, voci: &[T]) -> usize {
 }
 
 impl Gestore for GestoreBase {
-    fn gestisci(&self, d: &Dispositivo, richiesta: Richiesta, f: &mut dyn Flusso) -> std::io::Result<()> {
+    fn gestisci(&self, d: &Dispositivo, richiesta: Richiesta, f: &mut dyn Flusso, c: &Contesto) -> std::io::Result<()> {
         // durante un trasferimento lungo si ricontrolla che il telefono non sia stato revocato
         let ancora = || super::da_esadecimale(&d.chiave).is_some_and(|k| super::dispositivi::abilitato(&k).is_some());
         match richiesta {
@@ -263,10 +263,10 @@ impl Gestore for GestoreBase {
                     let p = telefono::piano(&d.chiave);
                     ancora() && !p.ferma && p.cartella.as_ref() == Some(&scelta)
                 };
-                condivisione::ricevi_in(f, &dove, &nome, byte, &sha256, Some(modificato), &continua)
+                condivisione::ricevi_in(f, &dove, &nome, byte, &sha256, Some(&condivisione::Copia { base: &base, modificato }), &continua)
             }
-            Richiesta::TelStato { fatti, totali, byte, errori, finito } => {
-                let giro = telefono::Giro { quando: 0, fatti, totali, byte, errori, finito };
+            Richiesta::TelStato { fatti, totali, byte, errori, finito, assenti } => {
+                let giro = telefono::Giro { quando: 0, fatti, totali, byte, errori, finito, assenti };
                 match telefono::avanzamento(&d.chiave, giro) {
                     Ok(p) => rispondi(f, &piano_telefono(&p)),
                     Err(_) => rispondi(f, &non_attivo()),
@@ -279,6 +279,21 @@ impl Gestore for GestoreBase {
                 #[cfg(feature = "sensori")]
                 return rispondi(f, &monitor());
                 #[cfg(not(feature = "sensori"))]
+                rispondi(f, &non_disponibile())
+            }
+            Richiesta::GiocoAperto { noto, attendi } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::aperto(f, c, &noto, attendi);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (noto, attendi, c);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::Partita => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::partita(f);
+                #[cfg(not(feature = "giochi"))]
                 rispondi(f, &non_disponibile())
             }
             Richiesta::AvviaSalute => {

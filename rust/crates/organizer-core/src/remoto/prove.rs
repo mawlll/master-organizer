@@ -19,20 +19,20 @@ use super::protocollo::{Richiesta, Risposta, TipoVoce};
 use super::server::Servizio;
 use super::{da_esadecimale, dispositivi, in_esadecimale, uguali};
 
-fn servizio() -> (Servizio, Chiavi) {
+pub(super) fn servizio() -> (Servizio, Chiavi) {
     invito::annulla();
     let pc = Chiavi::nuove().unwrap();
     let s = Servizio::avvia("127.0.0.1:0".parse().unwrap(), pc.clone(), Arc::new(GestoreBase)).unwrap();
     (s, pc)
 }
 
-fn collega(s: &Servizio, mie: &Chiavi, pc: &Chiavi, invito: &[u8]) -> std::io::Result<Canale<TcpStream>> {
+pub(super) fn collega(s: &Servizio, mie: &Chiavi, pc: &Chiavi, invito: &[u8]) -> std::io::Result<Canale<TcpStream>> {
     let tcp = TcpStream::connect(s.indirizzo())?;
     tcp.set_read_timeout(Some(Duration::from_secs(5)))?;
     canale::inizia(tcp, mie, &pc.pubblica, &Presentazione::nuova("Telefono di prova", &in_esadecimale(invito)))
 }
 
-fn chiedi(c: &mut Canale<TcpStream>, r: &Richiesta) -> Risposta {
+pub(super) fn chiedi(c: &mut Canale<TcpStream>, r: &Richiesta) -> Risposta {
     c.invia_json(r).unwrap();
     c.ricevi_json().unwrap()
 }
@@ -79,10 +79,15 @@ fn la_pubblica_si_ricava_dalla_privata() {
 fn il_testo_del_qr_si_legge_e_i_testi_strani_no() {
     let c = Collegamento { chiave: vec![7; 32], codice: vec![9; 16], indirizzi: vec!["192.168.1.5:47474".into(), "100.64.0.2:47474".into()], relay: Some("relay.esempio.it:47475".into()) };
     assert_eq!(Collegamento::analizza(&c.testo()).unwrap(), c);
+    assert_eq!(Collegamento::analizza(&format!("Ciao\nil codice: {} \r\na dopo", c.testo())).unwrap(), c);
+    // sulla stessa riga del resto della frase, fra virgolette, o col punto in fondo
+    for testo in [format!("ecco {} grazie", c.testo()), format!("[{}]", c.testo()), format!("«{}»", c.testo()), format!("Il codice: {}.", c.testo())] {
+        assert_eq!(Collegamento::analizza(&testo).unwrap(), c, "{testo}");
+    }
     assert!(Collegamento::analizza("https://esempio.it").is_err());
     assert!(Collegamento::analizza("organizer-remoto:1?k=00&t=00&a=x").is_err());
     let mut strano = c.clone();
-    strano.indirizzi = vec!["a b".into()];
+    strano.indirizzi = vec!["a=b".into()];
     assert!(Collegamento::analizza(&strano.testo()).is_err());
     let mut tanti = c;
     tanti.indirizzi = (0..9).map(|i| format!("10.0.0.{i}:1")).collect();
@@ -324,7 +329,7 @@ fn un_percorso_fuori_dalle_radici_non_si_risolve() {
 // --- i comandi veri: Disco, Duplicati, Cestino -------------------------------------------------
 
 /// Un PC con una cartella condivisa e un telefono gia' collegato.
-fn con_telefono(p: &Prova) -> (Servizio, Canale<TcpStream>, std::path::PathBuf) {
+pub(super) fn con_telefono(p: &Prova) -> (Servizio, Canale<TcpStream>, std::path::PathBuf) {
     lavori::azzera();
     let (s, pc) = servizio();
     let tel = Chiavi::nuove().unwrap();
@@ -791,6 +796,78 @@ fn il_telefono_arriva_al_pc_dal_relay() {
     assert_eq!(chiedi(&mut c2, &Richiesta::Ping), Risposta::Pong);
     assert_eq!(chiedi(&mut c3, &Richiesta::Ping), Risposta::Pong);
     fr.ferma();
+}
+
+/// Il PC e' caduto senza chiudere (corrente, rete, programma ucciso) ed e' tornato: le attese di prima sembrano vive, ma
+/// il telefono trova quelle nuove al primo colpo.
+#[test]
+fn le_attese_morte_non_rubano_la_chiamata() {
+    let _p = Prova::nuova();
+    invito::annulla();
+    let fr = crate::base::Ferma::nuovo();
+    let r = relay::avvia_relay("127.0.0.1:0".parse().unwrap(), fr.clone()).unwrap();
+    let pc = Chiavi::nuove().unwrap();
+    let morte: Vec<TcpStream> = (0..2)
+        .map(|_| {
+            let mut s = TcpStream::connect(r).unwrap();
+            s.write_all(format!("ORGR1 ASCOLTA {}\n", relay::numero(&pc.pubblica)).as_bytes()).unwrap();
+            s
+        })
+        .collect();
+    std::thread::sleep(Duration::from_millis(300));
+    let s = Servizio::avvia_con(&Opzioni { relay: Some(r.to_string()), ..Default::default() }, pc.clone(), Arc::new(GestoreBase)).unwrap();
+    std::thread::sleep(Duration::from_millis(300));
+    let codice = invito::crea().unwrap();
+    let q = qr(&pc, &codice, vec![], Some(r.to_string()));
+    let tel = Chiavi::nuove().unwrap();
+    for invito in [in_esadecimale(&codice), String::new(), String::new()] {
+        let mut c = cliente::collega(&q, Livello::Relay, &tel, "Telefono", &invito).unwrap();
+        assert_eq!(chiedi(&mut c, &Richiesta::Ping), Risposta::Pong);
+        std::thread::sleep(Duration::from_millis(200)); // il PC rimette la sua attesa
+    }
+    drop(morte);
+    s.ferma();
+    fr.ferma();
+}
+
+/// Un relay ostile dice che chiama sempre qualcuno di nuovo e poi tace: la rete di casa risponde lo stesso, e il PC non
+/// gira a vuoto.
+#[test]
+fn un_relay_ostile_non_chiude_la_rete_di_casa() {
+    let _p = Prova::nuova();
+    invito::annulla();
+    let ascolto = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let r = ascolto.local_addr().unwrap();
+    let quanti = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let q = Arc::clone(&quanti);
+    std::thread::spawn(move || {
+        let mut tenuti = Vec::new();
+        for s in ascolto.incoming() {
+            let Ok(mut s) = s else { return };
+            let n = q.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            let mut b = [0u8; 79]; // "ORGR2 ASCOLTA " + 64 cifre + a capo
+            s.read_exact(&mut b).unwrap();
+            let chiave = da_esadecimale(std::str::from_utf8(&b[14..78]).unwrap()).unwrap();
+            let (_, sfida) = relay::prova::sfida(&chiave).unwrap();
+            // tutto insieme: la risposta alla sfida non la guarda nemmeno
+            let _ = s.write_all(format!("PROVA {}\nOK {n:016x}\n", in_esadecimale(&sfida)).as_bytes());
+            tenuti.push(s);
+        }
+    });
+    let pc = Chiavi::nuove().unwrap();
+    let o = Opzioni { ascolto: vec!["127.0.0.1:0".parse().unwrap()], relay: Some(r.to_string()), ..Default::default() };
+    let s = Servizio::avvia_con(&o, pc.clone(), Arc::new(GestoreBase)).unwrap();
+    std::thread::sleep(Duration::from_secs(1));
+    let codice = invito::crea().unwrap();
+    // tutti e quattro i posti sono dei telefoni veri
+    let tel = Chiavi::nuove().unwrap();
+    let mut tutti: Vec<_> = [&codice[..], &[], &[], &[]].iter().map(|x| collega(&s, &tel, &pc, x).unwrap()).collect();
+    for c in &mut tutti {
+        assert_eq!(chiedi(c, &Richiesta::Ping), Risposta::Pong);
+    }
+    let n = quanti.load(std::sync::atomic::Ordering::SeqCst);
+    assert!((4..60).contains(&n), "{n}");
+    s.ferma();
 }
 
 #[test]
@@ -1331,7 +1408,7 @@ fn trova_salta_le_voci_relative_del_path() {
 
 /// Nella risposta (o nello stato di un lavoro) non c'e' il percorso di questa cartella, in nessuna
 /// forma: com'e' scritto, risolto dal sistema, e com'e' dentro il JSON (barre raddoppiate).
-fn senza_percorso(x: &impl serde::Serialize, cartella: &std::path::Path) {
+pub(super) fn senza_percorso(x: &impl serde::Serialize, cartella: &std::path::Path) {
     let j = serde_json::to_string(x).unwrap();
     let mut forme = vec![cartella.to_path_buf()];
     if let Ok(vero) = std::fs::canonicalize(cartella) {
@@ -1760,7 +1837,7 @@ fn il_backup_del_telefono_salva_solo_con_la_cartella_scelta_e_non_sovrascrive() 
     assert!(matches!(chiedi(&mut c, &voce(4, 2000)), Risposta::TelMancanti { indici } if indici.is_empty()));
     assert!(matches!(salva(&mut c, "../fuori.txt", b"x", 1), Risposta::Errore { .. }));
     // avanzamento: l'ordine si consuma, «Ferma» arriva al telefono, il giro finito resta scritto
-    let stato = |finito| Richiesta::TelStato { fatti: 1, totali: 2, byte: 3, errori: 0, finito };
+    let stato = |finito| Richiesta::TelStato { fatti: 1, totali: 2, byte: 3, errori: 0, finito, assenti: vec![] };
     assert!(matches!(chiedi(&mut c, &stato(false)), Risposta::TelPiano { avvia: false, ferma: false, .. }));
     assert_eq!(telefono::in_corso(&chiave).map(|g| (g.fatti, g.totali)), Some((1, 2)));
     telefono::ferma(&chiave).unwrap();
@@ -1789,7 +1866,7 @@ fn il_telefono_copia_solo_quello_che_manca() {
     std::fs::write(tel.join("b.mp4"), b"video").unwrap();
     std::fs::write(tel.join(".thumbnails/x.jpg"), b"miniatura").unwrap();
     let origini = [Origine { percorso: tel.clone(), nome: "DCIM".into() }];
-    let giro = || copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| false, &|_| {}).unwrap();
+    let giro = || copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &[], &|| false, &|_| {}).unwrap();
     let primo = giro();
     assert_eq!((primo.fatti, primo.totali, primo.byte, primo.errori), (2, 2, 200_005, 0));
     let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap();
@@ -1803,8 +1880,111 @@ fn il_telefono_copia_solo_quello_che_manca() {
     assert!(telefono::piano(&chiave).ultimo.is_some_and(|g| g.finito));
     // fermato: non manda niente e lo dice
     std::fs::write(tel.join("c.txt"), b"nuovo").unwrap();
-    let fermato = copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &|| true, &|_| {}).unwrap();
+    let fermato = copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &origini, &[], &|| true, &|_| {}).unwrap();
     assert!(fermato.fermato && fermato.fatti == 0);
+}
+
+#[test]
+fn il_telefono_dice_cosa_non_ha_potuto_leggere() {
+    use super::telefono;
+    use super::telefono_invio::copia;
+    let p = Prova::nuova();
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let giro = |assenti: &[&str]| {
+        let assenti: Vec<String> = assenti.iter().map(|a| a.to_string()).collect();
+        copia(|| collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string()), &[], &assenti, &|| false, &|_| {}).unwrap();
+        telefono::piano(&chiave).ultimo.unwrap().assenti
+    };
+    // quello che scrive il telefono non finisce sul PC cosi' com'e': solo categorie note, senza doppi
+    assert_eq!(giro(&["sms", "contatti", "sms", "<b>altro</b>"]), ["contatti", "sms"]);
+    assert!(giro(&[]).is_empty());
+    // un'app di prima non manda il campo; un giro scritto da una versione di prima si legge ancora
+    let vecchio = r#"{"cmd":"tel_stato","fatti":1,"totali":1,"byte":1,"errori":0,"finito":true}"#;
+    let Ok(Richiesta::TelStato { assenti, .. }) = serde_json::from_str(vecchio) else { panic!("{vecchio}") };
+    assert!(assenti.is_empty());
+    assert!(serde_json::from_str::<telefono::Giro>(r#"{"quando":5,"finito":true}"#).unwrap().assenti.is_empty());
+}
+
+/// Conta i byte dei file che partono davvero.
+struct Pesa<K> {
+    k: K,
+    dati: std::rc::Rc<std::cell::Cell<usize>>,
+}
+
+impl<K: Flusso> Flusso for Pesa<K> {
+    fn invia(&mut self, tipo: u8, dati: &[u8]) -> std::io::Result<()> {
+        if tipo == DATI {
+            self.dati.set(self.dati.get() + dati.len());
+        }
+        self.k.invia(tipo, dati)
+    }
+    fn ricevi(&mut self) -> std::io::Result<(u8, Vec<u8>)> {
+        self.k.ricevi()
+    }
+}
+
+#[test]
+fn il_telefono_non_rimanda_un_contenuto_che_il_pc_ha_gia() {
+    use super::telefono;
+    use super::telefono_invio::{Origine, copia};
+    let p = Prova::nuova();
+    let (s, pc) = servizio();
+    let mie = Chiavi::nuove().unwrap();
+    dispositivi::aggiungi("Telefono di prova", &mie.pubblica).unwrap();
+    let chiave = in_esadecimale(&mie.pubblica);
+    let dove = p.d.join("salvati");
+    std::fs::create_dir_all(&dove).unwrap();
+    telefono::metti_cartella(&chiave, &dove).unwrap();
+    let tel = p.d.join("memoria");
+    std::fs::create_dir_all(tel.join("Nuova")).unwrap();
+    std::fs::write(tel.join("a.mp4"), vec![7u8; 200_000]).unwrap();
+    let origini = [Origine { percorso: tel.clone(), nome: "Video".into() }];
+    let dati = std::rc::Rc::new(std::cell::Cell::new(0));
+    let giro = || {
+        dati.set(0);
+        let apri = || Ok(Pesa { k: collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string())?, dati: dati.clone() });
+        let e = copia(apri, &origini, &[], &|| false, &|_| {}).unwrap();
+        assert_eq!(e.errori, 0);
+        (e.totali, dati.get())
+    };
+    assert_eq!(giro(), (1, 200_000));
+    let base = telefono::cartella_del_telefono(&telefono::piano(&chiave), &dispositivi::elenco()[0]).unwrap().join("Video");
+    let quanti = |c: &std::path::Path| std::fs::read_dir(c).unwrap().filter(|v| v.as_ref().unwrap().path().is_file()).count();
+    // cambia solo la data: niente invio, niente «a (2).mp4», e al giro dopo si riconosce subito
+    let data = std::time::UNIX_EPOCH + Duration::from_secs(1_700_000_000);
+    std::fs::File::options().write(true).open(tel.join("a.mp4")).unwrap().set_modified(data).unwrap();
+    assert_eq!(giro(), (1, 0));
+    assert_eq!(quanti(&base), 1);
+    assert_eq!(giro(), (0, 0));
+    // spostato e rinominato: si copia sul PC, il vecchio resta
+    std::fs::rename(tel.join("a.mp4"), tel.join("Nuova/b.mp4")).unwrap();
+    assert_eq!(giro(), (1, 0));
+    assert_eq!(std::fs::read(base.join("Nuova/b.mp4")).unwrap(), vec![7u8; 200_000]);
+    assert_eq!((quanti(&base), quanti(&base.join("Nuova"))), (1, 1), "niente parziali");
+    assert_eq!(giro(), (0, 0));
+    // stesso peso ma altro contenuto: si manda davvero
+    std::fs::write(tel.join("c.mp4"), vec![8u8; 200_000]).unwrap();
+    assert_eq!(giro(), (1, 200_000));
+    assert_eq!(std::fs::read(base.join("c.mp4")).unwrap(), vec![8u8; 200_000]);
+    assert_eq!(quanti(&base), 2, "niente parziali");
+    // stesso nome e peso, contenuto nuovo: si manda e il vecchio resta
+    std::fs::write(tel.join("c.mp4"), vec![9u8; 200_000]).unwrap();
+    std::fs::File::options().write(true).open(tel.join("c.mp4")).unwrap().set_modified(data).unwrap();
+    assert_eq!(giro(), (1, 200_000));
+    assert_eq!(std::fs::read(base.join("c.mp4")).unwrap(), vec![8u8; 200_000]);
+    assert_eq!(std::fs::read(base.join("c (2).mp4")).unwrap(), vec![9u8; 200_000]);
+    assert_eq!(giro(), (0, 0));
+    // un disco troppo lento per cercare: il file si fa mandare, senza errori
+    p.innesta("gemello.tempo", Duration::ZERO);
+    std::fs::rename(tel.join("Nuova/b.mp4"), tel.join("d.mp4")).unwrap();
+    assert_eq!(giro(), (1, 200_000));
+    assert_eq!(giro(), (0, 0));
 }
 
 /// Un canale che cade dopo un certo numero di invii.
@@ -1855,6 +2035,7 @@ fn una_conferma_persa_non_fa_un_doppione() {
     let e = copia(
         || Ok(Cade { k: collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string())?, perde: perde.clone(), resta: resta.clone() }),
         &origini,
+        &[],
         &|| false,
         &|_| {},
     )
@@ -1899,6 +2080,7 @@ fn il_backup_del_telefono_aspetta_il_pc_e_riprende_lo_stesso_file() {
             Ok(Cade { k: collega(&s, &mie, &pc, &[]).map_err(|e| e.to_string())?, perde: Default::default(), resta: resta.clone() })
         },
         &origini,
+        &[],
         &|| false,
         &|_| {},
     )

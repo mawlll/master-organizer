@@ -14,6 +14,8 @@ use std::io::{self, Read};
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use serde::{Deserialize, Serialize};
+
 use super::anticheat;
 use crate::base::{Errore, Esito, Ferma};
 use crate::{ambiente, sposta_programmi, t, tf};
@@ -246,7 +248,7 @@ pub fn esamina(cartella: &Path, ferma: &Ferma) -> Esito<Esame> {
 }
 
 /// Com'e' messo un gioco: quanto si e' gia' guadagnato e quanto si potrebbe.
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Analisi {
     pub liberati: u64,
     pub risparmio: u64,
@@ -254,6 +256,7 @@ pub struct Analisi {
     /// il risparmio che resta vale il lavoro
     pub conviene: bool,
     /// perche' non si puo' comprimere
+    #[serde(skip)]
     pub no: Option<String>,
 }
 

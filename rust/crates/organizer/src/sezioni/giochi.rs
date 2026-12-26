@@ -14,6 +14,7 @@ use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::base::Errore;
 use organizer_core::giochi::a_mano::{self, AMano};
+use organizer_core::giochi::analizzati::{self, Guardato};
 use organizer_core::giochi::compressi;
 use organizer_core::giochi::comprimi::{self, Analisi, Esame, Fatto};
 use organizer_core::giochi::online::{self, Gioca};
@@ -232,7 +233,7 @@ fn in_mb(av: &Avanza) -> impl Fn(u64, u64) + '_ {
 
 impl Giochi {
     pub fn leggi(&mut self, f: &mut Finestra) {
-        f.in_fondo::<Giochi, Trovati>(
+        f.in_fondo::<Giochi, (Trovati, HashMap<PathBuf, Analisi>)>(
             &t(TITOLO),
             true,
             |ferma, av| {
@@ -245,14 +246,16 @@ impl Giochi {
                     av.av(n, quanti);
                     giochi::completa(g, ferma);
                 }
-                Ok(v)
+                // quelli gia' guardati e rimasti uguali, anche prima di chiudere il programma
+                let note = v.giochi.iter().filter_map(|g| Some((g.cartella.clone(), analizzati::di(g, ferma)?))).collect();
+                Ok((v, note))
             },
-            |s, v, f| {
+            |s, (v, note), f| {
                 let byte: u64 = v.giochi.iter().filter_map(|g| g.byte).sum();
                 let protetti = v.giochi.iter().filter(|g| !g.anticheat.is_empty()).count();
                 f.stato(tf("{0} giochi installati, {1}. Con un anti-cheat riconosciuto: {2}.", &[&v.giochi.len(), &misura(byte as f64), &protetti]));
-                // letto adesso vale piu' dell'analisi di prima
-                s.analisi.retain(|c, a| a.no.is_none() && v.giochi.iter().any(|g| g.cartella == *c && g.liberati == Some(a.liberati)));
+                // letto adesso vale piu' dell'analisi di prima: restano quelle dei giochi rimasti uguali
+                s.analisi = note;
                 s.letti = Some(v);
                 s.elenca(f);
                 if let Some(c) = &s.contatore {
@@ -587,19 +590,20 @@ impl Giochi {
     /// Guarda tutti i giochi in una volta: quali sono gia' compressi e quanto renderebbero gli altri. Non cambia niente.
     pub fn analizza(&mut self, f: &mut Finestra) {
         let Some(letti) = &self.letti else { return };
-        let quali: Vec<PathBuf> = letti.giochi.iter().filter(|g| !g.mista && g.stato != Stato::Manca).map(|g| g.cartella.clone()).collect();
-        f.in_fondo::<Giochi, Vec<(PathBuf, Analisi)>>(
+        let quali: Vec<Gioco> = letti.giochi.iter().filter(|g| !g.mista && g.stato != Stato::Manca).cloned().collect();
+        f.in_fondo::<Giochi, (Vec<(PathBuf, Analisi)>, usize)>(
             &t("Analizzo la compressione dei giochi"),
             true,
-            move |ferma, av| Ok(comprimi::analizza(&quali, ferma, &|n, quanti| av.av(n, quanti))),
-            |s, v, f| {
+            move |ferma, av| Ok(analizzati::analizza(&quali, ferma, &|n, quanti| av.av(n, quanti))),
+            |s, (v, di_prima), f| {
                 let gia: Vec<u64> = v.iter().map(|(_, a)| a.liberati).filter(|b| *b > 0).collect();
                 let altri: Vec<u64> = v.iter().filter(|(_, a)| a.conviene).map(|(_, a)| a.risparmio).collect();
                 let somma = |v: &[u64]| misura(v.iter().sum::<u64>() as f64);
-                f.stato(tf(
+                let detto = tf(
                     "Analizzati {0}. Già compressi: {1}, {2} liberati. Conviene comprimerne {3}: circa {4} da liberare.",
                     &[&v.len(), &gia.len(), &somma(&gia), &altri.len(), &somma(&altri)],
-                ));
+                );
+                f.stato([Some(detto), analizzati::non_riguardati(di_prima)].into_iter().flatten().collect::<Vec<_>>().join(" "));
                 for (cartella, a) in v {
                     s.metti_analisi(cartella, a);
                 }
@@ -630,6 +634,11 @@ impl Giochi {
         } else if let Some(a) = self.analisi.get_mut(cartella) {
             (a.conviene, a.risparmio) = if tolta { (a.conviene || quanto > 0, a.risparmio + quanto) } else { (false, 0) };
             a.liberati = if tolta { a.liberati.saturating_sub(quanto) } else { a.liberati + quanto };
+        }
+        // cosi' lo si sa anche la prossima volta, senza rileggerlo
+        match self.analisi.get(cartella) {
+            Some(a) => analizzati::aggiorna(cartella, a),
+            None => analizzati::dimentica(cartella),
         }
         self.riscrivi_compressi(f);
     }
@@ -663,17 +672,24 @@ impl Giochi {
         let Some(g) = self.con_cartella_sua(f) else { return };
         avviso_giochi::poi(self, f, move |_, f| {
             let cartella = g.cartella.clone();
-            f.in_fondo::<Giochi, Esame>(
+            f.in_fondo::<Giochi, Guardato>(
                 &t("Guardo quanto si può comprimere"),
                 true,
                 move |ferma, _| {
                     comprimi::si_puo_comprimere(&cartella)?;
-                    comprimi::esamina(&cartella, ferma)
+                    analizzati::esamina(&cartella, ferma)
                 },
-                move |s, e, f| {
-                    s.metti_analisi(g.cartella.clone(), Analisi::from(&e));
+                move |s, x, f| {
+                    let a = match &x {
+                        Guardato::Esame(e) => Analisi::from(e),
+                        Guardato::NonConviene(a) => a.clone(),
+                    };
+                    s.metti_analisi(g.cartella.clone(), a.clone());
                     s.riscrivi_compressi(f);
-                    proponi(&g, e, f);
+                    match x {
+                        Guardato::Esame(e) if a.conviene => proponi(&g, e, f),
+                        _ => f.avviso(&t(TITOLO), analizzati::niente_da_fare(&g.nome, &a)),
+                    }
                 },
             );
         });
@@ -1027,16 +1043,6 @@ fn avviso_anticheat(g: &Gioco) -> String {
 
 /// Dice quanto si risparmia e chiede se farlo.
 fn proponi(g: &Gioco, e: Esame, f: &mut Finestra) {
-    if !e.vale_la_pena() {
-        let testo = if e.gia > 0 {
-            tf("«{0}» è già compresso: non c'è altro da guadagnare.", &[&g.nome])
-        } else {
-            let quanto = [misura(e.risparmio as f64), misura(e.peso as f64)];
-            tf("Comprimere «{0}» non conviene: i suoi file sono già compressi per conto loro, e si libererebbero solo {1} circa su {2}.", &[&g.nome, &quanto[0], &quanto[1]])
-        };
-        f.avviso(&t(TITOLO), testo);
-        return;
-    }
     let mut testo = tf(
         "Comprimere «{0}»? Si dovrebbero liberare circa {1} ({2} file, {3} in tutto).",
         &[&g.nome, &misura(e.risparmio as f64), &e.file.len(), &misura(e.byte as f64)],

@@ -146,6 +146,11 @@ impl Remoto {
         } else if let Some(g) = &piano.ultimo {
             let testo = tf("Ultimo backup {0}: {1} file copiati ({2}), {3} non riusciti.", &[&data(g.quando), &g.fatti, &misura(g.byte as f64), &g.errori]);
             ui.label(RichText::new(testo).color(p.muto));
+            if !g.assenti.is_empty() {
+                let quali = g.assenti.iter().map(|c| nome_categoria(c)).collect::<Vec<_>>().join(", ");
+                let testo = tf("Non salvati: {0}. Sul telefono manca il permesso, o la lettura non è riuscita.", &[&quali]);
+                ui.label(RichText::new(testo).color(p.avviso()));
+            }
         }
         if let Some(e) = esito {
             if let Err(e) = e {

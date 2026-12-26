@@ -49,6 +49,11 @@ pub enum Richiesta {
     Carica { cartella: String, nome: String, byte: u64, sha256: String },
     /// Processore, memoria, scheda video, dischi e rete adesso.
     Monitor,
+    /// Il gioco aperto. Il PC risponde subito se il segno non e' piu' `noto`, altrimenti quando il gioco cambia o
+    /// dopo `attendi` secondi: il PC non chiama mai il telefono, e' il telefono che aspetta.
+    GiocoAperto { noto: String, attendi: u32 },
+    /// Quello che il gioco aperto racconta della partita (Dota 2 e Counter-Strike 2, se sul PC lo si e' acceso).
+    Partita,
     /// Salute dei dischi (SMART, senza permessi di amministratore): un lavoro.
     AvviaSalute,
     /// Il risultato di un lavoro Salute.
@@ -127,8 +132,17 @@ pub enum Richiesta {
     TelMancanti { voci: Vec<VoceTelefono> },
     /// Un file del telefono da salvare (la cartella la decide il PC).
     TelSalva { percorso: String, byte: u64, modificato: u64, sha256: String },
-    /// A che punto e' il giro di backup.
-    TelStato { fatti: u64, totali: u64, byte: u64, errori: u64, finito: bool },
+    /// A che punto e' il giro di backup. `assenti`: le categorie scelte che il telefono non ha potuto
+    /// leggere (un telefono con l'app di prima non le dice).
+    TelStato {
+        fatti: u64,
+        totali: u64,
+        byte: u64,
+        errori: u64,
+        finito: bool,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        assenti: Vec<String>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -163,6 +177,10 @@ pub enum Risposta {
     Ricevuto { percorso: String },
     /// in una scatola: e' la risposta piu' grossa, non deve gonfiare tutte le altre
     Monitor(Box<MonitorPc>),
+    GiocoAperto(Box<GiocoAperto>),
+    /// `stato`: «nessuno» (questo gioco non lo sa fare), «spento» (si accende sul PC), «attesa» (acceso, ancora niente:
+    /// i dati arrivano dentro una partita), «dati»
+    Partita { stato: String, partita: Option<Box<Partita>> },
     Salute { dischi: Vec<SaluteDisco> },
     Trovati { totale: u32, da: u32, voci: Vec<Trovato> },
     Temporanei { posti: Vec<PostoTemporaneo> },
@@ -196,6 +214,13 @@ pub struct DiscoStato {
     pub percorso: String,
     pub totale: u64,
     pub libero: u64,
+}
+
+impl Richiesta {
+    /// La risposta puo' tardare di minuti: non deve tenere occupato uno dei pochi posti.
+    pub fn lunga(&self) -> bool {
+        matches!(self, Richiesta::GiocoAperto { attendi, .. } if *attendi > 0)
+    }
 }
 
 impl Risposta {
@@ -260,6 +285,78 @@ pub struct PaginaDuplicati {
     pub totale_gruppi: u32,
     pub da: u32,
     pub gruppi: Vec<GruppoDoppi>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GiocoAperto {
+    /// da rimandare nella prossima domanda
+    pub segno: String,
+    pub gioco: Option<GiocoInCorso>,
+    /// il Remoto resta acceso, e si riaccende da solo col programma
+    pub sempre: bool,
+    /// dove il PC ascolta adesso: il telefono tiene questi, se il router ha cambiato indirizzo al PC
+    #[serde(default)]
+    pub indirizzi: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GiocoInCorso {
+    /// lo stesso dell'elenco dei giochi: non dice dov'e'
+    pub id: String,
+    pub nome: String,
+    pub negozio: String,
+    /// da quanti secondi (non un'ora: gli orologi dei due possono non andare d'accordo)
+    pub da_secondi: u64,
+}
+
+/// La partita com'e' adesso. Quello che il gioco non dice manca; niente nomi e niente numeri di Steam.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Partita {
+    /// «dota2» o «cs2»
+    pub gioco: String,
+    /// «scelta», «riscaldamento», «preparazione», «in_corso», «pausa», «finita»
+    pub fase: String,
+    /// secondi dell'orologio di gioco; sotto zero prima dell'inizio
+    pub orologio: Option<i64>,
+    pub mappa: Option<String>,
+    /// la propria squadra, e l'altra
+    pub punti: Option<[i64; 2]>,
+    /// l'eroe, o la squadra
+    pub personaggio: Option<String>,
+    pub livello: Option<i64>,
+    /// adesso, e il massimo
+    pub vita: Option<[i64; 2]>,
+    /// adesso, e il massimo; in Counter-Strike l'armatura
+    pub mana: Option<[i64; 2]>,
+    /// secondi al ritorno in gioco
+    pub ritorno: Option<i64>,
+    /// uccisioni, morti, assist
+    pub kda: Option<[i64; 3]>,
+    pub soldi: Option<i64>,
+    pub voci: Vec<VocePartita>,
+    pub ricariche: Vec<Ricarica>,
+    /// si sta guardando un altro: i suoi dati non arrivano
+    pub osservi: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VocePartita {
+    /// quale numero e': il telefono lo scrive nella sua lingua
+    pub cosa: String,
+    pub valore: String,
+}
+
+/// Un'abilita' o un oggetto che si usa.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Ricarica {
+    pub nome: String,
+    /// secondi: zero = pronto
+    pub fra: i64,
+    pub cariche: Option<i64>,
+    pub oggetto: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

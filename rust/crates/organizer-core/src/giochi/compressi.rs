@@ -102,7 +102,9 @@ pub fn tieni(g: &Gioco, si: bool) -> Esito<()> {
 fn impronta(cartella: &Path) -> String {
     let (mut quanti, mut byte, mut data) = (0u64, 0u64, 0u64);
     for passo in crate::sicuro::cammina(cartella, false, None) {
-        for m in passo.file.iter().filter_map(|n| std::fs::symlink_metadata(passo.cartella.join(n)).ok()) {
+        // il file che ci mette Organizer ([`super::partita`]) non e' un aggiornamento del gioco
+        let suoi = passo.file.iter().filter(|n| n.to_str() != Some(super::FILE_DELLA_PARTITA));
+        for m in suoi.filter_map(|n| std::fs::symlink_metadata(passo.cartella.join(n)).ok()) {
             let sua = m.modified().ok().and_then(|x| x.duration_since(UNIX_EPOCH).ok()).map_or(0, |x| x.as_secs());
             (quanti, byte, data) = (quanti + 1, byte.wrapping_add(m.len()), data.max(sua));
         }
@@ -281,6 +283,9 @@ pub fn comprimi(giochi: &[Gioco], ferma: &Ferma, avanza: Avanza) -> Esito<Vec<An
             // aperto, poco spazio, il disco che non risponde: si riprova
             Err(e) => (andata.rimandato, andata.perche) = (true, Some(e.to_string())),
             Ok(x) => {
+                if x != Fatto::default() {
+                    super::analizzati::dimentica(&g.cartella);
+                }
                 andata.rimandato = (x.fermato && !ferma.richiesto()) || x.pieno;
                 let intero = !x.fermato && !x.pieno && x.non_visti.is_empty() && impronta(&g.cartella) == prima;
                 modifica(|v| {

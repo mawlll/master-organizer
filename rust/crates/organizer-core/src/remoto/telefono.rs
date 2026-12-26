@@ -45,6 +45,8 @@ pub struct Giro {
     pub byte: u64,
     pub errori: u64,
     pub finito: bool,
+    /// categorie scelte ma non salvate: manca il permesso, o il telefono non le lascia leggere
+    pub assenti: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -198,6 +200,8 @@ pub fn vivo(chiave: &str) {
 /// Il telefono racconta a che punto e'. Restituisce il piano (per sapere se deve fermarsi).
 pub fn avanzamento(chiave: &str, mut giro: Giro) -> Esito<Piano> {
     giro.quando = adesso();
+    // arriva dal telefono: solo categorie vere, una volta sola
+    giro.assenti = CATEGORIE.iter().filter(|c| giro.assenti.iter().any(|a| a == *c)).map(|c| c.to_string()).collect();
     let mut m = IN_CORSO.lock().unwrap_or_else(|e| e.into_inner());
     let m = m.get_or_insert_with(HashMap::new);
     if giro.finito {
@@ -314,24 +318,29 @@ pub fn posto(base: &Path, pezzi: &[String]) -> Option<(PathBuf, String)> {
     Some((c, nome.clone()))
 }
 
+/// I file di `c` salvati con questo nome: «nome», poi «nome (2)», «nome (3)»... Uno alla volta: su un
+/// disco di rete ogni lettura costa, e di solito basta la prima.
+pub(super) fn con_questo_nome(c: &Path, nome: &str) -> impl Iterator<Item = (PathBuf, fs::Metadata)> {
+    let p = Path::new(nome);
+    let radice = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let coda = p.extension().map(|s| format!(".{}", s.to_string_lossy())).unwrap_or_default();
+    let (c, nome) = (c.to_path_buf(), nome.to_string());
+    (1..1000)
+        .map_while(move |n| {
+            let cand = if n == 1 { c.join(&nome) } else { c.join(format!("{radice} ({n}){coda}")) };
+            fs::symlink_metadata(&cand).ok().map(|m| (cand, m))
+        })
+        .filter(|(_, m)| m.is_file())
+}
+
 /// `true` se il file c'e' gia' (stesso peso e stessa data, anche sotto «nome (2)»).
 pub fn presente(base: &Path, pezzi: &[String], byte: u64, modificato: u64) -> bool {
     let Some((nome, cartelle)) = pezzi.split_last() else { return false };
     let mut c = base.to_path_buf();
     c.extend(cartelle);
-    let dest = c.join(nome);
-    let p = Path::new(nome);
-    let radice = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-    let coda = p.extension().map(|s| format!(".{}", s.to_string_lossy())).unwrap_or_default();
-    let mut cand = dest;
-    for n in 2..1000 {
-        let Ok(m) = fs::symlink_metadata(&cand) else { return false };
+    con_questo_nome(&c, nome).any(|(_, m)| {
         let data = m.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map_or(0, |d| d.as_secs());
         // le chiavette in FAT arrotondano le date ai due secondi
-        if m.is_file() && m.len() == byte && data.abs_diff(modificato) <= 2 {
-            return true;
-        }
-        cand = c.join(format!("{radice} ({n}){coda}"));
-    }
-    false
+        m.len() == byte && data.abs_diff(modificato) <= 2
+    })
 }

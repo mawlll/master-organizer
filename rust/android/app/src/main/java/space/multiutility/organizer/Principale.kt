@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 package space.multiutility.organizer
 
+import android.Manifest
+import android.content.ClipboardManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -72,6 +74,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.repeatOnLifecycle
@@ -88,6 +91,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 
@@ -101,16 +105,30 @@ class Principale : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        Nucleo.op(
-            "avvia",
-            "dati" to File(filesDir, "organizer").path,
-            "casa" to memoria().path,
-            "modello" to modelloTelefono(),
-            "lingua" to java.util.Locale.getDefault().language,
-        )
+        Nucleo.avvia(this)
         Aspetti.carica(this)
+        Ascolto.carica(this)
         BackupAutomatico.prenota(this)
+        if (savedInstanceState == null) daUnAvviso(intent)
         setContent { Tema { App() } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        daUnAvviso(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // l'ascolto dei giochi, se Android l'aveva fermato, riparte; se il PC non rispondeva si riprova subito
+        AscoltoGiochi.allinea(this)
+    }
+
+    /** La pagina la puo' aprire qualunque app: di un intent si guarda solo di quale PC, e [App] controlla che ci sia. */
+    private fun daUnAvviso(i: Intent) {
+        // dall'elenco delle app recenti torna anche l'intent di un avviso vecchio
+        if (i.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        runCatching { i.getStringExtra(Ascolto.PANNELLO_DI) }.getOrNull()?.let { Ascolto.daAprire = it }
     }
 }
 
@@ -125,6 +143,7 @@ private sealed interface Schermo {
     data class Pc(val pc: SuPc) : Schermo
     data class Salute(val pc: SuPc, val id: Int) : Schermo
     data class Monitor(val pc: SuPc) : Schermo
+    data class Pannello(val pc: SuPc) : Schermo
     data class Controlli(val pc: SuPc) : Schermo
     data class Trovati(val pc: SuPc, val id: Int, val vuote: Boolean) : Schermo
     data class Temporanei(val pc: SuPc, val id: Int) : Schermo
@@ -199,13 +218,28 @@ private fun App() {
         vita.lifecycle.addObserver(o)
         onDispose { vita.lifecycle.removeObserver(o) }
     }
+    val pila = remember { Pila() }
+    BackHandler(enabled = pila.schermi.size > 1) { pila.indietro() }
+    LaunchedEffect(Ascolto.daAprire) {
+        val id = Ascolto.daAprire ?: return@LaunchedEffect
+        val pc = withContext(Dispatchers.IO) {
+            runCatching { Nucleo.op("pc").getJSONArray("pc").oggetti().firstOrNull { it.optString("id") == id } }.getOrNull()
+        }
+        Ascolto.daAprire = null
+        if (pc == null) return@LaunchedEffect
+        val s = Schermo.Pannello(SuPc(id, pc.optString("nome")))
+        if (pila.cima is Schermo.Pannello) pila.sostituisci(s) else pila.vai(s)
+    }
+    // il pannello non tocca i file: si apre anche senza il permesso. Finche' c'e' lui niente giri del backup
+    (pila.cima as? Schermo.Pannello)?.let { s ->
+        PannelloGioco(s.pc) { pila.indietro() }
+        return
+    }
     if (!permesso) {
         Permesso()
         return
     }
     AscoltaOrdiniDelPc()
-    val pila = remember { Pila() }
-    BackHandler(enabled = pila.schermi.size > 1) { pila.indietro() }
     when (val s = pila.cima) {
         Schermo.Casa -> Casa(pila)
         Schermo.Abbina -> Abbina(pila)
@@ -220,6 +254,7 @@ private fun App() {
         is Schermo.Pc -> PcCasa(pila, s.pc)
         is Schermo.Salute -> Salute(pila, s)
         is Schermo.Monitor -> Monitor(pila, s.pc)
+        is Schermo.Pannello -> Unit // gia' aperto, qui sopra
         is Schermo.Controlli -> Controlli(pila, s.pc)
         is Schermo.Trovati -> Trovati(pila, s)
         is Schermo.Temporanei -> Temporanei(pila, s)
@@ -327,6 +362,7 @@ private fun Permesso() {
 @Composable
 private fun Casa(pila: Pila) {
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
     var errore by remember { mutableStateOf<String?>(null) }
     var pcs by remember { mutableStateOf(listOf<JSONObject>()) }
     var giro by remember { mutableIntStateOf(0) }
@@ -375,7 +411,11 @@ private fun Casa(pila: Pila) {
     dafare?.let { pc ->
         Conferma(stringResource(R.string.togli_pc_domanda, pc.optString("nome")), stringResource(R.string.togli)) { si ->
             dafare = null
-            if (si) scope.nucleo({ errore = it }) { Nucleo.op("togli_pc", "id" to pc.getString("id")); giro++ }
+            if (si) scope.nucleo({ errore = it }) {
+                Nucleo.op("togli_pc", "id" to pc.getString("id"))
+                Ascolto.spegni(ctx.applicationContext, pc.getString("id"))
+                giro++
+            }
         }
     }
     Messaggio(errore) { errore = null }
@@ -402,12 +442,19 @@ private fun Abbina(pila: Pila) {
         r.contents?.let { abbina(it) }
     }
     val prompt = stringResource(R.string.inquadra_qr)
+    val ctx = LocalContext.current
+    val niente = stringResource(R.string.incolla_niente)
     Pagina(stringResource(R.string.abbina_pc), pila) { p ->
         Column(Modifier.padding(p).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(stringResource(R.string.abbina_spiega))
             Button(enabled = !lavoro, onClick = {
                 lettore.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE).setPrompt(prompt).setBeepEnabled(false).setOrientationLocked(false))
             }) { Text(stringResource(R.string.inquadra_qr)) }
+            Text(stringResource(R.string.incolla_spiega))
+            OutlinedButton(enabled = !lavoro, onClick = {
+                val copiato = ctx.getSystemService(ClipboardManager::class.java)?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString()
+                if (copiato?.contains("organizer-remoto:") == true) abbina(copiato) else errore = niente
+            }) { Text(stringResource(R.string.incolla_codice)) }
             OutlinedTextField(
                 value = testo,
                 onValueChange = { testo = it },
@@ -1003,6 +1050,10 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
                     scope.lavoro(pila, pc, Dopo.Giochi, { errore = it }) { pc.cmd("avvia_giochi", "analizza" to false) }
                 })
                 HorizontalDivider()
+                Riga(stringResource(R.string.pannello_gioco), stringResource(R.string.pannello_gioco_sotto), { pila.vai(Schermo.Pannello(pc)) })
+                HorizontalDivider()
+                AvvisoGiochi(pc) { errore = it }
+                HorizontalDivider()
                 Riga(stringResource(R.string.automazioni), stringResource(R.string.automazioni_sotto), { pila.vai(Schermo.Automazioni(pc)) })
                 HorizontalDivider()
                 Riga(stringResource(R.string.browser), stringResource(R.string.browser_sotto), {
@@ -1023,6 +1074,53 @@ private fun PcCasa(pila: Pila, pc: SuPc) {
     Messaggio(errore) { errore = null }
 }
 
+/** L'interruttore «Avvisami quando parte un gioco», con sotto come va l'ascolto. */
+@Composable
+private fun AvvisoGiochi(pc: SuPc, errore: (String) -> Unit) {
+    val ctx = LocalContext.current
+    val negato = stringResource(R.string.gioco_avvisa_negato)
+    val acceso = pc.id in Ascolto.accesi
+    val stato = Ascolto.stati[pc.id]
+    // si rilegge tornando dalle impostazioni di Android
+    var permesso by remember { mutableStateOf(true) }
+    val vita = LocalLifecycleOwner.current
+    LaunchedEffect(vita) {
+        vita.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { permesso = NotificationManagerCompat.from(ctx).areNotificationsEnabled() }
+    }
+    fun accendi() {
+        permesso = NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+        if (permesso) Ascolto.accendi(ctx.applicationContext, pc.id) else errore(negato)
+    }
+    val chiedi = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { accendi() }
+    fun cambia(si: Boolean) {
+        when {
+            !si -> Ascolto.spegni(ctx.applicationContext, pc.id)
+            Build.VERSION.SDK_INT >= 33 -> chiedi.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else -> accendi()
+        }
+    }
+    val nota = when {
+        !acceso && pc.id in Ascolto.vecchi -> R.string.gioco_avvisa_vecchio
+        !acceso -> null
+        !permesso -> R.string.gioco_avvisa_spente
+        stato?.sempre == false -> R.string.gioco_avvisa_sempre
+        stato?.risponde == false -> R.string.gioco_avvisa_muto
+        stato != null -> R.string.gioco_avvisa_ascolta
+        else -> null
+    }
+    Riga(stringResource(R.string.gioco_avvisa), stringResource(R.string.gioco_avvisa_sotto), { cambia(!acceso) }) {
+        Switch(acceso, { cambia(it) }, Modifier.padding(start = 12.dp))
+    }
+    if (nota != null) {
+        Text(
+            stringResource(nota),
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (nota == R.string.gioco_avvisa_ascolta) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+        )
+    }
+}
+
 // --- colori dello stato -------------------------------------------------------------------------
 
 private val Verde = Color(0xFF3FA66B)
@@ -1030,7 +1128,7 @@ private val Arancio = Color(0xFFE0912F)
 private val Rosso = Color(0xFFD9534F)
 
 /** Verde sotto `attenzione`, arancione fino a `pericolo`, rosso oltre. */
-private fun semaforo(valore: Double, attenzione: Double, pericolo: Double): Color = when {
+internal fun semaforo(valore: Double, attenzione: Double, pericolo: Double): Color = when {
     valore >= pericolo -> Rosso
     valore >= attenzione -> Arancio
     else -> Verde
@@ -1189,22 +1287,31 @@ private fun Titoletto(testo: String) {
 private fun Monitor(pila: Pila, pc: SuPc) {
     var m by remember { mutableStateOf<JSONObject?>(null) }
     var errore by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(pc.id) {
-        // un attimo di rete persa non ferma il monitor: ci si arrende solo dopo molti errori di fila
-        var falliti = 0
-        while (isActive) {
-            val r = withContext(Dispatchers.IO) { runCatching { pc.cmd("monitor") } }
-            if (r.isFailure) {
-                if (++falliti >= 15) {
-                    errore = r.exceptionOrNull()?.message
-                    return@LaunchedEffect
+    val vita = LocalLifecycleOwner.current
+    LaunchedEffect(pc.id, vita) {
+        // solo con la pagina davanti: a schermo spento il PC non lavora per nessuno
+        vita.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            // un attimo di rete persa non ferma il monitor: ci si arrende solo dopo molti errori di fila
+            var falliti = 0
+            try {
+                while (isActive) {
+                    // sul canale che resta aperto: aprirne uno ogni due secondi costa a tutti e due, e il relay li conta
+                    val r = withContext(Dispatchers.IO) { runCatching { pc.pannello("monitor") } }
+                    if (r.isFailure) {
+                        if (++falliti >= 15) {
+                            errore = r.exceptionOrNull()?.message
+                            return@repeatOnLifecycle
+                        }
+                        delay(2000)
+                        continue
+                    }
+                    falliti = 0
+                    m = r.getOrNull()
+                    delay(2000)
                 }
-                delay(2000)
-                continue
+            } finally {
+                pc.chiudiPannello()
             }
-            falliti = 0
-            m = r.getOrNull()
-            delay(2000)
         }
     }
     Pagina(stringResource(R.string.monitor), pila) { p ->

@@ -6,7 +6,7 @@
 
 pub(crate) mod gpu;
 
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use sysinfo::{Disks, System};
 
@@ -57,8 +57,8 @@ pub struct Lettura {
     pub acceso: u64,
 }
 
-/// Ogni quante letture si richiedono le temperature dei dischi (svegliano il disco: di rado).
-const OGNI_QUANTE_I_DISCHI: u32 = 30;
+/// Ogni quanto si richiedono le temperature dei dischi (svegliano il disco: di rado).
+const OGNI_QUANTO_I_DISCHI: Duration = Duration::from_secs(60);
 
 /// Chi legge: tiene quello che serve fra una lettura e l'altra (le velocita' sono differenze).
 pub struct Sensori {
@@ -67,7 +67,7 @@ pub struct Sensori {
     contatore: Contatore,
     video: gpu::Schede,
     dischi: Vec<Caldo>,
-    giro: u32,
+    scaldati: Option<Instant>,
     prima: Option<Instant>,
 }
 
@@ -85,7 +85,7 @@ impl Sensori {
             contatore: Contatore::default(),
             video: gpu::Schede::default(),
             dischi: Vec::new(),
-            giro: 0,
+            scaldati: None,
             prima: None,
         }
     }
@@ -138,10 +138,10 @@ impl Sensori {
         }
         l.volumi.sort_by(|a, b| a.nome.cmp(&b.nome));
 
-        if self.giro.is_multiple_of(OGNI_QUANTE_I_DISCHI) {
+        if self.scaldati.is_none_or(|x| ora.duration_since(x) >= OGNI_QUANTO_I_DISCHI) {
             self.dischi = temperature_dischi();
+            self.scaldati = Some(ora);
         }
-        self.giro = self.giro.wrapping_add(1);
         l.dischi.clone_from(&self.dischi);
 
         self.contatore.campione(&rete_pc::schede(), ora);

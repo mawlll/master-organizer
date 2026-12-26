@@ -767,6 +767,12 @@ pub(crate) fn percorso_di(pid: u32) -> Option<PathBuf> {
 /// I percorsi dei programmi aperti; quelli che il sistema non dice mancano.
 #[cfg(all(windows, feature = "giochi"))]
 pub(crate) fn aperti() -> Vec<PathBuf> {
+    numeri().into_iter().filter_map(percorso_di).collect()
+}
+
+/// I numeri dei programmi aperti.
+#[cfg(all(windows, feature = "giochi"))]
+fn numeri() -> Vec<u32> {
     use windows_sys::Win32::System::ProcessStatus::K32EnumProcesses;
     let mut numeri = vec![0u32; 2048];
     loop {
@@ -781,8 +787,35 @@ pub(crate) fn aperti() -> Vec<PathBuf> {
             numeri.resize(numeri.len() * 2, 0);
             continue;
         }
-        return numeri.iter().take(scritti as usize / 4).filter_map(|pid| percorso_di(*pid)).collect();
+        numeri.truncate(scritti as usize / 4);
+        return numeri;
     }
+}
+
+/// Da quanto e' aperto il primo di questi programmi.
+#[cfg(all(windows, feature = "giochi"))]
+pub(crate) fn acceso_da(programmi: &[PathBuf]) -> Option<Duration> {
+    use windows_sys::Win32::Foundation::{CloseHandle, FILETIME};
+    use windows_sys::Win32::System::Threading::{GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
+    let nato = |pid: u32| {
+        let vuoto = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+        let (mut nato, mut a, mut b, mut c) = (vuoto, vuoto, vuoto, vuoto);
+        // SAFETY: il riferimento si chiude qui; i quattro posti sono di questa funzione
+        let fatto = unsafe {
+            let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+            if h.is_null() {
+                return None;
+            }
+            let fatto = GetProcessTimes(h, &raw mut nato, &raw mut a, &raw mut b, &raw mut c) != 0;
+            CloseHandle(h);
+            fatto
+        };
+        // cento nanosecondi dal 1601
+        let da_allora = (u64::from(nato.dwHighDateTime) << 32 | u64::from(nato.dwLowDateTime)) / 10_000_000;
+        fatto.then_some(da_allora.checked_sub(11_644_473_600)?)
+    };
+    let primo = numeri().into_iter().filter(|pid| percorso_di(*pid).is_some_and(|p| programmi.contains(&p))).filter_map(nato).min()?;
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH + Duration::from_secs(primo)).ok()
 }
 
 /// I percorsi dei programmi aperti; quelli che il sistema non dice mancano. Un gioco di Windows aperto con Wine e'
@@ -795,6 +828,20 @@ pub(crate) fn aperti() -> Vec<PathBuf> {
     s.refresh_processes_specifics(ProcessesToUpdate::All, true, cosa);
     let di_wine = |p: &sysinfo::Process| p.cmd().iter().take(4).filter_map(|x| di_windows(&x.to_string_lossy())).collect::<Vec<_>>();
     s.processes().values().flat_map(|p| p.exe().map(Path::to_path_buf).into_iter().chain(di_wine(p))).collect()
+}
+
+/// Da quanto e' aperto il primo di questi programmi.
+#[cfg(all(not(windows), feature = "giochi"))]
+pub(crate) fn acceso_da(programmi: &[PathBuf]) -> Option<Duration> {
+    use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
+    let mut s = System::new().ok()?;
+    let cosa = ProcessRefreshKind::nothing().without_tasks().with_exe(UpdateKind::Always).with_cmd(UpdateKind::Always);
+    s.refresh_processes_specifics(ProcessesToUpdate::All, true, cosa);
+    let suo = |p: &&sysinfo::Process| {
+        p.exe().is_some_and(|x| programmi.iter().any(|y| y == x))
+            || p.cmd().iter().take(4).filter_map(|x| di_windows(&x.to_string_lossy())).any(|x| programmi.contains(&x))
+    };
+    s.processes().values().filter(suo).map(|p| Duration::from_secs(p.run_time())).max()
 }
 
 /// `Z:\home\x\gioco.exe` come lo chiama Linux: `Z:` di Wine e' la radice. Quelli sugli altri dischi restano come

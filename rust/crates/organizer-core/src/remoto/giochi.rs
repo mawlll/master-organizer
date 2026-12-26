@@ -3,7 +3,7 @@
 //! I giochi del PC dal telefono: l'elenco, la compressione e la disinstallazione. Il telefono nomina solo giochi che
 //! l'elenco letto dal PC ha gia'; i percorsi non escono, e prima di ogni lavoro si guarda com'e' il gioco adesso.
 
-use std::collections::BTreeMap;
+use std::io;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -11,12 +11,16 @@ use std::time::{Duration, Instant};
 
 use sha2::{Digest, Sha256};
 
+use super::canale::Flusso;
+use super::comandi::rispondi;
 use super::lavori::{self, Extra, Genere, Risultato};
-use super::protocollo::VoceGioco;
+use super::protocollo::{GiocoAperto, GiocoInCorso, Risposta, VoceGioco};
+use super::server::Contesto;
 use crate::ambiente;
 use crate::base::{Errore, Esito, Ferma};
+use crate::giochi::analizzati::{self, Guardato};
 use crate::giochi::comprimi::{self as compressione, Analisi, Fatto};
-use crate::giochi::{self, Gioco, Stato, compressi};
+use crate::giochi::{self, Gioco, Stato, adesso, compressi, partita};
 use crate::lingua::{t, tf};
 
 /// Un gioco dell'elenco.
@@ -26,8 +30,6 @@ pub struct Voce {
     analisi: Option<Analisi>,
 }
 
-/// Le analisi fatte dal telefono, col peso che aveva il gioco: durano minuti, e rileggere l'elenco non le butta.
-static ANALISI: Mutex<BTreeMap<String, (Option<u64>, Analisi)>> = Mutex::new(BTreeMap::new());
 /// I giochi di cui e' appena partita la disinstallazione, per non farla partire due volte.
 static VIA: Mutex<Vec<(String, Instant)>> = Mutex::new(Vec::new());
 const APPENA: Duration = Duration::from_secs(120);
@@ -36,16 +38,55 @@ fn prendi<T>(m: &'static Mutex<T>) -> MutexGuard<'static, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// L'analisi di prima, se il gioco e' ancora come allora.
-fn di_prima(id: &str, g: &Gioco) -> Option<Analisi> {
-    let compresso = g.liberati.is_some_and(|b| b > 0);
-    prendi(&ANALISI).get(id).filter(|(byte, a)| *byte == g.byte && (a.liberati > 0) == compresso).map(|(_, a)| a.clone())
-}
-
 /// Come lo nomina il telefono: sempre uguale finche' il gioco sta li', e non dice dov'e'.
 fn id_di(g: &Gioco) -> String {
     let tutto = format!("{}|{}|{}|{}", g.negozio.nome(), g.id, g.nome, compressi::di(g));
     Sha256::digest(tutto.as_bytes()).iter().take(12).map(|b| format!("{b:02x}")).collect()
+}
+
+/// L'attesa piu' lunga che un telefono puo' chiedere: ogni tanto il canale deve dare segno di vita.
+const ATTESA: Duration = Duration::from_secs(300);
+
+/// Il gioco aperto: subito, se il telefono non lo sa gia'; altrimenti quando cambia, o alla fine dell'attesa.
+pub fn aperto(f: &mut dyn Flusso, c: &Contesto, noto: &str, attendi: u32) -> io::Result<()> {
+    let fine = Instant::now() + Duration::from_secs(attendi.into()).min(ATTESA);
+    let mut dormito = false;
+    loop {
+        let (segno, gioco) = adesso::guarda();
+        let rispondo = segno != noto || Instant::now() >= fine;
+        // revocato mentre aspettava: non sa piu' niente, nemmeno questo
+        if (c.basta)(rispondo && dormito) {
+            return Err(io::Error::from(io::ErrorKind::ConnectionAborted));
+        }
+        if rispondo {
+            let gioco = gioco.map(|x| GiocoInCorso {
+                id: id_di(&x.gioco),
+                nome: x.gioco.nome.clone(),
+                negozio: x.gioco.negozio.nome(),
+                da_secondi: x.da.as_secs(),
+            });
+            let indirizzi = (c.indirizzi)().iter().map(ToString::to_string).collect();
+            return rispondi(f, &Risposta::GiocoAperto(Box::new(GiocoAperto { segno, gioco, sempre: c.sempre, indirizzi })));
+        }
+        dormito = true;
+        std::thread::sleep(crate::innesto!("giochi.adesso", Duration).unwrap_or(Duration::from_secs(1)));
+    }
+}
+
+/// La partita del gioco aperto, se e' uno di quelli che la raccontano.
+pub fn partita(f: &mut dyn Flusso) -> io::Result<()> {
+    let previsto = adesso::guarda().1.is_some_and(|x| partita::prevista(&x.gioco));
+    // la scelta si rilegge: puo' averla cambiata la finestra, mentre qui risponde la riga di comando
+    let accesa = previsto && partita::accesa();
+    let dati = partita::adesso().filter(|_| accesa);
+    let stato = match (&dati, previsto) {
+        (_, false) => "nessuno",
+        _ if !accesa => "spento",
+        (Some(_), _) => "dati",
+        _ if partita::porta_occupata() => "occupata",
+        _ => "attesa",
+    };
+    rispondi(f, &Risposta::Partita { stato: stato.into(), partita: dati.map(Box::new) })
 }
 
 fn misura(byte: u64) -> String {
@@ -69,15 +110,11 @@ pub fn avvia(analizza: bool) -> Esito<u32> {
             }
             giochi::completa(&mut g, ferma);
             let id = id_di(&g);
-            let mut analisi = None;
-            if !analizza {
-                analisi = di_prima(&id, &g);
-            } else if comprimibile(&g) {
+            let mut analisi = analizzati::di(&g, ferma);
+            if analizza && analisi.is_none() && comprimibile(&g) {
                 analisi = compressione::analizza(std::slice::from_ref(&g.cartella), ferma, &|_, _| {}).pop().map(|(_, a)| a);
-                // un no puo' passare (il gioco era aperto): non si ricorda
-                match analisi.as_ref().filter(|a| a.no.is_none()) {
-                    Some(a) => _ = prendi(&ANALISI).insert(id.clone(), (g.byte, a.clone())),
-                    None => _ = prendi(&ANALISI).remove(&id),
+                if let Some(a) = &analisi {
+                    analizzati::ricorda(&g, a, ferma);
                 }
             }
             if let Some(a) = analisi.as_ref().filter(|a| analizza && a.no.is_none()) {
@@ -179,7 +216,7 @@ pub fn comprimi(g: Gioco, togli: bool) -> Esito<u32> {
         if togli {
             compressione::si_puo_decomprimere(&g.cartella)?;
             compressi::tieni(&g, false)?;
-            prendi(&ANALISI).remove(&id_di(&g));
+            analizzati::dimentica(&g.cartella);
             let x = compressi::sorvegliato(ferma, &avanza, &va, |basta, guarda| compressione::decomprimi_da(&solo, &g.cartella, basta, guarda))?;
             let testo = if x == Fatto::default() && di_ntfs {
                 t("Questa cartella è compressa col metodo di Windows «Comprimi contenuto per risparmiare spazio su disco»: si toglie dalle proprietà della cartella.")
@@ -191,20 +228,14 @@ pub fn comprimi(g: Gioco, togli: bool) -> Esito<u32> {
             return Ok(Risultato::Testo(finito(testo, &x, ferma)));
         }
         compressione::si_puo_comprimere(&g.cartella)?;
-        let e = compressione::esamina(&g.cartella, ferma)?;
-        if !e.vale_la_pena() {
-            return Ok(Risultato::Testo(if e.gia > 0 {
-                tf("«{0}» è già compresso: non c'è altro da guadagnare.", &[&g.nome])
-            } else {
-                tf(
-                    "Comprimere «{0}» non conviene: i suoi file sono già compressi per conto loro, e si libererebbero solo {1} circa su {2}.",
-                    &[&g.nome, &misura(e.risparmio), &misura(e.peso)],
-                )
-            }));
-        }
+        let e = match analizzati::esamina(&g.cartella, ferma)? {
+            Guardato::Esame(e) if e.vale_la_pena() => e,
+            Guardato::Esame(e) => return Ok(Risultato::Testo(analizzati::niente_da_fare(&g.nome, &Analisi::from(&e)))),
+            Guardato::NonConviene(a) => return Ok(Risultato::Testo(analizzati::niente_da_fare(&g.nome, &a))),
+        };
         // l'esame dura minuti: il negozio puo' aver cominciato un aggiornamento
         compressione::si_puo_comprimere(&g.cartella)?;
-        prendi(&ANALISI).remove(&id_di(&g));
+        analizzati::dimentica(&g.cartella);
         let x = compressi::sorvegliato(ferma, &avanza, &va, |basta, guarda| compressione::comprimi_da(&solo, &e, basta, guarda))?;
         let testo = tf(
             "{0} file compressi: da {1} a {2}. Avvia il gioco una volta per prova: se non parte, premi «Togli la compressione».",

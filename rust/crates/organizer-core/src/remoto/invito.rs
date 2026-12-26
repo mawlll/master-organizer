@@ -85,9 +85,13 @@ impl Collegamento {
         s
     }
 
-    /// Legge il testo del QR. Quello che non torna (prefisso, lunghezze, indirizzi strani) si rifiuta.
+    /// Legge il testo del QR, anche dentro il messaggio con cui e' arrivato al telefono. Quello che non torna
+    /// (prefisso, lunghezze, indirizzi strani) si rifiuta.
     pub fn analizza(testo: &str) -> Esito<Self> {
-        let resto = testo.trim().strip_prefix(PREFISSO).ok_or_else(|| Errore::valore("non è un invito di Organizer"))?;
+        let resto = testo.split_once(PREFISSO).map(|(_, x)| x).ok_or_else(|| Errore::valore("non è un invito di Organizer"))?;
+        // finisce dove cominciano i segni che un invito non usa: uno spazio, un a capo, una virgoletta
+        let fine = resto.find(|c: char| !(c.is_ascii_alphanumeric() || "=&,.:-[]".contains(c))).unwrap_or(resto.len());
+        let resto = resto.get(..fine).unwrap_or_default().trim_end_matches(['.', ',', ':', '-', '[', ']']);
         let (mut k, mut t, mut a, mut r) = (None, None, None, None);
         for coppia in resto.split('&') {
             match coppia.split_once('=') {
