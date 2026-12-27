@@ -2,13 +2,17 @@
 // Copyright (C) 2026 Organizer contributors - written with Claude (Anthropic)
 //! Collaudi della sezione «Aggiornamenti automatici», con la finestra vera e il sistema finto.
 
+#[cfg(windows)]
 use std::sync::{Arc, Mutex};
 
+#[cfg(windows)]
 use organizer_core::aggiorna::coda;
 use organizer_core::prova::Prova;
 
 use super::*;
-use crate::banco::{self, aspetta, premi};
+use crate::banco;
+#[cfg(windows)]
+use crate::banco::{aspetta, premi};
 
 fn voce(id: &str) -> automatico::Voce {
     automatico::Voce { id: id.into(), nome: id.into() }

@@ -233,10 +233,16 @@ pub(super) fn senza_estensione(p: &Path) -> String {
     p.file_stem().map(|s| s.to_string_lossy().trim().to_string()).unwrap_or_default()
 }
 
-/// Il programma si chiama come la cartella, o quasi. `suo` = [`anticheat::chiave`] del nome della cartella.
-fn somiglia(programma: &Path, suo: &str) -> bool {
+/// Il programma si chiama come la cartella, o quasi: anche coi numeri romani scritti in cifre
+/// («Hades II», `Hades2`) o con le sole iniziali («STAR WARS Galactic Racer», `SWGR`).
+fn somiglia(programma: &Path, cartella: &str) -> bool {
+    const ROMANI: [&str; 9] = ["ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
     let k = anticheat::chiave(&senza_estensione(programma));
-    !k.is_empty() && !suo.is_empty() && (k.contains(suo) || suo.contains(&k))
+    let parole: Vec<String> = cartella.split(|c: char| !c.is_alphanumeric()).filter(|p| !p.is_empty()).map(str::to_lowercase).collect();
+    let cifre: String = parole.iter().map(|p| ROMANI.iter().position(|r| r == p).map_or_else(|| p.clone(), |i| (i + 2).to_string())).collect();
+    let iniziali: String = parole.iter().filter_map(|p| p.chars().next()).collect();
+    let dentro = |suo: &str| !suo.is_empty() && (k.contains(suo) || suo.contains(&k));
+    !k.is_empty() && (dentro(&anticheat::chiave(cartella)) || dentro(&cifre) || (parole.len() >= 3 && k == iniziali))
 }
 
 /// Un'app del Mac e' una cartella: il gioco e' lei.
@@ -264,28 +270,42 @@ pub fn proposta(programma: &Path) -> AMano {
         cartella = su.to_path_buf();
     }
     // un programma sciolto in mezzo alle cartelle degli altri giochi
-    let da_solo = || somiglia(&programma, &anticheat::chiave(&nome(&cartella))) || !raccolta(&cartella);
+    let da_solo = || somiglia(&programma, &nome(&cartella)) || !raccolta(&cartella);
     let sua = !di_tutto(&cartella) && da_solo();
     let suo = if sua { nome(&cartella).trim().to_string() } else { senza_estensione(&programma) };
     AMano { nome: suo, programma, cartella, sua, ultima: None }
 }
 
-/// Si puo' far partire? Su Windows un programma vero, altrove quello che ha il permesso.
+/// Si puo' far partire? Si guarda il contenuto: un `.exe` vero ovunque (fuori da Windows lo apre chi sa
+/// farlo, Wine o Proton); altrove anche un programma del sistema o uno script, col permesso.
 pub(super) fn parte(p: &Path) -> bool {
     let est = suffisso_minuscolo(p);
+    let inizio = || {
+        let mut b = [0u8; 4];
+        fs::File::open(p).and_then(|mut f| f.read(&mut b)).map(|n| (b, n))
+    };
+    let di_windows = || est == ".exe" && inizio().is_ok_and(|(b, n)| n >= 2 && b.starts_with(b"MZ"));
     if ambiente::windows() {
-        let mut b = [0u8; 2];
-        return est == ".exe" && fs::File::open(p).is_ok_and(|mut f| f.read_exact(&mut b).is_ok()) && &b == b"MZ";
+        return di_windows();
     }
     if ambiente::mac() && est == ".app" {
         return p.is_dir();
     }
+    if est == ".exe" {
+        return di_windows();
+    }
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        // tanti dischi danno il permesso a tutto: contano solo i nomi che un programma ha davvero
+        // i dischi scritti da Windows danno il permesso a tutto: un file di dati non diventa un programma
         let da_programma = matches!(est.as_str(), "" | ".sh" | ".x86_64" | ".x86" | ".appimage" | ".bin");
-        da_programma && fs::metadata(p).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+        // ELF, script, Mach-O (una sola architettura o piu' d'una)
+        let e_un_programma = |b: [u8; 4]| {
+            b.starts_with(b"#!") || matches!(&b, b"\x7fELF" | [0xcf, 0xfa, 0xed, 0xfe] | [0xce, 0xfa, 0xed, 0xfe] | [0xca, 0xfe, 0xba, 0xbe])
+        };
+        da_programma
+            && fs::metadata(p).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+            && inizio().is_ok_and(|(b, _)| e_un_programma(b))
     }
     #[cfg(not(unix))]
     false
@@ -294,7 +314,8 @@ pub(super) fn parte(p: &Path) -> bool {
 /// Il programma principale di una cartella: il piu' in alto, meglio se si chiama come lei, poi il piu' grosso.
 /// `parte`: quali file sono programmi.
 pub(super) fn programma_di(cartella: &Path, parte: &dyn Fn(&Path) -> bool, ferma: &Ferma) -> Option<PathBuf> {
-    let suo = anticheat::chiave(&nome(cartella));
+    let intero = nome(cartella);
+    let suo = anticheat::chiave(&intero);
     let mut giro = vec![cartella.to_path_buf()];
     let mut viste = 0;
     for _ in 0..LIVELLI {
@@ -311,7 +332,7 @@ pub(super) fn programma_di(cartella: &Path, parte: &dyn Fn(&Path) -> bool, ferma
                     continue;
                 }
                 if (tipo.is_file() || (tipo.is_dir() && n.ends_with(".app"))) && parte(&p) {
-                    buoni.push((somiglia(&p, &suo), fs::metadata(&p).map_or(0, |m| m.len()), p));
+                    buoni.push((somiglia(&p, &intero), fs::metadata(&p).map_or(0, |m| m.len()), p));
                 } else if tipo.is_dir() {
                     sotto.push(p);
                 }
@@ -391,7 +412,7 @@ mod prove {
     /// Un programma che questo sistema farebbe partire. `rel` senza estensione; `peso` in byte.
     fn programma(p: &Prova, rel: &str, peso: usize) -> PathBuf {
         let mut dati = vec![b'x'; peso.max(2)];
-        dati[..2].copy_from_slice(b"MZ");
+        dati[..2].copy_from_slice(if cfg!(windows) { b"MZ" } else { b"#!" });
         let f = p.file_byte(&if cfg!(windows) { format!("{rel}.exe") } else { rel.to_string() }, &dati);
         #[cfg(unix)]
         {
@@ -564,6 +585,37 @@ mod prove {
         let di = |n: Negozio| v.iter().filter(|g| g.negozio == n).map(|g| (g.nome.as_str(), g.mista)).collect::<Vec<_>>();
         assert_eq!(di(Negozio::Steam), [("Drago", false)]);
         assert_eq!(di(Negozio::AMano), [("Drago", true), ("Solo", false)]);
+    }
+
+    /// Un gioco di Windows copiato su Linux: tutto ha il permesso, ma i dati non sono programmi.
+    #[cfg(unix)]
+    #[test]
+    fn i_file_di_dati_col_permesso_non_sono_programmi() {
+        use std::os::unix::fs::PermissionsExt;
+        let p = Prova::nuova();
+        vuoto(&p);
+        let tutto = |rel: &str, dati: &[u8]| {
+            let f = p.file_byte(rel, dati);
+            fs::set_permissions(&f, fs::Permissions::from_mode(0o777)).unwrap();
+        };
+        tutto("G/Tazza/Tazza.exe", b"MZ..");
+        tutto("G/Tazza/Tazza_Data/level46", &[0u8; 9000]);
+        tutto("G/Tazza/Tazza OST MP3/.DS_Store", &[0, 0, 0, 1, b'B']);
+        tutto("G/Spedizione/Engine/Renderer/TessellationTable.bin", &[7u8; 9000]);
+        tutto("G/Spedizione/Spedizione.exe", b"MZ..");
+        tutto("G/Nativo/nativo", b"\x7fELF....");
+        let v = cerca_in(&p.d.join("G"), &[], &Ferma::nuovo()).unwrap();
+        let voluti = [("Nativo", "nativo"), ("Spedizione", "Spedizione"), ("Tazza", "Tazza")];
+        assert_eq!(trovati(&v), voluti.map(|(a, b)| (a, b.to_string())));
+    }
+
+    #[test]
+    fn il_nome_vale_anche_coi_numeri_romani_e_con_le_iniziali() {
+        let si = |p: &str, c: &str| somiglia(Path::new(p), c);
+        assert!(si("Hades2.exe", "Hades II") && si("SWGR.exe", "STAR WARS - Galactic Racer"));
+        assert!(!si("F10.exe", "Hades II") && !si("Launcher.exe", "STAR WARS - Galactic Racer"));
+        // due iniziali sono troppo poche per dire che e' lui
+        assert!(!si("XY.exe", "Xeno York"));
     }
 
     #[test]

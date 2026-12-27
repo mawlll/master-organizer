@@ -15,23 +15,28 @@ pub struct Fisico {
     pub errori: Option<u64>,
 }
 
+#[cfg(any(windows, test))]
 fn parola(dati: &[u8], da: usize) -> Option<u16> {
     Some(u16::from_le_bytes(dati.get(da..da + 2)?.try_into().ok()?))
 }
 
+#[cfg(windows)]
 fn numero(dati: &[u8], da: usize) -> Option<u32> {
     Some(u32::from_le_bytes(dati.get(da..da + 4)?.try_into().ok()?))
 }
 
+#[cfg(any(windows, test))]
 fn lungo(dati: &[u8], da: usize) -> Option<u64> {
     Some(u64::from_le_bytes(dati.get(da..da + 8)?.try_into().ok()?))
 }
 
+#[cfg(any(windows, test))]
 /// Una temperatura credibile; fuori da qui il disco sta dicendo un numero a caso.
 fn credibile(gradi: i64) -> Option<i64> {
     (1..=120).contains(&gradi).then_some(gradi)
 }
 
+#[cfg(any(windows, test))]
 /// `STORAGE_TEMPERATURE_DATA_DESCRIPTOR`: il primo sensore.
 fn analizza_temperatura(dati: &[u8]) -> Option<i64> {
     if parola(dati, 12)? == 0 {
@@ -40,6 +45,7 @@ fn analizza_temperatura(dati: &[u8]) -> Option<i64> {
     credibile(i64::from(parola(dati, 26)?.cast_signed()))
 }
 
+#[cfg(any(windows, test))]
 /// Il registro di salute NVMe (pagina 2), dopo l'intestazione della risposta.
 fn analizza_nvme(registro: &[u8], d: &mut Fisico) {
     if let Some(kelvin) = parola(registro, 1) {

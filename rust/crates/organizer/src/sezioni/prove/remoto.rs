@@ -131,12 +131,12 @@ fn il_backup_del_telefono_dice_cosa_manca() {
     let _p = Prova::nuova();
     let chiave = dispositivi::aggiungi("Telefono di prova", &[7; 32]).unwrap().chiave;
     telefono::avanzamento(&chiave, Giro { finito: true, assenti: vec!["sms".into(), "contatti".into()], ..Default::default() }).unwrap();
-    let mut h = banco::apri("Remoto");
+    let h = banco::apri("Remoto");
     let quali = format!("{}, {}", t("Contatti"), t("SMS"));
     let testo = tf("Non salvati: {0}. Sul telefono manca il permesso, o la lettura non è riuscita.", &[&quali]);
     assert!(h.query_by_label(&testo).is_some());
     telefono::avanzamento(&chiave, Giro { finito: true, ..Default::default() }).unwrap();
-    let mut h = banco::apri("Remoto");
+    let h = banco::apri("Remoto");
     assert!(h.query_by_label(&testo).is_none());
 }
 

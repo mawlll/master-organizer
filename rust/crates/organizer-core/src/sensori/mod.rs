@@ -78,6 +78,8 @@ impl Default for Sensori {
 }
 
 impl Sensori {
+    // fuori da Windows la lettura video e' vuota
+    #[cfg_attr(not(windows), allow(clippy::default_constructed_unit_structs))]
     pub fn new() -> Self {
         Sensori {
             sistema: None,

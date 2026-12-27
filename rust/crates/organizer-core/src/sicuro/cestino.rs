@@ -34,6 +34,7 @@ enum Manca {
     /// rete, chiavetta, Cestino spento, o non si sa
     Spento,
     /// il Cestino c'e' ma questo elemento non ci sta
+    #[cfg_attr(not(windows), allow(dead_code))]
     Piccolo,
 }
 

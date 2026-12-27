@@ -410,10 +410,34 @@ fn unix(amministratore: bool) -> Esito<Vec<Disco>> {
         for n in &nomi {
             let u = processo::esegui(&[&smartctl, "--json=c", "-i", "-H", "-A", n], attesa)?;
             let v = serde_json::from_str(&u.out).unwrap_or_default();
-            out.push(analizza_smartctl(&v).unwrap_or_else(|| Disco { nome: n.clone(), ..Disco::default() }));
+            let mut disco = analizza_smartctl(&v).unwrap_or_else(|| Disco { nome: n.clone(), ..Disco::default() });
+            if ambiente::linux() {
+                dal_nucleo(std::path::Path::new("/sys/block"), n, &mut disco);
+            }
+            out.push(disco);
         }
     }
     Ok(out)
+}
+
+/// Senza il permesso `smartctl` puo' non dire niente: modello, dimensione e tipo li da' lo stesso
+/// il nucleo di Linux. `blocchi` = `/sys/block`.
+fn dal_nucleo(blocchi: &std::path::Path, dispositivo: &str, disco: &mut Disco) {
+    if disco.byte > 0 {
+        return;
+    }
+    let Some(corto) = dispositivo.strip_prefix("/dev/") else { return };
+    // smartctl nomina il controllore NVMe (`nvme0`), il disco e' il suo primo spazio (`nvme0n1`)
+    let controllore = corto.strip_prefix("nvme").is_some_and(|n| !n.contains('n'));
+    let cartella = blocchi.join(if controllore { format!("{corto}n1") } else { corto.to_string() });
+    let leggi = |f: &str| std::fs::read_to_string(cartella.join(f)).map(|t| t.trim().to_string()).ok();
+    disco.byte = leggi("size").and_then(|t| t.parse::<u64>().ok()).map_or(0, |n| n.saturating_mul(512));
+    if let Some(modello) = leggi("device/model").filter(|m| !m.is_empty() && disco.nome == dispositivo) {
+        disco.nome = modello;
+    }
+    if disco.tipo.is_empty() && leggi("queue/rotational").as_deref() == Some("0") {
+        disco.tipo = "SSD".into();
+    }
 }
 
 /// I dischi di `smartctl --scan`: solo nomi fatti come si deve, finiscono in una riga di comando.
@@ -477,6 +501,21 @@ mod prove {
 
     use super::*;
     use crate::prova::Prova;
+
+    #[test]
+    fn senza_permesso_la_dimensione_la_dice_linux() {
+        let p = Prova::nuova();
+        let d = p.d.join("nvme0n1");
+        std::fs::create_dir_all(d.join("device")).unwrap();
+        std::fs::create_dir_all(d.join("queue")).unwrap();
+        std::fs::write(d.join("size"), "1000215216\n").unwrap();
+        std::fs::write(d.join("device/model"), "Disco Prova 512GB   \n").unwrap();
+        std::fs::write(d.join("queue/rotational"), "0\n").unwrap();
+        let mut disco = Disco { nome: "/dev/nvme0".into(), ..Disco::default() };
+        dal_nucleo(&p.d, "/dev/nvme0", &mut disco);
+        assert_eq!((disco.nome.as_str(), disco.tipo.as_str(), disco.byte), ("Disco Prova 512GB", "SSD", 512_110_190_592));
+        assert_eq!(disco.giudizio().0, Giudizio::NonSiSa);
+    }
 
     #[test]
     fn il_giudizio_prende_il_peggio() {

@@ -5,7 +5,9 @@
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-use organizer_core::dispositivi::{Controller, NuoviFinti};
+use organizer_core::dispositivi::Controller;
+#[cfg(windows)]
+use organizer_core::dispositivi::NuoviFinti;
 use organizer_core::processo::ApriFinto;
 use organizer_core::prova::Prova;
 

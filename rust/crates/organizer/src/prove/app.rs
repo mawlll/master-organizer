@@ -206,11 +206,12 @@ fn parte_in(codice: &str) {
     h.get_by_label(&t("Informazioni e licenza"));
     if codice != "it" {
         let catalogo = lingua::leggi_catalogo(codice);
+        // «GameMode» (solo su Linux) e' il nome di un programma
         // i nomi delle lingue (scelta dei PDF ricercabili) si scrivono nella loro lingua: non si traducono
         let nome_di_lingua = |x: &str| organizer_core::ocr::LINGUE.iter().any(|l| l.3 == x);
         let fuori: Vec<&String> = chiesti
             .iter()
-            .filter(|x| !catalogo.contains_key(*x) && *x != "Prova" && !nome_di_lingua(x))
+            .filter(|x| !catalogo.contains_key(*x) && *x != "Prova" && *x != "GameMode" && !nome_di_lingua(x))
             .collect();
         assert!(fuori.is_empty(), "testi senza traduzione in {codice}: {fuori:?}");
         assert_ne!(t("Rinomina"), "Rinomina");

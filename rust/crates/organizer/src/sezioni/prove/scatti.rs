@@ -5,7 +5,9 @@
 use organizer_core::prova::Prova;
 
 use super::*;
-use crate::banco::{self, messaggio, premi, si, stato, usa};
+use crate::banco::{self, messaggio, premi};
+#[cfg(windows)]
+use crate::banco::{si, stato, usa};
 #[cfg(windows)]
 use organizer_core::scatti::finto;
 
