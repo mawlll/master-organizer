@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-25",
+ "aggiornato": "2026-12-27",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -839,6 +839,11 @@
      "s": "f",
      "it": "Telefono girato durante un lavoro sul PC e con una finestra aperta: la pagina resta dov'era (corretto nell'app 0.2.12)",
      "en": "Phone rotated while the PC was working and with a dialog open: the page stays where it was (fixed in app 0.2.12)"
+    },
+    {
+     "s": "p",
+     "it": "App 0.2.13: avviso quando parte un gioco e pannello di gioco, provati su un telefono vero col programma per PC non ancora uscito; rete mobile e Counter-Strike 2 da provare",
+     "en": "App 0.2.13: alert when a game starts and game panel, tried on a real phone with the PC program not yet released; mobile network and Counter-Strike 2 still to try"
     }
    ]
   }
