@@ -185,7 +185,12 @@ fn il_pannello_si_ricollega_da_solo_e_gli_errori_hanno_un_codice() {
     }
     // un Organizer senza i giochi (o di prima)
     let r = op(json!({"op": "attendi_gioco", "pc": id, "noto": "", "secondi": 5}));
-    assert_eq!(r["codice"], "comando_sconosciuto", "{r}");
+    // collaudando tutto insieme il nucleo ha i giochi: allora il PC risponde, con nessun gioco aperto
+    if r["ok"] == true {
+        assert!(r["gioco"].is_null(), "{r}");
+    } else {
+        assert_eq!(r["codice"], "comando_sconosciuto", "{r}");
+    }
 
     // il PC si riavvia: il canale di prima e' morto e se ne apre un altro
     s.ferma();
