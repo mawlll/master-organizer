@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Noutăți</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefon: cu „Anunță telefoanele când pornește un joc”, în secțiunea La distanță, când pornește un joc pe PC, telefonul asociat primește o notificare; atingând-o se deschide panoul de joc cu performanțele PC-ului. E nevoie de aplicația Android 0.2.13.</li>
+        <li>Dota 2 și Counter-Strike 2: cu „Trimite pe telefon și datele partidei (Dota 2 și Counter-Strike 2)”, panoul arată și meciul, prin Game State Integration de la Valve. Master Organizer scrie un fișier al său în folderul jocului, iar jocul deschis nu este atins.</li>
+        <li>Asociere fără cameră: sub codul QR se află „Copiază codul”, de lipit în aplicație.</li>
+        <li>Copia de rezervă a telefonului: fișierele aflate deja pe PC, chiar mutate sau redenumite, nu se trimit din nou. Telefonul și PC-ul spun ce categorii nu au fost salvate.</li>
+        <li>Comprimarea jocurilor: programul ține minte jocurile pe care nu merită să le comprime și nu le mai analizează până nu se schimbă.</li>
+        <li>Relay, pentru cine găzduiește unul: acum PC-ul trebuie să dovedească faptul că are cheia sa, relay-ul poate fi limitat la propriile PC-uri și există un plafon zilnic de trafic. Actualizează și relay-ul.</li>
+        <li>Corectat: reconectarea la un relay putea rămâne blocată; „organizer remoto avvia” folosește acum ruta salvată; „Oprește” se aplică imediat și conexiunilor deja deschise; pagina La distanță se derulează în ferestrele joase.</li>
+        <li>Linux și Steam Deck: „Caută într-un dosar...” recunoaște jocurile de Windows copiate pe calculator și nu mai ia fișierele de date drept programe; recunoaște programul și după cifre romane sau inițiale. Șterge manual intrările greșite adăugate înainte, apoi caută din nou.</li>
+        <li>Linux: în „Starea discurilor”, fără permisiune de administrator, acum se văd modelul și dimensiunea discului. Pentru stare și temperatură rămâne „Verificare completă”.</li>
+        <li>Limite de știut: meciul de Counter-Strike 2 nu a fost niciodată încercat în joc, „Copiază codul” nu a fost încercat într-o fereastră reală, iar relay-ul nu a fost încercat pe rețeaua mobilă. Pe Linux, căutarea jocurilor a fost încercată pe un Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Jocuri instalate: „Pornește” și „Dezinstalează din magazin” funcționează acum și când programul magazinului este închis: mai întâi se deschide el, apoi începe acțiunea. Pentru Battle.net pornește chiar jocul, nu doar pagina lui. Noutăți: pornirea pentru EA, Riot și Rockstar și, pentru GOG, pornirea și dezinstalarea propriu-zise.</li>
         <li>Jocuri instalate (Windows): „Analizează comprimarea” spune pentru fiecare joc dacă merită comprimat și cât spațiu ocupă după aceea. Două vizualizări noi, „Deja comprimate” și „Merită comprimate”, iar jocurile comprimate apar cu verde. Cu „Comprimă singur după actualizări”, joc cu joc, un joc actualizat este comprimat din nou automat când niciun joc nu este deschis.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
+  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · făcut cu Claude de la Anthropic
     <p>Software liber oferit „ca atare”, fără garanție. Fără legătură cu Microsoft, distribuțiile Linux sau sursele de date menționate; mărcile aparțin proprietarilor lor.</p>
     <p><a href="/ro/docs.html">Documentație</a> · <a href="/ro/privacy.html">Confidențialitate și cookie-uri</a> · <a href="/ro/legal.html">Note legale</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

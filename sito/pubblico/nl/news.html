@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nieuw</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefoon: met “Telefoons melden wanneer een spel start”, in het onderdeel Extern, krijgt de gekoppelde telefoon een melding wanneer op de pc een game start; tik erop om het gamepaneel met de prestaties van de pc te openen. Hiervoor is Android-app 0.2.13 nodig.</li>
+        <li>Dota 2 en Counter-Strike 2: met “Ook de wedstrijdgegevens naar de telefoon sturen (Dota 2 en Counter-Strike 2)” toont het paneel ook de wedstrijd, via de Game State Integration van Valve. Master Organizer schrijft een eigen bestand in de gamemap, en de draaiende game wordt niet aangeraakt.</li>
+        <li>Koppelen zonder camera: onder de QR-code staat “Code kopiëren”, om in de app te plakken.</li>
+        <li>Telefoonback-up: bestanden die al op de pc staan, ook verplaatst of hernoemd, worden niet opnieuw verzonden. De telefoon en de pc melden welke categorieën niet zijn opgeslagen.</li>
+        <li>Gamecompressie: het programma onthoudt de games die het niet waard zijn om te comprimeren en analyseert ze niet opnieuw zolang ze niet veranderen.</li>
+        <li>Relay, voor wie er zelf een host: de pc moet nu bewijzen dat hij zijn sleutel heeft, de relay kan worden beperkt tot je eigen pc&#x27;s en er is een dagelijkse verkeerslimiet. Werk ook de relay bij.</li>
+        <li>Opgelost: opnieuw verbinden met een relay kon blijven hangen; “organizer remoto avvia” gebruikt nu de opgeslagen route; “Uitschakelen” geldt nu meteen ook voor al geopende verbindingen; de pagina Extern schuift in lage vensters.</li>
+        <li>Linux en Steam Deck: “Zoeken in een map...” herkent Windows-games die naar de computer zijn gekopieerd en ziet gegevensbestanden niet meer aan voor programma&#x27;s; het programma wordt ook herkend aan Romeinse cijfers of initialen. Verwijder eerder toegevoegde verkeerde items met de hand en zoek opnieuw.</li>
+        <li>Linux: in “Gezondheid van de schijven” worden nu ook zonder beheerdersrechten het model en de grootte van de schijf getoond. Voor de status en de temperatuur blijft “Volledige controle” er.</li>
+        <li>Beperkingen om te kennen: de wedstrijd van Counter-Strike 2 is nooit in de game getest, “Code kopiëren” is niet in een echt venster getest en de relay is niet via het mobiele netwerk getest. Op Linux is het zoeken naar games getest op een Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Geïnstalleerde games: “Starten” en “De-installeren via de winkel” werken nu ook als het programma van de winkel gesloten is: eerst wordt dat geopend, daarna begint de actie. Bij Battle.net start de game zelf, niet alleen de pagina ervan. Nieuw: starten voor EA, Riot en Rockstar en, voor GOG, echt starten en de-installeren.</li>
         <li>Geïnstalleerde games (Windows): “Compressie analyseren” zegt per game of comprimeren loont en hoeveel ruimte de game daarna inneemt. Twee nieuwe weergaven, “Al gecomprimeerd” en “Comprimeren loont”, en gecomprimeerde games in het groen. Met “Zelf comprimeren na updates”, per game in te stellen, wordt een bijgewerkte game vanzelf weer gecomprimeerd wanneer er geen game open is.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
+  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · gemaakt met Claude van Anthropic
     <p>Vrije software, geleverd “zoals het is”, zonder garantie. Niet gelieerd aan Microsoft, Linux-distributies of de genoemde gegevensbronnen; merken zijn eigendom van hun eigenaren.</p>
     <p><a href="/nl/docs.html">Documentatie</a> · <a href="/nl/privacy.html">Privacy en cookies</a> · <a href="/nl/legal.html">Juridische kennisgeving</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Uutta</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Puhelin: kun ”Ilmoita puhelimiin, kun peli käynnistyy” on käytössä Etäkäyttö-osiossa ja tietokoneella käynnistyy peli, paritettu puhelin saa ilmoituksen; sitä napauttamalla avautuu pelipaneeli, jossa näkyy tietokoneen suorituskyky. Tarvitaan Android-sovellus 0.2.13.</li>
+        <li>Dota 2 ja Counter-Strike 2: kun ”Lähetä puhelimeen myös ottelun tiedot (Dota 2 ja Counter-Strike 2)” on käytössä, paneeli näyttää myös ottelun Valven Game State Integrationin kautta. Master Organizer kirjoittaa oman tiedostonsa pelin kansioon, eikä käynnissä olevaan peliin kosketa.</li>
+        <li>Parittaminen ilman kameraa: QR-koodin alla on ”Kopioi koodi”, jonka voi liittää sovellukseen.</li>
+        <li>Puhelimen varmuuskopiointi: tietokoneella jo olevia tiedostoja, myöskään siirrettyjä tai uudelleen nimettyjä, ei lähetetä uudelleen. Puhelin ja tietokone kertovat, mitä luokkia ei tallennettu.</li>
+        <li>Pelien pakkaaminen: ohjelma muistaa pelit, joita ei kannata pakata, eikä analysoi niitä uudelleen ennen kuin ne muuttuvat.</li>
+        <li>Relay, sellaista ylläpitäville: tietokoneen on nyt todistettava, että sillä on avaimensa, relayn voi rajata omiin tietokoneisiin ja liikenteellä on päivittäinen yläraja. Päivitä myös relay.</li>
+        <li>Korjattu: uudelleenyhdistäminen relayhin saattoi jumittua; ”organizer remoto avvia” käyttää nyt tallennettua reittiä; ”Sammuta” vaikuttaa nyt heti myös jo avoinna oleviin yhteyksiin; Etäkäyttö-sivua voi vierittää matalissa ikkunoissa.</li>
+        <li>Linux ja Steam Deck: ”Hae kansiosta...” tunnistaa tietokoneelle kopioidut Windows-pelit eikä enää pidä datatiedostoja ohjelmina; se tunnistaa ohjelman myös roomalaisten numeroiden tai alkukirjainten perusteella. Aiemmin lisätyt väärät kohteet poistetaan käsin ja haetaan uudelleen.</li>
+        <li>Linux: kohdassa ”Levyjen kunto” näkyvät nyt levyn malli ja koko ilman järjestelmänvalvojan oikeuksia. Kuntoa ja lämpötilaa varten on edelleen ”Täysi tarkistus”.</li>
+        <li>Hyvä tietää rajoituksista: Counter-Strike 2 -ottelua ei ole koskaan kokeiltu pelissä, ”Kopioi koodi” -toimintoa ei ole kokeiltu oikeassa ikkunassa eikä relayta ole kokeiltu mobiiliverkossa. Linuxilla pelien haku on kokeiltu Steam Deckillä.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Asennetut pelit: ”Käynnistä” ja ”Poista asennus kaupasta” toimivat nyt myös, kun kaupan ohjelma on suljettu: ensin avautuu se, sitten toiminto alkaa. Battle.netissä käynnistyy itse peli, ei vain sen sivu. Uutta: käynnistys EA:n, Riotin ja Rockstarin peleille sekä GOG-peleille todellinen käynnistys ja asennuksen poisto.</li>
         <li>Asennetut pelit (Windows): ”Analysoi pakkaus” kertoo jokaisesta pelistä, kannattaako se pakata ja paljonko tilaa se vie sen jälkeen. Kaksi uutta näkymää, ”Jo pakatut” ja ”Kannattaa pakata”, ja pakatut pelit vihreinä. Pelikohtaisella valinnalla ”Pakkaa itse päivitysten jälkeen” päivitetty peli pakataan itsestään uudelleen, kun mikään peli ei ole auki.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
+  <div class="giro">Master Organizer 0.30.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
     <p>Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.</p>
     <p><a href="/fi/docs.html">Ohjeet</a> · <a href="/fi/privacy.html">Tietosuoja ja evästeet</a> · <a href="/fi/legal.html">Oikeudellinen huomautus</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

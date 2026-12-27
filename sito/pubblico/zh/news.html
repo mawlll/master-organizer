@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>手机：在“远程”部分启用“游戏启动时通知手机”后，当电脑上有游戏启动时，配对的手机会收到提醒；点按提醒即可打开游戏面板，查看电脑性能。需要 Android 应用 0.2.13。</li>
+        <li>Dota 2 和 Counter-Strike 2：启用“同时把比赛数据发送到手机（Dota 2 和 Counter-Strike 2）”后，面板还会通过 Valve 的 Game State Integration 显示比赛。Master Organizer 会在游戏文件夹中写入一个它自己的文件，运行中的游戏不会被改动。</li>
+        <li>无需摄像头配对：二维码下方有“复制代码”，复制后粘贴到应用中。</li>
+        <li>手机备份：电脑上已有的文件，即使被移动或改名，也不会重新发送。手机和电脑会说明哪些类别没有保存。</li>
+        <li>游戏压缩：程序会记住不值得压缩的游戏，在它们发生变化之前不再重新分析。</li>
+        <li>中继（relay），针对自行托管的用户：现在电脑必须证明自己持有密钥，中继可以限定为仅供你自己的电脑使用，并设有每日流量上限。请同时更新中继。</li>
+        <li>已修复：重新连接中继时可能卡住；“organizer remoto avvia”现在使用已保存的线路；“关闭”现在会立即生效，对已经打开的连接也一样；“远程”页面在较矮的窗口中可以滚动。</li>
+        <li>Linux 和 Steam Deck：“在文件夹中搜索...”可以识别复制到电脑上的 Windows 游戏，不再把数据文件当成程序；还能通过罗马数字或首字母识别程序。之前添加的错误条目请手动删除，然后重新搜索。</li>
+        <li>Linux：在“磁盘健康”中，没有管理员权限时，现在也能看到磁盘的型号和容量。状态和温度仍需使用“完整检查”。</li>
+        <li>需要了解的限制：Counter-Strike 2 的比赛功能从未在游戏中测试过，“复制代码”没有在真实窗口中测试过，中继没有在移动网络下测试过。在 Linux 上，游戏搜索已在一台 Steam Deck 上测试过。</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>“已安装的游戏”：现在即使商店的程序没有打开，“启动”和“从商店卸载”也能使用：先打开商店程序，然后开始操作。对于 Battle.net，启动的是游戏本身，而不只是打开它的页面。新增：可以启动 EA、Riot 和 Rockstar 的游戏；对于 GOG，可以真正启动和卸载游戏。</li>
         <li>“已安装的游戏”（Windows）：“分析压缩情况”会告诉你每个游戏是否值得压缩，以及压缩后占用多少空间。新增两个视图：“已压缩”和“值得压缩”，已压缩的游戏以绿色显示。“更新后自动压缩”按游戏逐个设置：游戏更新后，在没有游戏打开时会自动重新压缩。</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.30.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

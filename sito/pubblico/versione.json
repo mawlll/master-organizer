@@ -1,38 +1,38 @@
 {
- "versione": "0.29.0",
+ "versione": "0.30.0",
  "sha256": {
-  "windows": "d5e21de11e094717c89c9d5536fedb35410c102a43d0837c75117cd38ed0dbae",
-  "linux": "f47558c43cad4cc6928bb0b832852f6ad0f65b08888b8db2303a258840bfdb86",
-  "mac-arm64": "a3b0206704a5fcae602892421b3b02d9749f16666def902dbbfc2573ad9042c8",
-  "mac-x86_64": "5b15b8d0b853c556a416fda205f391e7420ad7fb4cee661fcbab2f54d1310f93"
+  "windows": "32b15041fb9021d9944974e698466748e61aa55ca230df9c3be53fd720866d95",
+  "linux": "31890e7f34be06a7fa1d33623416ae96b2118cdd376fa2aad4c773c60a706af6",
+  "mac-arm64": "0213137eb1c1a88a147d4b389565b254d5cc218df72a016a2a449af464900ba7",
+  "mac-x86_64": "d68bdef34de8f8a47fca9a9e154816a263b6f29c1b4203d5174c0bc44b41cf25"
  },
  "firme": {
-  "windows-setup": "b8000f53c0d5ed387fb2021250d0d80b2edbb5ddab06eb6f5db946fdb6f2d4b9a7ac63fa31ca41722efa65032eb5de45ef8582b8b2565a50b82b31dd61cb4a0b",
-  "windows-portatile": "a641d6b52928abd70431d6c3979419a23a666849c13b683ff92f1cae445d58c6f808870e4b6c54f7cc891f0153b850691886a13cc22ca06456abc32d8f77e405",
-  "linux-appimage": "697e971d615c936ff2cb690801051e54276558309a73e296d17a4a48613687f87a301676be93aeca63a8a87ee429d8e3befcfb1b368ce8c56d0a95b93061db0f",
-  "linux-binario": "c2fab95e43e1fc07b1a5cd60b3da9a4188c6e29dab6f6cdca765dd5fdf7686e158d456135a01b28b5f6a18289d983bc9c9273a1c0da3c8c3bb7df08c5fb3f105",
-  "linux-deb": "7eb12f216de48c78ca79123bc5865f0b05803f6f700677fae345996b09a26afe28582334928c59abe68b26ec8d20d4cef97764c9455794c3ef1e0b9933cafc09",
-  "linux-arch": "c24fcb37b9f284042ac4fe1fdd110d74f0fd6b48d13d0dcce30f33cf109c6ae7eb7346c9a1225c0107252607ace8eca6bee1a81f27bb4b03a959b64f4571c707",
-  "linux-rpm": "b0889136273cde9ffd1f5c737b73ab66d2d473068ea51604e53adff0a4ce78af29442a694ebaf4d380542fb99db7f7bb98bbac41016dbe9945532f7d767ca00c",
-  "mac-arm64": "576e4b43bec8f95bfb77cf22e898d4a9606726efc5a21afb92e586d7e959fd22bbc72ad99037b95b611c7797b849b0f6604237fbad6adaea0186f47c7ee98604",
-  "mac-x86_64": "0e3502776f3cc78e2b388463845c8dc4168fee63926a06512fd72e8b4de2023247d7995ec96a3c24ca8231daa13e20c5aa9708dcaa58ea6657cc793eddc1f505"
+  "windows-setup": "b92bc56811f8c083f41f938528ab83bc6705fa9bdc5aca6daabd463e9f2a98dc15ddc4acca7fe11aecd25664a47ad2d29d2edadccc9b5861bd11ba6189c68f08",
+  "windows-portatile": "5642941fbf3cad607edf88ba05046d964945d9f1631c6626c099e96890d06e1da2933e0cf95e16ab92cb5c7d78ec1fdc9ebb1ea7e007b4d4ba7d555593e32003",
+  "linux-appimage": "575b84c5f9cae52664d5a06bd6bb3344d48b7f662d419f9ce737cfad2433a511030cf219b6b06685e762c46b5c6fe05dd69e230aee8afa6f9f005139dbca7c0a",
+  "linux-binario": "e352872ba6be2655b1dc2778c10c867e452905577bd2acda6f1562a4242a611215b9f3335371688fb3b868f6eff5f4709ae54a6489cde6649b12154c7c586503",
+  "linux-deb": "a78e527f851c7dd93ae9190506ac3ee2ac244ebbbd8fc898eaf7d8c84c131c574e75bcb85ad34cf4cb9d9fcffe254f807c669e759a67a9256776bb6e16649401",
+  "linux-arch": "824b20484965965f4efa7d00de19019f04b455a75fa739b9137441fda11556a957d93e62df63653ab7e3ab283b7c3811e10fcdbd402ec9fd2bb92e4f5cdc2105",
+  "linux-rpm": "2adbc7e10caa2524db1c3482f4d6fac4a49e9ce8db170c8f9a60e94620fb8ff9b31a6a7e9637cd70b05363aa882813a1a9597e2d66073450ff5b52ca499cb004",
+  "mac-arm64": "982d37b3b2658b15f51a9a79f9a58c7f6f5e75a535eb198dd76310937a721a95fde83891fe4f99bc3f601c48ebb15c55af7496d8056328ce4c50c156e60cd20e",
+  "mac-x86_64": "13bae6240942bc19af39e7d16745d4bdbd06af2a3f713f59f798370aaa771a93c4a4b6b88532705f777b88f301978c906add26bbb2111103ebb272dece8fb507"
  },
  "novita": {
   "it": {
    "voci": [
-    "Giochi installati: \u00abAvvia\u00bb e \u00abDisinstalla dal negozio\u00bb ora funzionano anche con il programma del negozio chiuso: prima si apre lui, poi parte l'azione. Per Battle.net parte il gioco, non solo la sua pagina. Nuovi l'avvio per EA, Riot e Rockstar e, per GOG, l'avvio e la disinstallazione veri.",
-    "Giochi installati (Windows): \u00abAnalizza la compressione\u00bb dice per ogni gioco se conviene comprimerlo e quanto spazio occupa dopo. Due viste nuove, \u00abGi\u00e0 compressi\u00bb e \u00abConviene comprimerli\u00bb, e i giochi compressi in verde. Con \u00abComprimi da solo dopo gli aggiornamenti\u00bb, gioco per gioco, un gioco aggiornato torna compresso da solo quando nessun gioco \u00e8 aperto.",
-    "Giochi installati: le ore dei giochi di cui il negozio non le dice si contano da sole, senza doverlo accendere. Si legge solo quali programmi sono aperti, e niente esce dal computer; per spegnerlo togli la spunta \u00abConta le ore da adesso\u00bb. Se nella 0.28.0 avevi scritto delle ore a mano o spento il conto, resta spento: metti tu la spunta."
+    "Telefono: con \u00abAvvisa i telefoni quando parte un gioco\u00bb, nella sezione Remoto, quando sul PC parte un gioco il telefono abbinato riceve un avviso; toccandolo si apre il pannello di gioco con le prestazioni del PC. Serve l'app Android 0.2.13.",
+    "Dota 2 e Counter-Strike 2: con \u00abManda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)\u00bb il pannello mostra anche la partita, tramite la Game State Integration di Valve. Master Organizer scrive un suo file nella cartella del gioco, e il gioco aperto non viene toccato.",
+    "Abbinamento senza fotocamera: sotto il QR c'\u00e8 \u00abCopia il codice\u00bb, da incollare nell'app."
    ],
-   "totale": 9
+   "totale": 10
   },
   "en": {
    "voci": [
-    "Installed games: \u201cLaunch\u201d and \u201cUninstall from the store\u201d now work even with the store's program closed: it opens first, then the action starts. For Battle.net the game itself starts, not just its page. New: launching for EA, Riot and Rockstar and, for GOG, real launching and uninstalling.",
-    "Installed games (Windows): \u201cAnalyse compression\u201d tells for each game whether compressing it is worth it and how much space it takes afterwards. Two new views, \u201cAlready compressed\u201d and \u201cWorth compressing\u201d, and compressed games in green. With \u201cCompress by itself after updates\u201d, game by game, an updated game is compressed again by itself when no game is open.",
-    "Installed games: the hours of games whose store does not report them are counted by themselves, with no need to turn it on. Only which programs are open is read, and nothing leaves the computer; to turn it off, untick \u201cCount the hours from now on\u201d. If in 0.28.0 you had entered hours by hand or turned the counting off, it stays off: tick the box yourself."
+    "Phone: with \u201cNotify phones when a game starts\u201d, in the Remote section, when a game starts on the PC the paired phone gets an alert; tapping it opens the game panel with the PC's performance. It needs Android app 0.2.13.",
+    "Dota 2 and Counter-Strike 2: with \u201cSend the match data to the phone too (Dota 2 and Counter-Strike 2)\u201d the panel also shows the match, through Valve's Game State Integration. Master Organizer writes a file of its own in the game folder, and the running game is not touched.",
+    "Pairing without the camera: below the QR code there is \u201cCopy the code\u201d, to paste into the app."
    ],
-   "totale": 9
+   "totale": 10
   }
  }
 }

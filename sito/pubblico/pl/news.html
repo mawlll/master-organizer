@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Co nowego</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefon: po włączeniu „Powiadamiaj telefony, gdy uruchamia się gra”, w sekcji Zdalny dostęp, gdy na PC uruchamia się gra, sparowany telefon dostaje powiadomienie; dotknięcie go otwiera panel gry z wydajnością PC. Potrzebna jest aplikacja na Androida 0.2.13.</li>
+        <li>Dota 2 i Counter-Strike 2: po włączeniu „Wysyłaj na telefon także dane meczu (Dota 2 i Counter-Strike 2)” panel pokazuje też mecz, przez Game State Integration od Valve. Master Organizer zapisuje własny plik w folderze gry, a uruchomiona gra nie jest ruszana.</li>
+        <li>Parowanie bez aparatu: pod kodem QR jest „Kopiuj kod”, do wklejenia w aplikacji.</li>
+        <li>Kopia zapasowa telefonu: pliki, które są już na PC, także przeniesione lub pod inną nazwą, nie są wysyłane ponownie. Telefon i PC informują, których kategorii nie zapisano.</li>
+        <li>Kompresja gier: program pamięta gry, których nie opłaca się kompresować, i nie analizuje ich ponownie, dopóki się nie zmienią.</li>
+        <li>Przekaźnik, dla tych, którzy go hostują: PC musi teraz udowodnić, że ma swój klucz, przekaźnik można ograniczyć do własnych PC i jest dzienny limit ruchu. Zaktualizuj też przekaźnik.</li>
+        <li>Poprawiono: ponowne łączenie z przekaźnikiem mogło się zawiesić; „organizer remoto avvia” używa teraz zapisanej trasy; „Wyłącz” działa od razu także na połączenia już otwarte; strona Zdalny dostęp przewija się w niskich oknach.</li>
+        <li>Linux i Steam Deck: „Szukaj w folderze...” rozpoznaje gry dla Windows skopiowane na komputer i nie bierze już plików danych za programy; rozpoznaje też program po liczbach rzymskich lub inicjałach. Błędne pozycje dodane wcześniej usuwa się ręcznie i szuka ponownie.</li>
+        <li>Linux: w „Stan dysków”, bez uprawnień administratora, widać teraz model i rozmiar dysku. Do stanu i temperatury pozostaje „Pełna kontrola”.</li>
+        <li>Ograniczenia, o których warto wiedzieć: meczu Counter-Strike 2 nigdy nie sprawdzono w grze, „Kopiuj kod” nie sprawdzono w prawdziwym oknie, a przekaźnika nie sprawdzono przez sieć komórkową. Na Linuksie wyszukiwanie gier sprawdzono na Steam Decku.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Zainstalowane gry: „Uruchom” i „Odinstaluj przez sklep” działają teraz także przy zamkniętym programie sklepu: najpierw otwiera się on, potem rusza czynność. W przypadku Battle.net uruchamia się sama gra, a nie tylko jej strona. Nowość: uruchamianie dla EA, Riot i Rockstar, a dla GOG prawdziwe uruchamianie i odinstalowywanie.</li>
         <li>Zainstalowane gry (Windows): „Analizuj kompresję” podaje dla każdej gry, czy warto ją skompresować i ile miejsca zajmuje potem. Dwa nowe widoki, „Już skompresowane” i „Warto skompresować”, a skompresowane gry są na zielono. Z opcją „Kompresuj samodzielnie po aktualizacjach”, włączaną osobno dla każdej gry, zaktualizowana gra jest sama ponownie kompresowana, gdy żadna gra nie jest otwarta.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
+  <div class="giro">Master Organizer 0.30.0 · otwarte oprogramowanie (GPL-3.0) · stworzony z Claude od Anthropic
     <p>Wolne oprogramowanie dostarczane „takie, jakie jest”, bez gwarancji. Brak związku z Microsoftem, dystrybucjami Linuksa ani wymienionymi źródłami danych; znaki towarowe należą do ich właścicieli.</p>
     <p><a href="/pl/docs.html">Dokumentacja</a> · <a href="/pl/privacy.html">Prywatność i pliki cookie</a> · <a href="/pl/legal.html">Informacja prawna</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

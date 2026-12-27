@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheter</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefon: med ”Meddela telefonerna när ett spel startar”, i avsnittet Fjärr, får den parkopplade telefonen en avisering när ett spel startar på datorn; tryck på den för att öppna spelpanelen med datorns prestanda. Det kräver Android-appen 0.2.13.</li>
+        <li>Dota 2 och Counter-Strike 2: med ”Skicka även matchdata till telefonen (Dota 2 och Counter-Strike 2)” visar panelen även matchen, via Valves Game State Integration. Master Organizer skriver en egen fil i spelmappen, och det öppna spelet rörs inte.</li>
+        <li>Parkoppling utan kamera: under QR-koden finns ”Kopiera koden”, att klistra in i appen.</li>
+        <li>Säkerhetskopiering av telefonen: filer som redan finns på datorn, även flyttade eller omdöpta, skickas inte igen. Telefonen och datorn talar om vilka kategorier som inte sparades.</li>
+        <li>Spelkomprimering: programmet kommer ihåg de spel som inte är värda att komprimera och analyserar dem inte igen förrän de ändras.</li>
+        <li>Relä, för dig som kör ett eget: datorn måste nu bevisa att den har sin nyckel, reläet kan begränsas till dina egna datorer och det finns ett dagligt trafiktak. Uppdatera även reläet.</li>
+        <li>Rättat: återanslutning till ett relä kunde fastna; ”organizer remoto avvia” använder nu den sparade vägen; ”Stäng av” gäller nu direkt även för redan öppna anslutningar; sidan Fjärr går att rulla i låga fönster.</li>
+        <li>Linux och Steam Deck: ”Sök i en mapp...” känner igen Windows-spel som kopierats till datorn och tar inte längre datafiler för program; programmet känns även igen på romerska siffror eller initialer. Ta bort felaktiga poster som lagts till tidigare för hand och sök igen.</li>
+        <li>Linux: i ”Diskarnas hälsa” visas nu diskens modell och storlek även utan administratörsbehörighet. För status och temperatur finns ”Fullständig kontroll” kvar.</li>
+        <li>Begränsningar att känna till: matchen i Counter-Strike 2 har aldrig testats i spelet, ”Kopiera koden” har inte testats i ett riktigt fönster och reläet har inte testats över mobilnätet. På Linux har spelsökningen testats på en Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Installerade spel: ”Starta” och ”Avinstallera från butiken” fungerar nu även när butikens program är stängt: först öppnas det, sedan börjar åtgärden. För Battle.net startar själva spelet, inte bara dess sida. Nytt: start för EA, Riot och Rockstar och, för GOG, riktig start och avinstallation.</li>
         <li>Installerade spel (Windows): ”Analysera komprimering” anger för varje spel om det är värt att komprimera och hur mycket utrymme det tar efteråt. Två nya vyer, ”Redan komprimerade” och ”Värda att komprimera”, och komprimerade spel i grönt. Med ”Komprimera själv efter uppdateringar”, spel för spel, komprimeras ett uppdaterat spel igen av sig självt när inget spel är öppet.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
+  <div class="giro">Master Organizer 0.30.0 · öppen källkod (GPL-3.0) · gjord med Claude från Anthropic
     <p>Fri programvara som tillhandahålls ”i befintligt skick”, utan garanti. Ingen koppling till Microsoft, Linux-distributioner eller de nämnda datakällorna; varumärken tillhör sina ägare.</p>
     <p><a href="/sv/docs.html">Dokumentation</a> · <a href="/sv/privacy.html">Integritet och cookies</a> · <a href="/sv/legal.html">Juridisk information</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

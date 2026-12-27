@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefon: a Távoli részben a „Értesítse a telefonokat, amikor elindul egy játék” beállítással, amikor a PC-n elindul egy játék, a párosított telefon értesítést kap; rákoppintva megnyílik a játékpanel a PC teljesítményével. A 0.2.13-as Android-alkalmazás szükséges hozzá.</li>
+        <li>Dota 2 és Counter-Strike 2: a „A meccsadatok küldése is a telefonra (Dota 2 és Counter-Strike 2)” beállítással a panel a meccset is mutatja, a Valve Game State Integration funkcióján keresztül. A Master Organizer egy saját fájlt ír a játék mappájába, a futó játékhoz pedig nem nyúl.</li>
+        <li>Párosítás kamera nélkül: a QR-kód alatt ott a „Kód másolása”, amelyet az alkalmazásba lehet beilleszteni.</li>
+        <li>Telefon biztonsági mentése: a PC-n már meglévő fájlokat, még ha áthelyezték vagy átnevezték is őket, nem küldi újra. A telefon és a PC megmondja, mely kategóriák nem lettek elmentve.</li>
+        <li>Játékok tömörítése: a program megjegyzi azokat a játékokat, amelyeket nem érdemes tömöríteni, és nem elemzi őket újra, amíg nem változnak.</li>
+        <li>Relay, azoknak, akik üzemeltetnek egyet: a PC-nek mostantól bizonyítania kell, hogy megvan a kulcsa, a relay korlátozható a saját PC-kre, és van napi forgalmi korlát. A relayt is frissítse.</li>
+        <li>Javítva: a relayhez való újracsatlakozás elakadhatott; az „organizer remoto avvia” mostantól a mentett útvonalat használja; a „Kikapcsolás” azonnal érvényes a már nyitott kapcsolatokra is; a Távoli oldal alacsony ablakokban görgethető.</li>
+        <li>Linux és Steam Deck: a „Keresés egy mappában...” felismeri a számítógépre másolt Windows-játékokat, és többé nem vesz adatfájlokat programnak; a programot római számok vagy kezdőbetűk alapján is felismeri. A korábban hozzáadott hibás bejegyzéseket kézzel kell eltávolítani, majd újra kell keresni.</li>
+        <li>Linux: a „Lemezek állapota” részben rendszergazdai jogosultság nélkül már látszik a lemez típusa és mérete. Az állapothoz és a hőmérséklethez továbbra is a „Teljes ellenőrzés” való.</li>
+        <li>Korlátok, amelyeket érdemes tudni: a Counter-Strike 2 meccset játék közben soha nem próbálták ki, a „Kód másolása” nem volt kipróbálva valódi ablakban, a relayt pedig nem próbálták mobilhálózaton. Linuxon a játékkeresést egy Steam Decken próbálták ki.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Telepített játékok: az „Indítás” és az „Eltávolítás az áruházból” mostantól akkor is működik, ha az áruház programja be van zárva: előbb az nyílik meg, aztán indul a művelet. A Battle.net esetében maga a játék indul el, nem csak az oldala nyílik meg. Új: indítás az EA, a Riot és a Rockstar játékainál, a GOG esetében pedig valódi indítás és eltávolítás.</li>
         <li>Telepített játékok (Windows): a „Tömörítés elemzése” minden játéknál megmondja, érdemes-e tömöríteni, és mennyi helyet foglal utána. Két új nézet: „Már tömörítve” és „Érdemes tömöríteni”, a tömörített játékok pedig zöldek. A játékonként bekapcsolható „Tömörítés magától a frissítések után” hatására a frissített játékot a program magától újra tömöríti, amikor egyetlen játék sincs nyitva.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.30.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

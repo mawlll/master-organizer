@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Što je novo</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telefon: uz „Obavijesti telefone kad se pokrene igra”, u odjeljku Udaljeni pristup, upareni telefon dobije obavijest kad se na računalu pokrene igra; dodirom se otvara ploča igre s performansama računala. Potrebna je aplikacija za Android 0.2.13.</li>
+        <li>Dota 2 i Counter-Strike 2: uz „Šalji na telefon i podatke meča (Dota 2 i Counter-Strike 2)” ploča prikazuje i meč, putem Valveove Game State Integration. Master Organizer zapisuje svoju datoteku u mapu igre, a pokrenutu igru ne dira.</li>
+        <li>Uparivanje bez kamere: ispod QR koda je „Kopiraj kod”, za lijepljenje u aplikaciju.</li>
+        <li>Sigurnosna kopija telefona: datoteke koje već postoje na računalu, i premještene ili pod drugim nazivom, ne šalju se ponovno. Telefon i računalo javljaju koje kategorije nisu spremljene.</li>
+        <li>Sažimanje igara: program pamti igre koje se ne isplati sažimati i ne analizira ih ponovno dok se ne promijene.</li>
+        <li>Posrednik (relay), za one koji ga hostaju: računalo sada mora dokazati da ima svoj ključ, posrednik se može ograničiti na vlastita računala i postoji dnevno ograničenje prometa. Ažurirajte i posrednika.</li>
+        <li>Ispravljeno: ponovno spajanje na posrednika moglo je zapeti; „organizer remoto avvia” sada koristi spremljenu rutu; „Isključi” sada odmah vrijedi i za već otvorene veze; stranica Udaljeni pristup pomiče se u niskim prozorima.</li>
+        <li>Linux i Steam Deck: „Traži u mapi...” prepoznaje igre za Windows kopirane na računalo i više ne smatra podatkovne datoteke programima; program prepoznaje i po rimskim brojevima ili inicijalima. Pogrešne unose dodane ranije uklonite ručno pa ponovno pretražite.</li>
+        <li>Linux: u „Zdravlje diskova” se sada i bez administratorskog dopuštenja vide model i veličina diska. Za stanje i temperaturu ostaje „Potpuna provjera”.</li>
+        <li>Ograničenja koja treba znati: meč u Counter-Strikeu 2 nikad nije isproban u igri, „Kopiraj kod” nije isproban u pravom prozoru, a posrednik nije isproban preko mobilne mreže. Na Linuxu je pretraga igara isprobana na Steam Decku.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Instalirane igre: „Pokreni” i „Deinstaliraj iz trgovine” sada rade i kad je program trgovine zatvoren: najprije se otvori on, a zatim kreće radnja. Za Battle.net pokreće se sama igra, a ne samo njezina stranica. Novo: pokretanje za EA, Riot i Rockstar te, za GOG, pravo pokretanje i prava deinstalacija.</li>
         <li>Instalirane igre (Windows): „Analiziraj kompresiju” za svaku igru kaže isplati li se njezino komprimiranje i koliko prostora zauzima nakon toga. Dva nova prikaza, „Već komprimirane” i „Isplati se komprimirati”, a komprimirane igre su zelene. Uz „Komprimiraj sam nakon ažuriranja”, za svaku igru zasebno, ažurirana igra ponovno se sama komprimira kad nijedna igra nije otvorena.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
+  <div class="giro">Master Organizer 0.30.0 · otvoreni kod (GPL-3.0) · napravljen uz Claude tvrtke Anthropic
     <p>Slobodan softver koji se pruža „kakav jest”, bez jamstva. Nema povezanosti s Microsoftom, distribucijama Linuxa ni spomenutim izvorima podataka; žigovi pripadaju njihovim vlasnicima.</p>
     <p><a href="/hr/docs.html">Dokumentacija</a> · <a href="/hr/privacy.html">Privatnost i kolačići</a> · <a href="/hr/legal.html">Pravna napomena</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

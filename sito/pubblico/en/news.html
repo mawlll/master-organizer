@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 25 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 27 December 2026</h3></summary>
+      <ul>
+        <li>Phone: with “Notify phones when a game starts”, in the Remote section, when a game starts on the PC the paired phone gets an alert; tapping it opens the game panel with the PC&#x27;s performance. It needs Android app 0.2.13.</li>
+        <li>Dota 2 and Counter-Strike 2: with “Send the match data to the phone too (Dota 2 and Counter-Strike 2)” the panel also shows the match, through Valve&#x27;s Game State Integration. Master Organizer writes a file of its own in the game folder, and the running game is not touched.</li>
+        <li>Pairing without the camera: below the QR code there is “Copy the code”, to paste into the app.</li>
+        <li>Phone backup: files already on the PC, even moved or renamed, are not sent again. The phone and the PC say which categories were not saved.</li>
+        <li>Game compression: the program remembers the games that are not worth compressing and does not analyse them again until they change.</li>
+        <li>Relay, for those who host one: the PC must now prove it holds its key, the relay can be limited to your own PCs and there is a daily traffic cap. Update the relay too.</li>
+        <li>Fixed: reconnecting to a relay could stay stuck; “organizer remoto avvia” now uses the saved route; “Turn off” now applies at once to connections already open too; the Remote page scrolls in short windows.</li>
+        <li>Linux and Steam Deck: “Search in a folder...” recognizes Windows games copied to the computer and no longer takes data files for programs; it also recognizes the program by Roman numerals or initials. Remove wrong entries added before by hand, then search again.</li>
+        <li>Linux: in “Disk health”, without administrator permission, the disk&#x27;s model and size are now shown. For status and temperature there is still “Full check”.</li>
+        <li>Limits to know: the Counter-Strike 2 match has never been tried in game, “Copy the code” has not been tried in a real window, and the relay has not been tried over mobile data. On Linux the game search was tried on a Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 25 December 2026</h3></summary>
       <ul>
         <li>Installed games: “Launch” and “Uninstall from the store” now work even with the store&#x27;s program closed: it opens first, then the action starts. For Battle.net the game itself starts, not just its page. New: launching for EA, Riot and Rockstar and, for GOG, real launching and uninstalling.</li>
         <li>Installed games (Windows): “Analyse compression” tells for each game whether compressing it is worth it and how much space it takes afterwards. Two new views, “Already compressed” and “Worth compressing”, and compressed games in green. With “Compress by itself after updates”, game by game, an updated game is compressed again by itself when no game is open.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

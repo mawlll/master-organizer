@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novedades</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Teléfono: con «Avisar a los teléfonos cuando empiece un juego», en la sección Remoto, cuando se inicia un juego en el PC, el teléfono emparejado recibe un aviso; al tocarlo se abre el panel de juego con el rendimiento del PC. Se necesita la app de Android 0.2.13.</li>
+        <li>Dota 2 y Counter-Strike 2: con «Enviar al teléfono también los datos de la partida (Dota 2 y Counter-Strike 2)», el panel muestra también la partida, mediante la Game State Integration de Valve. Master Organizer escribe un archivo propio en la carpeta del juego, y el juego en marcha no se toca.</li>
+        <li>Emparejamiento sin cámara: debajo del código QR está «Copiar el código», para pegarlo en la app.</li>
+        <li>Copia de seguridad del teléfono: los archivos que ya están en el PC, incluso movidos o renombrados, no se vuelven a enviar. El teléfono y el PC indican qué categorías no se han guardado.</li>
+        <li>Compresión de juegos: el programa recuerda los juegos que no merece la pena comprimir y no vuelve a analizarlos hasta que cambien.</li>
+        <li>Relay, para quien aloje uno: ahora el PC debe demostrar que tiene su clave, el relay se puede limitar a tus propios PC y hay un límite de tráfico diario. Actualiza también el relay.</li>
+        <li>Corregido: al reconectarse a un relay se podía quedar bloqueado; «organizer remoto avvia» usa ahora la ruta guardada; «Apagar» se aplica al instante también a las conexiones ya abiertas; la página Remoto se desplaza en las ventanas bajas.</li>
+        <li>Linux y Steam Deck: «Buscar en una carpeta...» reconoce los juegos de Windows copiados en el ordenador y ya no toma archivos de datos por programas; también reconoce el programa por números romanos o iniciales. Quita a mano las entradas erróneas añadidas antes y vuelve a buscar.</li>
+        <li>Linux: en «Salud de los discos», sin permiso de administrador, ahora se ven el modelo y el tamaño del disco. Para el estado y la temperatura sigue estando «Revisión completa».</li>
+        <li>Límites que conviene saber: la partida de Counter-Strike 2 nunca se ha probado en juego, «Copiar el código» no se ha probado en una ventana real y el relay no se ha probado con la red móvil. En Linux, la búsqueda de juegos se probó en una Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Juegos instalados: «Iniciar» y «Desinstalar desde la tienda» ahora funcionan también con el programa de la tienda cerrado: primero se abre ese programa y luego empieza la acción. En Battle.net se inicia el juego, no solo su página. Novedades: el inicio para EA, Riot y Rockstar y, para GOG, el inicio y la desinstalación de verdad.</li>
         <li>Juegos instalados (Windows): «Analizar la compresión» indica para cada juego si conviene comprimirlo y cuánto espacio ocupa después. Dos vistas nuevas, «Ya comprimidos» y «Conviene comprimirlos», y los juegos comprimidos en verde. Con «Comprimir solo después de las actualizaciones», juego por juego, un juego actualizado se vuelve a comprimir solo cuando no hay ningún juego abierto.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
+  <div class="giro">Master Organizer 0.30.0 · código abierto (GPL-3.0) · hecho con Claude de Anthropic
     <p>Software libre ofrecido «tal cual», sin garantía. Sin vínculo con Microsoft, las distribuciones de Linux ni las fuentes de datos mencionadas; las marcas pertenecen a sus propietarios.</p>
     <p><a href="/es/docs.html">Documentación</a> · <a href="/es/privacy.html">Privacidad y cookies</a> · <a href="/es/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

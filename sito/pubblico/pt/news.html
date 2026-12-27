@@ -99,7 +99,20 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novidades</h2>
-      <details class="ver" open><summary><h3>0.29.0 · 2026-12-25</h3></summary>
+      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <ul>
+        <li>Telemóvel: com «Avisar os telemóveis quando um jogo começa», na secção Remoto, quando um jogo arranca no PC, o telemóvel emparelhado recebe um aviso; ao tocar-lhe abre-se o painel de jogo com o desempenho do PC. É necessária a aplicação Android 0.2.13.</li>
+        <li>Dota 2 e Counter-Strike 2: com «Enviar também ao telemóvel os dados da partida (Dota 2 e Counter-Strike 2)», o painel mostra também a partida, através da Game State Integration da Valve. O Master Organizer escreve um ficheiro próprio na pasta do jogo, e o jogo aberto não é tocado.</li>
+        <li>Emparelhamento sem câmara: por baixo do código QR está «Copiar o código», para colar na aplicação.</li>
+        <li>Cópia de segurança do telemóvel: os ficheiros que já estão no PC, mesmo movidos ou com outro nome, não são reenviados. O telemóvel e o PC indicam que categorias não foram guardadas.</li>
+        <li>Compressão de jogos: o programa memoriza os jogos que não compensa comprimir e não os volta a analisar enquanto não mudarem.</li>
+        <li>Relay, para quem aloja um: agora o PC tem de provar que possui a sua chave, o relay pode ser limitado aos seus próprios PC e há um limite diário de tráfego. Atualize também o relay.</li>
+        <li>Corrigido: a nova ligação a um relay podia ficar bloqueada; «organizer remoto avvia» usa agora o caminho guardado; «Desligar» aplica-se logo também às ligações já abertas; a página Remoto desloca-se nas janelas baixas.</li>
+        <li>Linux e Steam Deck: «Procurar numa pasta...» reconhece os jogos de Windows copiados para o computador e já não toma ficheiros de dados por programas; reconhece também o programa por números romanos ou iniciais. Remova à mão as entradas erradas adicionadas antes e procure de novo.</li>
+        <li>Linux: em «Saúde dos discos», sem permissão de administrador, agora veem-se o modelo e o tamanho do disco. Para o estado e a temperatura continua a existir «Verificação completa».</li>
+        <li>Limites a conhecer: a partida de Counter-Strike 2 nunca foi testada em jogo, «Copiar o código» não foi testado numa janela real e o relay não foi testado com a rede móvel. No Linux, a procura de jogos foi testada numa Steam Deck.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.29.0 · 2026-12-25</h3></summary>
       <ul>
         <li>Jogos instalados: «Iniciar» e «Desinstalar pela loja» funcionam agora também com o programa da loja fechado: primeiro abre-se esse programa, depois começa a ação. Na Battle.net arranca o próprio jogo, não apenas a sua página. Novidades: o arranque para EA, Riot e Rockstar e, para GOG, o arranque e a desinstalação propriamente ditos.</li>
         <li>Jogos instalados (Windows): «Analisar a compressão» diz, para cada jogo, se vale a pena comprimi-lo e quanto espaço ocupa depois. Duas vistas novas, «Já comprimidos» e «Vale a pena comprimir», e os jogos comprimidos a verde. Com «Comprimir sozinho depois das atualizações», jogo a jogo, um jogo atualizado volta a ser comprimido sozinho quando não há nenhum jogo aberto.</li>
@@ -379,7 +392,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.29.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.30.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
