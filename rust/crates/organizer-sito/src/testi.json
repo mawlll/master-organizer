@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-25",
+ "aggiornato_iso": "2026-12-27",
  "mesi": {
   "it": [
    "gennaio",
@@ -33,6 +33,34 @@
   ]
  },
  "versioni": [
+  {
+   "versione": "0.30.0",
+   "data": "2026-12-27",
+   "it": [
+    "Telefono: con «Avvisa i telefoni quando parte un gioco», nella sezione Remoto, quando sul PC parte un gioco il telefono abbinato riceve un avviso; toccandolo si apre il pannello di gioco con le prestazioni del PC. Serve l'app Android 0.2.13.",
+    "Dota 2 e Counter-Strike 2: con «Manda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)» il pannello mostra anche la partita, tramite la Game State Integration di Valve. Master Organizer scrive un suo file nella cartella del gioco, e il gioco aperto non viene toccato.",
+    "Abbinamento senza fotocamera: sotto il QR c'è «Copia il codice», da incollare nell'app.",
+    "Backup del telefono: i file che sul PC ci sono già, anche spostati o con un altro nome, non si rimandano. Telefono e PC dicono quali categorie non sono state salvate.",
+    "Compressione dei giochi: il programma ricorda i giochi che non conviene comprimere e non li analizza di nuovo finché non cambiano.",
+    "Relay, per chi ne ospita uno: ora il PC deve dimostrare di avere la sua chiave, si può limitare ai propri PC e c'è un tetto di traffico al giorno. Aggiorna anche il relay.",
+    "Corretto: chi si ricollegava a un relay poteva restare bloccato; «organizer remoto avvia» ora usa la strada salvata; «Spegni» vale subito anche per i collegamenti già aperti; la pagina Remoto scorre nelle finestre basse.",
+    "Linux e Steam Deck: «Cerca in una cartella...» riconosce i giochi per Windows copiati sul computer e non prende più dei file di dati per programmi; riconosce il programma anche con i numeri romani o le iniziali. Le voci sbagliate aggiunte prima si tolgono a mano e si cercano di nuovo.",
+    "Linux: in «Salute dei dischi», senza permesso di amministratore, ora si vedono modello e dimensione del disco. Per lo stato e la temperatura resta «Controllo completo».",
+    "Limiti da sapere: la partita di Counter-Strike 2 non è mai stata provata in gioco, «Copia il codice» non è stato provato in una finestra vera, e il relay non è stato provato con la rete mobile. Su Linux la ricerca dei giochi è stata provata su una Steam Deck."
+   ],
+   "en": [
+    "Phone: with “Notify phones when a game starts”, in the Remote section, when a game starts on the PC the paired phone gets an alert; tapping it opens the game panel with the PC's performance. It needs Android app 0.2.13.",
+    "Dota 2 and Counter-Strike 2: with “Send the match data to the phone too (Dota 2 and Counter-Strike 2)” the panel also shows the match, through Valve's Game State Integration. Master Organizer writes a file of its own in the game folder, and the running game is not touched.",
+    "Pairing without the camera: below the QR code there is “Copy the code”, to paste into the app.",
+    "Phone backup: files already on the PC, even moved or renamed, are not sent again. The phone and the PC say which categories were not saved.",
+    "Game compression: the program remembers the games that are not worth compressing and does not analyse them again until they change.",
+    "Relay, for those who host one: the PC must now prove it holds its key, the relay can be limited to your own PCs and there is a daily traffic cap. Update the relay too.",
+    "Fixed: reconnecting to a relay could stay stuck; “organizer remoto avvia” now uses the saved route; “Turn off” now applies at once to connections already open too; the Remote page scrolls in short windows.",
+    "Linux and Steam Deck: “Search in a folder...” recognizes Windows games copied to the computer and no longer takes data files for programs; it also recognizes the program by Roman numerals or initials. Remove wrong entries added before by hand, then search again.",
+    "Linux: in “Disk health”, without administrator permission, the disk's model and size are now shown. For status and temperature there is still “Full check”.",
+    "Limits to know: the Counter-Strike 2 match has never been tried in game, “Copy the code” has not been tried in a real window, and the relay has not been tried over mobile data. On Linux the game search was tried on a Steam Deck."
+   ]
+  },
   {
    "versione": "0.29.0",
    "data": "2026-12-25",
@@ -1022,7 +1050,7 @@
    "legale": {
     "privacy_file": "privacy.html",
     "note_file": "note-legali.html",
-    "data_aggiornamento": "25 dicembre 2026",
+    "data_aggiornamento": "27 dicembre 2026",
     "privacy_titolo": "Privacy e cookie",
     "note_titolo": "Note legali",
     "avviso_piede": "Software gratuito fornito «così com'è», senza garanzie. Non affiliato a Microsoft, alle distribuzioni Linux né alle fonti di dati citate; i marchi sono dei rispettivi titolari.",
@@ -1703,6 +1731,7 @@
        "In <strong>Automatico</strong> si provano in quest'ordine. Mai porte aperte su internet, mai UPnP. Il canale è cifrato da capo a capo (Noise) con le chiavi scambiate dal QR: nemmeno il relay legge quello che passa. Il PC risponde solo a un elenco chiuso di richieste: niente terminale, niente desktop remoto, niente file fuori dalle cartelle condivise.",
        "Dal telefono: cartelle e file (anche da e verso il PC, con l'impronta controllata a fine trasferimento), spazio, doppioni, Cestino con annulla, salute dei dischi (anche USB, con smartmontools), monitor, controlli dei file, temporanei, programmi che bloccano un file, automazioni (avvia, accendi, spegni), programmi installati (aggiorna e disinstalla solo quelli che si tolgono senza finestre sul PC), browser, sincronizzazioni e backup già creati sul PC. I file tolti dalle cartelle condivise vanno nel Cestino del PC; «_da_svuotare» dei backup non si svuota dal telefono.",
        "<strong>Giochi</strong>: l'elenco dei giochi installati sul PC, col negozio e lo spazio, senza dire in quale cartella stanno; l'anti-cheat riconosciuto te lo dice prima di comprimere. Dal telefono li analizzi, li comprimi, togli la compressione, scegli quali ricomprimere da soli dopo gli aggiornamenti e fai partire la disinstallazione, che di solito si conferma sul PC. Si comprime un gioco alla volta. Serve la versione 0.29.0 o successiva sul PC; la compressione c'è solo su Windows.",
+       "<strong>Gioco sul telefono</strong>: con «Avvisa i telefoni quando parte un gioco» il telefono riceve un avviso quando sul PC parte un gioco, e il pannello mostra le prestazioni del computer. Con «Manda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)» compaiono anche i dati della partita: Master Organizer scrive un suo file nella cartella del gioco e il gioco gli manda i dati solo su questo PC. Togliendo la spunta il file si cancella. Serve il Remoto acceso.",
        "<strong>Backup del telefono</strong>, nella sezione Remoto: scegli una cartella del PC, cosa salvare (foto e video, documenti, musica, contatti, agenda, SMS, registro chiamate, app installate, altre cartelle) e ogni quanto. Il telefono copia solo i file nuovi o cambiati, con il Remoto acceso e l'app aperta; se la rete cade riprende da dove era. Sul PC non cancella e non sovrascrive niente: un file cambiato si salva accanto a quello vecchio, e quello che cancelli dal telefono sul PC resta.",
        "I dati interni delle app e le chat non si possono leggere: Android non lo permette. I file nella cartella del backup non sono cifrati. Puoi condividere anche un disco intero, tranne quello di Windows; dalle cartelle di un disco intero il telefono non può mandare niente nel Cestino.",
        "L'app chiede Android 11 o successivo. È un APK firmato che si scarica da questo sito (pagina dei download, con l'impronta del certificato) o da GitHub; non c'è nel Play Store. Ha numeri di versione suoi. Dalla riga di comando del PC: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."
@@ -2283,7 +2312,7 @@
    "legale": {
     "privacy_file": "privacy.html",
     "note_file": "legal.html",
-    "data_aggiornamento": "25 December 2026",
+    "data_aggiornamento": "27 December 2026",
     "privacy_titolo": "Privacy and cookies",
     "note_titolo": "Legal notice",
     "avviso_piede": "Free software provided \"as is\", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.",
@@ -2964,6 +2993,7 @@
        "In <strong>Automatic</strong> they are tried in this order. Never ports open to the internet, never UPnP. The channel is end-to-end encrypted (Noise) with the keys exchanged through the QR code: not even the relay can read what passes. The PC answers only a closed list of requests: no terminal, no remote desktop, no files outside the shared folders.",
        "From the phone: folders and files (also to and from the PC, with the checksum checked at the end of the transfer), space, duplicates, Recycle Bin with undo, disk health (USB disks too, with smartmontools), monitor, file checks, temporary files, programs that lock a file, automations (run, turn on, turn off), installed programs (update and uninstall only those that are removed without windows on the PC), browsers, syncs and backups already created on the PC. Files removed from the shared folders go to the PC's Recycle Bin; the backups' “_da_svuotare” folder is not emptied from the phone.",
        "<strong>Games</strong>: the list of the games installed on the PC, with their store and space, without saying which folder they are in; the recognized anti-cheat is shown before compressing. From the phone you analyse them, compress them, remove the compression, choose which ones to recompress by themselves after updates and start the uninstall, which is usually confirmed on the PC. One game at a time is compressed. Version 0.29.0 or later is needed on the PC; compression is only there on Windows.",
+       "<strong>Game on the phone</strong>: with “Notify phones when a game starts” the phone gets an alert when a game starts on the PC, and the panel shows the computer's performance. With “Send the match data to the phone too (Dota 2 and Counter-Strike 2)” the match data appear too: Master Organizer writes a file of its own in the game folder and the game sends it the data on this PC only. Unticking the box deletes the file. Remote must be on.",
        "<strong>Phone backup</strong>, in the Remote section: choose a folder on the PC, what to save (photos and videos, documents, music, contacts, calendar, text messages, call log, installed apps, other folders) and how often. The phone copies only new or changed files, with Remote on and the app open; if the network drops it resumes where it was. Nothing is deleted or overwritten on the PC: a changed file is saved next to the old one, and what you delete from the phone stays on the PC.",
        "The apps' internal data and chats cannot be read: Android does not allow it. The files in the backup folder are not encrypted. You can also share a whole drive, except the Windows one; from a drive shared as a whole the phone cannot send anything to the Recycle Bin.",
        "The app needs Android 11 or later. It is a signed APK downloaded from this site (download page, with the certificate fingerprint) or from GitHub; it is not on the Play Store. It has its own version numbers. From the PC command line: <code>organizer remoto avvia</code>, <code>organizer remoto dispositivi</code>, <code>organizer remoto revoca</code>."

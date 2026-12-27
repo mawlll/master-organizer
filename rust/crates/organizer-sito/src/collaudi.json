@@ -151,6 +151,11 @@
      "s": "f",
      "it": "Android: app installata e avviata su un telefono vero senza errori",
      "en": "Android: app installed and started on a real phone with no errors"
+    },
+    {
+     "s": "p",
+     "it": "Steam Deck: programma installato e aperto in modalità desktop; le sezioni non sono state provate tutte",
+     "en": "Steam Deck: program installed and opened in desktop mode; not every section was tried"
     }
    ]
   },
@@ -597,6 +602,11 @@
      "s": "d",
      "it": "Videogiochi su Linux e macOS con giochi veri",
      "en": "Video games on Linux and macOS with real games"
+    },
+    {
+     "s": "p",
+     "it": "Steam Deck vera: elenco dei giochi di Steam e «Cerca in una cartella» su giochi per Windows copiati (13 trovati); l'avvio da Master Organizer non provato",
+     "en": "Real Steam Deck: list of Steam games and “Search in a folder” on Windows games copied to it (13 found); launching from Master Organizer not tried"
     }
    ]
   },
@@ -844,6 +854,16 @@
      "s": "p",
      "it": "App 0.2.13: avviso quando parte un gioco e pannello di gioco, provati su un telefono vero col programma per PC non ancora uscito; rete mobile e Counter-Strike 2 da provare",
      "en": "App 0.2.13: alert when a game starts and game panel, tried on a real phone with the PC program not yet released; mobile network and Counter-Strike 2 still to try"
+    },
+    {
+     "s": "d",
+     "it": "«Copia il codice» in una finestra vera",
+     "en": "“Copy the code” in a real window"
+    },
+    {
+     "s": "d",
+     "it": "Avviso di gioco col telefono a riposo da ore, fuori dal cavo",
+     "en": "Game alert with the phone idle for hours, unplugged"
     }
    ]
   }
