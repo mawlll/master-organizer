@@ -277,6 +277,15 @@ fn yaml<'a>(testo: &'a str, chiave: &str) -> &'a str {
         .map_or("", |v| v.trim().trim_matches(['"', '\'']))
 }
 
+/// La cartella d'installazione di League of Legends, da quello che il client di Riot scrive di se'.
+pub(super) fn cartella_lol() -> Option<PathBuf> {
+    const NOME: &str = "league_of_legends.live";
+    let f = dati_comuni()?.join("Riot Games").join("Metadata").join(NOME).join(format!("{NOME}.product_settings.yaml"));
+    let t = leggi(&f)?;
+    let dove = Path::new(yaml(&t, "product_install_full_path"));
+    Some(pulito(dove)).filter(|c| dove.is_absolute() && c.is_dir())
+}
+
 fn riot(reg: &dyn Registro, out: &mut Trovati) {
     let Some(dati) = dati_comuni().map(|d| d.join("Riot Games").join("Metadata")) else { return };
     for p in dentro(&dati) {

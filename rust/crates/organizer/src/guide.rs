@@ -54,6 +54,7 @@ const GUIDE: &[(&str, &str)] = &[
     ("Rete", segna("Quanto scarichi e carichi adesso, col grafico. Indirizzi, router, DNS, programmi collegati e prova della velocità.")),
     ("Remoto", segna("Usa Organizer di questo PC dal telefono e scambia file, solo nelle cartelle che condividi. Collegamento cifrato, telefono abbinato col QR.")),
     ("Salute dei dischi", segna("Chiede ai dischi come stanno: temperatura, usura, ore ed errori, con un giudizio in parole semplici.")),
+    ("Salva da un disco", segna("Copia su un altro disco i file di un'unità che sta cedendo. L'origine si legge soltanto, un file rovinato non ferma il lavoro e si può riprendere.")),
     ("Driver e controller", segna("I pezzi del computer, i loro driver e che cosa non va. Porta alla pagina ufficiale del produttore e salva una copia dei driver.")),
     ("Recupera file", segna("Ritrova i file cancellati da un disco NTFS, FAT32 o exFAT, con nome e cartella, e li salva su un altro disco. Il disco di partenza si legge soltanto.")),
     ("Temporanei e cache", segna("Quanto occupano i file temporanei e le cache, e la pulizia di quelli che scegli. I tuoi documenti non si toccano.")),

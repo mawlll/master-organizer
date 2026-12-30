@@ -290,6 +290,60 @@ impl Gestore for GestoreBase {
                     rispondi(f, &non_disponibile())
                 }
             }
+            Richiesta::Negozio { gioco, lingua, da } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::negozio(f, &gioco, &lingua, da);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (gioco, lingua, da);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::Obiettivi { lingua, noto, da } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::obiettivi(f, &lingua, &noto, da);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (lingua, noto, da);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::NegozioIcone { gioco, ids } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::negozio_icone(f, &gioco, &ids);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (gioco, ids);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::Storico { id } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::storico(f, &id);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = id;
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::BuildCampione { campione, lingua } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::build_campione(f, &campione, &lingua);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (campione, lingua);
+                    rispondi(f, &non_disponibile())
+                }
+            }
+            Richiesta::Build { eroe, lingua } => {
+                #[cfg(feature = "giochi")]
+                return super::giochi::build(f, &eroe, &lingua);
+                #[cfg(not(feature = "giochi"))]
+                {
+                    let _ = (eroe, lingua);
+                    rispondi(f, &non_disponibile())
+                }
+            }
             Richiesta::Partita => {
                 #[cfg(feature = "giochi")]
                 return super::giochi::partita(f);

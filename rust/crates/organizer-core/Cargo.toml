@@ -30,7 +30,7 @@ tutto = [
     "pdf_cbz", "raccolte", "online", "cli", "pianifica", "avvio_sistema", "ffmpeg", "video",
     "scheda_pc", "rete_pc", "avvio_programmi", "temporanei", "smart", "bloccati", "sposta_programmi", "trasloco", "ocr", "protetta",
     "filigrana", "scadenze", "musica", "rapporto", "sensori", "remoto", "browser",
-    "sincronizza", "backup", "spotify", "servizi", "recupero", "dispositivi", "scatti", "giochi",
+    "sincronizza", "backup", "spotify", "servizi", "recupero", "dispositivi", "scatti", "giochi", "salvataggio",
 ]
 prova = ["dep:tempfile"]                 # l'attrezzo dei collaudi, anche per gli altri crate
 
@@ -74,7 +74,7 @@ raccolte = ["media", "pdf_cbz", "rinomina", "x_immagini", "x_audio", "x_zip"]
 online = ["raccolte", "rete"]
 cli = [
     "analisi", "archivi", "confronto", "duplicati", "immagini", "impronte", "integrita", "nomi", "osserva",
-    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "rapporto", "scadenze", "smart", "recupero", "dispositivi", "dep:clap", "dep:ctrlc",
+    "pulizia", "sicuro", "sposta", "spazio", "x_hash", "rapporto", "scadenze", "smart", "recupero", "salvataggio", "dispositivi", "dep:clap", "dep:ctrlc",
 ]
 pianifica = ["cli"]
 avvio_sistema = ["pianifica"]
@@ -111,7 +111,10 @@ servizi = ["spotify", "esporta", "archivi", "dep:mail-parser", "dep:webpki-roots
 backup = ["sincronizza", "pianifica", "dep:sysinfo"]
 
 # --- recupero: file cancellati da dischi NTFS, letti direttamente dal volume (sola lettura) ---
-recupero = ["sicuro", "archivi", "analisi", "spazio", "integrita", "dep:crc32fast"]
+recupero = ["sicuro", "archivi", "analisi", "spazio", "integrita", "smart", "dep:crc32fast"]
+
+# --- salvataggio: copia da un disco che cede verso un altro (origine in sola lettura) ---
+salvataggio = ["sicuro", "esporta", "spazio", "archivi", "analisi", "smart"]
 
 # --- driver e controller: dispositivi, firme, velocita' dei collegamenti (sola lettura) ---
 dispositivi = ["sicuro", "archivi", "scheda_pc"]
@@ -119,7 +122,7 @@ dispositivi = ["sicuro", "archivi", "scheda_pc"]
 # --- giochi: perche' un gioco scatta (Stuttometer, programma esterno solo per Windows) ---
 scatti = ["video"]
 # --- giochi installati (sola lettura dei file dei negozi), giochi gratis, impostazioni di Windows per i giochi ---
-giochi = ["sicuro", "rete", "spazio", "impostazioni", "sensori", "sposta_programmi", "archivi", "analisi", "ffmpeg", "video", "dep:sha2", "dep:sha1", "dep:sevenz-rust2"]
+giochi = ["sicuro", "rete", "spazio", "impostazioni", "sensori", "sposta_programmi", "archivi", "analisi", "ffmpeg", "video", "dep:sha2", "dep:sha1", "dep:sevenz-rust2", "dep:crc32fast", "dep:image"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -179,7 +182,7 @@ windows-sys = { version = "0.101", features = [
     "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
     "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock",
     "Win32_Media_Audio", "Win32_System_RestartManager", "Win32_System_Pipes", "Win32_Security_Authorization",
-    "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_System_Diagnostics_Debug",
+    "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_Performance", "Win32_System_ProcessStatus", "Win32_System_JobObjects", "Wdk_Graphics_Direct3D", "Win32_Security_Cryptography",
     "Win32_System_Power", "Win32_System_TpmBaseServices", "Wdk_System_SystemInformation", "Wdk_Storage_FileSystem",
 ] }

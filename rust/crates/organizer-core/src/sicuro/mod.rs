@@ -12,7 +12,7 @@
 mod cestino;
 mod registro;
 pub mod rimessi;
-mod sistema;
+pub(crate) mod sistema;
 
 use std::collections::{BTreeSet, HashSet};
 use std::ffi::OsString;

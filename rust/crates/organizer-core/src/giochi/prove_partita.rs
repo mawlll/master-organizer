@@ -73,7 +73,8 @@ fn valore<'a>(p: &'a Partita, cosa: &str) -> Option<&'a str> {
 
 fn senza_persone(p: &Partita) {
     let testo = serde_json::to_string(p).unwrap();
-    for x in ["Segreto", "7656119", "39734273", "7700000001", "Clan", "chiave"] {
+    // il numero della partita invece passa (serve per i siti di statistiche, chiesto dall'owner)
+    for x in ["Segreto", "7656119", "39734273", "Clan", "chiave"] {
         assert!(!testo.contains(x), "{x}: {testo}");
     }
 }
@@ -89,6 +90,9 @@ fn una_partita_di_dota() {
     let r: Vec<_> = p.ricariche.iter().map(|r| (r.nome.as_str(), r.fra, r.cariche, r.oggetto)).collect();
     // niente passive, niente abilita' non ancora prese
     assert_eq!(r, [("Shadowraze1", 7, None, false), ("Black King Bar", 40, None, true), ("Magic Wand", 0, Some(12), true), ("TP", 0, Some(2), true)]);
+    // gli oggetti che si hanno sono tutti, passivi compresi; le caselle vuote no
+    assert!(p.negozio);
+    assert_eq!(p.posseduti, ["item_black_king_bar", "item_magic_wand", "item_wraith_band", "item_tpscroll"]);
     senza_persone(&p);
 }
 
@@ -368,4 +372,180 @@ fn la_porta_presa_da_un_altro_si_dice() {
     ferma.ferma();
     filo.join().unwrap();
     assert!(!porta_occupata());
+}
+
+/// Come nella documentazione di Riot, con dentro nomi che non devono uscire.
+fn league() -> Value {
+    json!({
+        "activePlayer": {"riotId": "Segreto#EUW", "level": 7, "currentGold": 812.6,
+            "championStats": {"currentHealth": 640.2, "maxHealth": 1100.0, "resourceValue": 90.0, "resourceMax": 200.0,
+                              "resourceType": "ENERGY"}},
+        "allPlayers": [
+            {"riotId": "Segreto#EUW", "championName": "Zed", "team": "CHAOS", "isDead": true, "respawnTimer": 12.5,
+             "scores": {"kills": 3, "deaths": 2, "assists": 4, "creepScore": 71},
+             "items": [{"displayName": "Health \u{202e}Potion", "count": 2}, {"displayName": "Long Sword", "count": 1}]},
+            {"riotId": "Segreto#2", "championName": "Lux", "team": "ORDER", "scores": {"kills": 5}},
+            {"riotId": "Segreto#3", "championName": "Ashe", "team": "CHAOS", "scores": {"kills": 1}}
+        ],
+        "events": {"Events": [{"EventName": "ChampionKill", "KillerName": "Segreto"}]},
+        "gameData": {"gameTime": 431.9, "gameMode": "CLASSIC"}
+    })
+}
+
+#[test]
+fn in_teamfight_tactics_niente_negozio() {
+    let negozio = |campo: &str, valore: Value| {
+        let mut v = league();
+        v["gameData"][campo] = valore;
+        lol::interpreta(&v).unwrap().negozio
+    };
+    assert!(negozio("mapNumber", json!(11)));
+    assert!(negozio("gameMode", json!("ARAM")));
+    assert!(!negozio("gameMode", json!("TFT")));
+    assert!(!negozio("mapNumber", json!(22)));
+}
+
+#[test]
+fn league_solo_i_propri_dati() {
+    let p = Prova::nuova();
+    // un finto client: risponde una volta, in chiaro
+    let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let porta = l.local_addr().unwrap().port();
+    p.innesta("giochi.lol", format!("http://127.0.0.1:{porta}/liveclientdata/allgamedata"));
+    let corpo = league().to_string();
+    let filo = std::thread::spawn(move || {
+        let (mut s, _) = l.accept().unwrap();
+        let _ = io::Read::read(&mut s, &mut [0u8; 4096]);
+        let r = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{corpo}", corpo.len());
+        io::Write::write_all(&mut s, r.as_bytes()).unwrap();
+    });
+    let x = lol::adesso().unwrap();
+    filo.join().unwrap();
+    assert_eq!((x.gioco.as_str(), x.fase.as_str(), x.orologio), ("lol", "in_corso", Some(431)));
+    assert_eq!((x.personaggio.as_deref(), x.livello, x.soldi), (Some("Zed"), Some(7), Some(812)));
+    assert_eq!((x.vita, x.mana, x.ritorno), (Some([640, 1100]), None, Some(12)));
+    assert_eq!((x.kda, x.punti), (Some([3, 2, 4]), Some([4, 5])));
+    assert_eq!(valore(&x, "ultimi_colpi"), Some("71"));
+    let oggetti: Vec<_> = x.ricariche.iter().map(|r| (r.nome.as_str(), r.cariche)).collect();
+    assert_eq!(oggetti, [("Health Potion", Some(2)), ("Long Sword", None)]);
+    senza_persone(&x);
+    // chiuso il finto client, come fuori da una partita
+    assert!(lol::adesso().is_none());
+}
+
+#[test]
+fn rocket_league_solo_i_propri_numeri() {
+    let p = Prova::nuova();
+    let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    p.innesta("giochi.rocket", l.local_addr().unwrap().port());
+    let dati = json!({
+        "Players": [{"Name": "Segreto", "PrimaryId": "7656119", "Shortcut": 4, "TeamNum": 1, "Goals": 2, "Assists": 1,
+                     "Saves": 3, "Shots": 5, "Score": 610}],
+        "Game": {"Teams": [{"TeamNum": 0, "Score": 1}, {"TeamNum": 1, "Score": 2}], "TimeSeconds": 140,
+                 "bHasTarget": true, "Target": {"Name": "Segreto", "Shortcut": 4}}
+    });
+    // «Data» come testo, preceduto da un altro evento
+    let corpo = format!("{}{}", json!({"Event": "ClockUpdatedSeconds"}), json!({"Event": "UpdateState", "Data": dati.to_string()}));
+    let filo = std::thread::spawn(move || io::Write::write_all(&mut l.accept().unwrap().0, corpo.as_bytes()).unwrap());
+    let x = altri::rocket().unwrap();
+    filo.join().unwrap();
+    assert_eq!((x.gioco.as_str(), x.orologio, x.punti), ("rocketleague", Some(140), Some([2, 1])));
+    assert_eq!((valore(&x, "gol"), valore(&x, "parate")), (Some("2"), Some("3")));
+    senza_persone(&x);
+}
+
+#[test]
+fn starcraft_tempo_e_razze() {
+    let p = Prova::nuova();
+    let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    p.innesta("giochi.sc2", format!("http://127.0.0.1:{}/game", l.local_addr().unwrap().port()));
+    let corpo = json!({"displayTime": 95.4, "players": [{"name": "Segreto", "race": "Terr", "result": "Undecided"},
+                                                         {"name": "Segreto", "race": "Zerg", "result": "Undecided"}]})
+    .to_string();
+    let filo = std::thread::spawn(move || {
+        let (mut s, _) = l.accept().unwrap();
+        let _ = io::Read::read(&mut s, &mut [0u8; 4096]);
+        let r = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{corpo}", corpo.len());
+        io::Write::write_all(&mut s, r.as_bytes()).unwrap();
+    });
+    let x = altri::starcraft().unwrap();
+    filo.join().unwrap();
+    assert_eq!((x.orologio, x.personaggio.as_deref(), x.fase.as_str()), (Some(95), Some("Terran – Zerg"), "in_corso"));
+    senza_persone(&x);
+}
+
+#[test]
+fn rocket_league_si_accende_e_torna_com_era() {
+    let p = Prova::nuova();
+    let f = "gioco/TAGame/Config/DefaultStatsAPI.ini";
+    let prima = "[x]\r\nPort=49123\r\nPacketSendRate=0\r\n";
+    p.file(f, prima);
+    p.casa(&p.d);
+    let suo = "Documents/My Games/Rocket League/TAGame/Config/TAStatsAPI.ini";
+    p.file(suo, "PacketSendRate=2\n");
+    let gioco = p.d.join("gioco");
+    let leggi = |x: &str| std::fs::read_to_string(p.d.join(x)).unwrap();
+    assert!(altri::accendi_rocket(&gioco).unwrap());
+    assert!(leggi(f).contains("PacketSendRate=2\r\n"));
+    // una seconda volta non cambia niente
+    assert!(altri::accendi_rocket(&gioco).unwrap());
+    altri::spegni_rocket().unwrap();
+    // il nostro torna com'era; il 2 scritto da altri resta
+    assert_eq!((leggi(f), leggi(suo)), (prima.to_string(), "PacketSendRate=2\n".to_string()));
+}
+
+#[test]
+fn di_league_si_hanno_abilita_incantesimi_e_oggetti_solo_i_propri() {
+    let mut v = league();
+    v["gameData"]["mapNumber"] = json!(11);
+    v["activePlayer"]["abilities"] = json!({
+        "Passive": {"displayName": "Ascesa"}, "Q": {"displayName": "Annientamento", "abilityLevel": 1},
+        "W": {"displayName": "Incrollabile", "abilityLevel": 0}, "E": {"displayName": "Stretta", "abilityLevel": 0},
+        "R": {"displayName": "Regno", "abilityLevel": 0}
+    });
+    let io = &mut v["allPlayers"][0];
+    io["rawChampionName"] = json!("game_character_displayname_MonkeyKing");
+    io["items"] = json!([{"displayName": "Totem", "itemID": 3340, "slot": 6, "count": 1}, {"displayName": "Stivali", "itemID": 1001, "slot": 0, "count": 2}]);
+    io["summonerSpells"] = json!({
+        "summonerSpellOne": {"displayName": "Spettralità", "rawDisplayName": "GeneratedTip_SummonerSpell_SummonerHaste_DisplayName"},
+        "summonerSpellTwo": {"displayName": "Guarigione", "rawDisplayName": "GeneratedTip_SummonerSpell_SummonerHeal_DisplayName"}
+    });
+    io["runes"] = json!({"keystone": {"displayName": "Sorvegliante", "id": 8465}});
+    v["allPlayers"][1]["items"] = json!([{"displayName": "Di un altro", "itemID": 1036, "slot": 0}]);
+    let p = lol::interpreta(&v).unwrap();
+    assert_eq!((p.eroe.as_deref(), p.mappa_numero), (Some("monkeyking"), Some(11)));
+    let s = p.lol.as_deref().unwrap();
+    assert_eq!(
+        s.abilita.iter().map(|a| (a.tasto.as_str(), a.nome.as_str(), a.livello, a.icona.as_str())).collect::<Vec<_>>()[..2],
+        [("P", "Ascesa", None, "c_monkeyking_p"), ("Q", "Annientamento", Some(1), "c_monkeyking_q")]
+    );
+    assert_eq!(s.incantesimi.iter().map(|a| (a.nome.as_str(), a.icona.as_str())).collect::<Vec<_>>(), [("Spettralità", "s_summonerhaste"), ("Guarigione", "s_summonerheal")]);
+    assert_eq!(s.oggetti.iter().map(|o| (o.id.as_str(), o.quanti, o.casella)).collect::<Vec<_>>(), [("1001", 2, 0), ("3340", 1, 6)]);
+    assert_eq!((s.runa.as_str(), s.runa_icona.as_str()), ("Sorvegliante", "r_8465"));
+    assert_eq!(p.esito, "", "partita in corso");
+    for (detto, esito) in [("Win", "vinta"), ("Lose", "persa"), ("Boh", "")] {
+        let mut v = v.clone();
+        v["events"]["Events"] = json!([{"EventName": "GameEnd", "Result": detto}]);
+        let p = lol::interpreta(&v).unwrap();
+        assert_eq!((p.fase.as_str(), p.esito.as_str()), ("finita", esito));
+    }
+    let testo = serde_json::to_string(&p).unwrap();
+    assert!(!testo.contains("Segreto") && !testo.contains("Di un altro"), "{testo}");
+}
+
+#[test]
+fn torri_e_inibitori_contati_per_squadra_senza_guardare_chi() {
+    let mut v = league();
+    let torre = |t: &str| json!({"EventName": "TurretKilled", "TurretKilled": t, "KillerName": "Segreto#2"});
+    // chi gioca e' CHAOS: le torri ORDER cadute sono nostre conquiste
+    v["events"]["Events"] = json!([
+        torre("Turret_TChaos_L1_P3_2254202041_0_1073742012"),
+        torre("Turret_TOrder_L1_P3_1_0_1"),
+        torre("Turret_T1_C_05_A"),
+        torre("Turret_boh"),
+        {"EventName": "InhibKilled", "InhibKilled": "Barracks_T2_C1"}
+    ]);
+    let p = lol::interpreta(&v).unwrap();
+    assert_eq!((p.torri, p.inibitori), (Some([2, 1]), Some([0, 1])));
+    senza_persone(&p);
 }

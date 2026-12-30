@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-27",
+ "aggiornato": "2026-12-30",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -98,6 +98,11 @@
      "s": "f",
      "it": "Linux: aggiornamento dal sito vero di binario, AppImage, .deb e Arch",
      "en": "Linux: update from the real site of binary, AppImage, .deb and Arch"
+    },
+    {
+     "s": "f",
+     "it": "Steam Deck: aggiornamento automatico dell’AppImage dal sito vero, con riapertura",
+     "en": "Steam Deck: automatic AppImage update from the real site, with restart"
     },
     {
      "s": "p",
@@ -489,6 +494,11 @@
      "s": "d",
      "it": "Recupera file: confronto di velocità e risultati con Recuva su un disco vero",
      "en": "Recover files: speed and results compared with Recuva on a real disk"
+    },
+    {
+     "s": "p",
+     "it": "Salva da un disco e disco «IN ERRORE»: provati dai collaudi automatici",
+     "en": "Rescue from a disk and “FAILING” drive: covered by the automatic tests"
     }
    ]
   },
@@ -607,6 +617,21 @@
      "s": "p",
      "it": "Steam Deck vera: elenco dei giochi di Steam e «Cerca in una cartella» su giochi per Windows copiati (13 trovati); l'avvio da Master Organizer non provato",
      "en": "Real Steam Deck: list of Steam games and “Search in a folder” on Windows games copied to it (13 found); launching from Master Organizer not tried"
+    },
+    {
+     "s": "p",
+     "it": "Dati di partita di League of Legends letti dal vero in una partita di allenamento",
+     "en": "League of Legends match data read for real in a practice game"
+    },
+    {
+     "s": "d",
+     "it": "League of Legends: pannello, negozio, riepilogo di fine partita e partite salvate in una partita vera",
+     "en": "League of Legends: panel, shop, end-of-match summary and saved matches in a real match"
+    },
+    {
+     "s": "d",
+     "it": "Rocket League, StarCraft II, Forza Horizon 5 e Assetto Corsa sul telefono, a gioco aperto",
+     "en": "Rocket League, StarCraft II, Forza Horizon 5 and Assetto Corsa on the phone, with the game running"
     }
    ]
   },

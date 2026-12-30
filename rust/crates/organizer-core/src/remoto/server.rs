@@ -261,6 +261,17 @@ impl Servizio {
                     .spawn(move || crate::giochi::partita::ricevi(&f))
                     .map_err(|e| Errore::esecuzione(e.to_string()))?,
             );
+            // nei collaudi no: guarderebbe il computer vero
+            #[cfg(not(any(test, feature = "prova")))]
+            {
+                let f = ferma.clone();
+                fili.push(
+                    thread::Builder::new()
+                        .name("remoto-finale".into())
+                        .spawn(move || crate::giochi::finale::sorveglia(&f))
+                        .map_err(|e| Errore::esecuzione(e.to_string()))?,
+                );
+            }
         }
         Ok(Servizio { stato, ferma, fili })
     }

@@ -61,13 +61,13 @@ pub const RIGA_GAMESCOPE: &str = "gamescope -w 1280 -h 720 -W 1920 -H 1080 -F fs
 /// scaricano da soli le librerie chiuse di NVIDIA, Intel e AMD.
 pub const RIGA_GE_PROTON: &str = "WINE_FULLSCREEN_FSR=1 WINE_FULLSCREEN_FSR_MODE=quality %command%";
 
-struct Fonte {
-    url: &'static str,
-    byte: usize,
-    impronta: Impronta,
+pub(super) struct Fonte {
+    pub(super) url: &'static str,
+    pub(super) byte: usize,
+    pub(super) impronta: Impronta,
 }
 
-enum Impronta {
+pub(super) enum Impronta {
     Sha256(&'static str),
     /// un file dentro un archivio git: il suo nome e' lo SHA-1 di quello che contiene
     Git(&'static str),
@@ -632,7 +632,7 @@ fn conserva(file: &[(String, Vec<u8>)]) -> Esito<()> {
     Ok(condiviso::scrivi(&elenco, &testo)?)
 }
 
-fn scarica(f: &Fonte, ferma: &Ferma, av: &dyn Fn(u64, u64)) -> Esito<Vec<u8>> {
+pub(super) fn scarica(f: &Fonte, ferma: &Ferma, av: &dyn Fn(u64, u64)) -> Esito<Vec<u8>> {
     let r = Richiesta::get(f.url)
         .intestazione("User-Agent", &format!("Organizer/{}", crate::VERSIONE))
         .tempo(Duration::from_secs(60))

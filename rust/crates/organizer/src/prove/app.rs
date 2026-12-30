@@ -137,6 +137,7 @@ fn test_finestra_e_schede() {
             "Monitor hardware",
             "Widget",
             "Salute dei dischi",
+            "Salva da un disco",
             "Driver e controller",
             "Recupera file",
             "Programmi all'avvio",
@@ -163,7 +164,7 @@ fn test_finestra_e_schede() {
         gruppi.iter().map(|(g, _)| g.as_str()).collect::<Vec<_>>(),
         ["Panoramica", "Strumenti file", "Controllo", "Automatico", "Media", "Export", "Videogiochi", "Computer", "Sistema", "Prova"]
     );
-    assert_eq!(app.menu.chiavi().len(), 61);
+    assert_eq!(app.menu.chiavi().len(), 62);
     assert_eq!(app.scheda_corrente().map(|s| s.titolo()), Some("Inizio"));
     h.get_by_label("Master Organizer");
     h.get_by_label("Pronto");
@@ -700,6 +701,28 @@ mod aggiornamento {
         // detto di no: non si richiede, resta il pulsante in basso
         assert!(h.state_mut().app().finestra.dialogo().is_none());
         assert!(h.state_mut().app().nuova.is_some());
+        // il ricontrollo ritrova la stessa versione: niente seconda domanda
+        let r = h.state_mut().app().nuova.clone().unwrap();
+        h.state_mut().app().versione_trovata(Ok(Some(r.clone())), false);
+        h.run_ok();
+        assert!(h.state_mut().app().finestra.dialogo().is_none());
+        // una ancora piu' nuova invece si chiede
+        let mut piu = r;
+        piu.versione = "9.1.0".into();
+        h.state_mut().app().versione_trovata(Ok(Some(piu)), false);
+        h.run_ok();
+        assert!(testo_dialogo(&mut h).contains("9.1.0"));
+    }
+
+    #[test]
+    fn si_ricontrolla_ogni_sei_ore() {
+        use std::time::{Duration, SystemTime};
+        let prima = SystemTime::UNIX_EPOCH + Duration::from_secs(1_000_000);
+        let ore = |o: u64| prima + Duration::from_secs(o * 3600);
+        assert!(!crate::app::da_ricontrollare(prima, ore(5)));
+        assert!(crate::app::da_ricontrollare(prima, ore(6)));
+        // orologio tornato indietro: si ricontrolla invece di aspettare chissa' quanto
+        assert!(crate::app::da_ricontrollare(ore(6), prima));
     }
 
     #[test]

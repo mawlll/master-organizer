@@ -41,6 +41,7 @@ pub enum Giudizio {
     Pericolo,
 }
 
+pub mod eventi;
 pub mod ioctl;
 
 /// I dischi peggiorati da quando li si e' guardati l'ultima volta: giudizio piu' grave, errori in
@@ -102,9 +103,17 @@ pub struct Disco {
     pub ore: Option<u64>,
     /// settori riallocati, in attesa o non correggibili; errori di lettura non corretti
     pub errori: Option<u64>,
+    /// cosa ha scritto il sistema (o visto Organizer) nelle ultime ore
+    #[serde(default, skip)]
+    pub segnali: Vec<eventi::Segnale>,
 }
 
 impl Disco {
+    /// Il disco sta dando errori veri, qualunque cosa dicano SMART e Windows.
+    pub fn in_errore(&self) -> bool {
+        self.segnali.iter().any(|s| s.genere.peso(s.volte) == Some(Giudizio::Pericolo))
+    }
+
     /// Il giudizio e i motivi, pronti da mostrare.
     pub fn giudizio(&self) -> (Giudizio, Vec<String>) {
         let mut g = if self.sano == Some(true) { Giudizio::Buono } else { Giudizio::NonSiSa };
@@ -113,6 +122,11 @@ impl Disco {
             g = g.max(a);
             motivi.push(m);
         };
+        for s in &self.segnali {
+            if let Some(peso) = s.genere.peso(s.volte) {
+                sale(peso, s.genere.testo(s.volte));
+            }
+        }
         if self.sano == Some(false) {
             sale(Giudizio::Pericolo, t("il disco stesso dice che sta per rompersi: copia subito i dati altrove"));
         }
@@ -269,7 +283,7 @@ fn windows(amministratore: bool) -> Esito<Vec<Disco>> {
     let mut v: Value = serde_json::from_str(u.trim_start_matches('\u{feff}').trim())
         .map_err(|_| Errore::esecuzione(t("Windows non dice niente dei dischi")))?;
     completa(&mut v);
-    Ok(analizza_windows(&v))
+    Ok(analizza_windows(&v, &eventi::di_windows()))
 }
 
 /// I buchi che Windows lascia si riempiono chiedendo direttamente al disco.
@@ -329,7 +343,7 @@ fn completa(v: &mut Value) {
     }
 }
 
-fn analizza_windows(v: &Value) -> Vec<Disco> {
+fn analizza_windows(v: &Value, segnali: &std::collections::BTreeMap<u32, Vec<eventi::Segnale>>) -> Vec<Disco> {
     let voci: Vec<&Value> = v.as_array().map_or_else(|| vec![v], |a| a.iter().collect());
     voci.into_iter()
         .filter(|d| d.get("nome").is_some_and(|n| n.is_string()))
@@ -354,6 +368,12 @@ fn analizza_windows(v: &Value) -> Vec<Disco> {
                 usura: numero("usura").filter(|n| *n > 0 || ssd),
                 ore: numero("ore").and_then(|n| u64::try_from(n).ok()).filter(|n| *n > 0),
                 errori: numero("errori").and_then(|n| u64::try_from(n).ok()),
+                segnali: d
+                    .get("numero")
+                    .and_then(|n| n.as_u64().or_else(|| n.as_str()?.parse().ok()))
+                    .and_then(|n| segnali.get(&u32::try_from(n).ok()?))
+                    .cloned()
+                    .unwrap_or_default(),
             }
         })
         .collect()
@@ -392,7 +412,8 @@ fn unix(amministratore: bool) -> Esito<Vec<Disco>> {
     let attesa = Some(Duration::from_secs(60));
     let scansione = processo::esegui(&[&smartctl, "--scan", "--json=c"], attesa)?.out;
     let nomi = dispositivi(&serde_json::from_str(&scansione).unwrap_or_default());
-    let mut out = Vec::new();
+    let mut segnali = if ambiente::linux() { eventi::di_linux() } else { Default::default() };
+    let mut out: Vec<Disco> = Vec::new();
     if amministratore && ambiente::linux() {
         // una sola richiesta di password per tutti i dischi: uno script fisso, i nomi come argomenti
         let script = "s=$1; shift; for d in \"$@\"; do \"$s\" --json=c -i -H -A \"$d\"; echo; done";
@@ -405,7 +426,13 @@ fn unix(amministratore: bool) -> Esito<Vec<Disco>> {
         if u.out.trim().is_empty() {
             return Err(Errore::valore(t("permesso di amministratore non dato")));
         }
-        out.extend(u.out.lines().filter_map(|r| serde_json::from_str(r).ok()).filter_map(|v| analizza_smartctl(&v)));
+        for v in u.out.lines().filter_map(|r| serde_json::from_str::<Value>(r).ok()) {
+            if let Some(mut disco) = analizza_smartctl(&v) {
+                let nome = v.pointer("/device/name").and_then(Value::as_str).unwrap_or("");
+                disco.segnali = segnali.remove(&eventi::corto(nome)).unwrap_or_default();
+                out.push(disco);
+            }
+        }
     } else {
         for n in &nomi {
             let u = processo::esegui(&[&smartctl, "--json=c", "-i", "-H", "-A", n], attesa)?;
@@ -414,6 +441,7 @@ fn unix(amministratore: bool) -> Esito<Vec<Disco>> {
             if ambiente::linux() {
                 dal_nucleo(std::path::Path::new("/sys/block"), n, &mut disco);
             }
+            disco.segnali = segnali.remove(&eventi::corto(n)).unwrap_or_default();
             out.push(disco);
         }
     }
@@ -492,6 +520,7 @@ fn analizza_smartctl(v: &Value) -> Option<Disco> {
             .or_else(|| if giri == Some(0) { usura_ata } else { None }),
         ore: v.pointer("/power_on_time/hours").and_then(Value::as_u64),
         errori: nvme.or_else(|| (!ata.is_empty()).then(|| ata.iter().sum())),
+        segnali: Vec::new(),
     })
 }
 
@@ -535,7 +564,7 @@ mod prove {
     #[test]
     fn legge_la_risposta_di_windows() {
         let uno = json!({"nome":"SSD A ","tipo":"SSD","byte":1_000_204_886_016u64,"stato":"Healthy","gradi":null,"usura":null,"ore":null,"errori":null});
-        let v = analizza_windows(&json!([uno, {"nome":"HDD B","tipo":"HDD","byte":1,"stato":"Warning","gradi":41,"usura":0,"ore":9000,"errori":7}, {"altro":1}]));
+        let v = analizza_windows(&json!([uno, {"nome":"HDD B","tipo":"HDD","byte":1,"stato":"Warning","gradi":41,"usura":0,"ore":9000,"errori":7}, {"altro":1}]), &Default::default());
         assert_eq!(v.len(), 2);
         assert_eq!((v[0].nome.as_str(), v[0].sano, v[0].gradi, v[0].errori), ("SSD A", Some(true), None, None));
         assert_eq!((v[1].sano, v[1].gradi, v[1].ore, v[1].errori), (Some(false), Some(41), Some(9000), Some(7)));
@@ -546,9 +575,9 @@ mod prove {
             {"nome":"C","tipo":"SSD","usura":0},
             {"nome":"D","tipo":"SSD","usura":51},
             {"nome":"E","tipo":"Unspecified","usura":12}
-        ]));
+        ]), &Default::default());
         assert_eq!(strani.iter().map(|d| d.usura).collect::<Vec<_>>(), [None, None, Some(0), Some(51), Some(12)]);
-        assert_eq!(analizza_windows(&uno).len(), 1); // un disco solo puo' non essere in una lista
+        assert_eq!(analizza_windows(&uno, &Default::default()).len(), 1); // un disco solo puo' non essere in una lista
         assert!(!COMANDO.to_lowercase().contains("serial"));
         assert_eq!(processo::base64_utf16("ab"), "YQBiAA==");
         assert_eq!(processo::base64_utf16("abc"), "YQBiAGMA");
@@ -565,7 +594,7 @@ mod prove {
         let comando = con_permesso("Open", COMANDO);
         let u = processo::esegui(&["powershell", "-NoProfile", "-NonInteractive", "-Command", &comando], Some(Duration::from_secs(60)));
         let letti: Value = serde_json::from_str(u.unwrap().out.trim()).unwrap();
-        assert_eq!(analizza_windows(&letti).len(), v.len());
+        assert_eq!(analizza_windows(&letti, &Default::default()).len(), v.len());
     }
 
     #[test]
@@ -578,7 +607,7 @@ mod prove {
             {"numero":7,"nome":"Mass Storage Device","tipo":"Unspecified","byte":125829120u64,"stato":"Unspecified","smartctl":null}
         ]);
         completa(&mut v);
-        let d = analizza_windows(&v);
+        let d = analizza_windows(&v, &Default::default());
         assert_eq!(d[0].nome, "ASMT 2235 · ST24000NM000C");
         assert_eq!((d[0].tipo.as_str(), d[0].gradi, d[0].ore, d[0].errori, d[0].sano), ("HDD", Some(38), Some(4000), Some(0), Some(true)));
         assert_eq!(d[0].byte, 24_000_000_000_000);
@@ -637,6 +666,7 @@ mod prove {
         p.sistema(Sistema::Linux);
         p.innesta::<processo::TrovaFinto>("processo.trova", Arc::new(|n: &str| Some(format!("/usr/sbin/{n}").into())));
         p.innesta("smart.del_sistema", "/usr/sbin/smartctl".to_string());
+        p.innesta("smart.nucleo", None::<String>);
         let visti: Arc<Mutex<Vec<Vec<String>>>> = Arc::default();
         let v2 = visti.clone();
         p.innesta::<processo::EseguiFinto>(

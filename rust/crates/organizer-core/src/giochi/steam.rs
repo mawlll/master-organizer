@@ -93,6 +93,18 @@ fn librerie(radice: &Path, non_letti: &mut Vec<PathBuf>) -> Vec<PathBuf> {
     out
 }
 
+/// Le cartelle di Steam e tutte le librerie, per chi cerca i file di un gioco solo.
+pub(super) fn cartelle(reg: &dyn Registro) -> (Vec<PathBuf>, Vec<PathBuf>) {
+    let radici = radici(reg);
+    let mut librerie_tutte: Vec<PathBuf> = Vec::new();
+    for l in radici.iter().flat_map(|r| librerie(r, &mut Vec::new())) {
+        if !librerie_tutte.contains(&l) {
+            librerie_tutte.push(l);
+        }
+    }
+    (radici, librerie_tutte)
+}
+
 /// (ultima volta, minuti) per gioco, da tutti gli account usati su questo computer.
 fn giocati(radice: &Path) -> Tempi {
     let mut out = Tempi::new();

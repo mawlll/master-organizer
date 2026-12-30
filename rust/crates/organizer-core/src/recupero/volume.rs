@@ -11,8 +11,10 @@ use std::fs::File;
 use std::io;
 use std::path::Path;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use super::ntfs::{Sorgente, Volume};
+use crate::smart::eventi;
 #[cfg(not(windows))]
 use crate::lingua::t;
 use crate::lingua::tf;
@@ -24,8 +26,41 @@ pub const ARGOMENTO: &str = "--apri-volume";
 /// I volumi si leggono solo a settori interi; 4096 va bene per tutti i dischi.
 const SETTORE: u64 = 4096;
 
-/// Un disco (o la sua immagine) letto a blocchi allineati.
-struct Grezzo(File);
+/// Un disco (o la sua immagine) letto a blocchi allineati. Se si dichiara non pronto non lo si
+/// interroga piu': insistere su un disco che cede lo finisce.
+struct Grezzo {
+    file: File,
+    /// il nome di adesso del disco, per la sezione Salute
+    dove: Option<String>,
+    perso: AtomicBool,
+}
+
+impl Grezzo {
+    fn nuovo(file: File, dove: Option<String>) -> Self {
+        Grezzo { file, dove, perso: AtomicBool::new(false) }
+    }
+
+    fn con_giudizio<T>(&self, leggi: impl FnOnce() -> io::Result<T>) -> io::Result<T> {
+        if self.perso.load(Ordering::Relaxed) {
+            return Err(io::ErrorKind::NotConnected.into());
+        }
+        let esito = leggi();
+        if let Err(e) = &esito
+            && let Some(genere) = eventi::classe(e)
+        {
+            // una volta sola per gli errori di lettura: un settore rovinato se ne porta dietro molti
+            let primo = if genere == eventi::Genere::NonPronto {
+                !self.perso.swap(true, Ordering::Relaxed)
+            } else {
+                true
+            };
+            if primo && let Some(dove) = &self.dove {
+                eventi::annota(dove, genere);
+            }
+        }
+        esito
+    }
+}
 
 impl Grezzo {
     /// Legge fin dove il disco arriva; dice quanti byte ha letto.
@@ -33,9 +68,9 @@ impl Grezzo {
         let mut fatti = 0;
         while let Some(resto) = buf.get_mut(fatti..).filter(|r| !r.is_empty()) {
             #[cfg(windows)]
-            let n = std::os::windows::fs::FileExt::seek_read(&self.0, resto, da)?;
+            let n = std::os::windows::fs::FileExt::seek_read(&self.file, resto, da)?;
             #[cfg(unix)]
-            let n = std::os::unix::fs::FileExt::read_at(&self.0, resto, da)?;
+            let n = std::os::unix::fs::FileExt::read_at(&self.file, resto, da)?;
             if n == 0 {
                 break;
             }
@@ -52,6 +87,16 @@ impl Grezzo {
 
 impl Sorgente for Grezzo {
     fn leggi(&self, da: u64, buf: &mut [u8]) -> io::Result<()> {
+        self.con_giudizio(|| self.a_settori(da, buf))
+    }
+
+    fn non_pronto(&self) -> bool {
+        self.perso.load(Ordering::Relaxed)
+    }
+}
+
+impl Grezzo {
+    fn a_settori(&self, da: u64, buf: &mut [u8]) -> io::Result<()> {
         if da.is_multiple_of(SETTORE) && (buf.len() as u64).is_multiple_of(SETTORE) {
             return self.esatto(da, buf);
         }
@@ -108,7 +153,7 @@ pub fn apri(lettera: char) -> Esito<Volume> {
             Err(e) if e.kind() == io::ErrorKind::PermissionDenied => sistema::con_permesso(lettera)?,
             altro => altro?,
         };
-        Volume::apri(Arc::new(Grezzo(f)))
+        Volume::apri(Arc::new(Grezzo::nuovo(f, eventi::bersaglio_di_lettera(lettera))))
     }
     #[cfg(not(windows))]
     {
@@ -119,7 +164,7 @@ pub fn apri(lettera: char) -> Esito<Volume> {
 /// Apre l'immagine di un volume NTFS, FAT32 o exFAT (o, su Linux, il suo dispositivo).
 pub fn apri_immagine(p: &Path) -> Esito<Volume> {
     let f = File::open(p).map_err(|e| crate::base::con_percorso(e, p))?;
-    Volume::apri(Arc::new(Grezzo(f)))
+    Volume::apri(Arc::new(Grezzo::nuovo(f, None)))
 }
 
 /// `C:` (o `C`) e' quel disco; tutto il resto e' il file con l'immagine di un disco.
@@ -331,5 +376,28 @@ mod sistema {
             )
         };
         (ok != 0 && scritti >= 9).then_some(risposta[8] == 0)
+    }
+}
+
+#[cfg(all(test, windows))]
+mod prove_non_pronto {
+    use super::*;
+    use crate::prova::Prova;
+
+    #[test]
+    fn dopo_non_pronto_il_disco_non_si_tocca_piu() {
+        let p = Prova::nuova();
+        p.file("immagine", "x");
+        let g = Grezzo::nuovo(File::open(p.d.join("immagine")).unwrap(), None);
+        // un settore rovinato non ferma niente
+        assert!(g.con_giudizio(|| Err::<(), _>(io::Error::from_raw_os_error(23))).is_err());
+        assert!(!g.non_pronto() && g.con_giudizio(|| Ok(1)).is_ok());
+        assert!(g.con_giudizio(|| Err::<(), _>(io::Error::from_raw_os_error(21))).is_err());
+        let mut chiesto = false;
+        let dopo = g.con_giudizio(|| {
+            chiesto = true;
+            Ok(())
+        });
+        assert!(g.non_pronto() && dopo.is_err() && !chiesto);
     }
 }

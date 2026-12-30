@@ -15,6 +15,8 @@ use crate::tabella::{Come, Tabella, Tag};
 
 pub struct Salute {
     pub tab: Tabella<()>,
+    /// gli errori del sistema qui non si leggono: il giudizio viene solo da SMART
+    pub senza_registro: bool,
     /// la pianificazione quotidiana con l'avviso, se attiva
     pub avviso: Option<String>,
 }
@@ -27,7 +29,7 @@ impl Default for Salute {
         );
         // i dischi si leggono e basta: spunte e conteggio non servono
         tab.senza_spunte = true;
-        Salute { avviso: None, tab }
+        Salute { avviso: None, tab, senza_registro: false }
     }
 }
 
@@ -38,6 +40,14 @@ pub fn giudizio(g: Giudizio) -> (String, Tag) {
         Giudizio::Attenzione => (t("da tenere d'occhio"), Tag::Nessuno),
         Giudizio::Pericolo => (t("IN PERICOLO"), Tag::Problema),
     }
+}
+
+/// L'avviso per i dischi che danno errori veri. Senza numeri di serie: finisce anche nelle notifiche.
+fn testo_in_errore(nomi: &[String]) -> String {
+    tf(
+        "Questi dischi sono in errore, anche se SMART o Windows li dicono sani. Non scriverci, niente chkdsk, copia subito quello che conta (sezione «Salva da un disco»). Se fanno rumori meccanici ripetitivi, spegnili.\n{0}",
+        &[&nomi.join("\n")],
+    )
 }
 
 /// La pianificazione che guarda i dischi ogni giorno, se c'e'.
@@ -94,17 +104,22 @@ impl Salute {
             f.avviso(&t("Salute dei dischi"), tf("Serve {0}: premi «Installa».", &[&SMARTMONTOOLS.nome]));
             return;
         }
-        f.in_fondo::<Salute, Vec<Disco>>(
+        f.in_fondo::<Salute, (Vec<Disco>, bool)>(
             &t("Salute dei dischi"),
             false,
-            move |_, _| smart::leggi(dettagli),
-            |s, dischi, f| {
+            move |_, _| Ok((smart::leggi(dettagli)?, smart::eventi::leggibile())),
+            |s, (dischi, registro), f| {
+                s.senza_registro = !registro;
                 s.tab.svuota(f, Vec::new());
                 let mut malati = Vec::new();
+                let mut in_errore = Vec::new();
                 for d in &dischi {
                     let (g, motivi) = d.giudizio();
-                    let (nome, tag) = giudizio(g);
-                    if g == Giudizio::Pericolo {
+                    let (mut nome, tag) = giudizio(g);
+                    if d.in_errore() {
+                        nome = t("IN ERRORE");
+                        in_errore.push(d.nome.clone());
+                    } else if g == Giudizio::Pericolo {
                         malati.push(d.nome.clone());
                     }
                     let numero = |n: Option<String>| n.unwrap_or_else(|| "-".into());
@@ -122,6 +137,9 @@ impl Salute {
                     s.tab.aggiungi((), valori, Come::default().bloccato(true).tag(tag));
                 }
                 f.stato(tf("{0} dischi controllati.", &[&dischi.len()]));
+                if !in_errore.is_empty() {
+                    f.attenzione(&t("Salute dei dischi"), testo_in_errore(&in_errore));
+                }
                 if !malati.is_empty() {
                     let testo = tf("Copia subito altrove i file importanti: questi dischi possono rompersi.\n{0}", &[&malati.join("\n")]);
                     f.attenzione(&t("Salute dei dischi"), testo);
@@ -180,6 +198,9 @@ impl Scheda for Salute {
         let voce = if self.avviso.is_some() { segna("Non avvisarmi più") } else { segna("Avvisami se un disco peggiora") };
         if Tabella::<()>::pulsanti(ui, p, &[voce], !f.occupato()) == Some(0) {
             if self.avviso.is_some() { self.togli_avviso(f) } else { self.attiva_avviso(f) }
+        }
+        if self.senza_registro {
+            ui.label(RichText::new(t("Gli errori registrati dal sistema qui non si possono controllare: il giudizio viene solo da SMART.")).color(p.muto));
         }
         self.tab.disegna(ui, p, f);
     }

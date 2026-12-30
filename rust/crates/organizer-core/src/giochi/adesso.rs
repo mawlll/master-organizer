@@ -4,7 +4,9 @@
 //!
 //! Il conteggio delle ore ([`super::tempo`]) guarda una volta al minuto e solo i giochi di cui il negozio non le dice;
 //! qui contano tutti. Si guarda solo mentre qualcuno lo chiede: niente fili che girano per conto loro. Come la', si
-//! legge solo il percorso dei programmi aperti: il gioco non si tocca.
+//! legge solo il percorso dei programmi aperti: il gioco non si tocca. Un'eccezione: i giochi di Riot protetti da
+//! Vanguard, di cui senza essere amministratore il percorso non si legge; di quelli vale il nome esatto del programma,
+//! e solo se il gioco e' fra gli installati.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::PathBuf;
@@ -13,7 +15,7 @@ use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant, SystemTime};
 
 use super::tempo::{Cercato, SOTTOFONDO, cercati, di, di_chi, percorsi_aperti};
-use super::{Gioco, Negozio, chiave};
+use super::{Gioco, Negozio, Stato, chiave};
 use crate::processo;
 
 /// Ogni quanto si guardano i programmi aperti.
@@ -26,6 +28,31 @@ const RILEGGI: Duration = Duration::from_secs(600);
 const PAUSA: Duration = Duration::from_secs(60);
 /// Due inizi piu' lontani di cosi' sono due partenze: il sistema conta i secondi interi.
 const STESSO: Duration = Duration::from_secs(5);
+
+/// Il prodotto di Riot (la sua cartella in `Metadata`, ramo «live») e il programma del gioco vero.
+const DI_RIOT: [(&str, &str); 4] = [
+    ("league_of_legends.live", "League of Legends.exe"),
+    ("valorant.live", "VALORANT-Win64-Shipping.exe"),
+    ("bacon.live", "LoR.exe"),
+    ("lion.live", "Lion-Win64-Shipping.exe"),
+];
+
+/// Il client di League, che resta aperto anche fuori dalle partite.
+const CLIENT_DI_LEAGUE: [&str; 2] = ["LeagueClient.exe", "LeagueClientUx.exe"];
+
+/// I programmi aperti per nome (finti nei collaudi): nome, e se il percorso si legge.
+pub type NomiFinti = std::sync::Arc<dyn Fn() -> Vec<(String, bool)> + Send + Sync>;
+
+fn per_nome(nomi: &[&str]) -> Vec<(String, bool)> {
+    let suoi = |n: &(String, bool)| nomi.iter().any(|x| x.eq_ignore_ascii_case(&n.0));
+    crate::innesto!("giochi.nomi", NomiFinti).map_or_else(|| processo::per_nome(nomi), |f| f().into_iter().filter(suoi).collect())
+}
+
+/// League of Legends e' installato e il suo client e' aperto: campioni e build si guardano anche prima di giocare.
+pub fn client_di_league() -> bool {
+    let installato = GUARDIA.lock().unwrap_or_else(PoisonError::into_inner).as_ref().is_some_and(|g| g.riot(DI_RIOT[0].0).is_some());
+    installato && !per_nome(&CLIENT_DI_LEAGUE).is_empty()
+}
 
 /// Il gioco aperto; con piu' di uno, l'ultimo partito.
 #[derive(Debug, Clone)]
@@ -138,6 +165,17 @@ impl Guardia {
                 visti.entry(c.di.clone()).or_default().push(p);
             }
         }
+        // i giochi di Riot di cui il percorso non si legge: nome esatto, e il gioco fra gli installati
+        let riot: Vec<(&str, String)> = DI_RIOT.iter().filter_map(|(id, exe)| Some((*exe, di(self.riot(id)?)))).collect();
+        if !riot.is_empty() {
+            let nomi: Vec<&str> = riot.iter().map(|x| x.0).collect();
+            for (nome, leggibile) in per_nome(&nomi) {
+                // col percorso leggibile ha gia' deciso il percorso
+                if let Some((_, gioco)) = riot.iter().find(|x| !leggibile && x.0.eq_ignore_ascii_case(&nome)) {
+                    visti.entry(gioco.clone()).or_default();
+                }
+            }
+        }
         if dopo_una_pausa {
             for (k, programmi) in &visti {
                 let Some(inizio) = self.aperti.get_mut(k) else { continue };
@@ -166,6 +204,10 @@ impl Guardia {
         if self.ultimo() != prima.as_ref() {
             self.volta += 1;
         }
+    }
+
+    fn riot(&self, id: &str) -> Option<&Gioco> {
+        self.letti.0.iter().find(|g| g.negozio == Negozio::Riot && g.id == id && !matches!(g.stato, Stato::Manca))
     }
 
     fn ultimo(&self) -> Option<&String> {
@@ -280,6 +322,41 @@ mod prove {
         std::thread::sleep(Duration::from_millis(1100));
         let (uguale, g) = guarda();
         assert!(uguale == nuovo && g.unwrap().da.as_secs() >= 1);
+        azzera();
+    }
+
+    /// Vanguard: senza essere amministratore il percorso del gioco non si legge.
+    #[test]
+    fn un_gioco_di_riot_senza_percorso_si_riconosce_dal_nome_esatto_e_solo_se_c_e() {
+        let p = Prova::nuova();
+        azzera();
+        p.casa(&p.d.join("casa"));
+        p.innesta("giochi.adesso", Duration::ZERO);
+        p.innesta("giochi.aperti", Arc::new(Vec::new) as ApertiFinti);
+        let nomi: Arc<Mutex<Vec<(String, bool)>>> = Arc::default();
+        let n = nomi.clone();
+        p.innesta("giochi.nomi", Arc::new(move || n.lock().unwrap().clone()) as NomiFinti);
+        let lol = Gioco { nome: "League of Legends".into(), negozio: Negozio::Riot, id: "league_of_legends.live".into(), stato: Stato::NonSiSa, ..Gioco::default() };
+        // l'elenco gia' letto: i negozi veri del computer qui non c'entrano
+        let mut g = Guardia::nuova();
+        g.letti = (vec![lol], Vec::new());
+        let mut con = |quali: &[(&str, bool)]| {
+            *nomi.lock().unwrap() = quali.iter().map(|x| (x.0.to_string(), x.1)).collect();
+            g.giro(false);
+            g.giro(false);
+            g.adesso().map(|x| x.gioco.nome)
+        };
+        assert_eq!(con(&[("league of legends.exe", false)]).as_deref(), Some("League of Legends"));
+        // col percorso leggibile decide il percorso; il client, un nome simile e un gioco non installato non bastano
+        for quali in [("League of Legends.exe", true), ("LeagueClient.exe", false), ("League of Legends2.exe", false), ("VALORANT-Win64-Shipping.exe", false)] {
+            assert_eq!(con(&[quali]), None, "{quali:?}");
+        }
+        *GUARDIA.lock().unwrap() = Some(g);
+        assert!(!client_di_league());
+        *nomi.lock().unwrap() = vec![("LeagueClientUx.exe".into(), false)];
+        assert!(client_di_league());
+        GUARDIA.lock().unwrap().as_mut().unwrap().letti.0.clear();
+        assert!(!client_di_league(), "senza il gioco installato il nome non conta");
         azzera();
     }
 

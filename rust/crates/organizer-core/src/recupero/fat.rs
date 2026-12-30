@@ -47,6 +47,10 @@ impl Sorgente for Spostata {
     fn leggi(&self, da: u64, buf: &mut [u8]) -> io::Result<()> {
         self.dentro.leggi(da.checked_add(self.base).ok_or(io::ErrorKind::UnexpectedEof)?, buf)
     }
+
+    fn non_pronto(&self) -> bool {
+        self.dentro.non_pronto()
+    }
 }
 
 /// Piu' di cosi' per cluster non ne usiamo (come NTFS).

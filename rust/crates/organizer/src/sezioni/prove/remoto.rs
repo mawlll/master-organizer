@@ -227,3 +227,43 @@ fn avvisare_i_telefoni_lo_tiene_acceso_finche_non_si_spegne() {
     h.run_ok();
     assert!(!banco::sezione::<Remoto>(&mut h).acceso(), "chi lo spegne lo vuole spento");
 }
+
+#[test]
+fn le_schermate_di_gioco_si_scelgono_e_si_vedono_in_anteprima() {
+    use organizer_core::giochi::schermate as scelte;
+    let _p = Prova::nuova();
+    let mut h = banco::apri("Remoto");
+    premi_voce(&mut h, &t("Schermate di gioco sul telefono"));
+    let v = &banco::sezione::<Remoto>(&mut h).schermate;
+    assert_eq!(v.scelta, scelte::predefinita("dota2"));
+    assert!(v.disegnati.contains(&"soldi") && v.disegnati.contains(&"computer"), "{:?}", v.disegnati);
+    // un blocco spento sparisce dall'anteprima e resta scritto
+    premi_voce(&mut h, &t("Oro"));
+    assert!(!banco::sezione::<Remoto>(&mut h).schermate.disegnati.contains(&"soldi"));
+    assert_eq!(scelte::di("dota2").nascosti, ["soldi"]);
+    // il negozio prima della build: la prima freccia «a sinistra» accesa dopo quella della build
+    h.get_all_by_label(&t("Più a sinistra")).last().unwrap().scroll_to_me();
+    h.run_ok();
+    h.get_all_by_label(&t("Più a sinistra")).last().unwrap().click();
+    h.run_ok();
+    assert_eq!(scelte::di("dota2").pagine, ["pannello", "negozio", "build"]);
+    // l'anteprima di un'altra pagina
+    banco::sezione::<Remoto>(&mut h).schermate.pagina = "build".into();
+    h.run_ok();
+    assert_eq!(banco::sezione::<Remoto>(&mut h).schermate.disegnati, ["build"]);
+    // ogni gioco ha le sue
+    premi_voce(&mut h, "Counter-Strike 2");
+    assert_eq!(banco::sezione::<Remoto>(&mut h).schermate.scelta, scelte::predefinita("cs2"));
+    premi_voce(&mut h, "Dota 2");
+    assert_eq!(banco::sezione::<Remoto>(&mut h).schermate.scelta.nascosti, ["soldi"]);
+    premi(&mut h, &t("Torna com’era"));
+    assert_eq!(scelte::di("dota2"), scelte::predefinita("dota2"));
+}
+
+/// Una spunta, una voce a scelta o un titolo: porta in vista e preme.
+fn premi_voce(h: &mut banco::Finestra, testo: &str) {
+    h.get_by_label(testo).scroll_to_me();
+    h.run_ok();
+    h.get_by_label(testo).click();
+    h.run_ok();
+}

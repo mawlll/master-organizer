@@ -64,6 +64,7 @@ pub const GRUPPI_MENU: &[(&str, &[(&str, &str)])] = &[
             ("Monitor hardware", "qua"),
             ("Widget", "wdg"),
             ("Salute dei dischi", "hrt"),
+            ("Salva da un disco", "sal"),
             ("Driver e controller", "chp"),
             ("Recupera file", "rec"),
             ("Temporanei e cache", "brm"),
@@ -177,6 +178,10 @@ pub struct App {
     versione_al_via: bool,
     /// Versione nuova trovata all'avvio: la domanda si fa appena la finestra e' in vista e libera.
     da_chiedere: bool,
+    /// L'ultimo controllo fatto da solo; `None` = non ancora (nei collaudi mai).
+    ultimo_controllo: Option<std::time::SystemTime>,
+    /// La versione per cui si e' gia' chiesto: il ricontrollo non ripete la domanda.
+    gia_chiesta: Option<String>,
     /// Le preimpostazioni della sezione mostrata e quella scelta.
     pub pre_voci: Vec<String>,
     pub pre_nome: String,
@@ -259,6 +264,14 @@ fn in_lista(m: Map<String, Value>) -> Vec<(String, impostazioni::Valori)> {
         .collect()
 }
 
+/// Ogni quanto si ricontrolla la versione a programma aperto (owner 27/12/2026).
+const RICONTROLLO: std::time::Duration = std::time::Duration::from_secs(6 * 3600);
+
+/// Si guarda l'orologio del sistema: `Instant` non avanza mentre il computer dorme.
+pub fn da_ricontrollare(ultimo: std::time::SystemTime, ora: std::time::SystemTime) -> bool {
+    ora.duration_since(ultimo).map_or(true, |passato| passato >= RICONTROLLO)
+}
+
 /// I collaudi senza cartella dati di prova non leggono ne' scrivono le impostazioni vere.
 /// Le prime novita' della versione nuova per l'avviso (owner 19/12/2026); se sono di piu',
 /// il link alla pagina della versione su GitHub. Vuoto se il sito non le manda.
@@ -314,6 +327,8 @@ impl App {
             occupata: std::sync::Arc::default(),
             versione_al_via: cfg!(test), // nei collaudi mai il sito vero
             da_chiedere: false,
+            ultimo_controllo: None,
+            gia_chiesta: None,
             pre_voci: Vec::new(),
             pre_nome: String::new(),
             ricerca: None,
@@ -1043,9 +1058,19 @@ impl App {
             self.versione_al_via = true;
             // avanzi di un aggiornamento passato (l'exe «.old» di Windows, i file scaricati)
             let _ = std::thread::Builder::new().name("organizer: pulizia aggiornamento".into()).spawn(aggiorna::pulisci);
+            self.ultimo_controllo = Some(std::time::SystemTime::now());
             self.controlla_versione(false);
         } else if !self.versione_al_via {
             ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        }
+        // chi resta aperto (o nell'area di notifica) non deve aspettare il prossimo avvio
+        if let Some(ultimo) = self.ultimo_controllo {
+            let ora = std::time::SystemTime::now();
+            if da_ricontrollare(ultimo, ora) {
+                self.ultimo_controllo = Some(ora);
+                self.controlla_versione(false);
+            }
+            ctx.request_repaint_after(RICONTROLLO);
         }
         if self.da_chiedere && self.aggiorna_arriva.is_none() && !self.nascosta && !self.finestra.occupato() && self.finestra.dialogo().is_none() {
             self.da_chiedere = false;
@@ -1083,8 +1108,9 @@ impl App {
                     self.da_chiedere = false;
                     self.mostra_versione();
                 } else {
-                    // trovata da solo all'avvio: si chiede una volta, il pulsante in basso resta
-                    self.da_chiedere = true;
+                    // trovata da solo: si chiede una volta per versione, il pulsante in basso resta
+                    let versione = self.nuova.as_ref().map(|r| r.versione.clone());
+                    self.da_chiedere = self.gia_chiesta != versione;
                     self.finestra.ctx().request_repaint();
                 }
             }
@@ -1095,6 +1121,7 @@ impl App {
     pub fn mostra_versione(&mut self) {
         self.da_chiedere = false; // chiesta adesso (anche dal pulsante): mai una seconda volta
         let Some(r) = &self.nuova else { return };
+        self.gia_chiesta = Some(r.versione.clone());
         let mut testo = tf("È uscita la versione {0} (hai la {1}).\n\n", &[&r.versione, &VERSIONE]);
         testo.push_str(&testo_novita(r));
         if let Some(tipo) = aggiorna::previsto(r) {

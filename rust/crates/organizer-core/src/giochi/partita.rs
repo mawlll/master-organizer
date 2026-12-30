@@ -22,9 +22,9 @@ use std::{fs, io, thread};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use super::{Gioco, Negozio, Stato};
+use super::{Gioco, Negozio, Stato, guida};
 use crate::base::{Errore, Esito, Ferma};
-use crate::remoto::protocollo::{Partita, Ricarica, VocePartita};
+use crate::remoto::protocollo::{AbilitaLol, OggettoLol, Partita, Ricarica, SchedaLol, VocePartita};
 use crate::{ambiente, condiviso};
 
 /// Sta scritta nel file del gioco: cambiarla vuol dire riscriverlo.
@@ -52,6 +52,11 @@ struct Titolo {
     leggi: fn(&Value) -> Partita,
 }
 
+#[path = "partita_lol.rs"]
+mod lol;
+#[path = "partita_altri.rs"]
+mod altri;
+
 const TITOLI: [Titolo; 2] = [
     Titolo {
         id: "570",
@@ -78,6 +83,8 @@ struct Scelta {
 }
 
 static ULTIMA: Mutex<Option<(Instant, Partita)>> = Mutex::new(None);
+/// Il filo che cura i file e la finestra che accende e spegne non scrivono insieme. Mai preso mentre si cercano i giochi.
+static SCRITTURA: Mutex<()> = Mutex::new(());
 static OCCUPATA: AtomicBool = AtomicBool::new(false);
 /// Cambia a ogni accensione e spegnimento: chi riceve rilegge la scelta.
 static VOLTA: AtomicU64 = AtomicU64::new(0);
@@ -114,7 +121,75 @@ fn titolo_di(g: &Gioco) -> Option<&'static Titolo> {
 
 /// Questo gioco sa mandare i suoi dati?
 pub fn prevista(g: &Gioco) -> bool {
-    titolo_di(g).is_some()
+    titolo_di(g).is_some() || chiesto(g).is_some()
+}
+
+/// League of Legends: non ha file da scrivere, i dati si chiedono ([`lol`]).
+fn di_riot(g: &Gioco) -> bool {
+    g.negozio == Negozio::Riot && g.id.starts_with("league_of_legends")
+}
+
+fn di_rocket(g: &Gioco) -> bool {
+    matches!((g.negozio, g.id.as_str()), (Negozio::Steam, "252950") | (Negozio::Epic, "Sugar"))
+}
+
+/// I giochi a cui i dati si chiedono, invece di aspettare che li mandino.
+fn chiesto(g: &Gioco) -> Option<fn() -> Option<Partita>> {
+    if di_riot(g) {
+        Some(lol::adesso)
+    } else if di_rocket(g) {
+        Some(altri::rocket)
+    } else if g.negozio == Negozio::Battlenet && g.id.eq_ignore_ascii_case("s2") {
+        Some(altri::starcraft)
+    } else if g.negozio == Negozio::Steam && g.id == "1551360" {
+        Some(guida::forza)
+    } else if g.negozio == Negozio::Steam && g.id == "244210" {
+        Some(guida::assetto)
+    } else {
+        None
+    }
+}
+
+/// Il nome del gioco nelle [`super::schermate`]: quello di [`Partita::gioco`], o «altri».
+pub fn chiave_di(g: &Gioco) -> &'static str {
+    match titolo_di(g).map(|t| t.id) {
+        Some("570") => "dota2",
+        Some("730") => "cs2",
+        _ if di_riot(g) => "lol",
+        _ if di_rocket(g) => "rocketleague",
+        _ if g.negozio == Negozio::Steam && g.id == "1551360" => "forza",
+        _ if g.negozio == Negozio::Steam && g.id == "244210" => "assetto",
+        _ if chiesto(g).is_some() => "sc2",
+        _ => "altri",
+    }
+}
+
+/// La partita di League letta adesso (per il filo del riepilogo).
+pub(super) fn di_league() -> Option<Partita> {
+    lol::adesso()
+}
+
+/// L'ultima di Dota arrivata dal gioco, se fresca (per il filo del riepilogo).
+pub(super) fn ultima_dota() -> Option<Partita> {
+    let u = ULTIMA.lock().unwrap_or_else(PoisonError::into_inner);
+    u.as_ref().filter(|(quando, p)| p.gioco == "dota2" && quando.elapsed() < std::time::Duration::from_secs(15)).map(|(_, p)| p.clone())
+}
+
+pub(super) fn chiedi_al_client(indirizzo: &str, chi: Option<&str>) -> Option<Vec<u8>> {
+    lol::chiedi(indirizzo, chi)
+}
+
+/// La partita del gioco aperto, da chi la racconta.
+pub fn di(g: &Gioco) -> Option<Partita> {
+    chiesto(g).map_or_else(adesso, |f| f())
+}
+
+/// La porta occupata riguarda solo i giochi che mandano loro.
+pub fn occupata_per(g: &Gioco) -> bool {
+    if chiave_di(g) == "forza" {
+        return guida::porta_occupata();
+    }
+    chiesto(g).is_none() && porta_occupata()
 }
 
 fn cartella_di(t: &Titolo, gioco: &Path) -> PathBuf {
@@ -160,10 +235,23 @@ pub fn prepara() -> Esito<Vec<String>> {
     let mut guasto = None;
     for (g, t) in installati().filter(|(g, _)| matches!(g.stato, Stato::Pronto | Stato::DaAggiornare)) {
         // la ricerca puo' durare (un disco di rete): intanto uno puo' avere spento
+        let _solo = SCRITTURA.lock().unwrap_or_else(PoisonError::into_inner);
         if scelta() != s {
             break;
         }
         match metti(&cartella_di(t, &g.cartella), t, &s.chiave) {
+            Ok(true) => pronti.push(g.nome),
+            Ok(false) => {}
+            Err(e) => _ = guasto.get_or_insert(e),
+        }
+    }
+    // quelli a cui si chiede: Rocket League va acceso nel suo file, gli altri non vogliono niente
+    for g in super::trova().giochi.into_iter().filter(|g| chiesto(g).is_some()) {
+        let _solo = SCRITTURA.lock().unwrap_or_else(PoisonError::into_inner);
+        if scelta() != s {
+            break;
+        }
+        match if di_rocket(&g) { altri::accendi_rocket(&g.cartella) } else { Ok(true) } {
             Ok(true) => pronti.push(g.nome),
             Ok(false) => {}
             Err(e) => _ = guasto.get_or_insert(e),
@@ -195,7 +283,12 @@ pub fn spegni() -> Esito<()> {
     s.acceso = false;
     salva(&s)?;
     VOLTA.fetch_add(1, Ordering::SeqCst);
-    togli(&s.chiave)
+    let rocket = {
+        let _solo = SCRITTURA.lock().unwrap_or_else(PoisonError::into_inner);
+        altri::spegni_rocket()
+    };
+    togli(&s.chiave)?;
+    Ok(rocket?)
 }
 
 /// Toglie i nostri file da tutti i giochi; il primo guasto si dice alla fine. Solo quelli con la nostra chiave: un altro
@@ -224,6 +317,10 @@ fn cura(ferma: &Ferma) {
     let s = scelta();
     if !s.acceso && !s.chiave.is_empty() {
         let _ = togli(&s.chiave); // si riprova al prossimo avvio
+        let _solo = SCRITTURA.lock().unwrap_or_else(PoisonError::into_inner);
+        if !scelta().acceso {
+            let _ = altri::spegni_rocket();
+        }
     }
     while !ferma.richiesto() {
         let _ = prepara();
@@ -471,13 +568,25 @@ fn dota2(v: &Value) -> Partita {
         let nome = if nome == "item_tpscroll" { "TP".into() } else { leggibile(nome.trim_start_matches("item_")) };
         ricariche.push(ricarica(v, &dove, nome, true));
     }
+    // a partita finita la mappa dice chi ha vinto
+    let esito = match (fase, testo(v, "/map/win_team"), testo(v, "/player/team_name")) {
+        ("finita", vince @ ("radiant" | "dire"), mia @ ("radiant" | "dire")) => {
+            if vince == mia { "vinta" } else { "persa" }
+        }
+        _ => "",
+    };
     Partita {
+        id_partita: Some(testo(v, "/map/matchid")).filter(|x| *x != "0" && (1..=20).contains(&x.len()) && x.bytes().all(|b| b.is_ascii_digit())).map(str::to_string),
+        esito: esito.into(),
         gioco: "dota2".into(),
         fase: fase.into(),
         orologio: num(v, "/map/clock_time"),
         punti,
         personaggio: Some(eroe).filter(|x| !x.is_empty()),
+        eroe: Some(interno).filter(|x| super::negozio::nome_interno(x)).map(str::to_string),
         livello: num(v, "/hero/level"),
+        negozio: true,
+        posseduti: posseduti(v),
         vita: coppia(v, "/hero/health", "/hero/max_health"),
         mana: coppia(v, "/hero/mana", "/hero/max_mana"),
         ritorno: num(v, "/hero/respawn_seconds").filter(|x| *x > 0),
@@ -487,6 +596,17 @@ fn dota2(v: &Value) -> Partita {
         ricariche,
         ..Partita::default()
     }
+}
+
+/// Gli oggetti che si hanno: tutte le caselle, anche quelli passivi.
+fn posseduti(v: &Value) -> Vec<String> {
+    let caselle = (0..9).map(|i| format!("slot{i}")).chain((0..6).map(|i| format!("stash{i}"))).chain(["teleport0".to_string(), "neutral0".to_string()]);
+    caselle
+        .filter_map(|c| {
+            let nome = testo(v, &format!("/items/{c}/name"));
+            (nome.starts_with("item_") && super::negozio::nome_interno(nome)).then(|| nome.to_string())
+        })
+        .collect()
 }
 
 fn kda(v: &Value, dove: &str) -> Option<[i64; 3]> {

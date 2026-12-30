@@ -271,6 +271,8 @@ pub const ICONE: &[(&str, &[Forma])] = &[
     ),
     // la linea dei fotogrammi che salta, e un punto esclamativo
     ("sct", &[L(&[(3., 12.), (7., 12.), (9., 6.), (12., 18.), (14., 12.), (16., 12.)]), L(&[(19., 5.), (19., 13.)]), C(19., 17., 0.8)]),
+    // un disco con la freccia che ne esce verso l'alto
+    ("sal", &[R(3., 13., 21., 20., 2.), C(17., 16.5, 0.8), L(&[(12., 10.), (12., 3.)]), L(&[(8.5, 6.5), (12., 3.), (15.5, 6.5)])]),
 ];
 
 /// Le forme di un'icona; vuoto se il nome non c'e' (come `ICONE.get(nome, [])`).

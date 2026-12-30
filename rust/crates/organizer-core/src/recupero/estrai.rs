@@ -105,6 +105,10 @@ fn file_nuovo(p: &Path) -> io::Result<(PathBuf, File)> {
     Err(io::ErrorKind::AlreadyExists.into())
 }
 
+pub(super) fn non_pronto() -> Errore {
+    Errore::esecuzione(t("Il disco di origine non è pronto o si è guastato: non insisto. Non scriverci, niente chkdsk. Se fa rumori meccanici ripetitivi spegnilo."))
+}
+
 /// Salva un file ritrovato.
 pub fn salva(vol: &Volume, c: &Cancellato, dest: &Path, con_cartelle: bool, ferma: Option<&Ferma>) -> Esito<Salvato> {
     if let Dati::Fuori(f) = &c.dati {
@@ -125,6 +129,8 @@ pub fn salva(vol: &Volume, c: &Cancellato, dest: &Path, con_cartelle: bool, ferm
     }
     let (dove, mut file) = file_nuovo(&p)?;
     let scritto = scrivi(vol, &c.dati, &mut file, ferma);
+    // disco non piu' pronto: un file di soli zeri non va scambiato per recuperato
+    let scritto = scritto.and_then(|x| if vol.sorgente.non_pronto() { Err(non_pronto()) } else { Ok(x) });
     let (illeggibili, inizio, solo_zeri) = match scritto {
         Ok(x) => x,
         Err(e) => {
@@ -189,6 +195,10 @@ pub fn salva_tutti(
     let mut fatti = Vec::new();
     for (i, c) in ordine.iter().enumerate() {
         if ferma.is_some_and(Ferma::richiesto) {
+            break;
+        }
+        if vol.sorgente.non_pronto() {
+            errori.push(non_pronto().to_string());
             break;
         }
         match salva(vol, c, dest, con_cartelle, ferma) {

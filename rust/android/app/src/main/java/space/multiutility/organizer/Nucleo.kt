@@ -85,7 +85,11 @@ data class SuPc(val id: String, override val titolo: String) : Dove {
     fun pannello(nome: String, vararg campi: Pair<String, Any?>): JSONObject =
         controlla(Nucleo.op("pannello", "pc" to id, "richiesta" to richiesta(nome, campi)).getJSONObject("risposta"))
 
-    /** Uscendo da una pagina che usa [pannello]; fuori dal filo dello schermo. */
+    /** Negozio e build della pagina del gioco: un canale a parte, che non fa aspettare [pannello]. */
+    fun negozio(nome: String, vararg campi: Pair<String, Any?>): JSONObject =
+        controlla(Nucleo.op("negozio", "pc" to id, "richiesta" to richiesta(nome, campi)).getJSONObject("risposta"))
+
+    /** Uscendo da una pagina che usa [pannello] o [negozio]; fuori dal filo dello schermo. */
     fun chiudiPannello() {
         thread { runCatching { Nucleo.op("chiudi_pannello", "pc" to id) } }
     }

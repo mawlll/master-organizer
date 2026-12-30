@@ -14,6 +14,11 @@ use crate::{Errore, Esito};
 pub trait Sorgente: Send + Sync {
     /// Riempie tutto `buf` partendo dal byte `da`.
     fn leggi(&self, da: u64, buf: &mut [u8]) -> io::Result<()>;
+
+    /// Il disco si e' dichiarato non pronto o guasto: non va piu' interrogato.
+    fn non_pronto(&self) -> bool {
+        false
+    }
 }
 
 impl Sorgente for Vec<u8> {

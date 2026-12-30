@@ -14,13 +14,13 @@ use sha2::{Digest, Sha256};
 use super::canale::Flusso;
 use super::comandi::rispondi;
 use super::lavori::{self, Extra, Genere, Risultato};
-use super::protocollo::{GiocoAperto, GiocoInCorso, Risposta, VoceGioco};
+use super::protocollo::{GiocoAperto, GiocoInCorso, Risposta, Stile, VoceGioco};
 use super::server::Contesto;
 use crate::ambiente;
 use crate::base::{Errore, Esito, Ferma};
 use crate::giochi::analizzati::{self, Guardato};
 use crate::giochi::comprimi::{self as compressione, Analisi, Fatto};
-use crate::giochi::{self, Gioco, Stato, adesso, compressi, partita};
+use crate::giochi::{self, Gioco, Stato, adesso, compressi, partita, riepilogo, temi};
 use crate::lingua::{t, tf};
 
 /// Un gioco dell'elenco.
@@ -75,18 +75,62 @@ pub fn aperto(f: &mut dyn Flusso, c: &Contesto, noto: &str, attendi: u32) -> io:
 
 /// La partita del gioco aperto, se e' uno di quelli che la raccontano.
 pub fn partita(f: &mut dyn Flusso) -> io::Result<()> {
-    let previsto = adesso::guarda().1.is_some_and(|x| partita::prevista(&x.gioco));
+    let (aperto, aperto_da) = adesso::guarda().1.map_or((None, None), |x| (Some(x.gioco), Some(x.da)));
+    // riletta ogni volta: cambiandola nella finestra il telefono la vede subito
+    let schermata = aperto.as_ref().map(|g| crate::giochi::schermate::di(partita::chiave_di(g)));
+    let obiettivi = aperto.as_ref().is_some_and(crate::giochi::obiettivi::ha);
+    let (tema, arte) = temi::di(aperto.as_ref(), obiettivi, aperto.is_none() && adesso::client_di_league());
+    let gioco = aperto.filter(partita::prevista);
+    let previsto = gioco.is_some();
     // la scelta si rilegge: puo' averla cambiata la finestra, mentre qui risponde la riga di comando
     let accesa = previsto && partita::accesa();
-    let dati = partita::adesso().filter(|_| accesa);
+    let dati = gioco.as_ref().filter(|_| accesa).and_then(partita::di);
     let stato = match (&dati, previsto) {
         (_, false) => "nessuno",
         _ if !accesa => "spento",
         (Some(_), _) => "dati",
-        _ if partita::porta_occupata() => "occupata",
+        _ if gioco.as_ref().is_some_and(partita::occupata_per) => "occupata",
         _ => "attesa",
     };
-    rispondi(f, &Risposta::Partita { stato: stato.into(), partita: dati.map(Box::new) })
+    // fra una partita e l'altra League non e' «aperto», ma il campione si sceglie li'
+    let chiave = gioco.as_ref().map(|g| partita::chiave_di(g).to_string()).unwrap_or_else(|| if adesso::client_di_league() { "lol".into() } else { String::new() });
+    // lettura spenta sul PC: del riepilogo non resta niente
+    if previsto && !accesa {
+        riepilogo::dimentica();
+    }
+    let aperto_chiave = if gioco.is_some() { chiave.as_str() } else { "" };
+    let fine = riepilogo::guarda(&riepilogo::Adesso { chiave: aperto_chiave, aperto_da, letta: dati.as_ref(), quando: Instant::now() });
+    rispondi(f, &Risposta::Partita { stato: stato.into(), partita: dati.map(Box::new), schermata, obiettivi, chiave, riepilogo: fine.map(Box::new), stile: (!tema.is_empty() || !arte.is_empty()).then(|| Box::new(Stile { tema, arte })) })
+}
+
+/// Gli obiettivi di Steam del gioco aperto, sola vista.
+pub fn obiettivi(f: &mut dyn Flusso, lingua: &str, noto: &str, da: u32) -> io::Result<()> {
+    let aperto = adesso::guarda().1.map(|x| x.gioco);
+    rispondi(f, &Risposta::Obiettivi(Box::new(crate::giochi::obiettivi::pagina(aperto.as_ref(), lingua, noto, da))))
+}
+
+/// Il negozio del gioco, sola vista.
+pub fn negozio(f: &mut dyn Flusso, gioco: &str, lingua: &str, da: u32) -> io::Result<()> {
+    rispondi(f, &Risposta::Negozio(Box::new(crate::giochi::negozio::catalogo(gioco, lingua, da))))
+}
+
+pub fn negozio_icone(f: &mut dyn Flusso, gioco: &str, ids: &[String]) -> io::Result<()> {
+    rispondi(f, &Risposta::NegozioIcone { icone: crate::giochi::negozio::icone(gioco, ids) })
+}
+
+pub fn storico(f: &mut dyn Flusso, id: &str) -> io::Result<()> {
+    use crate::giochi::storico;
+    let uno = storico::leggi(id).map(Box::new);
+    let voci = if id.is_empty() { storico::elenco() } else { Vec::new() };
+    rispondi(f, &Risposta::Storico { voci, uno })
+}
+
+pub fn build_campione(f: &mut dyn Flusso, campione: &str, lingua: &str) -> io::Result<()> {
+    rispondi(f, &Risposta::BuildCampione(Box::new(crate::giochi::negozio::build_campione(campione, lingua))))
+}
+
+pub fn build(f: &mut dyn Flusso, eroe: &str, lingua: &str) -> io::Result<()> {
+    rispondi(f, &Risposta::Build(Box::new(crate::giochi::negozio::build(eroe, lingua))))
 }
 
 fn misura(byte: u64) -> String {

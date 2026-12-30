@@ -13,18 +13,29 @@ pub mod anticheat;
 mod battlenet;
 mod client;
 pub mod compressi;
+pub mod finale;
 pub mod comprimi;
 pub mod gratis;
+#[cfg(feature = "remoto")]
+pub mod guida;
 mod negozi;
+pub mod negozio;
+pub mod obiettivi;
 pub mod online;
 #[cfg(feature = "remoto")]
 pub mod partita;
 pub mod prestazioni;
 pub mod registro;
+pub mod riepilogo;
 pub mod riscatto;
 pub mod schermi;
+#[cfg(feature = "remoto")]
+pub mod schermate;
+pub mod scskiller;
 pub mod stato_pc;
+pub mod storico;
 mod steam;
+pub mod temi;
 pub mod tempo;
 pub mod upscaler;
 mod vdf;

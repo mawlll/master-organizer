@@ -256,7 +256,7 @@ mod giochi {
         use std::io::{Read, Write};
         fn chiedila(c: &mut Canale<TcpStream>) -> (String, Option<Partita>) {
             match chiedi(c, &Richiesta::Partita) {
-                Risposta::Partita { stato, partita } => (stato, partita.map(|p| *p)),
+                Risposta::Partita { stato, partita, .. } => (stato, partita.map(|p| *p)),
                 altro => panic!("{altro:?}"),
             }
         }
@@ -297,6 +297,15 @@ mod giochi {
         finche("i dati", || chiedila(&mut c).0 == "dati");
         let dati = chiedila(&mut c).1.unwrap();
         assert_eq!((dati.gioco.as_str(), dati.soldi, dati.orologio), ("dota2", Some(600), Some(5)));
+        // con la partita arriva come si vuole la schermata di quel gioco, riletta a ogni domanda
+        let schermata = |c: &mut Canale<TcpStream>| match chiedi(c, &Richiesta::Partita) {
+            Risposta::Partita { schermata, .. } => schermata,
+            altro => panic!("{altro:?}"),
+        };
+        assert_eq!(schermata(&mut c), Some(crate::giochi::schermate::predefinita("dota2")));
+        let mia = crate::remoto::protocollo::Schermata { pagine: vec!["negozio".into(), "pannello".into()], nascosti: vec!["soldi".into()] };
+        crate::giochi::schermate::salva("dota2", &mia).unwrap();
+        assert_eq!(schermata(&mut c), Some(mia));
         let tutto = serde_json::to_string(&dati).unwrap();
         assert!(!tutto.contains("Segreto") && !tutto.contains("7656") && !tutto.contains(chiave), "{tutto}");
         // spenta da un altro processo: i dati gia' arrivati non escono piu'

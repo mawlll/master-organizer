@@ -46,6 +46,7 @@ pub mod desktop;
 pub mod rete;
 pub mod rinomina;
 pub mod salute;
+pub mod salvataggio;
 pub mod scadenze;
 pub mod giochi;
 pub mod gratis;
@@ -139,6 +140,7 @@ pub fn elenco_python() -> Vec<(&'static str, &'static str)> {
         ("Monitor hardware", "Monitor"),
         ("Widget", "Widget"),
         ("Salute dei dischi", "Salute"),
+        ("Salva da un disco", "Salvataggio"),
         ("Driver e controller", "Dispositivi"),
         ("Recupera file", "Recupera"),
         ("Programmi all'avvio", "AvvioProgrammi"),
@@ -209,6 +211,7 @@ fn vera(sezione: &str) -> Option<Box<dyn Scheda>> {
         "Monitor" => Box::new(monitor::Monitor::default()),
         "Widget" => Box::new(desktop::Desktop::default()),
         "Salute" => Box::new(salute::Salute::default()),
+        "Salvataggio" => Box::new(salvataggio::Salvataggio::default()),
         "Dispositivi" => Box::new(dispositivi::Dispositivi::default()),
         "Recupera" => Box::new(recupera::Recupera::default()),
         "AvvioProgrammi" => Box::new(avvio_programmi::AvvioProgrammi::default()),

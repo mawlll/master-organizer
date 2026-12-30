@@ -365,6 +365,16 @@
   "a_avv": "APK 签名所用证书的 SHA-256 指纹是 <code class=\"impronta\">{c}</code>。用 Android 工具核对：<code>apksigner verify --print-certs {f}</code>。应用的更新始终使用同一证书：Android 会拒绝在其上安装由他人签名的 APK。"
  },
  "novita": {
+  "0.31.0": [
+   "新增“从磁盘抢救”版块：把正在损坏的磁盘上的文件复制到另一块磁盘。源盘只读，无法读取的文件不会中断任务，复制可以续传。",
+   "磁盘健康：当系统日志记录读写故障时，即使 SMART 或 Windows 认为磁盘正常，该磁盘也会被标记为“出错”（Linux 上需系统日志可读取；Mac 上不检查）。",
+   "手机：游戏面板现在分页显示，每款游戏有专属主题。在“手机上的游戏屏幕”中，可在电脑上选择显示哪些页面、顺序和区块。需要 Android 应用 0.2.14。",
+   "手机上的对局显示现在也支持 League of Legends、Rocket League、StarCraft II、Forza Horizon 5 和 Assetto Corsa；Steam 游戏可以查看成就。",
+   "Dota 2 和 League of Legends 的物品商店与出装，仅供查看：手机不会购买任何东西。",
+   "对局结束总结和已保存的对局（League of Legends 和 Dota 2）：保存在电脑上，不含玩家名称，保留 90 天，最多 500 场。",
+   "游戏：“下载 SCSKiller”会从其官方页面获取一款由其他作者开发的免费程序，用于在游玩前编译着色器。",
+   "需要了解的限制：League of Legends 的新功能尚未在真实对局中试过。Counter-Strike 2、Rocket League、StarCraft II、Forza Horizon 5 和 Assetto Corsa 尚未在游戏中试过。"
+  ],
   "0.30.0": [
    "手机：在“远程”部分启用“游戏启动时通知手机”后，当电脑上有游戏启动时，配对的手机会收到提醒；点按提醒即可打开游戏面板，查看电脑性能。需要 Android 应用 0.2.13。",
    "Dota 2 和 Counter-Strike 2：启用“同时把比赛数据发送到手机（Dota 2 和 Counter-Strike 2）”后，面板还会通过 Valve 的 Game State Integration 显示比赛。Master Organizer 会在游戏文件夹中写入一个它自己的文件，运行中的游戏不会被改动。",
@@ -677,7 +687,12 @@
       "“已安装的游戏”板块，仅在你按下<strong>在线检查</strong>并回答“是”时：程序向 Steam（Valve）询问你的哪些游戏是联网游玩的、它们声明了哪种反作弊，并从 GitHub（GitHub, Inc.）下载最新的反作弊列表（AreWeAntiCheatYet 项目）。Steam 会收到你的 IP 地址、程序的版本号，以及 Steam 游戏在商店中的编号、其他游戏的名称（手动添加的游戏按你输入的名称），但不会收到你的账户；GitHub 会收到你的 IP 地址和程序的版本号。回复保留在你的电脑上。该板块的其余内容都从电脑上读取（商店写入电脑的内容、游戏的文件夹），不发出任何网络请求；",
       "“DLSS 与 FSR”板块，仅在你按下<strong>安装 OptiScaler</strong>并回答“是”时，且仅在首次需要它们时：从 GitHub（GitHub, Inc.）下载 OptiScaler、AMD 的 FSR 库（FidelityFX），以及（对需要它的 Unity 游戏）UnityUpscalerBridge，对方会收到你的 IP 地址和程序的版本号。每个文件的校验值都会经过验证，不会发送任何关于你的游戏的信息。之后 OptiScaler 在游戏内部运行：Master Organizer 会关闭它检查新版本的功能，否则它会自行检查；",
       "“游戏卡顿”板块（仅限 Windows），仅在你按下<strong>安装</strong>并回答“是”时：从 GitHub（GitHub, Inc.）下载 Stuttometer，对方会收到你的 IP 地址和程序的版本号，并验证其 SHA-256 校验值。Master Organizer 从 Stuttometer 写在电脑上的文件中读取记录，不会把它发送给任何人；",
-      "“媒体”板块的详情和封面，应你的要求：搜索的标题和作者连同你的 IP 地址会发送到 TMDB、MusicBrainz、Cover Art Archive（Internet Archive）、Open Library（Internet Archive）或 AniList，各自适用其隐私声明；其中一些位于欧盟之外。"
+      "“媒体”板块的详情和封面，应你的要求：搜索的标题和作者连同你的 IP 地址会发送到 TMDB、MusicBrainz、Cover Art Archive（Internet Archive）、Open Library（Internet Archive）或 AniList，各自适用其隐私声明；其中一些位于欧盟之外；",
+      "游戏和手机，League of Legends 商店和出装：当你在手机上打开它们时，电脑会从 Data Dragon (Riot Games) 下载目录和图片，对方会收到你的 IP 地址；",
+      "手机上的 Steam 成就：数据读取自 Steam 保存在电脑上的文件；图标从 Steam 图片服务器 (Valve CDN) 下载，对方会收到你的 IP 地址和游戏编号；",
+      "League of Legends 对局，仅在 Remote 开启时：对局数据和结束画面的数值（例如伤害和金币）读取自本机上 League 客户端的本地接口，且为只读。客户端的本地密码不会保存，也不会离开电脑；",
+      "已保存的对局（League of Legends 和 Dota 2）：总结保存在你电脑上的文件中，不含玩家名称，保留 90 天，最多 500 场；只发送到已配对的手机。Dotabuff 或 OpenDota 页面仅在你要求时打开，并会收到对局编号；",
+      "已安装游戏版块，当你按下<strong>下载 SCSKiller</strong>并确认后：程序从 GitHub (GitHub, Inc.) 下载，对方会收到你的 IP 地址，并会校验其校验和。之后它是一款由其他作者开发的独立程序，适用其自身规则。"
      ]
     ]
    ],
@@ -1300,7 +1315,8 @@
      "在<strong>自动</strong>模式下按此顺序尝试。从不向互联网开放端口，从不使用 UPnP。通道采用端到端加密（Noise），密钥通过二维码交换：连中继也无法读取传输的内容。电脑只回应一份封闭的请求列表：没有终端，没有远程桌面，不能访问共享文件夹以外的文件。",
      "在手机上可以使用：文件夹和文件（也可在手机与电脑之间传输，传输结束时核对校验值）、空间、重复文件、可撤销的回收站、磁盘健康（包括 USB 磁盘，需 smartmontools）、监视器、文件检查、临时文件、锁定文件的程序、自动化（执行、开启、关闭）、已安装程序（只能更新和卸载那些在电脑上无需窗口即可移除的程序）、浏览器，以及电脑上已创建的同步和备份。从共享文件夹中移除的文件进入电脑的回收站；备份的“_da_svuotare”文件夹不能从手机清空。",
      "<strong>Games</strong>：电脑上已安装游戏的列表，显示所属商店和占用空间，但不会说明它们位于哪个文件夹；识别出的反作弊会在压缩前显示。你可以从手机上分析、压缩这些游戏、取消压缩、选择哪些游戏在更新后自动重新压缩，还可以启动卸载，卸载通常需要在电脑上确认。每次只压缩一个游戏。电脑上需要 0.29.0 或更高版本；压缩功能仅在 Windows 上提供。",
-     "<strong>手机上的游戏</strong>：启用“游戏启动时通知手机”后，当电脑上有游戏启动时，手机会收到提醒，面板会显示电脑性能。启用“同时把比赛数据发送到手机（Dota 2 和 Counter-Strike 2）”后还会显示比赛数据：Master Organizer 在游戏文件夹中写入一个它自己的文件，游戏只在本机上把数据发给它。取消勾选会删除该文件。需要开启“远程”。",
+     "<strong>手机上的游戏</strong>：启用“游戏启动时通知手机”后，当电脑上有游戏启动时，手机会收到提醒，面板会显示电脑性能。启用“同时把比赛数据发送到手机（Dota 2 和 Counter-Strike 2）”后还会显示比赛数据：Master Organizer 在游戏文件夹中写入一个它自己的文件，游戏只在本机上把数据发给它。取消勾选会删除该文件。需要开启“远程”。<br><br>League of Legends、Rocket League 和 StarCraft II 同样适用，仅限本机。对于 Rocket League，会修改游戏设置中的一行，取消勾选后恢复原样。<br><br><strong>支持的游戏及显示内容</strong><br>Dota 2: 英雄、等级、生命值、魔法值、击杀、金钱、正补、买活和冷却时间；物品商店和英雄出装（仅查看）<br>Counter-Strike 2 （尚未实测）: 阵营、生命值、护甲、金钱、击杀、武器、弹药和回合<br>League of Legends （尚未实测）: 英雄、等级、生命值、法力值、金币、击杀、补刀和装备；物品商店（仅查看）<br>Rocket League （尚未实测）: 比分、时间、进球、助攻、扑救和射门<br>StarCraft II （尚未实测）: 比赛时间和种族<br>Forza Horizon 5 Steam 版（尚未测试）：车速、挡位、转速表、踏板、轮胎和单圈时间<br>Assetto Corsa（尚未测试）：车速、挡位、转速表、踏板和单圈时间<br>带成就的 Steam 游戏（尚未测试）：哪些已解锁、哪些未解锁，可将一个置顶<br>其他游戏：名称、已运行时长和电脑状态。",
+     "<strong>商店、总结和已保存的对局</strong>（电脑端 0.31.0 版，应用 0.2.14）：对于 Dota 2 和 League of Legends，手机显示物品商店与出装，仅供查看。League 目录从 Data Dragon (Riot Games) 下载。对局结束时会显示总结；League 的伤害、金币和其他最终数值读取自客户端的本地接口，且为只读。对局保存在电脑上的文件中 90 天，最多 500 场。League 的新功能尚未在真实对局中试过。",
      "<strong>手机备份</strong>，位于“远程”栏目：选择电脑上的一个文件夹、要保存的内容（照片和视频、文档、音乐、联系人、日历、短信、通话记录、已安装的应用、其他文件夹）以及备份频率。手机只复制新增或有改动的文件，需要开启远程并打开应用；如果网络中断，会从断开的地方继续。电脑上不会删除或覆盖任何内容：有改动的文件会保存在旧文件旁边，你从手机上删除的内容仍会留在电脑上。",
      "应用的内部数据和聊天记录无法读取：Android 不允许。备份文件夹中的文件没有加密。你也可以共享整个磁盘，但 Windows 所在的磁盘除外；在整个共享的磁盘上，手机无法把任何内容移到回收站。",
      "应用需要 Android 11 或更高版本。它是已签名的 APK，从本网站（下载页面，附证书指纹）或 GitHub 下载；Play Store 上没有。它有自己的版本号。电脑命令行：<code>organizer remoto avvia</code>、<code>organizer remoto dispositivi</code>、<code>organizer remoto revoca</code>。"

@@ -331,6 +331,23 @@ fn parser() -> Command {
         .arg(bandiera("anche-persi").help(t("elenca anche i file ormai riscritti")))
         .arg(bandiera("profondo").help(t("cerca anche dal contenuto in tutto lo spazio libero: può durare ore, Ctrl+C si ferma e tiene i trovati")));
 
+    let salva = con_aiuto(comando("salva"), crate::lingua::segna("salva i file da un disco che cede su un altro disco (l'origine si legge soltanto)"))
+        .arg(Arg::new("origine").required(true).num_args(1..).value_parser(percorso).help(t("le unità o le cartelle da salvare")))
+        .arg(Arg::new("in").long("in").value_name("CARTELLA").value_parser(percorso).help(t("salva qui, su un altro disco")))
+        .arg(Arg::new("prima").long("prima").value_name("CARTELLA").action(ArgAction::Append).help(t("questa cartella per prima (si può ripetere)")))
+        .arg(bandiera("applica").help(t("copia davvero: senza, solo anteprima")))
+        .arg(bandiera("secondo-giro").help(t("ritenta a blocchi i file non letti")))
+        .arg(bandiera("zeri").help(t("nel secondo giro riempie di zeri i pezzi illeggibili: i file sono segnati incompleti")))
+        .arg(bandiera("anche-sistema").help(t("anche il Cestino e System Volume Information")))
+        .arg(
+            Arg::new("attesa")
+                .long("attesa")
+                .value_name("SECONDI")
+                .value_parser(clap::value_parser!(u64).range(1..=600))
+                .default_value("30")
+                .help(t("tempo massimo di una lettura")),
+        );
+
     #[cfg(feature = "remoto")]
     let remoto = con_aiuto(comando("remoto"), "il telefono usa Organizer su questo PC (Remoto)")
         .subcommand_required(true)
@@ -394,7 +411,7 @@ fn parser() -> Command {
         .subcommand_required(true)
         .arg(bandiera("json").help(t("uscita in JSON")))
         .subcommands([
-            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi, dispositivi, recupera,
+            duplicati, integrita, pulizia, sposta, impronte, archivi, immagini, nomi, analisi, confronta, spazio, rapporto, scadenze, dischi, dispositivi, recupera, salva,
             osserva,
         ]);
     #[cfg(feature = "remoto")]
@@ -2250,6 +2267,7 @@ fn cmd_dischi(u: &mut Uscita, m: &ArgMatches) -> Esito<i32> {
     for d in &dischi {
         let (g, motivi) = d.giudizio();
         let parola = match g {
+            _ if d.in_errore() => t("IN ERRORE"),
             Giudizio::Buono => t("sta bene"),
             Giudizio::NonSiSa => t("non si sa"),
             Giudizio::Attenzione => t("da tenere d'occhio"),
@@ -2261,9 +2279,19 @@ fn cmd_dischi(u: &mut Uscita, m: &ArgMatches) -> Esito<i32> {
     }
     u.metti("in_breve", json!(tf("{0} dischi controllati.", &[&dischi.len()])));
     u.metti("dischi", Value::Array(voci));
+    if !smart::eventi::leggibile() {
+        u.riga(&t("Gli errori registrati dal sistema qui non si possono controllare: il giudizio viene solo da SMART."));
+    }
     if m.get_flag("avvisa") {
         let testo = |avvisi: &[String]| {
-            tf("Copia subito altrove i file importanti: questi dischi possono rompersi.\n{0}", &[&avvisi.join("\n")])
+            if dischi.iter().any(smart::Disco::in_errore) {
+                tf(
+                    "Questi dischi sono in errore, anche se SMART o Windows li dicono sani. Non scriverci, niente chkdsk, copia subito quello che conta (sezione «Salva da un disco»). Se fanno rumori meccanici ripetitivi, spegnili.\n{0}",
+                    &[&avvisi.join("\n")],
+                )
+            } else {
+                tf("Copia subito altrove i file importanti: questi dischi possono rompersi.\n{0}", &[&avvisi.join("\n")])
+            }
         };
         // si aspetta l'esito: il programma finisce subito, e un avviso non partito si ripete
         let avvisi = smart::peggiorati(&dischi, &cartella_dati().join("dischi_salute.json"), |a| {
@@ -2274,6 +2302,76 @@ fn cmd_dischi(u: &mut Uscita, m: &ArgMatches) -> Esito<i32> {
         }
     }
     Ok(if malati == 0 { OK } else { ERRORI })
+}
+
+/// `salva`: senza `--applica` dice cosa c'è e quanto serve.
+fn cmd_salva(u: &mut Uscita, c: &Contesto, m: &ArgMatches) -> Esito<i32> {
+    use crate::salvataggio::{self as salva, Arresto};
+    let origini: Vec<PathBuf> = m.get_many::<PathBuf>("origine").into_iter().flatten().cloned().collect();
+    let opzioni = salva::Opzioni {
+        priorita: m.get_many::<String>("prima").into_iter().flatten().cloned().collect(),
+        anche_sistema: bool_di(m, "anche-sistema"),
+        secondo_giro: bool_di(m, "secondo-giro"),
+        zeri: bool_di(m, "zeri"),
+        attesa: std::time::Duration::from_secs(m.get_one::<u64>("attesa").copied().unwrap_or(30)),
+    };
+    u.riga(&t("Su un disco che cede non lanciare riparazioni (chkdsk) prima di aver copiato. Guasto fisico serio: laboratorio."));
+    // l'elenco non ha un totale: niente conta sul terminale
+    let elenco = salva::analizza(&origini, &opzioni, Some(&c.ferma), None)?;
+    let serve = analisi::misura(elenco.byte as f64);
+    u.riga(&tf("File da salvare: {0} ({1}).", &[&elenco.file.len(), &serve]));
+    u.metti("file", json!(elenco.file.len()));
+    u.metti("byte", json!(elenco.byte));
+    for p in &elenco.illeggibili {
+        u.riga(&format!("{}: {}", p.percorso, p.motivo));
+    }
+    if let Some(a) = elenco.arresto {
+        u.riga(&a.testo());
+    }
+    let destinazione = m.get_one::<PathBuf>("in").map(|d| crate::sicuro::assoluto(d));
+    let Some(destinazione) = destinazione else {
+        let proposte = salva::proposte(&elenco.origini, elenco.byte);
+        let mut voci = Vec::new();
+        for p in &proposte {
+            u.riga(&tf("Unità con spazio: {0} (liberi {1})", &[&p.percorso.display(), &analisi::misura(p.libero as f64)]));
+            voci.push(json!({"percorso": p.percorso, "libero": p.libero}));
+        }
+        if proposte.is_empty() {
+            u.riga(&t("Nessun altro disco ha abbastanza spazio."));
+        }
+        u.metti("proposte", Value::Array(voci));
+        return Ok(OK);
+    };
+    salva::controlla_destinazione(&elenco.origini, &destinazione)?;
+    if !bool_di(m, "applica") {
+        u.riga(&tf("Ancora da copiare: {0}.", &[&analisi::misura(salva::da_copiare(&elenco, &destinazione) as f64)]));
+        u.riga(&t("Senza --applica: solo anteprima."));
+        return Ok(OK);
+    }
+    let r = salva::copia(&elenco, &destinazione, &opzioni, Some(&c.ferma), c.av())?;
+    let testo = tf(
+        "Copiati {0}, già presenti {1}, incompleti {2}, saltati {3}, non riusciti {4}, non tentati {5}.",
+        &[&r.copiati, &r.gia, &r.incompleti.len(), &r.saltati.len(), &r.falliti.len(), &r.rimasti],
+    );
+    u.riga(&testo);
+    if let Some(a) = r.arresto {
+        u.riga(&a.testo());
+    }
+    u.riga(&tf("Rapporto: {0}", &[&r.file.display()]));
+    u.metti("in_breve", json!(testo));
+    for (chiave, valore) in [
+        ("copiati", json!(r.copiati)),
+        ("gia", json!(r.gia)),
+        ("incompleti", json!(r.incompleti.len())),
+        ("saltati", json!(r.saltati.len())),
+        ("falliti", json!(r.falliti.len())),
+        ("rimasti", json!(r.rimasti)),
+        ("rapporto", json!(r.file)),
+    ] {
+        u.metti(chiave, valore);
+    }
+    let male = !r.falliti.is_empty() || !r.incompleti.is_empty() || elenco.arresto.is_some();
+    Ok(if male || r.arresto.is_some_and(|a| a != Arresto::Utente) { ERRORI } else { OK })
 }
 
 /// Senza `--tutti` solo chi ha un problema e i controller di dischi e USB.
@@ -2639,6 +2737,7 @@ fn esegui(u: &mut Uscita, c: &Contesto, m: &ArgMatches, err: &mut dyn Write) -> 
         "dischi" => cmd_dischi(u, s),
         "dispositivi" => cmd_dispositivi(u, c, s),
         "recupera" => cmd_recupera(u, c, s),
+        "salva" => cmd_salva(u, c, s),
         "osserva" => Ok(cmd_osserva(u, c, s, err)),
         #[cfg(feature = "pianifica")]
         "giro" | "pianifica" => pianificazione(u, comando, s),

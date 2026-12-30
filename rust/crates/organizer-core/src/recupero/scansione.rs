@@ -150,6 +150,12 @@ pub(super) fn dal_cestino(b: &[u8]) -> Option<String> {
 
 /// Cerca i file cancellati. Non scrive mai niente.
 pub fn cerca(vol: &Volume, scelte: Scelte, ferma: Option<&Ferma>, avanzamento: Avanzamento) -> Esito<Trovati> {
+    let trovati = cerca_qui(vol, scelte, ferma, avanzamento);
+    // un disco che ha smesso di rispondere: un elenco a meta' non va preso per tutto quello che c'e'
+    if vol.sorgente.non_pronto() { Err(super::estrai::non_pronto()) } else { trovati }
+}
+
+fn cerca_qui(vol: &Volume, scelte: Scelte, ferma: Option<&Ferma>, avanzamento: Avanzamento) -> Esito<Trovati> {
     if vol.fat.is_some() {
         return super::fat::cerca(vol, scelte, ferma, avanzamento);
     }

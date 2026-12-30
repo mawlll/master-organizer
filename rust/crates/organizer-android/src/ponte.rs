@@ -141,8 +141,10 @@ fn esegui(v: &Value) -> Esito {
         }
         "comando" => comando(testo(v, "pc")?, &richiesta(v)?),
         "pannello" => pannello(testo(v, "pc")?, &richiesta(v)?),
+        "negozio" => negozio(testo(v, "pc")?, &richiesta(v)?),
         "chiudi_pannello" => {
             linea(Uso::Pannello, testo(v, "pc")?).chiudi();
+            linea(Uso::Negozio, testo(v, "pc")?).chiudi();
             Ok(json!({}))
         }
         "attendi_gioco" => {
@@ -304,6 +306,7 @@ fn comando(id: &str, r: &Richiesta) -> Esito {
 enum Uso {
     Attesa,
     Pannello,
+    Negozio,
 }
 
 /// Un canale verso un PC che resta aperto fra una domanda e l'altra: aprirne uno ogni secondo costa a tutti e due.
@@ -404,6 +407,15 @@ fn pannello(id: &str, r: &Richiesta) -> Esito {
         return Err("non dal pannello".into());
     }
     Ok(json!({"risposta": linea(Uso::Pannello, id).chiedi(id, r, Duration::from_secs(10))?}))
+}
+
+/// Negozio e build della pagina del gioco: un canale a parte, cosi' chi legge la partita non aspetta. La prima volta il
+/// PC puo' doversi scaricare il catalogo: il tempo e' lungo.
+fn negozio(id: &str, r: &Richiesta) -> Esito {
+    if !matches!(r, Richiesta::Negozio { .. } | Richiesta::NegozioIcone { .. } | Richiesta::Build { .. } | Richiesta::BuildCampione { .. } | Richiesta::Storico { .. } | Richiesta::Obiettivi { .. }) {
+        return Err("non dal negozio".into());
+    }
+    Ok(json!({"risposta": linea(Uso::Negozio, id).chiedi(id, r, Duration::from_secs(60))?}))
 }
 
 fn attendi_gioco(id: &str, noto: &str, secondi: u32) -> Esito {

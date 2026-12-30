@@ -77,6 +77,8 @@ pub mod confronto;
 pub mod copertina;
 #[cfg(feature = "documenti")]
 pub mod documenti;
+#[cfg(feature = "salvataggio")]
+pub mod salvataggio;
 #[cfg(feature = "duplicati")]
 pub mod duplicati;
 #[cfg(feature = "duplicati")]

@@ -62,6 +62,9 @@ pub struct Remoto {
     pub sempre: bool,
     /// i giochi che lo sanno fare mandano anche i dati della partita
     pub partita: bool,
+    partite: partite::Partite,
+    /// cosa mostra il telefono in partita
+    pub schermate: schermate::Schermate,
     /// quando riprovare a riaccenderlo (`None` = adesso)
     riprova: Option<Instant>,
     /// perche' non si e' riacceso da solo
@@ -99,6 +102,8 @@ impl Default for Remoto {
             minuti: s.minuti,
             sempre: s.sempre,
             partita: vero() && partita::accesa(),
+            partite: Default::default(),
+            schermate: Default::default(),
             riprova: None,
             guasto: None,
             qr: None,
@@ -376,6 +381,13 @@ impl Remoto {
             self.dati_della_partita(si, f);
         }
         ui.label(RichText::new(t("Eroe, vita, oro, uccisioni e ricariche accanto ai numeri del computer. Usa la «Game State Integration» di Valve: Master Organizer scrive un suo file nella cartella del gioco e il gioco gli manda i dati, solo su questo PC; il gioco aperto non viene toccato. Serve il Remoto acceso e vale dal prossimo avvio del gioco. Togliendo la spunta il file si cancella. Secondo Valve in Dota 2 può costare qualche fotogramma.")).color(p.muto));
+        ui.label(RichText::new(t("Vale anche per League of Legends, Rocket League e StarCraft II, solo su questo PC. Per Rocket League cambia una riga nelle impostazioni del gioco e la rimette com’era togliendo la spunta.")).color(p.muto));
+        ui.label(RichText::new(tf("Forza Horizon 5 (Steam) e Assetto Corsa mandano il cruscotto, solo su questo PC, con la spunta qui sopra. Assetto Corsa non chiede niente. In Forza Horizon 5, nelle impostazioni «HUD e gioco», accendi «Data Out» con indirizzo 127.0.0.1 e porta {0}. Non ancora provati: il gioco potrebbe non mandare i dati allo stesso computer.", &[&organizer_core::giochi::guida::PORTA_FORZA])).color(p.muto));
+        egui::CollapsingHeader::new(t("Giochi supportati e cosa mostrano")).show(ui, |ui| {
+            ui.label(RichText::new(t("Dota 2: eroe, livello, vita, mana, uccisioni, oro, colpi, riscatto e ricariche; negozio oggetti e build dell’eroe (solo da guardare)\nCounter-Strike 2 (non ancora provato): squadra, vita, armatura, soldi, uccisioni, arma, colpi e round\nLeague of Legends (non ancora provato): campione, livello, vita, mana, oro, uccisioni, colpi e oggetti; negozio oggetti (solo da guardare)\nRocket League (non ancora provato): punteggio, tempo, gol, assist, parate e tiri\nStarCraft II (non ancora provato): tempo di partita e razze\nForza Horizon 5 di Steam (non ancora provato): velocità, marcia, contagiri, pedali, gomme e tempi sul giro\nAssetto Corsa (non ancora provato): velocità, marcia, contagiri, pedali e tempi sul giro\nGiochi di Steam con obiettivi (non ancora provato): quali sono sbloccati e quali no, con uno da fissare in cima\nAltri giochi: nome, da quanto è aperto e lo stato del computer.")).color(p.muto));
+        });
+        egui::CollapsingHeader::new(t("Schermate di gioco sul telefono")).show(ui, |ui| self.disegna_schermate(ui, f));
+        egui::CollapsingHeader::new(t("Partite salvate")).show(ui, |ui| self.partite.disegna(ui));
         if self.partita && self.acceso() && partita::porta_occupata() {
             ui.label(RichText::new(tf("La porta {0} è usata da un altro programma: i dati della partita non arrivano.", &[&partita::PORTA])).color(p.testo));
         }
@@ -517,6 +529,10 @@ impl Scheda for Remoto {
 
 #[path = "remoto_backup.rs"]
 mod backup;
+#[path = "remoto_schermate.rs"]
+mod schermate;
+#[path = "remoto_partite.rs"]
+mod partite;
 
 #[cfg(test)]
 #[path = "prove/remoto.rs"]

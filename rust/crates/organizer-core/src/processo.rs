@@ -792,6 +792,44 @@ fn numeri() -> Vec<u32> {
     }
 }
 
+/// Fra i programmi aperti, quelli che si chiamano **esattamente** come uno di `nomi` (maiuscole a parte), e se il
+/// sistema ne dice il percorso. I nomi Windows li da' di tutti; il percorso di un gioco protetto (Vanguard) no, a meno
+/// di essere amministratore.
+#[cfg(all(windows, feature = "giochi"))]
+pub(crate) fn per_nome(nomi: &[&str]) -> Vec<(String, bool)> {
+    use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
+    };
+    let mut out = Vec::new();
+    // SAFETY: l'istantanea si chiude qui; `voce` ha la misura dichiarata in `dwSize`
+    unsafe {
+        let h = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if h == INVALID_HANDLE_VALUE {
+            return out;
+        }
+        let mut voce: PROCESSENTRY32W = std::mem::zeroed();
+        voce.dwSize = u32::try_from(std::mem::size_of::<PROCESSENTRY32W>()).unwrap_or(0);
+        let mut ce = Process32FirstW(h, &raw mut voce) != 0;
+        while ce {
+            let fine = voce.szExeFile.iter().position(|c| *c == 0).unwrap_or(voce.szExeFile.len());
+            let nome = String::from_utf16_lossy(&voce.szExeFile[..fine]);
+            if nomi.iter().any(|n| n.eq_ignore_ascii_case(&nome)) {
+                out.push((nome, percorso_di(voce.th32ProcessID).is_some()));
+            }
+            ce = Process32NextW(h, &raw mut voce) != 0;
+        }
+        CloseHandle(h);
+    }
+    out
+}
+
+/// Altrove il ripiego non serve.
+#[cfg(all(not(windows), feature = "giochi"))]
+pub(crate) fn per_nome(_nomi: &[&str]) -> Vec<(String, bool)> {
+    Vec::new()
+}
+
 /// Da quanto e' aperto il primo di questi programmi.
 #[cfg(all(windows, feature = "giochi"))]
 pub(crate) fn acceso_da(programmi: &[PathBuf]) -> Option<Duration> {

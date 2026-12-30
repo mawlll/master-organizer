@@ -196,6 +196,10 @@ fn il_pannello_si_ricollega_da_solo_e_gli_errori_hanno_un_codice() {
     s.ferma();
     let s = Servizio::avvia(dove, pc, Arc::new(GestoreBase)).unwrap();
     assert_eq!(ping()["risposta"]["esito"], "pong");
+    // dal canale del negozio passano solo le sue domande
+    let n = |r: serde_json::Value| op(json!({"op": "negozio", "pc": id, "richiesta": r}));
+    assert_eq!(n(json!({"cmd": "ping"}))["ok"], false);
+    assert_eq!(n(json!({"cmd": "negozio", "gioco": "x", "lingua": "it", "da": 0}))["ok"], true);
     bene(json!({"op": "chiudi_pannello", "pc": id}));
     assert_eq!(ping()["risposta"]["esito"], "pong");
     s.ferma();

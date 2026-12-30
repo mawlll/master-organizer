@@ -540,3 +540,17 @@ fn le_ore_che_non_si_leggono_si_dicono() {
     });
     assert!(banco::sezione::<Giochi>(&mut h).automazione_attiva());
 }
+
+#[test]
+fn scskiller_si_propone_e_prima_si_dice_cos_e() {
+    let p = Prova::nuova();
+    steam(&p);
+    p.ambiente("LOCALAPPDATA", Some(&p.d.join("vuota").display().to_string()));
+    let mut h = banco::apri("Giochi");
+    banco::aspetta(&mut h);
+    premi(&mut h, &t("Scarica SCSKiller"));
+    let d = messaggio(&mut h).unwrap();
+    assert!(d.contains("GitHub") && d.contains("120 MB") && d.contains("ban"), "{d}");
+    premi(&mut h, &t("No"));
+    assert!(messaggio(&mut h).is_none());
+}

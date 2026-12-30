@@ -48,7 +48,7 @@ pub(super) struct Flusso<'a> {
 
 impl Flusso<'_> {
     fn fermato(&self) -> bool {
-        self.ferma.is_some_and(Ferma::richiesto)
+        self.ferma.is_some_and(Ferma::richiesto) || self.vol.sorgente.non_pronto()
     }
 
     /// I pezzi liberi da quello che contiene `da` in poi.
@@ -256,6 +256,9 @@ impl Profondo {
         self.mancano = mancano.into_inner().unwrap_or_else(PoisonError::into_inner);
         self.mancano.sort_unstable_by(|a, b| b.cmp(a));
         self.trovati = trovati.into_inner().unwrap_or_else(PoisonError::into_inner);
+        if self.vol.sorgente.non_pronto() {
+            return Err(super::estrai::non_pronto());
+        }
         if interi { Ok(()) } else { Err(Errore::esecuzione(t("la lettura del disco si è interrotta"))) }
     }
 

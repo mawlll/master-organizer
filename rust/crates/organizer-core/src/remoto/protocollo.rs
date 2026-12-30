@@ -54,6 +54,31 @@ pub enum Richiesta {
     GiocoAperto { noto: String, attendi: u32 },
     /// Quello che il gioco aperto racconta della partita (Dota 2 e Counter-Strike 2, se sul PC lo si e' acceso).
     Partita,
+    /// Il negozio oggetti del gioco, **sola vista** (niente acquisti, niente comandi al gioco). `gioco` = «dota2» (dai
+    /// file installati sul PC) o «lol» (catalogo ufficiale Data Dragon, scaricato dal PC quando serve). `lingua` = quella
+    /// del telefono («it», «pt-BR», «zh-TW»…): se il gioco non ce l'ha risponde in inglese. Il catalogo arriva a pagine:
+    /// `da` = quanti oggetti si hanno gia'. Risposta [`Risposta::Negozio`]. La prima volta puo' tardare qualche secondo.
+    Negozio { gioco: String, lingua: String, da: u32 },
+    /// Gli obiettivi di Steam del gioco aperto, **sola vista**. `da` = quanti se ne hanno gia'; `noto` = la
+    /// [`PaginaObiettivi::versione`] che si ha, per non riavere le stesse cose. Risposta [`Risposta::Obiettivi`].
+    Obiettivi { lingua: String, noto: String, da: u32 },
+    /// Le icone di alcuni oggetti (gli `id` di [`OggettoNegozio`] o di [`OggettoBuild`], al massimo 24 per volta).
+    /// Risposta [`Risposta::NegozioIcone`]: ci stanno solo quelle che entrano in un messaggio, le altre si richiedono.
+    /// Il telefono le tiene per `versione` del catalogo.
+    NegozioIcone { gioco: String, ids: Vec<String> },
+    /// Le build di un campione di League, **sola vista**: quelle salvate nella cartella d'installazione sul PC.
+    /// `campione` = l'`id` di un oggetto del catalogo «lol_campioni» ([`Richiesta::Negozio`] con quel `gioco`: nell'elenco
+    /// `categorie` sono le mappe con una build, `interno` e' il nome da confrontare con [`Partita::eroe`]).
+    /// Risposta [`Risposta::BuildCampione`].
+    BuildCampione { campione: String, lingua: String },
+    /// Le partite salvate: senza `id` l'elenco, con `id` una. Risposta [`Risposta::Storico`].
+    Storico {
+        #[serde(default)]
+        id: String,
+    },
+    /// La build preimpostata di un eroe di Dota 2: la guida che il giocatore ha scelto nel gioco, o quella base di Valve.
+    /// `eroe` = [`Partita::eroe`]. Risposta [`Risposta::Build`]. Per League vedi [`Richiesta::BuildCampione`].
+    Build { eroe: String, lingua: String },
     /// Salute dei dischi (SMART, senza permessi di amministratore): un lavoro.
     AvviaSalute,
     /// Il risultato di un lavoro Salute.
@@ -180,7 +205,38 @@ pub enum Risposta {
     GiocoAperto(Box<GiocoAperto>),
     /// `stato`: «nessuno» (questo gioco non lo sa fare), «spento» (si accende sul PC), «attesa» (acceso, ancora niente:
     /// i dati arrivano dentro una partita), «dati»
-    Partita { stato: String, partita: Option<Box<Partita>> },
+    /// `schermata`: come si vuole il telefono per il gioco aperto; un Organizer di prima non la manda.
+    Partita {
+        stato: String,
+        partita: Option<Box<Partita>>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        schermata: Option<Schermata>,
+        /// il gioco aperto ha obiettivi di Steam da mostrare ([`Richiesta::Obiettivi`])
+        #[serde(default)]
+        obiettivi: bool,
+        /// la [`Partita::gioco`] del gioco aperto, anche quando la partita non c'e' (League: campioni e build si
+        /// guardano anche prima di giocare). Vuota se il gioco non racconta partite, o con un Organizer di prima
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        chiave: String,
+        /// la partita appena finita (League e Dota 2), finche' non ne parte un'altra; un Organizer di prima non la manda
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        riepilogo: Option<Box<Riepilogo>>,
+        /// lo stile del pannello per il gioco aperto ([`crate::giochi::temi`]); non c'e' senza gioco o con un Organizer
+        /// di prima. In un riquadro suo: la risposta di un errore non deve pesare tanto
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        stile: Option<Box<Stile>>,
+    },
+    /// le partite salvate sul PC; `uno` quando se ne e' chiesta una
+    Storico {
+        voci: Vec<VoceStorico>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        uno: Option<Box<Riepilogo>>,
+    },
+    BuildCampione(Box<BuildCampione>),
+    Negozio(Box<PaginaNegozio>),
+    Obiettivi(Box<PaginaObiettivi>),
+    NegozioIcone { icone: Vec<IconaNegozio> },
+    Build(Box<BuildEroe>),
     Salute { dischi: Vec<SaluteDisco> },
     Trovati { totale: u32, da: u32, voci: Vec<Trovato> },
     Temporanei { posti: Vec<PostoTemporaneo> },
@@ -313,7 +369,7 @@ pub struct GiocoInCorso {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Partita {
-    /// «dota2» o «cs2»
+    /// «dota2», «cs2», «lol», «rocketleague», «sc2», «forza» o «assetto»
     pub gioco: String,
     /// «scelta», «riscaldamento», «preparazione», «in_corso», «pausa», «finita»
     pub fase: String,
@@ -322,8 +378,27 @@ pub struct Partita {
     pub mappa: Option<String>,
     /// la propria squadra, e l'altra
     pub punti: Option<[i64; 2]>,
+    /// (nostri, loro) abbattimenti di torri e inibitori: solo League
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub torri: Option<[i64; 2]>,
+    /// il numero della partita (Dota: `map.matchid`), per cercarla sui siti di statistiche
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id_partita: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inibitori: Option<[i64; 2]>,
     /// l'eroe, o la squadra
     pub personaggio: Option<String>,
+    /// il nome interno dell'eroe («antimage»), da rimandare in [`Richiesta::Build`]; in League quello del campione
+    /// («monkeyking»), lo stesso di [`OggettoNegozio::interno`]
+    pub eroe: Option<String>,
+    /// League: il numero della mappa (11 Landa, 12 ARAM)
+    pub mappa_numero: Option<i64>,
+    /// il PC sa mostrare il negozio di questo gioco ([`Richiesta::Negozio`]); un Organizer di prima non lo dice e il
+    /// telefono non mostra i tasti
+    pub negozio: bool,
+    /// solo Dota 2: gli `id` degli oggetti che si hanno adesso (inventario, zaino, deposito, neutrale, teletrasporto),
+    /// gli stessi di [`OggettoNegozio`]
+    pub posseduti: Vec<String>,
     pub livello: Option<i64>,
     /// adesso, e il massimo
     pub vita: Option<[i64; 2]>,
@@ -338,6 +413,175 @@ pub struct Partita {
     pub ricariche: Vec<Ricarica>,
     /// si sta guardando un altro: i suoi dati non arrivano
     pub osservi: bool,
+    /// solo i giochi di guida: il cruscotto
+    pub guida: Option<Guida>,
+    /// solo League: abilita', incantesimi e oggetti di chi gioca (mai degli altri)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lol: Option<Box<SchedaLol>>,
+    /// a partita finita, «vinta» o «persa»; vuoto se il gioco non l'ha detto
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub esito: String,
+    /// tutti i giocatori, solo per il riepilogo: nella partita in corso non si manda
+    #[serde(skip)]
+    pub tabella: Option<Box<TabellaLol>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Stile {
+    pub tema: String,
+    /// il numero su Steam del gioco aperto, per le sue copertine («steam_arte»)
+    pub arte: String,
+}
+
+/// Un giocatore nel riepilogo di League: il campione e i suoi numeri, **mai il nome**.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GiocatoreLol {
+    pub nostro: bool,
+    pub io: bool,
+    pub campione: String,
+    pub eroe: String,
+    /// (cosa, quanto): quello che non si sa non c'e'
+    pub stat: Vec<(String, i64)>,
+    pub oggetti: Vec<String>,
+    pub incantesimi: Vec<String>,
+    pub runa_icona: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TabellaLol {
+    pub giocatori: Vec<GiocatoreLol>,
+    /// (cosa, noi, loro)
+    pub squadre: Vec<(String, i64, i64)>,
+    /// le statistiche del proprio campione, ultime viste
+    pub campione: Vec<(String, i64)>,
+    /// i numeri vengono dalla schermata finale del client
+    pub dal_client: bool,
+    /// il numero della partita di Riot, se il client lo dice
+    pub partita: Option<u64>,
+}
+
+/// Una riga delle partite salvate.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VoceStorico {
+    pub id: String,
+    pub gioco: String,
+    pub quando: i64,
+    pub personaggio: String,
+    pub esito: String,
+    pub durata: Option<i64>,
+    pub kda: Option<[i64; 3]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id_partita: Option<String>,
+}
+
+/// L'ultima fotografia di una partita finita.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Riepilogo {
+    /// cambia a ogni partita: il telefono ricorda quello che ha chiuso
+    pub id: u64,
+    /// «vinta», «persa» o vuoto (esito non letto)
+    pub esito: String,
+    /// la fine si e' vista: se no i numeri sono quelli dell'ultima lettura, di prima della fine
+    pub finale: bool,
+    pub partita: Box<Partita>,
+    /// tutti i giocatori e le squadre (solo League)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tabella: Option<Box<TabellaLol>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SchedaLol {
+    pub abilita: Vec<AbilitaLol>,
+    /// le due dell'evocatore
+    pub incantesimi: Vec<AbilitaLol>,
+    pub oggetti: Vec<OggettoLol>,
+    /// la runa chiave; vuota se il gioco non la dice
+    pub runa: String,
+    /// l'icona della runa («r_8465»), come quelle delle abilita'
+    pub runa_icona: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AbilitaLol {
+    /// «P», «Q», «W», «E», «R»; vuoto per un incantesimo
+    pub tasto: String,
+    pub nome: String,
+    /// zero = non ancora presa; la passiva non ne ha
+    pub livello: Option<i64>,
+    /// l'id da chiedere con [`Richiesta::NegozioIcone`] e `gioco` = «lol_abilita»; vuoto se non si sa
+    pub icona: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OggettoLol {
+    /// il numero di Riot: lo stesso delle icone del catalogo «lol»
+    pub id: String,
+    pub nome: String,
+    pub quanti: i64,
+    /// 0-5 l'inventario, 6 il talismano
+    pub casella: i64,
+}
+
+/// Il cruscotto di un'auto. Velocita' in km/h, tempi in millesimi, pedali in centesimi, gomme in gradi.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Guida {
+    pub velocita: i64,
+    /// -1 = retromarcia, 0 = folle
+    pub marcia: i64,
+    pub giri: i64,
+    /// zero = non si sa
+    pub giri_massimi: i64,
+    pub acceleratore: Option<i64>,
+    pub freno: Option<i64>,
+    pub frizione: Option<i64>,
+    /// davanti a sinistra e a destra, dietro a sinistra e a destra
+    pub gomme: Option<[i64; 4]>,
+    pub giro: Option<i64>,
+    pub ultimo: Option<i64>,
+    pub migliore: Option<i64>,
+    pub giri_fatti: Option<i64>,
+    pub posizione: Option<i64>,
+}
+
+/// Una pagina degli obiettivi di Steam del gioco aperto.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PaginaObiettivi {
+    /// «dati»; «uguale» = niente di nuovo rispetto a `noto`; «nessuno» = nessun gioco di Steam aperto, o senza obiettivi
+    pub stato: String,
+    /// il numero del gioco su Steam
+    pub gioco: String,
+    pub versione: String,
+    pub totale: u32,
+    pub sbloccati: u32,
+    pub da: u32,
+    pub voci: Vec<Obiettivo>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Obiettivo {
+    /// la sua posizione nel file, «gruppo.bit»: non svela il nome
+    pub id: String,
+    /// vuoti per un obiettivo nascosto e ancora da sbloccare
+    pub nome: String,
+    pub descrizione: String,
+    pub fatto: bool,
+    /// quando e' stato sbloccato (secondi dal 1970), se Steam lo dice
+    pub quando: Option<i64>,
+    pub nascosto: bool,
+    /// l'immagine, per [`Richiesta::NegozioIcone`] «steam_obiettivi»; un Organizer di prima non la manda
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub icona: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -357,6 +601,142 @@ pub struct Ricarica {
     pub fra: i64,
     pub cariche: Option<i64>,
     pub oggetto: bool,
+}
+
+/// Le pagine del telefono in partita e i blocchi del pannello ([`crate::giochi::schermate`]). Sola vista.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Schermata {
+    /// «pannello», «build», «negozio», «obiettivi», da sinistra a destra
+    pub pagine: Vec<String>,
+    /// i blocchi del pannello da non mostrare
+    pub nascosti: Vec<String>,
+}
+
+/// Una pagina del negozio.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PaginaNegozio {
+    /// «dati»; «manca» = gioco non installato o file che non si capiscono; «rete» = League: senza internet e senza copia;
+    /// «nessuno» = gioco senza negozio
+    pub stato: String,
+    /// cambia con gli aggiornamenti del gioco: finche' e' la stessa (con la stessa lingua) il telefono puo' tenere
+    /// catalogo e icone. Se cambia fra una pagina e l'altra si ricomincia da zero
+    pub versione: String,
+    /// quanti oggetti in tutto
+    pub totale: u32,
+    pub da: u32,
+    /// solo nella prima pagina (`da` = 0)
+    pub categorie: Vec<CategoriaNegozio>,
+    pub oggetti: Vec<OggettoNegozio>,
+    /// avviso legale da mostrare **ben visibile** insieme al catalogo (League: obbligatorio); cosi' com'e', in inglese
+    pub avviso: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CategoriaNegozio {
+    pub id: String,
+    /// nella lingua chiesta. Vuoto in League (Data Dragon non le traduce): le nomina il telefono dall'`id`, che e'
+    /// «start», «tools», «defense», «attack», «magic», «movement» o «other»
+    pub nome: String,
+    /// Dota 2: la scheda del negozio («Base», «Miglioramenti»), nella lingua chiesta; vuoto in League
+    pub gruppo: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OggettoNegozio {
+    pub id: String,
+    pub nome: String,
+    /// prezzo intero, in oro
+    pub costo: u32,
+    /// gli `id` di cui e' fatto, anche ripetuti; quello che manca a `costo` e' la ricetta
+    pub componenti: Vec<String>,
+    /// gli `id` di [`CategoriaNegozio`] in cui sta
+    pub categorie: Vec<String>,
+    /// solo nel catalogo «lol_campioni»: il nome interno del campione
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub interno: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IconaNegozio {
+    pub id: String,
+    /// un PNG in base64; vuoto = questa icona adesso non c'e' (non richiederla subito)
+    pub png: String,
+}
+
+/// Le build di un campione di League. Sola vista.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BuildCampione {
+    /// «dati», «manca» (nessuna build per lui), «cartella» (League non si trova sul PC), «rete» (mancano i nomi)
+    pub stato: String,
+    pub campione: String,
+    pub serie: Vec<SerieBuild>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SerieBuild {
+    /// testo di chi l'ha scritta, gia' ripulito
+    pub titolo: String,
+    /// 11 (Landa) e/o 12 (ARAM)
+    pub mappe: Vec<u32>,
+    pub fasi: Vec<FaseBuild>,
+}
+
+/// La build preimpostata di un eroe. Sola vista.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BuildEroe {
+    /// «dati» o «manca» (gioco non trovato, eroe sconosciuto o file illeggibili)
+    pub stato: String,
+    pub eroe: String,
+    /// «cloud» (guida del giocatore), «workshop» (guida di un altro scelta dal Workshop), «base» (quella di Valve)
+    pub origine: String,
+    /// il giocatore ha scelto la guida Dota Plus: i suoi consigli si vedono **solo nel gioco** e il PC non li legge.
+    /// Quella qui sotto e' la base di Valve (`origine` = «base»): il telefono deve dirlo, mai chiamarla Plus
+    pub plus: bool,
+    /// la guida scelta non si e' potuta leggere: al suo posto c'e' la base
+    pub mancata: bool,
+    /// il titolo scritto da chi ha fatto la guida (testo di terzi, gia' ripulito); vuoto per la base
+    pub titolo: String,
+    /// la versione di Dota per cui e' scritta la guida («7.39e»); vuota se non lo dice
+    pub versione_gioco: String,
+    pub fasi: Vec<FaseBuild>,
+    /// l'ordine delle abilita', se la guida lo da'
+    pub abilita: Vec<PassoAbilita>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FaseBuild {
+    /// «Oggetti di partenza», «Fase iniziale»… nella lingua chiesta, o come l'ha chiamata l'autore; puo' essere vuoto
+    pub nome: String,
+    pub oggetti: Vec<OggettoBuild>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OggettoBuild {
+    pub id: String,
+    pub nome: String,
+    pub costo: u32,
+    /// e' la ricetta di un oggetto: `nome` e' quello dell'oggetto, il telefono ci scrive «Ricetta»
+    pub ricetta: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PassoAbilita {
+    /// il livello dell'eroe
+    pub livello: u32,
+    /// vuoto per un talento: il gioco non ne da' un nome semplice, il telefono scrive «Talento»
+    pub nome: String,
+    pub talento: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

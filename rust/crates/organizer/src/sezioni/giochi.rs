@@ -18,6 +18,7 @@ use organizer_core::giochi::analizzati::{self, Guardato};
 use organizer_core::giochi::compressi;
 use organizer_core::giochi::comprimi::{self, Analisi, Esame, Fatto};
 use organizer_core::giochi::online::{self, Gioca};
+use organizer_core::giochi::scskiller;
 use organizer_core::giochi::tempo::{self, Contatore};
 use organizer_core::giochi::{self, Gioco, Negozio, Stato, Trovati, anticheat};
 use organizer_core::lingua::segna;
@@ -1104,6 +1105,49 @@ fn finito(x: &Fatto, mut testo: String, f: &mut Finestra) {
     f.avviso(&t(TITOLO), testo);
 }
 
+impl Giochi {
+    /// SCSKiller, un programma a parte: si apre, o prima si scarica dicendo cos'e'.
+    fn shader(&mut self, ui: &mut Ui, f: &mut Finestra) {
+        if !scskiller::disponibile() {
+            return;
+        }
+        let p = f.palette();
+        ui.horizontal_wrapped(|ui| {
+            let c_e = scskiller::installato();
+            let scritta = if c_e.is_some() { t("Apri SCSKiller") } else { t("Scarica SCSKiller") };
+            if ui.add(Pulsante::new(scritta, p).attivo(!f.occupato())).clicked() {
+                match c_e {
+                    Some(programma) => apri_shader(&programma, f),
+                    None => self.scarica_shader(f),
+                }
+            }
+            ui.label(RichText::new(t("Scatti da compilazione degli shader: un programma a parte che li compila prima di giocare.")).color(p.muto));
+            ui.hyperlink_to("SCSKiller", scskiller::PAGINA);
+        });
+    }
+
+    pub fn scarica_shader(&mut self, f: &mut Finestra) {
+        let testo = tf("Scarico SCSKiller ({0} MB) dalla sua pagina ufficiale su GitHub, controllo l'impronta e lo apro.\n\nNon è di Organizer: è un programma libero di altri, senza firma digitale, che poi si aggiorna da solo.\n\nATTENZIONE: nei giochi online con anti-cheat non usare la sua registrazione durante il gioco: si rischia il ban.", &[&scskiller::peso()]);
+        f.chiedi::<Giochi>("SCSKiller", testo, |_, f| {
+            f.in_fondo::<Giochi, PathBuf>(
+                &t("Scarico SCSKiller"),
+                true,
+                |ferma, av| {
+                    let mb = |b: u64| usize::try_from(b >> 20).unwrap_or(usize::MAX);
+                    scskiller::ottieni(ferma, &|fatti, totale| av.con_unita(mb(fatti), mb(totale), "MB"))
+                },
+                |_, programma, f| apri_shader(&programma, f),
+            );
+        });
+    }
+}
+
+fn apri_shader(programma: &std::path::Path, f: &mut Finestra) {
+    if let Err(e) = organizer_core::processo::apri_programma(programma) {
+        f.attenzione("SCSKiller", e.to_string());
+    }
+}
+
 impl Scheda for Giochi {
     fn titolo(&self) -> &'static str {
         TITOLO
@@ -1178,6 +1222,7 @@ impl Scheda for Giochi {
         if cambiato {
             self.elenca(f);
         }
+        self.shader(ui, f);
         self.a_mano(ui, f);
         self.problemi(ui, f);
         if self.letti.as_ref().is_some_and(|v| v.giochi.is_empty()) {
