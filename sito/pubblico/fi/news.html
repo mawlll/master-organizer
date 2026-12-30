@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Uutta</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>Uusi osio ”Pelasta levyltä”: kopioi vikaantuvan aseman tiedostot toiselle levylle. Lähdettä vain luetaan, lukukelvoton tiedosto ei pysäytä työtä ja kopiointia voi jatkaa.</li>
+        <li>Levyjen kunto: asema merkitään tilaan ”VIALLINEN”, kun järjestelmä kirjaa luku- tai kirjoitusvirheitä, vaikka SMART tai Windows pitäisi sitä terveenä (Linuxissa, jos järjestelmäloki on luettavissa; Macissa ei tarkisteta).</li>
+        <li>Puhelin: pelipaneelissa on nyt sivut ja oma teema jokaiselle pelille. Kohdassa ”Pelinäkymät puhelimessa” valitset tietokoneella, mitkä sivut näytetään, missä järjestyksessä ja millä lohkoilla. Vaatii Android-sovelluksen 0.2.14.</li>
+        <li>Ottelu puhelimessa myös peleissä League of Legends, Rocket League, StarCraft II, Forza Horizon 5 ja Assetto Corsa; Steam-peleissä näet saavutukset.</li>
+        <li>Esinekauppa ja buildit peleihin Dota 2 ja League of Legends, vain katselu: puhelin ei osta mitään.</li>
+        <li>Ottelun lopun yhteenveto ja tallennetut ottelut (League of Legends ja Dota 2): ne pysyvät tietokoneella ilman pelaajien nimiä 90 päivää ja enintään 500.</li>
+        <li>Pelit: ”Lataa SCSKiller” hakee sen viralliselta sivulta muiden tekijöiden ilmaisen ohjelman, joka kääntää varjostimet ennen pelaamista.</li>
+        <li>Huomattavat rajoitukset: uusia League of Legends -ominaisuuksia ei ole vielä kokeiltu oikeassa ottelussa. Pelejä Counter-Strike 2, Rocket League, StarCraft II, Forza Horizon 5 ja Assetto Corsa ei ole kokeiltu pelissä.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>Puhelin: kun ”Ilmoita puhelimiin, kun peli käynnistyy” on käytössä Etäkäyttö-osiossa ja tietokoneella käynnistyy peli, paritettu puhelin saa ilmoituksen; sitä napauttamalla avautuu pelipaneeli, jossa näkyy tietokoneen suorituskyky. Tarvitaan Android-sovellus 0.2.13.</li>
         <li>Dota 2 ja Counter-Strike 2: kun ”Lähetä puhelimeen myös ottelun tiedot (Dota 2 ja Counter-Strike 2)” on käytössä, paneeli näyttää myös ottelun Valven Game State Integrationin kautta. Master Organizer kirjoittaa oman tiedostonsa pelin kansioon, eikä käynnissä olevaan peliin kosketa.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
+  <div class="giro">Master Organizer 0.31.0 · avoin lähdekoodi (GPL-3.0) · tehty Clauden avulla, Anthropic
     <p>Vapaa ohjelmisto, toimitetaan ”sellaisenaan”, ilman takuuta. Ei yhteyttä Microsoftiin, Linux-jakeluihin tai mainittuihin tietolähteisiin; tavaramerkit kuuluvat omistajilleen.</p>
     <p><a href="/fi/docs.html">Ohjeet</a> · <a href="/fi/privacy.html">Tietosuoja ja evästeet</a> · <a href="/fi/legal.html">Oikeudellinen huomautus</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Újdonságok</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>Új „Mentés lemezről” rész: a meghibásodó meghajtó fájljait másik lemezre másolja. A forrást csak olvassa, egy olvashatatlan fájl nem állítja le a munkát, és a másolás folytatható.</li>
+        <li>Lemezek állapota: a meghajtó „HIBÁS” jelölést kap, ha a rendszer olvasási vagy írási hibákat naplóz, akkor is, ha a SMART vagy a Windows egészségesnek mondja (Linuxon, ha a rendszernapló olvasható; Macen nincs ellenőrizve).</li>
+        <li>Telefon: a játékpanelnek mostantól oldalai vannak, minden játékhoz saját témával. A „Játékképernyők a telefonon” részben a számítógépen választhatja ki, mely oldalak jelenjenek meg, milyen sorrendben és milyen blokkokkal. Ehhez az Android-alkalmazás 0.2.14 verziója kell.</li>
+        <li>Meccs a telefonon a League of Legends, a Rocket League, a StarCraft II, a Forza Horizon 5 és az Assetto Corsa esetében is; a Steam-játékoknál a teljesítményeket is megnézheti.</li>
+        <li>Tárgybolt és buildek a Dota 2 és a League of Legends játékhoz, csak megtekintésre: a telefon nem vásárol semmit.</li>
+        <li>Meccs végi összegzés és mentett meccsek (League of Legends és Dota 2): a számítógépen maradnak, játékosnevek nélkül, 90 napig és legfeljebb 500 darab.</li>
+        <li>Játékok: a „SCSKiller letöltése” a hivatalos oldaláról tölti le más szerzők ingyenes programját, amely játék előtt lefordítja a shadereket.</li>
+        <li>Tudnivaló korlátok: az új League of Legends funkciókat még nem próbáltuk ki valódi meccsben. A Counter-Strike 2, a Rocket League, a StarCraft II, a Forza Horizon 5 és az Assetto Corsa játékban nem lett kipróbálva.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>Telefon: a Távoli részben a „Értesítse a telefonokat, amikor elindul egy játék” beállítással, amikor a PC-n elindul egy játék, a párosított telefon értesítést kap; rákoppintva megnyílik a játékpanel a PC teljesítményével. A 0.2.13-as Android-alkalmazás szükséges hozzá.</li>
         <li>Dota 2 és Counter-Strike 2: a „A meccsadatok küldése is a telefonra (Dota 2 és Counter-Strike 2)” beállítással a panel a meccset is mutatja, a Valve Game State Integration funkcióján keresztül. A Master Organizer egy saját fájlt ír a játék mappájába, a futó játékhoz pedig nem nyúl.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
+  <div class="giro">Master Organizer 0.31.0 · nyílt forráskódú (GPL-3.0) · az Anthropic Claude-jával készült
     <p>Szabad szoftver „adott állapotban”, garancia nélkül. Nincs kapcsolatban a Microsofttal, a Linux-disztribúciókkal és a megemlített adatforrásokkal; a védjegyek tulajdonosaiké.</p>
     <p><a href="/hu/docs.html">Dokumentáció</a> · <a href="/hu/privacy.html">Adatvédelem és sütik</a> · <a href="/hu/legal.html">Jogi nyilatkozat</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>新功能</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>新增“从磁盘抢救”版块：把正在损坏的磁盘上的文件复制到另一块磁盘。源盘只读，无法读取的文件不会中断任务，复制可以续传。</li>
+        <li>磁盘健康：当系统日志记录读写故障时，即使 SMART 或 Windows 认为磁盘正常，该磁盘也会被标记为“出错”（Linux 上需系统日志可读取；Mac 上不检查）。</li>
+        <li>手机：游戏面板现在分页显示，每款游戏有专属主题。在“手机上的游戏屏幕”中，可在电脑上选择显示哪些页面、顺序和区块。需要 Android 应用 0.2.14。</li>
+        <li>手机上的对局显示现在也支持 League of Legends、Rocket League、StarCraft II、Forza Horizon 5 和 Assetto Corsa；Steam 游戏可以查看成就。</li>
+        <li>Dota 2 和 League of Legends 的物品商店与出装，仅供查看：手机不会购买任何东西。</li>
+        <li>对局结束总结和已保存的对局（League of Legends 和 Dota 2）：保存在电脑上，不含玩家名称，保留 90 天，最多 500 场。</li>
+        <li>游戏：“下载 SCSKiller”会从其官方页面获取一款由其他作者开发的免费程序，用于在游玩前编译着色器。</li>
+        <li>需要了解的限制：League of Legends 的新功能尚未在真实对局中试过。Counter-Strike 2、Rocket League、StarCraft II、Forza Horizon 5 和 Assetto Corsa 尚未在游戏中试过。</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>手机：在“远程”部分启用“游戏启动时通知手机”后，当电脑上有游戏启动时，配对的手机会收到提醒；点按提醒即可打开游戏面板，查看电脑性能。需要 Android 应用 0.2.13。</li>
         <li>Dota 2 和 Counter-Strike 2：启用“同时把比赛数据发送到手机（Dota 2 和 Counter-Strike 2）”后，面板还会通过 Valve 的 Game State Integration 显示比赛。Master Organizer 会在游戏文件夹中写入一个它自己的文件，运行中的游戏不会被改动。</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
+  <div class="giro">Master Organizer 0.31.0 · 开源（GPL-3.0）· 由 Claude（Anthropic）协助制作
     <p>自由软件，按“现状”提供，不附带任何保证。与 Microsoft、Linux 发行版或所提及的数据来源无关联；商标归其各自所有者所有。</p>
     <p><a href="/zh/docs.html">使用文档</a> · <a href="/zh/privacy.html">隐私和 Cookie</a> · <a href="/zh/legal.html">法律声明</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

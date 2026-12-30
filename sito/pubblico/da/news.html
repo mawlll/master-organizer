@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Nyheder</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>Ny sektion „Red fra en disk“: kopierer filerne fra et defekt drev til en anden disk. Kilden læses kun, en ulæselig fil stopper ikke opgaven, og kopieringen kan genoptages.</li>
+        <li>Diskens tilstand: et drev markeres som „FEJLBEHÆFTET“, når systemet logger læse- eller skrivefejl, selv om SMART eller Windows kalder det sundt (på Linux, hvis systemloggen kan læses; kontrolleres ikke på Mac).</li>
+        <li>Telefon: spilpanelet har nu sider, med et tema til hvert spil. Under „Spilskærme på telefonen“ vælger du på pc&#x27;en, hvilke sider der skal vises, i hvilken rækkefølge og med hvilke blokke. Det kræver Android-appen 0.2.14.</li>
+        <li>Kampen på telefonen også for League of Legends, Rocket League, StarCraft II, Forza Horizon 5 og Assetto Corsa; for Steam-spil kan du se præstationerne.</li>
+        <li>Genstandsbutik og builds til Dota 2 og League of Legends, kun visning: telefonen køber ikke noget.</li>
+        <li>Opsummering efter kampen og gemte kampe (League of Legends og Dota 2): de bliver på pc&#x27;en, uden spillernavne, i 90 dage og højst 500.</li>
+        <li>Spil: „Hent SCSKiller“ henter fra den officielle side et gratis program fra andre udviklere, som kompilerer shadere, før du spiller.</li>
+        <li>Begrænsninger at kende: de nye League of Legends-funktioner er endnu ikke prøvet i en rigtig kamp. Counter-Strike 2, Rocket League, StarCraft II, Forza Horizon 5 og Assetto Corsa er ikke prøvet i spillet.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>Telefon: med «Giv telefonerne besked, når et spil starter», i afsnittet Fjernstyring, får den parrede telefon en besked, når et spil starter på pc&#x27;en; et tryk på den åbner spilpanelet med pc&#x27;ens ydeevne. Det kræver Android-appen 0.2.13.</li>
         <li>Dota 2 og Counter-Strike 2: med «Send også kampdata til telefonen (Dota 2 og Counter-Strike 2)» viser panelet også kampen, via Valves Game State Integration. Master Organizer skriver sin egen fil i spillets mappe, og det kørende spil bliver ikke rørt.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · lavet med Claude fra Anthropic
+  <div class="giro">Master Organizer 0.31.0 · open source (GPL-3.0) · lavet med Claude fra Anthropic
     <p>Fri software leveret »som den er«, uden garanti. Ingen tilknytning til Microsoft, Linux-distributioner eller de nævnte datakilder; varemærker tilhører deres ejere.</p>
     <p><a href="/da/docs.html">Dokumentation</a> · <a href="/da/privacy.html">Privatliv og cookies</a> · <a href="/da/legal.html">Juridiske oplysninger</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

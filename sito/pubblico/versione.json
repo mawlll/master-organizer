@@ -1,38 +1,34 @@
 {
- "versione": "0.30.0",
+ "versione": "0.31.0",
  "sha256": {
-  "windows": "32b15041fb9021d9944974e698466748e61aa55ca230df9c3be53fd720866d95",
-  "linux": "31890e7f34be06a7fa1d33623416ae96b2118cdd376fa2aad4c773c60a706af6",
-  "mac-arm64": "0213137eb1c1a88a147d4b389565b254d5cc218df72a016a2a449af464900ba7",
-  "mac-x86_64": "d68bdef34de8f8a47fca9a9e154816a263b6f29c1b4203d5174c0bc44b41cf25"
+  "windows": "81e1f7d8cf387860a92e31f028decce10a4262613db19a6ed8bc1df3e758d729",
+  "linux": "2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0"
  },
  "firme": {
-  "windows-setup": "b92bc56811f8c083f41f938528ab83bc6705fa9bdc5aca6daabd463e9f2a98dc15ddc4acca7fe11aecd25664a47ad2d29d2edadccc9b5861bd11ba6189c68f08",
-  "windows-portatile": "5642941fbf3cad607edf88ba05046d964945d9f1631c6626c099e96890d06e1da2933e0cf95e16ab92cb5c7d78ec1fdc9ebb1ea7e007b4d4ba7d555593e32003",
-  "linux-appimage": "575b84c5f9cae52664d5a06bd6bb3344d48b7f662d419f9ce737cfad2433a511030cf219b6b06685e762c46b5c6fe05dd69e230aee8afa6f9f005139dbca7c0a",
-  "linux-binario": "e352872ba6be2655b1dc2778c10c867e452905577bd2acda6f1562a4242a611215b9f3335371688fb3b868f6eff5f4709ae54a6489cde6649b12154c7c586503",
-  "linux-deb": "a78e527f851c7dd93ae9190506ac3ee2ac244ebbbd8fc898eaf7d8c84c131c574e75bcb85ad34cf4cb9d9fcffe254f807c669e759a67a9256776bb6e16649401",
-  "linux-arch": "824b20484965965f4efa7d00de19019f04b455a75fa739b9137441fda11556a957d93e62df63653ab7e3ab283b7c3811e10fcdbd402ec9fd2bb92e4f5cdc2105",
-  "linux-rpm": "2adbc7e10caa2524db1c3482f4d6fac4a49e9ce8db170c8f9a60e94620fb8ff9b31a6a7e9637cd70b05363aa882813a1a9597e2d66073450ff5b52ca499cb004",
-  "mac-arm64": "982d37b3b2658b15f51a9a79f9a58c7f6f5e75a535eb198dd76310937a721a95fde83891fe4f99bc3f601c48ebb15c55af7496d8056328ce4c50c156e60cd20e",
-  "mac-x86_64": "13bae6240942bc19af39e7d16745d4bdbd06af2a3f713f59f798370aaa771a93c4a4b6b88532705f777b88f301978c906add26bbb2111103ebb272dece8fb507"
+  "windows-setup": "0dc3f68f35b72d7447c62f3e35c925443f1cf92712ae763a6cf37ce0c1975c5a899e1936d18dc0a71526a0f13059bfba35565e40a9b4e48b27b172e7a8a55808",
+  "windows-portatile": "7d1504ef6d3da254894e92352e3bbf39dae18dc4f5755c610fb3e338a130cae44b9c53dd72be4c82a24ad30874d63ecea8c3681e2806e7d8b21d4c94a50ef70f",
+  "linux-appimage": "20b60856fd148987d62db4dab9390fa4821b7f86c5e5c0d0ea1f84201996f15205c94faeb9b0537275f4a53b7afc9d395ccecd55b5fb393037c0a9463bab0b0e",
+  "linux-binario": "c3df1546dc04fefb11111c39a705b562de045256f563dbb61200cc594797840897fc906feb0f66b58a5dc827f1df2ea84a4f40b5d2117296dfa951c002e4d501",
+  "linux-deb": "102b4a2ebfde812d11e6278b32fa6d60cb2a738fe600b515b81f8a367cd94bf2facd0bd3159fde621d8e0bbaa4ece78f5b605089269104a79e31707fa15e500a",
+  "linux-arch": "0e8d87de7e2937a185c9d08b6ebdfe166db9237bf24659df8915f115d80407d525fb724413958e7de21f22e194fc56a41a9684b4095f939356b5b1cc1b0a1a00",
+  "linux-rpm": "c85f86ababbb8e7b2b9c2227ab7ffd7ff82aaaca51220ffa65737314f655e6ed52227c697b1d99d9728e20bf7a4d40d3da379dbb4ce4cca62b350e94b3fbb00a"
  },
  "novita": {
   "it": {
    "voci": [
-    "Telefono: con \u00abAvvisa i telefoni quando parte un gioco\u00bb, nella sezione Remoto, quando sul PC parte un gioco il telefono abbinato riceve un avviso; toccandolo si apre il pannello di gioco con le prestazioni del PC. Serve l'app Android 0.2.13.",
-    "Dota 2 e Counter-Strike 2: con \u00abManda al telefono anche i dati della partita (Dota 2 e Counter-Strike 2)\u00bb il pannello mostra anche la partita, tramite la Game State Integration di Valve. Master Organizer scrive un suo file nella cartella del gioco, e il gioco aperto non viene toccato.",
-    "Abbinamento senza fotocamera: sotto il QR c'\u00e8 \u00abCopia il codice\u00bb, da incollare nell'app."
+    "Nuova sezione \u00abSalva da un disco\u00bb: copia su un altro disco i file di un'unit\u00e0 che sta cedendo. L'origine si legge soltanto, un file illeggibile non ferma il lavoro e la copia si pu\u00f2 riprendere.",
+    "Salute dei dischi: un disco si segnala \u00abIN ERRORE\u00bb quando il sistema registra guasti di lettura o di scrittura, anche se SMART o Windows lo dicono sano (su Linux se il registro di sistema si pu\u00f2 leggere; sul Mac non si controlla).",
+    "Telefono: pannello di gioco a pagine, con un tema per gioco. In \u00abSchermate di gioco sul telefono\u00bb scegli sul PC quali pagine mostrare, in che ordine e con quali blocchi. Serve l'app Android 0.2.14."
    ],
-   "totale": 10
+   "totale": 8
   },
   "en": {
    "voci": [
-    "Phone: with \u201cNotify phones when a game starts\u201d, in the Remote section, when a game starts on the PC the paired phone gets an alert; tapping it opens the game panel with the PC's performance. It needs Android app 0.2.13.",
-    "Dota 2 and Counter-Strike 2: with \u201cSend the match data to the phone too (Dota 2 and Counter-Strike 2)\u201d the panel also shows the match, through Valve's Game State Integration. Master Organizer writes a file of its own in the game folder, and the running game is not touched.",
-    "Pairing without the camera: below the QR code there is \u201cCopy the code\u201d, to paste into the app."
+    "New \u201cRescue from a disk\u201d section: copies the files of a failing drive to another disk. The source is only read, an unreadable file does not stop the job and the copy can be resumed.",
+    "Disk health: a drive is flagged as \u201cFAILING\u201d when the system logs read or write faults, even if SMART or Windows call it healthy (on Linux if the system log can be read; not checked on Mac).",
+    "Phone: the game panel now has pages, with a theme for each game. In \u201cGame screens on the phone\u201d you choose on the PC which pages to show, in what order and with which blocks. It needs Android app 0.2.14."
    ],
-   "totale": 10
+   "totale": 8
   }
  }
 }

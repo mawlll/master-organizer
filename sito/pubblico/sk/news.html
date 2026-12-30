@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novinky</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>Nová sekcia “Zachrániť z disku”: kopíruje súbory z disku, ktorý zlyháva, na iný disk. Zdroj sa iba číta, nečitateľný súbor prácu nezastaví a kopírovanie možno obnoviť.</li>
+        <li>Stav diskov: disk je označený ako “V PORUCHE”, keď systémové záznamy hlásia chyby čítania alebo zápisu, aj keď ho SMART alebo Windows považujú za zdravý (v Linuxe, ak sa dá systémový záznam čítať; na Macu sa nekontroluje).</li>
+        <li>Telefón: herný panel má teraz stránky s témou pre každú hru. V časti “Herné obrazovky na telefóne” si na PC vyberiete, ktoré stránky sa zobrazia, v akom poradí a s akými blokmi. Vyžaduje aplikáciu pre Android 0.2.14.</li>
+        <li>Zápas na telefóne aj pre League of Legends, Rocket League, StarCraft II, Forza Horizon 5 a Assetto Corsa; pri hrách zo Steamu si môžete pozrieť úspechy.</li>
+        <li>Obchod s predmetmi a buildy pre Dota 2 a League of Legends, iba na prezeranie: telefón nič nekupuje.</li>
+        <li>Zhrnutie na konci zápasu a uložené zápasy (League of Legends a Dota 2): zostávajú na PC, bez mien hráčov, 90 dní a najviac 500.</li>
+        <li>Hry: “Stiahnuť SCSKiller” stiahne z jeho oficiálnej stránky bezplatný program od iných autorov, ktorý skompiluje shadery pred hraním.</li>
+        <li>Obmedzenia, o ktorých treba vedieť: novinky pre League of Legends ešte neboli vyskúšané v skutočnom zápase. Counter-Strike 2, Rocket League, StarCraft II, Forza Horizon 5 a Assetto Corsa neboli vyskúšané v hre.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>Telefón: s voľbou „Upozorniť telefóny, keď sa spustí hra“, v sekcii Vzdialený prístup, dostane spárovaný telefón upozornenie, keď sa na PC spustí hra; ťuknutím naň sa otvorí herný panel s výkonom PC. Je potrebná aplikácia pre Android 0.2.13.</li>
         <li>Dota 2 a Counter-Strike 2: s voľbou „Posielať do telefónu aj údaje zápasu (Dota 2 a Counter-Strike 2)“ ukazuje panel aj zápas, cez Game State Integration od Valve. Master Organizer zapíše do priečinka hry vlastný súbor a spustenej hry sa nedotýka.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
+  <div class="giro">Master Organizer 0.31.0 · open source (GPL-3.0) · vytvorené s Claude od Anthropic
     <p>Slobodný softvér poskytovaný „tak, ako je“, bez záruky. Nemá žiadnu súvislosť so spoločnosťou Microsoft, distribúciami Linuxu ani uvedenými zdrojmi dát; ochranné známky patria ich majiteľom.</p>
     <p><a href="/sk/docs.html">Dokumentácia</a> · <a href="/sk/privacy.html">Súkromie a cookies</a> · <a href="/sk/legal.html">Právne upozornenie</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>Novidades</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 2026-12-27</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 2026-12-30</h3></summary>
+      <ul>
+        <li>Nova secção “Salvar de um disco”: copia os ficheiros de um disco que está a falhar para outro disco. A origem só é lida, um ficheiro ilegível não interrompe o trabalho e a cópia pode ser retomada.</li>
+        <li>Saúde dos discos: um disco é assinalado como “COM ERROS” quando os registos do sistema indicam falhas de leitura ou escrita, mesmo que o SMART ou o Windows o considerem saudável (no Linux se o registo do sistema puder ser lido; no Mac não é verificado).</li>
+        <li>Telefone: o painel de jogo passa a ter páginas, com um tema para cada jogo. Em “Ecrãs de jogo no telefone” escolhe no PC que páginas mostrar, por que ordem e com que blocos. Requer a app Android 0.2.14.</li>
+        <li>Partida no telefone também para League of Legends, Rocket League, StarCraft II, Forza Horizon 5 e Assetto Corsa; nos jogos Steam podem ver-se as conquistas.</li>
+        <li>Loja de itens e builds de Dota 2 e League of Legends, apenas para consulta: o telefone não compra nada.</li>
+        <li>Resumo de fim de partida e partidas guardadas (League of Legends e Dota 2): ficam no PC, sem nomes de jogadores, durante 90 dias e no máximo 500.</li>
+        <li>Jogos: “Transferir o SCSKiller” obtém da sua página oficial um programa gratuito de outros autores que compila os shaders antes de jogar.</li>
+        <li>Limites a saber: as novidades de League of Legends ainda não foram experimentadas numa partida real. Counter-Strike 2, Rocket League, StarCraft II, Forza Horizon 5 e Assetto Corsa não foram experimentados em jogo.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 2026-12-27</h3></summary>
       <ul>
         <li>Telemóvel: com «Avisar os telemóveis quando um jogo começa», na secção Remoto, quando um jogo arranca no PC, o telemóvel emparelhado recebe um aviso; ao tocar-lhe abre-se o painel de jogo com o desempenho do PC. É necessária a aplicação Android 0.2.13.</li>
         <li>Dota 2 e Counter-Strike 2: com «Enviar também ao telemóvel os dados da partida (Dota 2 e Counter-Strike 2)», o painel mostra também a partida, através da Game State Integration da Valve. O Master Organizer escreve um ficheiro próprio na pasta do jogo, e o jogo aberto não é tocado.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
+  <div class="giro">Master Organizer 0.31.0 · código aberto (GPL-3.0) · feito com o Claude da Anthropic
     <p>Software livre fornecido «no estado em que se encontra», sem garantia. Sem ligação à Microsoft, às distribuições Linux nem às fontes de dados mencionadas; as marcas pertencem aos respetivos proprietários.</p>
     <p><a href="/pt/docs.html">Documentação</a> · <a href="/pt/privacy.html">Privacidade e cookies</a> · <a href="/pt/legal.html">Aviso legal</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>

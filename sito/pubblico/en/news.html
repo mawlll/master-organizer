@@ -99,7 +99,18 @@
   <section id="novita" class="novita">
     <div class="giro">
       <h2>What's new</h2>
-      <details class="ver" open><summary><h3>0.30.0 · 27 December 2026</h3></summary>
+      <details class="ver" open><summary><h3>0.31.0 · 30 December 2026</h3></summary>
+      <ul>
+        <li>New “Rescue from a disk” section: copies the files of a failing drive to another disk. The source is only read, an unreadable file does not stop the job and the copy can be resumed.</li>
+        <li>Disk health: a drive is flagged as “FAILING” when the system logs read or write faults, even if SMART or Windows call it healthy (on Linux if the system log can be read; not checked on Mac).</li>
+        <li>Phone: the game panel now has pages, with a theme for each game. In “Game screens on the phone” you choose on the PC which pages to show, in what order and with which blocks. It needs Android app 0.2.14.</li>
+        <li>Match on the phone for League of Legends, Rocket League, StarCraft II, Forza Horizon 5 and Assetto Corsa too; for Steam games you can see the achievements.</li>
+        <li>Item shop and builds for Dota 2 and League of Legends, view only: the phone does not buy anything.</li>
+        <li>End-of-match summary and saved matches (League of Legends and Dota 2): they stay on the PC, without player names, for 90 days and at most 500.</li>
+        <li>Games: “Download SCSKiller” gets from its official page a free program by other authors that compiles shaders before you play.</li>
+        <li>Limits to know: the new League of Legends features have not been tried in a real match yet. Counter-Strike 2, Rocket League, StarCraft II, Forza Horizon 5 and Assetto Corsa have not been tried in game.</li>
+      </ul></details>
+      <details class="ver"><summary><h3>0.30.0 · 27 December 2026</h3></summary>
       <ul>
         <li>Phone: with “Notify phones when a game starts”, in the Remote section, when a game starts on the PC the paired phone gets an alert; tapping it opens the game panel with the PC&#x27;s performance. It needs Android app 0.2.13.</li>
         <li>Dota 2 and Counter-Strike 2: with “Send the match data to the phone too (Dota 2 and Counter-Strike 2)” the panel also shows the match, through Valve&#x27;s Game State Integration. Master Organizer writes a file of its own in the game folder, and the running game is not touched.</li>
@@ -392,7 +403,7 @@
 </main>
 
 <footer>
-  <div class="giro">Master Organizer 0.30.0 · open source (GPL-3.0) · made with Claude by Anthropic
+  <div class="giro">Master Organizer 0.31.0 · open source (GPL-3.0) · made with Claude by Anthropic
     <p>Free software provided "as is", without warranty. Not affiliated with Microsoft, Linux distributions or the data sources mentioned; trademarks belong to their owners.</p>
     <p><a href="/en/docs.html">Documentation</a> · <a href="/en/privacy.html">Privacy and cookies</a> · <a href="/en/legal.html">Legal notice</a> · <a href="https://github.com/mawlll/master-organizer" rel="noopener">GitHub</a></p>
   </div>
