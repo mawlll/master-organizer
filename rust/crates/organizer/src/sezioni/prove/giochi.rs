@@ -548,6 +548,12 @@ fn scskiller_si_propone_e_prima_si_dice_cos_e() {
     p.ambiente("LOCALAPPDATA", Some(&p.d.join("vuota").display().to_string()));
     let mut h = banco::apri("Giochi");
     banco::aspetta(&mut h);
+    if !organizer_core::giochi::scskiller::disponibile() {
+        // solo per processori a 64 bit di Intel e AMD (mai sul Mac): altrove non si propone
+        use egui_kittest::kittest::Queryable;
+        assert!(h.query_by_role_and_label(egui::Role::Button, &t("Scarica SCSKiller")).is_none());
+        return;
+    }
     premi(&mut h, &t("Scarica SCSKiller"));
     let d = messaggio(&mut h).unwrap();
     assert!(d.contains("GitHub") && d.contains("120 MB") && d.contains("ban"), "{d}");
