@@ -239,7 +239,11 @@ fn anr_si_mette_dopo_il_si_e_si_toglie() {
     organizer_core::impostazioni::metti_generale("avviso_giochi", "1".into()).unwrap();
     let aperti: organizer_core::giochi::tempo::ApertiFinti = Arc::new(Vec::new);
     p.innesta("giochi.aperti", aperti);
-    let mut h = apri_letta(&p, Sistema::Windows);
+    // ANR vuole una scheda NVIDIA: si mette prima che l'elenco si legga di nuovo
+    giochi_finti(&p, Sistema::Windows);
+    p.innesta("giochi.nvidia", true);
+    let mut h = banco::apri("Upscaler");
+    banco::aspetta(&mut h);
     p.innesta("giochi.impronte", finto::anr_scaricato());
     let dll = p.d.join("Giochi/Conlui").join(anr::ENTRATA);
     scegli(&mut h, "Conlui");

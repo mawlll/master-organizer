@@ -61,6 +61,7 @@
 "ANR c'è già.": "ANR 已经存在。",
 "ANR di Apex Compute mette una sua rete neurale al posto del DLSS. È l'unica cosa qui non libera: gratis ma senza licenza, si scarica solo se premi «Metti ANR», e solo per giochi in singolo o offline.": "Apex Compute 的 ANR 用它自己的神经网络替代 DLSS。它是这里唯一不自由的东西：免费但没有许可证，只有点击«安装 ANR»才会下载，并且仅用于单人或离线游戏。",
 "ANR di Apex Compute è gratis ma NON è software libero: non ha nessuna licenza pubblicata. Master Organizer non lo ha controllato dentro e non l'ha mai provato in un gioco vero.": "Apex Compute 的 ANR 免费，但它不是自由软件：它没有发布任何许可证。Master Organizer 没有检查过它的内部，也从未在真正的游戏中试过它。",
+"ANR prende il posto del DLSS di NVIDIA: qui non vedo una scheda NVIDIA, quindi non si mette.": "ANR 取代 NVIDIA 的 DLSS：这里没有检测到 NVIDIA 显卡，因此不安装。",
 "ANR prende il posto del DLSS: in questo gioco il DLSS non si vede, quindi qui non si mette.": "ANR 会取代 DLSS 的位置：这款游戏里看不到 DLSS，所以不会在这里安装。",
 "ANR qui si mette solo nei giochi per Windows, su Windows o su Linux con Proton.": "ANR 在这里只能装进 Windows 游戏，系统为 Windows 或带 Proton 的 Linux。",
 "ANR è accanto a «{0}». Avvia il gioco e accendi DLSS nelle impostazioni grafiche. F11 mostra o nasconde la scritta di ANR; le sue impostazioni stanno in anr\\anr.ini. Se il gioco non parte o si vede male, premi «Togli ANR».": "ANR 已放在«{0}»旁边。启动游戏，在画质设置中开启 DLSS。按 F11 显示或隐藏 ANR 的文字提示；它的设置在 anr\\anr.ini 中。如果游戏无法启动或画面异常，请点击«移除 ANR»。",

@@ -388,6 +388,9 @@
   ]
  },
  "novita": {
+  "0.32.1": [
+   "«DLSS a FSR»: bez karty NVIDIA sa ANR už neinštaluje, pretože tam sa nespustí, a program povie prečo."
+  ],
   "0.32.0": [
    "„DLSS a FSR“: ANR (Apex Neural Rendering) sa dá pridať do hier s DLSS. Sťahuje sa, len ak o to požiadaš, je zadarmo, ale nie je to slobodný softvér (bez licencie), je len pre hry pre jedného hráča alebo offline a nikdy nebol vyskúšaný v skutočnej hre.",
    "Na webe v časti Funkcie: zoznam doplnkových súčastí, ktoré program sťahuje na požiadanie, s oficiálnou stránkou a licenciou."

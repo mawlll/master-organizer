@@ -388,6 +388,9 @@
   ]
  },
  "novita": {
+  "0.32.1": [
+   "«DLSS ir FSR»: be NVIDIA vaizdo plokštės ANR nebediegiamas, nes ten jis nepasileidžia, ir programa paaiškina kodėl."
+  ],
   "0.32.0": [
    "«DLSS ir FSR»: ANR (Apex Neural Rendering) galima įdiegti į žaidimus su DLSS. Jis atsisiunčiamas tik jums paprašius, yra nemokamas, bet tai nėra laisvoji programinė įranga (nėra licencijos), skirtas tik vieno žaidėjo arba neprisijungus žaidžiamiems žaidimams ir niekada nebuvo išbandytas tikrame žaidime.",
    "Svetainėje, skiltyje «Funkcijos»: papildomų komponentų, kuriuos programa atsisiunčia paprašius, sąrašas su oficialiu puslapiu ir licencija."

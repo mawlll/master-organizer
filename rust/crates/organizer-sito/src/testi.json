@@ -34,6 +34,16 @@
  },
  "versioni": [
   {
+   "versione": "0.32.1",
+   "data": "2026-12-31",
+   "it": [
+    "«DLSS e FSR»: senza una scheda NVIDIA «Metti ANR» non mette più niente, perché lì ANR non parte, e il programma dice il motivo."
+   ],
+   "en": [
+    "“DLSS and FSR”: without an NVIDIA card “Install ANR” no longer installs anything, because ANR does not start there, and the program says why."
+   ]
+  },
+  {
    "versione": "0.32.0",
    "data": "2026-12-31",
    "it": [

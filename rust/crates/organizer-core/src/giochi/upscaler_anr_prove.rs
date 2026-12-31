@@ -59,7 +59,7 @@ fn aperti(p: &Prova, quali: Vec<PathBuf>) {
 fn pronto(p: &Prova) -> (Gioco, PathBuf) {
     p.sistema(Sistema::Windows);
     p.casa(&p.d.join("casa"));
-    p.innesta("giochi.nvidia", false);
+    p.innesta("giochi.nvidia", true);
     aperti(p, Vec::new());
     p.file_byte("Giochi/Drago/bin/x64/drago.exe", &finto::a_64_bit());
     p.file("Giochi/Drago/bin/x64/nvngx_dlss.dll", "di NVIDIA");
@@ -195,6 +195,10 @@ fn quando_non_si_mette() {
     // online, anti-cheat
     assert!(mette(&Gioco { online: Some(Gioca::Contro), ..g.clone() }).is_err());
     assert!(mette(&Gioco { anticheat: vec!["BattlEye".into()], ..g.clone() }).unwrap_err().to_string().contains("BattlEye"));
+    // senza scheda NVIDIA
+    p.innesta("giochi.nvidia", false);
+    assert!(mette(&g).unwrap_err().to_string().contains("NVIDIA"));
+    p.innesta("giochi.nvidia", true);
     // senza DLSS
     let mut sa = guarda_adesso(&g);
     sa.dlss = false;

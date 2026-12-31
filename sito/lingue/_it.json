@@ -388,6 +388,9 @@
   ]
  },
  "novita": {
+  "0.32.1": [
+   "«DLSS e FSR»: senza una scheda NVIDIA «Metti ANR» non mette più niente, perché lì ANR non parte, e il programma dice il motivo."
+  ],
   "0.32.0": [
    "«DLSS e FSR»: nei giochi con DLSS si può mettere ANR (Apex Neural Rendering). Si scarica solo se lo chiedi, è gratis ma non è software libero (nessuna licenza), solo per giochi in singolo o offline, e non è mai stato provato in un gioco vero.",
    "Sul sito, in «Funzioni», l'elenco dei componenti extra che il programma scarica a richiesta, con pagina ufficiale e licenza."

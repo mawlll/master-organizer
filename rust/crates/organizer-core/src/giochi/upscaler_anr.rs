@@ -162,6 +162,10 @@ pub fn perche_no(anticheat: &[String], online: bool, sa: &Sa) -> Option<String> 
         Messo::DaAltri => return Some(t("ANR c'è già, ma non l'ha messo Master Organizer: non lo tocco.")),
         Messo::No => {}
     }
+    // senza una scheda NVIDIA il gioco non carica la libreria: provato su AMD, Windows e Proton
+    if !super::nvidia() {
+        return Some(t("ANR prende il posto del DLSS di NVIDIA: qui non vedo una scheda NVIDIA, quindi non si mette."));
+    }
     if sa.messo != Messo::No {
         return Some(t("Qui c'è già OptiScaler: i due insieme non si mettono, togli prima quello."));
     }
