@@ -1,38 +1,36 @@
 {
- "versione": "0.31.0",
+ "versione": "0.32.0",
  "sha256": {
-  "windows": "81e1f7d8cf387860a92e31f028decce10a4262613db19a6ed8bc1df3e758d729",
-  "linux": "2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0",
-  "mac-arm64": "f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96",
-  "mac-x86_64": "bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f"
+  "windows": "5c18f84c03f506910f757ae601215962538236898409b7ca7d50804c8767a6f0",
+  "linux": "4e1e8bd57050695bb182feb94ea13be58127c74c2d37c529e0263798d0cf5a79",
+  "mac-arm64": "adfecf8dbab7cb3781b279a579f82ba309e1540b9f95c19e27cadbd304751173",
+  "mac-x86_64": "da9fbcb22d655a820fc0c8bb52f60f01220e06dcd27dd3da0ddb53e92b837551"
  },
  "firme": {
-  "windows-setup": "0dc3f68f35b72d7447c62f3e35c925443f1cf92712ae763a6cf37ce0c1975c5a899e1936d18dc0a71526a0f13059bfba35565e40a9b4e48b27b172e7a8a55808",
-  "windows-portatile": "7d1504ef6d3da254894e92352e3bbf39dae18dc4f5755c610fb3e338a130cae44b9c53dd72be4c82a24ad30874d63ecea8c3681e2806e7d8b21d4c94a50ef70f",
-  "linux-appimage": "20b60856fd148987d62db4dab9390fa4821b7f86c5e5c0d0ea1f84201996f15205c94faeb9b0537275f4a53b7afc9d395ccecd55b5fb393037c0a9463bab0b0e",
-  "linux-binario": "c3df1546dc04fefb11111c39a705b562de045256f563dbb61200cc594797840897fc906feb0f66b58a5dc827f1df2ea84a4f40b5d2117296dfa951c002e4d501",
-  "linux-deb": "102b4a2ebfde812d11e6278b32fa6d60cb2a738fe600b515b81f8a367cd94bf2facd0bd3159fde621d8e0bbaa4ece78f5b605089269104a79e31707fa15e500a",
-  "linux-arch": "0e8d87de7e2937a185c9d08b6ebdfe166db9237bf24659df8915f115d80407d525fb724413958e7de21f22e194fc56a41a9684b4095f939356b5b1cc1b0a1a00",
-  "linux-rpm": "c85f86ababbb8e7b2b9c2227ab7ffd7ff82aaaca51220ffa65737314f655e6ed52227c697b1d99d9728e20bf7a4d40d3da379dbb4ce4cca62b350e94b3fbb00a",
-  "mac-arm64": "d7343597e388443e101d1f3f1bfa8b3faf12c4e6d1a9fca85f7330da6567b5dc79e62209861a75efbd150fd2ca131fb15fe83fcc3238918dd423df4ec151fb03",
-  "mac-x86_64": "f6354cd5abc9f7cdc10a525d2b332c32bea5b0681d4252117b83b6f68d45915a57bf4e102e4fa742090fb1dd503a0e463f1152fa4314e7157d767f2433f87a0e"
+  "windows-setup": "c8d4dad007b398167b53819560d1803de677a2a2921a4d1b760801ed23499a96228466644a972bb3d7a1fa37f7a2ec8d151bf5447bf2fc209d08cbf8db8f9907",
+  "windows-portatile": "0821fd83df44af2ee5d2f3763e184e045ebb3c86210ec2b9792a141e46647c5aa241c536b49ce7d181fec21deaaaac58fcd4ed5fcfe595dc805a5afe9c515005",
+  "linux-appimage": "d6692c4e71a414ca8cd2f6ea3f82929256fafe08a4225d2cca834c4137b82ba5422febcbe2499a90bd4c13a86f3330180f336014fedf2ef0c007284bfe3f4409",
+  "linux-binario": "941a1857901f9a80965c44729fbc5b5af82b6fb5a241fcd8317231692cc021f23af775f0b8073e098f84861e68cc4ea69e4a4871f161607cfb493adaf1bc3e03",
+  "linux-deb": "99639bd99de7f60c4526f06af78fa6e631bcc4c6733de42b866a29badf770d19af2a9ddd0755cbc002d56174db716956333a0c9edf7bb54a83c72bb5773d0303",
+  "linux-arch": "c0da19bde4213d37079986547e2fd314894af2b257ea1cec18f8579edbec242e81d48a49a561414561076d09c3b576e4062027d4f950d66e5866721e773e150b",
+  "linux-rpm": "16177cf335f079707836f1fb5649fb6be90e7381365be2f0c458b0b2937b122620b501463b8073424a8cc2f76460260892455fba20a5622efd615a4dfe608707",
+  "mac-arm64": "7dc46ac7520ab9086c6ade041258041ef0563b855fb8079bd72b94c83cf15d91f4bc4f538f66e061c9a785cf38aa258b1a59fd784e88d702deed62a43b50e701",
+  "mac-x86_64": "e255da56227960cac5ff7ceafce23e4212430f24579e09256a98dedf2543f3686e38cb7b387be53b041b44be060feea8af8ba3135922fc575fd18a28f62beb07"
  },
  "novita": {
   "it": {
    "voci": [
-    "Nuova sezione \u00abSalva da un disco\u00bb: copia su un altro disco i file di un'unit\u00e0 che sta cedendo. L'origine si legge soltanto, un file illeggibile non ferma il lavoro e la copia si pu\u00f2 riprendere.",
-    "Salute dei dischi: un disco si segnala \u00abIN ERRORE\u00bb quando il sistema registra guasti di lettura o di scrittura, anche se SMART o Windows lo dicono sano (su Linux se il registro di sistema si pu\u00f2 leggere; sul Mac non si controlla).",
-    "Telefono: pannello di gioco a pagine, con un tema per gioco. In \u00abSchermate di gioco sul telefono\u00bb scegli sul PC quali pagine mostrare, in che ordine e con quali blocchi. Serve l'app Android 0.2.14."
+    "\u00abDLSS e FSR\u00bb: nei giochi con DLSS si pu\u00f2 mettere ANR (Apex Neural Rendering). Si scarica solo se lo chiedi, \u00e8 gratis ma non \u00e8 software libero (nessuna licenza), solo per giochi in singolo o offline, e non \u00e8 mai stato provato in un gioco vero.",
+    "Sul sito, in \u00abFunzioni\u00bb, l'elenco dei componenti extra che il programma scarica a richiesta, con pagina ufficiale e licenza."
    ],
-   "totale": 8
+   "totale": 2
   },
   "en": {
    "voci": [
-    "New \u201cRescue from a disk\u201d section: copies the files of a failing drive to another disk. The source is only read, an unreadable file does not stop the job and the copy can be resumed.",
-    "Disk health: a drive is flagged as \u201cFAILING\u201d when the system logs read or write faults, even if SMART or Windows call it healthy (on Linux if the system log can be read; not checked on Mac).",
-    "Phone: the game panel now has pages, with a theme for each game. In \u201cGame screens on the phone\u201d you choose on the PC which pages to show, in what order and with which blocks. It needs Android app 0.2.14."
+    "\u201cDLSS and FSR\u201d: ANR (Apex Neural Rendering) can be put in games with DLSS. It is downloaded only if you ask, it is free of charge but not free software (no license), only for single-player or offline games, and it has never been tried in a real game.",
+    "On the site, under Features: the list of extra components the program downloads on request, with official page and license."
    ],
-   "totale": 8
+   "totale": 2
   }
  }
 }
