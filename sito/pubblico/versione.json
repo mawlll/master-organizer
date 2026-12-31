@@ -1,36 +1,34 @@
 {
- "versione": "0.32.0",
+ "versione": "0.32.1",
  "sha256": {
-  "windows": "5c18f84c03f506910f757ae601215962538236898409b7ca7d50804c8767a6f0",
-  "linux": "4e1e8bd57050695bb182feb94ea13be58127c74c2d37c529e0263798d0cf5a79",
-  "mac-arm64": "adfecf8dbab7cb3781b279a579f82ba309e1540b9f95c19e27cadbd304751173",
-  "mac-x86_64": "da9fbcb22d655a820fc0c8bb52f60f01220e06dcd27dd3da0ddb53e92b837551"
+  "windows": "588e27207e0670429c4179d1153af62b3e106056f23e4bcdb4cf5f31c53c09a4",
+  "linux": "cc5dacc6fb62eba6e1c0ae488580dff08c04418afd5c1027a052e9b1d710d81e",
+  "mac-arm64": "87db8f77b068074c692b00305440d0fa836743da5e718386abb9df798d5fc68a",
+  "mac-x86_64": "74ebf1497ddfc16da20e45b737f3d82fc1c8fe5592b7d0a6778d5c5739f10cb1"
  },
  "firme": {
-  "windows-setup": "c8d4dad007b398167b53819560d1803de677a2a2921a4d1b760801ed23499a96228466644a972bb3d7a1fa37f7a2ec8d151bf5447bf2fc209d08cbf8db8f9907",
-  "windows-portatile": "0821fd83df44af2ee5d2f3763e184e045ebb3c86210ec2b9792a141e46647c5aa241c536b49ce7d181fec21deaaaac58fcd4ed5fcfe595dc805a5afe9c515005",
-  "linux-appimage": "d6692c4e71a414ca8cd2f6ea3f82929256fafe08a4225d2cca834c4137b82ba5422febcbe2499a90bd4c13a86f3330180f336014fedf2ef0c007284bfe3f4409",
-  "linux-binario": "941a1857901f9a80965c44729fbc5b5af82b6fb5a241fcd8317231692cc021f23af775f0b8073e098f84861e68cc4ea69e4a4871f161607cfb493adaf1bc3e03",
-  "linux-deb": "99639bd99de7f60c4526f06af78fa6e631bcc4c6733de42b866a29badf770d19af2a9ddd0755cbc002d56174db716956333a0c9edf7bb54a83c72bb5773d0303",
-  "linux-arch": "c0da19bde4213d37079986547e2fd314894af2b257ea1cec18f8579edbec242e81d48a49a561414561076d09c3b576e4062027d4f950d66e5866721e773e150b",
-  "linux-rpm": "16177cf335f079707836f1fb5649fb6be90e7381365be2f0c458b0b2937b122620b501463b8073424a8cc2f76460260892455fba20a5622efd615a4dfe608707",
-  "mac-arm64": "7dc46ac7520ab9086c6ade041258041ef0563b855fb8079bd72b94c83cf15d91f4bc4f538f66e061c9a785cf38aa258b1a59fd784e88d702deed62a43b50e701",
-  "mac-x86_64": "e255da56227960cac5ff7ceafce23e4212430f24579e09256a98dedf2543f3686e38cb7b387be53b041b44be060feea8af8ba3135922fc575fd18a28f62beb07"
+  "windows-setup": "2ff858e0c735bbf153ead59b3d2436b5b97ef28b25b0ee0f7208e3ded0fa60d332b389456b6ebea6ef08ad4159c88be4e34b6ba3ada25a7ee5130b5e58296c01",
+  "windows-portatile": "b4f28657fbff966246fb9bdd79a714ed7a92c4867d1fa56c5f2ee542ea6c00289a43673e1c7451e5f641a512318fc73b802b3776b795e5e97d1035d82e78c006",
+  "linux-appimage": "7e2ba43b49fbf7cc04bbd4849d09206b34f9bb48ac8d80c9bef70786640fa873b6ef4ffd6ecc03f5b4f7961dbf760a77df2d36067fd4c4581c66ce5dfcbe2a0e",
+  "linux-binario": "c0c94a666d685f0ffe9b3b071353f2770d99c187ec5acaadb210f2ce502624447eca6a284ded3b2e6c7858e62b04a64ec1f28848d6da7fcb2c24dddd509c6f04",
+  "linux-deb": "64a2337f89c66b7f12bd739b9d96d3cadc6e601c8be2ea30470536dd42dc6c259e1ca827f00b9ce2edd61ab682ea6490da8c63d08788a75eac5ae79d14f9710b",
+  "linux-arch": "70d25b43cbbebc6bb863da78f1b3185b282377382ef9eaf82701dfe7334a28296d6f138e34541902aadb07bc314a0171fb468942ca2a9181f02064659cc74004",
+  "linux-rpm": "a42b514b9a4816afe0c2cc522e2312aeba8ffbc5db0c67d3685eab62166b23e6ef7ed50f172d7e0448969934129a08eba4288667ea946de137367734ac582103",
+  "mac-arm64": "2e926ff0faed41469d821a87bda4ad7fb5982a581ddd23d4e6211c26ec61ed7ba81550ce4dd99e0f58cd74aab68ce5528081b2d0119f17911be17e94a743a00f",
+  "mac-x86_64": "229024dea43e7e1e1c59522694cb0dcbccabd45f7ca94d8d18812b8df301bec07e7489014f8c80b765ce0ab5b86296c9558f6846a623c8abdf4738a8f01b8307"
  },
  "novita": {
   "it": {
    "voci": [
-    "\u00abDLSS e FSR\u00bb: nei giochi con DLSS si pu\u00f2 mettere ANR (Apex Neural Rendering). Si scarica solo se lo chiedi, \u00e8 gratis ma non \u00e8 software libero (nessuna licenza), solo per giochi in singolo o offline, e non \u00e8 mai stato provato in un gioco vero.",
-    "Sul sito, in \u00abFunzioni\u00bb, l'elenco dei componenti extra che il programma scarica a richiesta, con pagina ufficiale e licenza."
+    "\u00abDLSS e FSR\u00bb: senza una scheda NVIDIA \u00abMetti ANR\u00bb non mette pi\u00f9 niente, perch\u00e9 l\u00ec ANR non parte, e il programma dice il motivo."
    ],
-   "totale": 2
+   "totale": 1
   },
   "en": {
    "voci": [
-    "\u201cDLSS and FSR\u201d: ANR (Apex Neural Rendering) can be put in games with DLSS. It is downloaded only if you ask, it is free of charge but not free software (no license), only for single-player or offline games, and it has never been tried in a real game.",
-    "On the site, under Features: the list of extra components the program downloads on request, with official page and license."
+    "\u201cDLSS and FSR\u201d: without an NVIDIA card \u201cInstall ANR\u201d no longer installs anything, because ANR does not start there, and the program says why."
    ],
-   "totale": 2
+   "totale": 1
   }
  }
 }
