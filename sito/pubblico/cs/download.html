@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>jediný soubor, novější distribuce</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Stažení</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Stejné okno na Macu. Karta Programy instaluje přes Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Macy s čipem Apple (M1 a novější)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Stažení</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Macy s procesorem Intel</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Stažení</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">Aplikace pro telefon, která ovládá Master Organizer na PC. Má vlastní čísla verzí, jiná než program.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage je jediný soubor, který běží téměř na každé 64bitové distribuci, i starší: stačí mu glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 nebo novější). Balíčky vyžadují glibc 2.35 (Ubuntu 22.04, Debian 12, Arch nebo novější) a přidají Master Organizer do nabídky aplikací.</p>
+      <p class="requisiti">Vyžaduje macOS 12 Monterey nebo novější. Otevřete soubor .dmg a přetáhněte Master Organizer do složky Aplikace.</p>
+      <div class="avviso">
+        <strong>Při prvním spuštění může macOS hlásit, že nemůže ověřit vývojáře.</strong>
+        Stává se to u aplikací, které Apple nepodepsal. Zkontrolujte, že otisk SHA-256 odpovídá tomu výše (v Terminálu: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), pak otevřete Nastavení systému, Soukromí a zabezpečení, a zvolte „Přesto otevřít“.
+      </div>
       <p class="requisiti">APK se stahuje jen z tohoto webu a z GitHub: v Play Store není. Když soubor otevřete, Android požádá o povolení instalace z neznámých zdrojů pro aplikaci, kterou ho otevíráte (prohlížeč nebo správce souborů): pro tuto instalaci ho povolte. Potom v Master Organizer na PC zapněte <strong>Vzdálený přístup</strong> a naskenujte QR kód aplikací.</p>
       <div class="avviso">
         <strong>Před instalací zkontrolujte podpis.</strong>

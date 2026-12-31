@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>једна датотека, новије дистрибуције</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Преузимање</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Исти прозор на Mac-у. Картица Програми инсталира помоћу Homebrew-а.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac са Apple чипом (M1 и новији)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Преузимање</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac са Intel процесором</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Преузимање</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">Апликација за телефон која управља програмом Master Organizer на рачунару. Има своје бројеве верзија, различите од бројева програма.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage је једна датотека која ради на готово свакој 64-битној дистрибуцији, и старијој: довољан јој је glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 или новије). Пакетима је потребан glibc 2.35 (Ubuntu 22.04, Debian 12, Arch или новије) и они додају Master Organizer у мени апликација.</p>
+      <p class="requisiti">Потребан је macOS 12 Monterey или новији. Отворите .dmg датотеку и превуците Master Organizer у фасциклу Апликације.</p>
+      <div class="avviso">
+        <strong>При првом покретању macOS може јавити да не може да провери програмера.</strong>
+        То се дешава са апликацијама које Apple није потписао. Проверите да SHA-256 отисак одговара горњем (у Terminal-у: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), затим отворите Подешавања система, Приватност и безбедност, и изаберите „Ипак отвори“.
+      </div>
       <p class="requisiti">APK се преузима само са овог сајта и са GitHub-а: није на Play Store-у. Када отворите датотеку, Android тражи да дозволите инсталације из непознатих извора за апликацију којом је отварате (прегледач или менаџер датотека): дозволите то за ову инсталацију. Затим у програму Master Organizer на рачунару укључите <strong>Даљински приступ</strong> и скенирајте QR код апликацијом.</p>
       <div class="avviso">
         <strong>Пре инсталације проверите потпис.</strong>

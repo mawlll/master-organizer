@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>un singur fișier, distribuții recente</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Descărcare</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Aceeași fereastră pe un Mac. Fila Programe instalează cu Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac cu cip Apple (M1 și mai noi)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Descărcare</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac cu procesor Intel</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Descărcare</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">Aplicația de telefon care controlează Master Organizer de pe PC. Are propriile numere de versiune, diferite de cele ale programului.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage este un singur fișier care rulează pe aproape orice distribuție pe 64 de biți, chiar și mai veche: îi ajunge glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 sau mai noi). Pachetele necesită glibc 2.35 (Ubuntu 22.04, Debian 12, Arch sau mai noi) și adaugă Master Organizer în meniul aplicațiilor.</p>
+      <p class="requisiti">Necesită macOS 12 Monterey sau mai nou. Deschide fișierul .dmg și trage Master Organizer în dosarul Aplicații.</p>
+      <div class="avviso">
+        <strong>La prima pornire, macOS poate spune că nu poate verifica dezvoltatorul.</strong>
+        Se întâmplă cu aplicațiile nesemnate de Apple. Verifică dacă amprenta SHA-256 se potrivește cu cea de mai sus (în Terminal: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), apoi deschide Configurări sistem, Confidențialitate și securitate, și alege „Deschide oricum”.
+      </div>
       <p class="requisiti">APK-ul se descarcă doar de pe acest site și de pe GitHub: nu este în Play Store. Când deschizi fișierul, Android îți cere să permiți instalarea din surse necunoscute pentru aplicația cu care îl deschizi (browserul sau managerul de fișiere): permite-o pentru această instalare. Apoi, în Master Organizer pe PC, pornește <strong>La distanță</strong> și scanează codul QR cu aplicația.</p>
       <div class="avviso">
         <strong>Înainte de instalare, verifică semnătura.</strong>

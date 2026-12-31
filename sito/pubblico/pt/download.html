@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>ficheiro único, distribuições recentes</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Transferência</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">A mesma janela num Mac. O separador Programas instala com o Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac com chip da Apple (M1 e posteriores)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Transferência</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac com processador Intel</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Transferência</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">A aplicação para telemóvel que controla o Master Organizer no PC. Tem os seus próprios números de versão, diferentes dos do programa.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">A AppImage é um único ficheiro que funciona em quase todas as distribuições de 64 bits, mesmo nas antigas: basta-lhe a glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 ou posteriores). Os pacotes requerem a glibc 2.35 (Ubuntu 22.04, Debian 12, Arch ou posteriores) e adicionam o Master Organizer ao menu de aplicações.</p>
+      <p class="requisiti">Requer o macOS 12 Monterey ou posterior. Abra o ficheiro .dmg e arraste o Master Organizer para a pasta Aplicações.</p>
+      <div class="avviso">
+        <strong>Na primeira abertura, o macOS pode dizer que não consegue verificar o programador.</strong>
+        Isto acontece com aplicações não assinadas pela Apple. Verifique que a impressão digital SHA-256 coincide com a indicada acima (no Terminal: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), depois abra Definições do Sistema, Privacidade e segurança, e escolha «Abrir na mesma».
+      </div>
       <p class="requisiti">O APK só se transfere deste site e do GitHub: não está na Play Store. Ao abrir o ficheiro, o Android pede-lhe que permita instalações de fontes desconhecidas para a aplicação com que o abre (o navegador ou o gestor de ficheiros): permita-o para esta instalação. Depois, no Master Organizer no PC, ligue <strong>Remoto</strong> e leia o código QR com a aplicação.</p>
       <div class="avviso">
         <strong>Antes de instalar, verifique a assinatura.</strong>

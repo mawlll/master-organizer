@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>один файл, свежие дистрибутивы</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Скачать</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">То же окно на Mac. Вкладка «Программы» устанавливает через Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac с чипом Apple (M1 и новее)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Скачать</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac с процессором Intel</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Скачать</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">Приложение для телефона, которое управляет Master Organizer на компьютере. У него свои номера версий, не такие, как у программы.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage — один файл, который запускается почти на любом 64-разрядном дистрибутиве, в том числе старом: ему достаточно glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 или более поздние). Пакетам нужна glibc 2.35 (Ubuntu 22.04, Debian 12, Arch или более поздние), и они добавляют Master Organizer в меню приложений.</p>
+      <p class="requisiti">Нужна macOS 12 Monterey или новее. Откройте файл .dmg и перетащите Master Organizer в папку «Программы».</p>
+      <div class="avviso">
+        <strong>При первом запуске macOS может сообщить, что не удаётся проверить разработчика.</strong>
+        Так бывает с приложениями, не подписанными Apple. Убедитесь, что отпечаток SHA-256 совпадает с указанным выше (в Терминале: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), затем откройте «Системные настройки», «Конфиденциальность и безопасность» и нажмите «Все равно открыть».
+      </div>
       <p class="requisiti">APK скачивается только с этого сайта и с GitHub: в Play Store его нет. Когда вы откроете файл, Android попросит разрешить установку из неизвестных источников для приложения, которым вы его открываете (браузер или файловый менеджер): разрешите это для этой установки. Затем в Master Organizer на компьютере включите <strong>Удалённый доступ</strong> и отсканируйте QR-код приложением.</p>
       <div class="avviso">
         <strong>Перед установкой проверьте подпись.</strong>

@@ -121,6 +121,14 @@
           <li class="voce"><div class="v-info"><strong>én enkelt fil, nyere distributioner</strong><span class="file">Master-Organizer-0.31.0-linux-x86_64</span><span class="v-peso">57,7 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-linux"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-linux-x86_64" download>Download</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">2d8711099f812bc25433b9e2d457307c969478f99516e71b3c032031da95c8e0</code></details></li>
           </ul>
         </article>
+        <article class="os-scheda" id="macos">
+          <h3>macOS</h3>
+          <p class="sotto">Det samme vindue på en Mac. Fanen Programmer installerer med Homebrew.</p>
+          <ul class="voci">
+          <li class="voce"><div class="v-info"><strong>Mac med Apple-chip (M1 og nyere)</strong><span class="file">Master-Organizer-0.31.0-macos-arm64.dmg</span><span class="v-peso">21,3 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-arm64.dmg" download>Download</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">f4c2f0028e9c38f58d866b9978d837cd3206eb8e857963178b2086d73e9f1a96</code></details></li>
+          <li class="voce"><div class="v-info"><strong>Mac med Intel-processor</strong><span class="file">Master-Organizer-0.31.0-macos-x86_64.dmg</span><span class="v-peso">23,5 MB</span></div><div class="v-azione"><svg class="v-os" aria-hidden="true"><use href="#os-apple"/></svg><a class="bottone" href="/download/Master-Organizer-0.31.0-macos-x86_64.dmg" download>Download</a></div><details class="v-sha"><summary>SHA-256</summary><code class="impronta">bf10079adaf377b9d06756bd4cff921eee38a2df1d2810221bb46f79505c351f</code></details></li>
+          </ul>
+        </article>
         <article class="os-scheda" id="android">
           <h3>Android</h3>
           <p class="sotto">Telefonappen, der styrer Master Organizer på pc'en. Den har sine egne versionsnumre, forskellige fra programmets.</p>
@@ -144,6 +152,11 @@
         <li><code>chmod +x Master-Organizer-0.31.0-linux-x86_64 &amp;&amp; ./Master-Organizer-0.31.0-linux-x86_64</code></li>
       </ul>
       <p class="requisiti">AppImage er én enkelt fil, der kører på næsten enhver 64-bit distribution, også ældre: den kræver kun glibc 2.28 (Debian 10, Ubuntu 20.04, RHEL 8, openSUSE Leap 15 eller senere). Pakkerne kræver glibc 2.35 (Ubuntu 22.04, Debian 12, Arch eller senere) og tilføjer Master Organizer til programmenuen.</p>
+      <p class="requisiti">Kræver macOS 12 Monterey eller nyere. Åbn .dmg-filen, og træk Master Organizer til mappen Programmer.</p>
+      <div class="avviso">
+        <strong>Ved første start kan macOS sige, at udvikleren ikke kan bekræftes.</strong>
+        Det sker med apps, der ikke er signeret af Apple. Tjek, at SHA-256-fingeraftrykket svarer til det ovenfor (i Terminal: <code>shasum -a 256 Master-Organizer-0.31.0-macos-arm64.dmg</code>), åbn derefter Systemindstillinger, Anonymitet &amp; sikkerhed, og vælg »Åbn alligevel«.
+      </div>
       <p class="requisiti">APK'en hentes kun fra dette websted og fra GitHub: den findes ikke i Play Store. Når du åbner filen, beder Android dig tillade installation fra ukendte kilder for den app, du åbner den med (browseren eller filhåndteringen): tillad det til denne installation. Slå derefter <strong>Fjern</strong> til i Master Organizer på pc'en, og scan QR-koden med appen.</p>
       <div class="avviso">
         <strong>Tjek signaturen, før du installerer.</strong>
