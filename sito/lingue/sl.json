@@ -362,9 +362,36 @@
   "a_per": "Podpisan APK, za Android 11 ali novejši.",
   "a_req": "APK se prenese samo s tega spletnega mesta in z GitHub: v Play Store ga ni. Ko datoteko odprete, Android prosi za dovoljenje za namestitve iz neznanih virov za aplikacijo, s katero jo odprete (brskalnik ali upravitelj datotek): dovolite ga za to namestitev. Nato v Master Organizer na računalniku vklopite <strong>Oddaljeni dostop</strong> in z aplikacijo skenirajte kodo QR.",
   "a_avv_t": "Pred namestitvijo preverite podpis.",
-  "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo."
+  "a_avv": "Prstni odtis SHA-256 potrdila, s katerim je podpisan APK, je <code class=\"impronta\">{c}</code>. Z orodji za Android: <code>apksigner verify --print-certs {f}</code>. Posodobitve aplikacije imajo vedno isto potrdilo: Android zavrne namestitev APK, ki ga je podpisal kdo drug, čez obstoječo.",
+  "extra_h2": "Dodatne komponente, prenesene samo na zahtevo",
+  "extra_sotto": "Master Organizer jih ne vsebuje: uporabi jih, če so na voljo, ali jih prenese oziroma namesti, ko to zahtevaš. Vsaka ima svojo licenco in uradno stran.",
+  "extra_usi": [
+   "Video, zvok, ovitki in podatki o datotekah.",
+   "Stiskanje in pretvorba PDF-jev.",
+   "7z, rar in drugi arhivi.",
+   "Arhivi rar, kadar ni 7-Zip.",
+   "Datoteke Matroska (MKV).",
+   "Video AV1 v izbrani kakovosti.",
+   "Blu-ray in M2TS.",
+   "Zajemanje zvočnih CD-jev.",
+   "Zvok brez izgub.",
+   "Podrobnosti o predstavnostnih datotekah.",
+   "Ugotavljanje, zakaj igre zatikajo (Windows).",
+   "FSR namesto DLSS v igrah, ki to dovoljujejo.",
+   "FSR v igrah Unity, ki nimajo ničesar.",
+   "Preizkus hitrosti povezave.",
+   "Nevronska mreža namesto DLSS. Samo za igre za enega igralca ali brez povezave; nikoli preizkušeno v pravi igri."
+  ],
+  "extra_lic": [
+   "lastniška licenca",
+   "brezplačno, brez objavljene licence: ni prosta programska oprema"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS in FSR»: ANR (Apex Neural Rendering) je mogoče dodati v igre z DLSS. Prenese se samo, če to zahtevaš, je brezplačen, vendar ni prosta programska oprema (nima licence), samo za igre za enega igralca ali brez povezave, in ni bil nikoli preizkušen v pravi igri.",
+   "Na spletnem mestu, pod «Funkcije»: seznam dodatnih komponent, ki jih program prenese na zahtevo, z uradno stranjo in licenco."
+  ],
   "0.31.0": [
    "Nov razdelek “Reši z diska”: kopira datoteke z diska, ki odpoveduje, na drug disk. Vir se samo bere, neberljiva datoteka ne ustavi dela in kopiranje je mogoče nadaljevati.",
    "Stanje diskov: disk je označen kot “V OKVARI”, ko sistemski dnevniki beležijo napake pri branju ali pisanju, tudi če ga SMART ali Windows štejeta za zdravega (v Linuxu, če je sistemski dnevnik mogoče prebrati; na Macu se ne preverja).",
@@ -686,6 +713,7 @@
       "razdelek Brezplačne igre, ko pritisneš <strong>Poišči brezplačne igre</strong>, ko odpreš razdelek, če je označeno polje <strong>Išči samodejno, ko odprem to stran</strong>, ali vsakih 6 ur, če vklopiš <strong>Obveščaj me o novih igrah</strong>: program prebere seznam ponudb od Epic Games, Steama (Valve), IndieGala in GamerPower. Ti prejmejo tvoj naslov IP in različico programa; Epic Games in Steam tudi državo, nastavljeno v računalniku, ker se ponudbe med državami razlikujejo. Račun ni potreben in o tvojih igrah se ne pošlje nič. Stran za prevzem igre se odpre v tvojem brskalniku ali v programu trgovine, samo če to zahtevaš; da jo najde, lahko <strong>Prevzemi</strong> za njen naslov vpraša GamerPower. Igre, ki jih označiš kot prevzete, ostanejo na tvojem računalniku;",
       "razdelek Nameščene igre, samo ko pritisneš <strong>Preveri na spletu</strong> in odgovoriš „Da“: program vpraša Steam (Valve), katere od tvojih iger se igrajo po spletu in kateri anti-cheat navajajo, ter z GitHuba (GitHub, Inc.) prenese trenutni seznam anti-cheatov (projekt AreWeAntiCheatYet). Steam prejme tvoj naslov IP, različico programa in, za igre iz Steama, njihovo številko v trgovini, za druge pa ime (pri ročno dodanih tako, kot je bilo vpisano), ne pa tvojega računa; GitHub prejme tvoj naslov IP in različico programa. Odgovori ostanejo v tvojem računalniku. Vse drugo v razdelku se prebere iz računalnika (kar tja zapišejo trgovine, mape iger), brez omrežnih zahtev;",
       "razdelek DLSS in FSR, samo ko pritisneš <strong>Dodaj OptiScaler</strong> in odgovoriš „Da“, in samo prvič, ko so potrebni: OptiScaler, AMD-jeva knjižnica FSR (FidelityFX) in, za igre Unity, ki ga potrebujejo, UnityUpscalerBridge se prenesejo z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP in različico programa. Kontrolna vsota vsake datoteke se preveri in o tvojih igrah se ne pošlje nič. OptiScaler nato deluje znotraj igre: Master Organizer izklopi njegovo iskanje novih različic, ki bi ga sicer opravljal sam;",
+      "Razdelek «DLSS in FSR», samo ko pritisneš <strong>Dodaj ANR</strong> in odgovoriš «Da», in samo prvič: ANR (Apex Neural Rendering, brezplačen, vendar ni prosta programska oprema, brez objavljene licence) se prenese z GitHuba (GitHub, Inc.), ki dobi tvoj naslov IP in različico programa, preveri pa se njegova kontrolna vsota SHA-256. Nato deluje znotraj igre: Master Organizer ga ni pregledal.",
       "razdelek Zatikanje v igrah (samo Windows), samo ko pritisneš <strong>Namesti</strong> in odgovoriš „Da“: Stuttometer se prenese z GitHuba (GitHub, Inc.), ki prejme tvoj naslov IP in različico programa, in preveri se njegova kontrolna vsota SHA-256. Master Organizer prebere posnetek iz datoteke, ki jo Stuttometer zapiše v računalnik, in ga ne pošlje nikomur;",
       "razdelek Mediji, podatki in ovitki, ko to zahtevate: iskani naslov in avtor skupaj z vašim naslovom IP prispeta do TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) ali AniList, vsak pod svojim obvestilom o zasebnosti; nekateri so zunaj Evropske unije;",
       "Igre in telefon, trgovina in buildi League of Legends: ko jih odprete na telefonu, računalnik prenese katalog in slike iz Data Dragon (Riot Games), ki prejme vaš naslov IP;",

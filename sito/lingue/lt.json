@@ -362,9 +362,36 @@
   "a_per": "Pasirašytas APK, skirtas Android 11 ar naujesnei.",
   "a_req": "APK atsisiunčiamas tik iš šios svetainės ir iš GitHub: jo nėra Play Store. Kai atidarote failą, Android paprašo leisti diegti iš nežinomų šaltinių tai programėlei, kuria jį atidarote (naršyklei ar failų tvarkyklei): leiskite tai šiam diegimui. Tada kompiuteryje, Master Organizer, įjunkite <strong>Nuotolinė prieiga</strong> ir programėle nuskaitykite QR kodą.",
   "a_avv_t": "Prieš diegdami patikrinkite parašą.",
-  "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK."
+  "a_avv": "Sertifikato, kuriuo pasirašytas APK, SHA-256 kontrolinė suma yra <code class=\"impronta\">{c}</code>. Su Android įrankiais: <code>apksigner verify --print-certs {f}</code>. Programėlės atnaujinimai visada turi tą patį sertifikatą: Android atsisako ant jos įdiegti kieno nors kito pasirašytą APK.",
+  "extra_h2": "Papildomi komponentai, atsisiunčiami tik paprašius",
+  "extra_sotto": "Master Organizer jų neturi savyje: naudoja juos, jei jie yra, arba atsisiunčia ar įdiegia, kai to paprašote. Kiekvienas turi savo licenciją ir oficialų puslapį.",
+  "extra_usi": [
+   "Vaizdo įrašai, garsas, viršeliai ir failų informacija.",
+   "PDF glaudinimas ir konvertavimas.",
+   "7z, rar ir kiti archyvai.",
+   "Rar archyvai, kai nėra 7-Zip.",
+   "Matroska (MKV) failai.",
+   "AV1 vaizdo įrašai pasirinkta kokybe.",
+   "Blu-ray ir M2TS.",
+   "Garso CD kopijavimas.",
+   "Garsas be nuostolių.",
+   "Išsami medijos failų informacija.",
+   "Išsiaiškina, kodėl žaidimai stringa (Windows).",
+   "FSR vietoj DLSS žaidimuose, kurie tai leidžia.",
+   "FSR Unity žaidimuose, kurie nieko neturi.",
+   "Ryšio greičio testas.",
+   "Neuroninis tinklas vietoj DLSS. Tik vieno žaidėjo arba neprisijungus žaidžiamiems žaidimams; niekada neišbandytas tikrame žaidime."
+  ],
+  "extra_lic": [
+   "nuosavybinė licencija",
+   "nemokama, be paskelbtos licencijos: tai nėra laisvoji programinė įranga"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS ir FSR»: ANR (Apex Neural Rendering) galima įdiegti į žaidimus su DLSS. Jis atsisiunčiamas tik jums paprašius, yra nemokamas, bet tai nėra laisvoji programinė įranga (nėra licencijos), skirtas tik vieno žaidėjo arba neprisijungus žaidžiamiems žaidimams ir niekada nebuvo išbandytas tikrame žaidime.",
+   "Svetainėje, skiltyje «Funkcijos»: papildomų komponentų, kuriuos programa atsisiunčia paprašius, sąrašas su oficialiu puslapiu ir licencija."
+  ],
   "0.31.0": [
    "Naujas skyrius „Gelbėti iš disko“: nukopijuoja gendančio disko failus į kitą diską. Šaltinis tik skaitomas, neperskaitomas failas darbo nesustabdo, o kopijavimą galima tęsti.",
    "Diskų būklė: diskas pažymimas „GENDA“, kai sistema užfiksuoja skaitymo ar rašymo klaidas, net jei SMART ar Windows laiko jį sveiku (Linux sistemoje, jei galima perskaityti sistemos žurnalą; Mac netikrinta).",
@@ -686,6 +713,7 @@
       "skyrius Nemokami žaidimai, kai paspaudžiate <strong>Ieškoti nemokamų žaidimų</strong>, kai atidarote skyrių, jei pažymėjote <strong>Ieškoti automatiškai, kai atidarau šį puslapį</strong>, arba kas 6 valandas, jei įjungėte <strong>Pranešti apie naujus žaidimus</strong>: programa perskaito pasiūlymų sąrašą iš Epic Games, Steam (Valve), IndieGala ir GamerPower. Jie gauna jūsų IP adresą ir programos versiją; Epic Games ir Steam dar ir kompiuteryje nustatytą šalį, nes pasiūlymai įvairiose šalyse skiriasi. Paskyros nereikia ir apie jūsų žaidimus nieko nesiunčiama. Žaidimo atsiėmimo puslapis atidaromas jūsų naršyklėje arba parduotuvės programoje, tik jums paprašius; kad jį rastų, <strong>Atsiimti</strong> gali paklausti GamerPower jo adreso. Žaidimų, kuriuos pažymite kaip atsiimtus, sąrašas lieka jūsų kompiuteryje;",
       "skyrius Įdiegti žaidimai, tik kai paspaudžiate <strong>Patikrinti internete</strong> ir atsakote „Taip“: programa paklausia Steam (Valve), kurie iš jūsų žaidimų žaidžiami internete ir kokį anti-cheat jie nurodo, ir iš GitHub (GitHub, Inc.) atsisiunčia dabartinį anti-cheat sąrašą (projektas AreWeAntiCheatYet). Steam gauna jūsų IP adresą, programos versiją ir, Steam žaidimų atveju, jų numerį parduotuvėje, kitų žaidimų pavadinimą (pridėtų rankomis tokį, kokį įrašėte), bet ne jūsų paskyrą; GitHub gauna jūsų IP adresą ir programos versiją. Atsakymai lieka jūsų kompiuteryje. Visa kita skyriuje nuskaitoma iš kompiuterio (tai, ką jame įrašo parduotuvės, žaidimų aplankai), be tinklo užklausų;",
       "skyrius DLSS ir FSR, tik kai paspaudžiate <strong>Įdiegti OptiScaler</strong> ir atsakote „Taip“, ir tik pirmą kartą, kai jų prireikia: OptiScaler, AMD FSR biblioteka (FidelityFX) ir, Unity žaidimams, kuriems jo reikia, UnityUpscalerBridge atsisiunčiami iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą ir programos versiją. Kiekvieno failo kontrolinė suma patikrinama, ir apie jūsų žaidimus nieko nesiunčiama. Vėliau OptiScaler veikia žaidimo viduje: Master Organizer išjungia jo naujų versijų paiešką, kurią kitaip jis atliktų pats;",
+      "Skiltis «DLSS ir FSR», tik kai paspaudžiate <strong>Įdiegti ANR</strong> ir atsakote «Taip», ir tik pirmą kartą: ANR (Apex Neural Rendering, nemokamas, bet tai nėra laisvoji programinė įranga, nėra paskelbtos licencijos) atsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą ir programos versiją, ir patikrinama jo SHA-256 kontrolinė suma. Tada jis veikia žaidimo viduje: Master Organizer jo netikrino.",
       "skyrius Trūkčiojimai žaidimuose (tik Windows), tik kai paspaudžiate <strong>Įdiegti</strong> ir atsakote „Taip“: Stuttometer atsisiunčiamas iš GitHub (GitHub, Inc.), kuris gauna jūsų IP adresą ir programos versiją, ir patikrinama jo SHA-256 kontrolinė suma. Master Organizer nuskaito įrašą iš failo, kurį Stuttometer įrašo kompiuteryje, ir niekam jo nesiunčia;",
       "skyrius Medija, duomenys ir viršeliai, jums paprašius: ieškomas pavadinimas ir autorius kartu su jūsų IP adresu pasiekia TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) arba AniList, kiekvienas pagal savo privatumo pranešimą; kai kurie yra už Europos Sąjungos ribų;",
       "Žaidimai ir telefonas, League of Legends parduotuvė ir buildai: kai juos atidarote telefone, kompiuteris atsisiunčia katalogą ir paveikslėlius iš Data Dragon (Riot Games), kuris gauna jūsų IP adresą;",

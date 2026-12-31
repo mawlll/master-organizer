@@ -1,7 +1,7 @@
 {
  "titolare": "mawlll",
  "contatto": "https://github.com/mawlll/master-organizer/issues",
- "aggiornato_iso": "2026-12-30",
+ "aggiornato_iso": "2026-12-31",
  "mesi": {
   "it": [
    "gennaio",
@@ -33,6 +33,18 @@
   ]
  },
  "versioni": [
+  {
+   "versione": "0.32.0",
+   "data": "2026-12-31",
+   "it": [
+    "«DLSS e FSR»: nei giochi con DLSS si può mettere ANR (Apex Neural Rendering). Si scarica solo se lo chiedi, è gratis ma non è software libero (nessuna licenza), solo per giochi in singolo o offline, e non è mai stato provato in un gioco vero.",
+    "Sul sito, in «Funzioni», l'elenco dei componenti extra che il programma scarica a richiesta, con pagina ufficiale e licenza."
+   ],
+   "en": [
+    "“DLSS and FSR”: ANR (Apex Neural Rendering) can be put in games with DLSS. It is downloaded only if you ask, it is free of charge but not free software (no license), only for single-player or offline games, and it has never been tried in a real game.",
+    "On the site, under Features: the list of extra components the program downloads on request, with official page and license."
+   ]
+  },
   {
    "versione": "0.31.0",
    "data": "2026-12-30",
@@ -1069,7 +1081,30 @@
     "a_per": "APK firmato, per Android 11 o successivo.",
     "a_req": "L'APK si scarica solo da questo sito e da GitHub: non c'è nel Play Store. Quando apri il file, Android chiede di consentire l'installazione da origini sconosciute all'app con cui lo apri (il browser o il gestore dei file): consentila per questa installazione. Poi, in Master Organizer sul PC, accendi il <strong>Remoto</strong> e inquadra il QR con l'app.",
     "a_avv_t": "Prima di installare, controlla la firma.",
-    "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
+    "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro.",
+    "extra_h2": "Componenti extra, scaricati solo a richiesta",
+    "extra_sotto": "Master Organizer non li contiene: li usa se ci sono, oppure li scarica o li installa quando lo chiedi tu. Ognuno ha la sua licenza e la sua pagina ufficiale.",
+    "extra_usi": [
+     "Video, audio, copertine e informazioni sui file.",
+     "Comprimere e convertire PDF.",
+     "Archivi 7z, rar e altri.",
+     "Archivi rar quando manca 7-Zip.",
+     "File Matroska (MKV).",
+     "Video AV1 con la qualità scelta.",
+     "Blu-ray e M2TS.",
+     "Copia dei CD audio.",
+     "Audio senza perdita.",
+     "Dettagli dei file multimediali.",
+     "Scoprire perché i giochi scattano (Windows).",
+     "FSR al posto di DLSS, nei giochi che lo permettono.",
+     "FSR nei giochi Unity che non hanno niente.",
+     "Prova della velocità della connessione.",
+     "Una rete neurale al posto del DLSS. Solo per giochi in singolo o offline; mai provato in un gioco vero."
+    ],
+    "extra_lic": [
+     "licenza proprietaria",
+     "gratis, nessuna licenza pubblicata: non è software libero"
+    ]
    },
    "legale": {
     "privacy_file": "privacy.html",
@@ -1131,6 +1166,7 @@
         "sezione Giochi gratis, quando premi <strong>Cerca i giochi gratis</strong>, quando apri la sezione se hai messo la spunta <strong>Cerca da solo quando apro questa pagina</strong>, oppure ogni 6 ore se hai acceso <strong>Avvisami dei giochi nuovi</strong>: il programma legge l'elenco delle offerte da Epic Games, Steam (Valve), IndieGala e GamerPower. Ricevono il tuo indirizzo IP e la versione del programma; Epic Games e Steam anche il Paese impostato nel computer, perché le offerte cambiano da un Paese all'altro. Non serve un account e dei tuoi giochi non si invia niente. La pagina per riscattare un gioco si apre nel tuo browser o nel programma del negozio, solo se lo chiedi; per trovarla, <strong>Riscatta</strong> può chiederne l'indirizzo a GamerPower. L'elenco dei giochi che segni come presi resta sul tuo computer;",
         "sezione Giochi installati, solo quando premi <strong>Controlla online</strong> e rispondi «Sì»: il programma chiede a Steam (Valve) quali dei tuoi giochi si giocano online e quale anti-cheat dichiarano, e scarica da GitHub (GitHub, Inc.) l'elenco aggiornato degli anti-cheat (progetto AreWeAntiCheatYet). Steam riceve il tuo indirizzo IP, la versione del programma e, per i giochi di Steam, il loro numero nel negozio, per gli altri il nome (quelli aggiunti a mano come li hai scritti), ma non il tuo account; GitHub riceve il tuo indirizzo IP e la versione del programma. Le risposte restano sul tuo computer. Tutto il resto della sezione si legge dal computer (quello che scrivono i negozi, le cartelle dei giochi), senza richieste in rete;",
         "sezione DLSS e FSR, solo quando premi <strong>Metti OptiScaler</strong> e rispondi «Sì», e solo la prima volta che servono: OptiScaler, la libreria FSR di AMD (FidelityFX) e, per i giochi Unity che ne hanno bisogno, UnityUpscalerBridge si scaricano da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma. Di ogni file si controlla l'impronta, e dei tuoi giochi non si invia niente. OptiScaler poi lavora dentro il gioco: Master Organizer gli spegne la ricerca delle versioni nuove, che altrimenti farebbe da solo;",
+        "sezione DLSS e FSR, solo quando premi <strong>Metti ANR</strong> e rispondi «Sì», e solo la prima volta: ANR (Apex Neural Rendering, gratis ma non software libero, nessuna licenza pubblicata) si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma, e se ne controlla l'impronta SHA-256. Poi lavora dentro il gioco: Master Organizer non lo ha controllato dentro.",
         "sezione Scatti nei giochi (solo su Windows), solo quando premi <strong>Installa</strong> e rispondi «Sì»: Stuttometer si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma, e se ne controlla l'impronta SHA-256. Master Organizer legge la registrazione dal file che Stuttometer scrive sul computer e non la invia a nessuno;",
         "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea;",
         "sezione Giochi e telefono, negozio e build di League of Legends: quando li apri sul telefono, il PC scarica catalogo e immagini da Data Dragon (Riot Games), che riceve il tuo indirizzo IP;",
@@ -2337,7 +2373,30 @@
     "a_per": "Signed APK, for Android 11 or later.",
     "a_req": "The APK is downloaded only from this site and from GitHub: it is not on the Play Store. When you open the file, Android asks you to allow installs from unknown sources for the app you open it with (the browser or the file manager): allow it for this install. Then, in Master Organizer on the PC, turn on <strong>Remote</strong> and scan the QR code with the app.",
     "a_avv_t": "Before installing, check the signature.",
-    "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
+    "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else.",
+    "extra_h2": "Extra components, downloaded only on request",
+    "extra_sotto": "Master Organizer does not contain them: it uses them if they are there, or downloads or installs them when you ask. Each has its own license and official page.",
+    "extra_usi": [
+     "Video, audio, covers and file information.",
+     "PDF compression and conversion.",
+     "7z, rar and other archives.",
+     "Rar archives when 7-Zip is missing.",
+     "Matroska (MKV) files.",
+     "AV1 video at the chosen quality.",
+     "Blu-ray and M2TS.",
+     "Audio CD ripping.",
+     "Lossless audio.",
+     "Media file details.",
+     "Finding out why games stutter (Windows).",
+     "FSR instead of DLSS, in games that allow it.",
+     "FSR in Unity games that have nothing.",
+     "Connection speed test.",
+     "A neural network instead of DLSS. Single-player or offline games only; never tried in a real game."
+    ],
+    "extra_lic": [
+     "proprietary license",
+     "free of charge, no published license: not free software"
+    ]
    },
    "legale": {
     "privacy_file": "privacy.html",
@@ -2399,6 +2458,7 @@
         "Free games section, when you press <strong>Find free games</strong>, when you open the section if you ticked <strong>Search automatically when I open this page</strong>, or every 6 hours if you turned on <strong>Notify me about new games</strong>: the program reads the list of offers from Epic Games, Steam (Valve), IndieGala and GamerPower. They receive your IP address and the program's version; Epic Games and Steam also the country set on the computer, because offers change from one country to another. No account is needed and nothing about your games is sent. The page for claiming a game opens in your browser or in the store's program, only if you ask; to find it, <strong>Claim</strong> may ask GamerPower for its address. The list of the games you mark as claimed stays on your computer;",
         "Installed games section, only when you press <strong>Check online</strong> and answer “Yes”: the program asks Steam (Valve) which of your games are played online and which anti-cheat they declare, and downloads from GitHub (GitHub, Inc.) the current anti-cheat list (AreWeAntiCheatYet project). Steam receives your IP address, the program's version and, for Steam games, their number in the store, for the others the name (those added by hand as you typed them), but not your account; GitHub receives your IP address and the program's version. The answers stay on your computer. Everything else in the section is read from the computer (what the stores write there, the games' folders), with no network requests;",
         "DLSS and FSR section, only when you press <strong>Install OptiScaler</strong> and answer “Yes”, and only the first time they are needed: OptiScaler, AMD's FSR library (FidelityFX) and, for Unity games that need it, UnityUpscalerBridge are downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version. The checksum of each file is verified, and nothing about your games is sent. OptiScaler then works inside the game: Master Organizer turns off its search for new versions, which it would otherwise do by itself;",
+        "DLSS and FSR section, only when you press <strong>Install ANR</strong> and answer “Yes”, and only the first time: ANR (Apex Neural Rendering, free of charge but not free software, no published license) is downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version, and its SHA-256 checksum is checked. It then works inside the game: Master Organizer has not inspected it.",
         "Stuttering in games section (Windows only), only when you press <strong>Install</strong> and answer “Yes”: Stuttometer is downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version, and its SHA-256 checksum is verified. Master Organizer reads the recording from the file Stuttometer writes on the computer and sends it to no one;",
         "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union;",
         "Games and phone, League of Legends shop and builds: when you open them on the phone, the PC downloads the catalogue and images from Data Dragon (Riot Games), which receives your IP address;",

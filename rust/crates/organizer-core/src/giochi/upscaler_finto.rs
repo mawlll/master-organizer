@@ -36,3 +36,16 @@ pub fn scaricati() {
     let fatto = conserva(&tutti);
     assert!(fatto.is_ok(), "file finti non scritti: {fatto:?}");
 }
+
+/// L'archivio di ANR, finto, gia' nel deposito. Ritorna le impronte da innestare in `giochi.impronte`.
+pub fn anr_scaricato() -> std::collections::HashMap<&'static str, String> {
+    use std::io::Write;
+    let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for n in ["game/_nvngx.dll", "game/anr/anr.ini", "game/anr/kernels/pack.nrx"] {
+        let scritto = z.start_file(n, zip::write::SimpleFileOptions::default()).map_err(std::io::Error::other).and_then(|()| z.write_all(format!("finto {n}").as_bytes()));
+        assert!(scritto.is_ok(), "archivio finto: {scritto:?}");
+    }
+    let dati = z.finish().map(std::io::Cursor::into_inner);
+    assert!(dati.is_ok(), "archivio finto: {dati:?}");
+    super::anr::nel_deposito(&dati.unwrap_or_default())
+}

@@ -21,6 +21,7 @@ pub const PROGRAMMI: &[(&str, &str, &str)] = &[
     ("fakenvapi", "MIT", "https://github.com/optiscaler/fakenvapi"),
     ("AMD FidelityFX SDK", "MIT", "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"),
     ("UnityUpscalerBridge", "GPL-3.0", "https://github.com/cdozdil/UnityUpscalerBridge"),
+    ("Apex Neural Rendering (ANR)", "no license", "https://github.com/apex-compute/ANR"),
     ("Speedtest CLI (Ookla)", "proprietary", "https://www.speedtest.net/apps/cli"),
 ];
 

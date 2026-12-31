@@ -3,13 +3,14 @@
 //! DLSS e FSR: quali giochi li sanno gia' usare, e OptiScaler per avere FSR al posto di DLSS sulle schede che
 //! non ce l'hanno (o, nei giochi Unity, dove non c'e' niente). Solo software libero, solo file aggiunti, mai con
 //! un anti-cheat riconosciuto. Per tutti gli altri giochi si dice come ingrandire l'immagine da fuori.
+//! Accanto c'e' ANR, l'unica eccezione non libera: vedi [`organizer_core::giochi::upscaler::anr`].
 
 use std::path::{Path, PathBuf};
 
 use egui::{RichText, Ui};
 use organizer_core::analisi::misura;
 use organizer_core::base::{Errore, Ferma, nome};
-use organizer_core::giochi::upscaler::{self as ups, Messo, Sa};
+use organizer_core::giochi::upscaler::{self as ups, Messo, Sa, anr};
 use organizer_core::giochi::online::{self, Gioca};
 use organizer_core::giochi::{self, Gioco, Negozio, Stato};
 use organizer_core::lingua::segna;
@@ -30,6 +31,8 @@ pub struct Riga {
     pub sa: Sa,
     /// perche' OptiScaler non si mette
     pub no: Option<String>,
+    /// perche' ANR non si mette
+    pub no_anr: Option<String>,
     /// dove l'abbiamo messo: resta da togliere anche se il gioco non e' piu' nell'elenco
     cartella: Option<PathBuf>,
 }
@@ -46,17 +49,27 @@ impl Riga {
         if gioco.anticheat.is_empty() {
             gioco.anticheat.extend(ups::anticheat_intorno(&sa));
         }
-        let no = if gioco.stato == Stato::Manca { Some(elenco::stato(gioco.stato)) } else { ups::perche_no(&gioco.anticheat, &sa) };
-        Riga { gioco, sa, no, cartella }
+        let manca = (gioco.stato == Stato::Manca).then(|| elenco::stato(gioco.stato));
+        let online = gioco.online.is_some_and(Gioca::online);
+        let no = manca.clone().or_else(|| ups::perche_no(&gioco.anticheat, &sa));
+        let no_anr = manca.or_else(|| anr::perche_no(&gioco.anticheat, online, &sa));
+        Riga { gioco, sa, no, no_anr, cartella }
     }
 
     /// Una cartella dove l'abbiamo messo e che non e' piu' nell'elenco dei giochi.
-    fn senza_gioco(m: ups::Registrato) -> Riga {
+    fn senza_gioco(m: ups::Registrato, di_anr: bool) -> Riga {
         let stato = if m.cartella.is_dir() { Stato::Pronto } else { Stato::Manca };
         let come = if m.nome.is_empty() { nome(&m.cartella) } else { m.nome };
-        let sa = Sa { messo: Messo::DaQui, ..Default::default() };
+        let mut sa = Sa::default();
+        *(if di_anr { &mut sa.anr } else { &mut sa.messo }) = Messo::DaQui;
         let gioco = Gioco { nome: come, cartella: m.cartella.clone(), stato, ..Default::default() };
-        Riga { gioco, sa, no: Some(t("OptiScaler c'è già.")), cartella: Some(m.cartella) }
+        let (qui, altro) = if di_anr {
+            (t("ANR c'è già."), t("Qui c'è già ANR: i due insieme non si mettono, togli prima quello."))
+        } else {
+            (t("OptiScaler c'è già."), t("Qui c'è già OptiScaler: i due insieme non si mettono, togli prima quello."))
+        };
+        let (no, no_anr) = if di_anr { (altro, qui) } else { (qui, altro) };
+        Riga { gioco, sa, no: Some(no), no_anr: Some(no_anr), cartella: Some(m.cartella) }
     }
 
     /// Un gioco Unity senza niente di suo: serve anche l'aggiunta.
@@ -76,8 +89,8 @@ pub struct Upscaler {
 
 impl Default for Upscaler {
     fn default() -> Self {
-        let colonne = [segna("gioco"), segna("sa già usare"), segna("OptiScaler"), segna("anti-cheat"), segna("programma")];
-        let mut tab = Tabella::new(&colonne, &[220.0, 200.0, 190.0, 130.0, 260.0]);
+        let colonne = [segna("gioco"), segna("sa già usare"), segna("OptiScaler"), segna("ANR"), segna("anti-cheat"), segna("programma")];
+        let mut tab = Tabella::new(&colonne, &[220.0, 200.0, 190.0, 110.0, 130.0, 260.0]);
         tab.senza_spunte = true;
         let campi = Campi::nuovi().con_testo("cerca", "").con_scelta("vista", &VISTE);
         Upscaler { campi: campi.non_ricordare(&["cerca"]).fuori_firma(&["cerca", "vista"]), tab, letti: None, saputo: [None; 2] }
@@ -85,16 +98,16 @@ impl Default for Upscaler {
 }
 
 /// Quello che si e' messo in un gioco che non e' piu' nell'elenco ha una riga sua, per poterlo togliere.
-fn riporta(m: ups::Registrato, righe: &mut Vec<Riga>) {
+fn riporta(m: ups::Registrato, di_anr: bool, righe: &mut Vec<Riga>) {
     let stessa = |a: &Path, b: &Path| giochi::dentro(a, b) && giochi::dentro(b, a);
-    for r in righe.iter().filter(|r| r.sa.messo == Messo::DaQui) {
+    for r in righe.iter().filter(|r| (if di_anr { r.sa.anr } else { r.sa.messo }) == Messo::DaQui) {
         let Some(c) = &r.cartella else { continue };
         // la seconda: il percorso di prima, quando il disco aveva un'altra lettera
         if stessa(c, &m.cartella) || (!m.cartella.is_dir() && ups::messo_quando_era_in(c).as_ref() == Some(&m.cartella)) {
             return;
         }
     }
-    righe.push(Riga::senza_gioco(m));
+    righe.push(Riga::senza_gioco(m, di_anr));
 }
 
 fn a_capo(pezzi: &[String]) -> String {
@@ -123,12 +136,12 @@ impl Upscaler {
                 if ferma.richiesto() {
                     return Err(Errore::Annullato);
                 }
-                let (messi, errore) = match ups::messi() {
-                    Ok(v) => (v, None),
-                    Err(e) => (Vec::new(), Some(e.to_string())),
-                };
-                for m in messi {
-                    riporta(m, &mut righe);
+                let mut errore = None;
+                for (messi, di_anr) in [(ups::messi(), false), (anr::messi(), true)] {
+                    match messi {
+                        Ok(v) => v.into_iter().for_each(|m| riporta(m, di_anr, &mut righe)),
+                        Err(e) => errore = Some(e.to_string()),
+                    }
                 }
                 Ok((righe, errore))
             },
@@ -152,8 +165,8 @@ impl Upscaler {
         let vista = self.campi.indice("vista");
         for (i, r) in letti.iter().enumerate() {
             let vale = match vista {
-                1 => r.no.is_none(),
-                2 => r.sa.messo != Messo::No,
+                1 => r.no.is_none() || r.no_anr.is_none(),
+                2 => r.sa.messo != Messo::No || r.sa.anr != Messo::No,
                 _ => true,
             };
             if !vale || !r.gioco.nome.to_lowercase().contains(&cerca) {
@@ -169,10 +182,18 @@ impl Upscaler {
                 (Messo::No, None) if r.sa.qualcosa() => (t("si può mettere"), Tag::Nessuno),
                 (Messo::No, None) => (t("forse"), Tag::Nessuno),
             };
+            let di_anr = match (r.sa.anr, &r.no_anr) {
+                (Messo::DaQui, _) if !r.gioco.anticheat.is_empty() => t("da togliere"),
+                (Messo::DaQui, _) => t("messo da qui"),
+                (Messo::DaAltri, _) => t("messo da altri"),
+                (Messo::No, Some(_)) => t("no"),
+                (Messo::No, None) => t("si può mettere"),
+            };
+            let tag = if r.sa.anr == Messo::DaQui && !r.gioco.anticheat.is_empty() { Tag::Problema } else { tag };
             let anticheat = if r.gioco.anticheat.is_empty() { t("non riconosciuto") } else { r.gioco.anticheat.join(", ") };
             let usa = if r.sa.qualcosa() || r.sa.dlss_g { r.sa.elenco().join(", ") } else { t("non si vede") };
             let programma = r.sa.programma.as_ref().or(r.cartella.as_ref()).map(|p| p.display().to_string()).unwrap_or_default();
-            self.tab.aggiungi(i, vec![r.gioco.nome.clone(), usa, stato, anticheat, programma], Come::default().bloccato(true).tag(tag));
+            self.tab.aggiungi(i, vec![r.gioco.nome.clone(), usa, stato, di_anr, anticheat, programma], Come::default().bloccato(true).tag(tag));
         }
     }
 
@@ -269,10 +290,83 @@ impl Upscaler {
         });
     }
 
+    /// Dice cosa e' ANR e, dopo il si', lo scarica e lo mette accanto al gioco.
+    pub fn metti_anr(&mut self, f: &mut Finestra) {
+        let Some(i) = self.numero() else { return };
+        if let Some(no) = self.scelta().and_then(|r| r.no_anr.clone()) {
+            f.avviso(&t(TITOLO), no);
+            return;
+        }
+        avviso_giochi::poi(self, f, move |s, f| {
+            let Some(r) = s.letti.as_ref().and_then(|v| v.get(i)) else { return };
+            let (gioco, sa) = (r.gioco.clone(), r.sa.clone());
+            let testo = domanda_anr(&gioco, &sa);
+            f.chiedi::<Upscaler>(&t(TITOLO), testo, move |_, f| {
+                let scelto = sa.programma.clone();
+                f.in_fondo::<Upscaler, (Riga, Option<String>)>(
+                    &t("Metto ANR"),
+                    true,
+                    move |ferma, av| {
+                        let mb = |b: u64| usize::try_from(b >> 20).unwrap_or(usize::MAX);
+                        let esito = anr::metti(&gioco, &sa, ferma, &|fatti, totale| av.con_unita(mb(fatti), mb(totale), "MB"));
+                        let errore = match esito {
+                            Err(Errore::Annullato) => return Err(Errore::Annullato),
+                            altro => altro.err().map(|e| e.to_string()),
+                        };
+                        Ok((Riga::guarda(gioco, scelto, &Ferma::nuovo()), errore))
+                    },
+                    move |s, (r, errore), f| {
+                        let gioco = r.gioco.clone();
+                        s.aggiorna(i, r, f);
+                        match errore {
+                            Some(e) => f.attenzione(&t(TITOLO), e),
+                            None => f.avviso(&t(TITOLO), a_capo(&messo_anr(&gioco))),
+                        }
+                    },
+                );
+            });
+        });
+    }
+
+    pub fn togli_anr(&mut self, f: &mut Finestra) {
+        let Some(i) = self.numero() else { return };
+        let Some(r) = self.scelta().filter(|r| r.sa.anr == Messo::DaQui) else { return };
+        let Some(cartella) = r.cartella.clone() else { return };
+        if r.gioco.stato == Stato::Manca {
+            let domanda = tf("La cartella di «{0}» non c'è. Se sta su un disco staccato premi No e ricollegalo: poi potrai togliere ANR. Se invece hai cancellato il gioco, lo tolgo da questo elenco?", &[&r.gioco.nome]);
+            f.chiedi::<Upscaler>(&t(TITOLO), domanda, move |s, f| match anr::dimentica(&cartella) {
+                Ok(()) => s.leggi(f),
+                Err(e) => f.attenzione(&t(TITOLO), e.to_string()),
+            });
+            return;
+        }
+        let domanda = tf("Togliere ANR da «{0}»? Tolgo solo i file che ho messo e rimetto il _nvngx.dll di prima, se c'era. Prima chiudi il gioco.", &[&r.gioco.nome]);
+        let (gioco, scelto) = (r.gioco.clone(), r.sa.programma.clone());
+        f.chiedi::<Upscaler>(&t(TITOLO), domanda, move |_, f| {
+            f.in_fondo::<Upscaler, (Riga, Vec<PathBuf>)>(
+                &t("Tolgo ANR"),
+                false,
+                move |ferma, _| {
+                    let rimasti = anr::togli(&cartella)?;
+                    Ok((Riga::guarda(gioco, scelto, ferma), rimasti))
+                },
+                move |s, (r, rimasti), f| {
+                    s.aggiorna(i, r, f);
+                    if rimasti.is_empty() {
+                        f.stato(t("Tolto: la cartella del gioco è come prima."));
+                        return;
+                    }
+                    let quali = rimasti.iter().take(12).map(|p| p.display().to_string()).collect::<Vec<_>>().join("\n");
+                    f.avviso(&t(TITOLO), tf("Tolto. Nella cartella del gioco restano questi file, cambiati o creati dopo che li avevo messi:\n{0}", &[&quali]));
+                },
+            );
+        });
+    }
+
     /// Il programma non si e' trovato, o e' quello sbagliato.
     pub fn scegli_programma(&mut self, f: &mut Finestra) {
         let Some(i) = self.numero() else { return };
-        let Some(gioco) = self.scelta().filter(|r| r.sa.messo != Messo::DaQui).map(|r| r.gioco.clone()) else { return };
+        let Some(gioco) = self.scelta().filter(|r| r.sa.messo != Messo::DaQui && r.sa.anr != Messo::DaQui).map(|r| r.gioco.clone()) else { return };
         let Some(p) = apri_file(&t("Programma del gioco"), &["exe"]) else { return };
         if !giochi::dentro(&p, &gioco.cartella) {
             f.attenzione(&t(TITOLO), t("Il programma del gioco non è in quella cartella."));
@@ -301,8 +395,9 @@ impl Upscaler {
         let r = self.scelta();
         let (messo, cartella) = (r.map(|r| r.sa.messo), r.filter(|r| r.gioco.stato != Stato::Manca).and_then(|r| r.cartella.clone()));
         let no = r.and_then(|r| r.no.clone());
+        let (anr_messo, no_anr) = (r.map(|r| r.sa.anr), r.and_then(|r| r.no_anr.clone()));
         // «c'e' gia'» si legge nella tabella; che e' arrivato un anti-cheat va detto
-        let si_sa = r.is_some_and(|r| r.sa.messo == Messo::DaQui && r.gioco.anticheat.is_empty());
+        let si_sa = r.is_some_and(|r| (r.sa.messo == Messo::DaQui || r.sa.anr == Messo::DaQui) && r.gioco.anticheat.is_empty());
         let di_steam = r.is_none_or(|r| r.gioco.negozio == Negozio::Steam);
         let scelto = messo.is_some();
         ui.horizontal_wrapped(|ui| {
@@ -313,7 +408,13 @@ impl Upscaler {
             if premuto(segna("Togli OptiScaler"), libero && messo == Some(Messo::DaQui)) {
                 self.togli(f);
             }
-            if premuto(segna("Scegli il programma..."), libero && scelto && messo != Some(Messo::DaQui)) {
+            if premuto(segna("Metti ANR"), libero && scelto && no_anr.is_none()) {
+                self.metti_anr(f);
+            }
+            if premuto(segna("Togli ANR"), libero && anr_messo == Some(Messo::DaQui)) {
+                self.togli_anr(f);
+            }
+            if premuto(segna("Scegli il programma..."), libero && scelto && messo != Some(Messo::DaQui) && anr_messo != Some(Messo::DaQui)) {
                 self.scegli_programma(f);
             }
             if premuto(segna("Apri la cartella"), cartella.is_some())
@@ -323,9 +424,11 @@ impl Upscaler {
                 f.attenzione(&t(TITOLO), e.to_string());
             }
             if !ambiente::windows() && !ambiente::mac() && premuto(segna("Copia la riga per Steam"), di_steam) {
-                Self::copia(ups::RIGA_STEAM, f);
+                Self::copia(if anr_messo == Some(Messo::DaQui) { anr::RIGA_STEAM } else { ups::RIGA_STEAM }, f);
             }
         });
+        // con ANR messo il motivo che conta e' il suo (un anti-cheat arrivato dopo)
+        let no = if anr_messo == Some(Messo::DaQui) { no_anr } else { no };
         if let Some(no) = no.filter(|_| !si_sa) {
             ui.add(egui::Label::new(RichText::new(no).color(p.avviso())).wrap());
         }
@@ -369,6 +472,39 @@ fn messo(g: &Gioco) -> Vec<String> {
         tf("Su Linux, se il menu non si apre, aggiungi una variabile d'ambiente nelle impostazioni del gioco dentro il programma che lo avvia (Heroic, Lutris...): nome {0}, valore {1}", &[&"WINEDLLOVERRIDES", &"dxgi=n,b"])
     });
     v
+}
+
+/// Cosa fare dopo aver messo ANR.
+fn messo_anr(g: &Gioco) -> Vec<String> {
+    let mut v = vec![tf("ANR è accanto a «{0}». Avvia il gioco e accendi DLSS nelle impostazioni grafiche. F11 mostra o nasconde la scritta di ANR; le sue impostazioni stanno in anr\\anr.ini. Se il gioco non parte o si vede male, premi «Togli ANR».", &[&g.nome])];
+    if ambiente::windows() {
+        return v;
+    }
+    v.push(if g.negozio == Negozio::Steam {
+        tf("Su Linux serve anche questa riga nelle opzioni di avvio del gioco in Steam («Copia la riga per Steam»):\n{0}", &[&anr::RIGA_STEAM])
+    } else {
+        tf("Su Linux, se il menu non si apre, aggiungi una variabile d'ambiente nelle impostazioni del gioco dentro il programma che lo avvia (Heroic, Lutris...): nome {0}, valore {1}", &[&"WINEDLLOVERRIDES", &"_nvngx=n"])
+    });
+    v
+}
+
+/// Prima di scaricare ANR: che cos'e', e cosa si rischia.
+fn domanda_anr(g: &Gioco, sa: &Sa) -> String {
+    let programma = sa.programma.as_ref().map(|p| p.display().to_string()).unwrap_or_default();
+    let mut v = vec![
+        tf("Mettere ANR in «{0}»? Va accanto a questo programma:\n{1}", &[&g.nome, &programma]),
+        t("ANR di Apex Compute è gratis ma NON è software libero: non ha nessuna licenza pubblicata. Master Organizer non lo ha controllato dentro e non l'ha mai provato in un gioco vero."),
+        t("ATTENZIONE: solo per giochi in singolo o offline. Un gioco online può espellerti o bannarti, anche se qui non ho riconosciuto un anti-cheat."),
+        t("Prende il posto del DLSS con una sua rete neurale. Se accanto al gioco c'è già un _nvngx.dll lo salvo, e «Togli ANR» lo rimette. Prima chiudi il gioco."),
+    ];
+    if !ups::nvidia() {
+        v.push(t("Senza una scheda NVIDIA alcuni giochi nascondono il DLSS dalle impostazioni: in quelli, messo così, non serve."));
+    }
+    let byte = anr::da_scaricare();
+    if byte > 0 {
+        v.push(tf("Si scaricano da GitHub {0}, solo questa volta.", &[&misura(byte as f64)]));
+    }
+    a_capo(&v)
 }
 
 /// Tutto quello che c'e' da sapere prima di dire di si'.
@@ -426,6 +562,10 @@ impl Scheda for Upscaler {
             ui.hyperlink_to("OptiScaler", ups::PAGINA);
             ui.hyperlink_to(t("Giochi provati con OptiScaler"), ups::PROVATI);
             ui.hyperlink_to(t("Giochi Unity provati"), ups::PROVATI_UNITY);
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(t("ANR di Apex Compute mette una sua rete neurale al posto del DLSS. È l'unica cosa qui non libera: gratis ma senza licenza, si scarica solo se premi «Metti ANR», e solo per giochi in singolo o offline.")).color(p.muto));
+            ui.hyperlink_to("ANR", anr::PAGINA);
         });
         Self::da_fuori(ui, f);
         ui.add_space(4.0);

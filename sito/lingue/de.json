@@ -362,9 +362,36 @@
   "a_per": "Signierte APK, für Android 11 oder neuer.",
   "a_req": "Die APK gibt es nur auf dieser Seite und auf GitHub: Sie ist nicht im Play Store. Wenn du die Datei öffnest, fragt Android, ob du Installationen aus unbekannten Quellen für die App erlaubst, mit der du sie öffnest (Browser oder Dateimanager): Erlaube es für diese Installation. Schalte dann in Master Organizer auf dem PC <strong>Remote</strong> ein und scanne den QR-Code mit der App.",
   "a_avv_t": "Prüfe vor der Installation die Signatur.",
-  "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren."
+  "a_avv": "Der SHA-256-Fingerabdruck des Zertifikats, mit dem die APK signiert ist, lautet <code class=\"impronta\">{c}</code>. Mit den Android-Werkzeugen: <code>apksigner verify --print-certs {f}</code>. Updates der App haben immer dasselbe Zertifikat: Android weigert sich, eine von jemand anderem signierte APK darüber zu installieren.",
+  "extra_h2": "Zusätzliche Komponenten, nur auf Wunsch heruntergeladen",
+  "extra_sotto": "Master Organizer enthält sie nicht: Er nutzt sie, wenn sie vorhanden sind, oder lädt bzw. installiert sie, wenn du es verlangst. Jede hat ihre eigene Lizenz und offizielle Seite.",
+  "extra_usi": [
+   "Video, Audio, Cover und Dateiinformationen.",
+   "PDF-Komprimierung und -Konvertierung.",
+   "7z-, rar- und andere Archive.",
+   "Rar-Archive, wenn 7-Zip fehlt.",
+   "Matroska-Dateien (MKV).",
+   "AV1-Video in der gewählten Qualität.",
+   "Blu-ray und M2TS.",
+   "Auslesen von Audio-CDs.",
+   "Verlustfreies Audio.",
+   "Details zu Mediendateien.",
+   "Herausfinden, warum Spiele ruckeln (Windows).",
+   "FSR statt DLSS, in Spielen, die es erlauben.",
+   "FSR in Unity-Spielen, die nichts haben.",
+   "Test der Verbindungsgeschwindigkeit.",
+   "Ein neuronales Netz statt DLSS. Nur für Einzelspieler- oder Offline-Spiele; nie in einem echten Spiel ausprobiert."
+  ],
+  "extra_lic": [
+   "proprietäre Lizenz",
+   "kostenlos, keine veröffentlichte Lizenz: keine freie Software"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS und FSR»: ANR (Apex Neural Rendering) kann in Spiele mit DLSS eingefügt werden. Es wird nur heruntergeladen, wenn du es verlangst, ist kostenlos, aber keine freie Software (keine Lizenz), nur für Einzelspieler- oder Offline-Spiele, und wurde nie in einem echten Spiel ausprobiert.",
+   "Auf der Website unter Funktionen: die Liste der zusätzlichen Komponenten, die das Programm auf Wunsch herunterlädt, mit offizieller Seite und Lizenz."
+  ],
   "0.31.0": [
    "Neuer Bereich „Von einer Festplatte retten“: kopiert die Dateien eines defekten Laufwerks auf eine andere Festplatte. Die Quelle wird nur gelesen, eine unlesbare Datei bricht den Auftrag nicht ab und die Kopie kann fortgesetzt werden.",
    "Festplattenzustand: Ein Laufwerk wird als „FEHLERHAFT“ markiert, wenn das System Lese- oder Schreibfehler protokolliert, auch wenn SMART oder Windows es als gesund bezeichnen (unter Linux, sofern das Systemprotokoll lesbar ist; auf dem Mac nicht geprüft).",
@@ -686,6 +713,7 @@
       "Bereich Kostenlose Spiele, wenn du auf <strong>Kostenlose Spiele suchen</strong> drückst, wenn du den Bereich öffnest und das Häkchen bei <strong>Automatisch suchen, wenn ich diese Seite öffne</strong> gesetzt hast, oder alle 6 Stunden, wenn du <strong>Über neue Spiele benachrichtigen</strong> eingeschaltet hast: Das Programm liest die Liste der Angebote von Epic Games, Steam (Valve), IndieGala und GamerPower. Sie erhalten deine IP-Adresse und die Version des Programms; Epic Games und Steam auch das am Computer eingestellte Land, weil sich die Angebote von Land zu Land unterscheiden. Ein Konto ist nicht nötig, und über deine Spiele wird nichts gesendet. Die Seite zum Abholen eines Spiels öffnet sich in deinem Browser oder im Programm des Stores, nur wenn du es verlangst; um sie zu finden, kann <strong>Holen</strong> bei GamerPower ihre Adresse erfragen. Die Spiele, die du als abgeholt markierst, bleiben auf deinem Computer;",
       "Bereich Installierte Spiele, nur wenn du auf <strong>Online prüfen</strong> drückst und „Ja“ antwortest: Das Programm fragt Steam (Valve), welche deiner Spiele online gespielt werden und welches Anti-Cheat sie angeben, und lädt von GitHub (GitHub, Inc.) die aktuelle Anti-Cheat-Liste herunter (Projekt AreWeAntiCheatYet). Steam erhält deine IP-Adresse, die Version des Programms und, bei Steam-Spielen, ihre Nummer im Store, bei den anderen den Namen (bei von Hand hinzugefügten so, wie du ihn eingegeben hast), aber nicht dein Konto; GitHub erhält deine IP-Adresse und die Version des Programms. Die Antworten bleiben auf deinem Computer. Alles andere in diesem Bereich wird vom Computer gelesen (was die Stores dort schreiben, die Ordner der Spiele), ohne Netzwerkanfragen;",
       "Bereich DLSS und FSR, nur wenn du auf <strong>OptiScaler installieren</strong> drückst und „Ja“ antwortest, und nur beim ersten Mal, wenn sie gebraucht werden: OptiScaler, die FSR-Bibliothek von AMD (FidelityFX) und, für Unity-Spiele, die es brauchen, UnityUpscalerBridge werden von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse und die Version des Programms erhält. Die Prüfsumme jeder Datei wird kontrolliert, und über deine Spiele wird nichts gesendet. OptiScaler arbeitet danach im Spiel: Master Organizer schaltet seine Suche nach neuen Versionen aus, die es sonst von selbst durchführen würde;",
+      "Bereich DLSS und FSR, nur wenn du <strong>ANR installieren</strong> drückst und mit «Ja» antwortest, und nur beim ersten Mal: ANR (Apex Neural Rendering, kostenlos, aber keine freie Software, keine veröffentlichte Lizenz) wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse und die Programmversion erhält, und seine SHA-256-Prüfsumme wird geprüft. Danach arbeitet es innerhalb des Spiels: Master Organizer hat sein Inneres nicht geprüft.",
       "Bereich Ruckler in Spielen (nur unter Windows), nur wenn du auf <strong>Installieren</strong> drückst und „Ja“ antwortest: Stuttometer wird von GitHub (GitHub, Inc.) heruntergeladen, das deine IP-Adresse und die Version des Programms erhält, und seine SHA-256-Prüfsumme wird kontrolliert. Master Organizer liest die Aufzeichnung aus der Datei, die Stuttometer auf dem Computer schreibt, und sendet sie an niemanden;",
       "Bereich Medien, Details und Cover, wenn du es verlangst: Der gesuchte Titel und Autor erreichen mit deiner IP-Adresse TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) oder AniList, jeweils nach deren eigenen Datenschutzhinweisen; einige liegen außerhalb der Europäischen Union;",
       "Spiele und Telefon, Shop und Builds von League of Legends: Wenn du sie auf dem Telefon öffnest, lädt der PC Katalog und Bilder von Data Dragon (Riot Games) herunter, das dabei deine IP-Adresse erhält;",

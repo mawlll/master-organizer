@@ -362,9 +362,36 @@
   "a_per": "Parakstīts APK, Android 11 vai jaunākai versijai.",
   "a_req": "APK lejupielādē tikai no šīs vietnes un no GitHub: tā nav Play Store. Kad atverat failu, Android lūdz atļaut instalēšanu no nezināmiem avotiem lietotnei, ar kuru to atverat (pārlūkprogrammai vai failu pārvaldniekam): atļaujiet to šai instalēšanai. Pēc tam datorā, Master Organizer, ieslēdziet <strong>Attālā piekļuve</strong> un ar lietotni noskenējiet QR kodu.",
   "a_avv_t": "Pirms instalēšanas pārbaudiet parakstu.",
-  "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits."
+  "a_avv": "Sertifikāta, ar kuru parakstīts APK, SHA-256 pirkstu nospiedums ir <code class=\"impronta\">{c}</code>. Ar Android rīkiem: <code>apksigner verify --print-certs {f}</code>. Lietotnes atjauninājumiem vienmēr ir tas pats sertifikāts: Android atsakās pāri tai instalēt APK, ko parakstījis kāds cits.",
+  "extra_h2": "Papildu komponenti, lejupielādēti tikai pēc pieprasījuma",
+  "extra_sotto": "Master Organizer tos neietver: tas izmanto tos, ja tie ir pieejami, vai lejupielādē vai instalē, kad to pieprasāt. Katram ir sava licence un oficiālā lapa.",
+  "extra_usi": [
+   "Video, audio, vāki un informācija par failiem.",
+   "PDF saspiešana un konvertēšana.",
+   "7z, rar un citi arhīvi.",
+   "Rar arhīvi, ja nav 7-Zip.",
+   "Matroska (MKV) faili.",
+   "AV1 video izvēlētajā kvalitātē.",
+   "Blu-ray un M2TS.",
+   "Audio CD kopēšana.",
+   "Bezzudumu audio.",
+   "Multivides failu informācija.",
+   "Noskaidro, kāpēc spēles raustās (Windows).",
+   "FSR DLSS vietā spēlēs, kas to atļauj.",
+   "FSR Unity spēlēs, kurām nav nekā.",
+   "Savienojuma ātruma tests.",
+   "Neironu tīkls DLSS vietā. Tikai viena spēlētāja vai bezsaistes spēlēm; nekad nav izmēģināts īstā spēlē."
+  ],
+  "extra_lic": [
+   "īpašnieka licence",
+   "bezmaksas, bez publicētas licences: nav brīva programmatūra"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS un FSR»: ANR (Apex Neural Rendering) var instalēt spēlēs ar DLSS. To lejupielādē tikai pēc pieprasījuma, tas ir bezmaksas, bet nav brīva programmatūra (nav licences), tikai viena spēlētāja vai bezsaistes spēlēm, un tas nekad nav izmēģināts īstā spēlē.",
+   "Vietnē, sadaļā «Funkcijas»: saraksts ar papildu komponentiem, ko programma lejupielādē pēc pieprasījuma, ar oficiālo lapu un licenci."
+  ],
   "0.31.0": [
    "Jauna sadaļa „Glābt no diska“: kopē bojāta diska failus uz citu disku. Avots tiek tikai lasīts, nenolasāms fails darbu neaptur, un kopēšanu var atsākt.",
    "Disku veselība: disks tiek atzīmēts kā „BOJĀTS“, kad sistēma reģistrē lasīšanas vai rakstīšanas kļūdas, pat ja SMART vai Windows to uzskata par veselu (Linux sistēmā, ja sistēmas žurnālu var nolasīt; Mac nav pārbaudīts).",
@@ -686,6 +713,7 @@
       "sadaļa Bezmaksas spēles, kad nospiežat <strong>Meklēt bezmaksas spēles</strong>, kad atverat sadaļu, ja esat atzīmējuši <strong>Meklēt automātiski, kad atveru šo lapu</strong>, vai ik pēc 6 stundām, ja esat ieslēguši <strong>Paziņot par jaunām spēlēm</strong>: programma nolasa piedāvājumu sarakstu no Epic Games, Steam (Valve), IndieGala un GamerPower. Tie saņem jūsu IP adresi un programmas versiju; Epic Games un Steam arī datorā iestatīto valsti, jo piedāvājumi dažādās valstīs atšķiras. Konts nav vajadzīgs, un nekas par jūsu spēlēm netiek sūtīts. Spēles saņemšanas lapa tiek atvērta jūsu pārlūkprogrammā vai veikala programmā, tikai tad, ja to lūdzat; lai to atrastu, <strong>Saņemt</strong> var pajautāt GamerPower tās adresi. To spēļu saraksts, kuras atzīmējat kā saņemtas, paliek jūsu datorā;",
       "sadaļa Instalētās spēles, tikai tad, kad nospiežat <strong>Pārbaudīt tiešsaistē</strong> un atbildat „Jā”: programma pajautā Steam (Valve), kuras no jūsu spēlēm tiek spēlētas tiešsaistē un kādu anti-cheat tās norāda, un lejupielādē no GitHub (GitHub, Inc.) pašreizējo anti-cheat sarakstu (projekts AreWeAntiCheatYet). Steam saņem jūsu IP adresi, programmas versiju un, Steam spēlēm, to numuru veikalā, pārējām nosaukumu (ar roku pievienotajām tādu, kādu ierakstījāt), bet ne jūsu kontu; GitHub saņem jūsu IP adresi un programmas versiju. Atbildes paliek jūsu datorā. Viss pārējais sadaļā tiek nolasīts no datora (tas, ko tur ieraksta veikali, spēļu mapes), bez tīkla pieprasījumiem;",
       "sadaļa DLSS un FSR, tikai tad, kad nospiežat <strong>Instalēt OptiScaler</strong> un atbildat „Jā”, un tikai pirmajā reizē, kad tie ir vajadzīgi: OptiScaler, AMD FSR bibliotēka (FidelityFX) un, Unity spēlēm, kurām tas vajadzīgs, UnityUpscalerBridge tiek lejupielādēti no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi un programmas versiju. Katra faila kontrolsumma tiek pārbaudīta, un nekas par jūsu spēlēm netiek sūtīts. Pēc tam OptiScaler darbojas spēles iekšienē: Master Organizer izslēdz tā jaunu versiju meklēšanu, ko tas citādi veiktu pats;",
+      "Sadaļa «DLSS un FSR», tikai tad, kad nospiežat <strong>Instalēt ANR</strong> un atbildat «Jā», un tikai pirmajā reizē: ANR (Apex Neural Rendering, bezmaksas, bet nav brīva programmatūra, nav publicētas licences) tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi un programmas versiju, un tiek pārbaudīta tā SHA-256 kontrolsumma. Pēc tam tas darbojas spēles iekšienē: Master Organizer to nav pārbaudījis.",
       "sadaļa Raustīšanās spēlēs (tikai Windows), tikai tad, kad nospiežat <strong>Instalēt</strong> un atbildat „Jā”: Stuttometer tiek lejupielādēts no GitHub (GitHub, Inc.), kas saņem jūsu IP adresi un programmas versiju, un tiek pārbaudīta tā SHA-256 kontrolsumma. Master Organizer nolasa ierakstu no faila, ko Stuttometer ieraksta datorā, un nevienam to nesūta;",
       "sadaļa Mediji, informācija un vāki, kad to pieprasāt: meklētais nosaukums un autors kopā ar jūsu IP adresi nonāk pie TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) vai AniList, katram ar savu privātuma paziņojumu; daži atrodas ārpus Eiropas Savienības;",
       "Spēles un tālrunis, League of Legends veikals un buildi: kad tos atverat tālrunī, dators lejupielādē katalogu un attēlus no Data Dragon (Riot Games), kas saņem jūsu IP adresi;",

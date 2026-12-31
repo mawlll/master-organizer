@@ -362,9 +362,36 @@
   "a_per": "Signed APK, for Android 11 or later.",
   "a_req": "The APK is downloaded only from this site and from GitHub: it is not on the Play Store. When you open the file, Android asks you to allow installs from unknown sources for the app you open it with (the browser or the file manager): allow it for this install. Then, in Master Organizer on the PC, turn on <strong>Remote</strong> and scan the QR code with the app.",
   "a_avv_t": "Before installing, check the signature.",
-  "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else."
+  "a_avv": "The SHA-256 fingerprint of the certificate the APK is signed with is <code class=\"impronta\">{c}</code>. With the Android tools: <code>apksigner verify --print-certs {f}</code>. App updates always have the same certificate: Android refuses to install over it an APK signed by someone else.",
+  "extra_h2": "Extra components, downloaded only on request",
+  "extra_sotto": "Master Organizer does not contain them: it uses them if they are there, or downloads or installs them when you ask. Each has its own license and official page.",
+  "extra_usi": [
+   "Video, audio, covers and file information.",
+   "PDF compression and conversion.",
+   "7z, rar and other archives.",
+   "Rar archives when 7-Zip is missing.",
+   "Matroska (MKV) files.",
+   "AV1 video at the chosen quality.",
+   "Blu-ray and M2TS.",
+   "Audio CD ripping.",
+   "Lossless audio.",
+   "Media file details.",
+   "Finding out why games stutter (Windows).",
+   "FSR instead of DLSS, in games that allow it.",
+   "FSR in Unity games that have nothing.",
+   "Connection speed test.",
+   "A neural network instead of DLSS. Single-player or offline games only; never tried in a real game."
+  ],
+  "extra_lic": [
+   "proprietary license",
+   "free of charge, no published license: not free software"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "“DLSS and FSR”: ANR (Apex Neural Rendering) can be put in games with DLSS. It is downloaded only if you ask, it is free of charge but not free software (no license), only for single-player or offline games, and it has never been tried in a real game.",
+   "On the site, under Features: the list of extra components the program downloads on request, with official page and license."
+  ],
   "0.31.0": [
    "New “Rescue from a disk” section: copies the files of a failing drive to another disk. The source is only read, an unreadable file does not stop the job and the copy can be resumed.",
    "Disk health: a drive is flagged as “FAILING” when the system logs read or write faults, even if SMART or Windows call it healthy (on Linux if the system log can be read; not checked on Mac).",
@@ -686,6 +713,7 @@
       "Free games section, when you press <strong>Find free games</strong>, when you open the section if you ticked <strong>Search automatically when I open this page</strong>, or every 6 hours if you turned on <strong>Notify me about new games</strong>: the program reads the list of offers from Epic Games, Steam (Valve), IndieGala and GamerPower. They receive your IP address and the program's version; Epic Games and Steam also the country set on the computer, because offers change from one country to another. No account is needed and nothing about your games is sent. The page for claiming a game opens in your browser or in the store's program, only if you ask; to find it, <strong>Claim</strong> may ask GamerPower for its address. The list of the games you mark as claimed stays on your computer;",
       "Installed games section, only when you press <strong>Check online</strong> and answer “Yes”: the program asks Steam (Valve) which of your games are played online and which anti-cheat they declare, and downloads from GitHub (GitHub, Inc.) the current anti-cheat list (AreWeAntiCheatYet project). Steam receives your IP address, the program's version and, for Steam games, their number in the store, for the others the name (those added by hand as you typed them), but not your account; GitHub receives your IP address and the program's version. The answers stay on your computer. Everything else in the section is read from the computer (what the stores write there, the games' folders), with no network requests;",
       "DLSS and FSR section, only when you press <strong>Install OptiScaler</strong> and answer “Yes”, and only the first time they are needed: OptiScaler, AMD's FSR library (FidelityFX) and, for Unity games that need it, UnityUpscalerBridge are downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version. The checksum of each file is verified, and nothing about your games is sent. OptiScaler then works inside the game: Master Organizer turns off its search for new versions, which it would otherwise do by itself;",
+      "DLSS and FSR section, only when you press <strong>Install ANR</strong> and answer “Yes”, and only the first time: ANR (Apex Neural Rendering, free of charge but not free software, no published license) is downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version, and its SHA-256 checksum is checked. It then works inside the game: Master Organizer has not inspected it.",
       "Stuttering in games section (Windows only), only when you press <strong>Install</strong> and answer “Yes”: Stuttometer is downloaded from GitHub (GitHub, Inc.), which receives your IP address and the program's version, and its SHA-256 checksum is verified. Master Organizer reads the recording from the file Stuttometer writes on the computer and sends it to no one;",
       "Media section, details and artwork, when you ask: the searched title and author, with your IP address, reach TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) or AniList, each under its own privacy notice; some are outside the European Union;",
       "Games and phone, League of Legends shop and builds: when you open them on the phone, the PC downloads the catalogue and images from Data Dragon (Riot Games), which receives your IP address;",

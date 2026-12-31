@@ -25,6 +25,7 @@ download page. Each one keeps its own license.
 | fakenvapi | part of OptiScaler, for cards that are not NVIDIA | MIT | https://github.com/optiscaler/fakenvapi |
 | AMD FidelityFX SDK 1.1.4 | FSR 3.1, used by OptiScaler | MIT | https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK |
 | UnityUpscalerBridge | FSR in Unity games that have no upscaler | GPL-3.0 | https://github.com/cdozdil/UnityUpscalerBridge |
+| Apex Neural Rendering (ANR) | neural upscaling in place of DLSS, downloaded only on request | no license (not free software) | https://github.com/apex-compute/ANR |
 | Speedtest CLI (Ookla) | connection speed test | proprietary (free for personal, non-commercial use) | https://www.speedtest.net/apps/cli |
 
 ## What is left out of the OptiScaler archive
@@ -35,6 +36,15 @@ source is not public, and a build of dlssg-to-fsr3 marked “all rights reserved
 NVIDIA's DLSS is closed too: the program never downloads or copies it.
 With a recent AMD driver, in DirectX 12 games the driver itself may answer with its own FSR 4 instead of FSR 3.1: that
 file is part of the driver already on the computer, not of this program.
+
+## ANR: the one exception that is not free software
+
+Master Organizer only uses free software, with one exception asked by the owner on 2026-12-31: ANR by Apex Compute.
+Its repository has **no license** (only the source of its comparison tools is published). Nothing of it is in the
+program: when the user asks to put ANR in a game, and only then, the program downloads
+`anr-0.2.1-standalone.zip` from the official release, checks it against that release's `SHA256SUMS.txt` and a
+checksum written in the program, and copies `_nvngx.dll` and the `anr` folder next to the game. The package's
+install scripts are never run. The archive also holds Microsoft's DirectX Agility SDK (`D3D12Core.dll`), closed too.
 
 ## Data read online: free games
 

@@ -9,7 +9,7 @@
 //! 11 l'immagine esce giusta, e se nel gioco c'e' `nvngx_dlss.dll` lui crede di avere una scheda NVIDIA. Coi driver
 //! AMD recenti in DirectX 12 e' il driver a dare il suo FSR 4 al posto del 3.1: e' gia' nel computer, non lo si porta.
 //!
-//! Solo software libero: l'archivio di OptiScaler porta anche librerie chiuse di Intel, AMD e Microsoft, e quelle
+//! Solo software libero (con l'eccezione di [`anr`], che dice perche'): l'archivio di OptiScaler porta anche librerie chiuse di Intel, AMD e Microsoft, e quelle
 //! non si estraggono. Nella cartella del gioco si aggiungono file nuovi e basta: niente di suo si sostituisce, si
 //! scrive prima cosa si mette (fra i dati del programma e li' accanto, cosi' si sa anche se il disco cambia
 //! lettera), e «togli» leva quello. Con un anti-cheat riconosciuto non si mette.
@@ -29,6 +29,9 @@ use crate::base::{Errore, Esito, Ferma, nome, suffisso_minuscolo};
 use crate::rete::{self, Richiesta};
 use crate::video::strumento::dallo_zip;
 use crate::{ambiente, condiviso, ffmpeg, t, tf};
+
+#[path = "upscaler_anr.rs"]
+pub mod anr;
 
 pub const PAGINA: &str = "https://github.com/optiscaler/OptiScaler";
 /// I giochi provati dagli autori e da chi lo usa.
@@ -137,6 +140,8 @@ pub struct Sa {
     /// il programma vero del gioco: OptiScaler va accanto a lui
     pub programma: Option<PathBuf>,
     pub messo: Messo,
+    /// ANR accanto al programma ([`anr`])
+    pub anr: Messo,
     /// la cartella del gioco, quando e' tutta sua: l'anti-cheat non si cerca piu' su
     pub sua: Option<PathBuf>,
     /// ... ma di un gioco aggiunto a mano l'abbiamo indovinata dal programma: quella vera puo' stare piu' su
@@ -279,6 +284,7 @@ pub fn guarda_con(g: &Gioco, programma: &Path, ferma: &Ferma) -> Sa {
     let programma = crate::sicuro::assoluto(programma);
     if let Some(d) = programma.parent() {
         sa.messo = messo_in(d, &carica().unwrap_or_default());
+        sa.anr = anr::messo_in(d);
     }
     sa.vecchio = if sa.qualcosa() { None } else { vecchio(&programma, ferma) };
     sa.programma = Some(programma);
@@ -348,6 +354,7 @@ pub fn guarda(g: &Gioco, ferma: &Ferma) -> Sa {
     sa.programma = gia_messo.or(spedito).or(riserva.map(|(_, p)| p)).or_else(|| programma_vero(g, ferma));
     if let Some(d) = sa.programma.as_deref().and_then(Path::parent) {
         sa.messo = messo_in(d, &messi);
+        sa.anr = anr::messo_in(d);
     }
     if !sa.qualcosa() {
         sa.vecchio = sa.programma.as_deref().and_then(|p| vecchio(p, ferma));
@@ -527,6 +534,9 @@ pub fn perche_no(anticheat: &[String], sa: &Sa) -> Option<String> {
         Messo::DaAltri => return Some(t("OptiScaler c'è già, ma non l'ha messo Master Organizer: non lo tocco.")),
         Messo::No => {}
     }
+    if sa.anr != Messo::No {
+        return Some(t("Qui c'è già ANR: i due insieme non si mettono, togli prima quello."));
+    }
     if cartella.join("Engine").is_dir() {
         return Some(t("Accanto a questo programma c'è la cartella Engine: di solito è solo un lanciatore, e il gioco vero sta più sotto, in Binaries\\Win64. Sceglilo tu con «Scegli il programma...»."));
     }
@@ -553,6 +563,9 @@ pub struct Registrato {
     /// la cartella delle aggiunte non c'era
     #[serde(default)]
     pub con_cartella: bool,
+    /// l'impronta del file che c'era al posto del primo, salvato da parte (solo [`anr`])
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub originale: Option<String>,
 }
 
 fn registro() -> PathBuf {
@@ -794,7 +807,7 @@ pub fn metti(g: &Gioco, sa: &Sa, unity: bool, ferma: &Ferma, av: &dyn Fn(u64, u6
         return Err(Errore::valore(perche_no(&g.anticheat, sa).unwrap_or_default()));
     };
     // si riguarda adesso: l'elenco puo' essere di ieri, e intanto Steam puo' aver detto di un anti-cheat
-    if let Some(no) = perche_no(&anticheat_di_adesso(g, ferma), &Sa { messo: messo_in(&cartella, &carica()?), ..sa.clone() }) {
+    if let Some(no) = perche_no(&anticheat_di_adesso(g, ferma), &Sa { messo: messo_in(&cartella, &carica()?), anr: anr::messo_in(&cartella), ..sa.clone() }) {
         return Err(Errore::valore(no));
     }
     let mut pezzi = pezzi(unity, ferma, av)?;
@@ -811,6 +824,7 @@ pub fn metti(g: &Gioco, sa: &Sa, unity: bool, ferma: &Ferma, av: &dyn Fn(u64, u6
         versione: VERSIONE.to_string(),
         file: pezzi.iter().map(|(n, d)| (n.clone(), sha256(d))).collect(),
         con_cartella: unity && !aggiunte.exists(),
+        originale: None,
     };
     // prima si scrive cosa si mette: interrotti a meta', «togli» sa cosa togliere
     let k = chiave(&cartella);

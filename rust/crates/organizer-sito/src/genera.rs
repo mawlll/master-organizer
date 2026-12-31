@@ -76,6 +76,26 @@ pub struct PerLinux {
     pub bin: String,
 }
 
+/// I componenti che il programma scarica solo a richiesta (stessi di `THIRD_PARTY.md`): nome, pagina ufficiale,
+/// licenza ("" = nessuna) e la prima versione che li usa.
+const EXTRA: [(&str, &str, &str, &str); 15] = [
+    ("FFmpeg", "https://ffmpeg.org", "LGPL-2.1+ / GPL-2.0+", "0.1.0"),
+    ("Ghostscript", "https://ghostscript.com", "AGPL-3.0", "0.1.0"),
+    ("7-Zip", "https://www.7-zip.org", "LGPL-2.1 + unRAR", "0.1.0"),
+    ("WinRAR / UnRAR", "https://www.rarlab.com", "proprietary", "0.1.0"),
+    ("MKVToolNix", "https://mkvtoolnix.download", "GPL-2.0", "0.1.0"),
+    ("ab-av1", "https://github.com/alexheretic/ab-av1", "MIT", "0.1.0"),
+    ("tsMuxeR", "https://github.com/justdan96/tsMuxer", "Apache-2.0", "0.1.0"),
+    ("cyanrip", "https://github.com/cyanreg/cyanrip", "LGPL-2.1", "0.1.0"),
+    ("FLAC", "https://xiph.org/flac", "BSD-3-Clause / GPL-2.0", "0.1.0"),
+    ("MediaInfo", "https://mediaarea.net/MediaInfo", "BSD-2-Clause", "0.1.0"),
+    ("Stuttometer", "https://github.com/xdr0p/stuttometer", "GPL-3.0", "0.1.0"),
+    ("OptiScaler", "https://github.com/optiscaler/OptiScaler", "GPL-3.0 (fakenvapi, AMD FidelityFX: MIT)", "0.1.0"),
+    ("UnityUpscalerBridge", "https://github.com/cdozdil/UnityUpscalerBridge", "GPL-3.0", "0.1.0"),
+    ("Speedtest CLI (Ookla)", "https://www.speedtest.net/apps/cli", "proprietary", "0.1.0"),
+    ("Apex Neural Rendering (ANR)", "https://github.com/apex-compute/ANR", "", "0.32.0"),
+];
+
 /// I testi della pagina principale di una lingua (genera.T senza le chiavi tecniche).
 #[derive(Debug, Clone, Deserialize)]
 pub struct Pagina {
@@ -99,6 +119,12 @@ pub struct Pagina {
     pub f_h2: String,
     pub f_sotto: String,
     pub prog: (String, String),
+    /// l'elenco dei componenti extra ([`EXTRA`]): titolo, spiegazione, a che serve ognuno (nello stesso ordine), e
+    /// le due licenze che si traducono (proprietaria, nessuna)
+    pub extra_h2: String,
+    pub extra_sotto: String,
+    pub extra_usi: Vec<String>,
+    pub extra_lic: (String, String),
     pub schede: Vec<(String, String)>,
     pub s_h2: String,
     pub s_sotto: String,
@@ -1132,6 +1158,26 @@ impl Sito {
         self.guscio(l, Dove::Pagina(file), &titolo, &self.alternate(file), &corpo)
     }
 
+    /// Una scheda per componente. Quelli arrivati dopo l'ultima versione pubblicata non si mostrano: l'elenco si
+    /// allunga da solo col rilascio.
+    fn schede_extra(t: &Pagina, versione: &str) -> String {
+        let numeri = |v: &str| v.split('.').map(|x| x.parse().unwrap_or(0)).collect::<Vec<u32>>();
+        EXTRA
+            .iter()
+            .zip(&t.extra_usi)
+            .filter(|((_, _, _, da), _)| numeri(versione) >= numeri(da))
+            .map(|((nome, sito, licenza, _), uso)| {
+                let licenza = match *licenza {
+                    "proprietary" => t.extra_lic.0.as_str(),
+                    "" => t.extra_lic.1.as_str(),
+                    x => x,
+                };
+                format!("        <div class=\"scheda\">\n          <h3><a href=\"{sito}\">{}</a></h3>\n          <p>{uso}</p>\n          <p>{licenza}</p>\n        </div>", escape(nome))
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
     fn sezione_funzioni(&self, l: &Lingua) -> String {
         let t = &l.pagina;
         let schede = t
@@ -1143,6 +1189,8 @@ impl Sito {
         let f_h2 = &t.f_h2;
         let f_sotto = &t.f_sotto;
         let (p0, p1) = (&t.prog.0, &t.prog.1);
+        let (e_h2, e_sotto) = (&t.extra_h2, &t.extra_sotto);
+        let extra = Self::schede_extra(t, self.versione_attuale().unwrap_or_default());
         format!(
             r#"  <section id="funzioni">
     <div class="giro">
@@ -1161,6 +1209,16 @@ impl Sito {
 ] }}</pre>
         </div>
 {schede}
+      </div>
+    </div>
+  </section>
+
+  <section id="extra">
+    <div class="giro">
+      <h2>{e_h2}</h2>
+      <p class="sotto">{e_sotto}</p>
+      <div class="schede">
+{extra}
       </div>
     </div>
   </section>"#
@@ -1622,4 +1680,22 @@ pub fn scrivi_file(p: &Path, dati: &[u8]) -> std::io::Result<()> {
         let _ = fs::remove_file(&tmp);
     }
     esito
+}
+
+#[cfg(test)]
+mod prove_extra {
+    use super::*;
+
+    /// ANR compare fra i componenti extra solo da quando c'e' una versione pubblicata che lo usa.
+    #[test]
+    fn i_componenti_nuovi_compaiono_col_rilascio() {
+        let sito = Sito::carica(Path::new("nessuna"), Path::new("vuota")).unwrap();
+        for codice in ["it", "en"] {
+            let pagina = &sito.lingua(codice).unwrap().pagina;
+            assert_eq!(pagina.extra_usi.len(), EXTRA.len(), "{codice}");
+            let prima = Sito::schede_extra(pagina, "0.31.0");
+            assert!(prima.contains("OptiScaler") && !prima.contains("apex-compute"), "{codice}");
+            assert!(Sito::schede_extra(pagina, "0.32.0").contains("apex-compute"), "{codice}");
+        }
+    }
 }

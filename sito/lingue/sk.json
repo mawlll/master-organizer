@@ -362,9 +362,36 @@
   "a_per": "Podpísaný APK, pre Android 11 alebo novší.",
   "a_req": "APK sa sťahuje len z tejto stránky a z GitHub: v Play Store nie je. Keď súbor otvoríte, Android požiada o povolenie inštalácie z neznámych zdrojov pre aplikáciu, ktorou ho otvárate (prehliadač alebo správca súborov): pre túto inštaláciu ho povoľte. Potom v Master Organizer na PC zapnite <strong>Vzdialený prístup</strong> a naskenujte QR kód aplikáciou.",
   "a_avv_t": "Pred inštaláciou skontrolujte podpis.",
-  "a_avv": "Odtlačok SHA-256 certifikátu, ktorým je APK podpísaný, je <code class=\"impronta\">{c}</code>. Pomocou nástrojov Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizácie aplikácie majú vždy rovnaký certifikát: Android odmietne nainštalovať cez ňu APK podpísaný niekým iným."
+  "a_avv": "Odtlačok SHA-256 certifikátu, ktorým je APK podpísaný, je <code class=\"impronta\">{c}</code>. Pomocou nástrojov Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizácie aplikácie majú vždy rovnaký certifikát: Android odmietne nainštalovať cez ňu APK podpísaný niekým iným.",
+  "extra_h2": "Doplnkové súčasti, sťahované len na požiadanie",
+  "extra_sotto": "Master Organizer ich neobsahuje: použije ich, ak tam sú, alebo ich stiahne či nainštaluje, keď o to požiadaš. Každá má vlastnú licenciu a oficiálnu stránku.",
+  "extra_usi": [
+   "Video, zvuk, obaly a informácie o súboroch.",
+   "Kompresia a konverzia PDF.",
+   "7z, rar a iné archívy.",
+   "Archívy rar, keď chýba 7-Zip.",
+   "Súbory Matroska (MKV).",
+   "Video AV1 vo zvolenej kvalite.",
+   "Blu-ray a M2TS.",
+   "Kopírovanie zvukových CD.",
+   "Bezstratový zvuk.",
+   "Podrobnosti o mediálnych súboroch.",
+   "Zisťovanie, prečo sa hry zasekávajú (Windows).",
+   "FSR namiesto DLSS v hrách, ktoré to umožňujú.",
+   "FSR v hrách na Unity, ktoré nemajú nič.",
+   "Test rýchlosti pripojenia.",
+   "Neurónová sieť namiesto DLSS. Len pre hry pre jedného hráča alebo offline; nikdy neskúšané v skutočnej hre."
+  ],
+  "extra_lic": [
+   "proprietárna licencia",
+   "zadarmo, bez zverejnenej licencie: nie je to slobodný softvér"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "„DLSS a FSR“: ANR (Apex Neural Rendering) sa dá pridať do hier s DLSS. Sťahuje sa, len ak o to požiadaš, je zadarmo, ale nie je to slobodný softvér (bez licencie), je len pre hry pre jedného hráča alebo offline a nikdy nebol vyskúšaný v skutočnej hre.",
+   "Na webe v časti Funkcie: zoznam doplnkových súčastí, ktoré program sťahuje na požiadanie, s oficiálnou stránkou a licenciou."
+  ],
   "0.31.0": [
    "Nová sekcia “Zachrániť z disku”: kopíruje súbory z disku, ktorý zlyháva, na iný disk. Zdroj sa iba číta, nečitateľný súbor prácu nezastaví a kopírovanie možno obnoviť.",
    "Stav diskov: disk je označený ako “V PORUCHE”, keď systémové záznamy hlásia chyby čítania alebo zápisu, aj keď ho SMART alebo Windows považujú za zdravý (v Linuxe, ak sa dá systémový záznam čítať; na Macu sa nekontroluje).",
@@ -686,6 +713,7 @@
       "sekcia Hry zadarmo, keď stlačíte <strong>Hľadať hry zadarmo</strong>, keď sekciu otvoríte, ak máte začiarknuté <strong>Hľadať automaticky pri otvorení tejto stránky</strong>, alebo každých 6 hodín, ak máte zapnuté <strong>Upozorňovať na nové hry</strong>: program načíta zoznam ponúk od Epic Games, Steam (Valve), IndieGala a GamerPower. Dostanú vašu IP adresu a verziu programu; Epic Games a Steam aj krajinu nastavenú v počítači, pretože ponuky sa v jednotlivých krajinách líšia. Účet nie je potrebný a o vašich hrách sa nič neodosiela. Stránka na získanie hry sa otvorí vo vašom prehliadači alebo v programe obchodu, len ak o to požiadate; aby ju našlo, môže si tlačidlo <strong>Získať</strong> vyžiadať jej adresu od GamerPower. Hry, ktoré označíte ako získané, zostávajú vo vašom počítači;",
       "sekcia Nainštalované hry, len keď stlačíte <strong>Skontrolovať online</strong> a odpoviete „Áno“: program sa opýta služby Steam (Valve), ktoré z vašich hier sa hrajú online a aký anti-cheat uvádzajú, a stiahne z GitHubu (GitHub, Inc.) aktuálny zoznam anti-cheatov (projekt AreWeAntiCheatYet). Steam dostane vašu IP adresu, verziu programu a pri hrách zo Steamu ich číslo v obchode, pri ostatných názov (pri ručne pridaných tak, ako ste ho napísali), ale nie váš účet; GitHub dostane vašu IP adresu a verziu programu. Odpovede zostávajú vo vašom počítači. Všetko ostatné v sekcii sa číta z počítača (to, čo tam zapisujú obchody, priečinky hier), bez sieťových požiadaviek;",
       "sekcia DLSS a FSR, len keď stlačíte <strong>Pridať OptiScaler</strong> a odpoviete „Áno“, a len prvýkrát, keď sú potrebné: OptiScaler, knižnica FSR od AMD (FidelityFX) a pri hrách v Unity, ktoré ho potrebujú, UnityUpscalerBridge sa sťahujú z GitHubu (GitHub, Inc.), ktorý dostane vašu IP adresu a verziu programu. Pri každom súbore sa overuje kontrolný súčet a o vašich hrách sa nič neodosiela. OptiScaler potom pracuje vnútri hry: Master Organizer mu vypne hľadanie nových verzií, ktoré by inak robil sám;",
+      "Sekcia DLSS a FSR, len keď stlačíš <strong>Pridať ANR</strong> a odpovieš „Áno“, a len prvýkrát: ANR (Apex Neural Rendering, zadarmo, ale nie je to slobodný softvér, bez zverejnenej licencie) sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane tvoju IP adresu a verziu programu, a skontroluje sa jeho kontrolný súčet SHA-256. Potom funguje vnútri hry: Master Organizer ho neskontroloval.",
       "sekcia Záseky v hrách (len vo Windows), len keď stlačíte <strong>Nainštalovať</strong> a odpoviete „Áno“: Stuttometer sa stiahne z GitHubu (GitHub, Inc.), ktorý dostane vašu IP adresu a verziu programu, a overí sa jeho kontrolný súčet SHA-256. Master Organizer číta nahrávku zo súboru, ktorý Stuttometer zapisuje do počítača, a nikomu ju neposiela;",
       "sekcia Médiá, podrobnosti a obálky, keď o ne požiadate: hľadaný názov a autor sa spolu s vašou IP adresou dostanú k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) alebo AniList, každý podľa vlastných zásad ochrany súkromia; niektoré sídlia mimo Európskej únie;",
       "Hry a telefón, obchod a buildy League of Legends: keď ich otvoríte na telefóne, PC stiahne katalóg a obrázky zo služby Data Dragon (Riot Games), ktorá dostane vašu IP adresu;",

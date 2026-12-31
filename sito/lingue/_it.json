@@ -362,9 +362,36 @@
   "a_per": "APK firmato, per Android 11 o successivo.",
   "a_req": "L'APK si scarica solo da questo sito e da GitHub: non c'è nel Play Store. Quando apri il file, Android chiede di consentire l'installazione da origini sconosciute all'app con cui lo apri (il browser o il gestore dei file): consentila per questa installazione. Poi, in Master Organizer sul PC, accendi il <strong>Remoto</strong> e inquadra il QR con l'app.",
   "a_avv_t": "Prima di installare, controlla la firma.",
-  "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro."
+  "a_avv": "L'impronta SHA-256 del certificato con cui è firmato l'APK è <code class=\"impronta\">{c}</code>. Con gli strumenti di Android: <code>apksigner verify --print-certs {f}</code>. Gli aggiornamenti dell'app hanno sempre lo stesso certificato: Android rifiuta di installare sopra un APK firmato da un altro.",
+  "extra_h2": "Componenti extra, scaricati solo a richiesta",
+  "extra_sotto": "Master Organizer non li contiene: li usa se ci sono, oppure li scarica o li installa quando lo chiedi tu. Ognuno ha la sua licenza e la sua pagina ufficiale.",
+  "extra_usi": [
+   "Video, audio, copertine e informazioni sui file.",
+   "Comprimere e convertire PDF.",
+   "Archivi 7z, rar e altri.",
+   "Archivi rar quando manca 7-Zip.",
+   "File Matroska (MKV).",
+   "Video AV1 con la qualità scelta.",
+   "Blu-ray e M2TS.",
+   "Copia dei CD audio.",
+   "Audio senza perdita.",
+   "Dettagli dei file multimediali.",
+   "Scoprire perché i giochi scattano (Windows).",
+   "FSR al posto di DLSS, nei giochi che lo permettono.",
+   "FSR nei giochi Unity che non hanno niente.",
+   "Prova della velocità della connessione.",
+   "Una rete neurale al posto del DLSS. Solo per giochi in singolo o offline; mai provato in un gioco vero."
+  ],
+  "extra_lic": [
+   "licenza proprietaria",
+   "gratis, nessuna licenza pubblicata: non è software libero"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS e FSR»: nei giochi con DLSS si può mettere ANR (Apex Neural Rendering). Si scarica solo se lo chiedi, è gratis ma non è software libero (nessuna licenza), solo per giochi in singolo o offline, e non è mai stato provato in un gioco vero.",
+   "Sul sito, in «Funzioni», l'elenco dei componenti extra che il programma scarica a richiesta, con pagina ufficiale e licenza."
+  ],
   "0.31.0": [
    "Nuova sezione «Salva da un disco»: copia su un altro disco i file di un'unità che sta cedendo. L'origine si legge soltanto, un file illeggibile non ferma il lavoro e la copia si può riprendere.",
    "Salute dei dischi: un disco si segnala «IN ERRORE» quando il sistema registra guasti di lettura o di scrittura, anche se SMART o Windows lo dicono sano (su Linux se il registro di sistema si può leggere; sul Mac non si controlla).",
@@ -686,6 +713,7 @@
       "sezione Giochi gratis, quando premi <strong>Cerca i giochi gratis</strong>, quando apri la sezione se hai messo la spunta <strong>Cerca da solo quando apro questa pagina</strong>, oppure ogni 6 ore se hai acceso <strong>Avvisami dei giochi nuovi</strong>: il programma legge l'elenco delle offerte da Epic Games, Steam (Valve), IndieGala e GamerPower. Ricevono il tuo indirizzo IP e la versione del programma; Epic Games e Steam anche il Paese impostato nel computer, perché le offerte cambiano da un Paese all'altro. Non serve un account e dei tuoi giochi non si invia niente. La pagina per riscattare un gioco si apre nel tuo browser o nel programma del negozio, solo se lo chiedi; per trovarla, <strong>Riscatta</strong> può chiederne l'indirizzo a GamerPower. L'elenco dei giochi che segni come presi resta sul tuo computer;",
       "sezione Giochi installati, solo quando premi <strong>Controlla online</strong> e rispondi «Sì»: il programma chiede a Steam (Valve) quali dei tuoi giochi si giocano online e quale anti-cheat dichiarano, e scarica da GitHub (GitHub, Inc.) l'elenco aggiornato degli anti-cheat (progetto AreWeAntiCheatYet). Steam riceve il tuo indirizzo IP, la versione del programma e, per i giochi di Steam, il loro numero nel negozio, per gli altri il nome (quelli aggiunti a mano come li hai scritti), ma non il tuo account; GitHub riceve il tuo indirizzo IP e la versione del programma. Le risposte restano sul tuo computer. Tutto il resto della sezione si legge dal computer (quello che scrivono i negozi, le cartelle dei giochi), senza richieste in rete;",
       "sezione DLSS e FSR, solo quando premi <strong>Metti OptiScaler</strong> e rispondi «Sì», e solo la prima volta che servono: OptiScaler, la libreria FSR di AMD (FidelityFX) e, per i giochi Unity che ne hanno bisogno, UnityUpscalerBridge si scaricano da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma. Di ogni file si controlla l'impronta, e dei tuoi giochi non si invia niente. OptiScaler poi lavora dentro il gioco: Master Organizer gli spegne la ricerca delle versioni nuove, che altrimenti farebbe da solo;",
+      "sezione DLSS e FSR, solo quando premi <strong>Metti ANR</strong> e rispondi «Sì», e solo la prima volta: ANR (Apex Neural Rendering, gratis ma non software libero, nessuna licenza pubblicata) si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma, e se ne controlla l'impronta SHA-256. Poi lavora dentro il gioco: Master Organizer non lo ha controllato dentro.",
       "sezione Scatti nei giochi (solo su Windows), solo quando premi <strong>Installa</strong> e rispondi «Sì»: Stuttometer si scarica da GitHub (GitHub, Inc.), che riceve il tuo indirizzo IP e la versione del programma, e se ne controlla l'impronta SHA-256. Master Organizer legge la registrazione dal file che Stuttometer scrive sul computer e non la invia a nessuno;",
       "scheda Media, dati e copertine, quando lo chiedi: il titolo e l'autore cercati, insieme al tuo indirizzo IP, arrivano a TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) o AniList, ciascuno con la propria informativa; alcuni sono fuori dall'Unione europea;",
       "sezione Giochi e telefono, negozio e build di League of Legends: quando li apri sul telefono, il PC scarica catalogo e immagini da Data Dragon (Riot Games), che riceve il tuo indirizzo IP;",

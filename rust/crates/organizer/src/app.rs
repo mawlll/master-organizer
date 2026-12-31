@@ -124,7 +124,7 @@ pub const INFORMAZIONI_RETE: &str = organizer_core::lingua::segna("La prova dell
 pub const INFORMAZIONI_GRATIS: &str = organizer_core::lingua::segna("L'elenco della sezione «Giochi gratis» viene da Epic Games, Steam, IndieGala e GamerPower: ricevono il tuo indirizzo IP, e i primi due anche il tuo Paese. Solo quando lo chiedi, o ogni 6 ore se hai acceso gli avvisi dei giochi nuovi. «Riscatta» può chiedere a GamerPower la pagina del negozio.");
 
 /// Quello che le sezioni dei videogiochi scaricano, e cosa chiedono dei giochi installati.
-pub const INFORMAZIONI_GIOCHI: &str = organizer_core::lingua::segna("Stuttometer, OptiScaler e i file che gli servono si scaricano da GitHub, che riceve il tuo indirizzo IP. In «Giochi installati» il pulsante «Controlla online» chiede a Steam quali si giocano online: riceve il tuo indirizzo IP e i nomi dei giochi, non il tuo account. L'elenco degli anti-cheat arriva da GitHub. Solo dopo il tuo Sì.");
+pub const INFORMAZIONI_GIOCHI: &str = organizer_core::lingua::segna("Stuttometer, OptiScaler e i file che gli servono, e ANR (non libero) se lo chiedi, si scaricano da GitHub, che riceve il tuo indirizzo IP. In «Giochi installati» il pulsante «Controlla online» chiede a Steam quali si giocano online: riceve il tuo indirizzo IP e i nomi dei giochi, non il tuo account. L'elenco degli anti-cheat arriva da GitHub. Solo dopo il tuo Sì.");
 
 /// Il titolo della finestra.
 pub fn titolo_finestra() -> String {

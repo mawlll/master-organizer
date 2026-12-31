@@ -362,9 +362,36 @@
   "a_per": "Allkirjastatud APK, Android 11 või uuema jaoks.",
   "a_req": "APK laaditakse alla ainult sellelt saidilt ja GitHubist: seda ei ole Play Store'is. Kui faili avad, palub Android lubada tundmatutest allikatest paigaldamist rakendusele, millega selle avad (brauser või failihaldur): luba see selle paigalduse jaoks. Seejärel lülita arvutis Master Organizeris sisse <strong>Kaugjuhtimine</strong> ja skanni QR-kood rakendusega.",
   "a_avv_t": "Enne paigaldamist kontrolli allkirja.",
-  "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d."
+  "a_avv": "Sertifikaadi, millega APK on allkirjastatud, SHA-256 sõrmejälg on <code class=\"impronta\">{c}</code>. Androidi tööriistadega: <code>apksigner verify --print-certs {f}</code>. Rakenduse uuendustel on alati sama sertifikaat: Android keeldub paigaldamast selle peale kellegi teise allkirjastatud APK-d.",
+  "extra_h2": "Lisakomponendid, laaditakse alla ainult soovi korral",
+  "extra_sotto": "Master Organizer neid ei sisalda: ta kasutab neid, kui need on olemas, või laadib need alla või paigaldab, kui seda küsid. Igaühel on oma litsents ja ametlik leht.",
+  "extra_usi": [
+   "Video, heli, kaanepildid ja failiteave.",
+   "PDF-ide tihendamine ja teisendamine.",
+   "7z, rar ja muud arhiivid.",
+   "Rar-arhiivid, kui 7-Zip puudub.",
+   "Matroska (MKV) failid.",
+   "AV1-video valitud kvaliteediga.",
+   "Blu-ray ja M2TS.",
+   "Audio-CD kopeerimine.",
+   "Kadudeta heli.",
+   "Meediafailide üksikasjad.",
+   "Selgitab, miks mängud hakivad (Windows).",
+   "FSR DLSS-i asemel mängudes, mis seda lubavad.",
+   "FSR Unity mängudes, millel pole midagi.",
+   "Ühenduse kiiruse test.",
+   "Närvivõrk DLSS-i asemel. Ainult üksikmängija või võrguühenduseta mängudele; pole kunagi päris mängus proovitud."
+  ],
+  "extra_lic": [
+   "omandiline litsents",
+   "tasuta, avaldatud litsentsita: pole vaba tarkvara"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS ja FSR»: ANR-i (Apex Neural Rendering) saab paigaldada DLSS-iga mängudesse. See laaditakse alla ainult soovi korral, on tasuta, kuid mitte vaba tarkvara (litsents puudub), ainult üksikmängija või võrguühenduseta mängudele ja seda pole kunagi päris mängus proovitud.",
+   "Saidil jaotises «Funktsioonid»: loend lisakomponentidest, mida programm soovi korral alla laadib, koos ametliku lehe ja litsentsiga."
+  ],
   "0.31.0": [
    "Uus jaotis „Päästa kettalt“: kopeerib rikkis ketta failid teisele kettale. Allikat ainult loetakse, loetamatu fail ei peata tööd ja kopeerimist saab jätkata.",
    "Ketaste seisund: ketas märgitakse olekuga „RIKKES“, kui süsteem logib lugemis- või kirjutamisvigu, isegi kui SMART või Windows peab seda terveks (Linuxis, kui süsteemilogi on loetav; Macis ei kontrollita).",
@@ -686,6 +713,7 @@
       "jaotis Tasuta mängud, kui vajutad <strong>Otsi tasuta mänge</strong>, kui avad jaotise ja oled märkinud ruudu <strong>Otsi ise, kui ma selle lehe avan</strong>, või iga 6 tunni järel, kui oled sisse lülitanud valiku <strong>Teata mulle uutest mängudest</strong>: programm loeb pakkumiste loendi Epic Gamesist, Steamist (Valve), IndieGalast ja GamerPowerist. Nad saavad sinu IP-aadressi ja programmi versiooni; Epic Games ja Steam ka arvutis määratud riigi, sest pakkumised on riigiti erinevad. Kontot pole vaja ja sinu mängude kohta ei saadeta midagi. Mängu lunastamise leht avaneb sinu brauseris või poe programmis ainult siis, kui seda palud; selle leidmiseks võib <strong>Lunasta</strong> küsida lehe aadressi GamerPowerilt. Mängud, mille märgid lunastatuks, jäävad sinu arvutisse;",
       "jaotis Paigaldatud mängud, ainult siis, kui vajutad <strong>Kontrolli võrgust</strong> ja vastad „Jah”: programm küsib Steamilt (Valve), milliseid sinu mänge mängitakse võrgus ja millise anti-cheat'i nad deklareerivad, ning laadib GitHubist (GitHub, Inc.) alla ajakohase anti-cheat'ide loendi (projekt AreWeAntiCheatYet). Steam saab sinu IP-aadressi, programmi versiooni ja Steami mängude puhul nende numbri poes, teiste puhul nime (käsitsi lisatute puhul nii, nagu sa selle kirjutasid), kuid mitte sinu kontot; GitHub saab sinu IP-aadressi ja programmi versiooni. Vastused jäävad sinu arvutisse. Kõik muu selles jaotises loetakse arvutist (see, mida poed sinna kirjutavad, mängude kaustad), ilma võrgupäringuteta;",
       "jaotis DLSS ja FSR, ainult siis, kui vajutad <strong>Paigalda OptiScaler</strong> ja vastad „Jah”, ning ainult esimesel korral, kui neid vaja läheb: OptiScaler, AMD FSR-i teek (FidelityFX) ja seda vajavate Unity mängude jaoks UnityUpscalerBridge laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi ja programmi versiooni. Iga faili kontrollsummat kontrollitakse ja sinu mängude kohta ei saadeta midagi. Seejärel töötab OptiScaler mängu sees: Master Organizer lülitab välja selle uute versioonide otsingu, mida see muidu ise teeks;",
+      "Jaotis «DLSS ja FSR», ainult siis, kui vajutad <strong>Paigalda ANR</strong> ja vastad «Jah», ning ainult esimesel korral: ANR (Apex Neural Rendering, tasuta, kuid mitte vaba tarkvara, avaldatud litsentsi pole) laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi ja programmi versiooni, ning kontrollitakse selle SHA-256 kontrollsummat. Seejärel töötab see mängu sees: Master Organizer pole seda kontrollinud.",
       "jaotis Hakkimine mängudes (ainult Windowsis), ainult siis, kui vajutad <strong>Paigalda</strong> ja vastad „Jah”: Stuttometer laaditakse alla GitHubist (GitHub, Inc.), mis saab sinu IP-aadressi ja programmi versiooni, ning selle SHA-256 kontrollsummat kontrollitakse. Master Organizer loeb salvestist failist, mille Stuttometer arvutisse kirjutab, ega saada seda kellelegi;",
       "jaotis Meedia, andmed ja kaanepildid, kui seda palud: otsitud pealkiri ja autor koos sinu IP-aadressiga jõuavad TMDB, MusicBrainzi, Cover Art Archive'i (Internet Archive), Open Library (Internet Archive) või AniListi, igaühel oma privaatsusteave; mõned asuvad väljaspool Euroopa Liitu;",
       "Mängud ja telefon, League of Legendsi pood ja build’id: kui avad need telefonis, laadib arvuti kataloogi ja pildid alla teenusest Data Dragon (Riot Games), mis saab teada sinu IP-aadressi;",

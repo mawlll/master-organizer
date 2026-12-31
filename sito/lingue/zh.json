@@ -362,9 +362,36 @@
   "a_per": "已签名的 APK，适用于 Android 11 或更高版本。",
   "a_req": "APK 只能从本网站和 GitHub 下载：Play Store 上没有。打开文件时，Android 会要求你允许用来打开它的应用（浏览器或文件管理器）安装未知来源的应用：为这次安装允许即可。然后在电脑上的 Master Organizer 中开启<strong>远程</strong>，用应用扫描二维码。",
   "a_avv_t": "安装前请核对签名。",
-  "a_avv": "APK 签名所用证书的 SHA-256 指纹是 <code class=\"impronta\">{c}</code>。用 Android 工具核对：<code>apksigner verify --print-certs {f}</code>。应用的更新始终使用同一证书：Android 会拒绝在其上安装由他人签名的 APK。"
+  "a_avv": "APK 签名所用证书的 SHA-256 指纹是 <code class=\"impronta\">{c}</code>。用 Android 工具核对：<code>apksigner verify --print-certs {f}</code>。应用的更新始终使用同一证书：Android 会拒绝在其上安装由他人签名的 APK。",
+  "extra_h2": "附加组件，仅在需要时下载",
+  "extra_sotto": "Master Organizer 不包含这些组件：如果系统里已有就直接使用，否则在你要求时下载或安装。每个组件都有自己的许可证和官方页面。",
+  "extra_usi": [
+   "视频、音频、封面和文件信息。",
+   "PDF 压缩与转换。",
+   "7z、rar 及其他压缩包。",
+   "没有 7-Zip 时处理 rar 压缩包。",
+   "Matroska（MKV）文件。",
+   "按所选画质处理 AV1 视频。",
+   "Blu-ray 和 M2TS。",
+   "音频 CD 抓轨。",
+   "无损音频。",
+   "媒体文件详细信息。",
+   "查明游戏卡顿的原因（Windows）。",
+   "在允许的游戏中用 FSR 代替 DLSS。",
+   "为完全没有相关功能的 Unity 游戏添加 FSR。",
+   "网速测试。",
+   "用神经网络代替 DLSS。仅限单人或离线游戏；从未在真正的游戏中试过。"
+  ],
+  "extra_lic": [
+   "专有许可证",
+   "免费，未发布任何许可证：不是自由软件"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS 与 FSR»：ANR（Apex Neural Rendering）可以装进支持 DLSS 的游戏。仅在你要求时下载，它免费但不是自由软件（没有许可证），仅限单人或离线游戏，并且从未在真正的游戏中试过。",
+   "网站的«功能»部分：列出了本程序按需下载的附加组件，附官方页面和许可证。"
+  ],
   "0.31.0": [
    "新增“从磁盘抢救”版块：把正在损坏的磁盘上的文件复制到另一块磁盘。源盘只读，无法读取的文件不会中断任务，复制可以续传。",
    "磁盘健康：当系统日志记录读写故障时，即使 SMART 或 Windows 认为磁盘正常，该磁盘也会被标记为“出错”（Linux 上需系统日志可读取；Mac 上不检查）。",
@@ -686,6 +713,7 @@
       "“免费游戏”板块，在你按下<strong>搜索免费游戏</strong>时，在你勾选了<strong>打开此页面时自动搜索</strong>的情况下打开该板块时，或者在你开启了<strong>有新游戏时通知我</strong>的情况下每 6 小时一次：程序从 Epic Games、Steam（Valve）、IndieGala 和 GamerPower 读取优惠列表。它们会收到你的 IP 地址和程序的版本号；Epic Games 和 Steam 还会收到电脑上设置的国家/地区，因为各国家/地区的优惠不同。不需要账户，也不会发送任何关于你的游戏的信息。领取游戏的页面在你的浏览器或商店的程序中打开，且只有在你要求时才打开；为了找到该页面，<strong>领取</strong>可能会向 GamerPower 询问其地址。你标记为已领取的游戏记录保留在你的电脑上；",
       "“已安装的游戏”板块，仅在你按下<strong>在线检查</strong>并回答“是”时：程序向 Steam（Valve）询问你的哪些游戏是联网游玩的、它们声明了哪种反作弊，并从 GitHub（GitHub, Inc.）下载最新的反作弊列表（AreWeAntiCheatYet 项目）。Steam 会收到你的 IP 地址、程序的版本号，以及 Steam 游戏在商店中的编号、其他游戏的名称（手动添加的游戏按你输入的名称），但不会收到你的账户；GitHub 会收到你的 IP 地址和程序的版本号。回复保留在你的电脑上。该板块的其余内容都从电脑上读取（商店写入电脑的内容、游戏的文件夹），不发出任何网络请求；",
       "“DLSS 与 FSR”板块，仅在你按下<strong>安装 OptiScaler</strong>并回答“是”时，且仅在首次需要它们时：从 GitHub（GitHub, Inc.）下载 OptiScaler、AMD 的 FSR 库（FidelityFX），以及（对需要它的 Unity 游戏）UnityUpscalerBridge，对方会收到你的 IP 地址和程序的版本号。每个文件的校验值都会经过验证，不会发送任何关于你的游戏的信息。之后 OptiScaler 在游戏内部运行：Master Organizer 会关闭它检查新版本的功能，否则它会自行检查；",
+      "«DLSS 与 FSR»部分，仅当你点击<strong>安装 ANR</strong>并回答«是»时，且仅第一次：ANR（Apex Neural Rendering，免费但不是自由软件，没有发布任何许可证）从 GitHub（GitHub, Inc.）下载，GitHub 会收到你的 IP 地址和本程序的版本号，并校验其 SHA-256 校验和。之后它在游戏内部运行：Master Organizer 没有检查过它。",
       "“游戏卡顿”板块（仅限 Windows），仅在你按下<strong>安装</strong>并回答“是”时：从 GitHub（GitHub, Inc.）下载 Stuttometer，对方会收到你的 IP 地址和程序的版本号，并验证其 SHA-256 校验值。Master Organizer 从 Stuttometer 写在电脑上的文件中读取记录，不会把它发送给任何人；",
       "“媒体”板块的详情和封面，应你的要求：搜索的标题和作者连同你的 IP 地址会发送到 TMDB、MusicBrainz、Cover Art Archive（Internet Archive）、Open Library（Internet Archive）或 AniList，各自适用其隐私声明；其中一些位于欧盟之外；",
       "游戏和手机，League of Legends 商店和出装：当你在手机上打开它们时，电脑会从 Data Dragon (Riot Games) 下载目录和图片，对方会收到你的 IP 地址；",

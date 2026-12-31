@@ -362,9 +362,36 @@
   "a_per": "Podepsaný APK, pro Android 11 nebo novější.",
   "a_req": "APK se stahuje jen z tohoto webu a z GitHub: v Play Store není. Když soubor otevřete, Android požádá o povolení instalace z neznámých zdrojů pro aplikaci, kterou ho otevíráte (prohlížeč nebo správce souborů): pro tuto instalaci ho povolte. Potom v Master Organizer na PC zapněte <strong>Vzdálený přístup</strong> a naskenujte QR kód aplikací.",
   "a_avv_t": "Před instalací zkontrolujte podpis.",
-  "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným."
+  "a_avv": "Otisk SHA-256 certifikátu, kterým je APK podepsaný, je <code class=\"impronta\">{c}</code>. Pomocí nástrojů Androidu: <code>apksigner verify --print-certs {f}</code>. Aktualizace aplikace mají vždy stejný certifikát: Android odmítne přes ni nainstalovat APK podepsaný někým jiným.",
+  "extra_h2": "Doplňkové součásti, stahované jen na vyžádání",
+  "extra_sotto": "Master Organizer je neobsahuje: použije je, pokud už tu jsou, nebo je stáhne či nainstaluje, když o to požádáš. Každá má vlastní licenci a oficiální stránku.",
+  "extra_usi": [
+   "Video, zvuk, obaly a informace o souborech.",
+   "Komprese a převod PDF.",
+   "Archivy 7z, rar a další.",
+   "Archivy rar, když chybí 7-Zip.",
+   "Soubory Matroska (MKV).",
+   "Video AV1 ve zvolené kvalitě.",
+   "Blu-ray a M2TS.",
+   "Kopírování zvukových CD.",
+   "Bezztrátový zvuk.",
+   "Podrobnosti o mediálních souborech.",
+   "Zjišťování, proč se hry zadrhávají (Windows).",
+   "FSR místo DLSS ve hrách, které to umožňují.",
+   "FSR ve hrách v Unity, které nemají nic.",
+   "Test rychlosti připojení.",
+   "Neuronová síť místo DLSS. Jen pro hry pro jednoho hráče nebo offline; nikdy nevyzkoušeno ve skutečné hře."
+  ],
+  "extra_lic": [
+   "proprietární licence",
+   "zdarma, bez zveřejněné licence: není to svobodný software"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS a FSR»: ANR (Apex Neural Rendering) lze přidat do her s DLSS. Stahuje se jen na vyžádání, je zdarma, ale není to svobodný software (žádná licence), jen pro hry pro jednoho hráče nebo offline, a nikdy nebyl vyzkoušen ve skutečné hře.",
+   "Na webu v sekci Funkce: seznam doplňkových součástí, které program stahuje na vyžádání, s oficiální stránkou a licencí."
+  ],
   "0.31.0": [
    "Nová sekce „Zachránit z disku“: zkopíruje soubory z porouchaného disku na jiný disk. Zdroj se pouze čte, nečitelný soubor práci nezastaví a kopírování lze obnovit.",
    "Stav disků: disk je označen jako „V PORUŠE“, když systém zaznamená chyby čtení nebo zápisu, i když ho SMART nebo Windows považují za zdravý (v Linuxu, pokud lze přečíst systémový protokol; na Macu se nekontroluje).",
@@ -686,6 +713,7 @@
       "sekce Hry zdarma, když stisknete <strong>Hledat hry zdarma</strong>, když sekci otevřete, pokud máte zaškrtnuto <strong>Hledat automaticky při otevření této stránky</strong>, nebo každých 6 hodin, pokud máte zapnuto <strong>Upozorňovat na nové hry</strong>: program načte seznam nabídek od Epic Games, Steam (Valve), IndieGala a GamerPower. Dostanou vaši IP adresu a verzi programu; Epic Games a Steam také zemi nastavenou v počítači, protože nabídky se v jednotlivých zemích liší. Účet není potřeba a o vašich hrách se nic neodesílá. Stránka pro vyzvednutí hry se otevře ve vašem prohlížeči nebo v programu obchodu, jen když o to požádáte; aby ji našlo, může si tlačítko <strong>Získat</strong> vyžádat její adresu od GamerPower. Hry, které označíte jako získané, zůstávají ve vašem počítači;",
       "sekce Nainstalované hry, jen když stisknete <strong>Zkontrolovat online</strong> a odpovíte „Ano“: program se zeptá služby Steam (Valve), které z vašich her se hrají online a jaký anti-cheat uvádějí, a stáhne z GitHubu (GitHub, Inc.) aktuální seznam anti-cheatů (projekt AreWeAntiCheatYet). Steam dostane vaši IP adresu, verzi programu a u her ze Steamu jejich číslo v obchodě, u ostatních název (u ručně přidaných tak, jak jste ho napsali), ale ne váš účet; GitHub dostane vaši IP adresu a verzi programu. Odpovědi zůstávají ve vašem počítači. Všechno ostatní v sekci se čte z počítače (to, co tam zapisují obchody, složky her), bez síťových požadavků;",
       "sekce DLSS a FSR, jen když stisknete <strong>Přidat OptiScaler</strong> a odpovíte „Ano“, a jen poprvé, když jsou potřeba: OptiScaler, knihovna FSR od AMD (FidelityFX) a u her v Unity, které ho potřebují, UnityUpscalerBridge se stahují z GitHubu (GitHub, Inc.), který dostane vaši IP adresu a verzi programu. U každého souboru se ověřuje kontrolní součet a o vašich hrách se nic neodesílá. OptiScaler pak pracuje uvnitř hry: Master Organizer mu vypne hledání nových verzí, které by jinak dělal sám;",
+      "Sekce DLSS a FSR, jen když stiskneš <strong>Přidat ANR</strong> a odpovíš «Ano», a jen poprvé: ANR (Apex Neural Rendering, zdarma, ale není to svobodný software, bez zveřejněné licence) se stáhne z GitHubu (GitHub, Inc.), který dostane tvou IP adresu a verzi programu, a zkontroluje se jeho kontrolní součet SHA-256. Potom pracuje uvnitř hry: Master Organizer neprověřil jeho obsah.",
       "sekce Záseky ve hrách (jen ve Windows), jen když stisknete <strong>Nainstalovat</strong> a odpovíte „Ano“: Stuttometer se stáhne z GitHubu (GitHub, Inc.), který dostane vaši IP adresu a verzi programu, a ověří se jeho kontrolní součet SHA-256. Master Organizer čte nahrávku ze souboru, který Stuttometer zapisuje do počítače, a nikomu ji neposílá;",
       "sekce Média, podrobnosti a obálky, když o ně požádáte: hledaný název a autor se spolu s vaší IP adresou dostanou k TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) nebo AniList, každý podle vlastních zásad ochrany soukromí; některé sídlí mimo Evropskou unii;",
       "Hry a telefon, obchod a buildy League of Legends: když je otevřete na telefonu, počítač stáhne katalog a obrázky z Data Dragon (Riot Games), který obdrží vaši IP adresu;",

@@ -362,9 +362,36 @@
   "a_per": "Signerad APK, för Android 11 eller senare.",
   "a_req": "APK-filen laddas bara ner från den här webbplatsen och från GitHub: den finns inte på Play Store. När du öppnar filen ber Android dig att tillåta installation från okända källor för appen du öppnar den med (webbläsaren eller filhanteraren): tillåt det för den här installationen. Slå sedan på <strong>Fjärr</strong> i Master Organizer på datorn och skanna QR-koden med appen.",
   "a_avv_t": "Kontrollera signaturen innan du installerar.",
-  "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den."
+  "a_avv": "SHA-256-fingeravtrycket för certifikatet som APK-filen är signerad med är <code class=\"impronta\">{c}</code>. Med Androids verktyg: <code>apksigner verify --print-certs {f}</code>. Uppdateringar av appen har alltid samma certifikat: Android vägrar att installera en APK signerad av någon annan över den.",
+  "extra_h2": "Extra komponenter, laddas bara ner på begäran",
+  "extra_sotto": "Master Organizer innehåller dem inte: det använder dem om de finns, eller laddar ner eller installerar dem när du ber om det. Var och en har sin egen licens och officiella sida.",
+  "extra_usi": [
+   "Video, ljud, omslag och filinformation.",
+   "Komprimering och konvertering av PDF.",
+   "7z, rar och andra arkiv.",
+   "Rar-arkiv när 7-Zip saknas.",
+   "Matroska-filer (MKV).",
+   "AV1-video i vald kvalitet.",
+   "Blu-ray och M2TS.",
+   "Kopiering av ljud-cd.",
+   "Förlustfritt ljud.",
+   "Detaljer om mediefiler.",
+   "Ta reda på varför spel hackar (Windows).",
+   "FSR i stället för DLSS, i spel som tillåter det.",
+   "FSR i Unity-spel som inte har något.",
+   "Test av anslutningens hastighet.",
+   "Ett neuralt nätverk i stället för DLSS. Bara för spel för en spelare eller offline; aldrig provat i ett riktigt spel."
+  ],
+  "extra_lic": [
+   "proprietär licens",
+   "gratis, ingen publicerad licens: inte fri programvara"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "”DLSS och FSR”: ANR (Apex Neural Rendering) kan läggas in i spel med DLSS. Det laddas bara ner om du ber om det, det är gratis men inte fri programvara (ingen licens), bara för spel för en spelare eller offline, och det har aldrig provats i ett riktigt spel.",
+   "På webbplatsen, under Funktioner: listan över extra komponenter som programmet laddar ner på begäran, med officiell sida och licens."
+  ],
   "0.31.0": [
    "Ny sektion “Rädda från en disk”: kopierar filerna från en disk som håller på att gå sönder till en annan disk. Källan läses bara, en oläsbar fil stoppar inte jobbet och kopieringen kan återupptas.",
    "Diskhälsa: en disk markeras som “FELAKTIG” när systemloggarna visar läs- eller skrivfel, även om SMART eller Windows anser att den är frisk (på Linux om systemloggen kan läsas; kontrolleras inte på Mac).",
@@ -686,6 +713,7 @@
       "avsnittet Gratisspel, när du trycker på <strong>Sök efter gratisspel</strong>, när du öppnar avsnittet om du har markerat <strong>Sök automatiskt när jag öppnar den här sidan</strong>, eller var 6:e timme om du har slagit på <strong>Meddela mig om nya spel</strong>: programmet läser listan över erbjudanden från Epic Games, Steam (Valve), IndieGala och GamerPower. De får din IP-adress och programmets version; Epic Games och Steam även det land som är inställt på datorn, eftersom erbjudandena skiljer sig från land till land. Inget konto behövs och ingenting om dina spel skickas. Sidan där du hämtar ett spel öppnas i din webbläsare eller i butikens program, bara om du ber om det; för att hitta den kan <strong>Hämta</strong> fråga GamerPower efter dess adress. Spelen som du markerar som hämtade stannar på din dator;",
       "avsnittet Installerade spel, bara när du trycker på <strong>Kontrollera online</strong> och svarar ”Ja”: programmet frågar Steam (Valve) vilka av dina spel som spelas online och vilket anti-cheat de uppger, och laddar ner den aktuella anti-cheat-listan (projektet AreWeAntiCheatYet) från GitHub (GitHub, Inc.). Steam får din IP-adress, programmets version och, för Steam-spel, deras nummer i butiken, för de övriga namnet (för dem du lagt till för hand så som du skrev det), men inte ditt konto; GitHub får din IP-adress och programmets version. Svaren stannar på din dator. Allt annat i avsnittet läses från datorn (det som butikerna skriver där, spelens mappar), utan några nätverksförfrågningar;",
       "avsnittet DLSS och FSR, bara när du trycker på <strong>Installera OptiScaler</strong> och svarar ”Ja”, och bara första gången de behövs: OptiScaler, AMD:s FSR-bibliotek (FidelityFX) och, för Unity-spel som behöver det, UnityUpscalerBridge laddas ner från GitHub (GitHub, Inc.), som får din IP-adress och programmets version. Kontrollsumman för varje fil kontrolleras, och ingenting om dina spel skickas. OptiScaler arbetar sedan inne i spelet: Master Organizer stänger av dess sökning efter nya versioner, som det annars skulle göra på egen hand;",
+      "Avsnittet DLSS och FSR, bara när du trycker på <strong>Installera ANR</strong> och svarar ”Ja”, och bara första gången: ANR (Apex Neural Rendering, gratis men inte fri programvara, ingen publicerad licens) laddas ner från GitHub (GitHub, Inc.), som får din IP-adress och programmets version, och dess SHA-256-kontrollsumma kontrolleras. Därefter arbetar det inne i spelet: Master Organizer har inte granskat det.",
       "avsnittet Ryck i spel (endast på Windows), bara när du trycker på <strong>Installera</strong> och svarar ”Ja”: Stuttometer laddas ner från GitHub (GitHub, Inc.), som får din IP-adress och programmets version, och dess SHA-256-kontrollsumma kontrolleras. Master Organizer läser inspelningen från filen som Stuttometer skriver på datorn och skickar den inte till någon;",
       "delen Media, information och omslag, när du ber om det: den sökta titeln och författaren, tillsammans med din IP-adress, når TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) eller AniList, var och en enligt sin egen integritetspolicy; några finns utanför Europeiska unionen;",
       "Spel och telefon, butik och builds för League of Legends: när du öppnar dem på telefonen hämtar datorn katalogen och bilderna från Data Dragon (Riot Games), som får din IP-adress;",

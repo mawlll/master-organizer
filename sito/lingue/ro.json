@@ -362,9 +362,36 @@
   "a_per": "APK semnat, pentru Android 11 sau mai nou.",
   "a_req": "APK-ul se descarcă doar de pe acest site și de pe GitHub: nu este în Play Store. Când deschizi fișierul, Android îți cere să permiți instalarea din surse necunoscute pentru aplicația cu care îl deschizi (browserul sau managerul de fișiere): permite-o pentru această instalare. Apoi, în Master Organizer pe PC, pornește <strong>La distanță</strong> și scanează codul QR cu aplicația.",
   "a_avv_t": "Înainte de instalare, verifică semnătura.",
-  "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva."
+  "a_avv": "Amprenta SHA-256 a certificatului cu care este semnat APK-ul este <code class=\"impronta\">{c}</code>. Cu instrumentele Android: <code>apksigner verify --print-certs {f}</code>. Actualizările aplicației au mereu același certificat: Android refuză să instaleze peste ea un APK semnat de altcineva.",
+  "extra_h2": "Componente suplimentare, descărcate doar la cerere",
+  "extra_sotto": "Master Organizer nu le conține: le folosește dacă există sau le descarcă ori le instalează când ceri. Fiecare are propria licență și pagină oficială.",
+  "extra_usi": [
+   "Video, audio, coperți și informații despre fișiere.",
+   "Compresie și conversie PDF.",
+   "Arhive 7z, rar și altele.",
+   "Arhive rar când lipsește 7-Zip.",
+   "Fișiere Matroska (MKV).",
+   "Video AV1 la calitatea aleasă.",
+   "Blu-ray și M2TS.",
+   "Extragerea CD-urilor audio.",
+   "Audio fără pierderi.",
+   "Detalii despre fișierele media.",
+   "Aflarea motivului pentru care jocurile se sacadează (Windows).",
+   "FSR în loc de DLSS, în jocurile care permit.",
+   "FSR în jocurile Unity care nu au nimic.",
+   "Test de viteză a conexiunii.",
+   "O rețea neuronală în loc de DLSS. Doar pentru jocuri single-player sau offline; niciodată încercată într-un joc real."
+  ],
+  "extra_lic": [
+   "licență proprietară",
+   "gratuit, fără licență publicată: nu este software liber"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "«DLSS și FSR»: ANR (Apex Neural Rendering) poate fi instalat în jocurile cu DLSS. Se descarcă doar dacă ceri, este gratuit, dar nu este software liber (fără licență), numai pentru jocuri single-player sau offline, și nu a fost încercat niciodată într-un joc real.",
+   "Pe site, la Funcții: lista componentelor suplimentare pe care programul le descarcă la cerere, cu pagina oficială și licența."
+  ],
   "0.31.0": [
    "Secțiune nouă “Salvează de pe un disc”: copiază fișierele unui disc care cedează pe alt disc. Sursa este doar citită, un fișier ilizibil nu oprește operațiunea, iar copierea poate fi reluată.",
    "Sănătatea discurilor: un disc este marcat “CU ERORI” când jurnalele sistemului semnalează erori de citire sau scriere, chiar dacă SMART sau Windows îl consideră sănătos (pe Linux dacă jurnalul sistemului poate fi citit; pe Mac nu se verifică).",
@@ -686,6 +713,7 @@
       "secțiunea Jocuri gratuite, când apeși <strong>Caută jocurile gratuite</strong>, când deschizi secțiunea dacă ai bifat <strong>Caută singur când deschid această pagină</strong> sau la fiecare 6 ore dacă ai activat <strong>Anunță-mă când apar jocuri noi</strong>: programul citește lista ofertelor de la Epic Games, Steam (Valve), IndieGala și GamerPower. Acestea primesc adresa ta IP și versiunea programului; Epic Games și Steam și țara setată în computer, pentru că ofertele diferă de la o țară la alta. Nu este nevoie de niciun cont și nu se trimite nimic despre jocurile tale. Pagina pentru revendicarea unui joc se deschide în browserul tău sau în programul magazinului, doar dacă ceri; ca să o găsească, <strong>Revendică</strong> îi poate cere adresa ei lui GamerPower. Jocurile pe care le marchezi ca revendicate rămân pe computerul tău;",
       "secțiunea Jocuri instalate, doar când apeși <strong>Verifică online</strong> și răspunzi „Da”: programul întreabă Steam (Valve) care dintre jocurile tale se joacă online și ce anti-cheat declară și descarcă de pe GitHub (GitHub, Inc.) lista actualizată a anti-cheaturilor (proiectul AreWeAntiCheatYet). Steam primește adresa ta IP, versiunea programului și, pentru jocurile din Steam, numărul lor din magazin, pentru celelalte numele (cele adăugate de mână așa cum le-ai scris), dar nu și contul tău; GitHub primește adresa ta IP și versiunea programului. Răspunsurile rămân pe computerul tău. Tot restul secțiunii se citește de pe computer (ce scriu magazinele acolo, dosarele jocurilor), fără cereri în rețea;",
       "secțiunea DLSS și FSR, doar când apeși <strong>Instalează OptiScaler</strong> și răspunzi „Da” și doar prima dată când este nevoie de ele: OptiScaler, biblioteca FSR de la AMD (FidelityFX) și, pentru jocurile Unity care au nevoie de el, UnityUpscalerBridge se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP și versiunea programului. Amprenta fiecărui fișier este verificată și nu se trimite nimic despre jocurile tale. OptiScaler lucrează apoi în interiorul jocului: Master Organizer îi oprește căutarea de versiuni noi, pe care altfel ar face-o singur;",
+      "Secțiunea DLSS și FSR, doar când apeși <strong>Instalează ANR</strong> și răspunzi «Da», și numai prima dată: ANR (Apex Neural Rendering, gratuit, dar nu este software liber, fără licență publicată) se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP și versiunea programului, iar suma sa de control SHA-256 este verificată. Apoi funcționează în interiorul jocului: Master Organizer nu i-a verificat conținutul.",
       "secțiunea Sacadări în jocuri (doar pe Windows), doar când apeși <strong>Instalează</strong> și răspunzi „Da”: Stuttometer se descarcă de pe GitHub (GitHub, Inc.), care primește adresa ta IP și versiunea programului, iar amprenta lui SHA-256 este verificată. Master Organizer citește înregistrarea din fișierul pe care Stuttometer îl scrie pe computer și nu o trimite nimănui;",
       "secțiunea Media, detalii și coperți, atunci când ceri: titlul și autorul căutat, împreună cu adresa ta IP, ajung la TMDB, MusicBrainz, Cover Art Archive (Internet Archive), Open Library (Internet Archive) sau AniList, fiecare conform propriei informări de confidențialitate; unele se află în afara Uniunii Europene;",
       "Jocuri și telefon, magazinul și build-urile League of Legends: când le deschideți pe telefon, PC-ul descarcă de la Data Dragon (Riot Games) catalogul și imaginile, iar acesta primește adresa dumneavoastră IP;",

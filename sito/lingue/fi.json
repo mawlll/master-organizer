@@ -362,9 +362,36 @@
   "a_per": "Allekirjoitettu APK, Android 11:lle tai uudemmalle.",
   "a_req": "APK ladataan vain tältä sivustolta ja GitHubista: se ei ole Play Storessa. Kun avaat tiedoston, Android pyytää sallimaan asennukset tuntemattomista lähteistä sille sovellukselle, jolla avaat sen (selain tai tiedostonhallinta): salli se tätä asennusta varten. Käynnistä sitten tietokoneen Master Organizerissa <strong>Etäkäyttö</strong> ja skannaa QR-koodi sovelluksella.",
   "a_avv_t": "Tarkista allekirjoitus ennen asennusta.",
-  "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta."
+  "a_avv": "Sen varmenteen SHA-256-sormenjälki, jolla APK on allekirjoitettu, on <code class=\"impronta\">{c}</code>. Androidin työkaluilla: <code>apksigner verify --print-certs {f}</code>. Sovelluksen päivityksillä on aina sama varmenne: Android kieltäytyy asentamasta sen päälle jonkun muun allekirjoittamaa APK:ta.",
+  "extra_h2": "Lisäosat, ladataan vain pyynnöstä",
+  "extra_sotto": "Master Organizer ei sisällä niitä: se käyttää niitä, jos ne ovat olemassa, tai lataa tai asentaa ne, kun pyydät. Jokaisella on oma lisenssinsä ja virallinen sivunsa.",
+  "extra_usi": [
+   "Video, ääni, kansikuvat ja tiedostojen tiedot.",
+   "PDF:ien pakkaus ja muuntaminen.",
+   "7z, rar ja muut arkistot.",
+   "Rar-arkistot, kun 7-Zip puuttuu.",
+   "Matroska (MKV) -tiedostot.",
+   "AV1-video valitulla laadulla.",
+   "Blu-ray ja M2TS.",
+   "Ääni-CD:iden kopiointi.",
+   "Häviötön ääni.",
+   "Mediatiedostojen tiedot.",
+   "Sen selvittäminen, miksi pelit nykivät (Windows).",
+   "FSR DLSS:n tilalle peleissä, jotka sallivat sen.",
+   "FSR Unity-peleissä, joissa ei ole mitään.",
+   "Yhteyden nopeustesti.",
+   "Neuroverkko DLSS:n tilalle. Vain yksinpeleihin tai offline-peleihin; ei koskaan kokeiltu oikeassa pelissä."
+  ],
+  "extra_lic": [
+   "suljettu lisenssi",
+   "ilmainen, ei julkaistua lisenssiä: ei vapaa ohjelmisto"
+  ]
  },
  "novita": {
+  "0.32.0": [
+   "”DLSS ja FSR”: ANR (Apex Neural Rendering) voidaan asentaa DLSS-peleihin. Se ladataan vain, jos pyydät, se on ilmainen mutta ei vapaa ohjelmisto (ei lisenssiä), vain yksinpeleihin tai offline-peleihin, eikä sitä ole koskaan kokeiltu oikeassa pelissä.",
+   "Sivustolla kohdassa Ominaisuudet: luettelo lisäosista, jotka ohjelma lataa pyynnöstä, virallisine sivuineen ja lisensseineen."
+  ],
   "0.31.0": [
    "Uusi osio ”Pelasta levyltä”: kopioi vikaantuvan aseman tiedostot toiselle levylle. Lähdettä vain luetaan, lukukelvoton tiedosto ei pysäytä työtä ja kopiointia voi jatkaa.",
    "Levyjen kunto: asema merkitään tilaan ”VIALLINEN”, kun järjestelmä kirjaa luku- tai kirjoitusvirheitä, vaikka SMART tai Windows pitäisi sitä terveenä (Linuxissa, jos järjestelmäloki on luettavissa; Macissa ei tarkisteta).",
@@ -686,6 +713,7 @@
       "Ilmaiset pelit -osio, kun painat <strong>Hae ilmaiset pelit</strong>, kun avaat osion, jos olet valinnut ruudun <strong>Hae automaattisesti, kun avaan tämän sivun</strong>, tai 6 tunnin välein, jos olet ottanut käyttöön valinnan <strong>Ilmoita uusista peleistä</strong>: ohjelma lukee tarjousluettelon Epic Gamesilta, Steamista (Valve), IndieGalasta ja GamerPowerista. Ne saavat IP-osoitteesi ja ohjelman version; Epic Games ja Steam myös tietokoneeseen asetetun maan, koska tarjoukset vaihtelevat maittain. Tiliä ei tarvita, eikä peleistäsi lähetetä mitään. Pelin lunastussivu avautuu selaimessasi tai kaupan ohjelmassa vain, jos pyydät; sen löytämiseksi <strong>Lunasta</strong> voi kysyä sivun osoitetta GamerPowerilta. Lunastetuiksi merkitsemäsi pelit pysyvät tietokoneellasi;",
       "Asennetut pelit -osio, vain kun painat <strong>Tarkista verkosta</strong> ja vastaat ”Kyllä”: ohjelma kysyy Steamilta (Valve), mitä peleistäsi pelataan verkossa ja minkä huijaukseneston ne ilmoittavat, ja lataa GitHubista (GitHub, Inc.) ajantasaisen huijauksenestoluettelon (AreWeAntiCheatYet-projekti). Steam saa IP-osoitteesi, ohjelman version ja Steam-peleistä niiden numeron kaupassa, muista nimen (käsin lisätyistä sellaisena kuin sen kirjoitit), mutta ei tiliäsi; GitHub saa IP-osoitteesi ja ohjelman version. Vastaukset pysyvät tietokoneellasi. Kaikki muu osiossa luetaan tietokoneelta (kauppojen sinne kirjoittamat tiedot, pelien kansiot) ilman verkkopyyntöjä;",
       "DLSS ja FSR -osio, vain kun painat <strong>Asenna OptiScaler</strong> ja vastaat ”Kyllä”, ja vain ensimmäisellä kerralla, kun niitä tarvitaan: OptiScaler, AMD:n FSR-kirjasto (FidelityFX) ja sitä tarvitsevissa Unity-peleissä UnityUpscalerBridge ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi ja ohjelman version. Jokaisen tiedoston tarkistussumma tarkistetaan, eikä peleistäsi lähetetä mitään. OptiScaler toimii sen jälkeen pelin sisällä: Master Organizer kytkee pois sen uusien versioiden haun, jonka se muuten tekisi itse;",
+      "Osio DLSS ja FSR, vain kun painat <strong>Asenna ANR</strong> ja vastaat ”Kyllä”, ja vain ensimmäisellä kerralla: ANR (Apex Neural Rendering, ilmainen mutta ei vapaa ohjelmisto, ei julkaistua lisenssiä) ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi ja ohjelman version, ja sen SHA-256-tarkistussumma tarkistetaan. Sen jälkeen se toimii pelin sisällä: Master Organizer ei ole tarkastanut sitä.",
       "Pelien nykiminen -osio (vain Windowsissa), vain kun painat <strong>Asenna</strong> ja vastaat ”Kyllä”: Stuttometer ladataan GitHubista (GitHub, Inc.), joka saa IP-osoitteesi ja ohjelman version, ja sen SHA-256-tarkistussumma tarkistetaan. Master Organizer lukee tallenteen tiedostosta, jonka Stuttometer kirjoittaa tietokoneelle, eikä lähetä sitä kenellekään;",
       "Media-osio, tiedot ja kansikuvat, kun pyydät: haettu nimi ja tekijä saapuvat IP-osoitteesi kanssa TMDB:lle, MusicBrainzille, Cover Art Archivelle (Internet Archive), Open Librarylle (Internet Archive) tai AniListille, kullekin niiden oman tietosuojaselosteen mukaisesti; osa on Euroopan unionin ulkopuolella;",
       "Pelit ja puhelin, League of Legendsin kauppa ja buildit: kun avaat ne puhelimessa, tietokone lataa luettelon ja kuvat Data Dragonista (Riot Games), joka saa IP-osoitteesi;",

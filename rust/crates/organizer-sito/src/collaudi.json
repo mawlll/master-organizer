@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-30",
+ "aggiornato": "2026-12-31",
  "in_arrivo": {
   "titolo": {
    "it": "In arrivo: non ancora uscito",
@@ -889,6 +889,16 @@
      "s": "d",
      "it": "Avviso di gioco col telefono a riposo da ore, fuori dal cavo",
      "en": "Game alert with the phone idle for hours, unplugged"
+    },
+    {
+     "s": "d",
+     "it": "ANR (0.32.0) in un gioco vero con DLSS, su Windows e con Proton",
+     "en": "ANR (0.32.0) in a real game with DLSS, on Windows and with Proton"
+    },
+    {
+     "s": "p",
+     "it": "Pannello di Dota 2 dal vivo in allenamento: dati, negozio, build e riepilogo visti sul telefono; una partita vera da provare",
+     "en": "Dota 2 panel live in practice mode: data, shop, build and summary seen on the phone; a real match still to try"
     }
    ]
   }

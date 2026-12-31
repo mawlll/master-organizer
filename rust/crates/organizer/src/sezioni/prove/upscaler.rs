@@ -155,7 +155,7 @@ fn il_programma_si_sceglie_a_mano() {
     premi(&mut h, &t("Scegli il programma..."));
     banco::aspetta(&mut h);
     let riga = banco::sezione::<Upscaler>(&mut h).tab.righe[3].valori.clone();
-    assert_eq!(PathBuf::from(&riga[4]), altro.components().collect::<PathBuf>());
+    assert_eq!(PathBuf::from(&riga[5]), altro.components().collect::<PathBuf>());
     organizer_core::impostazioni::metti_generale("avviso_giochi", "1".into()).unwrap();
     premi(&mut h, &t("Metti OptiScaler"));
     si(&mut h);
@@ -230,6 +230,38 @@ fn con_nvidia_si_dice_che_c_e_dlss() {
     p.innesta("giochi.nvidia", true);
     assert!(domanda(&Gioco::default(), &sa, false).contains(&consiglio));
     assert!(!domanda(&Gioco::default(), &Sa { fsr: true, ..Default::default() }, false).contains(&consiglio));
+}
+
+/// ANR: si spiega che non e' libero, si mette dopo il si' (dal deposito, niente rete) e si toglie.
+#[test]
+fn anr_si_mette_dopo_il_si_e_si_toglie() {
+    let p = Prova::nuova();
+    organizer_core::impostazioni::metti_generale("avviso_giochi", "1".into()).unwrap();
+    let aperti: organizer_core::giochi::tempo::ApertiFinti = Arc::new(Vec::new);
+    p.innesta("giochi.aperti", aperti);
+    let mut h = apri_letta(&p, Sistema::Windows);
+    p.innesta("giochi.impronte", finto::anr_scaricato());
+    let dll = p.d.join("Giochi/Conlui").join(anr::ENTRATA);
+    scegli(&mut h, "Conlui");
+    premi(&mut h, &t("Metti ANR"));
+    let domanda = messaggio(&mut h).unwrap();
+    assert!(domanda.contains("NON è software libero") || domanda.contains(&t("ANR di Apex Compute è gratis ma NON è software libero: non ha nessuna licenza pubblicata. Master Organizer non lo ha controllato dentro e non l'ha mai provato in un gioco vero.")), "{domanda}");
+    premi(&mut h, &t("No"));
+    assert!(!dll.exists());
+    premi(&mut h, &t("Metti ANR"));
+    si(&mut h);
+    banco::aspetta(&mut h);
+    assert!(messaggio(&mut h).unwrap().contains(&t("Togli ANR")));
+    ok(&mut h);
+    assert!(dll.exists());
+    let riga = banco::sezione::<Upscaler>(&mut h).tab.righe[0].valori.clone();
+    assert_eq!((riga[2].clone(), riga[3].clone()), (t("no"), t("messo da qui")));
+    assert_eq!(mostra(&mut h, 2), ["Conlui"]);
+    scegli(&mut h, "Conlui");
+    premi(&mut h, &t("Togli ANR"));
+    si(&mut h);
+    banco::aspetta(&mut h);
+    assert!(messaggio(&mut h).is_none() && !dll.exists());
 }
 
 /// La cartella si apre col programma del sistema.
